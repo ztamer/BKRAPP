@@ -1,0 +1,33 @@
+diff --git a/node_modules/@valifysolutions/react-native-vidvocr/android/build.gradle b/node_modules/@valifysolutions/react-native-vidvocr/android/build.gradle
+index 99107a1..d64cbd8 100644
+--- a/node_modules/@valifysolutions/react-native-vidvocr/android/build.gradle
++++ b/node_modules/@valifysolutions/react-native-vidvocr/android/build.gradle
+@@ -3,7 +3,6 @@ buildscript {
+         repositories {
+             google()
+             mavenCentral()
+-            jcenter()
+         }
+ 
+         dependencies {
+@@ -19,10 +18,10 @@ def safeExtGet(prop, fallback) {
+ }
+ 
+ android {
+-    compileSdkVersion safeExtGet('Vidvocr_compileSdkVersion', 29)
++    compileSdkVersion safeExtGet('Vidvocr_compileSdkVersion', 30)
+     defaultConfig {
+         minSdkVersion safeExtGet('Vidvocr_minSdkVersion', 16)
+-        targetSdkVersion safeExtGet('Vidvocr_targetSdkVersion', 29)
++        targetSdkVersion safeExtGet('Vidvocr_targetSdkVersion', 30)
+         versionCode 1
+         versionName "1.0"
+ 
+@@ -50,7 +49,6 @@ repositories {
+     }
+     google()
+     mavenCentral()
+-    jcenter()
+ }
+ 
+ dependencies {
