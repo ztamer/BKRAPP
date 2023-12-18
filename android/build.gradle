@@ -3,7 +3,7 @@
 buildscript {
     ext {
         buildToolsVersion = "33.0.0"
-        minSdkVersion = 21
+        minSdkVersion = 26
         compileSdkVersion = 33
         targetSdkVersion = 33
 
@@ -15,7 +15,22 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
-        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath "com.android.tools.build:gradle"
+        classpath "com.facebook.react:react-native-gradle-plugin"
+    }
+}
+
+allprojects {
+    repositories {
+        maven {
+            credentials {
+                username "proxym-group._integration_bundle"
+                password "WDOcmACSHUykR1f2"
+            }
+            url "https://www.valifystage.com/artifactory/libs-release/"
+        }
+
+        maven { url "https://jitpack.io" }
+        maven { url 'https://developer.huawei.com/repo/' }
     }
 }
