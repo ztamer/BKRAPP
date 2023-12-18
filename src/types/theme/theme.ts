@@ -1,6 +1,5 @@
 import layout from '@/theme/layout';
 import componentGenerators from '@/theme/components';
-
 import type { Theme as NavigationTheme } from '@react-navigation/native';
 import type { Colors } from '@/types/theme/colors';
 import type { Variant } from './config';
