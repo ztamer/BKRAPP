@@ -27,7 +27,7 @@ function TipsScreen() {
 	const { layout, gutters, common, fonts, colors } = useTheme();
 	const navigation = useNavigation<TipsScreenNavigationProp>();
 	const handleButtonPress = () => {
-		navigation.navigate(Pages.SCANNER_SCREEN);
+		navigation.navigate(Pages.REGISTRATION_SCREEN);
 	};
 	const carouselRef = useRef<ICarouselInstance | null>(null);
 	const progressValue = useSharedValue<number>(0);
