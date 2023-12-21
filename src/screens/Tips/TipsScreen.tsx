@@ -15,6 +15,7 @@ import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { arrayOfNumbers } from '@/helpers/utils';
 import FastImage from 'react-native-fast-image';
 import { Pages } from '@/enums/Pages';
+import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 
 type TipsScreenNavigationProp = StackNavigationProp<
 	ApplicationStackParamList,
@@ -134,7 +135,6 @@ function TipsScreen() {
 								index={value}
 								style={{ ...common.dotStyle, ...common.backgroundWhite }}
 								progress={progressValue}
-								multiplier={1 / (TIPS_DATA?.length ?? 1)}
 								scaleDots={true}
 							/>
 						))}
