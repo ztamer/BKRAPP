@@ -3,22 +3,22 @@ import {
   LoaderService,
   handleAppVersionBody,
   LoggerService,
-} from "rise-frontend-core";
-import { APIS } from "@/config/endPoints";
-import { getI18n } from "react-i18next";
-import * as AppInfoService from "@/services/appInfo";
-import { Platform } from "react-native";
-import globalState from "@/store";
+} from 'rise-frontend-core';
+import { APIS } from '@/config/endPoints';
+import { getI18n } from 'react-i18next';
+import * as AppInfoService from '@/services/appInfo';
+import { Platform } from 'react-native';
+import globalState from '@/store';
 import {
   SecretQuestionModule,
   CommonModule,
   CustomModule,
-} from "rise-frontend-state-management";
-import { ErrorMsgTypes } from "@/enums/CustomToast";
+} from 'rise-frontend-state-management';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
 
-import _ from "lodash";
-import { showAlertAction } from "./localStore/alertStore/action";
-import ChallengeHandlersMapping from "./challengeHandler/challengeHandlersMapping";
+import _ from 'lodash';
+import { showAlertAction } from './localStore/alertStore/action';
+import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 
 class GlobalApplicationContext extends ApplicationContext {
   diableError(): any {
@@ -29,16 +29,17 @@ class GlobalApplicationContext extends ApplicationContext {
     return APIS;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   handleDeviceInfo(response: any): void {
     const request = {
-      endpoint: "DEVICE_INFO",
+      endpoint: 'DEVICE_INFO',
       requestData: {
         platform: Platform.OS,
         osVersion: Platform.Version,
         model: AppInfoService.getDeviceModel(),
         modelVersion: AppInfoService.getDeviceModelNumber(),
         deviceId: AppInfoService.getDeviceUUID(),
-        channel: "MOB",
+        channel: 'MOB',
       },
     };
     globalState
@@ -51,10 +52,10 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   handleError(response: any): any {
-    LoggerService.log("response Error", response);
+    LoggerService.log('response Error', response);
     const data = {
       type: ErrorMsgTypes.Error,
-      payload: response || { msg: " error network" },
+      payload: response || { msg: ' error network' },
     };
     globalState.getStore().dispatch(showAlertAction(data));
   }
@@ -62,7 +63,7 @@ class GlobalApplicationContext extends ApplicationContext {
   handleInfo(response: any): any {
     const data = {
       type: ErrorMsgTypes.Info,
-      payload: response || { msg: " error network" },
+      payload: response || { msg: ' error network' },
     };
     globalState.getStore().dispatch(showAlertAction(data));
   }
@@ -82,11 +83,11 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   getChannel(): string {
-    return "MOB";
+    return 'MOB';
   }
 
   getAppVersion() {
-    return "rici8MgLqWbl";
+    return 'rici8MgLqWbl';
   }
 
   getCurrentLanguage(): string {
@@ -100,12 +101,12 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   stripHtml(html: string): string {
-    if (html === null || html === "") {
-      return "";
+    if (html === null || html === '') {
+      return '';
     }
-    html = html.toString();
+    const newHtml = html.toString();
 
-    return _.replace(html, new RegExp("(<([^>]+)>)", "gi"), "");
+    return _.replace(newHtml, /(<([^>]+)>)/gi, '');
   }
 
   /**
@@ -113,15 +114,15 @@ class GlobalApplicationContext extends ApplicationContext {
    * @param currentUrl
    */
   getBodyLogin(currentUrl: string) {
-    const forgot = currentUrl.includes("forgot");
-    const log = () => console.log("=====>", currentUrl);
-    const code = this.getUrlParameter(currentUrl, "code");
-    const state = this.getUrlParameter(currentUrl, "state");
-    const redirectPath = this.getUrlParameter(currentUrl, "redirectPath");
+    const forgot = currentUrl.includes('forgot');
+    const log = () => console.log('=====>', currentUrl);
+    const code = this.getUrlParameter(currentUrl, 'code');
+    const state = this.getUrlParameter(currentUrl, 'state');
+    const redirectPath = this.getUrlParameter(currentUrl, 'redirectPath');
     const sessionState =
-      this.getUrlParameter(currentUrl, "session_state") || null;
-    const isDemo = this.getUrlParameter(currentUrl, "isDemo");
-    const requestId = this.getUrlParameter(currentUrl, "requestId");
+      this.getUrlParameter(currentUrl, 'session_state') || null;
+    const isDemo = this.getUrlParameter(currentUrl, 'isDemo');
+    const requestId = this.getUrlParameter(currentUrl, 'requestId');
     return {
       code,
       state,
@@ -135,23 +136,23 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   /**
-   * return Value of the name based on the redirect url fron keyCloak
+   * return Value of the name based on the redirect url from keyCloak
    * @param urlToCheck
    * @param name
    */
   getUrlParameter(urlToCheck: any, name: any): string {
     if (!urlToCheck) {
-      return "";
+      return '';
     }
 
     if (!name) {
-      return "";
+      return '';
     }
 
-    name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
-    const regex = new RegExp(`[\\?&]${name}=([^&#]*)`);
-    const results = regex.exec(urlToCheck);
-    return results === null ? "" : decodeURIComponent(results[1]);
+    const newName: string = name.replace(/[[]/, '\\[').replace(/[\]]/, '\\]');
+    const regex = new RegExp(`[?&]${newName}=([^&#]*)`);
+    const results = regex.exec(urlToCheck as string);
+    return results === null ? '' : decodeURIComponent(results[1]);
   }
 }
 

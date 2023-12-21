@@ -1,5 +1,6 @@
 {
   "src/**/*.{js,ts,tsx, jsx}": [
-    "prettier --write"
+    "prettier --write",
+    "eslint ."
   ]
 }

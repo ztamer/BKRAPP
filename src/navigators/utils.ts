@@ -2,9 +2,9 @@ import {
   CommonActions,
   createNavigationContainerRef,
   DrawerActions,
-} from "@react-navigation/native";
+} from '@react-navigation/native';
 
-import { ApplicationStackParamList } from "@/types/navigation";
+import { ApplicationStackParamList } from '@/types/navigation';
 
 /**
  * Used to navigating without the navigation prop
@@ -20,7 +20,7 @@ export function navigateAndReset(routes = [], index = 0) {
       CommonActions.reset({
         index,
         routes,
-      })
+      }),
     );
   }
 }
@@ -31,7 +31,7 @@ export function navigate(name: string, params?: object) {
       CommonActions.navigate({
         name,
         params,
-      })
+      }),
     );
   }
 }
@@ -42,7 +42,7 @@ export function navigateAndSimpleReset(name: string, index = 0) {
       CommonActions.reset({
         index,
         routes: [{ name }],
-      })
+      }),
     );
   }
 }

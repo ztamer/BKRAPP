@@ -1,4 +1,4 @@
-import { SHOW_ALERT, HIDE_ALERT } from "./constant";
+import { SHOW_ALERT, HIDE_ALERT } from './constant';
 
 export const showAlertAction = (payload: any) => ({
   type: SHOW_ALERT,

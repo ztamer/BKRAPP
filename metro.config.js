@@ -6,17 +6,17 @@ const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
  *
  * @type {import('metro-config').MetroConfig}
  */
-const defaultConfig=getDefaultConfig(__dirname)
+const defaultConfig = getDefaultConfig(__dirname);
 const { assetExts } = defaultConfig.resolver;
 
 const config = {
   resolver: {
     assetExts: assetExts.filter(ext => ext !== 'svg'),
-    sourceExts: ['js', 'jsx', 'ts', 'tsx', 'cjs', 'mjs', 'json','svg'],
+    sourceExts: ['js', 'jsx', 'ts', 'tsx', 'cjs', 'mjs', 'json', 'svg'],
   },
-  transformer:{
+  transformer: {
     babelTransformerPath: require.resolve('react-native-svg-transformer'),
-  }
+  },
 };
 
 module.exports = mergeConfig(defaultConfig, config);

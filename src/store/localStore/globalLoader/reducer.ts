@@ -1,6 +1,6 @@
-import produce from "immer";
-import { AnyAction } from "redux";
-import { HIDE_LOADER, SHOW_LOADER } from "./constant";
+import produce from 'immer';
+import { AnyAction } from 'redux';
+import { HIDE_LOADER, SHOW_LOADER } from './constant';
 
 const initialState = {
   showLoader: false,
@@ -21,5 +21,5 @@ export const LoaderReducer = produce(
         return draft;
     }
     return { ...draft, showLoader };
-  }
+  },
 );

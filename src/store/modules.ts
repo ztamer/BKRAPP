@@ -8,8 +8,8 @@ import {
   OffersModule,
   SecretQuestionModule,
   TransferModule,
-} from "rise-frontend-state-management";
-import { AlertModule, ChallengeModule, LoaderModule } from "./localStore";
+} from 'rise-frontend-state-management';
+import { AlertModule, ChallengeModule, LoaderModule } from './localStore';
 
 /**
  * Registering all State management modules

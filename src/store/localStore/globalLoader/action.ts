@@ -1,4 +1,4 @@
-import { HIDE_LOADER, SHOW_LOADER } from "./constant";
+import { HIDE_LOADER, SHOW_LOADER } from './constant';
 
 export const showLoaderAction = () => ({
   type: SHOW_LOADER,

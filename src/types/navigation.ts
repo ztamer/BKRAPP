@@ -1,4 +1,4 @@
-import type { StackScreenProps } from "@react-navigation/stack";
+import type { StackScreenProps } from '@react-navigation/stack';
 
 export type ApplicationStackParamList = {
   WelcomeScreen: undefined;

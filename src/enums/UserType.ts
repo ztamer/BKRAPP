@@ -1,4 +1,4 @@
 export enum UserType {
-  GUEST = "guest",
-  LOGGED_IN = "logged-in",
+  GUEST = 'guest',
+  LOGGED_IN = 'logged-in',
 }

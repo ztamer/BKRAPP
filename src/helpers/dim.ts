@@ -1,24 +1,24 @@
-import { Dimensions } from "react-native";
+import { Dimensions } from 'react-native';
 
 export const Dim = {
   getDimension(dim: number) {
-    return (dim * Dimensions.get("window").height) / 812;
+    return (dim * Dimensions.get('window').height) / 812;
   },
   getHorizontalDimension(dim: number) {
-    return (dim * Dimensions.get("window").width) / 375;
+    return (dim * Dimensions.get('window').width) / 375;
   },
   getFullWidth() {
-    return Dimensions.get("window").width;
+    return Dimensions.get('window').width;
   },
   getFullHeight() {
-    return Dimensions.get("window").height;
+    return Dimensions.get('window').height;
   },
 };
 export const moderateScale = (size: number, factor = 0.5) =>
   size + (Dim.getHorizontalDimension(size) - size) * factor;
 export const addNavbarDimension = (dim: number) => {
   return (
-    dim + Dimensions.get("screen").height - Dimensions.get("window").height
+    dim + Dimensions.get('screen').height - Dimensions.get('window').height
   );
 };
 

@@ -1,26 +1,27 @@
-import { htmlContent } from "./text";
+import { htmlContent } from './text';
+
 const props = {
   description: {
     ar: htmlContent.ar,
     en: htmlContent.en,
     fr: htmlContent.fr,
   },
-  image: "BANK_DATA/NEWS_PROMOTION/jMj4zaJI5n6jtOeX.jpeg",
+  image: 'BANK_DATA/NEWS_PROMOTION/jMj4zaJI5n6jtOeX.jpeg',
   offerOrder: 3,
   subCategory: {
     id: 39429,
-    subCategoryName: "insurance",
-    description: { ar: "insurance", en: "insurance", fr: "insurance" },
+    subCategoryName: 'insurance',
+    description: { ar: 'insurance', en: 'insurance', fr: 'insurance' },
     subCategoryOrder: 2,
     category: {
       id: 30000,
-      categoryName: "Particuliers",
-      categoryType: "OFFER",
+      categoryName: 'Particuliers',
+      categoryType: 'OFFER',
       categoryOrder: 3,
       description: {
-        ar: "Particuliers",
-        en: "Particuliers",
-        fr: "Particuliers",
+        ar: 'Particuliers',
+        en: 'Particuliers',
+        fr: 'Particuliers',
       },
     },
   },
@@ -31,21 +32,21 @@ const props = {
 };
 export const News = {
   header: {
-    statusCode: "000",
-    errorMsg: "",
-    key: "",
-    description: "Success",
-    providerCode: "03",
-    providerDescription: "BankErise",
-    messageType: "",
+    statusCode: '000',
+    errorMsg: '',
+    key: '',
+    description: 'Success',
+    providerCode: '03',
+    providerDescription: 'BankErise',
+    messageType: '',
   },
   body: {
-    type: "OBJECT_RESPONSE",
+    type: 'OBJECT_RESPONSE',
     result: [
       {
         id: 39421,
-        title: { ar: "News", en: "News", fr: "News" },
-        type: "News",
+        title: { ar: 'News', en: 'News', fr: 'News' },
+        type: 'News',
         dateFrom: 157357534000,
         publishDate: 157357534000,
         dateTo: 1594826143000,
@@ -53,8 +54,8 @@ export const News = {
       },
       {
         id: 39407,
-        title: { ar: "News", en: "News", fr: "News" },
-        type: "News",
+        title: { ar: 'News', en: 'News', fr: 'News' },
+        type: 'News',
         dateFrom: 12000,
         dateTo: 1588258952000,
         publishDate: 12000,
@@ -62,8 +63,8 @@ export const News = {
       },
       {
         id: 38896,
-        title: { ar: "News", en: "News", fr: "News" },
-        type: "News",
+        title: { ar: 'News', en: 'News', fr: 'News' },
+        type: 'News',
         dateFrom: 10,
         publishDate: 10,
         dateTo: 1575133438000,
@@ -71,8 +72,8 @@ export const News = {
       },
       {
         id: 39021,
-        title: { ar: "News", en: "News", fr: "News" },
-        type: "News",
+        title: { ar: 'News', en: 'News', fr: 'News' },
+        type: 'News',
         dateFrom: -100,
         dateTo: 1594826143000,
         publishDate: -100,
@@ -80,8 +81,8 @@ export const News = {
       },
       {
         id: 49421,
-        title: { ar: "Announcement", en: "Announcement", fr: "Announcement" },
-        type: "Announcement",
+        title: { ar: 'Announcement', en: 'Announcement', fr: 'Announcement' },
+        type: 'Announcement',
         dateFrom: 0,
         publishDate: 0,
         dateTo: 1594826143000,
@@ -89,8 +90,8 @@ export const News = {
       },
       {
         id: 39426,
-        title: { ar: "Announcement", en: "Announcement", fr: "Announcement" },
-        type: "Announcement",
+        title: { ar: 'Announcement', en: 'Announcement', fr: 'Announcement' },
+        type: 'Announcement',
         dateFrom: 1573348000,
         publishDate: 1573348000,
         dateTo: 1594826143000,
@@ -98,8 +99,8 @@ export const News = {
       },
       {
         id: 39491,
-        title: { ar: "Announcement", en: "Announcement", fr: "Announcement" },
-        type: "Announcement",
+        title: { ar: 'Announcement', en: 'Announcement', fr: 'Announcement' },
+        type: 'Announcement',
         dateFrom: 1573575343000,
         publishDate: 1573575343000,
         dateTo: 1594826143000,

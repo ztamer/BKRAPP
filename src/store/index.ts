@@ -1,6 +1,6 @@
-import { MainModule } from "rise-frontend-state-management";
-import globalApplicationContext from "./globalApplicationContext";
-import activeModules from "./modules";
+import { MainModule } from 'rise-frontend-state-management';
+import globalApplicationContext from './globalApplicationContext';
+import activeModules from './modules';
 
 /**
  * Creating the GlobalState (contains Store, Reducers, Sagas)
@@ -11,9 +11,8 @@ const middlewares = [
 ];
 
 if (__DEV__) {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires,import/no-extraneous-dependencies
-  const createDebugger = require("redux-flipper").default;
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const createDebugger = require('redux-flipper').default;
   middlewares.push(createDebugger());
 }
 
@@ -23,7 +22,7 @@ const globalState = MainModule.GlobalState.getInstance(
   null,
   null,
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  ...middlewares
+  ...middlewares,
 );
 
 export default globalState;

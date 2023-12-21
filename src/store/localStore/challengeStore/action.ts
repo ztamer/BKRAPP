@@ -17,7 +17,7 @@ import {
   SUBMIT_CHECKPWDCHALLENGE_SUCCESS,
   SUBMIT_CHECKPWDCHALLENGE_ERROR,
   HIDE_CHECKPWDCHALLENGE,
-} from "./constant";
+} from './constant';
 
 export const showChallenge = (challenge: any) => ({
   type: SHOW_CHALLENGE,

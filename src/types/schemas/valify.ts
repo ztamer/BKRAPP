@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export interface AuthResponse {
   access_token: string;
@@ -17,12 +17,12 @@ export type UserAuthObject = {
 };
 
 export type OCRObject = {
-  document_type: "egy_nid" | "passport" | "egy_car_license";
+  document_type: 'egy_nid' | 'passport' | 'egy_car_license';
   data: {
     front_img: string;
     back_img: string;
     bundle_key: string;
-    lang: "en" | "ar";
+    lang: 'en' | 'ar';
   };
 };
 
@@ -43,12 +43,12 @@ export const UserAuthObjectSchema = z.object({
 });
 
 export const OCRRequestSchema = z.object({
-  document_type: z.enum(["egy_nid", "passport", "egy_car_license"]),
+  document_type: z.enum(['egy_nid', 'passport', 'egy_car_license']),
   data: z.object({
     front_img: z.string(),
     back_img: z.string(),
     bundle_key: z.string(),
-    lang: z.enum(["en", "ar"]),
+    lang: z.enum(['en', 'ar']),
   }),
 });
 export const OCRResponseSchema = z.object({

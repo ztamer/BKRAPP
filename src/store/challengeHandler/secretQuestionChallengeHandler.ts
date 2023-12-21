@@ -1,7 +1,7 @@
-import { CoreChallengeHandler } from "rise-frontend-core";
-import { APIS } from "@/config/endPoints";
-import globalState from "@/store";
-import { CommonModule } from "rise-frontend-state-management";
+import { CoreChallengeHandler } from 'rise-frontend-core';
+import { APIS } from '@/config/endPoints';
+import globalState from '@/store';
+import { CommonModule } from 'rise-frontend-state-management';
 
 export class SecretQuestionChallengeHandler extends CoreChallengeHandler {
   getSubmitChallengeApiConfig(): any {
@@ -13,6 +13,7 @@ export class SecretQuestionChallengeHandler extends CoreChallengeHandler {
       .getStore()
       .dispatch(CommonModule.actions.commonStartSqChallengeAction(this));
   }
+
   cancelChallenge() {
     this.initialReject(this.initialResponse);
   }

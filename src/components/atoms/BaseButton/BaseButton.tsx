@@ -1,11 +1,11 @@
-import React from "react";
+import React from 'react';
 import {
   TouchableOpacity,
   Text,
   StyleSheet,
   StyleProp,
   ViewStyle,
-} from "react-native";
+} from 'react-native';
 
 interface BaseButtonProps {
   label: string;
@@ -13,24 +13,24 @@ interface BaseButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-const BaseButton: React.FC<BaseButtonProps> = ({ label, onPress }) => {
+function BaseButton({ label, onPress, style }: BaseButtonProps) {
   return (
-    <TouchableOpacity style={styles.button} onPress={onPress}>
+    <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
       <Text style={styles.buttonText}>{label}</Text>
     </TouchableOpacity>
   );
-};
+}
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: "#00468C",
+    backgroundColor: '#00468C',
     padding: 10,
     borderRadius: 5,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonText: {
-    color: "#fff",
+    color: '#fff',
     fontSize: 16,
   },
 });

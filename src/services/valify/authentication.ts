@@ -2,8 +2,8 @@ import {
   UserAuthObject,
   AuthResponseSchema,
   UserAuthObjectSchema,
-} from "@/types/schemas/valify";
-import { valifyInstance } from "@/services/instance";
+} from '@/types/schemas/valify';
+import { valifyInstance } from '@/services/instance';
 
 const authenticateUser = async (requestData: UserAuthObject) => {
   const validatedRequestData = UserAuthObjectSchema.parse(requestData);
@@ -15,7 +15,7 @@ const authenticateUser = async (requestData: UserAuthObject) => {
     grant_type: validatedRequestData.grant_type,
   });
 
-  const response = await valifyInstance.post("api/o/token/", {
+  const response = await valifyInstance.post('api/o/token/', {
     body: bodyParams.toString(),
   });
 

@@ -1,7 +1,7 @@
 import { I18nManager, Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
 
-export const isRTL = I18nManager.isRTL;
+export const { isRTL } = I18nManager;
 export const isIOS = Platform.OS === 'ios';
 export const arrayOfNumbers = (length: number) =>
   Array.from({ length }, (_, i) => i);
@@ -14,7 +14,7 @@ export const capitalizeFirstLetter = (val: string): string => {
 };
 
 export const call = async (number: number | string) => {
-  let phoneNumber = `tel:${number}`;
+  const phoneNumber = `tel:${number}`;
   const isValid = await Linking.canOpenURL(phoneNumber);
   if (isValid)
     try {

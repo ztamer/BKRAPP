@@ -10,15 +10,9 @@ type AnimatedDotProps = {
   index: number;
   style: ViewStyle;
   progress: Animated.SharedValue<number>;
-  multiplier: number;
   scaleDots: boolean;
 };
-const AnimatedDot = ({
-  index,
-  style,
-  progress,
-  scaleDots,
-}: AnimatedDotProps) => {
+function AnimatedDot({ index, style, progress, scaleDots }: AnimatedDotProps) {
   const animatedStyles = useAnimatedStyle(() => {
     const opacity = interpolate(
       progress.value,
@@ -47,6 +41,6 @@ const AnimatedDot = ({
       style={[style, animatedStyles]}
     />
   );
-};
+}
 
 export default AnimatedDot;

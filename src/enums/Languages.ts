@@ -1,4 +1,4 @@
 export enum Languages {
-  EN = "en",
-  AR = "ar",
+  EN = 'en',
+  AR = 'ar',
 }

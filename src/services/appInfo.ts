@@ -1,4 +1,4 @@
-import DeviceInfo from "react-native-device-info";
+import DeviceInfo from 'react-native-device-info';
 
 export const getVersion = (): string => DeviceInfo.getVersion();
 export const getBuildNumber = (): string => DeviceInfo.getBuildNumber();

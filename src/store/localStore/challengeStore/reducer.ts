@@ -1,5 +1,5 @@
-import produce from "immer";
-import { AnyAction } from "redux";
+import produce from 'immer';
+import { AnyAction } from 'redux';
 import {
   HIDE_CHALLENGE,
   HIDE_CHECKPWDCHALLENGE,
@@ -13,7 +13,7 @@ import {
   SUBMIT_CHECKPWDCHALLENGE_ERROR,
   SUBMIT_SQCHALLENGE,
   SUBMIT_SQCHALLENGE_ERROR,
-} from "./constant";
+} from './constant';
 
 const initialState = {
   challenge: null,
@@ -98,5 +98,5 @@ export const challengeReducer = produce(
         return safeDraft;
     }
     return draft;
-  }
+  },
 );

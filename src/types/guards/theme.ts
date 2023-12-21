@@ -1,11 +1,11 @@
-import type { HasProperty } from "@/types/theme/common";
+import type { HasProperty } from '@/types/theme/common';
 
 export function hasProperty<Config, KeyPath extends string>(
   configuration: Config,
-  property: KeyPath
+  property: KeyPath,
 ): configuration is HasProperty<Config, KeyPath> & Config {
-  const parts = property.split(".");
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const parts = property.split('.');
+
   let currentObj: any = configuration;
 
   for (let i = 0; i < parts.length; i += 1) {
@@ -14,7 +14,6 @@ export function hasProperty<Config, KeyPath extends string>(
       return false;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment,@typescript-eslint/no-unsafe-member-access
     currentObj = currentObj[part];
   }
 

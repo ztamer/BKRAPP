@@ -1,7 +1,7 @@
-import { IStateModule } from "rise-frontend-state-management/lib/main/types";
-import { LOADER_KEY_INSTORE } from "./constant";
-import { LoaderReducer } from "./reducer";
-import { LoaderSagas } from "./saga";
+import { IStateModule } from 'rise-frontend-state-management/lib/main/types';
+import { LOADER_KEY_INSTORE } from './constant';
+import { LoaderReducer } from './reducer';
+import { LoaderSagas } from './saga';
 
 class LoaderModule implements IStateModule {
   getRootKeyInStore(): string {

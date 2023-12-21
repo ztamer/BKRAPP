@@ -1,6 +1,6 @@
-import produce from "immer";
-import { AnyAction } from "redux";
-import { SHOW_ALERT, HIDE_ALERT } from "./constant";
+import produce from 'immer';
+import { AnyAction } from 'redux';
+import { SHOW_ALERT, HIDE_ALERT } from './constant';
 
 const initialState = {
   showAlert: false,
@@ -24,5 +24,5 @@ export const AlertReducer = produce(
         return safeDraft;
     }
     return draft;
-  }
+  },
 );

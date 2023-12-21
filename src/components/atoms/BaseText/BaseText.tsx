@@ -1,26 +1,26 @@
-import React, { memo, useMemo } from "react";
-import { useTheme } from "@/theme";
-import { StyleProp, Text, TextProps, TextStyle } from "react-native";
-import FontFamilyType from "@/enums/FontFamily";
-import { FontColors } from "@/types/theme/fonts";
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@/theme';
+import { StyleProp, Text, TextProps, TextStyle } from 'react-native';
+import FontFamilyType from '@/enums/FontFamily';
+import { FontColors } from '@/types/theme/fonts';
 
 export enum TextVariant {
-  H1 = "H1",
-  H2 = "H2",
-  H3 = "H3",
-  L = "L",
-  XL = "XL",
-  M = "M",
-  S = "S",
-  XS = "XS",
+  H1 = 'H1',
+  H2 = 'H2',
+  H3 = 'H3',
+  L = 'L',
+  XL = 'XL',
+  M = 'M',
+  S = 'S',
+  XS = 'XS',
 }
 
 export enum TextWeight {
-  Regular = "Regular",
-  Medium = "Medium",
-  SemiBold = "SemiBold",
-  Bold = "Bold",
-  ExtraBold = "ExtraBold",
+  Regular = 'Regular',
+  Medium = 'Medium',
+  SemiBold = 'SemiBold',
+  Bold = 'Bold',
+  ExtraBold = 'ExtraBold',
 }
 
 export type PropsType = {
@@ -100,13 +100,12 @@ export function BaseText({
   return (
     <Text
       style={{
-        color: fonts[color ?? "dark"].color,
+        color: fonts[color ?? 'dark'].color,
         fontFamily,
         ...textStyles,
-        ...(typeof style === "object" && style),
+        ...(typeof style === 'object' && style),
       }}
-      {...textProps}
-    >
+      {...textProps}>
       {children}
     </Text>
   );

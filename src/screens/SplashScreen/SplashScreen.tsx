@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { useEffect } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
 
-import { Dim } from "@/helpers/dim";
-import { useTheme } from "@/theme";
+import { Dim } from '@/helpers/dim';
+import { useTheme } from '@/theme';
 
 type StartUpProps = {
   setIsLoading?: (val: boolean) => void;
@@ -11,15 +11,17 @@ type StartUpProps = {
 function SplashScreen({ setIsLoading }: StartUpProps) {
   const { layout } = useTheme();
   const init = async () => {
-    await new Promise((resolve) =>
+    await new Promise(resolve => {
       setTimeout(() => {
         resolve(true);
-      }, 5000)
-    );
+      }, 5000);
+    });
   };
 
   useEffect(() => {
-    setIsLoading && init().then(() => setIsLoading(false));
+    init().finally(() => {
+      setIsLoading?.(false);
+    });
   }, []);
 
   return (
@@ -29,10 +31,9 @@ function SplashScreen({ setIsLoading }: StartUpProps) {
         layout.col,
         layout.itemsCenter,
         layout.justifyCenter,
-      ]}
-    >
+      ]}>
       <Image
-        source={require("../../theme/assets/images/logo.png")}
+        source={require('../../theme/assets/images/logo.png')}
         style={styles.logoPosition}
       />
     </View>
@@ -41,7 +42,7 @@ function SplashScreen({ setIsLoading }: StartUpProps) {
 
 const styles = StyleSheet.create({
   header: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     left: Dim.getDimension(270),
   },
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
     bottom: 118,
   },
   footer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
   },
 });

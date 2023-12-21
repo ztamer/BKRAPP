@@ -1,4 +1,4 @@
-import { CHALLENGE_KEY_INSTORE } from "./constant";
+import { CHALLENGE_KEY_INSTORE } from './constant';
 
 export const getCHallengeSelector = (state: any) =>
   state[CHALLENGE_KEY_INSTORE]?.challenge;
