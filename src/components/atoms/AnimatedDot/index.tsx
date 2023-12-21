@@ -22,12 +22,13 @@ function AnimatedDot({ index, style, progress, scaleDots }: AnimatedDotProps) {
     );
     const width = interpolate(
       progress.value,
-      [index - 2, index - 1, index, index + 1, index + 2],
+      [index - 3, index - 2, index, index + 1, index + 2],
       [5, 11, 17, 11, 5],
     );
     return {
       opacity,
       width,
+      backgroundColor: '#004',
       transform: [
         {
           scale: scaleDots ? interpolate(opacity, [0.25, 1], [0.5, 1]) : 1,

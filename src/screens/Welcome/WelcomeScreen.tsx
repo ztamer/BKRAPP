@@ -1,42 +1,19 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import SafeScreen from '@/components/template/SafeScreen/SafeScreen';
-import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
-
+import React from "react";
+import { View, Text } from "react-native";
+import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
+import BaseButton from "@/components/atoms/BaseButton/BaseButton";
+import ImageVariant from "@/components/atoms/ImageVariant/ImageVariant";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { ApplicationStackParamList } from "@/types/navigation";
+import useTheme from '@/theme/hooks/useTheme';
 type WelcomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   'WelcomeScreen'
 >;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  centeredImage: {
-    marginTop: 20,
-    width: 150,
-    height: 150,
-    resizeMode: 'contain',
-  },
-  text: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 20,
-  },
-  subText: {
-    fontSize: 16,
-    color: '#888',
-    marginTop: 10,
-  },
-});
-
-function WelcomeScreen() {
+const WelcomeScreen: React.FC = () => {
+  const { layout, gutters, fonts, images } = useTheme();
   const navigation = useNavigation<WelcomeScreenNavigationProp>();
 
   const handleButtonPress = () => {
@@ -45,15 +22,21 @@ function WelcomeScreen() {
 
   return (
     <SafeScreen>
-      <View style={styles.container}>
+      <View style={[
+        layout.flex_1,
+        layout.fullHeight,
+        layout.itemsCenter,
+        layout.justifyCenter]}>
         <ImageVariant
-          source={require('../../theme/assets/images/welcome/welcome-1.png')}
-          style={styles.centeredImage}
+          source={images.welcome.illustration}
+          style={layout.itemsCenter}
         />
-        <Text style={styles.text}>Welcome to My App</Text>
-        <Text style={styles.subText}>Explore the amazing features!</Text>
-        <BaseButton onPress={handleButtonPress} label={'Get Started'} />
+        <Text style={[fonts.size_32, fonts.textDark]}>Welcome to
+        </Text>
+        <Text style={[fonts.size_32, fonts.primary]}>First Abu Dhabi Bank.</Text>
+        <Text style={fonts.gray200}>Your Best payment reschedule app.</Text>
       </View>
+      <BaseButton onPress={handleButtonPress} label="Get Started" style={[gutters.marginBottom_80]} width={201} height={60}/>
     </SafeScreen>
   );
 }

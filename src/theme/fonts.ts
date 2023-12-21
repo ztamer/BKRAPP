@@ -27,22 +27,25 @@ export const generateFontSizes = () => {
 };
 
 export const staticFontStyles = {
-  bold: {
-    fontWeight: 'bold',
-  },
-  uppercase: {
-    textTransform: 'uppercase',
-  },
-  capitalize: {
-    textTransform: 'capitalize',
-  },
-  alignCenter: {
-    textAlign: 'center',
-  },
-  textLight: {
-    color: 'white',
-  },
-  textDarck: {
-    color: '#1E1E1E',
-  },
+	bold: {
+		fontWeight: 'bold',
+	},
+	uppercase: {
+		textTransform: 'uppercase',
+	},
+	capitalize: {
+		textTransform: 'capitalize',
+	},
+	alignCenter: {
+		textAlign: 'center',
+	},
+	textLight: {
+		color: 'white',
+	},
+	textError: {
+		color: 'red',
+	},
+	textDark: {
+		color: '#1E1E1E',
+	},
 } as const satisfies Record<string, TextStyle>;
