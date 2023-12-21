@@ -1,22 +1,30 @@
-import 'react-native-gesture-handler';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MMKV } from 'react-native-mmkv';
-import { ThemeProvider } from '@/theme';
-import ApplicationNavigator from './navigators/Application';
-import './translations';
+import "react-native-gesture-handler";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MMKV } from "react-native-mmkv";
+import { ThemeProvider } from "@/theme";
+import ApplicationNavigator from "@/navigators/Application";
+import "./translations";
+import { Provider } from "react-redux";
+import reduxStore from "@/store";
+import { initializeMMKVFlipper } from "react-native-mmkv-flipper-plugin";
 
 const queryClient = new QueryClient();
 
 export const storage = new MMKV();
-
+const store = reduxStore.getStore();
+if (__DEV__) {
+  initializeMMKVFlipper({ default: storage });
+}
 function App() {
-	return (
-		<QueryClientProvider client={queryClient}>
-			<ThemeProvider storage={storage}>
-				<ApplicationNavigator />
-			</ThemeProvider>
-		</QueryClientProvider>
-	);
+  return (
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider storage={storage}>
+          <ApplicationNavigator />
+        </ThemeProvider>
+      </QueryClientProvider>
+    </Provider>
+  );
 }
 
 export default App;

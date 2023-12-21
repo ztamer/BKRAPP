@@ -1,0 +1,158 @@
+import {
+  ApplicationContext,
+  LoaderService,
+  handleAppVersionBody,
+  LoggerService,
+} from "rise-frontend-core";
+import { APIS } from "@/config/endPoints";
+import { getI18n } from "react-i18next";
+import * as AppInfoService from "@/services/appInfo";
+import { Platform } from "react-native";
+import globalState from "@/store";
+import {
+  SecretQuestionModule,
+  CommonModule,
+  CustomModule,
+} from "rise-frontend-state-management";
+import { ErrorMsgTypes } from "@/enums/CustomToast";
+
+import _ from "lodash";
+import { showAlertAction } from "./localStore/alertStore/action";
+import ChallengeHandlersMapping from "./challengeHandler/challengeHandlersMapping";
+
+class GlobalApplicationContext extends ApplicationContext {
+  diableError(): any {
+    LoggerService.disableAll();
+  }
+
+  getApiConfig(): any {
+    return APIS;
+  }
+
+  handleDeviceInfo(response: any): void {
+    const request = {
+      endpoint: "DEVICE_INFO",
+      requestData: {
+        platform: Platform.OS,
+        osVersion: Platform.Version,
+        model: AppInfoService.getDeviceModel(),
+        modelVersion: AppInfoService.getDeviceModelNumber(),
+        deviceId: AppInfoService.getDeviceUUID(),
+        channel: "MOB",
+      },
+    };
+    globalState
+      .getStore()
+      .dispatch(CustomModule.actions.customApiCall(request));
+  }
+
+  getDeviceDataAsString(): any {
+    return AppInfoService.getDeviceUUID();
+  }
+
+  handleError(response: any): any {
+    LoggerService.log("response Error", response);
+    const data = {
+      type: ErrorMsgTypes.Error,
+      payload: response || { msg: " error network" },
+    };
+    globalState.getStore().dispatch(showAlertAction(data));
+  }
+
+  handleInfo(response: any): any {
+    const data = {
+      type: ErrorMsgTypes.Info,
+      payload: response || { msg: " error network" },
+    };
+    globalState.getStore().dispatch(showAlertAction(data));
+  }
+
+  secretQuestionEnroll(response: any) {
+    globalState
+      .getStore()
+      .dispatch(SecretQuestionModule.actions.ShowEnrollSqModalAction(response));
+  }
+
+  getChallengeHandlersMapping() {
+    return ChallengeHandlersMapping;
+  }
+
+  getLoaderService(): any {
+    return new LoaderService();
+  }
+
+  getChannel(): string {
+    return "MOB";
+  }
+
+  getAppVersion() {
+    return "rici8MgLqWbl";
+  }
+
+  getCurrentLanguage(): string {
+    return getI18n().language;
+  }
+
+  handleAppVersion(response: handleAppVersionBody) {
+    globalState
+      .getStore()
+      .dispatch(CommonModule.actions.commonShowAppVersionModalAction(response));
+  }
+
+  stripHtml(html: string): string {
+    if (html === null || html === "") {
+      return "";
+    }
+    html = html.toString();
+
+    return _.replace(html, new RegExp("(<([^>]+)>)", "gi"), "");
+  }
+
+  /**
+   * return Values returned from keyCloak
+   * @param currentUrl
+   */
+  getBodyLogin(currentUrl: string) {
+    const forgot = currentUrl.includes("forgot");
+    const log = () => console.log("=====>", currentUrl);
+    const code = this.getUrlParameter(currentUrl, "code");
+    const state = this.getUrlParameter(currentUrl, "state");
+    const redirectPath = this.getUrlParameter(currentUrl, "redirectPath");
+    const sessionState =
+      this.getUrlParameter(currentUrl, "session_state") || null;
+    const isDemo = this.getUrlParameter(currentUrl, "isDemo");
+    const requestId = this.getUrlParameter(currentUrl, "requestId");
+    return {
+      code,
+      state,
+      sessionState,
+      redirectPath,
+      forgot,
+      isDemo,
+      log,
+      requestId,
+    };
+  }
+
+  /**
+   * return Value of the name based on the redirect url fron keyCloak
+   * @param urlToCheck
+   * @param name
+   */
+  getUrlParameter(urlToCheck: any, name: any): string {
+    if (!urlToCheck) {
+      return "";
+    }
+
+    if (!name) {
+      return "";
+    }
+
+    name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+    const regex = new RegExp(`[\\?&]${name}=([^&#]*)`);
+    const results = regex.exec(urlToCheck);
+    return results === null ? "" : decodeURIComponent(results[1]);
+  }
+}
+
+export default new GlobalApplicationContext();

@@ -1,20 +1,25 @@
-import { OCRObject, AuthResponse } from '../../types/schemas/valify';
+import {
+  OCRObject,
+  OCRRequestSchema,
+  OCRResponseSchema,
+} from "@/types/schemas/valify";
+import { valifyInstance } from "@/services/instance";
 
 const fetchOCRScanData = async (requestData: OCRObject, token: string) => {
-	const bearerToken = `Bearer ${token}`;
-	const response = await fetch('https://www.valifystage.com/api/v1.4/ocr/', {
-		method: 'POST',
-		headers: {
-			'Content-Type': 'application/json',
-			Authorization: bearerToken,
-		},
-		body: JSON.stringify(requestData),
-	});
-	if (!response.ok) {
-		throw new Error(`HTTP error! Status: ${response.status}`);
-	}
-	const jsonResponse: AuthResponse = await response.json();
-	return jsonResponse;
+  const validatedRequestData = OCRRequestSchema.parse(requestData);
+  const bearerToken = `Bearer ${token}`;
+  const response = await valifyInstance.post("api/v1.4/ocr/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: bearerToken,
+    },
+    body: JSON.stringify(validatedRequestData),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+  return OCRResponseSchema.parse(await response.json());
 };
 
 export default fetchOCRScanData;
