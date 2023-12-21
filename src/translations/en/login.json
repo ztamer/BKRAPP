@@ -1,0 +1,55 @@
+{
+  "SignUPScreen": {
+    "SignUP_title": "Inscription",
+    "SignUP_Subtitle_Text": "La meilleure façon pour gérer votre compte courant,carte crédit, épargnes et comptes crédits.",
+    "SignUP_CodeClient_Input": "Costumer number",
+    "SignUP_CodeClient_Hint": "Please entre your code",
+    "SignUP_Pin_Input": "PIN",
+    "SignUP_Pin_Hint": "Please enter your code PIN",
+    "SignUP_CGU_Text": "I accept the terms and conditions",
+    "SignUP_Inscription_Button": "Inscription",
+    "SignUP_Cancel_Button": "Cancel",
+    "OK": "OK",
+    "DONE": "Done",
+    "FieldRequired": "Field required",
+    "Enter8Digits": "Enter 8 Digits",
+    "PasswordsMatch": "Passwords must match",
+    "USER_ADDED": "USER ADDED",
+    "WELCOME_TO_BANKERISE": "WELCOME TO BANKERISE"
+  },
+  "OnBoardingProcessScreen": {
+    "OnBoardingTitle": "On-Boarding",
+    "TitleOnBoarding": "Live the experience of online banking",
+    "Manual":"Manual",
+    "OCR":"OCR",
+    "Camera":"Camera",
+    "Gallery":"Gallery",
+    "Upload":"Upload",
+    "InfoMessage":"Please upload CIN first",
+    "Scanning":"Scanning",
+    "ErrorMsg":"You selected the wrong image, please try again",
+    "cameraRefusedAccess":"You didn't guarantee the access to camera, please try again",
+    "galleryRefusedAccess":"You didn't guarantee the access to gallery, please try again"
+
+  },
+  "ForgotPasswordScreen": {
+    "ForgotPassword": "Forgot Password",
+    "ForgotPin": "Pin",
+    "Forgot_CustomerNumber": "Customer Number",
+    "Forgot": "Forgot",
+    "Cancel": "Cancel",
+    "Reset": "Reset",
+    "NewPassword": "New Password",
+    "ConfirmPassword": "Confirm Password",
+    "Forgot_CustomerNumberSchema": "must be digits",
+    "Forgot_ConfirmPasswordSchema": "Password must match"
+  },
+  "LoginScreen": {
+    "Login_title": "Login",
+    "Login_UserName_Input": "Username",
+    "Login_Password_Input": "Password",
+    "Login_ForgetPassword_Text": "Forget Password?",
+    "Login_RememberMe_Text": "Remember me",
+    "EnterOTP": "Enter your OTP code"
+  }
+}

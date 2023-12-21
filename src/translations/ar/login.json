@@ -1,0 +1,56 @@
+{
+  "SignUPScreen": {
+    "SignUP_title": "تسجيل",
+    "SignUP_Subtitle_Text": "أفضل طريقة لإدارة حسابك الجاري وبطاقة الائتمان وحسابات التوفير والائتمان",
+    "SignUP_CodeClient_Input": "رقم العميل",
+    "SignUP_CodeClient_Hint": "الرجاء إدخال الرمز الخاص بك",
+    "SignUP_Pin_Input": "PIN",
+    "SignUP_Pin_Hint": "الرجاء إدخال رمز PIN الخاص بك",
+    "SignUP_CGU_Text": "أوافق على الشروط والأحكام",
+    "SignUP_Inscription_Button": "تسجيل",
+    "SignUP_Cancel_Button": "الإلغاء",
+    "OK": "موافق",
+    "DONE": "منجز",
+    "FieldRequired": "حقل مطلوب",
+    "Enter8Digits": "أدخل 8 أرقام",
+    "PasswordsMatch": "يجب أن تتطابق كلمات المرور",
+    "USER_ADDED": "تمت إضافة المستخدم",
+    "WELCOME_TO_BANKERISE": "مرحبا بكم في المصرف"
+  },
+  "OnBoardingProcessScreen": {
+    "OnBoardingTitle": "On-Boarding",
+    "TitleOnBoarding": "عش تجربة الخدمات المصرفية عبر الإنترنت",
+    "Manual":"يدوي",
+    "OCR":"OCR",
+    "Camera":"الة تصوير",
+    "Gallery":"صور",
+    "Upload":"تحميل",
+    "InfoMessage":"يرجى تحميل بطاقة الهوية الوطنية أولا",
+    "Scanning":"مسح",
+    "ErrorMsg":"لقد حددت صورة خاطئة ، يرجى المحاولة مرة أخرى",
+    "cameraRefusedAccess":"لم تضمن الوصول إلى الكاميرا ، يرجى المحاولة مرة أخرى",
+    "galleryRefusedAccess":"لم تضمن الوصول إلى المعرض ، يرجى المحاولة مرة أخرى"
+
+
+  },
+  "ForgotPasswordScreen": {
+    "ForgotPassword": "إسترجاع كلمات السر",
+    "ForgotPin": "Pin",
+    "Forgot_CustomerNumber": "رقم المستعمل",
+    "Forgot": "إسترجاع ",
+    "Cancel": "الإلغاء",
+    "Reset": "الإلغاء",
+    "NewPassword": "كلمة مرور جديدة",
+    "ConfirmPassword": "تأكيد كلمة المرور",
+    "Forgot_CustomerNumberSchema": "يجب أن يتكون من أرقام فقط",
+    "Forgot_ConfirmPasswordSchema": "يجب أن يكون متطابقا"
+  },
+  "LoginScreen": {
+    "Login_title": "تسجيل الدخول",
+    "Login_UserName_Input": "اسم المستخدم",
+    "Login_Password_Input": "كلمه السر",
+    "Login_ForgetPassword_Text": "نسيت كلمة المرور؟",
+    "Login_RememberMe_Text": "تذكرنى",
+    "EnterOTP": "أدخل رمز OTP الخاص بك"
+  }
+}
