@@ -3,6 +3,9 @@ export enum Pages {
   SCANNER_SCREEN = "ScannerScreen",
   STARTUP_SCREEN = "StartupScreen",
   TIPS_SCREEN = "TipsScreen",
+  REGISTRATION_SCREEN = "RegistrationScreen",
 }
-export enum Modals {}
+export enum Modals {
+  TERMS_AND_Conditions_MODAL= 'TermsAndConditions'
+}
 export enum Navigator {}

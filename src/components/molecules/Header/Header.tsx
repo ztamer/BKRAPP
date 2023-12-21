@@ -1,69 +1,48 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { BackIcon } from '@/theme/assets/svg';
+import { useTheme } from "@/theme";
+import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
+import { moderateScale } from '@/helpers/dim';
 
 const Header = () => {
+    const { images, layout, gutters } = useTheme();
     const navigation = useNavigation();
 
     const handleBackPress = () => {
-        // Implement your navigation logic for the back button
-        // For example, you can use navigation.goBack()
     };
 
     const handleLanguageUpdate = () => {
-        // Implement your logic for language update
-        // For example, you can toggle between languages
     };
 
     return (
-        <View style={styles.headerContainer}>
-            {/* Back button */}
-            <TouchableOpacity onPress={handleBackPress} style={styles.iconContainer}>
-                {/* Add your back button icon */}
-                <Image source={require('./path-to-back-icon.png')} style={styles.icon} />
+        <View style={[
+            layout.fullWidth,
+            layout.rowHCenter,
+            layout.justifyBetween,
+            gutters.paddingHorizontal_16,
+            gutters.paddingVertical_10]}>
+            <TouchableOpacity onPress={handleBackPress} style={gutters.padding_10}>
+                <BackIcon />
             </TouchableOpacity>
-
-            {/* Logo (centered) */}
-            <View style={styles.logoContainer}>
-                {/* Add your logo component or image */}
-                <Text style={styles.logoText}>Your Logo</Text>
-            </View>
-
-            {/* Language update icon */}
-            <TouchableOpacity onPress={handleLanguageUpdate} style={styles.iconContainer}>
-                {/* Add your language update icon */}
-                <Image source={require('./path-to-language-icon.png')} style={styles.icon} />
+            <ImageVariant
+                source={images.logo}
+                style={[
+                    layout.z1, layout.itemsCenter, styles.topImage]}
+            />
+            <TouchableOpacity onPress={handleLanguageUpdate} style={gutters.padding_10}>
+                <ImageVariant source={images.translate} width={moderateScale(15)} height={moderateScale(10)}/>
             </TouchableOpacity>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-    headerContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingVertical: 8,
-        backgroundColor: '#ffffff', // Change the background color as needed
-        borderBottomWidth: 1,
-        borderBottomColor: '#e0e0e0', // Change the border color as needed
-    },
-    iconContainer: {
-        padding: 8,
-    },
-    icon: {
-        width: 24,
-        height: 24,
+    topImage: {
+        height: moderateScale(53),
+        width: moderateScale(91),
         resizeMode: 'contain',
-    },
-    logoContainer: {
-        flex: 1,
-        alignItems: 'center',
-    },
-    logoText: {
-        fontSize: 18,
-        fontWeight: 'bold',
     },
 });
 

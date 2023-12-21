@@ -1,0 +1,1 @@
+export { default as BackIcon } from '@/theme/assets/svg/back_arrow.svg';
