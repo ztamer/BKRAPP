@@ -4,7 +4,7 @@ export type ApplicationStackParamList = {
   WelcomeScreen: undefined;
   ScannerScreen: undefined;
   StartupScreen: undefined;
-  Example: undefined;
+  TipsScreen: undefined;
 };
 
 export type ApplicationScreenProps =

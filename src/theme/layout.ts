@@ -1,4 +1,4 @@
-import { ViewStyle } from 'react-native';
+import { ViewStyle, TransformsStyle } from 'react-native';
 
 export default {
 	col: {
@@ -53,6 +53,25 @@ export default {
 	fullHeight: {
 		height: '100%',
 	},
+	/* Operation Layout */
+	mirror: {
+		transform: [{ scaleX: -1 }] as TransformsStyle,
+	},
+	rotate90: {
+		transform: [{ rotate: '90deg' }] as TransformsStyle,
+	},
+	rotate180: {
+		transform: [{ rotate: '180deg' }] as TransformsStyle,
+	},
+	rotate90Inverse: {
+		transform: [{ rotate: '-90deg' }] as TransformsStyle,
+	},
+	rotate45: {
+		transform: [{ rotate: '45deg' }] as TransformsStyle,
+	},
+	rotate45Inverse: {
+		transform: [{ rotate: '-45deg' }] as TransformsStyle,
+	},
 	/* Positions */
 	relative: {
 		position: 'relative',
@@ -78,4 +97,4 @@ export default {
 	z10: {
 		zIndex: 10,
 	},
-} as const satisfies Record<string, ViewStyle>;
+} as const;

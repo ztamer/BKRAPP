@@ -46,6 +46,17 @@ type PaddingGutters = {
 	};
 };
 
+type Gaps = 'RowGap' | 'ColGap' | 'Gap';
+type GapsKeys = `${Gaps}_${ArrayValue<typeof config.gutters>}`;
+
+type GapsGutters = {
+	[key in GapsKeys]: {
+		[K in Extract<RemoveAfterSeparator<key>, Gaps>]: ToNumber<
+			RemoveBeforeSeparator<key>
+		>;
+	};
+};
 export type Gutters = MarginGutters &
+	GapsGutters &
 	PaddingGutters &
 	typeof staticGutterStyles;

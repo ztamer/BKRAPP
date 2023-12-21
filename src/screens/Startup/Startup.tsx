@@ -10,7 +10,7 @@ import { SafeScreen } from '@/components/template';
 import type { ApplicationScreenProps } from '@/types/navigation';
 
 function Startup({ navigation }: ApplicationScreenProps) {
-	const { layout, gutters, fonts } = useTheme();
+	const { layout, gutters, fonts, common } = useTheme();
 	const { t } = useTranslation(['startup']);
 
 	const { isSuccess, isFetching, isError } = useQuery({
@@ -23,21 +23,20 @@ function Startup({ navigation }: ApplicationScreenProps) {
 	useEffect(() => {
 		navigation.reset({
 			index: 0,
-			routes: [{ name: 'Example' }],
+			routes: [{ name: 'Startup' }],
 		});
 	}, [isSuccess]);
 
 	return (
-		<SafeScreen>
 			<View
 				style={[
-					layout.flex_1,
 					layout.col,
 					layout.itemsCenter,
 					layout.justifyCenter,
+					common.backgroundWhite,
 				]}
 			>
-				<Brand />
+				<Brand mode={'repeat'} height={30} width={30}/>
 				{isFetching && (
 					<ActivityIndicator size="large" style={[gutters.marginVertical_24]} />
 				)}
@@ -47,7 +46,6 @@ function Startup({ navigation }: ApplicationScreenProps) {
 					</Text>
 				)}
 			</View>
-		</SafeScreen>
 	);
 }
 

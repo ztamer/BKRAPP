@@ -39,9 +39,9 @@ const styles = StyleSheet.create({
 const WelcomeScreen: React.FC = () => {
   const navigation = useNavigation<WelcomeScreenNavigationProp>();
 
-  const handleButtonPress = () => {
-    navigation.navigate("Scanner");
-  };
+	const handleButtonPress = () => {
+		navigation.navigate('TipsScreen');
+	};
 
   return (
     <SafeScreen>

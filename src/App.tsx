@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MMKV } from "react-native-mmkv";
 import { ThemeProvider } from "@/theme";
 import ApplicationNavigator from "@/navigators/Application";
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import "./translations";
 import { Provider } from "react-redux";
 import reduxStore from "@/store";
@@ -18,11 +19,13 @@ if (__DEV__) {
 function App() {
   return (
     <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider storage={storage}>
-          <ApplicationNavigator />
-        </ThemeProvider>
-      </QueryClientProvider>
+        <SafeAreaProvider>
+            <QueryClientProvider client={queryClient}>
+                <ThemeProvider storage={storage}>
+                    <ApplicationNavigator />
+                </ThemeProvider>
+            </QueryClientProvider>
+        </SafeAreaProvider>
     </Provider>
   );
 }

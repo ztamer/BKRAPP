@@ -13,7 +13,7 @@ import { VALIFY_BASE_URL, BUNDLE_KEY } from "../../config/valifyConfig";
 import { OCRObject, AuthResponse } from "../../types/schemas/valify";
 
 function IdentityScanner() {
-  const { gutters } = useTheme();
+  const { gutters, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
 
   useEffect(() => {

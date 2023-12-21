@@ -29,7 +29,8 @@ import type {
 	FulfilledThemeConfiguration,
 	Variant,
 } from '@/types/theme/config';
-
+import getImages from '@/theme/images';
+import getCommon from '@/theme/common';
 // Types
 
 type Context = Theme & {
@@ -100,11 +101,13 @@ function ThemeProvider({ children, storage }: Props) {
 			variant,
 			gutters: generateGutters(),
 			layout,
+			images: getImages(),
 			fonts,
+			common: getCommon(),
 			backgrounds,
 			borders,
-		} satisfies ComponentTheme;
-	}, [variant, layout, fonts, backgrounds, borders, fullConfig.colors]);
+		} as ComponentTheme;
+	}, [variant, layout, getImages, fonts, getCommon, backgrounds, borders, fullConfig.colors]);
 
 	const components = useMemo(() => {
 		return componentsGenerator(theme);

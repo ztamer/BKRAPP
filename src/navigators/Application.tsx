@@ -1,7 +1,7 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import { NavigationContainer } from "@react-navigation/native";
 
-import { Example, Startup, Scanner, WelcomeScreen } from "@/screens";
+import { Startup, Scanner, WelcomeScreen, TipsScreen } from "@/screens";
 import { useTheme } from "@/theme";
 
 import type { ApplicationStackParamList } from "@/types/navigation";
@@ -35,8 +35,8 @@ function ApplicationNavigator() {
       <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
         <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
         <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
-        <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
-        <Stack.Screen name="Example" component={Example} />
+        <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} /><Stack.Screen name="TipsScreen" component={TipsScreen} />
+        <Stack.Screen name="TipsScreen" component={TipsScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

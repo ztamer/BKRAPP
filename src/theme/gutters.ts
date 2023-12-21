@@ -48,6 +48,12 @@ export const generateGutters = (): Gutters => {
 			[`paddingHorizontal_${curr}`]: {
 				paddingHorizontal: curr,
 			},
+			[`rowGap${curr}`]: {
+				rowGap: curr,
+			},
+			[`colGap${curr}`]: {
+				columnGap: curr,
+			},
 		});
 	}, {} as Gutters);
 };

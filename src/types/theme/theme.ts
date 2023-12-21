@@ -7,17 +7,21 @@ import type { Gutters } from "./gutters";
 import type { Fonts } from "./fonts";
 import type { Backgrounds } from "./backgrounds";
 import type { Borders } from "./borders";
+import getImages from '@/theme/images';
+import getCommon from '@/theme/common';
 
 export type Theme = {
-  colors: Colors;
-  variant: Variant;
-  layout: typeof layout;
-  gutters: Gutters;
-  fonts: Fonts;
-  backgrounds: Backgrounds;
-  borders: Borders;
-  navigationTheme: NavigationTheme;
-  components: ReturnType<typeof componentGenerators>;
+	colors: Colors;
+	variant: Variant;
+	images: ReturnType<typeof getImages>;
+	layout: typeof layout;
+	gutters: Gutters;
+	fonts: Fonts;
+	common: ReturnType<typeof getCommon>;
+	backgrounds: Backgrounds;
+	borders: Borders;
+	navigationTheme: NavigationTheme;
+	components: ReturnType<typeof componentGenerators>;
 };
 
 export type ComponentTheme = Omit<Theme, "components" | "navigationTheme">;

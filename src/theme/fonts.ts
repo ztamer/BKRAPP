@@ -39,4 +39,10 @@ export const staticFontStyles = {
 	alignCenter: {
 		textAlign: 'center',
 	},
+	textLight: {
+		color: 'white',
+	},
+	textDarck: {
+		color: '#1E1E1E',
+	},
 } as const satisfies Record<string, TextStyle>;
