@@ -29,7 +29,7 @@ import type {
   FulfilledThemeConfiguration,
   Variant,
 } from '@/types/theme/config';
-import getImages from '@/theme/images'
+import images from '@/theme/images';
 import getCommon from '@/theme/common';
 // Types
 
@@ -101,7 +101,7 @@ function ThemeProvider({ children, storage }: Props) {
       variant,
       gutters: generateGutters(),
       layout,
-      images: getImages(),
+      images: images(),
       fonts,
       common: getCommon(),
       backgrounds,
@@ -110,7 +110,7 @@ function ThemeProvider({ children, storage }: Props) {
   }, [
     variant,
     layout,
-    getImages,
+    images,
     fonts,
     getCommon,
     backgrounds,
