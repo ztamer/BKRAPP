@@ -1,6 +1,4 @@
-import { ComponentTheme } from '@/types/theme/theme';
-
-const images = ({}: ComponentTheme) => {
+const images = () => {
   return {
     logo: require('./assets/images/logo.png'),
     welcome: {
