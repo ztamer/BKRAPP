@@ -29,7 +29,7 @@ import type {
   FulfilledThemeConfiguration,
   Variant,
 } from '@/types/theme/config';
-import getImages from '@/theme/images';
+import getImages from '@/theme/images'
 import getCommon from '@/theme/common';
 // Types
 
