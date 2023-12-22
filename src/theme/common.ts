@@ -5,112 +5,112 @@ import { Dim, moderateScale } from '@/helpers/dim';
 const common = () => {
   return {
     ...StyleSheet.create({
-        roundBorder: {
-            borderRadius: moderateScale(8),
+      roundBorder: {
+        borderRadius: moderateScale(8),
+      },
+      roundTopBorder: {
+        borderTopLeftRadius: 8,
+        borderTopRightRadius: 8,
+      },
+      shadowPrimary: {
+        shadowColor: '#700124',
+        shadowOffset: {
+          width: 0,
+          height: 3,
         },
-        roundTopBorder: {
-            borderTopLeftRadius: 8,
-            borderTopRightRadius: 8,
+        shadowOpacity: 0.2,
+        shadowRadius: 4.5,
+        elevation: 3,
+      },
+      shadowSecondary: {
+        shadowColor: 'rgba(0, 55, 135,0.4)',
+        shadowOffset: {
+          width: 0,
+          height: 2,
         },
-        shadowPrimary: {
-            shadowColor: '#700124',
-            shadowOffset: {
-                width: 0,
-                height: 3,
-            },
-            shadowOpacity: 0.2,
-            shadowRadius: 4.5,
-            elevation: 3,
-        },
-        shadowSecondary: {
-            shadowColor: 'rgba(0, 55, 135,0.4)',
-            shadowOffset: {
-                width: 0,
-                height: 2,
-            },
-            shadowOpacity: 1,
-            shadowRadius: 4,
-            elevation: 10,
-        },
-        backgroundWhite: {
-            backgroundColor: 'white',
-        },
-        border5: {
-            borderRadius: moderateScale(5),
-        },
-        border12: {
-            borderRadius: moderateScale(12),
-        },
-        border20: {
-            borderRadius: moderateScale(20),
-        },
-        halfOpacity: {
-            opacity: 0.5,
-        },
-        paginationItem: {
-            width: 50,
-        },
-        dotStyle: {
-            width: 2,
-            height: 5.5,
-            borderRadius: 11 / 2,
-        },
-        bulletStyle: {
-            width: 4,
-            height: 4,
-            borderRadius: 2,
-            marginTop: 8,
-            marginLeft: 8,
-        },
-        borderNone: {
-            borderWidth: 0,
-        },
-        borderOne: {
-            borderWidth: 1,
-        },
-        roundedInputContainer: {
-            borderRadius: Dim.getDimension(8),
-        },
-        roundedBox20: {
-            borderRadius: moderateScale(20),
-        },
-        roundTopBox20: {
-            borderTopLeftRadius: moderateScale(20),
-            borderTopRightRadius: moderateScale(20),
-        },
-        toggleContainer: {
-            width: 48,
-            height: 30,
-            borderRadius: 15,
-            padding: 2,
-        },
-        toggleCircle: {
-            width: 25,
-            height: 25,
-            borderRadius: 12.5,
-        },
-        iconWrapper: {
-            height: moderateScale(45),
-            width: moderateScale(45),
-        },
-        iconWrapperSmall: {
-            height: moderateScale(36),
-            width: moderateScale(36),
-        },
-        borderError: {
-            borderColor: 'red',
-        },
-        borderSecondary: {
-            borderColor: '#0D4261',
-        },
-        borderSecondaryReset: {
-            borderColor: rgba('#0D4261', 0.2),
-        },
-        textInputContainer: {
-            borderWidth: 1,
-            borderColor: rgba('#0D4261', 0.2),
-            minHeight: Dim.getDimension(38),
-        },
+        shadowOpacity: 1,
+        shadowRadius: 4,
+        elevation: 10,
+      },
+      backgroundWhite: {
+        backgroundColor: 'white',
+      },
+      border5: {
+        borderRadius: moderateScale(5),
+      },
+      border12: {
+        borderRadius: moderateScale(12),
+      },
+      border20: {
+        borderRadius: moderateScale(20),
+      },
+      halfOpacity: {
+        opacity: 0.5,
+      },
+      paginationItem: {
+        width: 50,
+      },
+      dotStyle: {
+        width: 2,
+        height: 5.5,
+        borderRadius: 11 / 2,
+      },
+      bulletStyle: {
+        width: 4,
+        height: 4,
+        borderRadius: 2,
+        marginTop: 8,
+        marginLeft: 8,
+      },
+      borderNone: {
+        borderWidth: 0,
+      },
+      borderOne: {
+        borderWidth: 1,
+      },
+      roundedInputContainer: {
+        borderRadius: Dim.getDimension(8),
+      },
+      roundedBox20: {
+        borderRadius: moderateScale(20),
+      },
+      roundTopBox20: {
+        borderTopLeftRadius: moderateScale(20),
+        borderTopRightRadius: moderateScale(20),
+      },
+      toggleContainer: {
+        width: 48,
+        height: 30,
+        borderRadius: 15,
+        padding: 2,
+      },
+      toggleCircle: {
+        width: 25,
+        height: 25,
+        borderRadius: 12.5,
+      },
+      iconWrapper: {
+        height: moderateScale(45),
+        width: moderateScale(45),
+      },
+      iconWrapperSmall: {
+        height: moderateScale(36),
+        width: moderateScale(36),
+      },
+      borderError: {
+        borderColor: 'red',
+      },
+      borderSecondary: {
+        borderColor: '#0D4261',
+      },
+      borderSecondaryReset: {
+        borderColor: rgba('#0D4261', 0.2),
+      },
+      textInputContainer: {
+        borderWidth: 1,
+        borderColor: rgba('#0D4261', 0.2),
+        minHeight: Dim.getDimension(38),
+      },
     }),
   };
 };

@@ -1,51 +1,88 @@
-import BuisnessProcessLayout from '@/components/template/BuisnessProcessLayout/BuisnessProcessLayout';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@/theme';
+import { BuisnessProcessWrapper } from '@/components/template';
+import TextInput from '@/components/atoms/InputText';
+import { EyeIcon } from '@/theme/assets/svg';
+import { Dim, moderateScale } from '@/helpers/dim';
+import CheckBox from '@/components/molecules/CheckBox';
+import BaseButton from '@/components/atoms/BaseButton/BaseButton';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { ApplicationStackParamList } from '@/types/navigation';
 
+type WelcomeScreenNavigationProp = StackNavigationProp<
+  ApplicationStackParamList,
+  'RegistrationScreen'
+>;
 const RegistrationScreen = () => {
-    return (
-        <BuisnessProcessLayout>
-            <Text style={styles.title}>Registration</Text>
-            <Text style={styles.description}>
-                Welcome to our app! Please fill in the registration form to get started.
+  const { fonts, layout, gutters } = useTheme();
+  const navigation = useNavigation<WelcomeScreenNavigationProp>();
+  const handleButtonPress = () => {
+    navigation.navigate('OTPScreen');
+  };
+  return (
+    <BuisnessProcessWrapper>
+      <View style={[layout.colVCenter, layout.fullWidth]}>
+        <Text style={[fonts.size_32, fonts.bold, fonts.dark]}>
+          Registration
+        </Text>
+        <Text style={fonts.dark}>
+          Let’s get started with your mobile number
+        </Text>
+        <View
+          style={[
+            layout.fullWidth,
+            gutters.rowGap_12,
+            gutters.marginVertical_12,
+          ]}>
+          <TextInput
+            height={Dim.getDimension(45)}
+            placeholder={'+20 Mobile Number'}
+            onChangeText={() => console.log('on change')}
+            value={''}
+          />
+          <TextInput
+            placeholder={'password'}
+            rightAccessory={() => (
+              <EyeIcon width={moderateScale(24)} height={moderateScale(24)} />
+            )}
+            height={Dim.getDimension(45)}
+            onChangeText={() => console.log('on change')}
+            value={''}
+          />
+        </View>
+        <View style={[layout.row]}>
+          <CheckBox
+            selected={true}
+            labelWidth={moderateScale(200)}
+            label={'I have read and accept the FAB'}
+            onPress={() => console.log('handleReadAll')}
+            showCheckBox
+          />
+          <TouchableOpacity onPress={() => console.log('open terms of use')}>
+            <Text style={[fonts.textUnderLine, fonts.textTermsOfUse]}>
+              Terms of use
             </Text>
-            <Text style={styles.info}>
-                Required fields include name, email, and password.
+          </TouchableOpacity>
+        </View>
+        <View style={[layout.row, gutters.colGap_10]}>
+          <Text style={fonts.textSecondary}> I have already </Text>
+          <TouchableOpacity onPress={() => console.log('open terms of use')}>
+            <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
+              An account
             </Text>
-            <Text style={styles.note}>
-                Note: Make sure to use a strong and secure password.
-            </Text>
-        </BuisnessProcessLayout>
-    );
+          </TouchableOpacity>
+        </View>
+      </View>
+      <BaseButton
+        onPress={handleButtonPress}
+        label={'Continue'}
+        style={[gutters.marginVertical_80]}
+        width={moderateScale(250)}
+        height={moderateScale(48)}
+      />
+    </BuisnessProcessWrapper>
+  );
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 16,
-    },
-    title: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        marginBottom: 16,
-    },
-    description: {
-        fontSize: 16,
-        textAlign: 'center',
-        marginBottom: 12,
-    },
-    info: {
-        fontSize: 14,
-        textAlign: 'center',
-        marginBottom: 8,
-    },
-    note: {
-        fontSize: 12,
-        color: 'gray',
-        textAlign: 'center',
-    },
-});
-
 export default RegistrationScreen;

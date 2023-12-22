@@ -1,6 +1,6 @@
 import React from 'react';
-import { moderateScale } from "@/helpers/dim";
-import { useTheme } from "@/theme";
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
 import {
   TouchableOpacity,
   Text,
@@ -17,11 +17,27 @@ interface BaseButtonProps {
   height?: number;
 }
 
-const BaseButton: React.FC<BaseButtonProps> = ({ label, onPress, height, width, style }) => {
-  const { gutters, layout, navigationTheme, images, common } = useTheme();
+const BaseButton: React.FC<BaseButtonProps> = ({
+  label,
+  onPress,
+  height,
+  width,
+  style,
+}) => {
+  const { common } = useTheme();
 
   return (
-     <TouchableOpacity style={[common.roundedBox20, styles.button, style, {width: width ?? moderateScale(201), height: height ?? moderateScale(60)}]} onPress={onPress}>
+    <TouchableOpacity
+      style={[
+        common.roundedBox20,
+        styles.button,
+        style,
+        {
+          width: width ?? moderateScale(201),
+          height: height ?? moderateScale(60),
+        },
+      ]}
+      onPress={onPress}>
       <Text style={styles.buttonText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -29,12 +45,12 @@ const BaseButton: React.FC<BaseButtonProps> = ({ label, onPress, height, width, 
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: "#00468C",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#00468C',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonText: {
-    color: "#fff",
+    color: '#fff',
     fontSize: 22,
   },
 });
