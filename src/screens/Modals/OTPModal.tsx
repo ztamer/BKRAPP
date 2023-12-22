@@ -30,15 +30,23 @@ const OTPModal = () => {
         style={layout.itemsCenter}
       />
       <View style={[layout.colVCenter, layout.fullWidth]}>
-        <Text style={[fonts.size_24, fonts.bold, fonts.dark, gutters.marginVertical_16]}>
+        <Text
+          style={[
+            fonts.size_24,
+            fonts.bold,
+            fonts.dark,
+            gutters.marginVertical_16,
+          ]}>
           Phone Verification
         </Text>
         <Text style={fonts.dark}>
           We Will send you a one time password on this
         </Text>
-        <Text style={[fonts.dark, fonts.bold]}>Mobile Number +216 12345667</Text>
+        <Text style={[fonts.dark, fonts.bold]}>
+          Mobile Number +216 12345667
+        </Text>
       </View>
-      <PinCodeInput />
+      <PinCodeInput pinCodeLength={4} />
       <BaseButton
         onPress={handleButtonPress}
         label={'Submit'}

@@ -1,26 +1,51 @@
-import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import {
+  Text,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
+import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
-import { EyeIcon } from '@/theme/assets/svg';
+import { EyeCloseIcon, EyeIcon } from '@/theme/assets/svg';
 import { Dim, moderateScale } from '@/helpers/dim';
 import CheckBox from '@/components/atoms/CheckBox';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
-import { TextInput } from '@/components/atoms';
+import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
-
+import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
-    Pages.REGISTRATION_SCREEN
+  Pages.REGISTRATION_SCREEN
 >;
 const RegistrationScreen = () => {
   const { fonts, layout, gutters } = useTheme();
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
+  const textInputRef = useRef<TextInput>(null);
+  const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
+  const [username, setUsername] = useState<string>(
+    __DEV__ ? '+216 97804300' : '',
+  );
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [passwordError, _setPasswordError] = useState('');
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
+  };
+  const handleAlreadyRegistred = () => {
+    navigation.navigate(Pages.LOGIN_SCREEN);
+  };
+  const handlePassword = (val: string) => {
+    setPassword(val);
+  };
+  const handleUsername = (val: string) => {
+    setUsername(val);
+  };
+  const togglePassword = () => {
+    setShowPassword(prevState => !prevState);
   };
   return (
     <BuisnessProcessWrapper>
@@ -37,20 +62,39 @@ const RegistrationScreen = () => {
             gutters.rowGap_12,
             gutters.marginVertical_12,
           ]}>
-          <TextInput
-            height={Dim.getDimension(45)}
-            placeholder={'+20 Mobile Number'}
-            onChangeText={() => console.log('on change')}
-            value={''}
+          <TextInputField
+            ref={textInputRef}
+            placeholder={'+20-- Mobile Number'}
+            onChangeText={handleUsername}
+            value={username}
           />
-          <TextInput
+          <TextInputField
+            ref={textInputRef}
+            onChangeText={handlePassword}
             placeholder={'password'}
+            value={password}
             rightAccessory={() => (
-              <EyeIcon width={moderateScale(24)} height={moderateScale(24)} />
+              <TouchableWithoutFeedback
+                hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
+                style={[layout.center, layout.itemsEnd, layout.z10]}
+                onPress={togglePassword}>
+                <View>
+                  {showPassword ? (
+                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+                      <EyeIcon fill={'#00468C'} />
+                    </Animated.View>
+                  ) : (
+                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+                      <EyeCloseIcon fill={'#00468C'} />
+                    </Animated.View>
+                  )}
+                </View>
+              </TouchableWithoutFeedback>
             )}
-            height={Dim.getDimension(45)}
-            onChangeText={() => console.log('on change')}
-            value={''}
+            textContentType={'password'}
+            isError={passwordError !== ''}
+            errorMessage={'random error msg'}
+            secureTextEntry={!showPassword}
           />
         </View>
         <View style={[layout.row]}>
@@ -69,7 +113,7 @@ const RegistrationScreen = () => {
         </View>
         <View style={[layout.row, gutters.colGap_10]}>
           <Text style={fonts.textSecondary}> I have already </Text>
-          <TouchableOpacity onPress={() => console.log('open terms of use')}>
+          <TouchableOpacity onPress={handleAlreadyRegistred}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
               An account
             </Text>

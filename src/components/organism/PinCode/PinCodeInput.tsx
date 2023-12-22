@@ -1,20 +1,21 @@
+import { arrayOfNumbers } from '@/helpers/utils';
 import { moderateScale } from '../../../helpers/dim';
 import { useTheme } from '../../../theme';
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  TouchableOpacity,
-} from 'react-native';
-
-const PinCodeInput = () => {
+import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+interface PinCodeInputProps {
+  pinCodeLength: number;
+  timeToReach?: number;
+}
+const PinCodeInput: React.FC<PinCodeInputProps> = ({
+  pinCodeLength,
+  timeToReach,
+}) => {
   const { common, gutters, layout, fonts } = useTheme();
 
   const [code, setCode] = useState('');
 
-  const [timer, setTimer] = useState(30);
+  const [timer, setTimer] = useState(timeToReach ?? 30);
   useEffect(() => {
     const intervalId = setInterval(() => {
       setTimer(prevTimer => (prevTimer > 0 ? prevTimer - 1 : 0));
@@ -22,7 +23,7 @@ const PinCodeInput = () => {
     return () => clearInterval(intervalId);
   }, []);
   const handleCodeChange = (value: string) => {
-    if (value.length <= 4) {
+    if (value.length <= pinCodeLength) {
       setCode(value);
     }
   };
@@ -36,12 +37,11 @@ const PinCodeInput = () => {
           layout.center,
           gutters.marginVertical_20,
         ]}>
-        {[1, 2, 3, 4].map(index => (
+        {arrayOfNumbers(pinCodeLength).map(index => (
           <View
             key={index}
             style={[
-              gutters.marginHorizontal_5,
-              gutters.marginVertical_12,
+              gutters.margin_5,
               common.borderOne,
               common.backgroundWhite,
               common.borderSecondary,
@@ -51,11 +51,11 @@ const PinCodeInput = () => {
               {
                 width: moderateScale(42),
                 height: moderateScale(42),
-                backgroundColor: index <= code.length ? '#00317D' : '#ecf0f1',
+                backgroundColor: index < code.length ? '#00317D' : '#ecf0f1',
                 borderColor: timer > 0 || code ? '#00468C' : 'red',
               },
             ]}>
-            <Text style={[fonts.light, fonts.size_18]}>{code[index - 1]}</Text>
+            <Text style={[fonts.light, fonts.size_18]}>{code[index]}</Text>
           </View>
         ))}
         <TextInput
@@ -64,18 +64,20 @@ const PinCodeInput = () => {
             layout.absolute,
             layout.z1,
             gutters.paddingHorizontal_5,
-              fonts.light,
+            fonts.light,
           ]}
           value={code}
           onChangeText={handleCodeChange}
           keyboardType="numeric"
-          maxLength={4}
+          maxLength={pinCodeLength}
         />
       </View>
-      <Text>00 : {timer !== 0 ? timer : '00'}</Text>
+      <Text style={gutters.marginVertical_5}>
+        00 : {timer !== 0 ? timer : '00'}
+      </Text>
       <View style={[layout.row, gutters.colGap_10, gutters.marginVertical_16]}>
         <Text>Don't have OTP ?</Text>
-        <TouchableOpacity onPress={() => setTimer(30)}>
+        <TouchableOpacity onPress={() => setTimer(timeToReach ?? 30)}>
           <Text style={fonts.bold}>Send OTP</Text>
         </TouchableOpacity>
       </View>

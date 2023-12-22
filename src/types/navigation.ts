@@ -7,6 +7,7 @@ export type ApplicationStackParamList = {
   [Pages.STARTUP_SCREEN]: undefined;
   [Modals.OTP_MODAL]: undefined;
   [Pages.TIPS_SCREEN]: undefined;
+  [Pages.LOGIN_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
 };
 

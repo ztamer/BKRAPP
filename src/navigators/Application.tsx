@@ -7,6 +7,7 @@ import {
   WelcomeScreen,
   TipsScreen,
   RegistrationScreen,
+  LoginScreen,
 } from '@/screens';
 import { OTPModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -45,6 +46,10 @@ function ApplicationNavigator() {
         <Stack.Screen
           name={Pages.REGISTRATION_SCREEN}
           component={RegistrationScreen}
+        />
+        <Stack.Screen
+          name={Pages.LOGIN_SCREEN}
+          component={LoginScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>
