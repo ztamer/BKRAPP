@@ -8,5 +8,6 @@ export enum Pages {
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
+  OTP_MODAL = "OTPModal"
 }
 export enum Navigator {}

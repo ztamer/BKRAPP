@@ -7,9 +7,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Dim } from '@/helpers/dim';
-import { TickIcon } from '@/theme/assets/svg';
-import { useTheme } from '@/theme';
+import { Dim } from '../../../helpers/dim';
+import { TickIcon } from '../../../theme/assets/svg';
+import { useTheme } from '../../../theme';
 
 type CheckBoxProps = {
   selected: boolean;

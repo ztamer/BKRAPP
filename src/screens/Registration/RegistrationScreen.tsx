@@ -2,24 +2,25 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
-import TextInput from '@/components/atoms/InputText';
 import { EyeIcon } from '@/theme/assets/svg';
 import { Dim, moderateScale } from '@/helpers/dim';
-import CheckBox from '@/components/molecules/CheckBox';
+import CheckBox from '@/components/atoms/CheckBox';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
+import { TextInput } from '@/components/atoms';
+import { Modals, Pages } from '@/enums/Pages';
 
-type WelcomeScreenNavigationProp = StackNavigationProp<
+type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
-  'RegistrationScreen'
+    Pages.REGISTRATION_SCREEN
 >;
 const RegistrationScreen = () => {
   const { fonts, layout, gutters } = useTheme();
-  const navigation = useNavigation<WelcomeScreenNavigationProp>();
+  const navigation = useNavigation<RegistrationScreenNavigationProp>();
   const handleButtonPress = () => {
-    navigation.navigate('OTPScreen');
+    navigation.navigate(Modals.OTP_MODAL);
   };
   return (
     <BuisnessProcessWrapper>

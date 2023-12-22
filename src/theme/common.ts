@@ -35,8 +35,14 @@ const common = () => {
       backgroundWhite: {
         backgroundColor: 'white',
       },
+      backgroundBlue: {
+        backgroundColor: '#00468C',
+      },
       border5: {
         borderRadius: moderateScale(5),
+      },
+      border10: {
+        borderRadius: moderateScale(10),
       },
       border12: {
         borderRadius: moderateScale(12),

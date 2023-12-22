@@ -1,18 +1,13 @@
 import React from 'react';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-import {
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-  StyleProp,
-  ViewStyle,
-} from 'react-native';
+import { TouchableOpacity, Text, StyleProp, ViewStyle, TextStyle } from 'react-native';
 
 interface BaseButtonProps {
   label: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
   width?: number;
   height?: number;
 }
@@ -23,14 +18,16 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   height,
   width,
   style,
+  labelStyle,
 }) => {
-  const { common } = useTheme();
+  const { common, fonts, layout } = useTheme();
 
   return (
     <TouchableOpacity
       style={[
-        common.roundedBox20,
-        styles.button,
+        common.border10,
+        common.backgroundBlue,
+        layout.center,
         style,
         {
           width: width ?? moderateScale(201),
@@ -38,21 +35,10 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         },
       ]}
       onPress={onPress}>
-      <Text style={styles.buttonText}>{label}</Text>
+      <Text style={[fonts.textLight, fonts.size_16, fonts.bold, labelStyle]}>
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: '#00468C',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 22,
-  },
-});
-
 export default BaseButton;

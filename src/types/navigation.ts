@@ -1,12 +1,13 @@
+import { Modals, Pages } from '@/enums/Pages';
 import type { StackScreenProps } from '@react-navigation/stack';
 
 export type ApplicationStackParamList = {
-  WelcomeScreen: undefined;
-  ScannerScreen: undefined;
-  StartupScreen: undefined;
-  TipsScreen: undefined;
-  OTPScreen: undefined;
-  RegistrationScreen: undefined;
+  [Pages.WELCOME_SCREEN]: undefined;
+  [Pages.SCANNER_SCREEN]: undefined;
+  [Pages.STARTUP_SCREEN]: undefined;
+  [Modals.OTP_MODAL]: undefined;
+  [Pages.TIPS_SCREEN]: undefined;
+  [Pages.REGISTRATION_SCREEN]: undefined;
 };
 
 export type ApplicationScreenProps =
