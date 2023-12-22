@@ -5,6 +5,7 @@ export type ApplicationStackParamList = {
   ScannerScreen: undefined;
   StartupScreen: undefined;
   TipsScreen: undefined;
+  OTPScreen: undefined;
   RegistrationScreen: undefined;
 };
 

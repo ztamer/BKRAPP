@@ -1,11 +1,12 @@
 export enum Pages {
-  WELCOME_SCREEN = "WelcomeScreen",
-  SCANNER_SCREEN = "ScannerScreen",
-  STARTUP_SCREEN = "StartupScreen",
-  TIPS_SCREEN = "TipsScreen",
-  REGISTRATION_SCREEN = "RegistrationScreen",
+  WELCOME_SCREEN = 'WelcomeScreen',
+  SCANNER_SCREEN = 'ScannerScreen',
+  STARTUP_SCREEN = 'StartupScreen',
+  TIPS_SCREEN = 'TipsScreen',
+  REGISTRATION_SCREEN = 'RegistrationScreen',
+  OTP_SCREEN = 'OTPScreen',
 }
 export enum Modals {
-  TERMS_AND_Conditions_MODAL= 'TermsAndConditions'
+  TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
 }
 export enum Navigator {}

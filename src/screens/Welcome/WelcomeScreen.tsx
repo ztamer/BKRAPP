@@ -1,12 +1,13 @@
-import React from "react";
-import { View, Text } from "react-native";
-import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
-import BaseButton from "@/components/atoms/BaseButton/BaseButton";
-import ImageVariant from "@/components/atoms/ImageVariant/ImageVariant";
-import { useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { ApplicationStackParamList } from "@/types/navigation";
+import React from 'react';
+import { View, Text } from 'react-native';
+import SafeScreen from '@/components/template/SafeScreen/SafeScreen';
+import BaseButton from '@/components/atoms/BaseButton/BaseButton';
+import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { ApplicationStackParamList } from '@/types/navigation';
 import useTheme from '@/theme/hooks/useTheme';
+
 type WelcomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   'WelcomeScreen'
@@ -22,23 +23,32 @@ const WelcomeScreen: React.FC = () => {
 
   return (
     <SafeScreen>
-      <View style={[
-        layout.flex_1,
-        layout.fullHeight,
-        layout.itemsCenter,
-        layout.justifyCenter]}>
+      <View
+        style={[
+          layout.flex_1,
+          layout.fullHeight,
+          layout.itemsCenter,
+          layout.justifyCenter,
+        ]}>
         <ImageVariant
           source={images.welcome.illustration}
           style={layout.itemsCenter}
         />
-        <Text style={[fonts.size_32, fonts.textDark]}>Welcome to
+        <Text style={[fonts.size_32, fonts.textDark]}>Welcome to</Text>
+        <Text style={[fonts.size_32, fonts.primary]}>
+          First Abu Dhabi Bank.
         </Text>
-        <Text style={[fonts.size_32, fonts.primary]}>First Abu Dhabi Bank.</Text>
         <Text style={fonts.gray200}>Your Best payment reschedule app.</Text>
       </View>
-      <BaseButton onPress={handleButtonPress} label="Get Started" style={[gutters.marginBottom_80]} width={201} height={60}/>
+      <BaseButton
+        onPress={handleButtonPress}
+        label={'Get Started'}
+        style={[gutters.marginBottom_80]}
+        width={201}
+        height={60}
+      />
     </SafeScreen>
   );
-}
+};
 
 export default WelcomeScreen;
