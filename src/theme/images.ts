@@ -1,3 +1,5 @@
+import { IllustrationName } from '@/enums/Illustration';
+
 const images = () => {
   return {
     logo: require('./assets/images/logo.png'),
@@ -19,6 +21,12 @@ const images = () => {
     tips: {
       tip_1: require('./assets/images/tips/card-pana.png'),
       tip_2: require('./assets/images/tips/Wallet-amico.png'),
+    },
+    illustration: {
+      [IllustrationName.OTP]: require('./assets/images/illustration/otp.png'),
+      [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
+      [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
+      [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),
     },
   };
 };

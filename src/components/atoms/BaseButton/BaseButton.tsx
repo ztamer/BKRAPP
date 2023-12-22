@@ -1,7 +1,13 @@
 import React from 'react';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-import { TouchableOpacity, Text, StyleProp, ViewStyle, TextStyle } from 'react-native';
+import {
+  TouchableOpacity,
+  Text,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
 
 interface BaseButtonProps {
   label: string;

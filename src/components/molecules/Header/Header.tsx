@@ -33,6 +33,7 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
       </TouchableOpacity>
       <ImageVariant
         source={images.logo}
+        resizeMode={'contain'}
         style={[layout.z1, layout.flex_1, layout.itemsCenter, styles.topImage]}
       />
       {showLanguageButton && (

@@ -7,9 +7,11 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Dim } from '../../../helpers/dim';
-import { TickIcon } from '../../../theme/assets/svg';
-import { useTheme } from '../../../theme';
+import Animated, { EntryExitTransition } from 'react-native-reanimated';
+import { Dim } from '@/helpers/dim';
+
+import { TickIcon } from '@/components/atoms/Icons';
+import { useTheme } from '@/theme';
 
 type CheckBoxProps = {
   selected: boolean;
@@ -50,11 +52,13 @@ const CheckBox = ({
     <TouchableOpacity onPress={handlePress} hitSlop={hitSlop}>
       <View style={[layout.row, layout.itemsStart, gutters.marginBottom_16]}>
         {showCheckBox && (
-          <View
+          <Animated.View
+            layout={EntryExitTransition}
             style={[
               common.borderSecondaryReset,
               styles.checkBoxBorder,
               layout.row,
+              layout.center,
               gutters.marginHorizontal_10,
             ]}>
             {selected && (
@@ -64,7 +68,7 @@ const CheckBox = ({
                 height={Dim.getDimension(14)}
               />
             )}
-          </View>
+          </Animated.View>
         )}
         <Text
           style={[fonts.bold, styles.label, fonts.textSecondary, labelStyle]}>

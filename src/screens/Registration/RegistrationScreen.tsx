@@ -5,7 +5,6 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
@@ -21,6 +20,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
+import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
+
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TermsAndPoliciesModal } from '../Modals';
 type RegistrationScreenNavigationProp = StackNavigationProp<
@@ -29,6 +30,8 @@ type RegistrationScreenNavigationProp = StackNavigationProp<
 >;
 const RegistrationScreen = () => {
   const { fonts, layout, gutters, common } = useTheme();
+
+  const [acceptTerms, setAcceptTerms] = useState<boolean>(false);
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
@@ -45,6 +48,26 @@ const RegistrationScreen = () => {
   };
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
+  };
+  const renderEye: AccessoryRenderFunction = () => (
+    <TouchableWithoutFeedback
+      hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
+      style={[layout.center, layout.itemsEnd, layout.z10]}
+      onPress={togglePassword}>
+      <View>
+        {showPassword ? (
+          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+            <EyeIcon fill={'#00468C'} />
+          </Animated.View>
+        ) : (
+          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+            <EyeCloseIcon fill={'#00468C'} />
+          </Animated.View>
+        )}
+      </View>
+    </TouchableWithoutFeedback>  );
+  const handleAcceptTerms = () => {
+    setAcceptTerms(prev => !prev);
   };
   const handleAlreadyRegistred = () => {
     navigation.navigate(Pages.LOGIN_SCREEN);
@@ -83,37 +106,17 @@ const RegistrationScreen = () => {
             ref={textInputRef}
             onChangeText={handlePassword}
             placeholder={'password'}
+            rightAccessory={renderEye}
+            height={Dim.getDimension(45)}
             value={password}
-            rightAccessory={() => (
-              <TouchableWithoutFeedback
-                hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
-                style={[layout.center, layout.itemsEnd, layout.z10]}
-                onPress={togglePassword}>
-                <View>
-                  {showPassword ? (
-                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-                      <EyeIcon fill={'#00468C'} />
-                    </Animated.View>
-                  ) : (
-                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-                      <EyeCloseIcon fill={'#00468C'} />
-                    </Animated.View>
-                  )}
-                </View>
-              </TouchableWithoutFeedback>
-            )}
-            textContentType={'password'}
-            isError={passwordError !== ''}
-            errorMessage={'random error msg'}
-            secureTextEntry={!showPassword}
           />
         </View>
         <View style={[layout.row]}>
           <CheckBox
-            selected={true}
+            selected={acceptTerms}
             labelWidth={moderateScale(200)}
             label={'I have read and accept the FAB'}
-            onPress={() => console.log('handleReadAll')}
+            onPress={handleAcceptTerms}
             showCheckBox
           />
           <TouchableOpacity

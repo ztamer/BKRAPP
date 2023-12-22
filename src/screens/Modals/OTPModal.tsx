@@ -1,34 +1,30 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { useTheme } from '../../theme';
-import { BuisnessProcessWrapper } from '../../components/template';
-import { moderateScale } from '../../helpers/dim';
-import BaseButton from '../../components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '../../types/navigation';
-import ImageVariant from '../../components/atoms/ImageVariant/ImageVariant';
 import { Pages } from '@/enums/Pages';
 import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
+import { moderateScale } from '@/helpers/dim';
+import { ApplicationStackParamList } from '@/types/navigation';
+import { useTheme } from '@/theme';
+import { BaseButton, Illustration } from '@/components/atoms';
+
+import { BuisnessProcessWrapper } from '@/components/template';
+import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   Pages.REGISTRATION_SCREEN
 >;
 const OTPModal = () => {
-  const { fonts, layout, gutters, images } = useTheme();
+  const { fonts, layout, gutters } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
   const handleButtonPress = () => {
     navigation.navigate(Pages.PASSCODE_SCREEN);
   };
   return (
     <BuisnessProcessWrapper>
-      <ImageVariant
-        source={images.otp.illustration}
-        height={moderateScale(249)}
-        width={moderateScale(349)}
-        style={layout.itemsCenter}
-      />
+      <Illustration name={IllustrationName.OTP} size={IllustrationSize.XL} />
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <Text
           style={[

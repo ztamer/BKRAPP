@@ -1,12 +1,20 @@
-import { arrayOfNumbers } from '@/helpers/utils';
-import { moderateScale } from '../../../helpers/dim';
-import { useTheme } from '../../../theme';
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ViewStyle,
+} from 'react-native';
+import { arrayOfNumbers } from '@/helpers/utils';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+
 interface PinCodeInputProps {
   pinCodeLength: number;
   timeToReach?: number;
 }
+
 const PinCodeInput: React.FC<PinCodeInputProps> = ({
   pinCodeLength,
   timeToReach,
@@ -27,7 +35,14 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
       setCode(value);
     }
   };
-
+  const getStyle = (index: number): ViewStyle => {
+    return {
+      width: moderateScale(42),
+      height: moderateScale(42),
+      backgroundColor: index <= code.length ? '#00317D' : '#ecf0f1',
+      borderColor: timer > 0 || code ? '#00468C' : 'red',
+    };
+  };
   return (
     <>
       <View
@@ -48,12 +63,7 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
               layout.z10,
               common.border20,
               layout.center,
-              {
-                width: moderateScale(42),
-                height: moderateScale(42),
-                backgroundColor: index < code.length ? '#00317D' : '#ecf0f1',
-                borderColor: timer > 0 || code ? '#00468C' : 'red',
-              },
+              getStyle(index),
             ]}>
             <Text style={[fonts.light, fonts.size_18]}>{code[index]}</Text>
           </View>
@@ -68,15 +78,16 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
           ]}
           value={code}
           onChangeText={handleCodeChange}
-          keyboardType="numeric"
+          keyboardType={'numeric'}
           maxLength={pinCodeLength}
         />
       </View>
       <Text style={gutters.marginVertical_5}>
         00 : {timer !== 0 ? timer : '00'}
       </Text>
-      <View style={[layout.row, gutters.colGap_10, gutters.marginVertical_16]}>
-        <Text>Don't have OTP ?</Text>
+      <View
+        style={[layout.row, gutters.columnGap_10, gutters.marginVertical_16]}>
+        <Text>{`Don't have OTP ?`}</Text>
         <TouchableOpacity onPress={() => setTimer(timeToReach ?? 30)}>
           <Text style={fonts.bold}>Send OTP</Text>
         </TouchableOpacity>

@@ -1,1 +1,1 @@
-export { default as BaseButton } from './BaseText';
+export { default as BaseText } from './BaseText';

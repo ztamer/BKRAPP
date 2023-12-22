@@ -6,11 +6,10 @@ export enum Pages {
   LOGIN_SCREEN = 'LoginScreen',
   REGISTRATION_SCREEN = 'RegistrationScreen',
   PASSCODE_SCREEN = 'PassCodeScreen',
-  OTP_SCREEN = 'OTPScreen',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
-  OTP_MODAL = "OTPModal"
+  OTP_MODAL = 'OTPModal',
 }
 export enum BottomSheets {
   TERMS_AND_Conditions = 'TERMS_AND_Conditions',
