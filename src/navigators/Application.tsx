@@ -8,6 +8,7 @@ import {
   TipsScreen,
   RegistrationScreen,
   LoginScreen,
+  PassCodeScreen,
 } from '@/screens';
 import { OTPModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -47,10 +48,8 @@ function ApplicationNavigator() {
           name={Pages.REGISTRATION_SCREEN}
           component={RegistrationScreen}
         />
-        <Stack.Screen
-          name={Pages.LOGIN_SCREEN}
-          component={LoginScreen}
-        />
+        <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
+        <Stack.Screen name={Pages.PASSCODE_SCREEN} component={PassCodeScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

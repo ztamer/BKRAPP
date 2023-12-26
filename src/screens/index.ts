@@ -1,3 +1,4 @@
+export { default as PassCodeScreen } from './PassCodeScreen';
 export { default as Startup } from './Startup/Startup';
 export { default as Scanner } from './Scanner/IdentityScanner';
 export { default as SplashScreen } from './SplashScreen/SplashScreen';

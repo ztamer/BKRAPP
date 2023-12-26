@@ -1,15 +1,21 @@
 import { SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
-import type { PropsWithChildren } from 'react';
+import type { ReactNode } from 'react';
 import Header from '@/components/molecules/Header/Header';
-
-function BuisnessProcessWrapper({ children }: PropsWithChildren) {
+interface BuisnessProcessWrapperProps {
+  children: ReactNode;
+  showLanguageButton?: boolean;
+}
+function BuisnessProcessWrapper({
+  children,
+  showLanguageButton,
+}: BuisnessProcessWrapperProps) {
   const { layout, common, gutters } = useTheme();
 
   return (
     <SafeAreaView
       style={[layout.flex_1, common.backgroundWhite, common.borderNone]}>
-      <Header />
+      <Header showLanguageButton={showLanguageButton} />
       <View
         style={[
           layout.itemsCenter,

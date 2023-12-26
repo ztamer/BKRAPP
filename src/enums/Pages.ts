@@ -5,6 +5,7 @@ export enum Pages {
   TIPS_SCREEN = 'TipsScreen',
   LOGIN_SCREEN = 'LoginScreen',
   REGISTRATION_SCREEN = 'RegistrationScreen',
+  PASSCODE_SCREEN = 'PassCodeScreen',
   OTP_SCREEN = 'OTPScreen',
 }
 export enum Modals {

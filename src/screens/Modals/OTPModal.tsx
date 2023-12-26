@@ -19,7 +19,7 @@ const OTPModal = () => {
   const { fonts, layout, gutters, images } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
   const handleButtonPress = () => {
-    navigation.navigate(Pages.SCANNER_SCREEN);
+    navigation.navigate(Pages.PASSCODE_SCREEN);
   };
   return (
     <BuisnessProcessWrapper>
@@ -43,7 +43,7 @@ const OTPModal = () => {
           We Will send you a one time password on this
         </Text>
         <Text style={[fonts.dark, fonts.bold]}>
-          Mobile Number +216 12345667
+          Mobile Number +20 10 1234 5678
         </Text>
       </View>
       <PinCodeInput pinCodeLength={4} />
@@ -51,8 +51,8 @@ const OTPModal = () => {
         onPress={handleButtonPress}
         label={'Submit'}
         style={[gutters.marginVertical_80]}
-        width={moderateScale(259)}
-        height={moderateScale(39)}
+        width={moderateScale(250)}
+        height={moderateScale(48)}
       />
     </BuisnessProcessWrapper>
   );

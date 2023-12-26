@@ -9,6 +9,7 @@ export type ApplicationStackParamList = {
   [Pages.TIPS_SCREEN]: undefined;
   [Pages.LOGIN_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
+  [Pages.PASSCODE_SCREEN]: undefined;
 };
 
 export type ApplicationScreenProps =

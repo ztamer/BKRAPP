@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
+import { StyleSheet, View, Platform, Text } from 'react-native';
 import authenticateUser from '@/services/valify/authentication';
 import fetchOCRScanData from '@/services/valify/fetchData';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
 import { ImageVariant } from '@/components/atoms';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
-
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
-import { SafeScreen } from '@/components/template';
+import {BuisnessProcessWrapper } from '@/components/template';
 import { VALIFY_BASE_URL, BUNDLE_KEY } from '@/config/valifyConfig';
 import { OCRObject, AuthResponse } from '@/types/schemas/valify';
+import { moderateScale } from '@/helpers/dim';
 
 function IdentityScanner() {
-  const { gutters } = useTheme();
+  const { gutters, layout, fonts, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
   const authenticateAndFetchOCRData = async () => {
     try {
@@ -123,32 +123,35 @@ function IdentityScanner() {
   };
 
   return (
-    <SafeScreen>
-      <View style={styles.container}>
-        <TouchableOpacity
-          testID={'change-theme-button'}
-          style={gutters.marginBottom_16}
-          onPress={onScanHandle}>
+    <BuisnessProcessWrapper showLanguageButton={false}>
+        <View style={[layout.colVCenter]}>
           <ImageVariant
-            source={require('../../theme/assets/images/scan/EG_ID_card.png')}
-            style={styles.idImage}
+            source={images.scan.scan_illustration}
+            style={gutters.marginVertical_16}
           />
-        </TouchableOpacity>
-      </View>
-    </SafeScreen>
+          <Text
+            style={[
+              fonts.size_24,
+              fonts.bold,
+              fonts.dark,
+              layout.center,
+              gutters.marginVertical_16,
+            ]}>
+            Scan your ID document
+          </Text>
+          <Text style={[fonts.alignCenter, fonts.dark]}>
+            You will use this code in case of reopen the app instead of OTP,
+            next times.
+          </Text>
+        </View>
+        <BaseButton
+          onPress={onScanHandle}
+          label={'Start Identification'}
+          style={[gutters.marginVertical_80]}
+          width={moderateScale(259)}
+          height={moderateScale(39)}
+        />
+    </BuisnessProcessWrapper>
   );
 }
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  idImage: {
-    width: 266,
-    height: 188,
-    top: 130,
-    borderRadius: 20,
-  },
-});
 export default IdentityScanner;

@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 type LoginScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -27,12 +27,12 @@ const LoginScreen = () => {
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
   const [username, setUsername] = useState<string>(
-    __DEV__ ? '+216 97804300' : '',
+    __DEV__ ? '+20 10 1234 5678' : '',
   );
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [passwordError, setPasswordError] = useState('');
   const handleButtonPress = () => {
-    //navigation.navigate(Modals.OTP_MODAL);
+    navigation.navigate(Modals.OTP_MODAL);
   };
   const handleSignUp = () => {
     navigation.navigate(Pages.REGISTRATION_SCREEN);

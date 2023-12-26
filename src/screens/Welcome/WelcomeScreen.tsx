@@ -48,9 +48,8 @@ const WelcomeScreen: React.FC = () => {
         onPress={handleButtonPress}
         label={'Get Started'}
         style={[gutters.marginBottom_80, common.roundedBox20]}
-        labelStyle={fonts.size_20}
-        width={moderateScale(201)}
-        height={moderateScale(59)}
+        width={moderateScale(250)}
+        height={moderateScale(48)}
       />
     </SafeScreen>
   );

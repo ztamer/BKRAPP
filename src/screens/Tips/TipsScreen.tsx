@@ -5,7 +5,7 @@ import Carousel, {
   ICarouselInstance,
   TCarouselProps,
 } from 'react-native-reanimated-carousel';
-import { Dim } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useSharedValue } from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
@@ -16,16 +16,17 @@ import { arrayOfNumbers } from '@/helpers/utils';
 import FastImage from 'react-native-fast-image';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
+import { ImageVariant } from '@/components/atoms';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
-  'TipsScreen'
+  Pages.TIPS_SCREEN
 >;
 const CARD_WIDTH = Dim.getHorizontalDimension(315);
 const CARD_HEIGHT = Dim.getDimension(439);
 const CARROUSEL_HEIGHT = Dim.getDimension(580);
 function TipsScreen() {
-  const { layout, gutters, common, fonts } = useTheme();
+  const { layout, gutters, common, fonts, images } = useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
   const handleButtonPress = () => {
     navigation.navigate(Pages.REGISTRATION_SCREEN);
@@ -35,16 +36,14 @@ function TipsScreen() {
   const TIPS_DATA = [
     {
       id: 1,
-      imagePath:
-        'https://fastly.picsum.photos/id/9/5000/3269.jpg?hmac=cZKbaLeduq7rNB8X-bigYO8bvPIWtT-mh8GRXtU3vPc',
+      imagePath: images.tips.tip_1,
       title: 'Explore without limits',
       description:
         'Dive into our vast collection of products transactions with others.',
     },
     {
       id: 2,
-      imagePath:
-        'https://fastly.picsum.photos/id/20/3670/2462.jpg?hmac=CmQ0ln-k5ZqkdtLvVO23LjVAEabZQx2wOaT4pyeG10I',
+      imagePath: images.tips.tip_2,
       title: 'Flexible payment plans',
       description:
         'Tailor your payments to fit your budget. \n' +
@@ -52,8 +51,7 @@ function TipsScreen() {
     },
     {
       id: 3,
-      imagePath:
-        'https://fastly.picsum.photos/id/24/4855/1803.jpg?hmac=ICVhP1pUXDLXaTkgwDJinSUS59UWalMxf4SOIWb9Ui4',
+      imagePath: images.tips.tip_1,
       title: 'Flexible payment plans',
       description:
         'Tailor your payments to fit your budget. \n' +
@@ -71,24 +69,20 @@ function TipsScreen() {
         ]}>
         {TIPS_DATA && TIPS_DATA[item] && (
           <>
-            <FastImage
-              source={{
-                uri: TIPS_DATA[item].imagePath,
-                priority: FastImage.priority.high,
-              }}
+            <ImageVariant
+              source={TIPS_DATA[item].imagePath}
               style={[
                 styles.image,
                 common.roundBorder,
                 gutters.marginTop_32,
                 common.backgroundWhite,
               ]}
-              resizeMode={'cover'}
             />
             <Text
               key={`tip-title-${item}`}
               style={[
                 fonts.bold,
-                fonts.size_32,
+                fonts.size_24,
                 fonts.textDark,
                 fonts.alignCenter,
               ]}>
@@ -96,7 +90,12 @@ function TipsScreen() {
             </Text>
             <Text
               key={`tip-text-${item}`}
-              style={[fonts.gray200, fonts.alignCenter, gutters.marginTop_24]}>
+              style={[
+                fonts.gray200,
+                fonts.alignCenter,
+                gutters.marginVertical_12,
+                { height: moderateScale(200) },
+              ]}>
               {TIPS_DATA[item].description}
             </Text>
           </>
@@ -152,6 +151,8 @@ function TipsScreen() {
         label={'Continue'}
         onPress={handleButtonPress}
         style={gutters.marginVertical_40}
+        width={moderateScale(250)}
+        height={moderateScale(48)}
       />
     </SafeScreen>
   );

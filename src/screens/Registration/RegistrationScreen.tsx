@@ -33,7 +33,7 @@ const RegistrationScreen = () => {
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
   const [username, setUsername] = useState<string>(
-    __DEV__ ? '+216 97804300' : '',
+    __DEV__ ? '+20 10 1234 5678' : '',
   );
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [passwordError, _setPasswordError] = useState('');
