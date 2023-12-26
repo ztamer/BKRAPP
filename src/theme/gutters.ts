@@ -51,7 +51,7 @@ export const generateGutters = (): Gutters => {
       [`rowGap_${curr}`]: {
         rowGap: curr,
       },
-      [`colGap_${curr}`]: {
+      [`columnGap_${curr}`]: {
         columnGap: curr,
       },
     });

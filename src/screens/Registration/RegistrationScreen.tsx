@@ -123,7 +123,7 @@ const RegistrationScreen = () => {
             </Text>
           </TouchableOpacity>
         </View>
-        <View style={[layout.row, gutters.colGap_10]}>
+        <View style={[layout.row, gutters.columnGap_10]}>
           <Text style={fonts.textSecondary}> I have already </Text>
           <TouchableOpacity onPress={handleAlreadyRegistred}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>

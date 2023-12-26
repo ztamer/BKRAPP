@@ -46,7 +46,7 @@ type PaddingGutters = {
   };
 };
 
-type Gaps = 'rowGap' | 'colGap' | 'gap';
+type Gaps = 'rowGap' | 'columnGap' | 'gap';
 type GapsKeys = `${Gaps}_${ArrayValue<typeof config.gutters>}`;
 
 type GapsGutters = {
