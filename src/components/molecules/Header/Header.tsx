@@ -32,8 +32,6 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
         <BackIcon />
       </TouchableOpacity>
       <ImageVariant
-        width={moderateScale(91)}
-        height={moderateScale(53)}
         source={images.logo}
         style={[layout.z1, layout.flex_1, layout.itemsCenter, styles.topImage]}
       />
@@ -54,6 +52,8 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
 
 const styles = StyleSheet.create({
   topImage: {
+    height: moderateScale(53),
+    width: moderateScale(91),
     resizeMode: 'contain',
   },
 });
