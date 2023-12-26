@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View, Platform, Text } from 'react-native';
+import { View, Platform, Text } from 'react-native';
 import authenticateUser from '@/services/valify/authentication';
 import fetchOCRScanData from '@/services/valify/fetchData';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -7,7 +7,7 @@ import { useTheme } from '@/theme';
 import { ImageVariant } from '@/components/atoms';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
-import {BuisnessProcessWrapper } from '@/components/template';
+import { BuisnessProcessWrapper } from '@/components/template';
 import { VALIFY_BASE_URL, BUNDLE_KEY } from '@/config/valifyConfig';
 import { OCRObject, AuthResponse } from '@/types/schemas/valify';
 import { moderateScale } from '@/helpers/dim';
@@ -124,33 +124,33 @@ function IdentityScanner() {
 
   return (
     <BuisnessProcessWrapper showLanguageButton={false}>
-        <View style={[layout.colVCenter]}>
-          <ImageVariant
-            source={images.scan.scan_illustration}
-            style={gutters.marginVertical_16}
-          />
-          <Text
-            style={[
-              fonts.size_24,
-              fonts.bold,
-              fonts.dark,
-              layout.center,
-              gutters.marginVertical_16,
-            ]}>
-            Scan your ID document
-          </Text>
-          <Text style={[fonts.alignCenter, fonts.dark]}>
-            You will use this code in case of reopen the app instead of OTP,
-            next times.
-          </Text>
-        </View>
-        <BaseButton
-          onPress={onScanHandle}
-          label={'Start Identification'}
-          style={[gutters.marginVertical_80]}
-          width={moderateScale(259)}
-          height={moderateScale(39)}
+      <View style={[layout.colVCenter]}>
+        <ImageVariant
+          source={images.scan.scan_illustration}
+          style={gutters.marginVertical_16}
         />
+        <Text
+          style={[
+            fonts.size_24,
+            fonts.bold,
+            fonts.dark,
+            layout.center,
+            gutters.marginVertical_16,
+          ]}>
+          Scan your ID document
+        </Text>
+        <Text style={[fonts.alignCenter, fonts.dark]}>
+          You will use this code in case of reopen the app instead of OTP, next
+          times.
+        </Text>
+      </View>
+      <BaseButton
+        onPress={onScanHandle}
+        label={'Start Identification'}
+        style={[gutters.marginVertical_80]}
+        width={moderateScale(259)}
+        height={moderateScale(39)}
+      />
     </BuisnessProcessWrapper>
   );
 }

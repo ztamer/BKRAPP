@@ -71,7 +71,7 @@ export function BaseText({
       case TextVariant.H3:
         return {
           fontFamily: FontFamilyType.primaryBold,
-          fontSize: fonts.size_20.fontSize,
+          fontSize: fonts.size_16.fontSize,
         };
       case TextVariant.XL:
         return {

@@ -24,22 +24,21 @@ import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput'
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TermsAndPoliciesModal } from '../Modals';
+
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   Pages.REGISTRATION_SCREEN
 >;
 const RegistrationScreen = () => {
-  const { fonts, layout, gutters, common } = useTheme();
+  const { fonts, layout, gutters } = useTheme();
 
   const [acceptTerms, setAcceptTerms] = useState<boolean>(false);
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
-  const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
   const [username, setUsername] = useState<string>(
     __DEV__ ? '+20 10 1234 5678' : '',
   );
-  const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [passwordError, _setPasswordError] = useState('');
+  const [hidePassword, setHidePassword] = useState<boolean>(true);
   const termsAndPoliciesModalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {
     if (termsAndPoliciesModalRef.current) {
@@ -55,7 +54,7 @@ const RegistrationScreen = () => {
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={togglePassword}>
       <View>
-        {showPassword ? (
+        {!hidePassword ? (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
             <EyeIcon fill={'#00468C'} />
           </Animated.View>
@@ -65,7 +64,8 @@ const RegistrationScreen = () => {
           </Animated.View>
         )}
       </View>
-    </TouchableWithoutFeedback>  );
+    </TouchableWithoutFeedback>
+  );
   const handleAcceptTerms = () => {
     setAcceptTerms(prev => !prev);
   };
@@ -79,7 +79,7 @@ const RegistrationScreen = () => {
     setUsername(val);
   };
   const togglePassword = () => {
-    setShowPassword(prevState => !prevState);
+    setHidePassword(prevState => !prevState);
   };
   return (
     <BuisnessProcessWrapper>
@@ -97,18 +97,16 @@ const RegistrationScreen = () => {
             gutters.marginVertical_12,
           ]}>
           <TextInputField
-            ref={textInputRef}
             placeholder={'+20-- Mobile Number'}
             onChangeText={handleUsername}
             value={username}
           />
           <TextInputField
-            ref={textInputRef}
             onChangeText={handlePassword}
             placeholder={'password'}
             rightAccessory={renderEye}
-            height={Dim.getDimension(45)}
             value={password}
+            secureTextEntry={hidePassword}
           />
         </View>
         <View style={[layout.row]}>
@@ -145,8 +143,8 @@ const RegistrationScreen = () => {
       <BottomSheetContainer
         name={Modals.TERMS_AND_Conditions_MODAL}
         ref={termsAndPoliciesModalRef}
-        handleComponent={() => <View />}
-        enableDismissOnClose={true}
+        handleComponent={() => null}
+        enableDismissOnClose
         onDismiss={closeBottomSheet}
         snapPoints={['95%']}>
         <TermsAndPoliciesModal close={closeBottomSheet} />

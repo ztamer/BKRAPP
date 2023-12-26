@@ -1,7 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
-import ModalHeader from '@/components/molecules/Header/ModalHeader';
+import { ModalHeader } from '@/components/molecules';
+
 type CombinedHeaderLayoutProp = {
   actionText: string;
   headerTextStyle?: any;
@@ -14,13 +15,14 @@ const CombinedHeaderLayout = ({
   isLoading,
   handleClose,
   children,
+  headerTextStyle,
 }: CombinedHeaderLayoutProp) => {
   const { layout, fonts } = useTheme();
 
   return (
     <View style={[layout.flex_1]}>
       <ModalHeader
-        whiteBackground={true}
+        whiteBackground
         customTitle={
           <Text
             style={[
@@ -28,6 +30,7 @@ const CombinedHeaderLayout = ({
               fonts.size_20,
               fonts.bold,
               fonts.textSecondary,
+              headerTextStyle,
               isLoading ? layout.hide : null,
             ]}>
             {actionText}

@@ -68,6 +68,12 @@ export default {
   flex_1: {
     flex: 1,
   },
+  halfWidth: {
+    width: '50%',
+  },
+  halfHeight: {
+    height: '50%',
+  },
   fullWidth: {
     width: '100%',
   },
@@ -129,6 +135,9 @@ export default {
   },
   selfCenter: {
     alignSelf: 'center',
+  },
+  selfStart: {
+    alignSelf: 'flex-start',
   },
   selfEnd: {
     alignSelf: 'flex-end',

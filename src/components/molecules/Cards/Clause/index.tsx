@@ -1,6 +1,7 @@
 import { useTheme } from '@/theme';
 import React from 'react';
 import { View, Text } from 'react-native';
+
 interface ClauseProps {
   index?: number;
   title: string;

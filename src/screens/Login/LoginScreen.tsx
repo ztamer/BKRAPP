@@ -17,6 +17,8 @@ import { ApplicationStackParamList } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
+import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
+
 type LoginScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   Pages.LOGIN_SCREEN
@@ -29,10 +31,11 @@ const LoginScreen = () => {
   const [username, setUsername] = useState<string>(
     __DEV__ ? '+20 10 1234 5678' : '',
   );
-  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [hidePassword, setHidePassword] = useState<boolean>(true);
   const [passwordError, setPasswordError] = useState('');
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
+    setPasswordError('');
   };
   const handleSignUp = () => {
     navigation.navigate(Pages.REGISTRATION_SCREEN);
@@ -44,8 +47,26 @@ const LoginScreen = () => {
     setUsername(val);
   };
   const togglePassword = () => {
-    setShowPassword(prevState => !prevState);
+    setHidePassword(prevState => !prevState);
   };
+  const renderEye: AccessoryRenderFunction = () => (
+    <TouchableWithoutFeedback
+      hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
+      style={[layout.center, layout.itemsEnd, layout.z10]}
+      onPress={togglePassword}>
+      <View>
+        {!hidePassword ? (
+          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+            <EyeIcon fill={'#00468C'} />
+          </Animated.View>
+        ) : (
+          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
+            <EyeCloseIcon fill={'#00468C'} />
+          </Animated.View>
+        )}
+      </View>
+    </TouchableWithoutFeedback>
+  );
   return (
     <BuisnessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
@@ -70,28 +91,11 @@ const LoginScreen = () => {
             onChangeText={handlePassword}
             placeholder={'password'}
             value={password}
-            rightAccessory={() => (
-              <TouchableWithoutFeedback
-                hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
-                style={[layout.center, layout.itemsEnd, layout.z10]}
-                onPress={togglePassword}>
-                <View>
-                  {showPassword ? (
-                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-                      <EyeIcon fill={'#00468C'} />
-                    </Animated.View>
-                  ) : (
-                    <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-                      <EyeCloseIcon fill={'#00468C'} />
-                    </Animated.View>
-                  )}
-                </View>
-              </TouchableWithoutFeedback>
-            )}
+            rightAccessory={renderEye}
             textContentType={'password'}
             isError={passwordError !== ''}
             errorMessage={'random error msg'}
-            secureTextEntry={!showPassword}
+            secureTextEntry={hidePassword}
           />
         </View>
         <View style={[layout.colCenter, gutters.rowGap_12]}>

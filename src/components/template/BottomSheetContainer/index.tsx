@@ -101,7 +101,7 @@ const BottomSheetContainer = React.forwardRef<
   const childrenWithProps = React.Children.map(props.children, child => {
     if (React.isValidElement(child)) {
       return React.cloneElement(child, {
-        handleContentLayout: handleContentLayout,
+        handleContentLayout,
       });
     }
     return child;

@@ -1,15 +1,13 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { useTheme } from '../../theme';
-import { BuisnessProcessWrapper } from '../../components/template';
-import { moderateScale } from '../../helpers/dim';
-import BaseButton from '../../components/atoms/BaseButton/BaseButton';
+import { moderateScale } from '@/helpers/dim';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '../../types/navigation';
-import ImageVariant from '../../components/atoms/ImageVariant/ImageVariant';
+import { ApplicationStackParamList } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
-import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
+import { ImageVariant, BaseButton } from '@/components/atoms';
+import { BuisnessProcessWrapper } from '@/components/template';
+import { useTheme } from '@/theme';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,

@@ -6,6 +6,7 @@ import { BottomSheetView, useBottomSheetModal } from '@gorhom/bottom-sheet';
 import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import Clause from '@/components/molecules/Cards/Clause';
+
 const clauses = [
   {
     title: 'Clause',
@@ -23,7 +24,7 @@ const clauses = [
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra condimentum eget purus in. Consectetur eget id morbi amet amet, in. Ipsum viverra pretium tellus neque. Ullamcorper suspendisse aenean leo pharetra in sit semper et. Amet quam placerat sem.',
   },
 ];
-const TermsAndPoliciesModal = ({ close }: { close: () => void }) => {
+const TermsAndPoliciesModal = () => {
   const { layout, gutters, common, images } = useTheme();
   const { dismissAll } = useBottomSheetModal();
 
@@ -46,7 +47,11 @@ const TermsAndPoliciesModal = ({ close }: { close: () => void }) => {
           ]}
           resizeMode={'contain'}
         />
-        <ScrollView style={[gutters.paddingVertical_16, { maxHeight: 410 }]}>
+        <ScrollView
+          style={[
+            gutters.paddingVertical_16,
+            { maxHeight: moderateScale(410) },
+          ]}>
           <View style={gutters.rowGap_10}>
             {clauses.map((clause, index) => (
               <Clause

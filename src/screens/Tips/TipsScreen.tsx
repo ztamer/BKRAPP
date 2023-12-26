@@ -13,7 +13,6 @@ import { useNavigation } from '@react-navigation/native';
 import useTheme from '@/theme/hooks/useTheme';
 import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { arrayOfNumbers } from '@/helpers/utils';
-import FastImage from 'react-native-fast-image';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ImageVariant } from '@/components/atoms';

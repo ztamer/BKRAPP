@@ -1,27 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   ViewStyle,
+  InteractionManager,
+  Pressable,
+  StyleSheet,
 } from 'react-native';
-import { arrayOfNumbers } from '@/helpers/utils';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 
 interface PinCodeInputProps {
   pinCodeLength: number;
   timeToReach?: number;
+  onFulfill?: (code: string) => void;
 }
 
 const PinCodeInput: React.FC<PinCodeInputProps> = ({
   pinCodeLength,
   timeToReach,
+  onFulfill,
 }) => {
   const { common, gutters, layout, fonts } = useTheme();
-
+  const ref = useRef<TextInput>(null);
   const [code, setCode] = useState('');
+  const [containerIsFocused, setContainerIsFocused] = useState(false);
+  const codeDigitsArray = new Array(pinCodeLength).fill(0);
 
   const [timer, setTimer] = useState(timeToReach ?? 30);
   useEffect(() => {
@@ -31,17 +37,62 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
     return () => clearInterval(intervalId);
   }, []);
   const handleCodeChange = (value: string) => {
-    if (value.length <= pinCodeLength) {
-      setCode(value);
+    // Remove any non-digit characters from the input
+    const cleanedValue = value.replace(/[^0-9]/g, '');
+
+    setCode(cleanedValue);
+
+    if (cleanedValue.length === pinCodeLength) {
+      onFulfill && onFulfill(cleanedValue);
     }
   };
-  const getStyle = (index: number): ViewStyle => {
+  const handleOnBlur = () => {
+    setContainerIsFocused(false);
+  };
+  const handleOnPress = () => {
+    setContainerIsFocused(true);
+    ref?.current?.focus();
+  };
+
+  useEffect(() => {
+    void InteractionManager.runAfterInteractions(() => {
+      setContainerIsFocused(true);
+      ref?.current?.focus();
+    });
+  }, []);
+  const getStyle = (isFocused: boolean): ViewStyle => {
     return {
       width: moderateScale(42),
       height: moderateScale(42),
-      backgroundColor: index <= code.length ? '#00317D' : '#ecf0f1',
+      backgroundColor: isFocused ? '#00317D' : '#ecf0f1',
       borderColor: timer > 0 || code ? '#00468C' : 'red',
     };
+  };
+  const toDigitInput = (_value: number, idx: number) => {
+    const emptyInputChar = ' ';
+    const digit = code?.[idx] || emptyInputChar;
+
+    const isCurrentDigit = idx === code?.length;
+    const isLastDigit = idx === pinCodeLength - 1;
+    const isCodeFull = code?.length === pinCodeLength;
+
+    const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);
+
+    return (
+      <View
+        key={idx}
+        style={[
+          common.borderOne,
+          common.backgroundWhite,
+          common.borderSecondary,
+          layout.z10,
+          common.border20,
+          layout.center,
+          getStyle(isFocused && containerIsFocused),
+        ]}>
+        <Text style={[fonts.light, fonts.size_18]}>{digit}</Text>
+      </View>
+    );
   };
   return (
     <>
@@ -52,33 +103,21 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
           layout.center,
           gutters.marginVertical_20,
         ]}>
-        {arrayOfNumbers(pinCodeLength).map(index => (
-          <View
-            key={index}
-            style={[
-              gutters.margin_5,
-              common.borderOne,
-              common.backgroundWhite,
-              common.borderSecondary,
-              layout.z10,
-              common.border20,
-              layout.center,
-              getStyle(index),
-            ]}>
-            <Text style={[fonts.light, fonts.size_18]}>{code[index]}</Text>
-          </View>
-        ))}
+        <Pressable
+          style={[layout.row, layout.justifyAround, gutters.columnGap_10]}
+          onPress={handleOnPress}>
+          {codeDigitsArray.map(toDigitInput)}
+        </Pressable>
         <TextInput
-          style={[
-            layout.fullWidth,
-            layout.absolute,
-            layout.z1,
-            gutters.paddingHorizontal_5,
-            fonts.light,
-          ]}
+          style={[styles.hiddenCodeInput]}
+          ref={ref}
           value={code}
+          autoFocus
           onChangeText={handleCodeChange}
-          keyboardType={'numeric'}
+          onEndEditing={handleOnBlur}
+          keyboardType={'number-pad'}
+          returnKeyType={'done'}
+          textContentType={'oneTimeCode'}
           maxLength={pinCodeLength}
         />
       </View>
@@ -96,3 +135,12 @@ const PinCodeInput: React.FC<PinCodeInputProps> = ({
   );
 };
 export default PinCodeInput;
+
+const styles = StyleSheet.create({
+  hiddenCodeInput: {
+    position: 'absolute',
+    height: 0,
+    width: 0,
+    opacity: 0,
+  },
+});
