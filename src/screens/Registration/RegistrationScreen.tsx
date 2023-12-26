@@ -7,9 +7,13 @@ import {
 } from 'react-native';
 import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper } from '@/components/template';
+import {
+  BottomSheetContainer,
+  BuisnessProcessWrapper,
+} from '@/components/template';
 import { EyeCloseIcon, EyeIcon } from '@/theme/assets/svg';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import CheckBox from '@/components/atoms/CheckBox';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
@@ -18,12 +22,13 @@ import { ApplicationStackParamList } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
+import { TermsAndPoliciesModal } from '../Modals';
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   Pages.REGISTRATION_SCREEN
 >;
 const RegistrationScreen = () => {
-  const { fonts, layout, gutters } = useTheme();
+  const { fonts, layout, gutters, common } = useTheme();
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
@@ -32,6 +37,12 @@ const RegistrationScreen = () => {
   );
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [passwordError, _setPasswordError] = useState('');
+  const termsAndPoliciesModalRef = useRef<BottomSheetModal>(null);
+  const closeBottomSheet = () => {
+    if (termsAndPoliciesModalRef.current) {
+      termsAndPoliciesModalRef.current.close();
+    }
+  };
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
   };
@@ -105,7 +116,8 @@ const RegistrationScreen = () => {
             onPress={() => console.log('handleReadAll')}
             showCheckBox
           />
-          <TouchableOpacity onPress={() => console.log('open terms of use')}>
+          <TouchableOpacity
+            onPress={() => termsAndPoliciesModalRef?.current?.present()}>
             <Text style={[fonts.textUnderLine, fonts.textTermsOfUse]}>
               Terms of use
             </Text>
@@ -127,6 +139,15 @@ const RegistrationScreen = () => {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
+      <BottomSheetContainer
+        name={Modals.TERMS_AND_Conditions_MODAL}
+        ref={termsAndPoliciesModalRef}
+        handleComponent={() => <View />}
+        enableDismissOnClose={true}
+        onDismiss={closeBottomSheet}
+        snapPoints={['95%']}>
+        <TermsAndPoliciesModal close={closeBottomSheet} />
+      </BottomSheetContainer>
     </BuisnessProcessWrapper>
   );
 };

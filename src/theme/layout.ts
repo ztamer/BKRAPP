@@ -100,6 +100,12 @@ export default {
   absolute: {
     position: 'absolute',
   },
+  crop: {
+    overflow: 'hidden',
+  },
+  hide: {
+    display: 'none',
+  },
   top0: {
     top: 0,
   },

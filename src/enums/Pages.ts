@@ -11,4 +11,7 @@ export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
   OTP_MODAL = "OTPModal"
 }
+export enum BottomSheets {
+  TERMS_AND_Conditions = 'TERMS_AND_Conditions',
+}
 export enum Navigator {}

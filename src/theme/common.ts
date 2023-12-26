@@ -38,6 +38,9 @@ const common = () => {
       backgroundBlue: {
         backgroundColor: '#00468C',
       },
+      backgroundTertiaryReset10: {
+        backgroundColor: rgba('#00468C', 0.1),
+      },
       border5: {
         borderRadius: moderateScale(5),
       },
