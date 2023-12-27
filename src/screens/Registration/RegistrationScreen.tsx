@@ -147,7 +147,7 @@ const RegistrationScreen = () => {
         enableDismissOnClose
         onDismiss={closeBottomSheet}
         snapPoints={['95%']}>
-        <TermsAndPoliciesModal close={closeBottomSheet} />
+        <TermsAndPoliciesModal />
       </BottomSheetContainer>
     </BuisnessProcessWrapper>
   );

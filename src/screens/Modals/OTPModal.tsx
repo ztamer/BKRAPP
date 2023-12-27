@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { Modals, Pages } from '@/enums/Pages';
+import { Modals } from '@/enums/Pages';
 import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
@@ -24,7 +24,7 @@ const OTPModal = () => {
   const { fonts, layout, common, gutters, images } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
   const handleButtonPress = () => {
-    navigation.navigate(Pages.PASSCODE_SCREEN);
+    navigation.navigate(Modals.PIN_CODE_MODAL);
   };
   const modalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {

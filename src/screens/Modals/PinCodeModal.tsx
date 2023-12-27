@@ -53,7 +53,7 @@ const PinCodeModal = () => {
           style={[layout.colCenter, common.roundTopBox20, layout.flex_1]}>
           <View style={layout.colVCenter}>
             <ImageVariant
-              source={images.otp.illustration}
+              source={images.otp.passcode_illustration}
               height={moderateScale(249)}
               width={moderateScale(349)}
               style={layout.itemsCenter}

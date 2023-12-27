@@ -2,13 +2,12 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 
 import {
-  Startup,
-  Scanner,
-  WelcomeScreen,
-  TipsScreen,
-  RegistrationScreen,
   LoginScreen,
-  PassCodeScreen,
+  RegistrationScreen,
+  Scanner,
+  Startup,
+  TipsScreen,
+  WelcomeScreen,
 } from '@/screens';
 import { useTheme } from '@/theme';
 
@@ -16,7 +15,7 @@ import type { ApplicationStackParamList } from '@/types/navigation';
 import { navigationRef } from '@/navigators/utils';
 import { useRef } from 'react';
 import { Modals, Pages } from '@/enums/Pages';
-import { OTPModal } from '@/screens/Modals';
+import { OTPModal, PinCodeModal } from '@/screens/Modals';
 
 const Stack = createStackNavigator<ApplicationStackParamList>();
 
@@ -48,7 +47,7 @@ function ApplicationNavigator() {
           component={RegistrationScreen}
         />
         <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
-        <Stack.Screen name={Pages.PASSCODE_SCREEN} component={PassCodeScreen} />
+        <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
         <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
           <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
         </Stack.Group>
