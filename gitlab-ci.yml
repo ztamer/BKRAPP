@@ -65,7 +65,7 @@ unit_test:
   script:
     - yarn sanity
   needs:
-    - job: prepare_dependencies
+    - job: prepare_dependencies:mobile
       artifacts: true
   rules:
     - exists:
