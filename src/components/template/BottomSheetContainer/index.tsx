@@ -5,27 +5,20 @@ import {
   BottomSheetModal,
   BottomSheetModalProvider,
   useBottomSheet,
-  useBottomSheetDynamicSnapPoints,
   useBottomSheetModal,
 } from '@gorhom/bottom-sheet';
 
 import Animated, {
-  Extrapolate,
+  Extrapolation,
   interpolate,
   useAnimatedStyle,
 } from 'react-native-reanimated';
-import {
-  StyleProp,
-  TouchableOpacity,
-  ViewProps,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, TouchableOpacity, ViewStyle } from 'react-native';
 import { BottomSheetModalProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetModal/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
 
 interface BottomSheetContainerParams extends BottomSheetModalProps {
-  handleContentLayout?: ViewProps['onLayout'];
   name: string;
   children: React.ReactNode;
   snapPoints: (string | number)[];
@@ -60,7 +53,7 @@ export const CustomBackdrop = ({
       animatedIndex.value,
       [-1, -0.5, 0],
       [0, 0.25, 0.5],
-      Extrapolate.CLAMP,
+      Extrapolation.CLAMP,
     ),
   }));
 
@@ -91,13 +84,6 @@ const BottomSheetContainer = React.forwardRef<
   // variables
   const snapPoints = useMemo(() => props.snapPoints, [props.snapPoints]);
 
-  const {
-    animatedHandleHeight,
-    animatedSnapPoints,
-    animatedContentHeight,
-    handleContentLayout,
-  } = useBottomSheetDynamicSnapPoints(snapPoints);
-
   // callbacks
   const handleSheetChanges = useCallback(
     (index: number) => {
@@ -105,15 +91,6 @@ const BottomSheetContainer = React.forwardRef<
     },
     [props],
   );
-
-  const childrenWithProps = React.Children.map(props.children, child => {
-    if (React.isValidElement(child)) {
-      return React.cloneElement(child, {
-        handleContentLayout,
-      });
-    }
-    return child;
-  });
 
   // renders
 
@@ -125,18 +102,15 @@ const BottomSheetContainer = React.forwardRef<
         enablePanDownToClose={!props.disablePanDownToClose}
         index={props.index}
         name={props.name}
-        snapPoints={
-          props.enableAnimatedSnaps ? animatedSnapPoints.value : snapPoints
-        }
+        snapPoints={snapPoints}
         onAnimate={props.onAnimate}
-        handleHeight={
-          props.enableAnimatedSnaps ? animatedHandleHeight : props.handleHeight
-        }
+        handleHeight={props.handleHeight}
         handleIndicatorStyle={props.indicatorStyle}
         keyboardBehavior={'interactive'}
         keyboardBlurBehavior={'restore'}
         android_keyboardInputMode={'adjustResize'}
         topInset={top}
+        enableDynamicSizing={props.enableAnimatedSnaps}
         backgroundStyle={common.backgroundWhite}
         backdropComponent={
           (!props.disableDrop &&
@@ -148,11 +122,8 @@ const BottomSheetContainer = React.forwardRef<
         handleComponent={props.handleComponent}
         enableDismissOnClose={props.enableDismissOnClose}
         enableContentPanningGesture={props.enableContentPanningGesture ?? true}
-        onDismiss={props.onDismiss}
-        {...(props.enableAnimatedSnaps && {
-          contentHeight: animatedContentHeight,
-        })}>
-        {props.enableAnimatedSnaps ? childrenWithProps : props.children}
+        onDismiss={props.onDismiss}>
+        {props.children}
       </BottomSheetModal>
     </BottomSheetModalProvider>
   );

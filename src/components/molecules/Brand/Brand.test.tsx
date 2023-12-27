@@ -1,26 +1,12 @@
 import { ViewStyle } from 'react-native';
-import { render, screen } from '@testing-library/react-native';
-import { MMKV } from 'react-native-mmkv';
+import { screen } from '@testing-library/react-native';
 
-import { ThemeProvider } from '@/theme';
-
+import { customRender } from '@/helpers/test-utils';
 import Brand from './Brand';
 
 describe('Brand component should render correctly', () => {
-  let storage: MMKV;
-
-  beforeAll(() => {
-    storage = new MMKV();
-  });
-
   test('with default props if not precises (height: 200, width: 200, resizeMode: "contain")', () => {
-    const component = (
-      <ThemeProvider storage={storage}>
-        <Brand />
-      </ThemeProvider>
-    );
-
-    render(component);
+    customRender(<Brand />);
 
     const wrapper = screen.getByTestId('brand-img-wrapper');
     const img = screen.getByTestId('brand-img');
@@ -32,13 +18,7 @@ describe('Brand component should render correctly', () => {
   });
 
   test('with passed props', () => {
-    const component = (
-      <ThemeProvider storage={storage}>
-        <Brand height={100} width={100} mode={'cover'} />
-      </ThemeProvider>
-    );
-
-    render(component);
+    customRender(<Brand height={100} width={100} mode={'cover'} />);
 
     const wrapper = screen.getByTestId('brand-img-wrapper');
     const img = screen.getByTestId('brand-img');

@@ -62,7 +62,7 @@ export const Task: FunctionComponent<TaskProps> = ({
     }
   };
   const defaultTask = (form: { [key: string]: string | undefined }) => {
-    setTaskForm(JSON.parse(form?.formMetaData || null));
+    setTaskForm(JSON.parse(form?.formMetaData ?? ''));
     if (form && form?.formData && typeof form?.formData === 'string') {
       setSubmission({ data: JSON.parse(form?.formData) } || {});
     } else {

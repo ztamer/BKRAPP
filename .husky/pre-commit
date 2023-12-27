@@ -1,4 +1,9 @@
 #!/usr/bin/env sh
+# Source Husky script
 . "$(dirname -- "$0")/_/husky.sh"
 
+# Run Pretty-Quick to format staged files
+yarn pretty-quick --staged
+
+# Run lint-staged sequentially on staged files using yarn
 yarn lint-staged --concurrent false

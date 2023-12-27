@@ -1,12 +1,20 @@
 module.exports = {
   preset: 'react-native',
-  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],
+  testEnvironment: 'node',
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'node'],
   setupFilesAfterEnv: [
     './node_modules/react-native-gesture-handler/jestSetup.js',
     '<rootDir>/jest.setup.js',
   ],
   transformIgnorePatterns: [
     'node_modules/(?!(jest-)?react-native|@react-native|@react-native-community|@react-navigation|ky)',
+  ],
+  testPathIgnorePatterns: [
+    '\\.snap$',
+    '\\.mock$',
+    '<rootDir>/e2e/',
+    '<rootDir>/node_modules/',
+    '<rootDir>/.history/',
   ],
   collectCoverageFrom: [
     '<rootDir>/src/Components/**/*.jsx',
@@ -16,4 +24,8 @@ module.exports = {
   ],
   coverageReporters: ['html', 'text', 'text-summary', 'cobertura'],
   testMatch: ['**/*.test.ts?(x)', '**/*.test.js?(x)'],
+  extensionsToTreatAsEsm: ['.ts', '.tsx'],
+  moduleNameMapper: {
+    uuid: require.resolve('uuid'),
+  },
 };

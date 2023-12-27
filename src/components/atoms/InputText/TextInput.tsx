@@ -115,6 +115,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           ]}>
           {props.leftAccessory && props.leftAccessory(20)}
           <CustomTextInput
+            {...props}
             ref={ref}
             style={[
               fonts.textDark,
@@ -149,7 +150,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             textAlign={isRTL ? 'right' : 'left'}
             multiline={props.multiline}
             textAlignVertical={props.multiline ? 'top' : 'center'}
-            {...props}
             {...(props.multiline && { numberOfLines: 5 })}
           />
 

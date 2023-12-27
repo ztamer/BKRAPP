@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Check if .pre-push file exists
+if [ -f .pre-push ]; then
+  # Run yarn sanity if .pre-push exists
+  yarn sanity
+fi
+exit 0

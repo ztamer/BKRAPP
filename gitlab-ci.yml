@@ -1,0 +1,278 @@
+variables:
+  # ios runner variables: DO NOT MODIFY
+  USER_HOME: '/Users/support'
+  CI_KEYCHAIN_NAME: 'ci.keychain'
+  CI_KEYCHAIN_PATH: '$USER_HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db'
+  # ios project variables
+  APP_IDENTIFIER: 'com.Bankerise-Mobile.proxym'
+  SCHEME: 'Bankerise_Mobile'
+  PROJECT: 'Bankerise_Mobile.xcodeproj'
+  WORKSPACE: 'Bankerise_Mobile.xcworkspace'
+  INFO_PLIST_PATH: 'Bankerise_Mobile/Info.plist'
+  CONFIGURATION: 'Release'
+  CODE_SIGNING_IDENTITY: 'Apple Distribution'
+  EXPORT_METHOD: 'ad-hoc'
+  EXPORT_METHOD_ALIAS: 'adhoc'
+  IPA_FILE_NAME: 'symptoms-checker'
+  #firebase variables
+  FIREBASE_ANDROID_APP_ID: '1:777804210734:android:68546a8c036635b0cbb5bf'
+  FIREBASE_HUAWEI_APP_ID: '1:1020114086958:android:42739de9ee2264578283bf'
+  FIREBASE_IOS_APP_ID: '1:777804210734:ios:ffba1e4e93a0d63ccbb5bf'
+  FIREBASE_INTERNAL_TESTERS_GROUP: 'symptoms-checker-developers'
+
+stages:
+  - prepare_dependencies
+  - unit_test
+  #  - code_review
+  - build
+  - deliver
+
+#.npm_config_template: &npm_config
+#  before_script:
+#    - npm config set 'always-auth' 'true'
+#    - npm config set "//172.16.100.57:8081/repository/npm-private/:_authToken" "${CI_NPM_TOKEN}"
+#    - npm config set "//172.16.100.57:8081/repository/npm-group/:_authToken" "${CI_NPM_TOKEN}"
+#    - npm config set "//registry.npmjs.org/:_authToken"="df1ee688-2c1a-440b-aa62-d2435caefcf0"
+#    - yarn config set workspaces-experimental true
+
+.prepare_dependencies_template: &build_dependencies
+  stage: prepare_dependencies
+  image: gitlab-registry.proxym-group.net/docker/node:18.15.0
+  script:
+    - yarn install
+  tags:
+    - docker
+  only:
+    - develop
+    - master
+
+prepare_dependencies:mobile:
+  <<: *build_dependencies
+  artifacts:
+    expire_in: 4 hours
+    paths:
+      - ./
+
+unit_test:
+  stage: unit_test
+  image: gitlab-registry.proxym-group.net/docker/node:18.15.0
+  tags:
+    - docker
+  artifacts:
+    expire_in: 4 hours
+    paths:
+      - ./coverage
+  script:
+    - yarn sanity
+  needs:
+    - job: prepare_dependencies
+      artifacts: true
+  rules:
+    - exists:
+        - .merge_request
+  allow_failure: true
+
+#code_review:
+#  stage: code_review
+#  image: gitlab-registry.proxym-group.net/docker/node:16.15.1
+#  variables:
+#    SONAR_ANALYSIS_MODE: publish
+#  script:
+#    - sonar-scanner
+#      -Dsonar.host.url="$SONAR_URL"
+#      -Dsonar.login="$SONAR_TOKEN"
+#      -Dsonar.projectKey="${SONAR_PROJECT_KEY}"
+#      -Dsonar.projectName="${SONAR_PROJECT_NAME}"
+#      -Dsonar.projectVersion="$CI_COMMIT_REF_NAME"
+#      -Dsonar.qualitygate.wait=true
+#      -Dsonar.analysis.projectId="$CI_PROJECT_ID"
+#      -Dsonar.exclusions="**/*.js,ios/**, android/**, src/mock/**"
+#      -Dsonar.branch.name="$CI_COMMIT_BRANCH"
+#      -Dsonar.javascript.lcov.reportPaths="coverage/lcov.info"
+#      -Dsonar.typescript.lcov.reportPaths="coverage/lcov.info"
+#  tags:
+#    - docker
+#  needs:
+#    - job: unit_test
+#      artifacts: true
+#  only:
+#    - /^feature\/.+$/
+#    - /^release\/.+$/
+#    - /^hotfix\/.+$/
+#    - develop
+#    - master
+#  allow_failure: true
+
+.build_android_template: &build_android
+  stage: build
+  image: gitlab-registry.proxym-group.net/docker/android:33.0.0-gradle8.0.1
+  script:
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean assembleRelease
+  tags:
+    - docker
+  only:
+    - develop
+    - master
+
+build:android:
+  <<: *build_android
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  artifacts:
+    when: always
+    expose_as: 'Android'
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+    expire_in: '3600'
+
+# build:huawei:
+#   <<: *build_android
+#   before_script:
+#     - echo "Preparing project for huawei build"
+#     - cd ./huawei && chmod +x prepare.sh && sh prepare.sh
+#   artifacts:
+#     when: on_success
+#     expose_as: 'Huawei'
+#     paths:
+#       - android/app/build/outputs/apk/release/app-release.apk
+#     expire_in: '3600'
+
+.build-ios: &ios-build
+  stage: build
+  tags:
+    - ios_legacy_xcode_14_2
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+  script:
+    - chmod -R 777 ./ios
+    - bundle update --bundler
+    - bundle install
+    - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD
+      $HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db
+    - |
+      bundle exec fastlane ios prepare_signature \
+        project:"$PROJECT" \
+        configuration:"$CONFIGURATION" \
+        keychain_name:"$CI_KEYCHAIN_NAME" \
+        keychain_password:"$CI_KEYCHAIN_PASSWORD" \
+        app_identifier:"$APP_IDENTIFIER" \
+        export_method:"$EXPORT_METHOD" \
+        git_branch:"TASMU" \
+        export_method_alias:"$EXPORT_METHOD_ALIAS" \
+        code_signing_identity:"$CODE_SIGNING_IDENTITY" \
+        type:"$EXPORT_METHOD_ALIAS"
+    - timestamp=$(date +%Y%m%d%H%M)
+    - |
+      bundle exec fastlane run increment_build_number \
+        build_number:$timestamp \
+        xcodeproj:"$PROJECT"
+    - |
+      cd ./ios && \
+      export SRCROOT=./ && \
+      bundle exec fastlane run cocoapods try_repo_update_on_error:true && \
+      cd ..
+    # Prevent React Native packager from running each time a build is executed in Xcode
+    - export RCT_NO_LAUNCH_PACKAGER=1
+    - |
+      bundle exec fastlane ios build \
+        project:"$PROJECT" \
+        workspace:"$WORKSPACE" \
+        scheme:"$SCHEME" \
+        configuration:"$CONFIGURATION" \
+        app_identifier:"$APP_IDENTIFIER" \
+        export_method:"$EXPORT_METHOD" \
+        export_method_alias:"$EXPORT_METHOD_ALIAS" \
+        output_name:"$IPA_FILE_NAME.ipa" \
+        type:"$EXPORT_METHOD_ALIAS" \
+        keychain_name:"$CI_KEYCHAIN_NAME" \
+        keychain_password:"$CI_KEYCHAIN_PASSWORD" \
+        git_branch:"TASMU"
+  artifacts:
+    when: on_success
+    paths:
+      - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
+
+ios_build_dev:
+  <<: *ios-build
+  variables:
+    #    FIREBASE_TESTERS: define tester group
+    #    IOS variables :
+    PROJECT: './ios/SymptomsChecker.xcodeproj'
+    CONFIGURATION: 'Release'
+    # this var wil be one for each flavor dev or whatever the env
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    CODE_SIGNING_IDENTITY: 'Apple Distribution'
+    WORKSPACE: './ios/fabMisr.xcworkspace'
+    SCHEME: 'FabMisr'
+    # this variable is used to disable flipper in release mode
+    NO_FLIPPER: 1
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    #- echo "changing versionName from the gitlab Tag "
+    # creating an env variable hundling the new versionName
+    #- export newVersionName=$(echo -e $CI_COMMIT_TAG | grep -Eo  '[[:digit:]]{1,2}.[[:digit:]]{1,2}.[[:digit:]]{1,2}')
+    # updating the info.plist for stg
+    #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/SymptomsChecker copy-Info.plist"
+    #- echo $newVersionName
+  only:
+    - develop
+    - master
+
+.deliver_android: &deliver_android
+  stage: deliver
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "Delivering android app"
+  tags:
+    - docker
+  image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
+  only:
+    - develop
+    - master
+
+deliver_android:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      packages/apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+      --app $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+  when: manual
+# deliver_huawei:firebase:
+#   <<: *deliver_android
+#   needs:
+#     - job: build:huawei
+#       artifacts: true
+#   script:
+#     - firebase appdistribution:distribute android/app/build/outputs/apk/release/app-release.apk --app $FIREBASE_HUAWEI_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+#
+.deliver_ios: &deliver_ios
+  stage: deliver
+  script:
+    - echo "Delivering ios app"
+  tags:
+    - docker
+  image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
+
+deliver_ios:firebase:
+  <<: *deliver_ios
+  needs:
+    - job: ios_build_dev
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
+      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+  only:
+    - develop
+    - master
+  when: manual
