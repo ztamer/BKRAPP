@@ -16,6 +16,8 @@ import { arrayOfNumbers } from '@/helpers/utils';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ImageVariant } from '@/components/atoms';
+import { useTranslation } from 'react-i18next';
+import i18next from 'i18next/index';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -27,6 +29,7 @@ const CARROUSEL_HEIGHT = Dim.getDimension(580);
 function TipsScreen() {
   const { layout, gutters, common, fonts, images } = useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
+  const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
     navigation.navigate(Pages.REGISTRATION_SCREEN);
   };
@@ -36,6 +39,9 @@ function TipsScreen() {
     {
       id: 1,
       imagePath: images.tips.tip_1,
+      titleAR: 'استكشاف بلا حدود',
+      descriptionAR:
+        'انغمس في مجموعتنا الواسعة من معاملات المنتجات مع الآخرين.',
       title: 'Explore without limits',
       description:
         'Dive into our vast collection of products transactions with others.',
@@ -43,18 +49,22 @@ function TipsScreen() {
     {
       id: 2,
       imagePath: images.tips.tip_2,
+      titleAR: 'خطط سداد مرنة',
+      descriptionAR:
+        'قم بتخصيص مدفوعاتك لتناسب ميزانيتك. سواء كان ذلك أسبوعيًا، أو نصف أسبوعي، أو شهريًا - فأنت المسيطر.',
       title: 'Flexible payment plans',
       description:
-        'Tailor your payments to fit your budget. \n' +
-        "Whether it's weekly, bi-weekly, or monthly – you're in control.",
+        "Tailor your payments to fit your budget. Whether it's weekly, bi-weekly, or monthly – you're in control.",
     },
     {
       id: 3,
-      imagePath: images.tips.tip_1,
-      title: 'Flexible payment plans',
+      imagePath: images.tips.tip_3,
+      titleAR: 'التحقق السريع',
+      descriptionAR:
+        'احصل على التحقق بسرعة مع بنك أبوظبي الأول. ابدأ الدراسة عاجلاً، لا داعي للانتظار',
+      title: 'Fast Verification',
       description:
-        'Tailor your payments to fit your budget. \n' +
-        "Whether it's weekly, bi-weekly, or monthly – you're in control.",
+        'Get verified fast with FAB. Start studying sooner, no waiting around',
     },
   ];
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
@@ -85,7 +95,9 @@ function TipsScreen() {
                 fonts.textDark,
                 fonts.alignCenter,
               ]}>
-              {TIPS_DATA[item].title}
+              {i18next.language === 'ar'
+                ? TIPS_DATA[item].titleAR
+                : TIPS_DATA[item].title}
             </Text>
             <Text
               key={`tip-text-${item}`}
@@ -95,7 +107,9 @@ function TipsScreen() {
                 gutters.marginVertical_12,
                 { height: moderateScale(200) },
               ]}>
-              {TIPS_DATA[item].description}
+              {i18next.language === 'ar'
+                ? TIPS_DATA[item].descriptionAR
+                : TIPS_DATA[item].description}
             </Text>
           </>
         )}
@@ -147,7 +161,7 @@ function TipsScreen() {
         )}
       </>
       <BaseButton
-        label={'Continue'}
+        label={t('Continue')}
         onPress={handleButtonPress}
         style={gutters.marginVertical_40}
         width={moderateScale(250)}

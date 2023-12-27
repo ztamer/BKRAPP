@@ -9,6 +9,7 @@ import { ApplicationStackParamList } from '@/types/navigation';
 import useTheme from '@/theme/hooks/useTheme';
 import { moderateScale } from '@/helpers/dim';
 import { Pages } from '@/enums/Pages';
+import { useTranslation } from 'react-i18next';
 
 type WelcomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -18,7 +19,7 @@ type WelcomeScreenNavigationProp = StackNavigationProp<
 const WelcomeScreen: React.FC = () => {
   const { layout, gutters, fonts, images } = useTheme();
   const navigation = useNavigation<WelcomeScreenNavigationProp>();
-
+  const { t } = useTranslation(['welcome', 'common']);
   const handleButtonPress = () => {
     navigation.navigate(Pages.TIPS_SCREEN);
   };
@@ -36,17 +37,19 @@ const WelcomeScreen: React.FC = () => {
           source={images.welcome.illustration}
           style={layout.itemsCenter}
         />
-        <Text style={[fonts.size_32, fonts.textDark]}>Welcome to</Text>
+        <Text style={[fonts.size_32, fonts.textDark]}>
+          {t('welcome:title')}
+        </Text>
         <Text style={[fonts.size_32, fonts.primary]}>
           First Abu Dhabi Bank.
         </Text>
         <Text style={[fonts.gray200, gutters.paddingVertical_16]}>
-          Your Best payment reschedule app.
+          {t('welcome:description')}
         </Text>
       </View>
       <BaseButton
         onPress={handleButtonPress}
-        label={'Get Started'}
+        label={t('common:GetStarted')}
         style={gutters.marginBottom_80}
         width={moderateScale(250)}
         height={moderateScale(48)}

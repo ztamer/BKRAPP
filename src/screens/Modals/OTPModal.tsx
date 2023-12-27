@@ -10,6 +10,7 @@ import { ApplicationStackParamList } from '@/types/navigation';
 import { moderateScale } from '@/helpers/dim';
 import { Illustration } from '@/components/atoms';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
+import { useTranslation } from 'react-i18next';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
@@ -24,6 +25,7 @@ const EmptyViewComponent = () => <View />;
 const OTPModal = () => {
   const { fonts, layout, common, gutters } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
+  const { t } = useTranslation(['login', 'common']);
   const handleButtonPress = () => {
     navigation.navigate(Modals.PIN_CODE_MODAL);
   };
@@ -64,19 +66,15 @@ const OTPModal = () => {
                 fonts.dark,
                 gutters.marginVertical_16,
               ]}>
-              Phone Verification
+              {t('OTPScreen.phone_verification_title')}
             </Text>
-            <Text style={fonts.dark}>
-              We Will send you a one time password on this
-            </Text>
-            <Text style={[fonts.dark, fonts.bold]}>
-              Mobile Number +20 10 1234 5678
-            </Text>
+            <Text style={fonts.dark}>{t('OTPScreen.otp_description')}</Text>
+            <Text style={[fonts.dark, fonts.bold]}> +20 10 1234 5678</Text>
           </View>
           <PinCodeInput onFulfill={handleFulfill} isBottomSheet />
           <BaseButton
             onPress={handleButtonPress}
-            label={'Submit'}
+            label={t('common:Submit')}
             style={[gutters.marginVertical_80]}
             width={moderateScale(250)}
             height={moderateScale(48)}

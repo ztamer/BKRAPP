@@ -23,6 +23,8 @@ import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
+import i18next from 'i18next/index';
 import { TermsAndPoliciesModal } from '../Modals';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
@@ -31,7 +33,7 @@ type RegistrationScreenNavigationProp = StackNavigationProp<
 >;
 const RegistrationScreen = () => {
   const { fonts, layout, gutters } = useTheme();
-
+  const { t } = useTranslation(['login', 'common']);
   const [acceptTerms, setAcceptTerms] = useState<boolean>(false);
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
@@ -85,11 +87,9 @@ const RegistrationScreen = () => {
     <BuisnessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <Text style={[fonts.size_32, fonts.bold, fonts.dark]}>
-          Registration
+          {t('SignUPScreen.SignUP_title')}
         </Text>
-        <Text style={fonts.dark}>
-          Let’s get started with your mobile number
-        </Text>
+        <Text style={fonts.dark}>{t('SignUPScreen.SignUP_Subtitle_Text')}</Text>
         <View
           style={[
             layout.fullWidth,
@@ -109,33 +109,33 @@ const RegistrationScreen = () => {
             secureTextEntry={hidePassword}
           />
         </View>
-        <View style={[layout.row]}>
+        <View
+          style={[layout.row, i18next.language === 'ar' && layout.rowReverse]}>
           <CheckBox
             selected={acceptTerms}
             labelWidth={moderateScale(200)}
-            label={'I have read and accept the FAB'}
+            label={t('SignUPScreen.SignUP_CGU_Text')}
             onPress={handleAcceptTerms}
             showCheckBox
           />
           <TouchableOpacity
             onPress={() => termsAndPoliciesModalRef?.current?.present()}>
             <Text style={[fonts.textUnderLine, fonts.textTermsOfUse]}>
-              Terms of use
+              {t('SignUPScreen.Terms_Of_Use')}
             </Text>
           </TouchableOpacity>
         </View>
         <View style={[layout.row, gutters.columnGap_10]}>
-          <Text style={fonts.textSecondary}> I have already </Text>
           <TouchableOpacity onPress={handleAlreadyRegistred}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
-              An account
+              {t('SignUPScreen.SignUP_Already')}
             </Text>
           </TouchableOpacity>
         </View>
       </View>
       <BaseButton
         onPress={handleButtonPress}
-        label={'Continue'}
+        label={t('common:GetStarted')}
         style={[gutters.marginVertical_80]}
         width={moderateScale(250)}
         height={moderateScale(48)}

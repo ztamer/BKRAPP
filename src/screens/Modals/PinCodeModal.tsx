@@ -14,6 +14,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { BaseButton, Illustration } from '@/components/atoms';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
+import { useTranslation } from 'react-i18next';
 
 type PINModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -23,6 +24,7 @@ const EmptyViewComponent = () => <View />;
 const PinCodeModal = () => {
   const { fonts, layout, gutters } = useTheme();
   const navigation = useNavigation<PINModalNavigationProp>();
+  const { t } = useTranslation(['login', 'common']);
   const handleButtonPress = () => {
     navigation.navigate(Pages.SCANNER_SCREEN);
   };
@@ -62,7 +64,7 @@ const PinCodeModal = () => {
                 fonts.dark,
                 fonts.alignCenter,
               ]}>
-              Add passcode
+              {t('OTPScreen.pass_code_title')}
             </Text>
             <Text
               style={[
@@ -72,8 +74,7 @@ const PinCodeModal = () => {
                 gutters.marginHorizontal_24,
                 gutters.marginVertical_12,
               ]}>
-              You will use this code in case of reopen the app instead of OTP,
-              next times.
+              {t('OTPScreen.pass_code_description')}
             </Text>
           </View>
           <PinCodeInput
@@ -83,7 +84,7 @@ const PinCodeModal = () => {
           />
           <BaseButton
             onPress={handleButtonPress}
-            label={'done'}
+            label={t('common:Done')}
             style={[gutters.marginVertical_80]}
             width={moderateScale(250)}
             height={moderateScale(48)}

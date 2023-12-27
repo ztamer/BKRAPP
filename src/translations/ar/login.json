@@ -7,6 +7,8 @@
     "SignUP_Pin_Input": "PIN",
     "SignUP_Pin_Hint": "الرجاء إدخال رمز PIN الخاص بك",
     "SignUP_CGU_Text": "أوافق على الشروط والأحكام",
+    "SignUP_Already": "لدي حساب بالفعل",
+    "Terms_Of_Use": "شروط الاستخدام",
     "SignUP_Inscription_Button": "تسجيل",
     "SignUP_Cancel_Button": "الإلغاء",
     "OK": "موافق",
@@ -52,5 +54,11 @@
     "Login_ForgetPassword_Text": "نسيت كلمة المرور؟",
     "Login_RememberMe_Text": "تذكرنى",
     "EnterOTP": "أدخل رمز OTP الخاص بك"
+  },
+  "OTPScreen": {
+    "phone_verification_title": "التحقق من الهاتف",
+    "pass_code_title": "أضف رمز المرور",
+    "pass_code_description": "ستستخدم هذا الرمز في حالة إعادة فتح التطبيق بدلاً من OTP في المرة القادمة.",
+    "otp_description": "سوف نرسل لك كلمة مرور لمرة واحدة على رقم الهاتف هذا"
   }
 }

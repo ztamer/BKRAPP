@@ -6,6 +6,7 @@ import { BottomSheetView, useBottomSheetModal } from '@gorhom/bottom-sheet';
 import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import Clause from '@/components/molecules/Cards/Clause';
+import { useTranslation } from 'react-i18next';
 
 const clauses = [
   {
@@ -27,10 +28,11 @@ const clauses = [
 const TermsAndPoliciesModal = () => {
   const { layout, gutters, common, images } = useTheme();
   const { dismissAll } = useBottomSheetModal();
+  const { t } = useTranslation(['login', 'common']);
   return (
     <BottomSheetView style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
       <CombinedHeaderLayout
-        actionText={'Terms and Agreement'}
+        actionText={t('SignUPScreen.Terms_Of_Use')}
         isLoading={false}
         handleClose={dismissAll}>
         <Image
@@ -65,7 +67,7 @@ const TermsAndPoliciesModal = () => {
 
         <BaseButton
           onPress={dismissAll}
-          label={'Confirm'}
+          label={t('common:Confirm')}
           style={[gutters.marginVertical_10]}
           width={moderateScale(133)}
           height={moderateScale(45)}

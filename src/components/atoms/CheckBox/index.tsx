@@ -12,6 +12,7 @@ import { Dim } from '@/helpers/dim';
 
 import { TickIcon } from '@/components/atoms/Icons';
 import { useTheme } from '@/theme';
+import i18next from 'i18next/index';
 
 type CheckBoxProps = {
   selected: boolean;
@@ -50,7 +51,13 @@ const CheckBox = ({
 
   return (
     <TouchableOpacity onPress={handlePress} hitSlop={hitSlop}>
-      <View style={[layout.row, layout.itemsStart, gutters.marginBottom_16]}>
+      <View
+        style={[
+          layout.row,
+          layout.itemsStart,
+          gutters.marginBottom_16,
+          i18next.language === 'ar' && layout.rowReverse,
+        ]}>
         {showCheckBox && (
           <Animated.View
             layout={EntryExitTransition}

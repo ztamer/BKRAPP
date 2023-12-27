@@ -1,12 +1,14 @@
 {
   "SignUPScreen": {
-    "SignUP_title": "Inscription",
-    "SignUP_Subtitle_Text": "La meilleure façon pour gérer votre compte courant,carte crédit, épargnes et comptes crédits.",
+    "SignUP_title": "Registration",
+    "SignUP_Subtitle_Text": "Let’s get started with your mobile number",
     "SignUP_CodeClient_Input": "Costumer number",
     "SignUP_CodeClient_Hint": "Please entre your code",
     "SignUP_Pin_Input": "PIN",
     "SignUP_Pin_Hint": "Please enter your code PIN",
-    "SignUP_CGU_Text": "I accept the terms and conditions",
+    "SignUP_CGU_Text": "I accept the FAB terms and conditions",
+    "SignUP_Already": "I have an account already",
+    "Terms_Of_Use": "Terms of use",
     "SignUP_Inscription_Button": "Inscription",
     "SignUP_Cancel_Button": "Cancel",
     "OK": "OK",
@@ -51,5 +53,12 @@
     "Login_ForgetPassword_Text": "Forget Password?",
     "Login_RememberMe_Text": "Remember me",
     "EnterOTP": "Enter your OTP code"
+  },
+  "OTPScreen": {
+    "phone_verification_title": "Phone Verification",
+    "pass_code_title": "Add passcode",
+    "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next times.",
+    "otp_description": "We Will send you a one time password on this Mobile Number"
   }
+
 }

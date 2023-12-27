@@ -11,10 +11,12 @@ import { BuisnessProcessWrapper } from '@/components/template';
 import { VALIFY_BASE_URL, BUNDLE_KEY } from '@/config/valifyConfig';
 import { OCRObject, AuthResponse } from '@/types/schemas/valify';
 import { moderateScale } from '@/helpers/dim';
+import { useTranslation } from 'react-i18next';
 
 function IdentityScanner() {
   const { gutters, layout, fonts, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
+  const { t } = useTranslation(['scanner']);
   const authenticateAndFetchOCRData = async () => {
     try {
       const authData: AuthResponse = await authenticateUser({
@@ -137,16 +139,15 @@ function IdentityScanner() {
             layout.center,
             gutters.marginVertical_16,
           ]}>
-          Scan your ID document
+          {t('scanner:subtitle')}
         </Text>
         <Text style={[fonts.alignCenter, fonts.dark]}>
-          You will use this code in case of reopen the app instead of OTP, next
-          times.
+          {t('scanner:scanBtn')}
         </Text>
       </View>
       <BaseButton
         onPress={onScanHandle}
-        label={'Start Identification'}
+        label={t('scanner:subtitle')}
         style={[gutters.marginVertical_80]}
         width={moderateScale(259)}
         height={moderateScale(39)}

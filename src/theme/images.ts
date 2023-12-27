@@ -20,6 +20,7 @@ const images = () => {
     tips: {
       tip_1: require('./assets/images/tips/card-pana.png'),
       tip_2: require('./assets/images/tips/Wallet-amico.png'),
+      tip_3: require('./assets/images/tips/tip3.png'),
     },
     illustration: {
       [IllustrationName.OTP]: require('./assets/images/illustration/otp.png'),

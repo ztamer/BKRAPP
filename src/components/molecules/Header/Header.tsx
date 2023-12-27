@@ -5,6 +5,7 @@ import { BackIcon } from '@/theme/assets/svg';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
+import i18next from 'i18next';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -17,18 +18,21 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
     navigation.goBack();
   };
 
-  const handleLanguageUpdate = () => {};
+  const handleLanguageUpdate = (lang: 'ar' | 'en') => {
+    void i18next.changeLanguage(lang);
+  };
 
   return (
     <View
       style={[
         layout.fullWidth,
-        layout.rowHCenter,
+        layout.row,
         layout.justifyBetween,
         gutters.paddingHorizontal_16,
         gutters.paddingVertical_10,
+        i18next.language === 'ar' && layout.rowReverse,
       ]}>
-      <TouchableOpacity onPress={handleBackPress} style={gutters.padding_10}>
+      <TouchableOpacity onPress={handleBackPress} style={[gutters.padding_10]}>
         <BackIcon />
       </TouchableOpacity>
       <ImageVariant
@@ -38,7 +42,9 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
       />
       {showLanguageButton && (
         <TouchableOpacity
-          onPress={handleLanguageUpdate}
+          onPress={() =>
+            handleLanguageUpdate(i18next.language === 'ar' ? 'en' : 'ar')
+          }
           style={gutters.padding_10}>
           <ImageVariant
             source={images.translate}
