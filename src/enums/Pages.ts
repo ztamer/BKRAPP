@@ -10,6 +10,7 @@ export enum Pages {
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
   OTP_MODAL = 'OTPModal',
+  PIN_CODE_MODAL = 'PinCodeModal',
 }
 export enum BottomSheets {
   TERMS_AND_Conditions = 'TERMS_AND_Conditions',

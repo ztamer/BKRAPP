@@ -8,6 +8,8 @@ import './translations';
 import { Provider } from 'react-redux';
 import reduxStore from '@/store';
 import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
+import React from 'react';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 const queryClient = new QueryClient();
 
@@ -18,15 +20,17 @@ if (__DEV__) {
 }
 function App() {
   return (
-    <Provider store={store}>
-      <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
-          <ThemeProvider storage={storage}>
-            <ApplicationNavigator />
-          </ThemeProvider>
-        </QueryClientProvider>
-      </SafeAreaProvider>
-    </Provider>
+    <BottomSheetModalProvider>
+      <Provider store={store}>
+        <SafeAreaProvider>
+          <QueryClientProvider client={queryClient}>
+            <ThemeProvider storage={storage}>
+              <ApplicationNavigator />
+            </ThemeProvider>
+          </QueryClientProvider>
+        </SafeAreaProvider>
+      </Provider>
+    </BottomSheetModalProvider>
   );
 }
 

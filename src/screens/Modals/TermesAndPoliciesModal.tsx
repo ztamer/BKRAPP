@@ -27,7 +27,6 @@ const clauses = [
 const TermsAndPoliciesModal = () => {
   const { layout, gutters, common, images } = useTheme();
   const { dismissAll } = useBottomSheetModal();
-
   return (
     <BottomSheetView style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
       <CombinedHeaderLayout

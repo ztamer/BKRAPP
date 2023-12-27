@@ -14,12 +14,18 @@ import Animated, {
   interpolate,
   useAnimatedStyle,
 } from 'react-native-reanimated';
-import { StyleProp, TouchableOpacity, ViewStyle } from 'react-native';
+import {
+  StyleProp,
+  TouchableOpacity,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
 import { BottomSheetModalProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetModal/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
 
 interface BottomSheetContainerParams extends BottomSheetModalProps {
+  handleContentLayout?: ViewProps['onLayout'];
   name: string;
   children: React.ReactNode;
   snapPoints: (string | number)[];
@@ -40,7 +46,10 @@ export const CustomBackdrop = ({
   style,
   name,
   modal,
-}: BottomSheetBackdropProps & { name?: string; modal?: boolean }) => {
+}: BottomSheetBackdropProps & {
+  name?: string;
+  modal?: boolean;
+}) => {
   // animated variables
   const { layout, common } = useTheme();
   const { dismiss } = useBottomSheetModal();
@@ -97,7 +106,6 @@ const BottomSheetContainer = React.forwardRef<
     [props],
   );
 
-  // child components to accept handleContentLayout as a prop
   const childrenWithProps = React.Children.map(props.children, child => {
     if (React.isValidElement(child)) {
       return React.cloneElement(child, {
@@ -117,7 +125,9 @@ const BottomSheetContainer = React.forwardRef<
         enablePanDownToClose={!props.disablePanDownToClose}
         index={props.index}
         name={props.name}
-        snapPoints={props.enableAnimatedSnaps ? animatedSnapPoints : snapPoints}
+        snapPoints={
+          props.enableAnimatedSnaps ? animatedSnapPoints.value : snapPoints
+        }
         onAnimate={props.onAnimate}
         handleHeight={
           props.enableAnimatedSnaps ? animatedHandleHeight : props.handleHeight
