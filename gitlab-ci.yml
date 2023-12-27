@@ -27,21 +27,22 @@ stages:
   - build
   - deliver
 
-.npm_config_template: &npm_config
-  before_script:
-    - npm config set "//172.16.100.57:8081/repository/npm-group/:_authToken"
-      "${CI_NPM_TOKEN}"
-
 .prepare_dependencies_template: &build_dependencies
   image: gitlab-registry.proxym-group.net/docker/node:18.15.0
+  before_script:
+    - echo "always-auth=true" >> ~/.npmrc
+    - echo "registry=https://repos.proxym-group.net/repository/npm-group/" >>
+      ~/.npmrc
+    - echo
+      "//repos.proxym-group.net/repository/npm-group/:_authToken=${CI_NPM_TOKEN}"
+      >> ~/.npmrc
   script:
-    - yarn install:ci
+    - yarn install
   tags:
     - docker
 
 prepare_dependencies:mobile:
   stage: prepare_dependencies
-  <<: *npm_config
   <<: *build_dependencies
   artifacts:
     expire_in: 4 hours
@@ -53,7 +54,6 @@ prepare_dependencies:mobile:
 
 unit_test:
   stage: unit_test
-  <<: *npm_config
   <<: *build_dependencies
   artifacts:
     expire_in: 4 hours

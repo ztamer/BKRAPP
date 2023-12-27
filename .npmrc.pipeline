@@ -1,3 +1,0 @@
-always-auth=true
-registry=https://repos.proxym-group.net/repository/npm-group/
-//repos.proxym-group.net/repository/npm-group/:_authToken=${CI_NPM_TOKEN}
