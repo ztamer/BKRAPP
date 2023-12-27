@@ -16,7 +16,7 @@ type WelcomeScreenNavigationProp = StackNavigationProp<
 >;
 
 const WelcomeScreen: React.FC = () => {
-  const { common, layout, gutters, fonts, images } = useTheme();
+  const { layout, gutters, fonts, images } = useTheme();
   const navigation = useNavigation<WelcomeScreenNavigationProp>();
 
   const handleButtonPress = () => {
@@ -47,7 +47,7 @@ const WelcomeScreen: React.FC = () => {
       <BaseButton
         onPress={handleButtonPress}
         label={'Get Started'}
-        style={[gutters.marginBottom_80, common.roundedBox20]}
+        style={gutters.marginBottom_80}
         width={moderateScale(250)}
         height={moderateScale(48)}
       />

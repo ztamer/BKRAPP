@@ -11,4 +11,5 @@ export enum IllustrationName {
   NO_DATA_FOUND = 'NoDataFound',
   NO_INTERNET = 'NoInternet',
   OTP = 'otp',
+  PASS_CODE = 'passcode',
 }

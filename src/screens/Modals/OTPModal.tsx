@@ -8,12 +8,13 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { moderateScale } from '@/helpers/dim';
+import { Illustration } from '@/components/atoms';
+import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
 } from '../../components/template';
 import BaseButton from '../../components/atoms/BaseButton/BaseButton';
-import ImageVariant from '../../components/atoms/ImageVariant/ImageVariant';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -21,7 +22,7 @@ type OTPModalNavigationProp = StackNavigationProp<
 >;
 const EmptyViewComponent = () => <View />;
 const OTPModal = () => {
-  const { fonts, layout, common, gutters, images } = useTheme();
+  const { fonts, layout, common, gutters } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
   const handleButtonPress = () => {
     navigation.navigate(Modals.PIN_CODE_MODAL);
@@ -41,7 +42,7 @@ const OTPModal = () => {
     console.log('pin code ===', code);
   };
   return (
-    <BuisnessProcessWrapper>
+    <BuisnessProcessWrapper showLanguageButton={false}>
       <BottomSheetContainer
         name={Modals.OTP_MODAL}
         ref={modalRef}
@@ -52,11 +53,9 @@ const OTPModal = () => {
         <BottomSheetView
           style={[layout.colCenter, common.roundTopBox20, layout.flex_1]}>
           <View style={layout.colVCenter}>
-            <ImageVariant
-              source={images.otp.illustration}
-              height={moderateScale(249)}
-              width={moderateScale(349)}
-              style={layout.itemsCenter}
+            <Illustration
+              name={IllustrationName.OTP}
+              size={IllustrationSize.XL}
             />
             <Text
               style={[

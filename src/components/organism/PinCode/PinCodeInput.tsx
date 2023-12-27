@@ -3,9 +3,9 @@ import {
   Pressable,
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   ViewStyle,
+  StyleSheet,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { TextInput } from 'react-native-gesture-handler';
@@ -40,7 +40,12 @@ const PinCodeInput = ({
   }, []);
   const codeDigitsArray = new Array(cellCount).fill(0);
   const ref = useRef<TextInput>(null);
-
+  useEffect(() => {
+    void InteractionManager.runAfterInteractions(() => {
+      setContainerIsFocused(true);
+      ref?.current?.focus();
+    });
+  }, []);
   const toDigitInput = (_value: number, idx: number) => {
     const emptyInputChar = ' ';
     const digit = code?.[idx] || emptyInputChar;
@@ -48,13 +53,12 @@ const PinCodeInput = ({
     const isCurrentDigit = idx === code?.length;
     const isLastDigit = idx === cellCount - 1;
     const isCodeFull = code?.length === cellCount;
-
     const getStyle = (): ViewStyle => {
       return {
         width: moderateScale(42),
         height: moderateScale(42),
         backgroundColor: digit !== ' ' ? '#00317D' : '#ecf0f1',
-        borderColor: timer > 0 || code ? '#00468C' : 'red',
+        borderColor: timer > 0 || code || !showTimer ? '#00468C' : 'red',
       };
     };
     const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);

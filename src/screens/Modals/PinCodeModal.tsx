@@ -12,8 +12,8 @@ import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
-import BaseButton from '../../components/atoms/BaseButton/BaseButton';
-import ImageVariant from '../../components/atoms/ImageVariant/ImageVariant';
+import { BaseButton, Illustration } from '@/components/atoms';
+import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 
 type PINModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -21,7 +21,7 @@ type PINModalNavigationProp = StackNavigationProp<
 >;
 const EmptyViewComponent = () => <View />;
 const PinCodeModal = () => {
-  const { fonts, layout, common, gutters, images } = useTheme();
+  const { fonts, layout, gutters } = useTheme();
   const navigation = useNavigation<PINModalNavigationProp>();
   const handleButtonPress = () => {
     navigation.navigate(Pages.SCANNER_SCREEN);
@@ -41,7 +41,7 @@ const PinCodeModal = () => {
     console.log('pin code ===', code);
   };
   return (
-    <BuisnessProcessWrapper>
+    <BuisnessProcessWrapper showLanguageButton={false}>
       <BottomSheetContainer
         name={Modals.PIN_CODE_MODAL}
         ref={modalRef}
@@ -49,29 +49,31 @@ const PinCodeModal = () => {
         enableDismissOnClose
         onDismiss={closeBottomSheet}
         snapPoints={['95%']}>
-        <BottomSheetView
-          style={[layout.colCenter, common.roundTopBox20, layout.flex_1]}>
-          <View style={layout.colVCenter}>
-            <ImageVariant
-              source={images.otp.passcode_illustration}
-              height={moderateScale(249)}
-              width={moderateScale(349)}
-              style={layout.itemsCenter}
+        <BottomSheetView style={[layout.colCenter, layout.flex_1]}>
+          <View>
+            <Illustration
+              name={IllustrationName.PASS_CODE}
+              size={IllustrationSize.XL}
             />
             <Text
               style={[
                 fonts.size_24,
                 fonts.bold,
                 fonts.dark,
-                gutters.marginVertical_16,
+                fonts.alignCenter,
               ]}>
-              Phone Verification
+              Add passcode
             </Text>
-            <Text style={fonts.dark}>
-              We Will send you a one time password on this
-            </Text>
-            <Text style={[fonts.dark, fonts.bold]}>
-              Mobile Number +20 10 1234 5678
+            <Text
+              style={[
+                fonts.dark,
+                fonts.alignCenter,
+                fonts.size_14,
+                gutters.marginHorizontal_24,
+                gutters.marginVertical_12,
+              ]}>
+              You will use this code in case of reopen the app instead of OTP,
+              next times.
             </Text>
           </View>
           <PinCodeInput

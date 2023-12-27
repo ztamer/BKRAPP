@@ -16,7 +16,6 @@ const images = () => {
     },
     otp: {
       illustration: require('./assets/images/otp/otp.png'),
-      passcode_illustration: require('./assets/images/otp/passcode.png'),
     },
     tips: {
       tip_1: require('./assets/images/tips/card-pana.png'),
@@ -24,6 +23,7 @@ const images = () => {
     },
     illustration: {
       [IllustrationName.OTP]: require('./assets/images/illustration/otp.png'),
+      [IllustrationName.PASS_CODE]: require('./assets/images/illustration/passcode.png'),
       [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
       [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
       [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),

@@ -47,9 +47,9 @@ function ApplicationNavigator() {
           component={RegistrationScreen}
         />
         <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
-        <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
         <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
           <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
+          <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
         </Stack.Group>
       </Stack.Navigator>
     </NavigationContainer>
