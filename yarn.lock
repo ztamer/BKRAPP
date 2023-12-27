@@ -2552,10 +2552,10 @@
     "@typescript-eslint/types" "6.13.1"
     eslint-visitor-keys "^3.4.1"
 
-"@valifysolutions/react-native-vidvocr@^1.3.5":
-  version "1.3.5"
-  resolved "https://registry.yarnpkg.com/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-1.3.5.tgz#fc565928530f576e8ce37720a23a4bbda66a56a0"
-  integrity sha512-1InujWQZfXtqTjplm4C4eZIaBEQk4KQ57CZcxJzb8MHZAey9B8RgG+AWjuxqrKTdM34a4VCDy01GLwcKSf89Wg==
+"@valifysolutions/react-native-vidvocr@^1.4.2":
+  version "1.4.2"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-1.4.2.tgz#359ad5968eec1d11cdedefbe58ebffcb1cd7530c"
+  integrity sha512-vz0FKsTke9579DDddu286WXWt1K7xdCvgp1DC56ae00y2wRBO13E00bJss5WL0ivd2VTt00WDI6K4sZzj2VyDQ==
 
 "@yarnpkg/lockfile@^1.1.0":
   version "1.1.0"
@@ -4979,6 +4979,11 @@ immer@^8.0.0:
   version "8.0.4"
   resolved "https://repos.proxym-group.net/repository/npm-group/immer/-/immer-8.0.4.tgz#3a21605a4e2dded852fb2afd208ad50969737b7a"
   integrity sha512-jMfL18P+/6P6epANRvRk6q8t+3gGhqsJ9EuJ25AXE+9bNTYtssvzeYbEd0mXRYWCmmXSIbnlpz6vd6iJlmGGGQ==
+
+immer@^9.0.0:
+  version "9.0.21"
+  resolved "https://repos.proxym-group.net/repository/npm-group/immer/-/immer-9.0.21.tgz#1e025ea31a40f24fb064f1fef23e931496330176"
+  integrity sha512-bc4NBHqOqSfRW7POMkHd51LvClaeMXpm8dx0e8oE2GORbq5aRK7Bxl4FyzVLdGtLmvLKL7BTDBG5ACQm4HWjTA==
 
 import-fresh@^2.0.0:
   version "2.0.0"
