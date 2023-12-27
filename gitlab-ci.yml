@@ -27,17 +27,21 @@ stages:
   - build
   - deliver
 
+.npm_config_template: &npm_config
+  before_script:
+    - npm config set "//172.16.100.57:8081/repository/npm-group/:_authToken"
+      "${CI_NPM_TOKEN}"
+
 .prepare_dependencies_template: &build_dependencies
   image: gitlab-registry.proxym-group.net/docker/node:18.15.0
   script:
     - yarn install:ci
-  variables:
-    NPM_TOKEN: '$CI_NPM_TOKEN'
   tags:
     - docker
 
 prepare_dependencies:mobile:
   stage: prepare_dependencies
+  <<: *npm_config
   <<: *build_dependencies
   artifacts:
     expire_in: 4 hours
@@ -49,6 +53,7 @@ prepare_dependencies:mobile:
 
 unit_test:
   stage: unit_test
+  <<: *npm_config
   <<: *build_dependencies
   artifacts:
     expire_in: 4 hours
@@ -60,8 +65,6 @@ unit_test:
   only:
     refs:
       - merge_requests
-    variables:
-      - $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
   allow_failure: true
 
 #code_review:
