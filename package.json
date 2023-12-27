@@ -5,6 +5,7 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
+    "install:ci": "[ ! -f .npmrc.pipeline ] || mv .npmrc.pipeline .npmrc && yarn install",
     "lint": "eslint .",
     "lint:fix": "yarn lint --fix",
     "prettier:write": "yarn prettier --write **/*.{js,jsx,ts,tsx,json}",
