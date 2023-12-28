@@ -100,7 +100,7 @@ unit_test:
 
 .build_android_template: &build_android
   stage: build
-  image: gitlab-registry.proxym-group.net/docker/android:33.0.0-gradle8.0.1
+  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   script:
     - cd $CI_PROJECT_DIR/android
     - gradle clean assembleRelease
