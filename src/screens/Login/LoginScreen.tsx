@@ -18,6 +18,7 @@ import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
+import { useTranslation } from 'react-i18next';
 
 type LoginScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -25,6 +26,7 @@ type LoginScreenNavigationProp = StackNavigationProp<
 >;
 const LoginScreen = () => {
   const { fonts, layout, gutters } = useTheme();
+  const { t } = useTranslation(['login', 'common']);
   const navigation = useNavigation<LoginScreenNavigationProp>();
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
@@ -71,9 +73,9 @@ const LoginScreen = () => {
     <BuisnessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <Text style={[fonts.size_32, fonts.bold, fonts.dark]}>
-          Welcome back
+          {t('LoginScreen.Login_sub_title')}
         </Text>
-        <Text style={fonts.dark}>Log in to continue</Text>
+        <Text style={fonts.dark}>{t('LoginScreen.Login_title')}</Text>
         <View
           style={[
             layout.fullWidth,
@@ -89,7 +91,7 @@ const LoginScreen = () => {
           <TextInputField
             ref={textInputRef}
             onChangeText={handlePassword}
-            placeholder={'password'}
+            placeholder={t('LoginScreen.Login_Password_Input')}
             value={password}
             rightAccessory={renderEye}
             textContentType={'password'}
@@ -101,19 +103,19 @@ const LoginScreen = () => {
         <View style={[layout.colCenter, gutters.rowGap_12]}>
           <TouchableOpacity onPress={() => console.log('open terms of use')}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
-              Forget password ?
+              {t('LoginScreen.Login_ForgetPassword_Text')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={handleSignUp}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
-              Sign up
+              {t('SignUPScreen.SignUP_BTN')}
             </Text>
           </TouchableOpacity>
         </View>
       </View>
       <BaseButton
         onPress={handleButtonPress}
-        label={'LOGIN'}
+        label={t('LoginScreen.Login_btn')}
         style={[gutters.marginVertical_80]}
         width={moderateScale(250)}
         height={moderateScale(48)}

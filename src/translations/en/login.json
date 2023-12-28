@@ -1,6 +1,7 @@
 {
   "SignUPScreen": {
     "SignUP_title": "Registration",
+    "SignUP_BTN": "Sign up",
     "SignUP_Subtitle_Text": "Let’s get started with your mobile number",
     "SignUP_CodeClient_Input": "Costumer number",
     "SignUP_CodeClient_Hint": "Please entre your code",
@@ -47,10 +48,12 @@
     "Forgot_ConfirmPasswordSchema": "Password must match"
   },
   "LoginScreen": {
-    "Login_title": "Login",
+    "Login_title": "Login To continue",
+    "Login_btn": "Login",
+    "Login_sub_title": "Welcome back",
     "Login_UserName_Input": "Username",
     "Login_Password_Input": "Password",
-    "Login_ForgetPassword_Text": "Forget Password?",
+    "Login_ForgetPassword_Text": "Forgot Password?",
     "Login_RememberMe_Text": "Remember me",
     "EnterOTP": "Enter your OTP code"
   },

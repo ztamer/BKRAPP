@@ -1,6 +1,7 @@
 {
   "SignUPScreen": {
     "SignUP_title": "تسجيل",
+    "SignUP_BTN": "اشتراك",
     "SignUP_Subtitle_Text": "أفضل طريقة لإدارة حسابك الجاري وبطاقة الائتمان وحسابات التوفير والائتمان",
     "SignUP_CodeClient_Input": "رقم العميل",
     "SignUP_CodeClient_Hint": "الرجاء إدخال الرمز الخاص بك",
@@ -48,7 +49,9 @@
     "Forgot_ConfirmPasswordSchema": "يجب أن يكون متطابقا"
   },
   "LoginScreen": {
-    "Login_title": "تسجيل الدخول",
+    "Login_title": "تسجيل الدخول للمتابعة",
+    "Login_btn": "تسجيل الدخول",
+    "Login_sub_title": "مرحبًا بعودتك",
     "Login_UserName_Input": "اسم المستخدم",
     "Login_Password_Input": "كلمه السر",
     "Login_ForgetPassword_Text": "نسيت كلمة المرور؟",

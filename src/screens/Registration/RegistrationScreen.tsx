@@ -103,7 +103,7 @@ const RegistrationScreen = () => {
           />
           <TextInputField
             onChangeText={handlePassword}
-            placeholder={'password'}
+            placeholder={t('LoginScreen.Login_Password_Input')}
             rightAccessory={renderEye}
             value={password}
             secureTextEntry={hidePassword}
