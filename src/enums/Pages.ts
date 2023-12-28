@@ -5,14 +5,13 @@ export enum Pages {
   TIPS_SCREEN = 'TipsScreen',
   LOGIN_SCREEN = 'LoginScreen',
   REGISTRATION_SCREEN = 'RegistrationScreen',
+  ADDITIONAL_INFORMATION_SCREEN = 'AdditionalInformationScreen',
   PASSCODE_SCREEN = 'PassCodeScreen',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
   OTP_MODAL = 'OTPModal',
   PIN_CODE_MODAL = 'PinCodeModal',
-}
-export enum BottomSheets {
-  TERMS_AND_Conditions = 'TERMS_AND_Conditions',
+  ADD_NEW_ADDRESS_MODAL = 'AddNewAddressModal',
 }
 export enum Navigator {}

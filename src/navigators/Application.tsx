@@ -2,6 +2,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 
 import {
+  AdditionalInformationScreen,
   LoginScreen,
   RegistrationScreen,
   Scanner,
@@ -45,6 +46,10 @@ function ApplicationNavigator() {
         <Stack.Screen
           name={Pages.REGISTRATION_SCREEN}
           component={RegistrationScreen}
+        />
+        <Stack.Screen
+          name={Pages.ADDITIONAL_INFORMATION_SCREEN}
+          component={AdditionalInformationScreen}
         />
         <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
         <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>

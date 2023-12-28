@@ -12,11 +12,20 @@ import { VALIFY_BASE_URL, BUNDLE_KEY } from '@/config/valifyConfig';
 import { OCRObject, AuthResponse } from '@/types/schemas/valify';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
+import { Pages } from '@/enums/Pages';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { ApplicationStackParamList } from '@/types/navigation';
 
+type ScannerScreenNavigationProp = StackNavigationProp<
+  ApplicationStackParamList,
+  Pages.SCANNER_SCREEN
+>;
 function IdentityScanner() {
   const { gutters, layout, fonts, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
   const { t } = useTranslation(['scanner']);
+  const navigation = useNavigation<ScannerScreenNavigationProp>();
   const authenticateAndFetchOCRData = async () => {
     try {
       const authData: AuthResponse = await authenticateUser({
@@ -90,7 +99,7 @@ function IdentityScanner() {
           const { nationalIdBack } = json.nameValuePairs.ocrResult.captures;
           const { nationalIdFront } = json.nameValuePairs.ocrResult.captures;
           // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          void handlefetchOCRData(nationalIdFront, nationalIdBack);
+          void handleFetchOCRData(nationalIdFront, nationalIdBack);
         }
       },
       error => {
@@ -98,7 +107,7 @@ function IdentityScanner() {
       },
     );
   };
-  const handlefetchOCRData = async (
+  const handleFetchOCRData = async (
     front_id_img: string,
     back_id_img: string,
   ) => {
@@ -115,6 +124,7 @@ function IdentityScanner() {
       if (authToken) {
         const response = await fetchOCRScanData(ocrData, authToken);
         console.log('response ==== ', response);
+        navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
       }
     } catch (error) {
       console.error('handlefetchOCRData ====:', error);
