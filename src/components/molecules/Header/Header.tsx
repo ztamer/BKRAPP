@@ -33,7 +33,11 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
         i18next.language === 'ar' && layout.rowReverse,
       ]}>
       <TouchableOpacity onPress={handleBackPress} style={[gutters.padding_10]}>
-        <BackIcon />
+        <BackIcon
+          style={[
+            i18next.language === 'ar' && { transform: [{ rotate: '180deg' }] },
+          ]}
+        />
       </TouchableOpacity>
       <ImageVariant
         source={images.logo}

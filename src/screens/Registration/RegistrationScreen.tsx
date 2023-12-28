@@ -25,7 +25,7 @@ import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput'
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
-import { TermsAndPoliciesModal } from '../Modals';
+import { TermsAndPoliciesModal } from '@/screens/Modals';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,

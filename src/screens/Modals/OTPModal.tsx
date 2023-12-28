@@ -8,14 +8,13 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { moderateScale } from '@/helpers/dim';
-import { Illustration } from '@/components/atoms';
+import { Illustration, BaseButton } from '@/components/atoms';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { useTranslation } from 'react-i18next';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
-} from '../../components/template';
-import BaseButton from '../../components/atoms/BaseButton/BaseButton';
+} from '@/components/template';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
