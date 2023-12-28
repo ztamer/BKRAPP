@@ -23,7 +23,6 @@ const styles = StyleSheet.create({
     height: 100,
     resizeMode: 'contain',
     top: 10,
-    left: '5%',
   },
 });
 
