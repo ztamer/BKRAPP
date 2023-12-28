@@ -6,6 +6,7 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import i18next from 'i18next';
+import { isRTL } from '@/helpers/utils';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -18,8 +19,8 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
     navigation.goBack();
   };
 
-  const handleLanguageUpdate = (lang: 'ar' | 'en') => {
-    void i18next.changeLanguage(lang);
+  const handleLanguageUpdate = () => {
+    void i18next.changeLanguage(i18next.language);
   };
 
   return (
@@ -30,14 +31,10 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
         layout.justifyBetween,
         gutters.paddingHorizontal_16,
         gutters.paddingVertical_10,
-        i18next.language === 'ar' && layout.rowReverse,
+        isRTL && layout.rowReverse,
       ]}>
       <TouchableOpacity onPress={handleBackPress} style={[gutters.padding_10]}>
-        <BackIcon
-          style={[
-            i18next.language === 'ar' && { transform: [{ rotate: '180deg' }] },
-          ]}
-        />
+        <BackIcon style={[isRTL && { transform: [{ rotate: '180deg' }] }]} />
       </TouchableOpacity>
       <ImageVariant
         source={images.logo}
@@ -46,9 +43,7 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
       />
       {showLanguageButton && (
         <TouchableOpacity
-          onPress={() =>
-            handleLanguageUpdate(i18next.language === 'ar' ? 'en' : 'ar')
-          }
+          onPress={handleLanguageUpdate}
           style={gutters.padding_10}>
           <ImageVariant
             source={images.translate}

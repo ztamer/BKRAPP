@@ -12,7 +12,7 @@ import { Dim } from '@/helpers/dim';
 
 import { TickIcon } from '@/components/atoms/Icons';
 import { useTheme } from '@/theme';
-import i18next from 'i18next/index';
+import { isRTL } from '@/helpers/utils';
 
 type CheckBoxProps = {
   selected: boolean;
@@ -56,7 +56,7 @@ const CheckBox = ({
           layout.row,
           layout.itemsStart,
           gutters.marginBottom_16,
-          i18next.language === 'ar' && layout.rowReverse,
+          isRTL && layout.rowReverse,
         ]}>
         {showCheckBox && (
           <Animated.View
