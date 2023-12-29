@@ -181,7 +181,7 @@ build:android:
     # Prevent React Native packager from running each time a build is executed in Xcode
     - export RCT_NO_LAUNCH_PACKAGER=1
     - |
-      bundle exec fastlane ios build \
+      bundle exec fastlane ios build_and_export \
         project:"$PROJECT" \
         workspace:"$WORKSPACE" \
         scheme:"$SCHEME" \
