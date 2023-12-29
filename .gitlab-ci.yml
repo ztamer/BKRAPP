@@ -88,6 +88,7 @@ code_review:
     name: gitlab-registry.proxym-group.net/docker/sonar-scanner:4.8
     entrypoint: ['']
   script:
+    - git fetch --unshallow
     - sonar-scanner -Dsonar.host.url="$SONAR_URL" -Dsonar.login="$SONAR_TOKEN"
       -Dsonar.projectKey="${SONAR_PROJECT_KEY}"
       -Dsonar.projectName="${SONAR_PROJECT_NAME}"
@@ -113,7 +114,8 @@ code_review:
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   script:
     - cd $CI_PROJECT_DIR/android
-    - gradle clean app:assembleRelease
+    - rm -rf $HOME/.gradle/caches/
+    - gradle clean assembleRelease
   tags:
     - docker
   only:
