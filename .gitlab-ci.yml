@@ -62,7 +62,7 @@ prepare_dependencies:mobile:
     - develop
     - master
 
-unit_test:
+unit_test_merge:
   stage: unit_test
   <<: *trigger_unit_tests
   rules:
@@ -70,13 +70,28 @@ unit_test:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED
   allow_failure: true
 
+unit_test:
+  stage: unit_test
+  <<: *trigger_unit_tests
+  only:
+    - develop
+    - master
+  allow_failure: true
+
 code_review:
   stage: code_review
   variables:
     SONAR_ANALYSIS_MODE: publish
-  <<: *trigger_unit_tests
+    SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
+    GIT_DEPTH: '0'
+  cache:
+    key: '${CI_JOB_NAME}'
+    paths:
+      - .sonar/cache
+  image:
+    name: gitlab-registry.proxym-group.net/docker/sonar-scanner:4.8
+    entrypoint: ['']
   script:
-    - !reference [.unit_test_template, script]
     - sonar-scanner -Dsonar.host.url="$SONAR_URL" -Dsonar.login="$SONAR_TOKEN"
       -Dsonar.projectKey="${SONAR_PROJECT_KEY}"
       -Dsonar.projectName="${SONAR_PROJECT_NAME}"
@@ -86,13 +101,12 @@ code_review:
       -Dsonar.branch.name="$CI_COMMIT_BRANCH"
       -Dsonar.javascript.lcov.reportPaths="coverage/lcov.info"
       -Dsonar.typescript.lcov.reportPaths="coverage/lcov.info"
+  needs:
+    - job: unit_test
+      artifacts: true
   tags:
     - docker
   only:
-    - /^feature\/.+$/
-    - /^feat\/.+$/
-    - /^release\/.+$/
-    - /^hotfix\/.+$/
     - develop
     - master
   allow_failure: true
