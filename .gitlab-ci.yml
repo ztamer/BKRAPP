@@ -114,8 +114,7 @@ code_review:
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   script:
     - cd $CI_PROJECT_DIR/android
-    - rm -rf $HOME/.gradle/caches/
-    - gradle clean assembleRelease
+    - gradle clean app:assembleRelease
   tags:
     - docker
   only:
@@ -254,7 +253,7 @@ deliver_android:firebase:
       artifacts: true
   script:
     - firebase appdistribution:distribute
-      packages/apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+      android/app/build/outputs/apk/release/app-release.apk
       --app $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
   when: manual
 # deliver_huawei:firebase:
