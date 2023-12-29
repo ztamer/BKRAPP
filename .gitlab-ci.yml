@@ -156,8 +156,8 @@ build:android:
   script:
     - chmod -R 777 ./ios
     - cd ./ios
-    - bundle update --bundler
     - bundle install
+    #- bundle update --bundler
     - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD
       $HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db
     - |
