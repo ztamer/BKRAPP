@@ -42,6 +42,8 @@ stages:
     - docker
 
 .unit_test_template: &trigger_unit_tests
+  tags:
+    - docker
   artifacts:
     expire_in: 4 hours
     paths:
