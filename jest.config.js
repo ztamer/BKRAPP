@@ -17,12 +17,13 @@ module.exports = {
     '<rootDir>/.history/',
   ],
   collectCoverageFrom: [
-    '<rootDir>/src/Components/**/*.jsx',
+    '<rootDir>/src/components/**/*.jsx',
     '<rootDir>/src/App.jsx',
-    '<rootDir>/src/Components/**/*.tsx',
+    '<rootDir>/src/components/**/*.tsx',
     '<rootDir>/src/App.tsx',
   ],
   coverageReporters: ['html', 'text', 'text-summary', 'cobertura'],
+  reporters: ['default'],
   testMatch: ['**/*.test.ts?(x)', '**/*.test.js?(x)'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {

@@ -61,7 +61,7 @@ unit_test:
       - ./coverage
   script:
     - !reference [.prepare_dependencies_template, script]
-    - yarn sanity
+    - yarn sanity:ci
   only:
     refs:
       - merge_requests
