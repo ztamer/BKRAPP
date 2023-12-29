@@ -58,22 +58,9 @@ prepare_dependencies:mobile:
     expire_in: 4 hours
     paths:
       - ./
-  only:
-    - develop
-    - master
-
-unit_test_merge:
-  stage: unit_test
-  <<: *build_dependencies
-  <<: *trigger_unit_tests
-  script:
-    - !reference [.prepare_dependencies_template, script]
-    -  yarn sanity:ci
-
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED
-  allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED 
 
 unit_test:
   stage: unit_test
@@ -81,9 +68,9 @@ unit_test:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
-  only:
-    - develop
-    - master
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED 
   allow_failure: true
 
 code_review:
