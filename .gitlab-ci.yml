@@ -42,13 +42,11 @@ stages:
     - docker
 
 .unit_test_template: &trigger_unit_tests
-  <<: *build_dependencies
   artifacts:
     expire_in: 4 hours
     paths:
       - ./coverage
   script:
-    - !reference [.prepare_dependencies_template, script]
     - yarn sanity:ci
 
 prepare_dependencies:mobile:
@@ -64,7 +62,12 @@ prepare_dependencies:mobile:
 
 unit_test_merge:
   stage: unit_test
+  <<: *build_dependencies
   <<: *trigger_unit_tests
+  script:
+    - !reference [.prepare_dependencies_template, script]
+    -  yarn sanity:ci
+
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_PROTECTED
@@ -73,6 +76,9 @@ unit_test_merge:
 unit_test:
   stage: unit_test
   <<: *trigger_unit_tests
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
   only:
     - develop
     - master
@@ -83,7 +89,7 @@ code_review:
   variables:
     SONAR_ANALYSIS_MODE: publish
     SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
-    GIT_DEPTH: '0'
+    GIT_DEPTH: 0
   cache:
     key: '${CI_JOB_NAME}'
     paths:
@@ -130,6 +136,7 @@ build:android:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
+    - job: code_review
   artifacts:
     when: always
     expose_as: 'Android'
@@ -223,6 +230,7 @@ ios_build_dev:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
+    - job: code_review
   before_script:
     - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
     #- echo "changing versionName from the gitlab Tag "
