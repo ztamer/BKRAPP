@@ -45,11 +45,11 @@ platform :ios do
     profile_path = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-path"
     profile_name = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-name"
 
-    upgrade_super_old_xcode_project(
-      path: options[:project],
-      team_id: ENV[team_id],
-      use_automatic_signing: false
-    )
+    #upgrade_super_old_xcode_project(
+    #  path: options[:project],
+    #  team_id: ENV[team_id],
+    #  use_automatic_signing: false
+    #)
 
     automatic_code_signing(
       path: options[:project],
