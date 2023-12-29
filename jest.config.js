@@ -22,7 +22,7 @@ module.exports = {
     '<rootDir>/src/components/**/*.tsx',
     '<rootDir>/src/App.tsx',
   ],
-  coverageReporters: ['html', 'text', 'text-summary', 'cobertura'],
+  coverageReporters: ['html', 'text', 'text-summary', 'cobertura', 'lcov'],
   reporters: ['default'],
   testMatch: ['**/*.test.ts?(x)', '**/*.test.js?(x)'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
