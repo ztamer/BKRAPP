@@ -1,0 +1,122 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+
+  desc "Select the Xcode version to be used"
+  lane :prepare_xcode do
+    #xcversion(version: "14")
+    xcode_select "/Applications/Xcode_14_2.app"
+  end
+
+  desc "Import and install the right certificate and provisionning profile"
+  lane :prepare_signature do |options|
+    prepare_xcode()
+
+    match(
+      readonly: true,
+      keychain_name: options[:keychain_name],
+      keychain_password: options[:keychain_password]
+    )
+
+    # Export match env. variables to be used on other lanes
+    MATCH_TEAM_ID_KEY = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_team-id"
+    ENV["MATCH_TEAM_ID"] = ENV[MATCH_TEAM_ID_KEY]
+    MATCH_PROFILE_PATH_KEY = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-path"
+    ENV["MATCH_PROFILE_PATH"] = ENV[MATCH_PROFILE_PATH_KEY]
+    MATCH_PROFILE_NAME_KEY = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-name"
+    ENV["MATCH_PROFILE_NAME"] = ENV[MATCH_PROFILE_NAME_KEY]
+
+    team_id = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_team-id"
+    profile_path = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-path"
+    profile_name = "sigh_" + options[:app_identifier] + "_" + options[:export_method_alias] + "_profile-name"
+
+    upgrade_super_old_xcode_project(
+      path: options[:project],
+      team_id: ENV[team_id],
+      use_automatic_signing: false
+    )
+
+    automatic_code_signing(
+      path: options[:project],
+      team_id: ENV[team_id],
+      use_automatic_signing: false
+    )
+
+    update_code_signing_settings(
+      path: options[:project],
+      team_id: ENV[team_id],
+      use_automatic_signing: false,
+      profile_name: ENV[profile_name],
+      code_sign_identity: options[:code_signing_identity]
+    )
+
+    update_project_team(
+      path: options[:project],
+      teamid: ENV[team_id]
+    )
+  end
+
+  desc "Export a distribution build"
+  lane :build_and_export do |options|
+    prepare_xcode()
+
+    gym(
+      #/!\You can only pass either a 'project' or a 'workspace', not both/!\
+      #project: options[:project],
+      workspace: options[:workspace],
+      scheme: options[:scheme],
+      clean: true,
+      configuration: options[:configuration],
+      export_method: options[:export_method],
+      output_name: options[:output_name],
+      include_symbols: true,
+      include_bitcode: false,
+      suppress_xcode_output: false,
+      export_method: options[:export_method],
+      export_options: {
+        method: options[:export_method],
+        provisioningProfiles: {
+          options[:app_identifier] => ENV["MATCH_PROFILE_NAME"]
+        }
+      }
+    )
+  end
+
+  desc "Deploys a new build on Firebase"
+  lane :deliver_firebase do |options|
+    firebase_app_distribution(
+      app: options[:app_identifier],
+      ipa_path: options[:ipa_path],
+      testers: options[:testers],
+      firebase_cli_path: options[:firebase_cli_path]
+    )
+  end
+
+  desc "Deploys a new build on TestFlight"
+  lane :deploy_testflight do |options|
+    prepare_xcode()
+    
+    pilot(
+      ipa: options[:ipa_path],
+      team_name: options[:team_name], # The name of the App Store Connect team (needed if enrolled in multiple teams)
+      skip_waiting_for_build_processing: true, # Don't wait for the build to process
+      api_key: options[:api_key]
+    ) 
+  end
+
+end

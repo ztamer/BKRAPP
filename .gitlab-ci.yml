@@ -4,16 +4,16 @@ variables:
   CI_KEYCHAIN_NAME: 'ci.keychain'
   CI_KEYCHAIN_PATH: '$USER_HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db'
   # ios project variables
-  APP_IDENTIFIER: 'com.Bankerise-Mobile.proxym'
-  SCHEME: 'Bankerise_Mobile'
-  PROJECT: 'Bankerise_Mobile.xcodeproj'
-  WORKSPACE: 'Bankerise_Mobile.xcworkspace'
-  INFO_PLIST_PATH: 'Bankerise_Mobile/Info.plist'
+  APP_IDENTIFIER: 'com.fabmisr'
+  SCHEME: 'FabMisr'
+  PROJECT: 'FabMisr.xcodeproj'
+  WORKSPACE: 'FabMisr.xcworkspace'
+  INFO_PLIST_PATH: 'FabMisr/Info.plist'
   CONFIGURATION: 'Release'
   CODE_SIGNING_IDENTITY: 'Apple Distribution'
   EXPORT_METHOD: 'ad-hoc'
   EXPORT_METHOD_ALIAS: 'adhoc'
-  IPA_FILE_NAME: 'symptoms-checker'
+  IPA_FILE_NAME: 'FabMisr'
   #firebase variables
   FIREBASE_ANDROID_APP_ID: '1:680434785120:android:3c4f0eef8f4a798a3c1c05'
   FIREBASE_HUAWEI_APP_ID: '1:1020114086958:android:42739de9ee2264578283bf'
@@ -115,6 +115,7 @@ code_review:
   script:
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
+
   tags:
     - docker
   only:
@@ -154,6 +155,7 @@ build:android:
     - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
   script:
     - chmod -R 777 ./ios
+    - cd ./ios
     - bundle update --bundler
     - bundle install
     - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD
@@ -166,7 +168,7 @@ build:android:
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
         app_identifier:"$APP_IDENTIFIER" \
         export_method:"$EXPORT_METHOD" \
-        git_branch:"TASMU" \
+        git_branch:"ProxymIT" \
         export_method_alias:"$EXPORT_METHOD_ALIAS" \
         code_signing_identity:"$CODE_SIGNING_IDENTITY" \
         type:"$EXPORT_METHOD_ALIAS"
@@ -175,11 +177,7 @@ build:android:
       bundle exec fastlane run increment_build_number \
         build_number:$timestamp \
         xcodeproj:"$PROJECT"
-    - |
-      cd ./ios && \
-      export SRCROOT=./ && \
-      bundle exec fastlane run cocoapods try_repo_update_on_error:true && \
-      cd ..
+    - bundle exec fastlane run cocoapods try_repo_update_on_error:true
     # Prevent React Native packager from running each time a build is executed in Xcode
     - export RCT_NO_LAUNCH_PACKAGER=1
     - |
@@ -195,7 +193,7 @@ build:android:
         type:"$EXPORT_METHOD_ALIAS" \
         keychain_name:"$CI_KEYCHAIN_NAME" \
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
-        git_branch:"TASMU"
+        git_branch:"ProxymIT"
   artifacts:
     when: on_success
     paths:
@@ -206,14 +204,14 @@ ios_build_dev:
   variables:
     #    FIREBASE_TESTERS: define tester group
     #    IOS variables :
-    PROJECT: './ios/SymptomsChecker.xcodeproj'
+    PROJECT: 'FabMisr.xcodeproj'
     CONFIGURATION: 'Release'
     # this var wil be one for each flavor dev or whatever the env
     APP_IDENTIFIER: 'com.fabmisr'
     EXPORT_METHOD: 'ad-hoc'
     EXPORT_METHOD_ALIAS: 'adhoc'
     CODE_SIGNING_IDENTITY: 'Apple Distribution'
-    WORKSPACE: './ios/fabMisr.xcworkspace'
+    WORKSPACE: 'FabMisr.xcworkspace'
     SCHEME: 'FabMisr'
     # this variable is used to disable flipper in release mode
     NO_FLIPPER: 1
