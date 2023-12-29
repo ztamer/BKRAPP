@@ -61,7 +61,7 @@ prepare_dependencies:mobile:
       - ./
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED 
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED
 
 unit_test:
   stage: unit_test
@@ -71,7 +71,7 @@ unit_test:
       artifacts: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED 
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED
   allow_failure: true
 
 code_review:
@@ -79,7 +79,6 @@ code_review:
   variables:
     SONAR_ANALYSIS_MODE: publish
     SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
-    GIT_DEPTH: 0
   cache:
     key: '${CI_JOB_NAME}'
     paths:
@@ -88,13 +87,12 @@ code_review:
     name: gitlab-registry.proxym-group.net/docker/sonar-scanner:4.8
     entrypoint: ['']
   script:
-    - git fetch --unshallow
+    - git fetch --depth=1000000
     - sonar-scanner -Dsonar.host.url="$SONAR_URL" -Dsonar.login="$SONAR_TOKEN"
       -Dsonar.projectKey="${SONAR_PROJECT_KEY}"
       -Dsonar.projectName="${SONAR_PROJECT_NAME}"
       -Dsonar.projectVersion="$CI_COMMIT_REF_NAME" -Dsonar.qualitygate.wait=true
-      -Dsonar.analysis.projectId="$CI_PROJECT_ID"
-      -Dsonar.sources="src"
+      -Dsonar.analysis.projectId="$CI_PROJECT_ID" -Dsonar.sources="src"
       -Dsonar.exclusions="**/*.js, src/mock/**"
       -Dsonar.branch.name="$CI_COMMIT_BRANCH"
       -Dsonar.javascript.lcov.reportPaths="coverage/lcov.info"
@@ -171,7 +169,8 @@ build:android:
         git_branch:"ProxymIT" \
         export_method_alias:"$EXPORT_METHOD_ALIAS" \
         code_signing_identity:"$CODE_SIGNING_IDENTITY" \
-        type:"$EXPORT_METHOD_ALIAS"
+        type:"$EXPORT_METHOD_ALIAS" \
+        target:"FabMisr"
     - timestamp=$(date +%Y%m%d%H%M)
     - |
       bundle exec fastlane run increment_build_number \
@@ -251,8 +250,8 @@ deliver_android:firebase:
       artifacts: true
   script:
     - firebase appdistribution:distribute
-      android/app/build/outputs/apk/release/app-release.apk
-      --app $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
   when: manual
 # deliver_huawei:firebase:
 #   <<: *deliver_android
