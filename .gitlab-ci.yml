@@ -113,8 +113,7 @@ code_review:
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   script:
     - cd $CI_PROJECT_DIR/android
-    - rm -rf $HOME/.gradle/caches/
-    - gradle clean assembleRelease
+    - gradle clean app:assembleRelease
   tags:
     - docker
   only:
