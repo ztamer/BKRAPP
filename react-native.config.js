@@ -1,7 +1,13 @@
 module.exports = {
+  dependencies: {
+    'react-native-flipper': process.env.NO_FLIPPER
+      ? { platforms: { ios: null } }
+      : {},
+  },
   project: {
-    // ios: {
-    //   automaticPodsInstallation: true
-    // }
+    ios: {
+      sourceDir: './ios',
+    },
+    android: {},
   },
 };
