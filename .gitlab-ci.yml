@@ -277,6 +277,7 @@ deliver_ios:firebase:
     - job: ios_build_dev
       artifacts: true
   script:
+    - cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
   only:
