@@ -58,6 +58,7 @@ platform :ios do
       path: options[:project],
       team_id: ENV[MATCH_TEAM_ID_KEY],
       use_automatic_signing: false,
+      bundle_identifier: options[:app_identifier],
       profile_name: ENV[MATCH_PROFILE_NAME_KEY],
       code_sign_identity: options[:code_signing_identity]
     )
