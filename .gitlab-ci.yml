@@ -196,7 +196,7 @@ build:android:
   artifacts:
     when: on_success
     paths:
-      - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
+      - $CI_PROJECT_DIR/ios/$IPA_FILE_NAME.ipa
 
 ios_build_dev:
   <<: *ios-build
