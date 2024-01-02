@@ -83,53 +83,54 @@ const AdditionalInformationScreen = () => {
               fonts.textLeft,
               fonts.textSecondary,
             ]}>
-            Additional Personal information
+            {t('AdditionalInformation.title')}
           </Text>
           <Text style={fonts.dark}>
-            Please verify the scanned information matches the front & Back of
-            your ID.
+            {t('AdditionalInformation.description')}
           </Text>
         </View>
 
         <View style={[layout.fullWidth, gutters.rowGap_12]}>
           <TextInputField
             onChangeText={handleEmail}
-            placeholder={'Email'}
+            placeholder={t('AdditionalInformation.Email')}
             value={email}
           />
           <TextInputField
             onChangeText={handleAddress}
-            placeholder={'Address on ID'}
+            placeholder={t('AdditionalInformation.IdAddress')}
             rightAccessory={updateAddress}
             value={address}
           />
           <TextInputField
             onChangeText={handleMaritalStatus}
-            placeholder={'Marital Status'}
+            placeholder={t('AdditionalInformation.status')}
             value={maritalStatus}
           />
           <TextInputField
             onChangeText={handleEmploymentType}
-            placeholder={'Employment Type'}
+            placeholder={t('AdditionalInformation.Employment')}
             value={employmentType}
           />
           <TextInputField
             onChangeText={handleIncome}
-            placeholder={'Income'}
+            placeholder={t('AdditionalInformation.income')}
             value={income}
           />
           <View style={gutters.rowGap_5}>
             <Text style={[fonts.size_20, fonts.bold, fonts.dark]}>
-              Dependents
+              {t('AdditionalInformation.dependentsTitle')}
             </Text>
-            <Text style={fonts.dark}>How many people are in your care ?</Text>
             <Text style={fonts.dark}>
-              (Grandparents, Parents, spouse, Children,...)
+              {t('AdditionalInformation.dependentsSubTitle1')}
+            </Text>
+            <Text style={fonts.dark}>
+              {t('AdditionalInformation.dependentsSubTitle2')}
             </Text>
 
             <TextInputField
               onChangeText={handleDependents}
-              placeholder={'Dependents'}
+              placeholder={t('AdditionalInformation.dependentsTitle')}
               value={dependents}
             />
           </View>

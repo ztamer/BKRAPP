@@ -11,7 +11,7 @@ import { TextInputField } from '@/components/atoms';
 const NewAddressModal = () => {
   const { layout, gutters, common } = useTheme();
   const { dismissAll } = useBottomSheetModal();
-  const { t } = useTranslation(['scanner', 'common']);
+  const { t } = useTranslation(['scanner']);
   const [street, setStreet] = useState<string>('');
   const [area, setArea] = useState<string>('');
   const [governorate, setGovernorate] = useState<string>('');
@@ -30,30 +30,30 @@ const NewAddressModal = () => {
   return (
     <BottomSheetView style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
       <CombinedHeaderLayout
-        actionText={'New Address'}
+        actionText={t('New_Address_Form.formTitle')}
         isLoading={false}
         handleClose={dismissAll}>
         <View style={[gutters.rowGap_10, layout.fullWidth, gutters.padding_12]}>
           <TextInputField
             onChangeText={handleStreet}
-            placeholder={'Street'}
+            placeholder={t('New_Address_Form.street')}
             value={street}
           />
           <TextInputField
             onChangeText={handleArea}
-            placeholder={'Area'}
+            placeholder={t('New_Address_Form.area')}
             value={area}
           />
           <TextInputField
             onChangeText={handleGovernorate}
-            placeholder={'Governorate'}
+            placeholder={t('New_Address_Form.governorate')}
             value={governorate}
           />
         </View>
 
         <BaseButton
           onPress={dismissAll}
-          label={t('common:Submit')}
+          label={t('New_Address_Form.save_btn')}
           style={[gutters.marginVertical_10]}
           width={moderateScale(133)}
           height={moderateScale(45)}
