@@ -2,5 +2,24 @@
   "title": "Scan",
   "scanBtn": "Start Identification",
   "subtitle": "Scan your ID document",
-  "description": "Please make sure that all information is within the borders of the scanner"
+  "description": "Please make sure that all information is within the borders of the scanner",
+  "AdditionalInformation": {
+    "title": "Additional Personal information",
+    "description": "Please verify the scanned information matches the front & Back of your ID.",
+    "Email": "Email",
+    "IdAddress": "Address on ID",
+    "status": "Marital Status",
+    "Employment": "Employment Type",
+    "income": "Income",
+    "dependentsTitle": "Dependents",
+    "dependentsSubTitle1": "How many people are in your care ?",
+    "dependentsSubTitle2": "(Grandparents, Parents, spouse, Children,...)"
+  },
+  "New_Address_Form": {
+    "formTitle": "New Address",
+    "street": "Street",
+    "area": "Area",
+    "governorate": "Governorate",
+    "save_btn": "Save"
+  }
 }
