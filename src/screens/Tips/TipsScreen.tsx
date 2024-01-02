@@ -31,7 +31,7 @@ function TipsScreen() {
   const navigation = useNavigation<TipsScreenNavigationProp>();
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
-    navigation.navigate(Pages.REGISTRATION_SCREEN);
+    navigation.navigate(Pages.STARTUP_SCREEN);
   };
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);

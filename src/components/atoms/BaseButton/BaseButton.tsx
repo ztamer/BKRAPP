@@ -16,6 +16,7 @@ interface BaseButtonProps {
   labelStyle?: StyleProp<TextStyle>;
   width?: number;
   height?: number;
+  light?: boolean;
 }
 
 const BaseButton: React.FC<BaseButtonProps> = ({
@@ -25,6 +26,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   width,
   style,
   labelStyle,
+  light,
 }) => {
   const { common, fonts, layout } = useTheme();
 
@@ -32,7 +34,10 @@ const BaseButton: React.FC<BaseButtonProps> = ({
     <TouchableOpacity
       style={[
         common.border10,
-        common.backgroundBlue,
+        common.borderOne,
+        light
+          ? common.backgroundWhite
+          : [common.backgroundBlue, common.borderNone],
         layout.center,
         style,
         {
@@ -41,7 +46,14 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         },
       ]}
       onPress={onPress}>
-      <Text style={[fonts.textLight, fonts.size_16, fonts.bold, labelStyle]}>
+      <Text
+        style={[
+          fonts.textLight,
+          fonts.size_16,
+          fonts.bold,
+          labelStyle,
+          light && fonts.textSecondary,
+        ]}>
         {label}
       </Text>
     </TouchableOpacity>

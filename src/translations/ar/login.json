@@ -2,6 +2,8 @@
   "SignUPScreen": {
     "SignUP_title": "تسجيل",
     "SignUP_BTN": "اشتراك",
+    "SignIN_BTN": "تسجيل الدخول",
+    "Create_New_Account": "إنشاء حساب جديد",
     "SignUP_Subtitle_Text": "أفضل طريقة لإدارة حسابك الجاري وبطاقة الائتمان وحسابات التوفير والائتمان",
     "SignUP_CodeClient_Input": "رقم العميل",
     "SignUP_CodeClient_Hint": "الرجاء إدخال الرمز الخاص بك",
@@ -23,18 +25,16 @@
   "OnBoardingProcessScreen": {
     "OnBoardingTitle": "On-Boarding",
     "TitleOnBoarding": "عش تجربة الخدمات المصرفية عبر الإنترنت",
-    "Manual":"يدوي",
-    "OCR":"OCR",
-    "Camera":"الة تصوير",
-    "Gallery":"صور",
-    "Upload":"تحميل",
-    "InfoMessage":"يرجى تحميل بطاقة الهوية الوطنية أولا",
-    "Scanning":"مسح",
-    "ErrorMsg":"لقد حددت صورة خاطئة ، يرجى المحاولة مرة أخرى",
-    "cameraRefusedAccess":"لم تضمن الوصول إلى الكاميرا ، يرجى المحاولة مرة أخرى",
-    "galleryRefusedAccess":"لم تضمن الوصول إلى المعرض ، يرجى المحاولة مرة أخرى"
-
-
+    "Manual": "يدوي",
+    "OCR": "OCR",
+    "Camera": "الة تصوير",
+    "Gallery": "صور",
+    "Upload": "تحميل",
+    "InfoMessage": "يرجى تحميل بطاقة الهوية الوطنية أولا",
+    "Scanning": "مسح",
+    "ErrorMsg": "لقد حددت صورة خاطئة ، يرجى المحاولة مرة أخرى",
+    "cameraRefusedAccess": "لم تضمن الوصول إلى الكاميرا ، يرجى المحاولة مرة أخرى",
+    "galleryRefusedAccess": "لم تضمن الوصول إلى المعرض ، يرجى المحاولة مرة أخرى"
   },
   "ForgotPasswordScreen": {
     "ForgotPassword": "إسترجاع كلمات السر",

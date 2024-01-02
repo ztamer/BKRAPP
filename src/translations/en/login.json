@@ -1,7 +1,9 @@
 {
   "SignUPScreen": {
     "SignUP_title": "Registration",
+    "Create_New_Account": "Create New Account",
     "SignUP_BTN": "Sign up",
+    "SignIN_BTN": "Sign In",
     "SignUP_Subtitle_Text": "Let’s get started with your mobile number",
     "SignUP_CodeClient_Input": "Costumer number",
     "SignUP_CodeClient_Hint": "Please entre your code",
@@ -23,17 +25,16 @@
   "OnBoardingProcessScreen": {
     "OnBoardingTitle": "On-Boarding",
     "TitleOnBoarding": "Live the experience of online banking",
-    "Manual":"Manual",
-    "OCR":"OCR",
-    "Camera":"Camera",
-    "Gallery":"Gallery",
-    "Upload":"Upload",
-    "InfoMessage":"Please upload CIN first",
-    "Scanning":"Scanning",
-    "ErrorMsg":"You selected the wrong image, please try again",
-    "cameraRefusedAccess":"You didn't guarantee the access to camera, please try again",
-    "galleryRefusedAccess":"You didn't guarantee the access to gallery, please try again"
-
+    "Manual": "Manual",
+    "OCR": "OCR",
+    "Camera": "Camera",
+    "Gallery": "Gallery",
+    "Upload": "Upload",
+    "InfoMessage": "Please upload CIN first",
+    "Scanning": "Scanning",
+    "ErrorMsg": "You selected the wrong image, please try again",
+    "cameraRefusedAccess": "You didn't guarantee the access to camera, please try again",
+    "galleryRefusedAccess": "You didn't guarantee the access to gallery, please try again"
   },
   "ForgotPasswordScreen": {
     "ForgotPassword": "Forgot Password",
@@ -63,5 +64,4 @@
     "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next times.",
     "otp_description": "We Will send you a one time password on this Mobile Number"
   }
-
 }

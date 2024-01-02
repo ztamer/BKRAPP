@@ -6,17 +6,25 @@ import { BaseHeader } from '@/components/molecules';
 interface BuisnessProcessWrapperProps {
   children: ReactNode;
   showLanguageButton?: boolean;
+  showLogo?: boolean;
+  showBackButton?: boolean;
 }
 function BuisnessProcessWrapper({
   children,
   showLanguageButton,
+  showLogo,
+  showBackButton,
 }: BuisnessProcessWrapperProps) {
   const { layout, common, gutters } = useTheme();
 
   return (
     <SafeAreaView
       style={[layout.flex_1, common.backgroundWhite, common.borderNone]}>
-      <BaseHeader showLanguageButton={showLanguageButton} />
+      <BaseHeader
+        showLanguageButton={showLanguageButton}
+        showLogo={showLogo}
+        showBackButton={showBackButton}
+      />
       <View
         style={[
           layout.itemsCenter,

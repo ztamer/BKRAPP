@@ -1,7 +1,7 @@
 export enum Pages {
   WELCOME_SCREEN = 'WelcomeScreen',
   SCANNER_SCREEN = 'ScannerScreen',
-  STARTUP_SCREEN = 'StartupScreen',
+  STARTUP_SCREEN = 'Startup',
   TIPS_SCREEN = 'TipsScreen',
   LOGIN_SCREEN = 'LoginScreen',
   REGISTRATION_SCREEN = 'RegistrationScreen',

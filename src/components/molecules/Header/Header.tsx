@@ -12,8 +12,14 @@ import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
+  showLogo?: boolean;
+  showBackButton?: boolean;
 }
-const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
+const Header: React.FC<HeaderProps> = ({
+  showLanguageButton = true,
+  showLogo = true,
+  showBackButton = true,
+}) => {
   const { images, layout, gutters } = useTheme();
   const navigation = useNavigation();
   const [language, setLanguage] = useState<Languages>(
@@ -48,14 +54,25 @@ const Header: React.FC<HeaderProps> = ({ showLanguageButton = true }) => {
         gutters.paddingVertical_10,
         isRTL && layout.rowReverse,
       ]}>
-      <TouchableOpacity onPress={handleBackPress} style={[gutters.padding_10]}>
-        <BackIcon style={[isRTL && { transform: [{ rotate: '180deg' }] }]} />
-      </TouchableOpacity>
-      <ImageVariant
-        source={images.logo}
-        resizeMode={'contain'}
-        style={[layout.z1, layout.flex_1, layout.itemsCenter, styles.topImage]}
-      />
+      {showBackButton && (
+        <TouchableOpacity
+          onPress={handleBackPress}
+          style={[gutters.padding_10]}>
+          <BackIcon style={[isRTL && { transform: [{ rotate: '180deg' }] }]} />
+        </TouchableOpacity>
+      )}
+      {showLogo && (
+        <ImageVariant
+          source={images.logo}
+          resizeMode={'contain'}
+          style={[
+            layout.z1,
+            layout.flex_1,
+            layout.itemsCenter,
+            styles.topImage,
+          ]}
+        />
+      )}
       {showLanguageButton && (
         <TouchableOpacity
           onPress={event =>

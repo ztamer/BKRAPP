@@ -28,6 +28,7 @@ const images = () => {
       [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
       [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
       [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),
+      [IllustrationName.LOGO]: require('./assets/images/completeLogo.png'),
     },
   };
 };
