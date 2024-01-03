@@ -8,13 +8,13 @@ import {
 } from '@/components/template';
 import { Modals, Pages } from '@/enums/Pages';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { BaseButton, Illustration } from '@/components/atoms';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { useTranslation } from 'react-i18next';
+import { PINCodeInput } from '@/components/organism';
 
 type PINModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -77,7 +77,7 @@ const PinCodeModal = () => {
               {t('OTPScreen.pass_code_description')}
             </Text>
           </View>
-          <PinCodeInput
+          <PINCodeInput
             onFulfill={handleFulfill}
             isBottomSheet
             showTimer={false}

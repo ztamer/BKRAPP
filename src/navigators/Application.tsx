@@ -9,6 +9,7 @@ import {
   Startup,
   TipsScreen,
   WelcomeScreen,
+  HomeScreen,
 } from '@/screens';
 import { useTheme } from '@/theme';
 
@@ -40,13 +41,14 @@ function ApplicationNavigator() {
       onStateChange={onStateChange}>
       <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
         <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
-        <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
-        <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
         <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+        <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
         <Stack.Screen
           name={Pages.REGISTRATION_SCREEN}
           component={RegistrationScreen}
         />
+        <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
         <Stack.Screen
           name={Pages.ADDITIONAL_INFORMATION_SCREEN}
           component={AdditionalInformationScreen}
