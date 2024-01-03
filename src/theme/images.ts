@@ -22,16 +22,6 @@ const images = () => {
       tip_2: require('./assets/images/tips/Wallet-amico.png'),
       tip_3: require('./assets/images/tips/tip3.png'),
     },
-    deals: {
-      deal_1: require('./assets/images/deals/category1.png'),
-      deal_2: require('./assets/images/deals/category2.png'),
-      deal_3: require('./assets/images/deals/category3.png'),
-    },
-    home: {
-      home_1: require('./assets/images/home/BIS.png'),
-      home_2: require('./assets/images/home/BICC.png'),
-      home_3: require('./assets/images/home/DIS.png'),
-    },
     illustration: {
       [IllustrationName.OTP]: require('./assets/images/illustration/otp.png'),
       [IllustrationName.PASS_CODE]: require('./assets/images/illustration/passcode.png'),

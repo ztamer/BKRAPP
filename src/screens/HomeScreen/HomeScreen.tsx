@@ -9,6 +9,7 @@ import { BuisnessProcessWrapper } from '@/components/template';
 import { DropDownSelectBox } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import { OrganizationCard, BestDealsSection } from '@/components/organism';
+import { CATEGORY_LIST, UNIVERSITY_DATA } from '@/__mocks__/home';
 
 export type Organization = {
   id: number;
@@ -23,40 +24,11 @@ type HomeScreenNavigationProp = StackNavigationProp<
   Pages.HOME_SCREEN
 >;
 function HomeScreen() {
-  const { fonts, layout, gutters, images } = useTheme();
+  const { fonts, layout, gutters } = useTheme();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const handleSigneInBtn = () => {
     navigation.navigate(Pages.STARTUP_SCREEN);
   };
-  const categoriesList = [
-    { key: 'a', value: 'Liverpool international School' },
-    { key: 'b', value: 'Dome International School' },
-    { key: 'c', value: 'British International College' },
-    { key: 'd', value: 'Digital school' },
-  ];
-  const UNIVERSITY_DATA = [
-    {
-      id: 1,
-      imagePath: images.home.home_3,
-      titleAR: 'British International College',
-      title: 'British International College',
-      price: ' 300,000 EGP',
-    },
-    {
-      id: 2,
-      imagePath: images.home.home_2,
-      titleAR: 'خطط سداد مرنة',
-      title: 'Flexible payment plans',
-      price: ' 230,000 EGP',
-    },
-    {
-      id: 3,
-      imagePath: images.home.home_1,
-      titleAR: 'التحقق السريع',
-      title: 'Fast Verification',
-      price: ' 200,000 EGP',
-    },
-  ];
   return (
     <BuisnessProcessWrapper showLogo={false} showBackButton={false}>
       <View style={[layout.selfStart, gutters.marginVertical_12]}>
@@ -65,10 +37,10 @@ function HomeScreen() {
       <BestDealsSection onPress={() => console.log('press')} />
       <DropDownSelectBox
         setSelected={val => console.log('selected', val)}
-        data={categoriesList}
+        data={CATEGORY_LIST}
         save={'key'}
         placeholder={'form_fields.category'}
-        defaultOption={categoriesList[1]}
+        defaultOption={CATEGORY_LIST[1]}
         search={false}
         maxWidth={moderateScale(335)}
       />

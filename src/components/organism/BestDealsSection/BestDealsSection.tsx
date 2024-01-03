@@ -17,6 +17,7 @@ import Carousel, {
 } from 'react-native-reanimated-carousel';
 import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { useSharedValue } from 'react-native-reanimated';
+import { BEST_DEALS } from '@/__mocks__/home';
 
 const CARD_WIDTH = Dim.getHorizontalDimension(335);
 const CARD_HEIGHT = Dim.getDimension(184);
@@ -24,32 +25,9 @@ type CheckNowProps = {
   onPress: () => void;
 };
 const BestDealsSection = ({ onPress }: CheckNowProps) => {
-  const { images, common, fonts, gutters, layout } = useTheme();
+  const { common, fonts, gutters, layout } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
-  const BEST_DEALS = [
-    {
-      id: 3,
-      imagePath: images.deals.deal_3,
-      rate: '70%',
-      categoryAR: 'Back to school',
-      category: 'Back to school',
-    },
-    {
-      id: 2,
-      imagePath: images.deals.deal_2,
-      rate: '60%',
-      categoryAR: 'Online Learning',
-      category: 'Online Learning',
-    },
-    {
-      id: 1,
-      imagePath: images.deals.deal_3,
-      rate: '20%',
-      categoryAR: 'Back to university',
-      category: 'Back to university',
-    },
-  ];
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
