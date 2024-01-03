@@ -6,9 +6,9 @@ variables:
   # ios project variables
   APP_IDENTIFIER: 'com.fabmisr'
   SCHEME: 'FabMisr'
-  PROJECT: 'FabMisr.xcodeproj'
-  WORKSPACE: 'FabMisr.xcworkspace'
-  INFO_PLIST_PATH: 'FabMisr/Info.plist'
+  PROJECT: './ios/FabMisr.xcodeproj'
+  WORKSPACE: './ios/FabMisr.xcworkspace'
+  INFO_PLIST_PATH: 'ios/FabMisr/Info.plist'
   CONFIGURATION: 'Release'
   CODE_SIGNING_IDENTITY: 'Apple Distribution'
   EXPORT_METHOD: 'ad-hoc'
@@ -150,10 +150,10 @@ build:android:
   tags:
     - ios_legacy_xcode_14_2
   before_script:
-    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - export PROJECT_DIR=${CI_PROJECT_DIR}
   script:
-    - chmod -R 777 ./ios
-    - cd ./ios
+    #- chmod -R 777 ./ios
+    #- cd ./ios
     - bundle install
     #- bundle update --bundler
     - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD
@@ -176,9 +176,19 @@ build:android:
       bundle exec fastlane run increment_build_number \
         build_number:$timestamp \
         xcodeproj:"$PROJECT"
-    - bundle exec fastlane run cocoapods try_repo_update_on_error:true
+    - |
+      cd ./ios && \
+        export SRCROOT=./ && \
+        bundle exec fastlane run cocoapods try_repo_update_on_error:true && \
+        cd ..
     # Prevent React Native packager from running each time a build is executed in Xcode
     - export RCT_NO_LAUNCH_PACKAGER=1
+    
+    #- cd ./ios    
+    #- bundle exec fastlane run cocoapods try_repo_update_on_error:true
+    # Prevent React Native packager from running each time a build is executed in Xcode
+    #- export RCT_NO_LAUNCH_PACKAGER=1
+    #- cd ..
     - |
       bundle exec fastlane ios build_and_export \
         project:"$PROJECT" \
@@ -196,21 +206,15 @@ build:android:
   artifacts:
     when: on_success
     paths:
-      - $CI_PROJECT_DIR/ios/$IPA_FILE_NAME.ipa
+      - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
 
 ios_build_dev:
   <<: *ios-build
   variables:
-    #    FIREBASE_TESTERS: define tester group
-    #    IOS variables :
-    PROJECT: 'FabMisr.xcodeproj'
-    CONFIGURATION: 'Release'
     # this var wil be one for each flavor dev or whatever the env
     APP_IDENTIFIER: 'com.fabmisr'
     EXPORT_METHOD: 'ad-hoc'
     EXPORT_METHOD_ALIAS: 'adhoc'
-    CODE_SIGNING_IDENTITY: 'Apple Distribution'
-    WORKSPACE: 'FabMisr.xcworkspace'
     SCHEME: 'FabMisr'
     # this variable is used to disable flipper in release mode
     NO_FLIPPER: 1
@@ -221,7 +225,7 @@ ios_build_dev:
       artifacts: true
     - job: code_review
   before_script:
-    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - export PROJECT_DIR=${CI_PROJECT_DIR}
     #- echo "changing versionName from the gitlab Tag "
     # creating an env variable hundling the new versionName
     #- export newVersionName=$(echo -e $CI_COMMIT_TAG | grep -Eo  '[[:digit:]]{1,2}.[[:digit:]]{1,2}.[[:digit:]]{1,2}')
@@ -277,7 +281,7 @@ deliver_ios:firebase:
     - job: ios_build_dev
       artifacts: true
   script:
-    - cd $CI_PROJECT_DIR/ios
+    #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
   only:
