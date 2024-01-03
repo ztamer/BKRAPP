@@ -5,7 +5,6 @@ import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
 } from '@/components/template';
-import { FilePenIcon } from '@/theme/assets/svg';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -17,6 +16,7 @@ import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 import { useTranslation } from 'react-i18next';
 import { NewAddressModal } from '@/screens/Modals';
+import { AddFileIcon } from '@/components/atoms/Icons';
 
 type AdditionalInformationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -69,7 +69,7 @@ const AdditionalInformationScreen = () => {
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={() => updateAddressModalRef?.current?.present()}>
-      <FilePenIcon />
+      <AddFileIcon />
     </TouchableWithoutFeedback>
   );
   return (

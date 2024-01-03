@@ -10,9 +10,9 @@ import {
   BottomSheetHandleProps,
   useBottomSheetModal,
 } from '@gorhom/bottom-sheet';
-import { CloseIcon } from '@/theme/assets/svg';
 import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
+import { CloseIcon } from '@/components/atoms/Icons';
 
 type ModalHeaderProps = Partial<BottomSheetHandleProps> & {
   title: string;

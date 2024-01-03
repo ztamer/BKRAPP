@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { I18nManager, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { BackIcon } from '@/theme/assets/svg';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -9,6 +8,7 @@ import i18next from 'i18next';
 import { isRTL } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
+import { ArrowPointIcon } from '@/components/atoms/Icons';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -58,7 +58,9 @@ const Header: React.FC<HeaderProps> = ({
         <TouchableOpacity
           onPress={handleBackPress}
           style={[gutters.padding_10]}>
-          <BackIcon style={[isRTL && { transform: [{ rotate: '180deg' }] }]} />
+          <ArrowPointIcon
+            style={[isRTL && { transform: [{ rotate: '180deg' }] }]}
+          />
         </TouchableOpacity>
       )}
       {showLogo && (

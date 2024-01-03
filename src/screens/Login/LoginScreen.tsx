@@ -8,7 +8,6 @@ import {
 import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
-import { EyeCloseIcon, EyeIcon } from '@/theme/assets/svg';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
@@ -19,6 +18,7 @@ import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 import { useTranslation } from 'react-i18next';
+import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 
 type LoginScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -63,7 +63,7 @@ const LoginScreen = () => {
           </Animated.View>
         ) : (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeCloseIcon fill={'#00468C'} />
+            <EyeHiddenIcon fill={'#00468C'} />
           </Animated.View>
         )}
       </View>

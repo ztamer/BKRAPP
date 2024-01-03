@@ -1,5 +1,4 @@
 import { Dim, moderateScale } from '@/helpers/dim';
-import { BackIcon, CloseIcon, SearchIcon } from '@/theme/assets/svg';
 import React, { useEffect, useState } from 'react';
 import {
   Dimensions,
@@ -14,6 +13,11 @@ import {
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
+import {
+  ArrowPointIcon,
+  CloseIcon,
+  SearchIcon,
+} from '@/components/atoms/Icons';
 
 type DataType = { key?: any; value?: any; disabled?: boolean | undefined };
 
@@ -263,7 +267,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                 modalVisible && (layout.rotate90 as StyleProp<ViewStyle>),
                 gutters.padding_5,
               ]}>
-              <BackIcon width={5} height={9} />
+              <ArrowPointIcon width={5} height={9} />
             </View>
           ) : (
             arrowIcon

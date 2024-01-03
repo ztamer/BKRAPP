@@ -10,7 +10,6 @@ import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
 } from '@/components/template';
-import { EyeCloseIcon, EyeIcon } from '@/theme/assets/svg';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import CheckBox from '@/components/atoms/CheckBox';
@@ -26,6 +25,7 @@ import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { TermsAndPoliciesModal } from '@/screens/Modals';
+import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -62,7 +62,7 @@ const RegistrationScreen = () => {
           </Animated.View>
         ) : (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeCloseIcon fill={'#00468C'} />
+            <EyeHiddenIcon fill={'#00468C'} />
           </Animated.View>
         )}
       </View>
