@@ -9,6 +9,7 @@ export type ApplicationStackParamList = {
   [Pages.LOGIN_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
   [Pages.PASSCODE_SCREEN]: undefined;
+  [Pages.HOME_SCREEN]: undefined;
   [Pages.ADDITIONAL_INFORMATION_SCREEN]: undefined;
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;

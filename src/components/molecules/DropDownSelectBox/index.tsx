@@ -1,0 +1,411 @@
+import { Dim, moderateScale } from '@/helpers/dim';
+import { BackIcon, CloseIcon, SearchIcon } from '@/theme/assets/svg';
+import React, { useEffect, useState } from 'react';
+import {
+  Dimensions,
+  Keyboard,
+  Modal,
+  StyleProp,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useTheme } from '@/theme';
+
+type DataType = { key?: any; value?: any; disabled?: boolean | undefined };
+
+type SelectListProps = {
+  setSelected: (selected: any) => void;
+  placeholder?: string;
+  boxStyles?: any;
+  inputStyles?: any;
+  dropdownStyles?: any;
+  dropdownItemStyles?: any;
+  dropdownTextStyles?: any;
+  maxHeight?: number;
+  maxWidth?: number;
+  data: DataType[];
+  defaultOption?: DataType;
+  searchIcon?: boolean | JSX.Element;
+  arrowIcon?: boolean | JSX.Element;
+  closeIcon?: boolean | JSX.Element;
+  search?: boolean;
+  searchPlaceholder?: string;
+  notFoundText?: string;
+  disabledItemStyles?: any;
+  dropdownSelectedItemStyles?: any;
+  disabledTextStyles?: any;
+  onSelect?: () => void;
+  save?: 'key' | 'value';
+  dropdownShown?: boolean;
+  fontFamily?: string;
+  itemHeight?: number;
+  visibleItemCount?: number;
+};
+
+const DEFAULT_DROPDOWN_CONTAINER = moderateScale(45);
+const DropDownSelectBox: React.FC<SelectListProps> = ({
+  setSelected,
+  placeholder,
+  boxStyles,
+  inputStyles,
+  dropdownStyles,
+  dropdownItemStyles,
+  dropdownSelectedItemStyles,
+  dropdownTextStyles,
+  maxHeight,
+  maxWidth,
+  data,
+  defaultOption,
+  searchIcon = false,
+  arrowIcon = false,
+  closeIcon = false,
+  search = true,
+  searchPlaceholder = 'search',
+  notFoundText = 'No data found',
+  disabledItemStyles,
+  disabledTextStyles,
+  onSelect = () => {},
+  save = 'key',
+  dropdownShown = false,
+  fontFamily,
+  itemHeight = 55,
+  visibleItemCount = 2,
+}) => {
+  const oldOption = React.useRef(null);
+  const { layout, common, gutters } = useTheme();
+  const [firstRender, setFirstRender] = React.useState<boolean>(true);
+  const [selectedValue, setSelectedValue] = React.useState<any>('');
+  const [height, setHeight] = React.useState<number>(maxHeight ?? 150);
+  const [width, setWidth] = React.useState<number>(maxWidth ?? 250);
+  const [filteredData, setFilteredData] = React.useState(data);
+  const [modalPosition, setModalPosition] = useState<{
+    top: number;
+    left: number;
+    right: number;
+  }>({ top: 0, left: 0, right: 0 });
+  const [modalVisible, setModalVisible] = useState(dropdownShown);
+  const viewRef = React.useRef<View | null>(null);
+
+  React.useEffect(() => {
+    setFilteredData(data);
+  }, [data]);
+
+  React.useEffect(() => {
+    if (firstRender) {
+      setFirstRender(false);
+      return;
+    }
+    onSelect();
+  }, [selectedValue]);
+
+  React.useEffect(() => {
+    if (
+      !firstRender &&
+      defaultOption &&
+      oldOption.current !== defaultOption.key
+    ) {
+      oldOption.current = defaultOption.key;
+      setSelected(defaultOption.key);
+      setSelectedValue(defaultOption.value);
+    }
+    if (defaultOption && firstRender && defaultOption.key !== undefined) {
+      oldOption.current = defaultOption.key;
+      setSelected(defaultOption.key);
+      setSelectedValue(defaultOption.value);
+    }
+  }, [defaultOption]);
+
+  React.useEffect(() => {
+    if (!firstRender) {
+      if (dropdownShown) showDropDown();
+      else hideDropDown();
+    }
+  }, [dropdownShown]);
+  const showDropDown = () => {
+    setModalVisible(true);
+  };
+
+  const hideDropDown = () => {
+    setModalVisible(false);
+  };
+  const calculateModalPosition = () => {
+    if (viewRef.current) {
+      viewRef.current.measure(
+        (_x, _y, modalWidth, modalHeight, pageX, pageY) => {
+          const screenWidth = Dimensions.get('window').width;
+          const maxModalWidth = screenWidth - pageX;
+          const maxModalHeight = itemHeight * visibleItemCount;
+          setModalPosition({
+            top: pageY + modalHeight + 10,
+            left: pageX,
+            right: maxModalWidth,
+          });
+          setWidth(modalWidth);
+          setHeight(maxModalHeight + 20);
+        },
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (modalVisible) {
+      calculateModalPosition();
+    }
+  }, [modalVisible]);
+  return (
+    <View style={layout.relative}>
+      {modalVisible && search ? (
+        <View
+          style={[
+            gutters.paddingHorizontal_18,
+            gutters.paddingVertical_10,
+            common.roundBorder,
+            common.borderOne,
+            layout.z10,
+            layout.row,
+            layout.justifyBetween,
+            common.borderSecondaryReset,
+            common.backgroundWhite,
+            {
+              width: maxWidth ?? Dim.getHorizontalDimension(220),
+            },
+            boxStyles,
+          ]}>
+          <View style={[layout.row, layout.center, layout.itemsCenter]}>
+            {!searchIcon ? (
+              <View
+                style={[
+                  layout.center,
+                  layout.rotate90Inverse as StyleProp<ViewStyle>,
+                ]}>
+                <SearchIcon />
+              </View>
+            ) : (
+              searchIcon
+            )}
+
+            <TextInput
+              placeholder={searchPlaceholder}
+              onChangeText={(val: string) => {
+                const result = data.filter((item: DataType) => {
+                  const valInter = val.toLowerCase();
+                  const row = item.value.toLowerCase();
+                  return row.search(valInter) > -1;
+                });
+                setFilteredData(result);
+              }}
+              style={[
+                layout.flex_1,
+                {
+                  height: Dim.getDimension(20),
+                  width: maxWidth ?? Dim.getHorizontalDimension(220),
+                  fontFamily,
+                },
+                inputStyles,
+              ]}
+            />
+            <TouchableOpacity onPress={() => hideDropDown()}>
+              {!closeIcon ? (
+                <View
+                  style={[
+                    layout.center,
+                    layout.rotate90Inverse as StyleProp<ViewStyle>,
+                  ]}>
+                  <CloseIcon />
+                </View>
+              ) : (
+                closeIcon
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+      ) : (
+        <View
+          ref={viewRef}
+          style={[
+            gutters.paddingHorizontal_5,
+            common.roundBorder,
+            common.borderOne,
+            layout.row,
+            layout.z10,
+            layout.justifyBetween,
+            layout.itemsCenter,
+            common.borderSecondaryReset,
+            common.backgroundWhite,
+            {
+              height: DEFAULT_DROPDOWN_CONTAINER,
+              width: maxWidth ?? Dim.getHorizontalDimension(220),
+            },
+            boxStyles,
+          ]}
+          onTouchEnd={() => {
+            if (!modalVisible) {
+              Keyboard.dismiss();
+              showDropDown();
+            } else {
+              hideDropDown();
+            }
+          }}>
+          <Text style={[{ fontFamily }, inputStyles]}>
+            {selectedValue === ''
+              ? placeholder || 'Select option'
+              : selectedValue}
+          </Text>
+          {!arrowIcon ? (
+            <View
+              style={[
+                layout.center,
+                layout.rotate90Inverse as StyleProp<ViewStyle>,
+                modalVisible && (layout.rotate90 as StyleProp<ViewStyle>),
+                gutters.padding_5,
+              ]}>
+              <BackIcon width={5} height={9} />
+            </View>
+          ) : (
+            arrowIcon
+          )}
+        </View>
+      )}
+      <Modal
+        animationType={'fade'}
+        transparent
+        visible={modalVisible}
+        onRequestClose={hideDropDown}
+        onShow={calculateModalPosition}
+        style={{
+          top: modalPosition.top,
+          left: modalPosition.left,
+          right: modalPosition.right,
+          height,
+          width,
+        }}>
+        <TouchableOpacity onPress={hideDropDown} style={layout.flex_1}>
+          <View
+            style={[
+              common.roundBorder,
+              common.borderSecondaryReset,
+              common.borderOne,
+              common.backgroundWhite,
+              layout.absolute,
+              gutters.padding_5,
+              {
+                top: modalPosition.top,
+                left: modalPosition.left,
+                right: modalPosition.right,
+                height,
+                width,
+              },
+              dropdownStyles,
+            ]}>
+            <ScrollView nestedScrollEnabled>
+              {filteredData.length >= 1 ? (
+                filteredData.map((item: DataType, index: number) => {
+                  const key = item.key ?? item.value ?? item;
+                  const value = item.value ?? item;
+                  const disabled = item.disabled ?? false;
+                  const isSelected = selectedValue === value;
+                  if (disabled) {
+                    return (
+                      <TouchableOpacity
+                        style={[
+                          layout.rowHCenter,
+                          common.backgroundTertiaryReset10,
+                          gutters.paddingHorizontal_10,
+                          { height: itemHeight },
+                          disabledItemStyles,
+                        ]}
+                        key={index}
+                        onPress={() => {}}>
+                        <Text style={[{ fontFamily }, disabledTextStyles]}>
+                          {value}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  }
+                  if (isSelected) {
+                    return (
+                      <TouchableOpacity
+                        style={[
+                          gutters.paddingHorizontal_10,
+                          gutters.paddingVertical_10,
+                          common.backgroundTertiaryReset10,
+                          common.roundBorder,
+                          { height: itemHeight },
+                          dropdownSelectedItemStyles,
+                        ]}
+                        key={index}>
+                        <Text
+                          style={[
+                            { fontFamily },
+                            gutters.paddingVertical_10,
+                            dropdownTextStyles,
+                          ]}>
+                          {value}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  }
+                  return (
+                    <TouchableOpacity
+                      style={[
+                        gutters.paddingHorizontal_10,
+                        gutters.paddingVertical_5,
+                        { height: itemHeight },
+                        dropdownItemStyles,
+                      ]}
+                      key={index}
+                      onPress={() => {
+                        if (save === 'value') {
+                          setSelected(value);
+                        } else {
+                          setSelected(key);
+                        }
+
+                        setSelectedValue(value);
+                        hideDropDown();
+                        setTimeout(() => {
+                          setFilteredData(data);
+                        }, 20);
+                      }}>
+                      <Text
+                        style={[
+                          { fontFamily },
+                          gutters.marginVertical_10,
+                          dropdownTextStyles,
+                        ]}>
+                        {value}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })
+              ) : (
+                <TouchableOpacity
+                  style={[
+                    gutters.paddingHorizontal_10,
+                    gutters.paddingVertical_5,
+                    dropdownItemStyles,
+                  ]}
+                  onPress={() => {
+                    setSelected(undefined);
+                    setSelectedValue('');
+                    hideDropDown();
+                    setTimeout(() => setFilteredData(data), 20);
+                  }}>
+                  <Text style={[{ fontFamily }, dropdownTextStyles]}>
+                    {notFoundText}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </ScrollView>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </View>
+  );
+};
+
+export default DropDownSelectBox;

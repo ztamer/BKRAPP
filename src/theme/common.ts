@@ -13,7 +13,7 @@ const common = () => {
         borderTopRightRadius: 8,
       },
       shadowPrimary: {
-        shadowColor: '#700124',
+        shadowColor: '#35385A',
         shadowOffset: {
           width: 0,
           height: 3,
@@ -23,7 +23,7 @@ const common = () => {
         elevation: 3,
       },
       shadowSecondary: {
-        shadowColor: 'rgba(0, 55, 135,0.4)',
+        shadowColor: 'rgba(0, 55, 135,0.3)',
         shadowOffset: {
           width: 0,
           height: 2,

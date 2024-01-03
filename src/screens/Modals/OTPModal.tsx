@@ -2,8 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { Modals } from '@/enums/Pages';
-import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
+import { Modals, Pages } from '@/enums/Pages';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import { ApplicationStackParamList } from '@/types/navigation';
@@ -15,6 +14,7 @@ import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
 } from '@/components/template';
+import { PINCodeInput } from '@/components/organism';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -26,7 +26,7 @@ const OTPModal = () => {
   const navigation = useNavigation<OTPModalNavigationProp>();
   const { t } = useTranslation(['login', 'common']);
   const handleButtonPress = () => {
-    navigation.navigate(Modals.PIN_CODE_MODAL);
+    navigation.navigate(Pages.SCANNER_SCREEN);
   };
   const modalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {
@@ -70,7 +70,7 @@ const OTPModal = () => {
             <Text style={fonts.dark}>{t('OTPScreen.otp_description')}</Text>
             <Text style={[fonts.dark, fonts.bold]}> +20 10 1234 5678</Text>
           </View>
-          <PinCodeInput onFulfill={handleFulfill} isBottomSheet />
+          <PINCodeInput onFulfill={handleFulfill} isBottomSheet />
           <BaseButton
             onPress={handleButtonPress}
             label={t('common:Submit')}

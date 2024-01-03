@@ -128,6 +128,7 @@ function IdentityScanner() {
       }
     } catch (error) {
       console.error('handlefetchOCRData ====:', error);
+      navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
     }
   };
   const onScanHandle = () => {
