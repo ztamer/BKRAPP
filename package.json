@@ -15,7 +15,7 @@
     "test:watch": "jest --watchAll",
     "type-check": "tsc",
     "test:report": "jest --collectCoverage --coverageDirectory=\"./coverage\" --ci --coverage",
-    "pod-install": "cd ios && RCT_NEW_ARCH_ENABLED=1 bundle exec pod install && cd ..",
+    "pod-install": "cd ios &&  bundle exec pod install && cd ..",
     "postinstall": "patch-package",
     "prepare": "npx husky install",
     "commit": "npx git-cz"
@@ -28,6 +28,9 @@
     "@react-navigation/stack": "^6.3.20",
     "@tanstack/react-query": "^5.8.9",
     "@valifysolutions/react-native-vidvocr": "^1.4.2",
+    "expo": "^49.0.0",
+    "expo-document-picker": "~11.5.4",
+    "expo-web-browser": "~12.3.2",
     "i18next": "^23.7.7",
     "immer": "^9.0.0",
     "ky": "^1.1.3",

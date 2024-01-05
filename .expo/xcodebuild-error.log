@@ -1,0 +1,36 @@
+2024-01-05 11:03:34.762 xcodebuild[60877:2466076] DVTCoreDeviceEnabledState: DVTCoreDeviceEnabledState_Disabled set via user default (DVTEnableCoreDevice=disabled)
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, id:7CD19FA9-25B1-4944-99F6-45931B527177, OS:16.4, name:iPhone 14 }
+{ platform:iOS Simulator, id:7CD19FA9-25B1-4944-99F6-45931B527177, OS:16.4, name:iPhone 14 }
+2024-01-05 11:03:38.634 xcodebuild[60877:2466121]  DVTPortal: Service '<DVTPortalViewDeveloperService: 0x6000028e08c0; action='viewDeveloper'>' encountered an unexpected result code from the portal ('1100')
+2024-01-05 11:03:38.634 xcodebuild[60877:2466121]  DVTPortal: Error:
+Error Domain=DVTPortalServiceErrorDomain Code=1100 "Your session has expired. Please log in." UserInfo={payload={
+    creationTimestamp = "2024-01-05T10:03:38Z";
+    httpCode = 200;
+    protocolVersion = QH65B2;
+    requestUrl = "https://developerservices2.apple.com/services/QH65B2/viewDeveloper.action";
+    responseId = "32d5865f-1763-49d8-be11-671bdad8c915";
+    resultCode = 1100;
+    resultString = "Your session has expired. Please log in.";
+    userLocale = "en_US";
+    userString = "Your session has expired. Please log in.";
+}, NSLocalizedDescription=Your session has expired. Please log in.}
+2024-01-05 11:03:38.835 xcodebuild[60877:2466121]  DVTPortal: Service '<DVTPortalViewDeveloperService: 0x600002909680; action='viewDeveloper'>' encountered an unexpected result code from the portal ('1100')
+2024-01-05 11:03:38.835 xcodebuild[60877:2466121]  DVTPortal: Error:
+Error Domain=DVTPortalServiceErrorDomain Code=1100 "Your session has expired. Please log in." UserInfo={payload={
+    creationTimestamp = "2024-01-05T10:03:38Z";
+    httpCode = 200;
+    protocolVersion = QH65B2;
+    requestUrl = "https://developerservices2.apple.com/services/QH65B2/viewDeveloper.action";
+    responseId = "5afb986b-7269-4845-9683-e4e9a7db4873";
+    resultCode = 1100;
+    resultString = "Your session has expired. Please log in.";
+    userLocale = "en_US";
+    userString = "Your session has expired. Please log in.";
+}, NSLocalizedDescription=Your session has expired. Please log in.}
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftEmitModule normal x86_64 Emitting\ module\ for\ FabMisr (in target 'FabMisr' from project 'FabMisr')
+(1 failure)
