@@ -38,8 +38,12 @@ const LoanSimulationScreen = () => {
   const handleUpdateAmount = (val: string) => {
     setRequestedAmount(toNumber(val));
   };
-  const levelDetails: AcademicLevel = route.params
-    ?.academicLevel as AcademicLevel;
+  const levelDetails: AcademicLevel = (route.params
+    ?.academicLevel as AcademicLevel) || {
+    id: 3,
+    subLevelTitle: 'KG3',
+    fees: '300.000',
+  };
   useEffect(() => {
     if (levelDetails) {
       setRequestedAmount(toNumber(levelDetails?.fees));

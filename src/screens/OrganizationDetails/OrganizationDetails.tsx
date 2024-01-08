@@ -10,7 +10,11 @@ import { BestDealsSection } from '@/components/organism';
 import { BaseButton } from '@/components/atoms';
 import { Text, View } from 'react-native';
 import { DropDownSelectBox } from '@/components/molecules';
-import { OrganizationLevel, UniversityDataItem } from '@/__mocks__/simulator';
+import {
+  OrganizationDetails,
+  OrganizationLevel,
+  UniversityDataItem,
+} from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 
 type OrganizationDetailsScreenNavigationProp = StackNavigationProp<
@@ -21,8 +25,15 @@ function OrganizationDetailsScreen() {
   const { fonts, gutters } = useTheme();
   const navigation = useNavigation<OrganizationDetailsScreenNavigationProp>();
   const route = useRoute();
-  const orgDetails: UniversityDataItem = route.params
-    ?.orgDetails as UniversityDataItem;
+  const orgDetails: UniversityDataItem = (route.params
+    ?.orgDetails as UniversityDataItem) || {
+    id: 1,
+    imagePath: require('../../__mocks__/images/home/BIS.png'),
+    titleAR: 'British International College',
+    title: 'British International College',
+    price: ' 300,000',
+    academicLevels: OrganizationDetails,
+  };
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<OrganizationLevel>();
   const [categoriesList, setCategoriesList] = useState<
