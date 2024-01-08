@@ -38,6 +38,9 @@ const common = () => {
       backgroundBlue: {
         backgroundColor: '#00468C',
       },
+      backgroundDisabledBlue: {
+        backgroundColor: rgba('#00468C', 0.5),
+      },
       backgroundTertiaryReset10: {
         backgroundColor: rgba('#00468C', 0.1),
       },

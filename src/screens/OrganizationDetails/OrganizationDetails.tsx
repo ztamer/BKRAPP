@@ -6,16 +6,21 @@ import { BuisnessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BestDealsSection } from '@/components/organism';
 import { BaseButton } from '@/components/atoms';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { DropDownSelectBox } from '@/components/molecules';
-import { OrganizationDetails, OrganizationLevel } from '@/__mocks__/simulator';
+import {
+  AcademicLevel,
+  OrganizationDetails,
+  OrganizationLevel,
+} from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
+import { CURRENCY } from '@/enums/Currencies';
 
 function OrganizationDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.ORGANIZATION_DETAILS_SCREEN>) {
-  const { fonts, gutters } = useTheme();
+  const { fonts, gutters, layout, borders, common } = useTheme();
   const orgDetails = route.params?.orgDetails || {
     id: 1,
     imagePath: require('../../__mocks__/images/home/BIS.png'),
@@ -26,6 +31,8 @@ function OrganizationDetailsScreen({
   };
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<OrganizationLevel>();
+  const [selectedSubLevel, setSelectedSubLevel] = useState<AcademicLevel>();
+  const [selectedId, setSelectedID] = useState<number>(0);
   const [categoriesList, setCategoriesList] = useState<
     OrganizationLevel[] | null
   >(null);
@@ -37,6 +44,7 @@ function OrganizationDetailsScreen({
       (item: OrganizationLevel) => item.levelId === levelId,
     );
     setSelectedAcademicLevel(selectedLevel);
+    setSelectedSubLevel(selectedAcademicLevel?.academicLevel[0]);
   };
   useEffect(() => {
     if (orgDetails) {
@@ -54,12 +62,12 @@ function OrganizationDetailsScreen({
     }
   }, [categoriesList]);
   const handleLoanSimulatorRequest = () => {
-    if (selectedAcademicLevel && selectedAcademicLevel?.academicLevel[0]) {
+    if (selectedSubLevel) {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-        academicLevel: selectedAcademicLevel.academicLevel[0],
+        academicLevel: selectedSubLevel,
       });
     } else {
-      console.error('Invalid selectedAcademicLevel:', selectedAcademicLevel);
+      console.error('Invalid selectedAcademicLevel:', selectedSubLevel);
     }
   };
 
@@ -74,24 +82,67 @@ function OrganizationDetailsScreen({
           {orgDetails?.title}
         </Text>
         {organizationList && (
-          <DropDownSelectBox
-            setSelected={(val: any) => handleSelectLevel(toNumber(val))}
-            data={organizationList}
-            save={'key'}
-            placeholder={'form_fields.category'}
-            defaultOption={organizationList[0]}
-            search={false}
-            maxWidth={moderateScale(335)}
-          />
+          <>
+            <Text style={[fonts.bold, fonts.textSecondary, fonts.size_16]}>
+              Academic Level
+            </Text>
+            <DropDownSelectBox
+              setSelected={(val: any) => handleSelectLevel(toNumber(val))}
+              data={organizationList}
+              save={'key'}
+              placeholder={'form_fields.category'}
+              defaultOption={organizationList[0]}
+              search={false}
+              maxWidth={moderateScale(335)}
+            />
+          </>
         )}
       </View>
+      {selectedAcademicLevel && (
+        <View style={gutters.marginVertical_24}>
+          <View
+            style={[
+              layout.itemsCenter,
+              layout.flex_1,
+              layout.rowHCenter,
+              layout.justifyBetween,
+            ]}>
+            {selectedAcademicLevel.academicLevel.map((item, index) => (
+              <TouchableOpacity
+                key={item.id}
+                style={[
+                  borders.rounded_24,
+                  gutters.marginVertical_16,
+                  index === 0 || index === selectedId
+                    ? common.backgroundBlue
+                    : common.backgroundDisabledBlue,
+                  { width: moderateScale(82), height: moderateScale(26) },
+                ]}
+                onPress={() => {
+                  setSelectedID(index);
+                  setSelectedSubLevel(item);
+                }}>
+                <Text style={[fonts.textLight, fonts.size_16]}>
+                  {item.subLevelTitle}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          {selectedSubLevel && (
+            <Text>
+              Annual Tuition:
+              {selectedSubLevel.fees + CURRENCY.EGP}
+            </Text>
+          )}
+        </View>
+      )}
       <BaseButton
         label={'Apply for loan'}
         onPress={handleLoanSimulatorRequest}
-        style={gutters.marginVertical_24}
-        labelStyle={fonts.size_10}
-        width={moderateScale(101)}
-        height={moderateScale(25)}
+        style={gutters.marginVertical_40}
+        labelStyle={fonts.size_16}
+        width={moderateScale(259)}
+        height={moderateScale(39)}
       />
     </BuisnessProcessWrapper>
   );

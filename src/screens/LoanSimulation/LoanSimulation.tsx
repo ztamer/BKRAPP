@@ -11,7 +11,7 @@ import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
-import { Modals, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 import { useTranslation } from 'react-i18next';
 import { EditIcon } from '@/components/atoms/Icons';
@@ -35,7 +35,7 @@ const LoanSimulationScreen = ({
   const [interestRate] = useState<number>(20); // to be dynamic value
 
   const handleButtonPress = () => {
-    navigation.navigate(Modals.OTP_MODAL);
+    navigation.navigate(Pages.STARTUP_SCREEN);
   };
   const ref = useRef<TextInput>(null);
   const handleUpdateAmount = (val: string) => {
