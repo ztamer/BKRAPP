@@ -46,6 +46,10 @@ const LoanSimulationScreen = ({
     subLevelTitle: 'KG3',
     fees: '300.000',
   };
+  const formatNumberWith3Decimals = (amount: number) => {
+    const formattedNumber = amount.toFixed(3);
+    return formattedNumber.replace(/\.?0+$/, ''); // Remove trailing zeros
+  };
   useEffect(() => {
     if (levelDetails) {
       setRequestedAmount(toNumber(levelDetails?.fees));
@@ -121,7 +125,7 @@ const LoanSimulationScreen = ({
             {t('SimulatorScreen.Monthly_Rate')}
           </Text>
           <Text style={[fonts.dark, fonts.size_32, fonts.bold, fonts.textLeft]}>
-            {`${monthlyRate} ${CURRENCY.EGP}`}
+            {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
           </Text>
         </View>
       </View>

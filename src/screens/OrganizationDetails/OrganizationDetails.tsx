@@ -41,14 +41,18 @@ function OrganizationDetailsScreen({
   useEffect(() => {
     if (orgDetails) {
       setCategoriesList(orgDetails?.academicLevels);
+    }
+  }, [orgDetails]);
+  useEffect(() => {
+    if (categoriesList) {
       setOrganizationList(
-        categoriesList?.map(item => ({
+        categoriesList.map(item => ({
           key: item.levelId,
           value: item.levelTitle,
         })),
       );
     }
-  }, [orgDetails]);
+  }, [categoriesList]);
   const handleLoanSimulatorRequest = () => {
     if (selectedAcademicLevel && selectedAcademicLevel?.academicLevel[0]) {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
