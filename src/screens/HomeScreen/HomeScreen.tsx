@@ -23,7 +23,6 @@ function HomeScreen() {
     { key: number; value: string }[] | null
   >();
   const handleSigneInBtn = (item: UniversityDataItem) => {
-    console.log('from hom to details ===', item);
     navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
       orgDetails: item,
     });

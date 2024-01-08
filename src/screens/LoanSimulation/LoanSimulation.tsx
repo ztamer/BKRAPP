@@ -1,5 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Text, TouchableWithoutFeedback, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  InteractionManager,
+  Text,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
@@ -16,6 +21,7 @@ import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
 import { AcademicLevel } from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
+import { TextInput } from 'react-native-gesture-handler';
 
 type LoanSimulationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -35,6 +41,7 @@ const LoanSimulationScreen = () => {
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
   };
+  const ref = useRef<TextInput>(null);
   const handleUpdateAmount = (val: string) => {
     setRequestedAmount(toNumber(val));
   };
@@ -61,7 +68,11 @@ const LoanSimulationScreen = () => {
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
-      onPress={() => console.log('update amount')}>
+      onPress={() => {
+        void InteractionManager.runAfterInteractions(() => {
+          ref?.current?.focus();
+        });
+      }}>
       <EditIcon
         fill={'#BFC6CC'}
         width={moderateScale(24)}
@@ -85,6 +96,7 @@ const LoanSimulationScreen = () => {
               {levelDetails?.subLevelTitle}
             </Text>
             <TextInputField
+              ref={ref}
               onChangeText={handleUpdateAmount}
               placeholder={'Requested Amount'}
               rightAccessory={updateRequestedAmount}
