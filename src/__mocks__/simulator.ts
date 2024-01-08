@@ -1,3 +1,118 @@
+export interface AcademicLevel {
+  id: number;
+  subLevelTitle: string;
+  fees: string;
+}
+
+export interface OrganizationLevel {
+  levelId: number;
+  levelTitle: string;
+  academicLevel: AcademicLevel[];
+}
+export interface UniversityDataItem {
+  id: number;
+  imagePath: any;
+  titleAR: string;
+  title: string;
+  price: string;
+  academicLevels: OrganizationLevel[];
+}
+export const OrganizationDetails: OrganizationLevel[] = [
+  {
+    levelId: 1,
+    levelTitle: 'Kindergarten',
+    academicLevel: [
+      {
+        id: 1,
+        subLevelTitle: 'KG1',
+        fees: '200.000',
+      },
+      {
+        id: 2,
+        subLevelTitle: 'KG2',
+        fees: '250.000',
+      },
+      {
+        id: 3,
+        subLevelTitle: 'KG3',
+        fees: '300.000',
+      },
+    ],
+  },
+  {
+    levelId: 2,
+    levelTitle: 'Elementary school',
+    academicLevel: [
+      {
+        id: 1,
+        subLevelTitle: 'EL1',
+        fees: '200.000',
+      },
+      {
+        id: 2,
+        subLevelTitle: 'EL2',
+        fees: '250.000',
+      },
+      {
+        id: 3,
+        subLevelTitle: 'EL3',
+        fees: '340.000',
+      },
+      {
+        id: 4,
+        subLevelTitle: 'EL4',
+        fees: '400.000',
+      },
+    ],
+  },
+  {
+    levelId: 3,
+    levelTitle: 'High School',
+    academicLevel: [
+      {
+        id: 1,
+        subLevelTitle: 'HS1',
+        fees: '250.000',
+      },
+      {
+        id: 2,
+        subLevelTitle: 'HS2',
+        fees: '280.000',
+      },
+      {
+        id: 3,
+        subLevelTitle: 'HS3',
+        fees: '330.000',
+      },
+    ],
+  },
+];
+export const UNIVERSITY_DATA: UniversityDataItem[] = [
+  {
+    id: 1,
+    imagePath: require('./images/home/BIS.png'),
+    titleAR: 'British International College',
+    title: 'British International College',
+    price: ' 300,000',
+    academicLevels: OrganizationDetails,
+  },
+  {
+    id: 2,
+    imagePath: require('./images/home/DIS.png'),
+    titleAR: 'Liverpool international School',
+    title: 'Liverpool international School',
+    price: ' 230,000',
+    academicLevels: OrganizationDetails,
+  },
+  {
+    id: 3,
+    imagePath: require('./images/home/BICC.png'),
+    titleAR: 'Dome International School',
+    title: 'Dome International School',
+    price: ' 200 0000,000',
+    academicLevels: OrganizationDetails,
+  },
+];
 export const LoanCategories = {
   header: {
     statusCode: '000',

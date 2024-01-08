@@ -11,6 +11,8 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.ADDITIONAL_INFORMATION_SCREEN]: undefined;
+  [Pages.LOAN_SIMULATION_SCREEN]: any;
+  [Pages.ORGANIZATION_DETAILS_SCREEN]: any;
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
 };

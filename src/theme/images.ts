@@ -3,6 +3,7 @@ import { IllustrationName } from '@/enums/Illustration';
 const images = () => {
   return {
     logo: require('./assets/images/logo.png'),
+    completeLogo: require('./assets/images/completeLogo.png'),
     translate: require('./assets/images/translate.png'),
     welcome: {
       illustration: require('./assets/images/welcome/welcome-1.png'),
@@ -28,7 +29,6 @@ const images = () => {
       [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
       [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
       [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),
-      [IllustrationName.LOGO]: require('./assets/images/completeLogo.png'),
     },
   };
 };

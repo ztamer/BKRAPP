@@ -1,7 +1,4 @@
 import { View, DimensionValue } from 'react-native';
-
-import LogoLight from '@/theme/assets/images/logo.png';
-
 import { ImageVariant } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { isImageSourcePropType } from '@/types/guards/image';
@@ -13,9 +10,9 @@ type Props = {
 };
 
 function Brand({ height, width, mode }: Props) {
-  const { layout } = useTheme();
+  const { layout, images } = useTheme();
 
-  if (!isImageSourcePropType(LogoLight) || !isImageSourcePropType(LogoLight)) {
+  if (!isImageSourcePropType(images.completeLogo)) {
     throw new Error('Image source is not valid');
   }
 
@@ -24,8 +21,8 @@ function Brand({ height, width, mode }: Props) {
       <ImageVariant
         testID={'brand-img'}
         style={[layout.fullHeight, layout.fullWidth]}
-        source={LogoLight}
-        sourceDark={LogoLight}
+        source={images.completeLogo}
+        sourceDark={images.completeLogo}
         resizeMode={mode}
       />
     </View>

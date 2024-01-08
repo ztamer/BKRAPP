@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { I18nManager, StyleSheet, TouchableOpacity, View } from 'react-native';
+import {
+  I18nManager,
+  StyleProp,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
@@ -58,9 +65,7 @@ const Header: React.FC<HeaderProps> = ({
         <TouchableOpacity
           onPress={handleBackPress}
           style={[gutters.padding_10]}>
-          <ArrowPointIcon
-            style={[isRTL && { transform: [{ rotate: '180deg' }] }]}
-          />
+          <ArrowPointIcon style={[layout.rotate90 as StyleProp<ViewStyle>]} />
         </TouchableOpacity>
       )}
       {showLogo && (

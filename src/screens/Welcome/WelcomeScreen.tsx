@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import SafeScreen from '@/components/template/SafeScreen/SafeScreen';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { useNavigation } from '@react-navigation/native';
@@ -10,6 +9,7 @@ import useTheme from '@/theme/hooks/useTheme';
 import { moderateScale } from '@/helpers/dim';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
+import { BuisnessProcessWrapper } from '@/components/template';
 
 type WelcomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -25,7 +25,10 @@ const WelcomeScreen: React.FC = () => {
   };
 
   return (
-    <SafeScreen>
+    <BuisnessProcessWrapper
+      showLogo
+      showLanguageButton={false}
+      showBackButton={false}>
       <View
         style={[
           layout.flex_1,
@@ -54,7 +57,7 @@ const WelcomeScreen: React.FC = () => {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
-    </SafeScreen>
+    </BuisnessProcessWrapper>
   );
 };
 

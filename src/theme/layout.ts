@@ -109,6 +109,9 @@ export default {
   crop: {
     overflow: 'hidden',
   },
+  flow: {
+    overflow: 'visible',
+  },
   hide: {
     display: 'none',
   },

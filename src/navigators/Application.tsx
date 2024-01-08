@@ -10,6 +10,8 @@ import {
   TipsScreen,
   WelcomeScreen,
   HomeScreen,
+  OrganizationDetailsScreen,
+  LoanSimulationScreen,
 } from '@/screens';
 import { useTheme } from '@/theme';
 
@@ -54,6 +56,14 @@ function ApplicationNavigator() {
           component={AdditionalInformationScreen}
         />
         <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
+        <Stack.Screen
+          name={Pages.LOAN_SIMULATION_SCREEN}
+          component={LoanSimulationScreen}
+        />
+        <Stack.Screen
+          name={Pages.ORGANIZATION_DETAILS_SCREEN}
+          component={OrganizationDetailsScreen}
+        />
         <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
           <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
           <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />

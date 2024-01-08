@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
-import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
-import { BaseButton, Illustration } from '@/components/atoms';
+import { BaseButton } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { useNavigation } from '@react-navigation/native';
 import { BuisnessProcessWrapper } from '@/components/template';
+import Brand from '../../components/molecules/Brand/Brand';
 
 type StartupScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -30,7 +30,7 @@ function Startup() {
   return (
     <BuisnessProcessWrapper showLogo={false} showBackButton={false}>
       <View style={[layout.center, gutters.rowGap_18, gutters.marginTop_80]}>
-        <Illustration name={IllustrationName.LOGO} size={IllustrationSize.L} />
+        <Brand />
         <BaseButton
           onPress={handleSigneInBtn}
           label={t('login:SignUPScreen.SignIN_BTN')}

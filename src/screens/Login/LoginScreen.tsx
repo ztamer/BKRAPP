@@ -59,11 +59,19 @@ const LoginScreen = () => {
       <View>
         {!hidePassword ? (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeIcon fill={'#00468C'} />
+            <EyeIcon
+              fill={'#00468C'}
+              width={moderateScale(24)}
+              height={moderateScale(24)}
+            />
           </Animated.View>
         ) : (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeHiddenIcon fill={'#00468C'} />
+            <EyeHiddenIcon
+              fill={'#00468C'}
+              width={moderateScale(24)}
+              height={moderateScale(24)}
+            />
           </Animated.View>
         )}
       </View>

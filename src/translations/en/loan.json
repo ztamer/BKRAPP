@@ -1,0 +1,11 @@
+{
+  "SimulatorScreen": {
+    "Title": "Loan Request",
+    "Subtitle": "Set the perfect loan conditions for you",
+    "Apply_BTN": "Apply",
+    "Cost_Label": "Cost for ",
+    "Tenure_Label": "Tenure",
+    "Interest_Rate": "Interest Rate:",
+    "Monthly_Rate": "Estimated Monthly Rate"
+  }
+}

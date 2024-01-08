@@ -23,8 +23,12 @@ const CARD_WIDTH = Dim.getHorizontalDimension(335);
 const CARD_HEIGHT = Dim.getDimension(184);
 type CheckNowProps = {
   onPress: () => void;
+  showDetailsSection?: boolean;
 };
-const BestDealsSection = ({ onPress }: CheckNowProps) => {
+const BestDealsSection = ({
+  onPress,
+  showDetailsSection = true,
+}: CheckNowProps) => {
   const { common, fonts, gutters, layout } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
@@ -44,27 +48,29 @@ const BestDealsSection = ({ onPress }: CheckNowProps) => {
               gutters.marginVertical_5,
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
-            <View
-              style={[
-                layout.absolute,
-                { left: moderateScale(45), top: moderateScale(30) },
-                isRTL && (layout.mirror as StyleProp<ViewStyle>),
-                { right: moderateScale(45) },
-              ]}>
-              <Text style={[fonts.bold, fonts.size_24]}>
-                {BEST_DEALS[item].rate}
-              </Text>
-              <Text>Best Deal on</Text>
-              <Text>{BEST_DEALS[item].category}</Text>
-              <BaseButton
-                label={'see details'}
-                onPress={onPress}
-                style={gutters.marginTop_24}
-                labelStyle={fonts.size_14}
-                width={Dim.getHorizontalDimension(85)}
-                height={Dim.getDimension(35)}
-              />
-            </View>
+            {showDetailsSection && (
+              <View
+                style={[
+                  layout.absolute,
+                  { left: moderateScale(45), top: moderateScale(30) },
+                  isRTL && (layout.mirror as StyleProp<ViewStyle>),
+                  { right: moderateScale(45) },
+                ]}>
+                <Text style={[fonts.bold, fonts.size_24]}>
+                  {BEST_DEALS[item].rate}
+                </Text>
+                <Text>Best Deal on</Text>
+                <Text>{BEST_DEALS[item].category}</Text>
+                <BaseButton
+                  label={'see details'}
+                  onPress={onPress}
+                  style={gutters.marginTop_24}
+                  labelStyle={fonts.size_14}
+                  width={Dim.getHorizontalDimension(85)}
+                  height={Dim.getDimension(35)}
+                />
+              </View>
+            )}
           </ImageBackground>
         )}
       </View>

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { SafeScreen } from '@/components/template';
+import { BuisnessProcessWrapper } from '@/components/template';
 import { StyleSheet, Text, View } from 'react-native';
 import Carousel, {
   ICarouselInstance,
@@ -117,7 +117,10 @@ function TipsScreen() {
     );
   };
   return (
-    <SafeScreen>
+    <BuisnessProcessWrapper
+      showLogo
+      showLanguageButton={false}
+      showBackButton={false}>
       <>
         <Carousel
           ref={carouselRef}
@@ -167,7 +170,7 @@ function TipsScreen() {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
-    </SafeScreen>
+    </BuisnessProcessWrapper>
   );
 }
 

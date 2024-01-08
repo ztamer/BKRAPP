@@ -16,7 +16,7 @@ import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 import { useTranslation } from 'react-i18next';
 import { NewAddressModal } from '@/screens/Modals';
-import { AddFileIcon } from '@/components/atoms/Icons';
+import { EditIcon } from '@/components/atoms/Icons';
 
 type AdditionalInformationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -69,7 +69,11 @@ const AdditionalInformationScreen = () => {
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={() => updateAddressModalRef?.current?.present()}>
-      <AddFileIcon />
+      <EditIcon
+        fill={'#BFC6CC'}
+        width={moderateScale(24)}
+        height={moderateScale(24)}
+      />
     </TouchableWithoutFeedback>
   );
   return (

@@ -3,13 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { BaseButton, ImageVariant } from '@/components/atoms';
-import { Organization } from '@/screens/HomeScreen/HomeScreen';
+import { UniversityDataItem } from '@/__mocks__/simulator';
 
 export const ILLUSTRATION_HEIGHT = moderateScale(215);
 export const ILLUSTRATION_WIDTH = Dim.getHorizontalDimension(295);
 
 type OrganizationCardProps = {
-  item: Organization;
+  item: UniversityDataItem;
   handleDetails: () => void;
 };
 const OrganizationCard = ({ item, handleDetails }: OrganizationCardProps) => {
