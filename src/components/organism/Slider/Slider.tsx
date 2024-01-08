@@ -154,7 +154,7 @@ const Slider = ({
     };
   });
   const handleAmountChange = useCallback(() => {
-    onChange({ unit: Period.YEAR, value: currentValue });
+    onChange({ unit: Period.MONTH, value: currentValue });
   }, [currentValue]);
   return (
     <View style={{ width }} testID={TestIDs.SLIDER_CONTAINER}>
@@ -175,7 +175,9 @@ const Slider = ({
           </Animated.View>
         </PanGestureHandler>
       ) : (
-        <Text style={[fonts.textLeft, fonts.bold, fonts.size_20, fonts.dark]}>
+        <Text
+          testID={TestIDs.SLIDER_TRACKER}
+          style={[fonts.textLeft, fonts.bold, fonts.size_20, fonts.dark]}>
           {`${currentValue} ${Period.MONTH}`}
         </Text>
       )}
@@ -206,7 +208,6 @@ const Slider = ({
           ]}
         />
         <PanGestureHandler
-          testID={TestIDs.SLIDER_TRACKER}
           onGestureEvent={memoizedGestureHandler}
           onEnded={handleAmountChange}>
           <Animated.View

@@ -1,32 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { BuisnessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BestDealsSection } from '@/components/organism';
 import { BaseButton } from '@/components/atoms';
 import { Text, View } from 'react-native';
 import { DropDownSelectBox } from '@/components/molecules';
-import {
-  OrganizationDetails,
-  OrganizationLevel,
-  UniversityDataItem,
-} from '@/__mocks__/simulator';
+import { OrganizationDetails, OrganizationLevel } from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 
-type OrganizationDetailsScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.ORGANIZATION_DETAILS_SCREEN
->;
-function OrganizationDetailsScreen() {
+function OrganizationDetailsScreen({
+  navigation,
+  route,
+}: ApplicationScreenProps<Pages.ORGANIZATION_DETAILS_SCREEN>) {
   const { fonts, gutters } = useTheme();
-  const navigation = useNavigation<OrganizationDetailsScreenNavigationProp>();
-  const route = useRoute();
-  const orgDetails: UniversityDataItem = (route.params
-    ?.orgDetails as UniversityDataItem) || {
+  const orgDetails = route.params?.orgDetails || {
     id: 1,
     imagePath: require('../../__mocks__/images/home/BIS.png'),
     titleAR: 'British International College',

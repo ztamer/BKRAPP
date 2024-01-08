@@ -1,5 +1,6 @@
 import { Modals, Pages } from '@/enums/Pages';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { AcademicLevel, UniversityDataItem } from '@/__mocks__/simulator';
 
 export type ApplicationStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;
@@ -11,11 +12,11 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.ADDITIONAL_INFORMATION_SCREEN]: undefined;
-  [Pages.LOAN_SIMULATION_SCREEN]: any;
-  [Pages.ORGANIZATION_DETAILS_SCREEN]: any;
+  [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
+  [Pages.ORGANIZATION_DETAILS_SCREEN]: { orgDetails: UniversityDataItem };
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
 };
 
-export type ApplicationScreenProps =
-  StackScreenProps<ApplicationStackParamList>;
+export type ApplicationScreenProps<T extends keyof ApplicationStackParamList> =
+  StackScreenProps<ApplicationStackParamList, T>;

@@ -9,9 +9,7 @@ import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
@@ -23,11 +21,10 @@ import { AcademicLevel } from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 import { TextInput } from 'react-native-gesture-handler';
 
-type LoanSimulationScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.LOAN_SIMULATION_SCREEN
->;
-const LoanSimulationScreen = () => {
+const LoanSimulationScreen = ({
+  navigation,
+  route,
+}: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['loan']);
   const [requestedAmount, setRequestedAmount] = useState<number>(
@@ -36,8 +33,7 @@ const LoanSimulationScreen = () => {
   const [monthlyRate, setMonthlyRate] = useState<number>(0);
   const [tenur, setTenur] = useState<number>(5);
   const [interestRate] = useState<number>(20); // to be dynamic value
-  const navigation = useNavigation<LoanSimulationScreenNavigationProp>();
-  const route = useRoute();
+
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
   };
@@ -45,8 +41,7 @@ const LoanSimulationScreen = () => {
   const handleUpdateAmount = (val: string) => {
     setRequestedAmount(toNumber(val));
   };
-  const levelDetails: AcademicLevel = (route.params
-    ?.academicLevel as AcademicLevel) || {
+  const levelDetails: AcademicLevel = route.params?.academicLevel || {
     id: 3,
     subLevelTitle: 'KG3',
     fees: '300.000',
