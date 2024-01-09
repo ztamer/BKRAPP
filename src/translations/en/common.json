@@ -7,6 +7,7 @@
   "Simulator": "Simulator",
   "Agencies": "Branches",
   "Contact": "Contact",
+  "Greeting": "Hello,",
   "AccountsTransfers": "Accounts & Transfers",
   "Tradingeffects": "Trading effects",
   "NO_DATA_FOUND": "Sorry, no data found",
@@ -44,8 +45,8 @@
   "InvalidAddress": "Invalid Adress",
   "InvalidEmail": "Invalid email",
   "IN_PROGRESS": "Your request is being processed by our bank agent",
-  "Not_implemented_yet":"Not implemented yet",
-  "BadRequest" :"Bad request",
-  "SessionExpired" :"Session expired",
+  "Not_implemented_yet": "Not implemented yet",
+  "BadRequest": "Bad request",
+  "SessionExpired": "Session expired",
   "CommonError": "Something Went Wrong please check your internet Connexion"
 }

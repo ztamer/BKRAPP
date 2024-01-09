@@ -62,6 +62,8 @@
     "phone_verification_title": "Phone Verification",
     "pass_code_title": "Add passcode",
     "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next times.",
-    "otp_description": "We Will send you a one time password on this Mobile Number"
+    "otp_description": "We Will send you a one time password on this Mobile Number",
+    "SendOTP": "Resend OTP",
+    "DontHaveOTP": "Don't have OTP ?"
   }
 }

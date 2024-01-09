@@ -44,8 +44,12 @@ function OrganizationDetailsScreen({
       (item: OrganizationLevel) => item.levelId === levelId,
     );
     setSelectedAcademicLevel(selectedLevel);
-    setSelectedSubLevel(selectedAcademicLevel?.academicLevel[0]);
   };
+  useEffect(() => {
+    if (selectedAcademicLevel) {
+      setSelectedSubLevel(selectedAcademicLevel?.academicLevel[0]);
+    }
+  }, [selectedAcademicLevel]);
   useEffect(() => {
     if (orgDetails) {
       setCategoriesList(orgDetails?.academicLevels);
@@ -83,7 +87,12 @@ function OrganizationDetailsScreen({
         </Text>
         {organizationList && (
           <>
-            <Text style={[fonts.bold, fonts.textSecondary, fonts.size_16]}>
+            <Text
+              style={[
+                fonts.textSecondary,
+                fonts.size_16,
+                gutters.marginVertical_12,
+              ]}>
               Academic Level
             </Text>
             <DropDownSelectBox
@@ -103,33 +112,40 @@ function OrganizationDetailsScreen({
           <View
             style={[
               layout.itemsCenter,
-              layout.flex_1,
-              layout.rowHCenter,
+              layout.row,
               layout.justifyBetween,
+              { maxWidth: moderateScale(350) },
             ]}>
             {selectedAcademicLevel.academicLevel.map((item, index) => (
               <TouchableOpacity
                 key={item.id}
                 style={[
                   borders.rounded_24,
-                  gutters.marginVertical_16,
-                  index === 0 || index === selectedId
+                  gutters.marginHorizontal_5,
+                  index === selectedId
                     ? common.backgroundBlue
                     : common.backgroundDisabledBlue,
-                  { width: moderateScale(82), height: moderateScale(26) },
+                  { width: moderateScale(80), height: moderateScale(26) },
                 ]}
                 onPress={() => {
                   setSelectedID(index);
                   setSelectedSubLevel(item);
                 }}>
-                <Text style={[fonts.textLight, fonts.size_16]}>
+                <Text
+                  style={[fonts.textLight, fonts.size_16, layout.selfCenter]}>
                   {item.subLevelTitle}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
           {selectedSubLevel && (
-            <Text>
+            <Text
+              style={[
+                fonts.textLeft,
+                fonts.textDark,
+                fonts.size_16,
+                gutters.marginVertical_16,
+              ]}>
               Annual Tuition:
               {selectedSubLevel.fees + CURRENCY.EGP}
             </Text>
@@ -139,7 +155,7 @@ function OrganizationDetailsScreen({
       <BaseButton
         label={'Apply for loan'}
         onPress={handleLoanSimulatorRequest}
-        style={gutters.marginVertical_40}
+        style={gutters.marginVertical_20}
         labelStyle={fonts.size_16}
         width={moderateScale(259)}
         height={moderateScale(39)}

@@ -1,4 +1,6 @@
 {
+  "Check_Offer": "التحقق من عرض القرض",
+  "Starting_Price": "سعر البداية",
   "SimulatorScreen": {
     "Title": "طلب القرض",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",

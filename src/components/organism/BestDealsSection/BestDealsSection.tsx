@@ -18,6 +18,7 @@ import Carousel, {
 import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { useSharedValue } from 'react-native-reanimated';
 import { BEST_DEALS } from '@/__mocks__/home';
+import { useTranslation } from 'react-i18next';
 
 const CARD_WIDTH = Dim.getHorizontalDimension(335);
 const CARD_HEIGHT = Dim.getDimension(184);
@@ -32,6 +33,7 @@ const BestDealsSection = ({
   const { common, fonts, gutters, layout } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
+  const { t } = useTranslation(['common', 'home']);
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
@@ -62,7 +64,7 @@ const BestDealsSection = ({
                 <Text>Best Deal on</Text>
                 <Text>{BEST_DEALS[item].category}</Text>
                 <BaseButton
-                  label={'see details'}
+                  label={t('common:SeeMore')}
                   onPress={onPress}
                   style={gutters.marginTop_24}
                   labelStyle={fonts.size_14}

@@ -11,6 +11,7 @@ import { moderateScale } from '@/helpers/dim';
 import { OrganizationCard, BestDealsSection } from '@/components/organism';
 import { CATEGORY_LIST } from '@/__mocks__/home';
 import { UNIVERSITY_DATA, UniversityDataItem } from '@/__mocks__/simulator';
+import { useTranslation } from 'react-i18next';
 
 type HomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -22,6 +23,7 @@ function HomeScreen() {
   const [universities, setUniversities] = useState<
     { key: number; value: string }[] | null
   >();
+  const { t } = useTranslation(['common']);
   const handleSigneInBtn = (item: UniversityDataItem) => {
     navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
       orgDetails: item,
@@ -37,8 +39,15 @@ function HomeScreen() {
   }, []);
   return (
     <SafeScreen>
-      <View style={[layout.selfStart, gutters.marginVertical_12]}>
-        <Text style={[fonts.size_24, fonts.textLeft, fonts.bold]}>Hello,</Text>
+      <View
+        style={[
+          layout.selfStart,
+          gutters.marginVertical_16,
+          gutters.marginHorizontal_20,
+        ]}>
+        <Text style={[fonts.size_24, fonts.textLeft, fonts.bold]}>
+          {t('Greeting')}
+        </Text>
       </View>
       <BestDealsSection onPress={() => console.log('press')} />
       {universities && (

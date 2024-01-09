@@ -9,6 +9,7 @@
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
+  "Greeting": "مرحبًا,",
   "Tradingeffects": "آثار التداول",
   "FAQ": "التعليمات",
   "Cards": "البطاقات",
@@ -44,8 +45,8 @@
   "InvalidAddress": "عنوان خاطئ",
   "InvalidEmail": "إرسال بريد إلكتروني غير صالح",
   "IN_PROGRESS": "يتم معالجة طلبك من قبل وكيل البنك لدينا",
-  "Not_implemented_yet":"لم تنفذ بعد",
-  "BadRequest" :"اقتراح غير جيد",
-  "SessionExpired" :"انتهت",
+  "Not_implemented_yet": "لم تنفذ بعد",
+  "BadRequest": "اقتراح غير جيد",
+  "SessionExpired": "انتهت",
   "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت"
 }

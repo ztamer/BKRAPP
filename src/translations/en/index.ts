@@ -1,5 +1,6 @@
 export { default as common } from './common.json';
 export { default as formio } from './formio.json';
+export { default as home } from './home.json';
 export { default as login } from './login.json';
 export { default as loan } from './loan.json';
 export { default as startup } from './startup.json';

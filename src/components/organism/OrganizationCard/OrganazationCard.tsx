@@ -4,6 +4,7 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { UniversityDataItem } from '@/__mocks__/simulator';
+import { useTranslation } from 'react-i18next';
 
 export const ILLUSTRATION_HEIGHT = moderateScale(215);
 export const ILLUSTRATION_WIDTH = Dim.getHorizontalDimension(295);
@@ -14,6 +15,7 @@ type OrganizationCardProps = {
 };
 const OrganizationCard = ({ item, handleDetails }: OrganizationCardProps) => {
   const { common, fonts, gutters, layout } = useTheme();
+  const { t } = useTranslation(['loan']);
   return (
     <View
       style={[
@@ -36,10 +38,12 @@ const OrganizationCard = ({ item, handleDetails }: OrganizationCardProps) => {
       />
       <View style={[layout.colVCenter, gutters.marginTop_32]}>
         <Text style={fonts.bold}>{item.title}</Text>
-        <Text>Starting Price: {item.price}</Text>
+        <Text>
+          {t('Starting_Price')}: {item.price}
+        </Text>
 
         <BaseButton
-          label={'Check loans offers '}
+          label={t('Check_Offer')}
           onPress={handleDetails}
           style={gutters.marginVertical_24}
           labelStyle={fonts.size_10}

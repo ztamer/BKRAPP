@@ -62,6 +62,8 @@
     "phone_verification_title": "التحقق من الهاتف",
     "pass_code_title": "أضف رمز المرور",
     "pass_code_description": "ستستخدم هذا الرمز في حالة إعادة فتح التطبيق بدلاً من OTP في المرة القادمة.",
-    "otp_description": "سوف نرسل لك كلمة مرور لمرة واحدة على رقم الهاتف هذا"
+    "otp_description": "سوف نرسل لك كلمة مرور لمرة واحدة على رقم الهاتف هذا",
+    "SendOTP": "إعادة إرسال OTP",
+    "DontHaveOTP": "ليس لديك OTP"
   }
 }

@@ -12,6 +12,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import { TextInputField } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
+import { useTranslation } from 'react-i18next';
 
 const CELL_COUNT = 4;
 type PinCodeProps = {
@@ -32,6 +33,7 @@ const PinCodeInput = ({
   const { layout, common, gutters, fonts } = useTheme();
   const [containerIsFocused, setContainerIsFocused] = useState(false);
   const [timer, setTimer] = useState(timeToReach);
+  const { t } = useTranslation(['login']);
   useEffect(() => {
     const intervalId = setInterval(() => {
       setTimer(prevTimer => (prevTimer > 0 ? prevTimer - 1 : 0));
@@ -152,10 +154,9 @@ const PinCodeInput = ({
               gutters.columnGap_10,
               gutters.marginVertical_16,
             ]}>
-            {/* eslint-disable-next-line react/no-unescaped-entities */}
-            <Text>Don't have OTP ?</Text>
+            <Text>{t('OTPScreen.DontHaveOTP')}</Text>
             <TouchableOpacity onPress={() => setTimer(timeToReach ?? 30)}>
-              <Text style={fonts.bold}>Send OTP</Text>
+              <Text style={fonts.bold}>{t('OTPScreen.SendOTP')}</Text>
             </TouchableOpacity>
           </View>
         </>
