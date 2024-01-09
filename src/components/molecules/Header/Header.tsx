@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   I18nManager,
   StyleProp,
   StyleSheet,
@@ -12,7 +13,7 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import i18next from 'i18next';
-import { isRTL } from '@/helpers/utils';
+import { isRTL, restartApp } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
@@ -32,6 +33,7 @@ const Header: React.FC<HeaderProps> = ({
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const handleLanguageUpdate = (val: string, event: any) => {
     event.persist();
     setLanguage(val as Languages);
@@ -40,6 +42,8 @@ const Header: React.FC<HeaderProps> = ({
     if (language !== i18next.language) {
       await i18next.changeLanguage(language).then(() => {
         I18nManager.forceRTL(i18next.language === Languages.AR);
+        setIsLoading(true);
+        setTimeout(() => restartApp(), 100); // TODO update loader
       });
       sharedLocalStorage.set(SharedStorageKeys.Lang, language);
     }
@@ -61,40 +65,52 @@ const Header: React.FC<HeaderProps> = ({
         gutters.paddingVertical_10,
         isRTL && layout.rowReverse,
       ]}>
-      {showBackButton && (
-        <TouchableOpacity
-          onPress={handleBackPress}
-          style={[gutters.padding_10]}>
-          <ArrowPointIcon style={[layout.rotate90 as StyleProp<ViewStyle>]} />
-        </TouchableOpacity>
-      )}
-      {showLogo && (
-        <ImageVariant
-          source={images.logo}
-          resizeMode={'contain'}
-          style={[
-            layout.z1,
-            layout.flex_1,
-            layout.itemsCenter,
-            styles.topImage,
-          ]}
-        />
-      )}
-      {showLanguageButton && (
-        <TouchableOpacity
-          onPress={event =>
-            handleLanguageUpdate(
-              i18next.language === Languages.AR ? Languages.EN : Languages.AR,
-              event,
-            )
-          }
-          style={gutters.padding_10}>
-          <ImageVariant
-            source={images.translate}
-            width={moderateScale(15)}
-            height={moderateScale(10)}
-          />
-        </TouchableOpacity>
+      {isLoading ? (
+        <View style={[layout.flex_1, layout.justifyCenter]}>
+          <ActivityIndicator size={'large'} />
+        </View>
+      ) : (
+        <>
+          {showBackButton && (
+            <TouchableOpacity
+              onPress={handleBackPress}
+              style={[gutters.padding_10]}>
+              <ArrowPointIcon
+                style={[layout.rotate90 as StyleProp<ViewStyle>]}
+              />
+            </TouchableOpacity>
+          )}
+          {showLogo && (
+            <ImageVariant
+              source={images.logo}
+              resizeMode={'contain'}
+              style={[
+                layout.z1,
+                layout.flex_1,
+                layout.itemsCenter,
+                styles.topImage,
+              ]}
+            />
+          )}
+          {showLanguageButton && (
+            <TouchableOpacity
+              onPress={event =>
+                handleLanguageUpdate(
+                  i18next.language === Languages.AR
+                    ? Languages.EN
+                    : Languages.AR,
+                  event,
+                )
+              }
+              style={gutters.padding_10}>
+              <ImageVariant
+                source={images.translate}
+                width={moderateScale(15)}
+                height={moderateScale(10)}
+              />
+            </TouchableOpacity>
+          )}
+        </>
       )}
     </View>
   );

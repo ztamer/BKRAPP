@@ -17,6 +17,7 @@ interface BaseButtonProps {
   width?: number;
   height?: number;
   light?: boolean;
+  disabled?: boolean;
 }
 
 const BaseButton: React.FC<BaseButtonProps> = ({
@@ -27,6 +28,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   style,
   labelStyle,
   light,
+  disabled = false,
 }) => {
   const { common, fonts, layout } = useTheme();
 
@@ -38,6 +40,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         light
           ? common.backgroundWhite
           : [common.backgroundBlue, common.borderNone],
+        disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
         {

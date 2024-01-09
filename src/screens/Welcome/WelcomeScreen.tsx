@@ -44,7 +44,7 @@ const WelcomeScreen: React.FC = () => {
           {t('welcome:title')}
         </Text>
         <Text style={[fonts.size_32, fonts.primary]}>
-          First Abu Dhabi Bank.
+          {t('welcome:subtitle')}
         </Text>
         <Text style={[fonts.gray200, gutters.paddingVertical_16]}>
           {t('welcome:description')}

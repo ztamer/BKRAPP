@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Platform, Text } from 'react-native';
+import { View, Platform, Text, ActivityIndicator } from 'react-native';
 import authenticateUser from '@/services/valify/authentication';
 import fetchOCRScanData from '@/services/valify/fetchData';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -24,6 +24,7 @@ type ScannerScreenNavigationProp = StackNavigationProp<
 function IdentityScanner() {
   const { gutters, layout, fonts, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const navigation = useNavigation<ScannerScreenNavigationProp>();
   const authenticateAndFetchOCRData = async () => {
@@ -100,6 +101,7 @@ function IdentityScanner() {
           const { nationalIdFront } = json.nameValuePairs.ocrResult.captures;
           // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
           void handleFetchOCRData(nationalIdFront, nationalIdBack);
+          setIsLoading(true);
         }
       },
       error => {
@@ -124,10 +126,12 @@ function IdentityScanner() {
       if (authToken) {
         const response = await fetchOCRScanData(ocrData, authToken);
         console.log('response ==== ', response);
+        setIsLoading(false);
         navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
       }
     } catch (error) {
       console.error('handlefetchOCRData ====:', error);
+      setIsLoading(false);
       navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
     }
   };
@@ -137,32 +141,40 @@ function IdentityScanner() {
 
   return (
     <BuisnessProcessWrapper showLanguageButton={false}>
-      <View style={[layout.colVCenter]}>
-        <ImageVariant
-          source={images.scan.scan_illustration}
-          style={gutters.marginVertical_16}
-        />
-        <Text
-          style={[
-            fonts.size_24,
-            fonts.bold,
-            fonts.dark,
-            layout.center,
-            gutters.marginVertical_16,
-          ]}>
-          {t('scanner:subtitle')}
-        </Text>
-        <Text style={[fonts.alignCenter, fonts.dark]}>
-          {t('scanner:scanBtn')}
-        </Text>
-      </View>
-      <BaseButton
-        onPress={onScanHandle}
-        label={t('scanner:subtitle')}
-        style={[gutters.marginVertical_80]}
-        width={moderateScale(259)}
-        height={moderateScale(39)}
-      />
+      {isLoading ? (
+        <View style={[layout.flex_1, layout.justifyCenter]}>
+          <ActivityIndicator size={'large'} />
+        </View>
+      ) : (
+        <>
+          <View style={[layout.colVCenter]}>
+            <ImageVariant
+              source={images.scan.scan_illustration}
+              style={gutters.marginVertical_16}
+            />
+            <Text
+              style={[
+                fonts.size_24,
+                fonts.bold,
+                fonts.dark,
+                layout.center,
+                gutters.marginVertical_16,
+              ]}>
+              {t('scanner:subtitle')}
+            </Text>
+            <Text style={[fonts.alignCenter, fonts.dark]}>
+              {t('scanner:scanBtn')}
+            </Text>
+          </View>
+          <BaseButton
+            onPress={onScanHandle}
+            label={t('scanner:subtitle')}
+            style={[gutters.marginVertical_80]}
+            width={moderateScale(259)}
+            height={moderateScale(39)}
+          />
+        </>
+      )}
     </BuisnessProcessWrapper>
   );
 }

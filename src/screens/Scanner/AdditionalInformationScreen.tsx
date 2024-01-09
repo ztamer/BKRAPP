@@ -77,7 +77,7 @@ const AdditionalInformationScreen = () => {
     </TouchableWithoutFeedback>
   );
   return (
-    <BuisnessProcessWrapper>
+    <BuisnessProcessWrapper showLanguageButton={false}>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <View style={gutters.marginVertical_20}>
           <Text

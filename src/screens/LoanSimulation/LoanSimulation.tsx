@@ -38,9 +38,6 @@ const LoanSimulationScreen = ({
     navigation.navigate(Pages.STARTUP_SCREEN);
   };
   const ref = useRef<TextInput>(null);
-  const handleUpdateAmount = (val: string) => {
-    setRequestedAmount(toNumber(val));
-  };
   const levelDetails: AcademicLevel = route.params?.academicLevel || {
     id: 3,
     subLevelTitle: 'KG3',
@@ -50,19 +47,24 @@ const LoanSimulationScreen = ({
     const formattedNumber = amount.toFixed(3);
     return formattedNumber.replace(/\.?0+$/, ''); // Remove trailing zeros
   };
+  const handleUpdateAmount = (val: string) => {
+    const amount = parseFloat(val); // Use parseFloat for proper conversion
+    setRequestedAmount(amount);
+  };
+
   useEffect(() => {
     if (levelDetails) {
       setRequestedAmount(toNumber(levelDetails?.fees));
-      setMonthlyRate(requestedAmount / tenur);
     }
   }, [levelDetails]);
+
   useEffect(() => {
     if (levelDetails) {
       const paidAmount =
         requestedAmount + (requestedAmount * interestRate) / 100;
       setMonthlyRate(paidAmount / tenur);
     }
-  }, [tenur]);
+  }, [requestedAmount, tenur, levelDetails]);
   const updateRequestedAmount: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}

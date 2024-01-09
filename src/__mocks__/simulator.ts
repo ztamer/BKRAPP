@@ -32,11 +32,6 @@ export const OrganizationDetails: OrganizationLevel[] = [
         subLevelTitle: 'KG2',
         fees: '250.000',
       },
-      {
-        id: 3,
-        subLevelTitle: 'KG3',
-        fees: '300.000',
-      },
     ],
   },
   {
