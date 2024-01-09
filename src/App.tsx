@@ -5,7 +5,7 @@ import ApplicationNavigator from '@/navigators/Application';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import './translations';
 import { Provider } from 'react-redux';
-import reduxStore from '@/store';
+import globalState from '@/store';
 import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
 import React from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
@@ -14,12 +14,13 @@ import { sharedLocalStorage } from '@/localStorage';
 const queryClient = new QueryClient();
 
 export const storage = sharedLocalStorage;
-const store = reduxStore.getStore();
 if (__DEV__) {
   initializeMMKVFlipper({ default: storage });
 }
 
 function App() {
+  const store = globalState.getStore();
+
   return (
     <BottomSheetModalProvider>
       <Provider store={store}>

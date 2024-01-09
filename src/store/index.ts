@@ -19,10 +19,6 @@ if (__DEV__ && !process.env.JEST_WORKER_ID) {
 const globalState = MainModule.GlobalState.getInstance(
   globalApplicationContext,
   activeModules,
-  null,
-  null,
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  ...middlewares,
 );
 
 export default globalState;
