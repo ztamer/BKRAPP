@@ -8,19 +8,22 @@ import { APIS } from '@/config/endPoints';
 import { getI18n } from 'react-i18next';
 import * as AppInfoService from '@/services/appInfo';
 import { Platform } from 'react-native';
-import globalState from '@/store';
 import {
   SecretQuestionModule,
   CommonModule,
   CustomModule,
+  MainModule,
 } from 'rise-frontend-state-management';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 import _ from 'lodash';
+import activeModules from '@/store/modules';
 import { showAlertAction } from './localStore/alertStore/action';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 
 class GlobalApplicationContext extends ApplicationContext {
+  globalState = MainModule.GlobalState.getInstance(this, activeModules);
+
   diableError(): any {
     LoggerService.disableAll();
   }
@@ -42,7 +45,7 @@ class GlobalApplicationContext extends ApplicationContext {
         channel: 'MOB',
       },
     };
-    globalState
+    this.globalState
       .getStore()
       .dispatch(CustomModule.actions.customApiCall(request));
   }
@@ -57,7 +60,7 @@ class GlobalApplicationContext extends ApplicationContext {
       type: ErrorMsgTypes.Error,
       payload: response || { msg: ' error network' },
     };
-    globalState.getStore().dispatch(showAlertAction(data));
+    this.globalState.getStore().dispatch(showAlertAction(data));
   }
 
   handleInfo(response: any): any {
@@ -65,11 +68,11 @@ class GlobalApplicationContext extends ApplicationContext {
       type: ErrorMsgTypes.Info,
       payload: response || { msg: ' error network' },
     };
-    globalState.getStore().dispatch(showAlertAction(data));
+    this.globalState.getStore().dispatch(showAlertAction(data));
   }
 
   secretQuestionEnroll(response: any) {
-    globalState
+    this.globalState
       .getStore()
       .dispatch(SecretQuestionModule.actions.ShowEnrollSqModalAction(response));
   }
@@ -95,7 +98,7 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   handleAppVersion(response: handleAppVersionBody) {
-    globalState
+    this.globalState
       .getStore()
       .dispatch(CommonModule.actions.commonShowAppVersionModalAction(response));
   }
