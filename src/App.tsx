@@ -7,9 +7,12 @@ import './translations';
 import { Provider } from 'react-redux';
 import globalState from '@/store';
 import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { AuthModule } from 'rise-frontend-state-management';
+import { Linking } from 'react-native';
 
 const queryClient = new QueryClient();
 
@@ -20,7 +23,37 @@ if (__DEV__) {
 
 function App() {
   const store = globalState.getStore();
+  const dispatch = globalState.getDispatch();
 
+  useEffect(() => {
+    const handleDeepLink = (event: any) => {
+      const { url } = event;
+      const { requestId, handoverToken } =
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+        globalApplicationContext.getBodyLogin(url.toString());
+      console.info(
+        'getHandoverTokenValue -->',
+        globalApplicationContext.getHandoverTokenValue(),
+      );
+
+      globalApplicationContext.setHandoverTokenValue(handoverToken);
+      if (requestId) {
+        dispatch(
+          AuthModule.actions.getChallengeInfoAction({
+            pathVariable: { requestId },
+          }),
+        );
+      } else if (handoverToken) {
+        dispatch(AuthModule.actions.whoAmiAction());
+      }
+    };
+
+    Linking.addEventListener('url', handleDeepLink);
+
+    return () => {
+      // Linking.removeEventListener('url', handleDeepLink);
+    };
+  }, []);
   return (
     <BottomSheetModalProvider>
       <Provider store={store}>

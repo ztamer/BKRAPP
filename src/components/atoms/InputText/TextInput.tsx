@@ -17,6 +17,7 @@ import { isRTL } from '@/helpers/utils';
 import { Dim } from '@/helpers/dim';
 import useTheme from '@/theme/hooks/useTheme';
 import { rgba } from 'polished';
+import { TestIDs } from '@/enums/TestIDs';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -84,6 +85,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
     };
     return (
       <View
+        testID={TestIDs.TEXT_INPUT_CONTAINER}
         style={[
           layout.colHCenter,
           gutters.rowGap_10,
@@ -116,6 +118,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           {props.leftAccessory && props.leftAccessory(20)}
           <CustomTextInput
             {...props}
+            testID={TestIDs.CUSTOM_TEXT_INPUT}
             ref={ref}
             style={[
               fonts.textDark,

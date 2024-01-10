@@ -90,7 +90,7 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   getAppVersion() {
-    return 'rici8MgLqWbl';
+    return 'tWhuh1ku3d4w';
   }
 
   getCurrentLanguage(): string {
@@ -126,6 +126,7 @@ class GlobalApplicationContext extends ApplicationContext {
       this.getUrlParameter(currentUrl, 'session_state') || null;
     const isDemo = this.getUrlParameter(currentUrl, 'isDemo');
     const requestId = this.getUrlParameter(currentUrl, 'requestId');
+    const handoverToken = this.getUrlParameter(currentUrl, 'handover-token');
     return {
       code,
       state,
@@ -135,6 +136,7 @@ class GlobalApplicationContext extends ApplicationContext {
       isDemo,
       log,
       requestId,
+      handoverToken,
     };
   }
 

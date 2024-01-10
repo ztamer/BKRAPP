@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -19,6 +19,12 @@ import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
 import { useTranslation } from 'react-i18next';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
+import { LoaderModule } from '@/store/localStore';
+import { useDispatch, useSelector } from 'react-redux';
+import { AuthModule } from 'rise-frontend-state-management';
+import * as WebBrowser from 'expo-web-browser';
+import { CurrentUser } from '@/types/schemas/types';
+import * as env from '../../../env.json';
 
 type LoginScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -39,6 +45,10 @@ const LoginScreen = () => {
     navigation.navigate(Modals.OTP_MODAL);
     setPasswordError('');
   };
+  useEffect(() => {
+    console.log('use effect startKey Cloack');
+    dispatch(AuthModule.actions.startKeycloakLogin());
+  }, []);
   const handleSignUp = () => {
     navigation.navigate(Pages.REGISTRATION_SCREEN);
   };
@@ -51,6 +61,53 @@ const LoginScreen = () => {
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
   };
+  // ********************
+  const dispatch = useDispatch();
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
+
+  const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
+  const { GATEWAY_URL } = env;
+
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
+  useEffect(() => {
+    console.log('path ---', path);
+    if (!currentUser) {
+      dispatch(AuthModule.actions.startKeycloakLogin());
+    }
+  }, [currentUser, dispatch]);
+
+  useEffect(() => {
+    console.log('isUserAuthenticated', isUserAuthenticated);
+    dispatch(LoaderModule.actions.hideLoaderAction());
+    if (isUserAuthenticated) {
+      // return webviewRef.current && webviewRef.current.goBack();
+      console.log('isUserAuthenticated ===> ', isUserAuthenticated);
+      console.log('DASHBOARD =>>>>>>>>>>>>>>');
+      navigation.navigate(Pages.HOME_SCREEN);
+      dispatch(LoaderModule.actions.hideLoaderAction());
+    } else {
+      dispatch(AuthModule.actions.startKeycloakLogin());
+    }
+  }, [isUserAuthenticated]);
+
+  useEffect(() => {
+    console.log('PATH =', path);
+    console.log('path?.url==useEffect =', path?.url);
+    if (path?.url) {
+      console.log('path?.url===', path?.url);
+      void WebBrowser.openAuthSessionAsync(
+        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+        `${GATEWAY_URL}${path?.url}?handover-token=${path?.token}`,
+      ).then(resp => {
+        console.log(resp);
+      });
+    }
+  }, [path?.url]);
+  // ********************************
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
