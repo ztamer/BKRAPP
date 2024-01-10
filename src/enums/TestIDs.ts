@@ -7,4 +7,5 @@ export enum TestIDs {
   CHECK_BOX_TEXT_LABEL = 'labelText',
   SLIDER_CONTAINER = 'SliderContainer',
   SLIDER_TRACKER = 'SliderTracker',
+  ILLUSTRATION = 'illustration',
 }

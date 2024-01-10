@@ -3,6 +3,7 @@ import { Image, ImageProps } from 'react-native';
 import { useTheme } from '@/theme';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { isImageSourcePropType } from '@/types/guards/image';
+import { TestIDs } from '@/enums/TestIDs';
 
 export type PropsType = {
   name: IllustrationName;
@@ -21,6 +22,7 @@ export const Illustration = ({
 
   return (
     <Image
+      testID={TestIDs.ILLUSTRATION}
       {...imageProps}
       width={size}
       height={size * 0.8}
