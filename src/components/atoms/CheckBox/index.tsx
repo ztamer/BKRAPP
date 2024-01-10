@@ -13,6 +13,7 @@ import { Dim } from '@/helpers/dim';
 import { TickIcon } from '@/components/atoms/Icons';
 import { useTheme } from '@/theme';
 import { isRTL } from '@/helpers/utils';
+import { TestIDs } from '@/enums/TestIDs';
 
 type CheckBoxProps = {
   selected: boolean;
@@ -67,18 +68,21 @@ const CheckBox = ({
               layout.row,
               layout.center,
               gutters.marginHorizontal_10,
-            ]}>
+            ]}
+            testID={TestIDs.CHECK_BOX_ICON}>
             {selected && (
               <TickIcon
                 style={[layout.center, layout.selfCenter]}
                 width={Dim.getDimension(14)}
                 height={Dim.getDimension(14)}
+                testID={TestIDs.TICK_ICON}
               />
             )}
           </Animated.View>
         )}
         <Text
-          style={[fonts.bold, styles.label, fonts.textSecondary, labelStyle]}>
+          style={[fonts.bold, styles.label, fonts.textSecondary, labelStyle]}
+          testID={TestIDs.CHECK_BOX_TEXT_LABEL}>
           {label}
         </Text>
       </View>
