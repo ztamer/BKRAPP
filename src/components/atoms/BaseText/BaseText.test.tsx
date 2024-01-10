@@ -24,7 +24,7 @@ describe('BaseText Component', () => {
     expect(textElement).toBeTruthy();
     expect(textElement).toHaveStyle({
       fontSize: 18,
-      color: 'light',
+      color: '#FFFFFF',
     });
   });
 });
