@@ -1,15 +1,13 @@
 import { ProcessName, ServiceName, ModuleName } from '@/enums/routes';
 import { Mock } from '@/__mocks__';
 import { AtmList, BranchList } from '@/__mocks__/branchAtm';
+import * as env from '../../env.json';
 
 export const SESSION = {
   UPDATE: { url: '', method: 'POST', useStorage: false },
 };
 
-const { API_URL, IMG_URL, GATEWAY_URL, USE_MOCK } = process.env as Record<
-  string,
-  string
->;
+const { API_URL, IMG_URL, GATEWAY_URL, USE_MOCK } = env;
 
 export const API_BASIC_URL = {
   SECURED_API: `${API_URL}secure/`,
