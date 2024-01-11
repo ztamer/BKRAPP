@@ -98,6 +98,7 @@ const LoanSimulationScreen = ({
             </Text>
             <TextInputField
               ref={ref}
+              keyboardType={'numeric'}
               onChangeText={handleUpdateAmount}
               placeholder={'Requested Amount'}
               rightAccessory={updateRequestedAmount}
