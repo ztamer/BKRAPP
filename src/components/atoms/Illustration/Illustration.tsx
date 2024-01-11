@@ -17,7 +17,20 @@ export const Illustration = ({
 }: PropsType) => {
   const { images } = useTheme();
   if (!name && !isImageSourcePropType(images.illustration[name])) {
-    return null;
+    return (
+      <Image
+        testID={TestIDs.ILLUSTRATION}
+        {...imageProps}
+        width={size}
+        height={size * 0.8}
+        resizeMode={'contain'}
+        source={images.illustration[IllustrationName.NO_DATA_FOUND]}
+        style={{
+          height: size * 0.8,
+          width: size,
+        }}
+      />
+    );
   }
 
   return (
