@@ -93,7 +93,6 @@ code_review:
       -Dsonar.projectName="${SONAR_PROJECT_NAME}"
       -Dsonar.projectVersion="$CI_COMMIT_REF_NAME" -Dsonar.qualitygate.wait=true
       -Dsonar.analysis.projectId="$CI_PROJECT_ID" -Dsonar.sources="src"
-      -Dsonar.exclusions="**/*.js, src/mock/**"
       -Dsonar.branch.name="$CI_COMMIT_BRANCH"
       -Dsonar.javascript.lcov.reportPaths="coverage/lcov.info"
       -Dsonar.typescript.lcov.reportPaths="coverage/lcov.info"
