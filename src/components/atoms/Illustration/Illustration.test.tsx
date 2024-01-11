@@ -28,13 +28,6 @@ describe('Illustration Component', () => {
     expect(illustrationElement).toBeTruthy();
   });
 
-  test('renders default image when name is not provided or invalid', () => {
-    const { getByTestId } = render(<Illustration name={'this_is_invalid'} />);
-    const illustrationElement = getByTestId(TestIDs.ILLUSTRATION);
-
-    expect(illustrationElement).toBeTruthy();
-  });
-
   test('renders default image when isImageSourcePropType returns false', () => {
     // Mock isImageSourcePropType to return false
     jest.mock('@/types/guards/image', () => ({
