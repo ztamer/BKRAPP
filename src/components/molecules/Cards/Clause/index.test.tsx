@@ -1,13 +1,10 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
 import Clause from '@/components/molecules/Cards/Clause/index';
+import { customRender } from '@/helpers/test-utils';
 
-jest.mock('@/theme', () => ({
-  useTheme: jest.fn(),
-}));
 describe('Clause Component', () => {
   test('renders correctly with default props', () => {
-    const { getByText } = render(
+    const { getByText } = customRender(
       <Clause title={'Test Title'} descriptiveText={'Test Descriptive Text'} />,
     );
     const titleElement = getByText('Test Title');
@@ -18,7 +15,7 @@ describe('Clause Component', () => {
   });
 
   test('renders correctly with index prop', () => {
-    const { getByText } = render(
+    const { getByText } = customRender(
       <Clause
         index={1}
         title={'Test Title'}
