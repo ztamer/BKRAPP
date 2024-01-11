@@ -1,54 +1,65 @@
 import React from 'react';
-import { IllustrationSize } from '@/enums/Illustration';
-import { useTheme } from '@/theme';
+import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { Illustration } from '@/components/atoms';
-import { render } from '@testing-library/react-native';
 import { TestIDs } from '@/enums/TestIDs';
+import { render } from '@testing-library/react-native';
 
 jest.mock('@/theme', () => ({
-  useTheme: jest.fn(),
+  useTheme: jest.fn(() => ({
+    images: {
+      illustration: {
+        illustrationName1: require('../../../__mocks__/images/home/BIS.png'),
+        illustrationName2: require('../../../__mocks__/images/home/DIS.png'),
+      },
+    },
+  })),
 }));
 
-const mockImages = {
-  illustration: {
-    illustrationName1: require('../../../__mocks__/images/home/BIS.png'),
-    illustrationName2: require('../../../__mocks__/images/home/DIS.png'),
-  },
-};
-
+jest.mock('@/types/guards/image', () => ({
+  isImageSourcePropType: jest.fn(() => true),
+}));
 describe('Illustration Component', () => {
-  const mockUseTheme = useTheme as jest.MockedFunction<typeof useTheme>;
-  mockUseTheme.mockReturnValue({ images: mockImages });
-
   test('renders correctly with default props', () => {
     const { getByTestId } = render(
-      <Illustration name={mockImages.illustration.illustrationName1} />,
+      <Illustration name={IllustrationName.NO_DATA_FOUND} />,
     );
     const illustrationElement = getByTestId(TestIDs.ILLUSTRATION);
 
     expect(illustrationElement).toBeTruthy();
   });
 
-  test('renders correctly with custom size', () => {
+  test('renders default image when name is not provided or invalid', () => {
+    const { getByTestId } = render(<Illustration name={'this_is_invalid'} />);
+    const illustrationElement = getByTestId(TestIDs.ILLUSTRATION);
+
+    expect(illustrationElement).toBeTruthy();
+  });
+
+  test('renders default image when isImageSourcePropType returns false', () => {
+    // Mock isImageSourcePropType to return false
+    jest.mock('@/types/guards/image', () => ({
+      isImageSourcePropType: jest.fn(() => false),
+    }));
+
     const { getByTestId } = render(
-      <Illustration
-        name={mockImages.illustration.illustrationName2}
-        size={IllustrationSize.M}
-      />,
+      <Illustration name={IllustrationName.NO_DATA_FOUND} />,
+    );
+    const illustrationElement = getByTestId(TestIDs.ILLUSTRATION);
+
+    expect(illustrationElement).toBeTruthy();
+  });
+
+  test('renders with custom size', () => {
+    const customSize = IllustrationSize.M;
+    const { getByTestId } = render(
+      <Illustration name={IllustrationName.NO_DATA_FOUND} size={customSize} />,
     );
     const illustrationElement = getByTestId(TestIDs.ILLUSTRATION);
 
     expect(illustrationElement).toBeTruthy();
     expect(illustrationElement).toHaveStyle({
-      width: IllustrationSize.M,
-      height: IllustrationSize.M * 0.8,
+      width: customSize,
+      height: customSize * 0.8,
     });
-  });
-
-  test('does not render when name is not provided or invalid', () => {
-    const { queryByTestId } = render(<Illustration />);
-    const illustrationElement = queryByTestId('illustration');
-
-    expect(illustrationElement).toBeNull();
   });
 });

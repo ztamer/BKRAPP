@@ -1,6 +1,7 @@
 import React from 'react';
 import { customRender } from '@/helpers/test-utils';
-import BaseText, { TextVariant, TextWeight } from './BaseText';
+import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from './BaseText';
 
 describe('BaseText Component', () => {
   test('renders correctly with default props', () => {
