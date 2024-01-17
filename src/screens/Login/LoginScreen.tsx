@@ -80,10 +80,8 @@ const LoginScreen = () => {
   }, [currentUser, dispatch]);
 
   useEffect(() => {
-    console.log('isUserAuthenticated', isUserAuthenticated);
     dispatch(LoaderModule.actions.hideLoaderAction());
     if (isUserAuthenticated) {
-      // return webviewRef.current && webviewRef.current.goBack();
       navigation.navigate(Modals.OTP_MODAL);
       dispatch(LoaderModule.actions.hideLoaderAction());
     } else {

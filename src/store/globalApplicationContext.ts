@@ -118,7 +118,7 @@ class GlobalApplicationContext extends ApplicationContext {
    */
   getBodyLogin(currentUrl: string) {
     const forgot = currentUrl.includes('forgot');
-    const log = () => console.log('=====>', currentUrl);
+    const log = () => console.log('===currentUrl==>', currentUrl);
     const code = this.getUrlParameter(currentUrl, 'code');
     const state = this.getUrlParameter(currentUrl, 'state');
     const redirectPath = this.getUrlParameter(currentUrl, 'redirectPath');

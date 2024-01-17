@@ -22,7 +22,7 @@ import { useRef } from 'react';
 import { Modals, Pages } from '@/enums/Pages';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useSelector } from 'react-redux';
-import { AuthModule } from 'rise-frontend-state-management';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 const Stack = createStackNavigator<ApplicationStackParamList>();
 

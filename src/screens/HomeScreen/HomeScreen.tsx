@@ -14,7 +14,7 @@ import { UNIVERSITY_DATA, UniversityDataItem } from '@/__mocks__/simulator';
 import { useTranslation } from 'react-i18next';
 import { LogoutIcon } from '@/components/atoms/Icons';
 import { useDispatch } from 'react-redux';
-import { AuthModule } from 'rise-frontend-state-management';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 type HomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,

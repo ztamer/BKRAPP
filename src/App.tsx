@@ -26,19 +26,11 @@ function App() {
   const dispatch = globalState.getDispatch();
 
   useEffect(() => {
-    console.log('globalState', store);
     const handleDeepLink = (event: any) => {
       const { url } = event;
-      console.log('URL ____', url);
       const { requestId, handoverToken } =
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
         globalApplicationContext.getBodyLogin(url.toString());
-      console.info(
-        'getHandoverTokenValue -->',
-        globalApplicationContext.getHandoverTokenValue(),
-      );
-      console.log('requestId---', requestId);
-      console.log('handoverToken---', handoverToken);
       globalApplicationContext.setHandoverTokenValue(handoverToken);
       if (requestId) {
         dispatch(

@@ -28,7 +28,7 @@ import i18next from 'i18next/index';
 import { TermsAndPoliciesModal } from '@/screens/Modals';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
-import { BusinessProcessModule } from 'rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
