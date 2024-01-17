@@ -11,7 +11,7 @@ import React, { useEffect } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
 import globalApplicationContext from '@/store/globalApplicationContext';
-import { AuthModule } from 'rise-frontend-state-management';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import { Linking } from 'react-native';
 
 const queryClient = new QueryClient();

@@ -1,4 +1,4 @@
-import { MainModule } from 'rise-frontend-state-management';
+import { MainModule } from '@retail/rise-frontend-state-management';
 import globalApplicationContext from './globalApplicationContext';
 import activeModules from './modules';
 

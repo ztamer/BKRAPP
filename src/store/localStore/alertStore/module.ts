@@ -1,4 +1,4 @@
-import { IStateModule } from 'rise-frontend-state-management/lib/main/types';
+import { IStateModule } from '@retail/rise-frontend-state-management/lib/main/types';
 import { ALERT_KEY_INSTORE } from './constant';
 import { AlertReducer } from './reducer';
 import { AlertModuleSagas } from './saga';

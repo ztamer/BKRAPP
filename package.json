@@ -61,9 +61,9 @@
     "redux-devtools-extension": "^2.13.8",
     "redux-saga": "^1.2.2",
     "redux-saga-testing": "^2.0.2",
-    "rise-frontend-business": "4.1.3",
-    "rise-frontend-core": "4.1.3",
-    "rise-frontend-state-management": "4.1.3",
+    "@retail/rise-frontend-business": "1.0.0",
+    "@platform/rise-frontend-core": "4.1.4",
+    "@retail/rise-frontend-state-management": "1.0.0",
     "zod": "^3.22.4"
   },
   "devDependencies": {

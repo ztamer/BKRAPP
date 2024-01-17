@@ -1,4 +1,4 @@
-import { IStateModule } from 'rise-frontend-state-management/lib/main/types';
+import { IStateModule } from '@retail/rise-frontend-state-management/lib/main/types';
 import { CHALLENGE_KEY_INSTORE } from './constant';
 import { challengeReducer } from './reducer';
 import { ChallengeSagas } from './saga';
