@@ -1,6 +1,9 @@
-import { ApiService, CoreChallengeHandler } from 'rise-frontend-core';
+import { ApiService, CoreChallengeHandler } from '@platform/rise-frontend-core';
 import { APIS } from '@/config/endPoints';
-import { CommonModule, MainModule } from 'rise-frontend-state-management';
+import {
+  CommonModule,
+  MainModule,
+} from '@retail/rise-frontend-state-management';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import activeModules from '@/store/modules';
 

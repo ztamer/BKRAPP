@@ -8,7 +8,7 @@ import {
   OffersModule,
   SecretQuestionModule,
   TransferModule,
-} from 'rise-frontend-state-management';
+} from '@retail/rise-frontend-state-management';
 import { AlertModule, ChallengeModule, LoaderModule } from './localStore';
 
 /**

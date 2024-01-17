@@ -2,7 +2,7 @@ import {
   CoreChallengeHandler,
   CoreChallengeHandlersMapping,
   LoggerService,
-} from 'rise-frontend-core';
+} from '@platform/rise-frontend-core';
 import { OtpChallengeHandler } from './otpChallengeHandler';
 import { SecretQuestionChallengeHandler } from './secretQuestionChallengeHandler';
 import { CheckPasswordChallengeHandler } from './checkPasswordChallenge';

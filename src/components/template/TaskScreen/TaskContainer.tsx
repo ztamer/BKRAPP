@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { BusinessProcessModule } from 'rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { TaskHeader, TaskView } from '@/components/molecules';
 import { useTheme } from '@/theme';

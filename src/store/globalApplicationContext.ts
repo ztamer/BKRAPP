@@ -3,7 +3,7 @@ import {
   LoaderService,
   handleAppVersionBody,
   LoggerService,
-} from 'rise-frontend-core';
+} from '@platform/rise-frontend-core';
 import { APIS } from '@/config/endPoints';
 import { getI18n } from 'react-i18next';
 import * as AppInfoService from '@/services/appInfo';
@@ -13,7 +13,7 @@ import {
   CommonModule,
   CustomModule,
   MainModule,
-} from 'rise-frontend-state-management';
+} from '@retail/rise-frontend-state-management';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 import _ from 'lodash';

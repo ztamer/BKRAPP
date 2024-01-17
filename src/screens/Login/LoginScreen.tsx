@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 import { LoaderModule } from '@/store/localStore';
 import { useDispatch, useSelector } from 'react-redux';
-import { AuthModule } from 'rise-frontend-state-management';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import * as env from '../../../env.json';

@@ -5,7 +5,7 @@ import {
   pause as pauseForm,
   reject as rejectionForm,
 } from '@/__mocks__/businessProcess';
-import { BusinessProcessModule } from 'rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch } from 'react-redux';
 import { BaseText, FormIO } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
