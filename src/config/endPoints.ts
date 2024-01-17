@@ -7,11 +7,12 @@ export const SESSION = {
   UPDATE: { url: '', method: 'POST', useStorage: false },
 };
 
-const { API_URL, IMG_URL, GATEWAY_URL, USE_MOCK } = env;
+const { IMG_URL, GATEWAY_URL, USE_MOCK } = env;
 
 export const API_BASIC_URL = {
-  SECURED_API: `${API_URL}secure/`,
-  UNSECURED_API: API_URL,
+  SECURED_API: `${GATEWAY_URL}/secure/`,
+  PUBLIC_API: `${GATEWAY_URL}/public/`,
+  UNSECURED_API: `${GATEWAY_URL}/`,
   IMG_URL,
 };
 
@@ -44,18 +45,18 @@ export const APIS: any = {
       useMock: false,
     },
     START_KEYCLOAK_LOGIN: {
-      url: `${GATEWAY_URL}/authorization/keycloak`,
+      url: `${API_BASIC_URL.UNSECURED_API}authorization/keycloak`,
       method: 'GET',
       useMock: false,
     },
     WHO_AMI: {
-      url: `${GATEWAY_URL}/secured/users/me`,
+      url: `${API_BASIC_URL.UNSECURED_API}secured/users/me`,
       method: 'GET',
     },
   },
   CHALLENGE: {
     OTP: {
-      url: `${GATEWAY_URL}/public/otp/challenge/validateAndContinue`,
+      url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/validateAndContinue`,
       method: 'POST',
     },
     SEQ: {
@@ -548,25 +549,8 @@ export const APIS: any = {
   },
   BUSINESS_PROCESS: {
     START: {
-      'credit-application-v2': {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/start`,
-        method: 'POST',
-        useMock: false,
-        mock: Mock.BusinessProcessMock.taskWizard,
-      },
-      bankerisefastonBoarding: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/on-boarding/start`,
-        method: 'POST',
-        useMock: false,
-      },
-      checkbook_request: {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/start`,
-        method: 'POST',
-        useMock: false,
-        mock: Mock.BusinessProcessMock.taskWizard,
-      },
-      process: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/workflow/start`,
+      FAB_ONBOARDING_WORKFLOW: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/start`,
         method: 'POST',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,

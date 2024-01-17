@@ -46,7 +46,6 @@ const LoginScreen = () => {
     setPasswordError('');
   };
   useEffect(() => {
-    console.log('use effect startKey Cloack');
     dispatch(AuthModule.actions.startKeycloakLogin());
   }, []);
   const handleSignUp = () => {
@@ -85,9 +84,7 @@ const LoginScreen = () => {
     dispatch(LoaderModule.actions.hideLoaderAction());
     if (isUserAuthenticated) {
       // return webviewRef.current && webviewRef.current.goBack();
-      console.log('isUserAuthenticated ===> ', isUserAuthenticated);
-      console.log('DASHBOARD =>>>>>>>>>>>>>>');
-      navigation.navigate(Pages.HOME_SCREEN);
+      navigation.navigate(Modals.OTP_MODAL);
       dispatch(LoaderModule.actions.hideLoaderAction());
     } else {
       dispatch(AuthModule.actions.startKeycloakLogin());
@@ -95,19 +92,15 @@ const LoginScreen = () => {
   }, [isUserAuthenticated]);
 
   useEffect(() => {
-    console.log('PATH =', path);
-    console.log('path?.url==useEffect =', path?.url);
     if (path?.url) {
-      console.log('path?.url===', path?.url);
       void WebBrowser.openAuthSessionAsync(
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-        `${GATEWAY_URL}${path?.url}?handover-token=${path?.token}`,
+        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/restrict-plus-operands
+        `${GATEWAY_URL + path.url}?handover-token=${path?.token}`,
       ).then(resp => {
-        console.log(resp);
+        console.log('response ----', resp);
       });
     }
   }, [path?.url]);
-  // ********************************
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}

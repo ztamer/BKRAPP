@@ -12,6 +12,7 @@ import {
   HomeScreen,
   OrganizationDetailsScreen,
   LoanSimulationScreen,
+  DependentDetails,
 } from '@/screens';
 import { useTheme } from '@/theme';
 
@@ -20,12 +21,17 @@ import { navigationRef } from '@/navigators/utils';
 import { useRef } from 'react';
 import { Modals, Pages } from '@/enums/Pages';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
+import { useSelector } from 'react-redux';
+import { AuthModule } from 'rise-frontend-state-management';
 
 const Stack = createStackNavigator<ApplicationStackParamList>();
 
 function ApplicationNavigator() {
   const { variant, navigationTheme } = useTheme();
 
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
   const routeName = useRef<string>('');
   const onStateChange = () => {
     const currentRouteName = navigationRef?.current?.getCurrentRoute()?.name;
@@ -42,23 +48,36 @@ function ApplicationNavigator() {
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}>
       <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
-        <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
-        <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
-        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
-        <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
         <Stack.Screen
           name={Pages.REGISTRATION_SCREEN}
           component={RegistrationScreen}
         />
-        <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
-        <Stack.Screen
-          name={Pages.ADDITIONAL_INFORMATION_SCREEN}
-          component={AdditionalInformationScreen}
-        />
-        <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
+        <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
+        <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+
+        {!isUserAuthenticated && (
+          <>
+            <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
+            {/* <Stack.Screen */}
+            {/*  name={Pages.REGISTRATION_SCREEN} */}
+            {/*  component={RegistrationScreen} */}
+            {/* /> */}
+            <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
+            <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
+            <Stack.Screen
+              name={Pages.ADDITIONAL_INFORMATION_SCREEN}
+              component={AdditionalInformationScreen}
+            />
+          </>
+        )}
+        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
         <Stack.Screen
           name={Pages.LOAN_SIMULATION_SCREEN}
           component={LoanSimulationScreen}
+        />
+        <Stack.Screen
+          name={Pages.DEPENDENT_DETAILS_SCREEN}
+          component={DependentDetails}
         />
         <Stack.Screen
           name={Pages.ORGANIZATION_DETAILS_SCREEN}

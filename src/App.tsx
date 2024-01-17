@@ -26,8 +26,10 @@ function App() {
   const dispatch = globalState.getDispatch();
 
   useEffect(() => {
+    console.log('globalState', store);
     const handleDeepLink = (event: any) => {
       const { url } = event;
+      console.log('URL ____', url);
       const { requestId, handoverToken } =
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
         globalApplicationContext.getBodyLogin(url.toString());
@@ -35,12 +37,14 @@ function App() {
         'getHandoverTokenValue -->',
         globalApplicationContext.getHandoverTokenValue(),
       );
-
+      console.log('requestId---', requestId);
+      console.log('handoverToken---', handoverToken);
       globalApplicationContext.setHandoverTokenValue(handoverToken);
       if (requestId) {
         dispatch(
           AuthModule.actions.getChallengeInfoAction({
             pathVariable: { requestId },
+            queryParams: { 'handover-token': handoverToken },
           }),
         );
       } else if (handoverToken) {
@@ -48,10 +52,9 @@ function App() {
       }
     };
 
-    Linking.addEventListener('url', handleDeepLink);
-
+    const subscribe = Linking.addEventListener('url', handleDeepLink);
     return () => {
-      // Linking.removeEventListener('url', handleDeepLink);
+      subscribe.remove();
     };
   }, []);
   return (

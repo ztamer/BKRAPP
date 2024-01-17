@@ -41,7 +41,7 @@ class GlobalApplicationContext extends ApplicationContext {
         osVersion: Platform.Version,
         model: AppInfoService.getDeviceModel(),
         modelVersion: AppInfoService.getDeviceModelNumber(),
-        deviceId: AppInfoService.getDeviceUUID(),
+        deviceId: AppInfoService.getDeviceUUIDAsString(),
         channel: 'MOB',
       },
     };
@@ -51,7 +51,7 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   getDeviceDataAsString(): any {
-    return AppInfoService.getDeviceUUID();
+    return AppInfoService.getDeviceUUIDAsString();
   }
 
   handleError(response: any): any {

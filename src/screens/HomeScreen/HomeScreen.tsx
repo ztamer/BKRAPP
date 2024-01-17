@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -12,6 +12,9 @@ import { OrganizationCard, BestDealsSection } from '@/components/organism';
 import { CATEGORY_LIST } from '@/__mocks__/home';
 import { UNIVERSITY_DATA, UniversityDataItem } from '@/__mocks__/simulator';
 import { useTranslation } from 'react-i18next';
+import { LogoutIcon } from '@/components/atoms/Icons';
+import { useDispatch } from 'react-redux';
+import { AuthModule } from 'rise-frontend-state-management';
 
 type HomeScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -29,6 +32,8 @@ function HomeScreen() {
       orgDetails: item,
     });
   };
+
+  const dispatch = useDispatch();
   useEffect(() => {
     setUniversities(
       UNIVERSITY_DATA.map(item => ({
@@ -49,6 +54,18 @@ function HomeScreen() {
           {t('Greeting')}
         </Text>
       </View>
+
+      <TouchableOpacity
+        style={[layout.selfEnd, gutters.marginHorizontal_20]}
+        onPress={() => {
+          dispatch(AuthModule.actions.authLogoutRequestAction());
+        }}>
+        <LogoutIcon
+          width={moderateScale(25)}
+          height={moderateScale(25)}
+          style={gutters.marginTop_5}
+        />
+      </TouchableOpacity>
       <BestDealsSection onPress={() => console.log('press')} />
       {universities && (
         <DropDownSelectBox

@@ -10,6 +10,7 @@ export type ApplicationStackParamList = {
   [Pages.LOGIN_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
   [Pages.PASSCODE_SCREEN]: undefined;
+  [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.ADDITIONAL_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };

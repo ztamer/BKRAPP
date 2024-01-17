@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -9,6 +9,7 @@ import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
+  TaskScreen,
 } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -26,6 +27,8 @@ import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { TermsAndPoliciesModal } from '@/screens/Modals';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
+import { useDispatch, useSelector } from 'react-redux';
+import { BusinessProcessModule } from 'rise-frontend-state-management';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -42,12 +45,31 @@ const RegistrationScreen = () => {
   );
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const termsAndPoliciesModalRef = useRef<BottomSheetModal>(null);
+  const dispatch = useDispatch();
   const closeBottomSheet = () => {
     if (termsAndPoliciesModalRef.current) {
       termsAndPoliciesModalRef.current.close();
     }
   };
+  const startOnboardingProcess = () => {
+    console.log('startOnboardingProcess ===');
+    dispatch(
+      BusinessProcessModule.actions.startProcessAction({
+        processKey: 'FAB_ONBOARDING_WORKFLOW',
+        request: {
+          additionalData: {
+            form_mobile_number: '09632523',
+
+            form_password: 'hh',
+
+            initiator: '09632523',
+          },
+        },
+      }),
+    );
+  };
   const handleButtonPress = () => {
+    void startOnboardingProcess();
     navigation.navigate(Modals.OTP_MODAL);
   };
   const renderEye: AccessoryRenderFunction = () => (
@@ -91,6 +113,10 @@ const RegistrationScreen = () => {
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
   };
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  useEffect(() => {
+    console.log('task ___', task);
+  }, [task]);
   return (
     <BuisnessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
@@ -148,6 +174,16 @@ const RegistrationScreen = () => {
         style={[gutters.marginVertical_80]}
         width={moderateScale(250)}
         height={moderateScale(48)}
+      />
+      <TaskScreen
+        taskName={'FAB_ONBOARDING_WORKFLOW'}
+        task={task}
+        isLoading={false}
+        clear={() => {
+          console.log('clear');
+        }}
+        title={'Registration'}
+        setWebViewHeight={'100%'}
       />
       <BottomSheetContainer
         name={Modals.TERMS_AND_Conditions_MODAL}

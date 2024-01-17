@@ -1,4 +1,5 @@
 export { default as AdditionalInformationScreen } from './Scanner/AdditionalInformationScreen';
+export { default as DependentDetails } from './DependentDetails/DependentsDetails';
 export { default as LoginScreen } from './Login/LoginScreen';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';

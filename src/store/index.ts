@@ -9,7 +9,6 @@ import activeModules from './modules';
 const middlewares = [
   /* other middlewares */
 ];
-
 if (__DEV__ && !process.env.JEST_WORKER_ID) {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const createDebugger = require('redux-flipper').default;
@@ -19,6 +18,9 @@ if (__DEV__ && !process.env.JEST_WORKER_ID) {
 const globalState = MainModule.GlobalState.getInstance(
   globalApplicationContext,
   activeModules,
+  null,
+  null,
+  middlewares,
 );
 
 export default globalState;

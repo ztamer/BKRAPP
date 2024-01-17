@@ -35,7 +35,7 @@ const LoanSimulationScreen = ({
   const [interestRate] = useState<number>(20); // to be dynamic value
 
   const handleButtonPress = () => {
-    navigation.navigate(Pages.STARTUP_SCREEN);
+    navigation.navigate(Pages.DEPENDENT_DETAILS_SCREEN);
   };
   const ref = useRef<TextInput>(null);
   const levelDetails: AcademicLevel = route.params?.academicLevel || {

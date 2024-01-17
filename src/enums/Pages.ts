@@ -7,6 +7,7 @@ export enum Pages {
   LOGIN_SCREEN = 'LoginScreen',
   REGISTRATION_SCREEN = 'RegistrationScreen',
   LOAN_SIMULATION_SCREEN = 'LoanSimulationScreen',
+  DEPENDENT_DETAILS_SCREEN = 'DependentDetails',
   ORGANIZATION_DETAILS_SCREEN = 'OrganizationDetailsScreen',
   ADDITIONAL_INFORMATION_SCREEN = 'AdditionalInformationScreen',
   PASSCODE_SCREEN = 'PassCodeScreen',

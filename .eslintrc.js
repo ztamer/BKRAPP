@@ -20,7 +20,8 @@ module.exports = {
   ignorePatterns: [
     'plugins/**/*',
     'metro.config.js',
-    'www/**/*',
+    '**/www/**/*',
+    '/scripts/**/*',
     'index.d.ts',
     'react-native.config.js',
   ],
