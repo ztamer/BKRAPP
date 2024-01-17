@@ -93,12 +93,19 @@ const LoginScreen = () => {
 
   useEffect(() => {
     if (path?.url) {
-      void WebBrowser.openAuthSessionAsync(
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/restrict-plus-operands
-        `${GATEWAY_URL + path.url}?handover-token=${path?.token}`,
-      ).then(resp => {
-        console.log('response ----', resp);
-      });
+      const { url, token } = path;
+      if (
+        url &&
+        typeof url === 'string' &&
+        token &&
+        typeof token === 'string'
+      ) {
+        void WebBrowser.openAuthSessionAsync(
+          `${GATEWAY_URL}${url}?handover-token=${token}`,
+        ).then(resp => {
+          console.log('response ----', resp);
+        });
+      }
     }
   }, [path?.url]);
   const renderEye: AccessoryRenderFunction = () => (
