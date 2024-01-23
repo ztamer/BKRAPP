@@ -83,6 +83,18 @@ export const APIS: any = {
     },
   },
   PUBLIC: {
+    VALIFY: {
+      GET_VALIFY_TOKEN: {
+        url: `${API_BASIC_URL.PUBLIC_API}valify/accessToken`,
+        method: 'POST',
+      },
+      GET_VALIFY_DATA: {
+        url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
+        method: 'POST',
+        useMock: true,
+        mock: Mock.ValifyMock.userData,
+      },
+    },
     OFFERS: {
       GET_OFFERS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/offer/all`,

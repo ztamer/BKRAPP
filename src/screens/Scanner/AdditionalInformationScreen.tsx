@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Text, TouchableWithoutFeedback, View } from 'react-native';
 import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
+  TaskScreen,
 } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -17,6 +18,10 @@ import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput'
 import { useTranslation } from 'react-i18next';
 import { NewAddressModal } from '@/screens/Modals';
 import { EditIcon } from '@/components/atoms/Icons';
+import { Workflows } from '@/enums/Workflows';
+import { useSelector } from 'react-redux';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { getValifyUserObjectSelector } from '@/store/localStore/valifyStore/selectors';
 
 type AdditionalInformationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -33,6 +38,8 @@ const AdditionalInformationScreen = () => {
   const [income, setIncome] = useState<string>('');
   const [dependents, setDependents] = useState<string>('');
   const updateAddressModalRef = useRef<BottomSheetModal>(null);
+  const OCRData = useSelector(getValifyUserObjectSelector);
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const closeBottomSheet = () => {
     if (updateAddressModalRef.current) {
       updateAddressModalRef.current.close();
@@ -64,6 +71,14 @@ const AdditionalInformationScreen = () => {
   const handleButtonPress = () => {
     navigation.navigate(Modals.OTP_MODAL);
   };
+
+  useEffect(() => {
+    console.log('task ___', task);
+  }, [task]);
+
+  useEffect(() => {
+    console.log('OCRData ___', OCRData);
+  }, [OCRData]);
   const updateAddress: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
@@ -94,6 +109,25 @@ const AdditionalInformationScreen = () => {
           </Text>
         </View>
 
+        {task && (
+          <TaskScreen
+            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+            task={task}
+            isLoading={false}
+            clear={() => {
+              console.log('clear');
+            }}
+            title={t('AdditionalInformation.title')}
+            titleStyle={[
+              fonts.size_24,
+              fonts.bold,
+              fonts.textLeft,
+              fonts.textSecondary,
+            ]}
+            subTitle={t('AdditionalInformation.description')}
+            subTitleStyle={[fonts.dark]}
+          />
+        )}
         <View style={[layout.fullWidth, gutters.rowGap_12]}>
           <TextInputField
             onChangeText={handleEmail}

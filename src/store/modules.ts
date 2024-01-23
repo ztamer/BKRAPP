@@ -9,7 +9,12 @@ import {
   SecretQuestionModule,
   TransferModule,
 } from '@retail/rise-frontend-state-management';
-import { AlertModule, ChallengeModule, LoaderModule } from './localStore';
+import {
+  AlertModule,
+  ChallengeModule,
+  LoaderModule,
+  ValifyModule,
+} from './localStore';
 
 /**
  * Registering all State management modules
@@ -19,6 +24,7 @@ const activeModules = [
   ChallengeModule.ChallengemoduleInstance,
   AlertModule.AlertModuleInstance,
   LoaderModule.LoaderModuleInstance,
+  ValifyModule.ValifyModuleInstance,
   TransferModule.moduleInstance,
   BusinessProcessModule.moduleInstance,
   LegalNoticeModule.moduleInstance,

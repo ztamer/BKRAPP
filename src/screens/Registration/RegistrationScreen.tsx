@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -9,7 +9,6 @@ import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
   BuisnessProcessWrapper,
-  TaskScreen,
 } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -27,8 +26,10 @@ import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { TermsAndPoliciesModal } from '@/screens/Modals';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { Workflows } from '@/enums/Workflows';
+import { Languages } from '@/enums/Languages';
 
 type RegistrationScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -39,9 +40,9 @@ const RegistrationScreen = () => {
   const { t } = useTranslation(['login', 'common']);
   const [acceptTerms, setAcceptTerms] = useState<boolean>(false);
   const navigation = useNavigation<RegistrationScreenNavigationProp>();
-  const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
+  const [password, setPassword] = useState<string>(__DEV__ ? 'PRX1234' : '');
   const [username, setUsername] = useState<string>(
-    __DEV__ ? '+20 10 1234 5678' : '',
+    __DEV__ ? '01012345678' : '',
   );
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const termsAndPoliciesModalRef = useRef<BottomSheetModal>(null);
@@ -52,17 +53,16 @@ const RegistrationScreen = () => {
     }
   };
   const startOnboardingProcess = () => {
-    console.log('startOnboardingProcess ===');
     dispatch(
       BusinessProcessModule.actions.startProcessAction({
-        processKey: 'FAB_ONBOARDING_WORKFLOW',
+        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
         request: {
           additionalData: {
-            form_mobile_number: '09632523',
+            form_mobile_number: username,
 
-            form_password: 'hh',
+            form_password: password,
 
-            initiator: '09632523',
+            initiator: username,
           },
         },
       }),
@@ -101,22 +101,21 @@ const RegistrationScreen = () => {
   const handleAcceptTerms = () => {
     setAcceptTerms(prev => !prev);
   };
-  const handleAlreadyRegistred = () => {
+  const handleAlreadyRegistered = () => {
     navigation.navigate(Pages.LOGIN_SCREEN);
   };
   const handlePassword = (val: string) => {
     setPassword(val);
   };
   const handleUsername = (val: string) => {
-    setUsername(val);
+    const mobileNumberRegex = /^01[0125][0-9]{8}$/;
+    if (mobileNumberRegex.test(val)) {
+      setUsername(val);
+    }
   };
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
   };
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  useEffect(() => {
-    console.log('task ___', task);
-  }, [task]);
   return (
     <BuisnessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
@@ -144,7 +143,10 @@ const RegistrationScreen = () => {
           />
         </View>
         <View
-          style={[layout.row, i18next.language === 'ar' && layout.rowReverse]}>
+          style={[
+            layout.row,
+            i18next.language === Languages.AR && layout.rowReverse,
+          ]}>
           <CheckBox
             selected={acceptTerms}
             labelWidth={moderateScale(200)}
@@ -160,7 +162,7 @@ const RegistrationScreen = () => {
           </TouchableOpacity>
         </View>
         <View style={[layout.row, gutters.columnGap_10]}>
-          <TouchableOpacity onPress={handleAlreadyRegistred}>
+          <TouchableOpacity onPress={handleAlreadyRegistered}>
             <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
               {t('SignUPScreen.SignUP_Already')}
             </Text>
@@ -174,16 +176,6 @@ const RegistrationScreen = () => {
         style={[gutters.marginVertical_80]}
         width={moderateScale(250)}
         height={moderateScale(48)}
-      />
-      <TaskScreen
-        taskName={'FAB_ONBOARDING_WORKFLOW'}
-        task={task}
-        isLoading={false}
-        clear={() => {
-          console.log('clear');
-        }}
-        title={'Registration'}
-        setWebViewHeight={'100%'}
       />
       <BottomSheetContainer
         name={Modals.TERMS_AND_Conditions_MODAL}

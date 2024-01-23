@@ -1,0 +1,3 @@
+export enum Workflows {
+  FAB_ONBOARDING_WORKFLOW = 'FAB_ONBOARDING_WORKFLOW',
+}

@@ -1,21 +1,26 @@
 import { useEffect, useState } from 'react';
 import { View, Platform, Text, ActivityIndicator } from 'react-native';
-import authenticateUser from '@/services/valify/authentication';
-import fetchOCRScanData from '@/services/valify/fetchData';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
 import { ImageVariant } from '@/components/atoms';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import { BuisnessProcessWrapper } from '@/components/template';
-import { VALIFY_BASE_URL, BUNDLE_KEY } from '@/config/valifyConfig';
-import { OCRObject, AuthResponse } from '@/types/schemas/valify';
+import { OCR_LUNCHING_PARAMS, OcrDocumentTypes } from '@/config/valifyConfig';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
 import { Pages } from '@/enums/Pages';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
+import {
+  fetchOCRData,
+  fetchOCRToken,
+  ScanPayload,
+} from '@/store/localStore/valifyStore/action';
+import { useDispatch, useSelector } from 'react-redux';
+import { getValifyTokenSelector } from '@/store/localStore/valifyStore/selectors';
+import { APIS } from '@/config/endPoints';
 
 type ScannerScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -27,30 +32,17 @@ function IdentityScanner() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const navigation = useNavigation<ScannerScreenNavigationProp>();
-  const authenticateAndFetchOCRData = async () => {
-    try {
-      const authData: AuthResponse = await authenticateUser({
-        username: 'proxym-group._integration_bundle',
-        password: 'WDOcmACSHUykR1f2',
-        client_id: 'sfeW7L4bClpahRGwFDTFZ9mRMJbd7wnohP0LWFg1',
-        client_secret:
-          'vmxkjIhBTSHvcAeEYxfYiXrRLhael5x1874kCiFfBfXOxFQbDWEDwsymr0PfQczO39jQsdSHklpufxR5xaaHWHa2MCWJ1xV0sJpenNidJK3k27ebJoh2ateGUUAfQFlf',
-        grant_type: 'password',
-      });
-      setAuthToken(authData?.access_token);
-    } catch (error) {
-      console.error('Error during authentication and OCR data fetch:', error);
-    }
-  };
+  const token = useSelector(getValifyTokenSelector);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     void requestCameraPermission();
-  }, []);
-  useEffect(() => {
-    if (authToken) {
-      void launchOCR();
+    if (token) {
+      setAuthToken(token as string);
+    } else {
+      void fetchOCRToken(dispatch);
     }
-  }, [authToken]);
+  }, [token]);
   const requestCameraPermission = async () => {
     try {
       const cameraPermissionStatus = await check(
@@ -78,65 +70,88 @@ function IdentityScanner() {
       console.error('Error requesting camera permission:', error);
     }
   };
-  const launchOCR = async () => {
-    const params = {
-      access_token: authToken,
-      base_url: VALIFY_BASE_URL,
-      bundle_key: BUNDLE_KEY,
-      language: 'en',
-      data_validation: true,
-      return_data_validation_error: true,
-      review_data: true,
-      capture_only_mode: false,
-      primary_color: '#0000FF',
-      headers: {},
-      enable_logging: true,
-    };
-    await startOCR(params).then(
-      value => {
-        const s: string = value.toString();
-        const json = JSON.parse(s);
-        if (json?.nameValuePairs?.state === 'SUCCESS') {
-          const { nationalIdBack } = json.nameValuePairs.ocrResult.captures;
-          const { nationalIdFront } = json.nameValuePairs.ocrResult.captures;
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          void handleFetchOCRData(nationalIdFront, nationalIdBack);
-          setIsLoading(true);
-        }
-      },
-      error => {
-        console.error('error===', error);
-      },
-    );
+  const handleOCRErrors = ({
+    errorCode,
+    errorMessage,
+  }: {
+    errorCode: any;
+    errorMessage: any;
+  }) => {
+    switch (errorCode) {
+      case 5039:
+        console.error('errorMessage ', errorMessage);
+        void fetchOCRToken(dispatch);
+        break;
+      case 7004:
+        console.error('errorMessage ', errorMessage);
+        void fetchOCRToken(dispatch); // TODO make different handler
+        break;
+      default:
+        console.error('UNKOWEN OCR ERROR ', errorMessage);
+        break;
+    }
   };
+  const launchOCR = async () => {
+    const params = { ...OCR_LUNCHING_PARAMS, access_token: authToken };
+    await startOCR(params)
+      .then((response: any) => {
+        if (response && response.nameValuePairs) {
+          if (response.nameValuePairs.state === 'FAILURE') {
+            const { errorCode, errorMessage } = response.nameValuePairs;
+            handleOCRErrors({
+              errorCode,
+              errorMessage,
+            });
+          } else {
+            const { nationalIdBack, nationalIdFront } =
+              response.nameValuePairs.ocrResult.captures;
+            if (!nationalIdBack || !nationalIdFront) {
+              console.error(
+                'Invalid OCR captures:',
+                response.nameValuePairs.ocrResult.captures,
+              );
+            }
+            void handleFetchOCRData(
+              nationalIdFront as string,
+              nationalIdBack as string,
+            );
+            setIsLoading(true);
+          }
+        } else {
+          console.error('invalid ocr response ', response);
+        }
+      })
+      .catch(error => console.log('OCR ERROR', error));
+  };
+
   const handleFetchOCRData = async (
     front_id_img: string,
     back_id_img: string,
   ) => {
-    try {
-      const ocrData: OCRObject = {
-        document_type: 'egy_nid',
-        data: {
-          front_img: front_id_img,
-          back_img: back_id_img,
-          bundle_key: '282edabf6c004dffb72087f5dfaf73c1',
-          lang: 'en',
-        },
-      };
-      if (authToken) {
-        const response = await fetchOCRScanData(ocrData, authToken);
-        console.log('response ==== ', response);
-        setIsLoading(false);
+    const payload: ScanPayload = {
+      documentType: OcrDocumentTypes.Egyptian_National_ID,
+      verifyDocument: true,
+      body: {
+        frontImg: front_id_img,
+        backImg: back_id_img,
+      },
+    };
+    await fetchOCRData(dispatch, payload)
+      .then(response => {
+        console.log('DATA FETCHED SUCCESSFULLY ', response);
         navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
-      }
-    } catch (error) {
-      console.error('handlefetchOCRData ====:', error);
-      setIsLoading(false);
-      navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN);
-    }
+      })
+      .catch(error => {
+        console.error('ERROR FETCHING OCR DATA', error);
+      });
+    setIsLoading(false);
   };
   const onScanHandle = () => {
-    void authenticateAndFetchOCRData();
+    if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
+      void handleFetchOCRData('', '');
+    } else if (authToken) {
+      void launchOCR();
+    }
   };
 
   return (

@@ -1,0 +1,52 @@
+import produce from 'immer';
+import { AnyAction } from 'redux';
+
+import {
+  GET_TOKEN,
+  GET_TOKEN_ERROR,
+  GET_TOKEN_SUCCESS,
+  SCAN,
+  SCAN_ERROR,
+  SCAN_SUCCESS,
+} from './constant';
+
+const initialState = {
+  token: null,
+  loading: false,
+  error: null,
+  userData: null,
+};
+
+export const valifyReducer = produce(
+  // eslint-disable-next-line @typescript-eslint/default-param-last
+  (safeDraft = initialState, action: AnyAction) => {
+    const draft = safeDraft;
+    switch (action.type) {
+      case GET_TOKEN:
+        draft.loading = true;
+        break;
+      case GET_TOKEN_SUCCESS:
+        draft.loading = false;
+        draft.token = action.payload;
+        break;
+      case GET_TOKEN_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case SCAN:
+        draft.loading = true;
+        break;
+      case SCAN_SUCCESS:
+        draft.loading = false;
+        draft.userData = action.payload;
+        break;
+      case SCAN_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      default:
+        return safeDraft;
+    }
+    return draft;
+  },
+);

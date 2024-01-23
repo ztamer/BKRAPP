@@ -1,3 +1,4 @@
+import { ValifyMock } from '@/__mocks__/valify';
 import { AccountsMock } from './accounts';
 import { AuthenticationMock } from './authentication';
 import { BeneficiariesMock } from './beneficiaries';
@@ -43,5 +44,6 @@ export const Mock = {
   ContactUsMock,
   CurrenciesMock,
   GeneralError,
+  ValifyMock,
   BusinessProcessMock,
 };

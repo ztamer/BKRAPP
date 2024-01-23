@@ -38,7 +38,7 @@ const OTPModal = () => {
     if (modalRef.current) {
       modalRef.current.present();
     }
-  }, []);
+  }, [modalRef]);
   const handleFulfill = (code: string) => {
     console.log('pin code ===', code);
   };

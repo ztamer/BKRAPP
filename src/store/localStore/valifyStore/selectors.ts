@@ -1,0 +1,14 @@
+import { VALIFY_KEY_IN_STORE } from './constant';
+
+export const getValifyTokenSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.token;
+};
+export const getValifyUserObjectSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.userData;
+};
+export const getLoaderSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.loading;
+};
+export const getErrorSelector = (state: any) => {
+  state[VALIFY_KEY_IN_STORE]?.error;
+};

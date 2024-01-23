@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { StyleProp, TextStyle, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
@@ -11,12 +11,15 @@ interface TaskProps {
   task: any;
   isLoading: any;
   title?: string;
+  subTitle?: string;
   clear: any;
   complete?: boolean;
   onCustomEvent?: any;
   additionalData?: any;
   ocrUser?: any;
   setWebViewHeight?: any;
+  titleStyle?: StyleProp<TextStyle>;
+  subTitleStyle?: StyleProp<TextStyle>;
 }
 const TaskScreen = (props: TaskProps) => {
   const { layout, borders, gutters } = useTheme();
@@ -27,9 +30,24 @@ const TaskScreen = (props: TaskProps) => {
   return (
     <>
       <BaseText
-        style={[layout.halfWidth, layout.selfCenter, layout.center]}
-        variant={TextVariant.H1}>
+        style={[
+          layout.halfWidth,
+          layout.selfCenter,
+          layout.center,
+          props?.titleStyle,
+        ]}
+        variant={TextVariant.XL}>
         {props?.title}
+      </BaseText>
+      <BaseText
+        style={[
+          layout.halfWidth,
+          layout.selfCenter,
+          layout.center,
+          props?.subTitleStyle,
+        ]}
+        variant={TextVariant.S}>
+        {props?.subTitle}
       </BaseText>
       <View
         style={[
