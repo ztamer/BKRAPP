@@ -49,20 +49,15 @@ function ApplicationNavigator() {
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}>
       <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
-        <Stack.Screen
-          name={Pages.REGISTRATION_SCREEN}
-          component={RegistrationScreen}
-        />
         <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
         <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
-
         {!isUserAuthenticated && (
           <>
             <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
-            {/* <Stack.Screen */}
-            {/*  name={Pages.REGISTRATION_SCREEN} */}
-            {/*  component={RegistrationScreen} */}
-            {/* /> */}
+            <Stack.Screen
+              name={Pages.REGISTRATION_SCREEN}
+              component={RegistrationScreen}
+            />
             <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
             <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
             <Stack.Screen

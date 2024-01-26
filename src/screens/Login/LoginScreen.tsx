@@ -30,9 +30,9 @@ const LoginScreen = ({
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['login', 'common']);
   const textInputRef = useRef<TextInput>(null);
-  const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
+  const [password, setPassword] = useState<string>(__DEV__ ? 'PRX1234' : '');
   const [username, setUsername] = useState<string>(
-    __DEV__ ? '+20 10 1234 5678' : '',
+    __DEV__ ? '01580414960' : '',
   );
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const [passwordError, setPasswordError] = useState('');
