@@ -629,6 +629,12 @@ export const APIS: any = {
       },
     },
     CONTINUE: {
+      FAB_ONBOARDING_WORKFLOW: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/tasks`,
+        method: 'PUT',
+        useMock: false,
+        mock: Mock.BusinessProcessMock.taskWizard,
+      },
       'credit-application-v2': {
         url: `${API_BASIC_URL.SECURED_API}api/workflow/complete`,
         method: 'PUT',

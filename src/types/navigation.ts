@@ -12,7 +12,8 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
-  [Pages.ADDITIONAL_INFORMATION_SCREEN]: undefined;
+  [Pages.ADDITIONAL_INFORMATION_SCREEN]: { userDetails: any };
+  [Pages.VALIFY_RECAP_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
   [Pages.ORGANIZATION_DETAILS_SCREEN]: { orgDetails: UniversityDataItem };
   [Modals.OTP_MODAL]: undefined;

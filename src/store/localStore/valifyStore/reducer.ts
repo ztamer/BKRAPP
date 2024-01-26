@@ -5,6 +5,7 @@ import {
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
+  ONBOARDING_STEP,
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
@@ -15,6 +16,7 @@ const initialState = {
   loading: false,
   error: null,
   userData: null,
+  currentStep: 0,
 };
 
 export const valifyReducer = produce(
@@ -22,6 +24,9 @@ export const valifyReducer = produce(
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;
     switch (action.type) {
+      case ONBOARDING_STEP:
+        draft.currentStep = action.payload;
+        break;
       case GET_TOKEN:
         draft.loading = true;
         break;

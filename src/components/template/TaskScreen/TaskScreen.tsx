@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleProp, TextStyle, View } from 'react-native';
+import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
@@ -52,10 +52,15 @@ const TaskScreen = (props: TaskProps) => {
       <View
         style={[
           borders.rounded_24,
-          gutters.paddingVertical_32,
+          gutters.paddingVertical_5,
           layout.fullWidth,
+          layout.fullHeight,
         ]}>
-        {props?.isLoading ? null : (
+        {props?.isLoading ? (
+          <View style={[layout.flex_1, layout.justifyCenter]}>
+            <ActivityIndicator size={'large'} />
+          </View>
+        ) : (
           <TaskContainer
             ocrUser={props?.ocrUser ? props?.ocrUser : null}
             complete={props?.complete}

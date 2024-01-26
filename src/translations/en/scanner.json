@@ -3,6 +3,7 @@
   "scanBtn": "Start Identification",
   "subtitle": "Scan your ID document",
   "description": "Please make sure that all information is within the borders of the scanner",
+  "PersonalInformation": "Personal information",
   "AdditionalInformation": {
     "title": "Additional Personal information",
     "description": "Please verify the scanned information matches the front & Back of your ID.",

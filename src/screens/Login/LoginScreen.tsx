@@ -10,9 +10,7 @@ import { useTheme } from '@/theme';
 import { BuisnessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
@@ -26,14 +24,11 @@ import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import * as env from '../../../env.json';
 
-type LoginScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.LOGIN_SCREEN
->;
-const LoginScreen = () => {
+const LoginScreen = ({
+  navigation,
+}: ApplicationScreenProps<Pages.LOGIN_SCREEN>) => {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['login', 'common']);
-  const navigation = useNavigation<LoginScreenNavigationProp>();
   const textInputRef = useRef<TextInput>(null);
   const [password, setPassword] = useState<string>(__DEV__ ? 'proxym_1T' : '');
   const [username, setUsername] = useState<string>(

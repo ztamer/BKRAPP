@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
-import { useNavigation } from '@react-navigation/native';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { SafeScreen } from '@/components/template';
 import { DropDownSelectBox } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
@@ -16,13 +14,8 @@ import { LogoutIcon } from '@/components/atoms/Icons';
 import { useDispatch } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 
-type HomeScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.HOME_SCREEN
->;
-function HomeScreen() {
+function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { fonts, layout, gutters } = useTheme();
-  const navigation = useNavigation<HomeScreenNavigationProp>();
   const [universities, setUniversities] = useState<
     { key: number; value: string }[] | null
   >();

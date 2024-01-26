@@ -13,6 +13,7 @@ import {
   OrganizationDetailsScreen,
   LoanSimulationScreen,
   DependentDetails,
+  ValifyRecapInformationScreen,
 } from '@/screens';
 import { useTheme } from '@/theme';
 
@@ -67,6 +68,10 @@ function ApplicationNavigator() {
             <Stack.Screen
               name={Pages.ADDITIONAL_INFORMATION_SCREEN}
               component={AdditionalInformationScreen}
+            />
+            <Stack.Screen
+              name={Pages.VALIFY_RECAP_INFORMATION_SCREEN}
+              component={ValifyRecapInformationScreen}
             />
           </>
         )}

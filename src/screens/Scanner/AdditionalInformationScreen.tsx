@@ -9,9 +9,7 @@ import {
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
@@ -22,24 +20,28 @@ import { Workflows } from '@/enums/Workflows';
 import { useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { getValifyUserObjectSelector } from '@/store/localStore/valifyStore/selectors';
+import { ValifyMock } from '@/__mocks__/valify';
 
-type AdditionalInformationScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.ADDITIONAL_INFORMATION_SCREEN
->;
-const AdditionalInformationScreen = () => {
+const AdditionalInformationScreen = ({
+  navigation,
+  route,
+}: ApplicationScreenProps<Pages.ADDITIONAL_INFORMATION_SCREEN>) => {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['scanner', 'common']);
-  const navigation = useNavigation<AdditionalInformationScreenNavigationProp>();
   const [email, setEmail] = useState<string>('');
   const [address, setAddress] = useState<string>('');
   const [maritalStatus, setMaritalStatus] = useState<string>('');
   const [employmentType, setEmploymentType] = useState<string>('');
   const [income, setIncome] = useState<string>('');
   const [dependents, setDependents] = useState<string>('');
+  const [userData, setUserData] = useState<any>(null);
   const updateAddressModalRef = useRef<BottomSheetModal>(null);
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const UserDetails = route.params?.userDetails;
+  useEffect(() => {
+    console.log('UserDetails ------------', UserDetails);
+  }, [UserDetails]);
   const closeBottomSheet = () => {
     if (updateAddressModalRef.current) {
       updateAddressModalRef.current.close();
@@ -78,6 +80,13 @@ const AdditionalInformationScreen = () => {
 
   useEffect(() => {
     console.log('OCRData ___', OCRData);
+    if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
+      setUserData(OCRData.ocrResult.ocrResult);
+    } else {
+      setUserData(
+        ValifyMock.userData.nameValuePairs.ekycResult.vidvocrResult.ocrResult,
+      );
+    }
   }, [OCRData]);
   const updateAddress: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
@@ -93,22 +102,7 @@ const AdditionalInformationScreen = () => {
   );
   return (
     <BuisnessProcessWrapper showLanguageButton={false}>
-      <View style={[layout.colVCenter, layout.fullWidth]}>
-        <View style={gutters.marginVertical_20}>
-          <Text
-            style={[
-              fonts.size_24,
-              fonts.bold,
-              fonts.textLeft,
-              fonts.textSecondary,
-            ]}>
-            {t('AdditionalInformation.title')}
-          </Text>
-          <Text style={fonts.dark}>
-            {t('AdditionalInformation.description')}
-          </Text>
-        </View>
-
+      <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
         {task && (
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
@@ -119,11 +113,14 @@ const AdditionalInformationScreen = () => {
             }}
             title={t('AdditionalInformation.title')}
             titleStyle={[
-              fonts.size_24,
+              fonts.size_32,
               fonts.bold,
               fonts.textLeft,
               fonts.textSecondary,
             ]}
+            onCustomEvent={() => console.log('custom event')}
+            // additionalData={userData}
+            ocrUser={userData}
             subTitle={t('AdditionalInformation.description')}
             subTitleStyle={[fonts.dark]}
           />

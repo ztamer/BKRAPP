@@ -6,10 +6,12 @@ import {
   reject as rejectionForm,
 } from '@/__mocks__/businessProcess';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { BaseText, FormIO } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
+import { updateOnboardingProcessStepAction } from '@/store/localStore/valifyStore/action';
+import { getCurrentStepSelector } from '@/store/localStore/valifyStore/selectors';
 
 interface TaskProps {
   task: any;
@@ -33,7 +35,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   const [submission, setSubmission] = useState<any>(undefined);
   const [error, setError] = useState<any>(undefined);
   const { gutters } = useTheme();
-
+  const currentStep: number = useSelector(getCurrentStepSelector);
   const waitingTask = (form: { [key: string]: string | undefined }) => {
     if (form?.formMetaData) {
       setTaskForm(JSON.parse(form?.formMetaData));
@@ -52,6 +54,7 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (completeForm) {
       setTaskForm(completeForm);
       setSubmission({ data: {} });
+      dispatch(updateOnboardingProcessStepAction(0));
     }
   };
 
@@ -68,8 +71,11 @@ export const Task: FunctionComponent<TaskProps> = ({
     } else {
       setSubmission({ data: form?.formData } || {});
     }
+
+    dispatch(updateOnboardingProcessStepAction(currentStep + 1));
     // check when process is finished or form is empty
     if (!form?.formMetaData) {
+      dispatch(updateOnboardingProcessStepAction(0));
       dispatch(BusinessProcessModule.actions.clearStartProcess());
       dispatch(
         BusinessProcessModule.actions.getProcessListAction({
@@ -107,7 +113,6 @@ export const Task: FunctionComponent<TaskProps> = ({
       props.ocrUser && setSubmission({ data: props.ocrUser });
     }
   }, [task, props.ocrUser]);
-
   return taskForm?.components?.length > 0 ? (
     <>
       <BaseText

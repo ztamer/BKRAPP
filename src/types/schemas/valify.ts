@@ -51,6 +51,54 @@ export const OCRRequestSchema = z.object({
     lang: z.enum(['en', 'ar']),
   }),
 });
+export interface OcrResult {
+  age: string;
+  backConfidence: number;
+  backDataValidity: boolean;
+  backNid: string;
+  birthGovernorate: string;
+  combinationID: string;
+  dateOfBirth: string;
+  expired: boolean;
+  expiryDate: string;
+  firstName: string;
+  frontConfidence: number;
+  frontDataValidity: boolean;
+  frontNid: string;
+  fullName: string;
+  gender: string;
+  governorate: string;
+  husbandName: string;
+  isRootOfTrustCompatible: boolean;
+  maritalStatus: string;
+  policeStation: string;
+  profession: string;
+  releaseDate: string;
+  religion: string;
+  serialNumber: string;
+  street: string;
+  transactionIdBack: string;
+  transactionIdFront: string;
+}
+export interface ValifySuccessResponseModel {
+  nameValuePairs: {
+    status: string;
+    ekycResult: {
+      vidvocrResult: {
+        captures: {
+          nationalIdBack: string;
+          nationalIdFront: string;
+        };
+        documentVerificationResult: {
+          success: boolean;
+        };
+        ocrResult: OcrResult;
+        sessionID: string;
+      };
+      vidvLivenessData: object;
+    };
+  };
+}
 export const OCRResponseSchema = z.object({
   result: z.object({
     first_name: z.string(),

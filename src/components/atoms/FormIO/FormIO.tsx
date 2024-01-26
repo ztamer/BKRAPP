@@ -93,30 +93,24 @@ const FormIo: FunctionComponent<Props> = ({
           const receivedData = JSON.parse(data.nativeEvent.data);
 
           const { eventType } = receivedData;
-
           switch (eventType) {
             case 'submit':
-              console.log('data from formio', data);
               onSubmit(receivedData.submission.data);
               break;
             case 'resumeLoanProcess':
-              console.log('from continue Loan to onBoarding', data, eventType);
               onCustomEvent(receivedData);
               break;
             case 'upload_documents':
-              console.log('custom event upload doc', receivedData);
               // const event = receivedData.event;
               // requestFilePermission(event);
               onCustomEvent(receivedData);
               break;
             case 'upload_contract':
-              console.log('custom event upload contract', receivedData);
               // const event = receivedData.event;
               // requestFilePermission(event);
               onCustomEvent(receivedData);
               break;
             case 'download_file_1':
-              console.log('custom event upload doc', receivedData);
               // downloadFiles(URLFile, eventType);
               break;
             case 'file':
@@ -124,12 +118,7 @@ const FormIo: FunctionComponent<Props> = ({
               break;
             case 'height':
               if (setWebViewHeight) {
-                console.log(
-                  'received msg from formIO webView',
-                  eventType,
-                  receivedData.height,
-                );
-                setWebViewHeight(receivedData.height);
+                setWebViewHeight(200);
               }
               break;
 

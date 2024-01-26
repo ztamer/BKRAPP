@@ -1,4 +1,6 @@
-const userData = {
+import { ValifySuccessResponseModel } from '@/types/schemas/valify';
+
+const userData: ValifySuccessResponseModel = {
   nameValuePairs: {
     status: 'string',
     ekycResult: {

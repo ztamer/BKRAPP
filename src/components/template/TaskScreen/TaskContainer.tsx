@@ -31,14 +31,18 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   const details: BusinessProcessModule.types.Process = useSelector(
     BusinessProcessModule.selectors.getProcessDetailsSelector,
   );
-
+  useEffect(() => {
+    console.log('ocrUser -----', ocrUser);
+  }, [ocrUser]);
+  useEffect(() => {
+    console.log('additionalData -----', additionalData);
+  }, [additionalData]);
   const startProcess: any = useSelector(
     BusinessProcessModule.selectors.startProcessSelector,
   );
   const getProcessTaskSelector: any = useSelector(
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
-
   useEffect(() => {
     if (submitListner) {
       setSubmitListner(false);
@@ -47,6 +51,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   }, [submitListner]);
 
   useEffect(() => {
+    console.log('tasktask ---', task);
     if (task?.processInstanceId) {
       dispatch(
         BusinessProcessModule.actions.getProcessDetailsAction({
@@ -62,6 +67,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     // check if is process started or not and if we are coming form the init form
     if (complete) {
       if (additionalData) {
+        console.log('BusinessProcessModule.actions.continueProcessAction -1--');
         dispatch(
           BusinessProcessModule.actions.continueProcessAction({
             processKey: name,
@@ -70,6 +76,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           }),
         );
       } else {
+        console.log('BusinessProcessModule.actions.continueProcessAction -2--');
         dispatch(
           BusinessProcessModule.actions.continueProcessAction({
             processKey: name,
@@ -79,6 +86,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         );
       }
     } else if (!startProcess && !getProcessTaskSelector) {
+      console.log('BusinessProcessModule.actions.startProcessAction ---');
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
           processKey: name,
@@ -92,13 +100,23 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         }),
       );
 
+      console.log('BusinessProcessModule.actions.clearGetProcessTask ---');
       dispatch(BusinessProcessModule.actions.clearGetProcessTask());
     } else if (task && task?.taskId === undefined) {
-      // navigation && navigation.navigate(MainTabRoute.DASHBOARD, { screen: CombinedStacksRoute.CreditProcess });
+      console.log(
+        'task && task?.taskId === undefined , ',
+        task && task?.taskId === undefined,
+      );
     }
     // check if we are coming from a continue process task or a already started process and is OPENED
     // if (continueProcessSelector || getProcessTaskSelector)
     else {
+      console.log('BusinessProcessModule.actions.continueProcessAction ---');
+      console.log('PAYLOAD __ continueProcessAction ---', {
+        processKey: name,
+        request: { additionalData: data, ...additionalData },
+        id: task && task?.taskId,
+      });
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: name,

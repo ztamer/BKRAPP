@@ -1,6 +1,7 @@
 import { I18nManager, Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
 
+const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
 export const { isRTL } = I18nManager;
 export const isIOS = Platform.OS === 'ios';
 export const arrayOfNumbers = (length: number) =>
@@ -23,7 +24,49 @@ export const call = async (number: number | string) => {
       console.log(err);
     }
 };
+export const formatDate = (inputDate: string) => {
+  // Split the input date based on "/"
+  const dateParts = inputDate.split('/');
+  const today = new Date();
 
+  // Destructure dateParts with default values
+  const [year = today.getFullYear().toString(), month = '01', day = '01'] =
+    dateParts;
+
+  const paddedMonth = month.padStart(2, '0');
+  const paddedDay = day.padStart(2, '0');
+
+  // Return the formatted date as MM/DD/YYYY
+  return `${paddedMonth}/${paddedDay}/${year}`;
+};
+export const generateRandomString = (length: number) => {
+  const characters = '0123456789';
+  const charactersLength = characters.length;
+
+  const randomIndices = arrayOfNumbers(length).map(() => {
+    return Math.floor(Math.random() * charactersLength);
+  });
+
+  return randomIndices.map(index => characters.charAt(index)).join('');
+};
+export const checkMobileNumberValidity = (mobile: string): boolean => {
+  return MOBILE_NUMBER_REGEX.test(mobile);
+};
+export const generateRandomPhoneNumber = (): string => {
+  const attempts = 0;
+  let formattedNumber = '';
+
+  // Make a maximum of 120 attempts to generate a valid phone number
+  while (attempts + 1 < 120 && !checkMobileNumberValidity(formattedNumber)) {
+    // Generate random digits for the phone number
+    const randomNumber = generateRandomString(9); // Assuming 10 digits for simplicity
+
+    // Format the random digits based on the regex pattern
+    formattedNumber = `01${randomNumber}`;
+  }
+
+  return checkMobileNumberValidity(formattedNumber) ? formattedNumber : '';
+};
 /**
  * @param {Record<string, any>[]} arr
  * @return{Record<string,any>}

@@ -2178,8 +2178,8 @@
 
 "@platform/rise-frontend-core@4.1.4", "@platform/rise-frontend-core@^4.1.3":
   version "4.1.4"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.1.4.tgz#36f2bf034ccfae8763893eebbe96e96866691daf"
-  integrity sha512-QceAKsGPINWCcqaaoDqOcKn/MLJ8WVHR8rZWoXsRw1N1eOPnZIUHx3brBGqS/PBwjj/fjxo+rZgIn1O1y6QaYw==
+  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.1.4.tgz#d06b643aaf2ad8b7c2caa563a6f90132a1b0614f"
+  integrity sha512-FYDmrG2D/SGR8RvT/MFsTnP0+CWwc1LJJj9M/5lihOdG2m6/RfyX2iIvohmE1mjuKQRn0amDGL1jAHM3UZG6MA==
   dependencies:
     axios "^0.21.1"
     dayjs "^1.10.4"

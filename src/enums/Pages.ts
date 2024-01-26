@@ -10,6 +10,7 @@ export enum Pages {
   DEPENDENT_DETAILS_SCREEN = 'DependentDetails',
   ORGANIZATION_DETAILS_SCREEN = 'OrganizationDetailsScreen',
   ADDITIONAL_INFORMATION_SCREEN = 'AdditionalInformationScreen',
+  VALIFY_RECAP_INFORMATION_SCREEN = 'ValifyRecapInformationScreen',
   PASSCODE_SCREEN = 'PassCodeScreen',
 }
 export enum Modals {

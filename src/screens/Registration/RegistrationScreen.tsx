@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -14,9 +14,7 @@ import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import CheckBox from '@/components/atoms/CheckBox';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
@@ -30,20 +28,19 @@ import { useDispatch } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Workflows } from '@/enums/Workflows';
 import { Languages } from '@/enums/Languages';
+import {
+  checkMobileNumberValidity,
+  generateRandomPhoneNumber,
+} from '@/helpers/utils';
 
-type RegistrationScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.REGISTRATION_SCREEN
->;
-const RegistrationScreen = () => {
+const RegistrationScreen = ({
+  navigation,
+}: ApplicationScreenProps<Pages.REGISTRATION_SCREEN>) => {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['login', 'common']);
   const [acceptTerms, setAcceptTerms] = useState<boolean>(false);
-  const navigation = useNavigation<RegistrationScreenNavigationProp>();
   const [password, setPassword] = useState<string>(__DEV__ ? 'PRX1234' : '');
-  const [username, setUsername] = useState<string>(
-    __DEV__ ? '01012345678' : '',
-  );
+  const [username, setUsername] = useState<string>('');
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const termsAndPoliciesModalRef = useRef<BottomSheetModal>(null);
   const dispatch = useDispatch();
@@ -52,6 +49,12 @@ const RegistrationScreen = () => {
       termsAndPoliciesModalRef.current.close();
     }
   };
+  useEffect(() => {
+    if (__DEV__ && !username) {
+      const randomMob = generateRandomPhoneNumber();
+      setUsername(randomMob);
+    }
+  }, [username]);
   const startOnboardingProcess = () => {
     dispatch(
       BusinessProcessModule.actions.startProcessAction({
@@ -68,9 +71,10 @@ const RegistrationScreen = () => {
       }),
     );
   };
+
   const handleButtonPress = () => {
     void startOnboardingProcess();
-    navigation.navigate(Modals.OTP_MODAL);
+    navigation.navigate(Pages.SCANNER_SCREEN);
   };
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
@@ -108,10 +112,7 @@ const RegistrationScreen = () => {
     setPassword(val);
   };
   const handleUsername = (val: string) => {
-    const mobileNumberRegex = /^01[0125][0-9]{8}$/;
-    if (mobileNumberRegex.test(val)) {
-      setUsername(val);
-    }
+    setUsername(val);
   };
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
@@ -133,6 +134,7 @@ const RegistrationScreen = () => {
             placeholder={'+20-- Mobile Number'}
             onChangeText={handleUsername}
             value={username}
+            keyboardType={'phone-pad'}
           />
           <TextInputField
             onChangeText={handlePassword}
@@ -171,7 +173,12 @@ const RegistrationScreen = () => {
       </View>
       <BaseButton
         onPress={handleButtonPress}
-        disabled={!username || !password || !acceptTerms}
+        disabled={
+          !username ||
+          !checkMobileNumberValidity(username) ||
+          !password ||
+          !acceptTerms
+        }
         label={t('common:GetStarted')}
         style={[gutters.marginVertical_80]}
         width={moderateScale(250)}
