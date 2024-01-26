@@ -12,7 +12,7 @@ import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { NewAddressModal } from '@/screens/Modals';
 import { Workflows } from '@/enums/Workflows';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import {
   getCurrentStepSelector,
@@ -35,6 +35,7 @@ const ValifyRecapInformationScreen = ({
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
+  const dispatch = useDispatch();
   const currentStep = useSelector(getCurrentStepSelector);
   useEffect(() => {
     if (currentStep === 3) {
