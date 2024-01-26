@@ -19,6 +19,7 @@ interface TaskProps {
   processName: string;
   referenceNumber?: string;
   change?: (event: any) => void;
+  onProcessEnd?: () => void;
   onCustomEvent?: any;
   ocrUser?: object;
   setWebViewHeight?: any;
@@ -27,6 +28,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   task,
   submit,
   change,
+  onProcessEnd,
   processName,
   ...props
 }) => {
@@ -36,12 +38,12 @@ export const Task: FunctionComponent<TaskProps> = ({
   const [error, setError] = useState<any>(undefined);
   const { gutters } = useTheme();
   const currentStep: number = useSelector(getCurrentStepSelector);
-  const waitingTask = (form: { [key: string]: string | undefined }) => {
+  const waitingTask = (form: any) => {
     if (form?.formMetaData) {
-      setTaskForm(JSON.parse(form?.formMetaData));
+      setTaskForm(JSON.parse(form?.formMetaData as string));
     }
     if (form?.formData) {
-      setSubmission({ data: JSON.parse(form?.formData) });
+      setSubmission({ data: JSON.parse(form?.formData as string) });
     }
   };
   const proessingTask = () => {
@@ -54,7 +56,9 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (completeForm) {
       setTaskForm(completeForm);
       setSubmission({ data: {} });
-      dispatch(updateOnboardingProcessStepAction(0));
+      if (onProcessEnd) {
+        onProcessEnd();
+      }
     }
   };
 
@@ -64,17 +68,19 @@ export const Task: FunctionComponent<TaskProps> = ({
       setSubmission({ data: { content: task.error.message } });
     }
   };
-  const defaultTask = (form: { [key: string]: string | undefined }) => {
-    setTaskForm(JSON.parse(form?.formMetaData ?? ''));
-    if (form && form?.formData && typeof form?.formData === 'string') {
-      setSubmission({ data: JSON.parse(form?.formData) } || {});
-    } else {
-      setSubmission({ data: form?.formData } || {});
+  const defaultProcessTask = (defaultTask: any) => {
+    if (defaultTask && defaultTask.form) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      setTaskForm(JSON.parse(defaultTask.form));
+      if (defaultTask.data && typeof defaultTask.data === 'string') {
+        setSubmission({ data: JSON.parse(defaultTask.data as string) } || {});
+      } else {
+        setSubmission({ data: defaultTask.data } || {});
+      }
     }
-
     dispatch(updateOnboardingProcessStepAction(currentStep + 1));
     // check when process is finished or form is empty
-    if (!form?.formMetaData) {
+    if (!defaultTask?.form) {
       dispatch(updateOnboardingProcessStepAction(0));
       dispatch(BusinessProcessModule.actions.clearStartProcess());
       dispatch(
@@ -85,12 +91,11 @@ export const Task: FunctionComponent<TaskProps> = ({
     }
   };
   const prepareTask = () => {
-    const form = (task?.form as { [key: string]: string | undefined }) || null;
-    const status = task?.state;
+    const status = task?.status;
     setError(task?.error);
     switch (status) {
       case 'WAITING':
-        form !== null && waitingTask(form);
+        task !== null && waitingTask(task);
         break;
       case 'PROCESSING':
         proessingTask();
@@ -102,7 +107,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         rejectedTask();
         break;
       default:
-        form !== null && defaultTask(form);
+        task !== null && defaultProcessTask(task);
         break;
     }
   };

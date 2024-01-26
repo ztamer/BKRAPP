@@ -21,6 +21,7 @@ import {
 import { ValifyMock } from '@/__mocks__/valify';
 import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';
+import { updateOnboardingProcessStepAction } from '@/store/localStore/valifyStore/action';
 
 const ValifyRecapInformationScreen = ({
   navigation,
@@ -108,6 +109,11 @@ const ValifyRecapInformationScreen = ({
               fonts.textLeft,
               fonts.textSecondary,
             ]}
+            onProcessEnd={() => {
+              dispatch(updateOnboardingProcessStepAction(0));
+              navigation.navigate(Pages.LOGIN_SCREEN);
+              // show pop up that registration was made successfully !
+            }}
             additionalData={userData}
             ocrUser={userData}
             subTitle={t('AdditionalInformation.description')}

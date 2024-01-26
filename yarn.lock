@@ -2537,22 +2537,22 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@redux-saga/types/-/types-1.2.1.tgz#9403f51c17cae37edf870c6bc0c81c1ece5ccef8"
   integrity sha512-1dgmkh+3so0+LlBWRhGA33ua4MYr7tUOj+a9Si28vUi0IUFNbff1T3sgpeDJI/LaC75bBYnQ0A3wXjn0OrRNBA==
 
-"@retail/rise-frontend-business@1.0.0", "@retail/rise-frontend-business@^1.0.0":
-  version "1.0.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.0.0.tgz#71314c7fcffdcc604ccd80138f3f7fbf7276e8c7"
-  integrity sha512-bHXqPxm9s9EhLLm1rBX4s6odrhNH9BtY815KUQuL3Alo+e4Te05EwfD4tV3BSmdG+VlnGyOwvm9yMGIBAMcKGg==
+"@retail/rise-frontend-business@1.0.1", "@retail/rise-frontend-business@^1.0.1":
+  version "1.0.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.0.1.tgz#e21f5669644fb4857c8ce4660b46ab45aa7cffbc"
+  integrity sha512-1M1xGcyUR+ATp6LMWLqW0A6FmOn2hcpItPVquDIGhYDwVbEC9a4RueMkO/25T+sYf2nS8VX76zOijvWt0V0Y6A==
   dependencies:
     "@platform/rise-frontend-core" "^4.1.3"
     ramda "^0.27.1"
     typedoc "^0.22.9"
 
-"@retail/rise-frontend-state-management@1.0.0":
-  version "1.0.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.0.0.tgz#845afa5cd67542d6e0306d084f8580e14cf7ee30"
-  integrity sha512-Os4I546iDYAwhoSXlNToyuNh5nNEhqW+ZLmfdVqu05lRqT3RZF7jYhApFt2lmBZXUfcrustQanerRFoDppkGBg==
+"@retail/rise-frontend-state-management@1.0.1":
+  version "1.0.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.0.1.tgz#0db4ea431a91ebae086b6a44fd06ba1d0155bcfb"
+  integrity sha512-Z4Hzl+YS9NwKnHTU3tRolc0bEd8abubj3AAbSjNVIseHx6luyljS4ERRxdbxmWflMhfFvAok2EuxegG1R+yk2g==
   dependencies:
     "@platform/rise-frontend-core" "^4.1.3"
-    "@retail/rise-frontend-business" "^1.0.0"
+    "@retail/rise-frontend-business" "^1.0.1"
     immer "^8.0.0"
     loglevel "^1.7.1"
     ramda "^0.27.1"

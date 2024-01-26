@@ -74,7 +74,7 @@ const RegistrationScreen = ({
 
   const handleButtonPress = () => {
     void startOnboardingProcess();
-    navigation.navigate(Modals.OTP_MODAL);
+    navigation.navigate(Pages.SCANNER_SCREEN);
   };
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
