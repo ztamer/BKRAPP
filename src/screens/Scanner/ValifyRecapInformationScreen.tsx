@@ -75,7 +75,7 @@ const ValifyRecapInformationScreen = ({
       form_national_id: generateRandomString(12) || '',
       form_id_number: generateRandomString(12) || '',
       form_expiration_date: formatDate(ocrResponse.expiryDate) || new Date(),
-      form_marital_status: ocrResponse.maritalStatus || 'M',
+      form_marital_status: ocrResponse.maritalStatus || 'S',
       form_profession: ocrResponse.profession || '',
       form_nationality: 'EGP',
       form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
@@ -98,9 +98,9 @@ const ValifyRecapInformationScreen = ({
               console.log('************clear**********************');
             }}
             title={
-              currentStep === 2
-                ? t('PersonalInformation')
-                : t('AdditionalInformation.title')
+              currentStep === 3
+                ? t('AdditionalInformation.title')
+                : t('PersonalInformation')
             }
             titleStyle={[
               fonts.size_32,
