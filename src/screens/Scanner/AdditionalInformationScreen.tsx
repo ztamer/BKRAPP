@@ -24,7 +24,6 @@ import { ValifyMock } from '@/__mocks__/valify';
 
 const AdditionalInformationScreen = ({
   navigation,
-  route,
 }: ApplicationScreenProps<Pages.ADDITIONAL_INFORMATION_SCREEN>) => {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['scanner', 'common']);
@@ -38,10 +37,6 @@ const AdditionalInformationScreen = ({
   const updateAddressModalRef = useRef<BottomSheetModal>(null);
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const UserDetails = route.params?.userDetails;
-  useEffect(() => {
-    console.log('UserDetails ------------', UserDetails);
-  }, [UserDetails]);
   const closeBottomSheet = () => {
     if (updateAddressModalRef.current) {
       updateAddressModalRef.current.close();
@@ -75,11 +70,6 @@ const AdditionalInformationScreen = ({
   };
 
   useEffect(() => {
-    console.log('task ___', task);
-  }, [task]);
-
-  useEffect(() => {
-    console.log('OCRData ___', OCRData);
     if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
       setUserData(OCRData.ocrResult.ocrResult);
     } else {
