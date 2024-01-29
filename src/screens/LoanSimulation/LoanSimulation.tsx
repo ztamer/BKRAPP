@@ -40,7 +40,9 @@ const LoanSimulationScreen = ({
   );
   const handleButtonPress = () => {
     if (isUserAuthenticated) {
-      navigation.navigate(Pages.LOAN_VALIDATION_SCREEN);
+      navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
+        requestedAmount: '3000000',
+      });
     } else {
       navigation.navigate(Pages.STARTUP_SCREEN);
     }
