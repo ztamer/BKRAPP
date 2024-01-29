@@ -24,12 +24,17 @@ import { Modals, Pages } from '@/enums/Pages';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
+import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
 
 const Stack = createStackNavigator<ApplicationStackParamList>();
 
 function ApplicationNavigator() {
   const { variant, navigationTheme } = useTheme();
 
+  // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
+  const [onBoarding, _setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -49,8 +54,16 @@ function ApplicationNavigator() {
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}>
       <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
-        <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
-        <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+        {!onBoarding && (
+          <>
+            <Stack.Screen
+              name={Pages.WELCOME_SCREEN}
+              component={WelcomeScreen}
+            />
+            <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+          </>
+        )}
+        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
         {!isUserAuthenticated && (
           <>
             <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
@@ -70,10 +83,13 @@ function ApplicationNavigator() {
             />
           </>
         )}
-        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
         <Stack.Screen
           name={Pages.LOAN_SIMULATION_SCREEN}
           component={LoanSimulationScreen}
+        />
+        <Stack.Screen
+          name={Pages.LOAN_VALIDATION_SCREEN}
+          component={LoanValidation}
         />
         <Stack.Screen
           name={Pages.DEPENDENT_DETAILS_SCREEN}

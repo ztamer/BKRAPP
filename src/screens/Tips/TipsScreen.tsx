@@ -18,6 +18,8 @@ import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ImageVariant } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -29,9 +31,12 @@ const CARROUSEL_HEIGHT = Dim.getDimension(580);
 function TipsScreen() {
   const { layout, gutters, common, fonts, images } = useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
+  // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
+  const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
     navigation.navigate(Pages.HOME_SCREEN);
+    setOnBoarding(true);
   };
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);

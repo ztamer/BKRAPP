@@ -20,6 +20,8 @@ import { CURRENCY } from '@/enums/Currencies';
 import { AcademicLevel } from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 import { TextInput } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -33,9 +35,15 @@ const LoanSimulationScreen = ({
   const [monthlyRate, setMonthlyRate] = useState<number>(0);
   const [tenur, setTenur] = useState<number>(5);
   const [interestRate] = useState<number>(20); // to be dynamic value
-
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
   const handleButtonPress = () => {
-    navigation.navigate(Pages.DEPENDENT_DETAILS_SCREEN);
+    if (isUserAuthenticated) {
+      navigation.navigate(Pages.LOAN_VALIDATION_SCREEN);
+    } else {
+      navigation.navigate(Pages.STARTUP_SCREEN);
+    }
   };
   const ref = useRef<TextInput>(null);
   const levelDetails: AcademicLevel = route.params?.academicLevel || {

@@ -11,7 +11,7 @@ import { CATEGORY_LIST } from '@/__mocks__/home';
 import { UNIVERSITY_DATA, UniversityDataItem } from '@/__mocks__/simulator';
 import { useTranslation } from 'react-i18next';
 import { LogoutIcon } from '@/components/atoms/Icons';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
@@ -20,6 +20,9 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     { key: number; value: string }[] | null
   >();
   const { t } = useTranslation(['common']);
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
   const handleSigneInBtn = (item: UniversityDataItem) => {
     navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
       orgDetails: item,
@@ -48,17 +51,19 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
         </Text>
       </View>
 
-      <TouchableOpacity
-        style={[layout.selfEnd, gutters.marginHorizontal_20]}
-        onPress={() => {
-          dispatch(AuthModule.actions.authLogoutRequestAction());
-        }}>
-        <LogoutIcon
-          width={moderateScale(25)}
-          height={moderateScale(25)}
-          style={gutters.marginTop_5}
-        />
-      </TouchableOpacity>
+      {isUserAuthenticated && (
+        <TouchableOpacity
+          style={[layout.selfEnd, gutters.marginHorizontal_20]}
+          onPress={() => {
+            dispatch(AuthModule.actions.authLogoutRequestAction());
+          }}>
+          <LogoutIcon
+            width={moderateScale(25)}
+            height={moderateScale(25)}
+            style={gutters.marginTop_5}
+          />
+        </TouchableOpacity>
+      )}
       <BestDealsSection onPress={() => console.log('press')} />
       {universities && (
         <DropDownSelectBox

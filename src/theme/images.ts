@@ -18,6 +18,9 @@ const images = () => {
     otp: {
       illustration: require('./assets/images/otp/otp.png'),
     },
+    simulator: {
+      congrats: require('./assets/images/simulator/congrats.png'),
+    },
     tips: {
       tip_1: require('./assets/images/tips/card-pana.png'),
       tip_2: require('./assets/images/tips/Wallet-amico.png'),

@@ -37,7 +37,9 @@ const LoginScreen = ({
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const [passwordError, setPasswordError] = useState('');
   const handleButtonPress = () => {
-    navigation.navigate(Modals.OTP_MODAL);
+    navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
+      requestedAmount: '3000000',
+    });
     setPasswordError('');
   };
   useEffect(() => {

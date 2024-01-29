@@ -562,7 +562,7 @@ export const APIS: any = {
   BUSINESS_PROCESS: {
     START: {
       FAB_ONBOARDING_WORKFLOW: {
-        url: `${API_BASIC_URL.PUBLIC_API}workflow/start`,
+        url: `${API_BASIC_URL.PUBLIC_API}onboarding/start`,
         method: 'POST',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,

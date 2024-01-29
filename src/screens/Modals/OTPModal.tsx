@@ -26,7 +26,9 @@ const OTPModal = () => {
   const navigation = useNavigation<OTPModalNavigationProp>();
   const { t } = useTranslation(['login', 'common']);
   const handleButtonPress = () => {
-    navigation.navigate(Pages.SCANNER_SCREEN);
+    navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
+      requestedAmount: '3000000',
+    });
   };
   const modalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {

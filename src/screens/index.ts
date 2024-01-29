@@ -3,6 +3,7 @@ export { default as ValifyRecapInformationScreen } from './Scanner/ValifyRecapIn
 export { default as DependentDetails } from './DependentDetails/DependentsDetails';
 export { default as LoginScreen } from './Login/LoginScreen';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';
+export { default as LoanValidationScreen } from './LoanSimulation/LoanValidation';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Startup } from './Startup/Startup';
 export { default as Scanner } from './Scanner/IdentityScanner';
