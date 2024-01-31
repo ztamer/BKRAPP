@@ -24,7 +24,7 @@ import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMappin
 class GlobalApplicationContext extends ApplicationContext {
   globalState = MainModule.GlobalState.getInstance(this, activeModules);
 
-  diableError(): any {
+  disableError(): any {
     LoggerService.disableAll();
   }
 
@@ -102,6 +102,9 @@ class GlobalApplicationContext extends ApplicationContext {
       .getStore()
       .dispatch(CommonModule.actions.commonShowAppVersionModalAction(response));
   }
+  // getAppLoader(): boolean {
+  //   return
+  // }
 
   stripHtml(html: string): string {
     if (html === null || html === '') {

@@ -17,11 +17,11 @@ import { useTranslation } from 'react-i18next';
 import { EditIcon } from '@/components/atoms/Icons';
 import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
-import { AcademicLevel } from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 import { TextInput } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AcademicLevel } from '@/types/schemas/merchant';
 
 const LoanSimulationScreen = ({
   navigation,

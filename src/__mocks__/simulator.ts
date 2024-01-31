@@ -1,27 +1,13 @@
-export interface AcademicLevel {
-  id: number;
-  subLevelTitle: string;
-  fees: string;
-}
+import {
+  OrganizationLevel,
+  UniversityDataItem,
+} from '@/types/schemas/merchant';
 
-export interface OrganizationLevel {
-  levelId: number;
-  levelTitle: string;
-  academicLevel: AcademicLevel[];
-}
-export interface UniversityDataItem {
-  id: number;
-  imagePath: any;
-  titleAR: string;
-  title: string;
-  price: string;
-  academicLevels: OrganizationLevel[];
-}
 export const OrganizationDetails: OrganizationLevel[] = [
   {
-    levelId: 1,
+    id: 1,
     levelTitle: 'Kindergarten',
-    academicLevel: [
+    academicLevels: [
       {
         id: 1,
         subLevelTitle: 'KG1',
@@ -35,9 +21,9 @@ export const OrganizationDetails: OrganizationLevel[] = [
     ],
   },
   {
-    levelId: 2,
+    id: 2,
     levelTitle: 'Elementary school',
-    academicLevel: [
+    academicLevels: [
       {
         id: 1,
         subLevelTitle: 'EL1',
@@ -61,9 +47,9 @@ export const OrganizationDetails: OrganizationLevel[] = [
     ],
   },
   {
-    levelId: 3,
+    id: 3,
     levelTitle: 'High School',
-    academicLevel: [
+    academicLevels: [
       {
         id: 1,
         subLevelTitle: 'HS1',
@@ -87,25 +73,25 @@ export const UNIVERSITY_DATA: UniversityDataItem[] = [
     id: 1,
     imagePath: require('./images/home/BIS.png'),
     titleAR: 'British International College',
-    title: 'British International College',
-    price: ' 300,000',
-    academicLevels: OrganizationDetails,
+    name: 'British International College',
+    price: 3500000,
+    organizationLevels: OrganizationDetails,
   },
   {
     id: 2,
     imagePath: require('./images/home/DIS.png'),
     titleAR: 'Liverpool international School',
-    title: 'Liverpool international School',
-    price: ' 230,000',
-    academicLevels: OrganizationDetails,
+    name: 'Liverpool international School',
+    price: 4000000,
+    organizationLevels: OrganizationDetails,
   },
   {
     id: 3,
     imagePath: require('./images/home/BICC.png'),
     titleAR: 'Dome International School',
-    title: 'Dome International School',
-    price: ' 200 0000,000',
-    academicLevels: OrganizationDetails,
+    name: 'Dome International School',
+    price: 4500000,
+    organizationLevels: OrganizationDetails,
   },
 ];
 export const LoanCategories = {

@@ -7,7 +7,7 @@
   "Simulator": "Simulator",
   "Agencies": "Branches",
   "Contact": "Contact",
-  "Greeting": "Hello,",
+  "Greeting": "Welcome to FAB,",
   "AccountsTransfers": "Accounts & Transfers",
   "Tradingeffects": "Trading effects",
   "NO_DATA_FOUND": "Sorry, no data found",
@@ -48,5 +48,6 @@
   "Not_implemented_yet": "Not implemented yet",
   "BadRequest": "Bad request",
   "SessionExpired": "Session expired",
+  "signup_login_btn": "Signup/login",
   "CommonError": "Something Went Wrong please check your internet Connexion"
 }

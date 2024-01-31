@@ -2,6 +2,7 @@ import { TextStyle } from 'react-native';
 import type { FontColors, FontSizes } from '@/types/theme/fonts';
 import type { UnionConfiguration } from '@/types/theme/config';
 import { config } from '@/theme/_config';
+import { rgba } from 'polished';
 
 export const generateFontColors = (configuration: UnionConfiguration) => {
   return Object.entries(configuration.fonts.colors ?? {}).reduce(
@@ -56,6 +57,9 @@ export const staticFontStyles = {
   },
   textSecondary: {
     color: '#0D4261',
+  },
+  textDisabled: {
+    color: rgba('#0D4261', 0.5),
   },
   textTermsOfUse: {
     color: '#A29475',

@@ -1,6 +1,7 @@
 import { ProcessName, ServiceName, ModuleName } from '@/enums/routes';
 import { Mock } from '@/__mocks__';
 import { AtmList, BranchList } from '@/__mocks__/branchAtm';
+import { UNIVERSITY_DATA } from '@/__mocks__/simulator';
 import * as env from '../../env.json';
 
 export const SESSION = {
@@ -25,7 +26,7 @@ export const APIS: any = {
       mock: Mock.AuthenticationMock.Login,
     },
     LOGOUT: {
-      url: `${API_BASIC_URL.SECURED_API}logout`,
+      url: `${API_BASIC_URL.UNSECURED_API}gw/logout`,
       method: 'POST',
       useMock: USE_MOCK,
       mock: Mock.AuthenticationMock.Logout,
@@ -91,7 +92,7 @@ export const APIS: any = {
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
         method: 'POST',
-        useMock: false,
+        useMock: true,
         mock: Mock.ValifyMock.userData,
       },
     },
@@ -210,6 +211,13 @@ export const APIS: any = {
       GET_ATM_DETAIL: {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/atm`,
         method: 'POST',
+      },
+    },
+    MERCHANTS: {
+      GET_UNIVERSITIES: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/university/search`,
+        method: 'POST',
+        mock: UNIVERSITY_DATA,
       },
     },
   },

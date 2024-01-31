@@ -8,27 +8,18 @@ import { BestDealsSection } from '@/components/organism';
 import { BaseButton } from '@/components/atoms';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { DropDownSelectBox } from '@/components/molecules';
-import {
-  AcademicLevel,
-  OrganizationDetails,
-  OrganizationLevel,
-} from '@/__mocks__/simulator';
 import { toNumber } from 'lodash';
 import { CURRENCY } from '@/enums/Currencies';
+import { AcademicLevel, OrganizationLevel } from '@/types/schemas/merchant';
+import { useTranslation } from 'react-i18next';
 
 function OrganizationDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.ORGANIZATION_DETAILS_SCREEN>) {
   const { fonts, gutters, layout, borders, common } = useTheme();
-  const orgDetails = route.params?.orgDetails || {
-    id: 1,
-    imagePath: require('../../__mocks__/images/home/BIS.png'),
-    titleAR: 'British International College',
-    title: 'British International College',
-    price: ' 300,000',
-    academicLevels: OrganizationDetails,
-  };
+  const orgDetails = route.params?.orgDetails;
+  const { t } = useTranslation(['loan']);
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<OrganizationLevel>();
   const [selectedSubLevel, setSelectedSubLevel] = useState<AcademicLevel>();
@@ -41,25 +32,25 @@ function OrganizationDetailsScreen({
   >();
   const handleSelectLevel = (levelId: number) => {
     const selectedLevel = categoriesList?.find(
-      (item: OrganizationLevel) => item.levelId === levelId,
+      (item: OrganizationLevel) => item.id === levelId,
     );
     setSelectedAcademicLevel(selectedLevel);
   };
   useEffect(() => {
     if (selectedAcademicLevel) {
-      setSelectedSubLevel(selectedAcademicLevel?.academicLevel[0]);
+      setSelectedSubLevel(selectedAcademicLevel?.academicLevels[0]);
     }
   }, [selectedAcademicLevel]);
   useEffect(() => {
     if (orgDetails) {
-      setCategoriesList(orgDetails?.academicLevels);
+      setCategoriesList(orgDetails?.organizationLevels);
     }
   }, [orgDetails]);
   useEffect(() => {
     if (categoriesList) {
       setOrganizationList(
         categoriesList.map(item => ({
-          key: item.levelId,
+          key: item.id,
           value: item.levelTitle,
         })),
       );
@@ -83,7 +74,7 @@ function OrganizationDetailsScreen({
       />
       <View>
         <Text style={[fonts.bold, fonts.textSecondary, fonts.size_32]}>
-          {orgDetails?.title}
+          {orgDetails?.name}
         </Text>
         {organizationList && (
           <>
@@ -93,7 +84,7 @@ function OrganizationDetailsScreen({
                 fonts.size_16,
                 gutters.marginVertical_12,
               ]}>
-              Academic Level
+              {t('OrganizationDetails.Academic_Levels')}
             </Text>
             <DropDownSelectBox
               setSelected={(val: any) => handleSelectLevel(toNumber(val))}
@@ -116,7 +107,7 @@ function OrganizationDetailsScreen({
               layout.justifyBetween,
               { maxWidth: moderateScale(350) },
             ]}>
-            {selectedAcademicLevel.academicLevel.map((item, index) => (
+            {selectedAcademicLevel.academicLevels.map((item, index) => (
               <TouchableOpacity
                 key={item.id}
                 style={[
@@ -146,14 +137,14 @@ function OrganizationDetailsScreen({
                 fonts.size_16,
                 gutters.marginVertical_16,
               ]}>
-              Annual Tuition:
+              {t('SimulatorScreen.Annual_Tuition')}
               {selectedSubLevel.fees + CURRENCY.EGP}
             </Text>
           )}
         </View>
       )}
       <BaseButton
-        label={'Apply for loan'}
+        label={t('Apply_btn')}
         onPress={handleLoanSimulatorRequest}
         style={gutters.marginVertical_20}
         labelStyle={fonts.size_16}

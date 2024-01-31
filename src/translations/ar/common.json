@@ -9,7 +9,7 @@
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
-  "Greeting": "مرحبًا,",
+  "Greeting": "مرحبا بكم في بنك أبوظبي الأول،",
   "Tradingeffects": "آثار التداول",
   "FAQ": "التعليمات",
   "Cards": "البطاقات",
@@ -48,5 +48,6 @@
   "Not_implemented_yet": "لم تنفذ بعد",
   "BadRequest": "اقتراح غير جيد",
   "SessionExpired": "انتهت",
+  "signup_login_btn": "اشتراك/دخول",
   "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت"
 }

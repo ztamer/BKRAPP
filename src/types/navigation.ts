@@ -1,6 +1,6 @@
 import { Modals, Pages } from '@/enums/Pages';
 import type { StackScreenProps } from '@react-navigation/stack';
-import { AcademicLevel, UniversityDataItem } from '@/__mocks__/simulator';
+import { AcademicLevel, UniversityDataItem } from '@/types/schemas/merchant';
 
 export type ApplicationStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;

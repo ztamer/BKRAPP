@@ -3,8 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { BaseButton, ImageVariant } from '@/components/atoms';
-import { UniversityDataItem } from '@/__mocks__/simulator';
 import { useTranslation } from 'react-i18next';
+import { UniversityDataItem } from '@/types/schemas/merchant';
+import i18next from 'i18next/index';
+import { Languages } from '@/enums/Languages';
 
 export const ILLUSTRATION_HEIGHT = moderateScale(215);
 export const ILLUSTRATION_WIDTH = Dim.getHorizontalDimension(295);
@@ -28,7 +30,7 @@ const OrganizationCard = ({ item, handleDetails }: OrganizationCardProps) => {
         styles.container,
       ]}>
       <ImageVariant
-        source={item.imagePath}
+        source={require('@/__mocks__/images/home/BIS.png')}
         style={[
           styles.image,
           common.roundBorder,
@@ -37,9 +39,12 @@ const OrganizationCard = ({ item, handleDetails }: OrganizationCardProps) => {
         ]}
       />
       <View style={[layout.colVCenter, gutters.marginTop_32]}>
-        <Text style={fonts.bold}>{item.title}</Text>
+        <Text style={fonts.bold}>
+          {i18next.language === Languages.AR ? item.titleAR : item.name}
+        </Text>
         <Text>
-          {t('Starting_Price')}: {item.price}
+          {t('Starting_Price')}:
+          {item.price ?? item.organizationLevels[0]?.academicLevels[0]?.fees}
         </Text>
 
         <BaseButton

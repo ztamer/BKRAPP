@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
+import { Languages } from '@/enums/Languages';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -100,7 +101,7 @@ function TipsScreen() {
                 fonts.textDark,
                 fonts.alignCenter,
               ]}>
-              {i18next.language === 'ar'
+              {i18next.language === Languages.AR
                 ? TIPS_DATA[item].titleAR
                 : TIPS_DATA[item].title}
             </Text>
@@ -112,7 +113,7 @@ function TipsScreen() {
                 gutters.marginVertical_12,
                 { height: moderateScale(200) },
               ]}>
-              {i18next.language === 'ar'
+              {i18next.language === Languages.AR
                 ? TIPS_DATA[item].descriptionAR
                 : TIPS_DATA[item].description}
             </Text>

@@ -1,90 +1,149 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ListRenderItem,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  View,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { SafeScreen } from '@/components/template';
 import { DropDownSelectBox } from '@/components/molecules';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { OrganizationCard, BestDealsSection } from '@/components/organism';
 import { CATEGORY_LIST } from '@/__mocks__/home';
-import { UNIVERSITY_DATA, UniversityDataItem } from '@/__mocks__/simulator';
 import { useTranslation } from 'react-i18next';
 import { LogoutIcon } from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { getMerchantListSelector } from '@/store/localStore/merchantStore/selectors';
+import {
+  MerchantCategories,
+  MerchantCategory,
+  UniversityDataItem,
+} from '@/types/schemas/merchant';
+import i18next from 'i18next/index';
+import { Languages } from '@/enums/Languages';
+import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { fonts, layout, gutters } = useTheme();
   const [universities, setUniversities] = useState<
-    { key: number; value: string }[] | null
+    UniversityDataItem[] | null
   >();
+  const [selectedCategory, setSelectedCategory] = useState<string>('SCHOOL');
   const { t } = useTranslation(['common']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+  const universitiesList = useSelector(getMerchantListSelector);
   const handleSigneInBtn = (item: UniversityDataItem) => {
     navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
       orgDetails: item,
     });
   };
-
+  const renderItem: ListRenderItem<UniversityDataItem> = ({ item }) => (
+    <OrganizationCard
+      key={item.id}
+      item={item}
+      handleDetails={() => handleSigneInBtn(item)}
+    />
+  );
+  const renderCategoryItem: ListRenderItem<MerchantCategory> = ({ item }) => (
+    <TouchableOpacity
+      style={gutters.margin_12}
+      key={item.id}
+      onPress={() => setSelectedCategory(item.id)}>
+      <Text
+        style={[
+          fonts.bold,
+          fonts.size_16,
+          fonts.textDisabled,
+          selectedCategory === item.id && [
+            fonts.textUnderLine,
+            fonts.textSecondary,
+          ],
+        ]}>
+        {i18next.language === Languages.AR ? item.valueAR : item.valueEn}
+      </Text>
+    </TouchableOpacity>
+  );
   const dispatch = useDispatch();
   useEffect(() => {
-    setUniversities(
-      UNIVERSITY_DATA.map(item => ({
-        key: item.id,
-        value: item.title,
-      })),
-    );
-  }, []);
+    if (!universitiesList) {
+      void fetchUniversities(dispatch);
+    } else {
+      setUniversities(universitiesList);
+    }
+  }, [universitiesList]);
   return (
     <SafeScreen>
       <View
         style={[
-          layout.selfStart,
+          layout.row,
+          layout.justifyBetween,
+          layout.center,
           gutters.marginVertical_16,
           gutters.marginHorizontal_20,
+          gutters.columnGap_20,
         ]}>
         <Text style={[fonts.size_24, fonts.textLeft, fonts.bold]}>
           {t('Greeting')}
         </Text>
+
+        {isUserAuthenticated ? (
+          <TouchableOpacity
+            style={[layout.selfEnd, gutters.marginHorizontal_20]}
+            onPress={() => {
+              dispatch(AuthModule.actions.authLogoutRequestAction());
+            }}>
+            <LogoutIcon
+              width={moderateScale(23)}
+              height={moderateScale(23)}
+              style={gutters.marginTop_5}
+            />
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            style={[layout.selfEnd, gutters.marginHorizontal_20]}
+            onPress={() => {
+              navigation.navigate(Pages.LOGIN_SCREEN);
+            }}>
+            <Text style={[fonts.size_14, fonts.textLeft, fonts.bold]}>
+              {t('signup_login_btn')}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
 
-      {isUserAuthenticated && (
-        <TouchableOpacity
-          style={[layout.selfEnd, gutters.marginHorizontal_20]}
-          onPress={() => {
-            dispatch(AuthModule.actions.authLogoutRequestAction());
-          }}>
-          <LogoutIcon
-            width={moderateScale(25)}
-            height={moderateScale(25)}
-            style={gutters.marginTop_5}
-          />
-        </TouchableOpacity>
-      )}
       <BestDealsSection onPress={() => console.log('press')} />
       {universities && (
-        <DropDownSelectBox
-          setSelected={val => console.log('selected', val)}
-          data={universities}
-          save={'key'}
-          placeholder={'form_fields.category'}
-          defaultOption={CATEGORY_LIST[1]}
-          search={false}
-          maxWidth={moderateScale(335)}
-        />
-      )}
-      <ScrollView>
-        {UNIVERSITY_DATA.map(item => (
-          <OrganizationCard
-            key={item.id}
-            item={item}
-            handleDetails={() => handleSigneInBtn(item)}
+        <>
+          <DropDownSelectBox
+            setSelected={val => console.log('selected', val)}
+            data={universities.map(item => ({
+              key: item.id,
+              value:
+                i18next.language === Languages.AR ? item.titleAR : item.name,
+            }))}
+            save={'key'}
+            placeholder={'form_fields.category'}
+            defaultOption={CATEGORY_LIST[1]}
+            search={false}
+            maxWidth={moderateScale(335)}
           />
-        ))}
-      </ScrollView>
+          <FlatList
+            data={MerchantCategories}
+            renderItem={renderCategoryItem}
+            horizontal
+            keyExtractor={item => item.id}
+            style={{ height: Dim.getDimension(70) }}
+          />
+          <FlatList data={universities} renderItem={renderItem} />
+        </>
+      )}
     </SafeScreen>
   );
 }
