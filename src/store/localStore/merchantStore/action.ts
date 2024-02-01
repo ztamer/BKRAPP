@@ -1,14 +1,27 @@
 import { APIS } from '@/config/endPoints';
-import { UniversityDataItem } from '@/types/schemas/merchant';
+import {
+  MerchantResponseData,
+  UniversityDataItem,
+} from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_SUCCESS,
   GET_UNIVERSITIES_ERROR,
+  GET_CURRENT_MERCHANT_PAGE,
+  GET_IS_LAST_PAGE,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
   payload: req,
+});
+export const getMerchantCurrentPageAction = (page: number) => ({
+  type: GET_CURRENT_MERCHANT_PAGE,
+  payload: page,
+});
+export const setLastPageAction = (page: boolean) => ({
+  type: GET_IS_LAST_PAGE,
+  payload: page,
 });
 
 export const successGetUniversitiesAction = (
@@ -37,14 +50,14 @@ export const fetchUniversities = async (dispatch: any, reqFormData?: any) => {
         body: JSON.stringify(formData),
       },
     );
-    const respBody = await response.json();
+    const respBody: MerchantResponseData = await response.json();
     if (!response.ok) {
       dispatch(errorGetUniversitiesAction(respBody));
       return;
     }
-    dispatch(
-      successGetUniversitiesAction(respBody.content as UniversityDataItem[]),
-    );
+    dispatch(successGetUniversitiesAction(respBody.content));
+    dispatch(setLastPageAction(respBody.last));
+    dispatch(getMerchantCurrentPageAction(respBody.pageable.pageNumber));
   } catch (error) {
     dispatch(errorGetUniversitiesAction(error));
   }

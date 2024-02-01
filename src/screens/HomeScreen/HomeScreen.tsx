@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   FlatList,
   View,
+  RefreshControl,
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
@@ -18,7 +19,11 @@ import { useTranslation } from 'react-i18next';
 import { LogoutIcon } from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { getMerchantListSelector } from '@/store/localStore/merchantStore/selectors';
+import {
+  selectMerchantIsLastPage,
+  selectMerchantList,
+  selectMerchantPage,
+} from '@/store/localStore/merchantStore/selectors';
 import {
   MerchantCategories,
   MerchantCategory,
@@ -35,10 +40,40 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   >();
   const [selectedCategory, setSelectedCategory] = useState<string>('SCHOOL');
   const { t } = useTranslation(['common']);
+  const [refreshing, setRefreshing] = useState(false);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const universitiesList = useSelector(getMerchantListSelector);
+  const universitiesList = useSelector(selectMerchantList);
+  const currentMerchantPage = useSelector(selectMerchantPage);
+  const isLastPage = useSelector(selectMerchantIsLastPage);
+  const dispatch = useDispatch();
+  const handleQuery = () => {
+    void fetchUniversities(dispatch, {
+      page: 0,
+      size: 10,
+    });
+  };
+  useEffect(() => {
+    if (!universitiesList) {
+      handleQuery();
+    } else {
+      setUniversities(universitiesList);
+    }
+  }, [universitiesList]);
+  const handleEndReached = () => {
+    if (universitiesList && universities && !isLastPage) {
+      void fetchUniversities(dispatch, {
+        page: currentMerchantPage + 1,
+        size: 10,
+      });
+    }
+  };
+  const handleRefresh = () => {
+    setRefreshing(true);
+    handleQuery();
+    setRefreshing(false);
+  };
   const handleSigneInBtn = (item: UniversityDataItem) => {
     navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
       orgDetails: item,
@@ -70,14 +105,6 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       </Text>
     </TouchableOpacity>
   );
-  const dispatch = useDispatch();
-  useEffect(() => {
-    if (!universitiesList) {
-      void fetchUniversities(dispatch);
-    } else {
-      setUniversities(universitiesList);
-    }
-  }, [universitiesList]);
   return (
     <SafeScreen>
       <View
@@ -138,10 +165,24 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             data={MerchantCategories}
             renderItem={renderCategoryItem}
             horizontal
-            keyExtractor={item => item.id}
-            style={{ height: Dim.getDimension(70) }}
+            keyExtractor={item => `category-${item.id}`}
+            contentContainerStyle={{ height: Dim.getDimension(70) }}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => handleRefresh()}
+                colors={['#0034AF']}
+                tintColor={'#0034AF'}
+              />
+            }
+            showsVerticalScrollIndicator={false}
+            onEndReached={handleEndReached}
           />
-          <FlatList data={universities} renderItem={renderItem} />
+          <FlatList
+            data={universities}
+            renderItem={renderItem}
+            keyExtractor={item => `merchant-${item.id}`}
+          />
         </>
       )}
     </SafeScreen>

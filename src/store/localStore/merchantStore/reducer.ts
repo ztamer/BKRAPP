@@ -2,6 +2,8 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  GET_CURRENT_MERCHANT_PAGE,
+  GET_IS_LAST_PAGE,
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_ERROR,
   GET_UNIVERSITIES_SUCCESS,
@@ -9,6 +11,8 @@ import {
 
 const initialState = {
   universitiesList: null,
+  currentMerchantPage: null,
+  isMerchantLastPage: false,
   loading: false,
   error: null,
 };
@@ -18,6 +22,12 @@ export const merchantReducer = produce(
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;
     switch (action.type) {
+      case GET_CURRENT_MERCHANT_PAGE:
+        draft.currentMerchantPage = action.payload;
+        break;
+      case GET_IS_LAST_PAGE:
+        draft.isMerchantLastPage = action.payload;
+        break;
       case GET_UNIVERSITIES:
         draft.loading = true;
         break;
