@@ -5,14 +5,23 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { rgba } from 'polished';
 
-interface HeaderProps {
-  data: any;
+export interface Task {
+  taskName: string;
+}
+
+export interface HeaderProps {
+  data: {
+    tasks: Task[];
+  };
 }
 export const TaskHeader: FunctionComponent<HeaderProps> = ({ data }) => {
   const { layout, backgrounds, borders, gutters } = useTheme();
+  if (!data || !data.tasks || data.tasks.length === 0) {
+    return null;
+  }
   return (
     <View style={[layout.colHCenter, layout.itemsStart, layout.selfStart]}>
-      {data?.tasks?.map((task: any, index: number) => {
+      {data?.tasks?.map((task: Task, index: number) => {
         const isLast = data?.tasks?.length === index + 1;
         return (
           <View
