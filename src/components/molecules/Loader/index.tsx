@@ -1,26 +1,16 @@
 import React from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, ActivityIndicator } from 'react-native';
+import { useTheme } from '@/theme';
 
 const Loader = () => {
+  const { layout, fonts, gutters } = useTheme();
+
   return (
-    <View style={styles.container}>
+    <View style={[layout.flex_1, layout.center]}>
       <ActivityIndicator size={'large'} color={'#007BFF'} />
-      <Text style={styles.text}>Loading...</Text>
+      <Text style={[fonts.size_16, gutters.marginTop_10]}>Loading...</Text>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  text: {
-    marginTop: 10,
-    fontSize: 16,
-    color: '#333',
-  },
-});
 
 export default Loader;

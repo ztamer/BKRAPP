@@ -18,11 +18,18 @@ import {
   CloseIcon,
   SearchIcon,
 } from '@/components/atoms/Icons';
+import { TestIDs } from '@/enums/TestIDs';
 
-type DataType = { key?: any; value?: any; disabled?: boolean | undefined };
+type DataType = {
+  key?: string | number;
+  value?: string | number;
+  disabled?: boolean | undefined;
+};
+
+type T = string | number | DataType | undefined;
 
 type SelectListProps = {
-  setSelected: (selected: any) => void;
+  setSelected: (selected: T) => void;
   placeholder?: string;
   boxStyles?: any;
   inputStyles?: any;
@@ -51,35 +58,37 @@ type SelectListProps = {
 };
 
 const DEFAULT_DROPDOWN_CONTAINER = moderateScale(45);
-const DropDownSelectBox: React.FC<SelectListProps> = ({
-  setSelected,
-  placeholder,
-  boxStyles,
-  inputStyles,
-  dropdownStyles,
-  dropdownItemStyles,
-  dropdownSelectedItemStyles,
-  dropdownTextStyles,
-  maxHeight,
-  maxWidth,
-  data,
-  defaultOption,
-  searchIcon = false,
-  arrowIcon = false,
-  closeIcon = false,
-  search = true,
-  searchPlaceholder = 'search',
-  notFoundText = 'No data found',
-  disabledItemStyles,
-  disabledTextStyles,
-  onSelect = () => {},
-  save = 'key',
-  dropdownShown = false,
-  fontFamily,
-  itemHeight = 55,
-  visibleItemCount = 2,
-}) => {
-  const oldOption = React.useRef(null);
+
+const DropDownSelectBox: React.FC<SelectListProps> = props => {
+  const {
+    setSelected,
+    placeholder,
+    boxStyles,
+    inputStyles,
+    dropdownStyles,
+    dropdownItemStyles,
+    dropdownSelectedItemStyles,
+    dropdownTextStyles,
+    maxHeight,
+    maxWidth,
+    data,
+    defaultOption,
+    searchIcon = false,
+    arrowIcon = false,
+    closeIcon = false,
+    search = true,
+    searchPlaceholder = 'search',
+    notFoundText = 'No data found',
+    disabledItemStyles,
+    disabledTextStyles,
+    onSelect = () => {},
+    save = 'key',
+    dropdownShown = false,
+    fontFamily,
+    itemHeight = 55,
+    visibleItemCount = 2,
+  } = props;
+  const oldOption = React.useRef<T>(undefined);
   const { layout, common, gutters } = useTheme();
   const [firstRender, setFirstRender] = React.useState<boolean>(true);
   const [selectedValue, setSelectedValue] = React.useState<any>('');
@@ -104,22 +113,22 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
       return;
     }
     onSelect();
-  }, [selectedValue]);
+  }, [selectedValue, firstRender]);
 
   React.useEffect(() => {
-    if (
-      !firstRender &&
-      defaultOption &&
-      oldOption.current !== defaultOption.key
-    ) {
+    if (!firstRender && defaultOption && defaultOption.key !== undefined) {
       oldOption.current = defaultOption.key;
       setSelected(defaultOption.key);
-      setSelectedValue(defaultOption.value);
+      setSelectedValue(
+        defaultOption.value !== undefined ? defaultOption.value : '',
+      );
     }
     if (defaultOption && firstRender && defaultOption.key !== undefined) {
       oldOption.current = defaultOption.key;
       setSelected(defaultOption.key);
-      setSelectedValue(defaultOption.value);
+      setSelectedValue(
+        defaultOption.value !== undefined ? defaultOption.value : '',
+      );
     }
   }, [defaultOption]);
 
@@ -197,8 +206,8 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
               onChangeText={(val: string) => {
                 const result = data.filter((item: DataType) => {
                   const valInter = val.toLowerCase();
-                  const row = item.value.toLowerCase();
-                  return row.search(valInter) > -1;
+                  const row = item.value?.toString().toLowerCase();
+                  return row && row.includes(valInter);
                 });
                 setFilteredData(result);
               }}
@@ -211,8 +220,11 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                 },
                 inputStyles,
               ]}
+              testID={TestIDs.DROPDOWN_SEARCH_INPUT}
             />
-            <TouchableOpacity onPress={() => hideDropDown()}>
+            <TouchableOpacity
+              onPress={() => hideDropDown()}
+              testID={TestIDs.DROPDOWN_CLOSE_BUTTON}>
               {!closeIcon ? (
                 <View
                   style={[
@@ -230,6 +242,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
       ) : (
         <View
           ref={viewRef}
+          testID={TestIDs.DROPDOWN_INPUT_PLACEHOLDER}
           style={[
             gutters.paddingHorizontal_5,
             common.roundBorder,
@@ -261,6 +274,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
           </Text>
           {!arrowIcon ? (
             <View
+              testID={TestIDs.ARROW_POINT_ICON}
               style={[
                 layout.center,
                 layout.rotate90Inverse as StyleProp<ViewStyle>,
@@ -275,6 +289,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
         </View>
       )}
       <Modal
+        testID={TestIDs.DROPDOWN_MODAL}
         animationType={'fade'}
         transparent
         visible={modalVisible}
@@ -325,7 +340,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                         key={index}
                         onPress={() => {}}>
                         <Text style={[{ fontFamily }, disabledTextStyles]}>
-                          {value}
+                          {String(value)}
                         </Text>
                       </TouchableOpacity>
                     );
@@ -348,7 +363,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                             gutters.paddingVertical_10,
                             dropdownTextStyles,
                           ]}>
-                          {value}
+                          {String(value)}
                         </Text>
                       </TouchableOpacity>
                     );
@@ -381,7 +396,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                           gutters.marginVertical_10,
                           dropdownTextStyles,
                         ]}>
-                        {value}
+                        {String(value)}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -400,7 +415,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = ({
                     setTimeout(() => setFilteredData(data), 20);
                   }}>
                   <Text style={[{ fontFamily }, dropdownTextStyles]}>
-                    {notFoundText}
+                    {String(notFoundText)}
                   </Text>
                 </TouchableOpacity>
               )}

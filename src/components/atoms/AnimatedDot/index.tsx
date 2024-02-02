@@ -11,8 +11,15 @@ type AnimatedDotProps = {
   style: ViewStyle;
   progress: Animated.SharedValue<number>;
   scaleDots: boolean;
+  testID?: string;
 };
-function AnimatedDot({ index, style, progress, scaleDots }: AnimatedDotProps) {
+function AnimatedDot({
+  index,
+  style,
+  progress,
+  scaleDots,
+  testID,
+}: AnimatedDotProps) {
   const animatedStyles = useAnimatedStyle(() => {
     const opacity = interpolate(
       progress.value,
@@ -38,6 +45,7 @@ function AnimatedDot({ index, style, progress, scaleDots }: AnimatedDotProps) {
   });
   return (
     <Animated.View
+      testID={testID}
       key={`onboarding-pagination-dot-${index}`}
       style={[style, animatedStyles]}
     />

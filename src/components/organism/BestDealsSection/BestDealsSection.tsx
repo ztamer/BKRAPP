@@ -19,6 +19,7 @@ import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { useSharedValue } from 'react-native-reanimated';
 import { BEST_DEALS } from '@/__mocks__/home';
 import { useTranslation } from 'react-i18next';
+import { TestIDs } from '@/enums/TestIDs';
 
 const CARD_WIDTH = Dim.getHorizontalDimension(335);
 const CARD_HEIGHT = Dim.getDimension(184);
@@ -52,6 +53,7 @@ const BestDealsSection = ({
             ]}>
             {showDetailsSection && (
               <View
+                testID={TestIDs.SHOW_DETAILS_SECTION}
                 style={[
                   layout.absolute,
                   { left: moderateScale(45), top: moderateScale(30) },
@@ -81,6 +83,7 @@ const BestDealsSection = ({
   return (
     <>
       <Carousel
+        testID={TestIDs.CAROUSEL}
         ref={carouselRef}
         loop={false}
         width={CARD_WIDTH}
@@ -116,6 +119,7 @@ const BestDealsSection = ({
               style={{ ...common.dotStyle, ...common.backgroundWhite }}
               progress={progressValue}
               scaleDots
+              testID={`${TestIDs.DOT_PREFIX}-${value}`}
             />
           ))}
         </View>

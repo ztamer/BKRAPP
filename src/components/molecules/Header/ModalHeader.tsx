@@ -13,6 +13,7 @@ import {
 import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { CloseIcon } from '@/components/atoms/Icons';
+import { TestIDs } from '@/enums/TestIDs';
 
 type ModalHeaderProps = Partial<BottomSheetHandleProps> & {
   title: string;
@@ -34,6 +35,7 @@ const ModalHeader = ({
   const { dismissAll } = useBottomSheetModal();
   return (
     <View
+      testID={TestIDs.MODAL_HEADER_COMPONENT}
       style={[
         layout.rowHCenter,
         !whiteBackground && common.backgroundTertiaryReset10,
@@ -50,6 +52,7 @@ const ModalHeader = ({
         hitSlop={{ top: 30, bottom: 20, left: 20, right: 30 }}
         onPress={onCustomClose ?? dismissAll}>
         <CloseIcon
+          testID={TestIDs.CLOSE_ICON}
           height={closeIconDimension ?? Dim.getDimension(12)}
           width={closeIconDimension ?? Dim.getDimension(12)}
         />

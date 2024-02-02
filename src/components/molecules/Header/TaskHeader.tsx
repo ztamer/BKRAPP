@@ -39,7 +39,7 @@ export const TaskHeader: FunctionComponent<HeaderProps> = ({ data }) => {
                 <View
                   style={[
                     layout.center,
-                    styles.seperator,
+                    styles.separator,
                     {
                       backgroundColor: rgba(
                         backgrounds.grayDark.backgroundColor,
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
   },
-  seperator: {
+  separator: {
     width: 1,
     height: 15,
   },

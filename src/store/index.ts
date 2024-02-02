@@ -10,7 +10,6 @@ const middlewares = [
   /* other middlewares */
 ];
 if (__DEV__ && !process.env.JEST_WORKER_ID) {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
   const createDebugger = require('redux-flipper').default;
   middlewares.push(createDebugger());
 }

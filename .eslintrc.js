@@ -24,6 +24,7 @@ module.exports = {
     '/scripts/**/*',
     'index.d.ts',
     'react-native.config.js',
+    'coverage/**/*.js',
   ],
   parserOptions: {
     ecmaFeatures: {
@@ -48,6 +49,7 @@ module.exports = {
   rules: {
     '@typescript-eslint/no-unused-vars': 'error',
     'global-require': 0,
+    '@typescript-eslint/no-var-requires': 0,
     'react-hooks/exhaustive-deps': 'off',
     'class-methods-use-this': 'off',
     'react/jsx-uses-react': 'error',
