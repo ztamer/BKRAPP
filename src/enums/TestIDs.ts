@@ -5,6 +5,7 @@ export enum TestIDs {
   CHECK_BOX_ICON = 'checkBox',
   TICK_ICON = 'tickIcon',
   CLOSE_ICON = 'closeIcon',
+  SEARCH_ICON = 'searchIcon',
   ARROW_POINT_ICON = 'arrow-point-icon',
   CHECK_BOX_TEXT_LABEL = 'labelText',
   SLIDER_CONTAINER = 'SliderContainer',
@@ -15,7 +16,8 @@ export enum TestIDs {
   SHOW_DETAILS_SECTION = 'showDetailsSection',
   DROPDOWN_SEARCH_INPUT = 'dropdownSearchInput',
   DROPDOWN_MODAL = 'dropdownModal',
-  DROPDOWN_INPUT_PLACEHOLDER = 'inputTextPlaceholder',
+  DROPDOWN_INPUT_PLACEHOLDER = 'inputTextPlaceholderSection',
+  DROPDOWN_INPUT_TEXT_PLACEHOLDER = 'inputTextPlaceholder',
   DROPDOWN_CLOSE_BUTTON = 'dropdownCloseButton',
   DOT_PREFIX = 'animatedDots',
 }

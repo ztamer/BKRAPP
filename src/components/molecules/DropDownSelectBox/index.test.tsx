@@ -43,4 +43,80 @@ describe('DropDownSelectBox', () => {
     }
     fireEvent.press(getByTestId(TestIDs.DROPDOWN_INPUT_PLACEHOLDER));
   });
+  test('renders with default placeholder', () => {
+    const { getByTestId } = customRender(
+      <DropDownSelectBox data={mockData} setSelected={() => {}} />,
+    );
+    const placeholderText = 'Select option';
+    const textComponent = getByTestId(TestIDs.DROPDOWN_INPUT_TEXT_PLACEHOLDER);
+    expect(textComponent.props.children).toBe(placeholderText);
+  });
+
+  test('renders with custom placeholder', () => {
+    const customPlaceholder = 'Choose an option';
+    const { getByTestId } = customRender(
+      <DropDownSelectBox
+        data={mockData}
+        setSelected={() => {}}
+        placeholder={customPlaceholder}
+      />,
+    );
+    const textComponent = getByTestId(TestIDs.DROPDOWN_INPUT_TEXT_PLACEHOLDER);
+    expect(textComponent.props.children).toBe(customPlaceholder);
+  });
+
+  test('renders without search icon', () => {
+    const { queryByTestId } = customRender(
+      <DropDownSelectBox data={mockData} setSelected={() => {}} />,
+    );
+    expect(queryByTestId(TestIDs.DROPDOWN_SEARCH_INPUT)).toBeNull();
+  });
+  test('renders with pre-selected option', () => {
+    const selectedOption = mockData[1];
+    const { queryByTestId, queryByText } = customRender(
+      <DropDownSelectBox
+        data={mockData}
+        setSelected={() => {}}
+        defaultOption={selectedOption}
+      />,
+    );
+
+    const dropdownInputPlaceholder = queryByTestId(
+      TestIDs.DROPDOWN_INPUT_PLACEHOLDER,
+    );
+    const selectedOptionTextElement = queryByText(selectedOption.value);
+    expect(selectedOptionTextElement).toBeTruthy();
+    expect(dropdownInputPlaceholder?.props.children[0].props.children).toEqual(
+      selectedOptionTextElement?.props.children,
+    );
+  });
+
+  test('calls onSelect callback when an option is selected', () => {
+    const onSelectMock = jest.fn();
+    const { getByTestId, queryByText } = customRender(
+      <DropDownSelectBox
+        data={mockData}
+        setSelected={() => {}}
+        onSelect={onSelectMock}
+      />,
+    );
+
+    // Open the dropdown
+    fireEvent.press(getByTestId(TestIDs.DROPDOWN_INPUT_PLACEHOLDER));
+    const modal = getByTestId(TestIDs.DROPDOWN_MODAL);
+    expect(modal).toBeDefined();
+
+    // Select an option
+    const optionToSelect = queryByText('Option 1');
+    expect(optionToSelect).toBeDefined();
+    if (optionToSelect) {
+      fireEvent.press(optionToSelect);
+    }
+
+    // Check if onSelect is called
+    expect(onSelectMock).toHaveBeenCalled();
+
+    // Close the dropdown
+    fireEvent.press(getByTestId(TestIDs.DROPDOWN_INPUT_PLACEHOLDER));
+  });
 });

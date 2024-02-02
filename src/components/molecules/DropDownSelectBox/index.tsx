@@ -173,6 +173,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
     <View style={layout.relative}>
       {modalVisible && search ? (
         <View
+          testID={TestIDs.SEARCH_ICON}
           style={[
             gutters.paddingHorizontal_18,
             gutters.paddingVertical_10,
@@ -267,7 +268,9 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
               hideDropDown();
             }
           }}>
-          <Text style={[{ fontFamily }, inputStyles]}>
+          <Text
+            testID={TestIDs.DROPDOWN_INPUT_TEXT_PLACEHOLDER}
+            style={[{ fontFamily }, inputStyles]}>
             {selectedValue === ''
               ? placeholder || 'Select option'
               : selectedValue}
