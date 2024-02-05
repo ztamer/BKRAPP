@@ -50,9 +50,9 @@ const ModalHeader = ({
           closeIconStyle,
         ]}
         hitSlop={{ top: 30, bottom: 20, left: 20, right: 30 }}
-        onPress={onCustomClose ?? dismissAll}>
+        onPress={onCustomClose ?? dismissAll}
+        testID={TestIDs.CLOSE_ICON}>
         <CloseIcon
-          testID={TestIDs.CLOSE_ICON}
           height={closeIconDimension ?? Dim.getDimension(12)}
           width={closeIconDimension ?? Dim.getDimension(12)}
         />

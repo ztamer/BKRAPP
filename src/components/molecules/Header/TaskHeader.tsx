@@ -5,27 +5,24 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { rgba } from 'polished';
 
-export interface Task {
-  taskName: string;
-}
-
 export interface HeaderProps {
-  data: {
-    tasks: Task[];
-  };
+  data: any;
 }
 export const TaskHeader: FunctionComponent<HeaderProps> = ({ data }) => {
   const { layout, backgrounds, borders, gutters } = useTheme();
-  if (!data || !data.tasks || data.tasks.length === 0) {
+  if (!data || !data.tasks || data?.tasks?.length === 0) {
     return null;
   }
   return (
-    <View style={[layout.colHCenter, layout.itemsStart, layout.selfStart]}>
-      {data?.tasks?.map((task: Task, index: number) => {
+    <View
+      testID={'task-container'}
+      style={[layout.colHCenter, layout.itemsStart, layout.selfStart]}>
+      {data?.tasks?.map((task: any, index: number) => {
         const isLast = data?.tasks?.length === index + 1;
+        const taskTestId = `task-text-${index}`;
         return (
           <View
-            key={`Step ${index + 1}`}
+            key={`Step-${index + 1}`}
             style={[layout.colHCenter, layout.itemsStart]}>
             <View style={[layout.row, layout.center]}>
               <View
@@ -34,13 +31,15 @@ export const TaskHeader: FunctionComponent<HeaderProps> = ({ data }) => {
                   borders.rounded_4,
                   isLast ? backgrounds.primary : backgrounds.grayDark,
                 ]}
+                testID={`task-name-container-${index}`}
               />
               <BaseText
                 style={gutters.marginLeft_10}
                 color={isLast ? 'primary' : 'grayDark'}
                 weight={TextWeight.Bold}
-                variant={TextVariant.H3}>
-                {task?.taskName}
+                variant={TextVariant.H3}
+                testID={taskTestId}>
+                {task?.taskName ? task?.taskName : ''}
               </BaseText>
             </View>
             {!isLast && (
@@ -56,6 +55,7 @@ export const TaskHeader: FunctionComponent<HeaderProps> = ({ data }) => {
                       ),
                     },
                   ]}
+                  testID={`separator-${index}`}
                 />
               </View>
             )}
