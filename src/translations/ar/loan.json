@@ -1,6 +1,8 @@
 {
   "Check_Offer": "التحقق من عرض القرض",
   "Starting_Price": "سعر البداية",
+  "Loan_List_Title": "لائحة القروض",
+  "Loan_Details": "تفاصيل القرض",
   "Apply_btn": "التقدم بطلب للحصول على قرض",
   "OrganizationDetails": {
     "Academic_Levels": "المستوى الأكاديمي"

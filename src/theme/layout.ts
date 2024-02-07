@@ -80,6 +80,9 @@ export default {
   fullHeight: {
     height: '100%',
   },
+  shrink: {
+    flexShrink: 1,
+  },
   /* Operation Layout */
   mirror: {
     transform: [{ scaleX: -1 }] as TransformsStyle,

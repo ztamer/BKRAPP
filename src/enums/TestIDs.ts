@@ -6,6 +6,7 @@ export enum TestIDs {
   TICK_ICON = 'tickIcon',
   CLOSE_ICON = 'closeIcon',
   SEARCH_ICON = 'searchIcon',
+  CALENDER_ICON = 'calendar-icon',
   ARROW_POINT_ICON = 'arrow-point-icon',
   CHECK_BOX_TEXT_LABEL = 'labelText',
   SLIDER_CONTAINER = 'SliderContainer',
@@ -20,4 +21,6 @@ export enum TestIDs {
   DROPDOWN_INPUT_TEXT_PLACEHOLDER = 'inputTextPlaceholder',
   DROPDOWN_CLOSE_BUTTON = 'dropdownCloseButton',
   DOT_PREFIX = 'animatedDots',
+  LOAN_CARD = 'loan-card',
+  DISPLAYED_DATE = 'date-display',
 }

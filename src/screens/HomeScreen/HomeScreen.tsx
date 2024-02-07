@@ -12,8 +12,12 @@ import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { SafeScreen } from '@/components/template';
 import { DropDownSelectBox } from '@/components/molecules';
-import { Dim, moderateScale } from '@/helpers/dim';
-import { OrganizationCard, BestDealsSection } from '@/components/organism';
+import { moderateScale } from '@/helpers/dim';
+import {
+  OrganizationCard,
+  BestDealsSection,
+  LoanCard,
+} from '@/components/organism';
 import { CATEGORY_LIST } from '@/__mocks__/home';
 import { useTranslation } from 'react-i18next';
 import { LogoutIcon } from '@/components/atoms/Icons';
@@ -32,6 +36,8 @@ import {
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { fetchUniversities } from '@/store/localStore/merchantStore/action';
+import { Loans } from '@/__mocks__/loans';
+import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { fonts, layout, gutters } = useTheme();
@@ -39,7 +45,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     UniversityDataItem[] | null
   >();
   const [selectedCategory, setSelectedCategory] = useState<string>('SCHOOL');
-  const { t } = useTranslation(['common']);
+  const { t } = useTranslation(['common', 'loan']);
   const [refreshing, setRefreshing] = useState(false);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -47,6 +53,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const universitiesList = useSelector(selectMerchantList);
   const currentMerchantPage = useSelector(selectMerchantPage);
   const isLastPage = useSelector(selectMerchantIsLastPage);
+  const loans = Loans.body.result.filter(item => item.status === 'IN_PROGRESS');
   const dispatch = useDispatch();
   const handleQuery = () => {
     void fetchUniversities(dispatch, {
@@ -86,6 +93,16 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       handleDetails={() => handleSigneInBtn(item)}
     />
   );
+  const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
+    <LoanCard
+      key={item.loanId}
+      loan={item}
+      handleDetails={() =>
+        navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.loanId })
+      }
+    />
+  );
+
   const renderCategoryItem: ListRenderItem<MerchantCategory> = ({ item }) => (
     <TouchableOpacity
       style={gutters.margin_12}
@@ -146,6 +163,36 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       </View>
 
       <BestDealsSection onPress={() => console.log('press')} />
+      {isUserAuthenticated && loans && loans.length && (
+        <>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              layout.fullWidth,
+              gutters.marginVertical_5,
+              gutters.paddingHorizontal_20,
+              gutters.columnGap_80,
+            ]}>
+            <Text style={[fonts.bold, fonts.size_16]}>
+              {t('loan:SimulatorScreen.Title')}
+            </Text>
+            <TouchableOpacity
+              onPress={() => navigation.navigate(Pages.LOANS_LIST)}>
+              <Text style={[fonts.bold, fonts.size_16]}>{t('All')}</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={[{ height: moderateScale(160) }, layout.fullWidth]}>
+            <FlatList
+              data={loans}
+              renderItem={renderLoanItem}
+              horizontal
+              keyExtractor={item => `loan-pending-${item.loanId}`}
+              showsVerticalScrollIndicator={false}
+            />
+          </View>
+        </>
+      )}
       {universities && (
         <>
           <DropDownSelectBox
@@ -166,7 +213,10 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             renderItem={renderCategoryItem}
             horizontal
             keyExtractor={item => `category-${item.id}`}
-            contentContainerStyle={{ height: Dim.getDimension(70) }}
+            contentContainerStyle={[
+              gutters.marginHorizontal_80,
+              { height: moderateScale(80) },
+            ]}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}

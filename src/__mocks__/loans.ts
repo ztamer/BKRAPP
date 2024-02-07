@@ -1,4 +1,6 @@
-export const Loans = {
+import { LoansResponse } from '@/types/schemas/loan';
+
+export const Loans: LoansResponse = {
   header: {
     statusCode: '000',
     errorMsg: '',

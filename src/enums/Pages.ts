@@ -13,6 +13,8 @@ export enum Pages {
   ADDITIONAL_INFORMATION_SCREEN = 'AdditionalInformationScreen',
   VALIFY_RECAP_INFORMATION_SCREEN = 'ValifyRecapInformationScreen',
   PASSCODE_SCREEN = 'PassCodeScreen',
+  LOANS_LIST = 'LoansList',
+  LOAN_DETAILS = 'LoanDetails',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',

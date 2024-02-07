@@ -4,6 +4,8 @@ export { default as DependentDetails } from './DependentDetails/DependentsDetail
 export { default as LoginScreen } from './Login/LoginScreen';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';
 export { default as LoanValidationScreen } from './LoanSimulation/LoanValidation';
+export { default as LoansListScreen } from './LoansList/LoansList';
+export { default as LoansDetailsScreen } from './LoanDetails/LoanDetails';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Startup } from './Startup/Startup';
 export { default as Scanner } from './Scanner/IdentityScanner';

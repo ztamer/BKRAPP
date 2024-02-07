@@ -123,6 +123,12 @@ const common = () => {
         borderColor: rgba('#0D4261', 0.2),
         minHeight: Dim.getDimension(38),
       },
+      bullet: {
+        width: 4,
+        height: 4,
+        borderRadius: 4,
+        backgroundColor: '#0D4261',
+      },
     }),
   };
 };
