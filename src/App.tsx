@@ -14,6 +14,7 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { Linking } from 'react-native';
 import Instana from '@instana/react-native-agent';
+import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 
 const queryClient = new QueryClient();
 
@@ -27,11 +28,7 @@ function App() {
   const dispatch = globalState.getDispatch();
 
   useEffect(() => {
-    Instana.setup(
-      'dlS07Y3ERemnzkmqbMEylg',
-      'https://eum-coral-saas.instana.io/mobile',
-      null,
-    );
+    Instana.setup(INSTANA_KEY, INSTANA_URL, null);
     Instana.setView('Webview: FitBit authorization');
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
     const handleDeepLink = (event: any) => {
