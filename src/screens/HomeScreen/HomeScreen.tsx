@@ -153,7 +153,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           <TouchableOpacity
             style={[layout.selfEnd, gutters.marginHorizontal_20]}
             onPress={() => {
-              navigation.navigate(Pages.LOGIN_SCREEN);
+              navigation.navigate(Pages.STARTUP_SCREEN);
             }}>
             <Text style={[fonts.size_14, fonts.textLeft, fonts.bold]}>
               {t('signup_login_btn')}

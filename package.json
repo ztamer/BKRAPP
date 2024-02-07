@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^4",
+    "@instana/react-native-agent": "^2.0.4",
     "@platform/rise-frontend-core": "4.1.4",
     "@react-native-clipboard/clipboard": "^1.12.1",
     "@react-native-masked-view/masked-view": "^0.3.0",

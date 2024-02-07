@@ -9,6 +9,7 @@
   "include": [
     "./src/**/*",
     "./src/@types/**/*",
+    "typings/**/*",
     "index.d.ts",
     ".eslintrc.js",
     "jest.setup.js",
