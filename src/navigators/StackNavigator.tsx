@@ -1,0 +1,108 @@
+import React from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import { Modals, Pages } from '@/enums/Pages';
+import {
+  AdditionalInformationScreen,
+  DependentDetails,
+  HomeScreen,
+  LoansDetailsScreen,
+  LoanSimulationScreen,
+  LoansListScreen,
+  LoginScreen,
+  OrganizationDetailsScreen,
+  RegistrationScreen,
+  Scanner,
+  Startup,
+  TipsScreen,
+  UnderConstruction,
+  ValifyRecapInformationScreen,
+  WelcomeScreen,
+} from '@/screens';
+import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
+import { OTPModal, PinCodeModal } from '@/screens/Modals';
+import { useTheme } from '@/theme';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import {
+  ApplicationStackParamList,
+  OnboardingStackParamList,
+} from '@/types/navigation';
+
+function MainStackNavigator() {
+  const Stack = createStackNavigator<ApplicationStackParamList>();
+
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      {!isUserAuthenticated && (
+        <>
+          <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
+          <Stack.Screen
+            name={Pages.REGISTRATION_SCREEN}
+            component={RegistrationScreen}
+          />
+          <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
+          <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
+          <Stack.Screen
+            name={Pages.ADDITIONAL_INFORMATION_SCREEN}
+            component={AdditionalInformationScreen}
+          />
+          <Stack.Screen
+            name={Pages.VALIFY_RECAP_INFORMATION_SCREEN}
+            component={ValifyRecapInformationScreen}
+          />
+        </>
+      )}
+      <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+      <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
+      <Stack.Screen
+        name={Pages.LOAN_SIMULATION_SCREEN}
+        component={LoanSimulationScreen}
+      />
+      <Stack.Screen
+        name={Pages.LOAN_VALIDATION_SCREEN}
+        component={LoanValidation}
+      />
+      <Stack.Screen
+        name={Pages.DEPENDENT_DETAILS_SCREEN}
+        component={DependentDetails}
+      />
+      <Stack.Screen
+        name={Pages.ORGANIZATION_DETAILS_SCREEN}
+        component={OrganizationDetailsScreen}
+      />
+      <Stack.Screen
+        name={Pages.UNDER_CONSTRUCTION}
+        component={UnderConstruction}
+      />
+      <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
+        <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
+        <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
+      </Stack.Group>
+    </Stack.Navigator>
+  );
+}
+
+function OnboardingStackNavigator() {
+  const Stack = createStackNavigator<OnboardingStackParamList>();
+
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
+      <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+    </Stack.Navigator>
+  );
+}
+
+export { MainStackNavigator, OnboardingStackNavigator };

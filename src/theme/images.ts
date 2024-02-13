@@ -4,6 +4,7 @@ const images = () => {
   return {
     logo: require('./assets/images/logo.png'),
     completeLogo: require('./assets/images/completeLogo.png'),
+    underConstruction: require('./assets/images/temp/under_construction.png'),
     translate: require('./assets/images/translate.png'),
     welcome: {
       illustration: require('./assets/images/welcome/welcome-1.png'),

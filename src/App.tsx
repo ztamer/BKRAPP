@@ -29,7 +29,6 @@ function App() {
 
   useEffect(() => {
     Instana.setup(INSTANA_KEY, INSTANA_URL, null);
-    Instana.setView('Webview: FitBit authorization');
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
     const handleDeepLink = (event: any) => {
       const { url } = event;

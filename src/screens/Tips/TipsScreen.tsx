@@ -8,8 +8,8 @@ import Carousel, {
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useSharedValue } from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
-import { useNavigation } from '@react-navigation/native';
+import { OnboardingStackParamList } from '@/types/navigation';
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import useTheme from '@/theme/hooks/useTheme';
 import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { arrayOfNumbers } from '@/helpers/utils';
@@ -23,7 +23,7 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
 
 type TipsScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
+  OnboardingStackParamList,
   Pages.TIPS_SCREEN
 >;
 const CARD_WIDTH = Dim.getHorizontalDimension(315);
@@ -36,7 +36,12 @@ function TipsScreen() {
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
-    navigation.navigate(Pages.HOME_SCREEN);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'Home' }],
+      }),
+    );
     setOnBoarding(true);
   };
   const carouselRef = useRef<ICarouselInstance | null>(null);

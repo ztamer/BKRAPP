@@ -13,3 +13,4 @@ export { default as TipsScreen } from './Tips/TipsScreen';
 export { default as OrganizationDetailsScreen } from './OrganizationDetails/OrganizationDetails';
 export { default as WelcomeScreen } from './Welcome/WelcomeScreen';
 export { default as HomeScreen } from './HomeScreen/HomeScreen';
+export { default as UnderConstruction } from './UnderConstraction/UnderConstruction';

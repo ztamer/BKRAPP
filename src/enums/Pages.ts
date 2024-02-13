@@ -15,6 +15,7 @@ export enum Pages {
   PASSCODE_SCREEN = 'PassCodeScreen',
   LOANS_LIST = 'LoansList',
   LOAN_DETAILS = 'LoanDetails',
+  UNDER_CONSTRUCTION = 'UnderConstruction',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
@@ -22,4 +23,8 @@ export enum Modals {
   PIN_CODE_MODAL = 'PinCodeModal',
   ADD_NEW_ADDRESS_MODAL = 'AddNewAddressModal',
 }
-export enum Navigator {}
+export enum Navigator {
+  MAIN = 'Main',
+  ONBOARDING = 'Onboarding',
+  DRAWER = 'Drawer',
+}

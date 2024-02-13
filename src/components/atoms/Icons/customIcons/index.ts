@@ -7,3 +7,4 @@ export { default as PickerPlusIcon } from './PickerPlusIcon.svg';
 export { default as SimulatorIcon } from './SimulatorIcon.svg';
 export { default as SuccessIcon } from './SuccessIcon.svg';
 export { default as TickIcon } from './tick_line_icon.svg';
+export { default as ChartIcon } from './chartsquare.svg';
