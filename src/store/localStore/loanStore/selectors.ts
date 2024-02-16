@@ -1,0 +1,14 @@
+import { LOAN_KEY_IN_STORE } from './constant';
+
+export const getLoansListSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.loansList;
+};
+export const getLoanRequestSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.loanRequest;
+};
+export const getLoaderSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.loading;
+};
+export const getErrorSelector = (state: any) => {
+  state[LOAN_KEY_IN_STORE]?.error;
+};

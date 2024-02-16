@@ -2,7 +2,6 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Modals, Pages } from '@/enums/Pages';
 import {
-  AdditionalInformationScreen,
   DependentDetails,
   HomeScreen,
   LoansDetailsScreen,
@@ -50,10 +49,6 @@ function MainStackNavigator() {
           />
           <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
           <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
-          <Stack.Screen
-            name={Pages.ADDITIONAL_INFORMATION_SCREEN}
-            component={AdditionalInformationScreen}
-          />
           <Stack.Screen
             name={Pages.VALIFY_RECAP_INFORMATION_SCREEN}
             component={ValifyRecapInformationScreen}

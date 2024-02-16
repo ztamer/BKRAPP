@@ -1,4 +1,3 @@
-export { default as AdditionalInformationScreen } from './Scanner/AdditionalInformationScreen';
 export { default as ValifyRecapInformationScreen } from './Scanner/ValifyRecapInformationScreen';
 export { default as DependentDetails } from './DependentDetails/DependentsDetails';
 export { default as LoginScreen } from './Login/LoginScreen';

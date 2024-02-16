@@ -3,6 +3,7 @@ import * as AlertModule from './alertStore';
 import * as LoaderModule from './globalLoader';
 import * as ValifyModule from './valifyStore';
 import * as MerchantModule from './merchantStore';
+import * as LoanModule from './loanStore';
 
 export {
   ChallengeModule,
@@ -10,4 +11,5 @@ export {
   LoaderModule,
   ValifyModule,
   MerchantModule,
+  LoanModule,
 };

@@ -123,5 +123,13 @@
   "Current account": "Current account",
   "Agency choice": "Agency choice",
   "Termes and conditions": "Termes and conditions",
+  "NID_form_title": "Registration",
+  "NID_form_subtitle": "Let’s get started with your mobile number",
+  "Registration_Form_title": "Verify ID Information",
+  "Registration_Form_subtitle": "Please verify the scanned information matches the front & Back of your ID.",
+  "Loan_Simulation_Form_title": "Loan Request",
+  "Loan_Simulation_Form_subtitle": "Set the perfect loan conditions for you",
+  "AdditionalDetails_Form_title": " Additional Personal information",
+  "AdditionalDetails_Form_subtitle": "Additional Personal information",
   "New password": "New password"
 }

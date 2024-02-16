@@ -21,7 +21,7 @@ export interface ScanPayload {
     backImg: string;
   };
 }
-export const updateOnboardingProcessStepAction = (step: number) => ({
+export const updateOnboardingProcessStepAction = (step: string) => ({
   type: ONBOARDING_STEP,
   payload: step,
 });

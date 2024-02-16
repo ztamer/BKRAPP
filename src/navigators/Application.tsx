@@ -6,6 +6,7 @@ import { navigationRef } from '@/navigators/utils';
 import { useRef } from 'react';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
+import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import BottomTabNavigator from '@/navigators/TabNavigator';
 
 function ApplicationNavigator() {
@@ -20,14 +21,14 @@ function ApplicationNavigator() {
   };
 
   // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
-  const [_onBoarding, _setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
+  const [onBoarding, _setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   return (
     <NavigationContainer
       ref={navigationRef}
       theme={navigationTheme}
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}>
-      <BottomTabNavigator />
+      {!onBoarding ? <OnboardingStackNavigator /> : <BottomTabNavigator />}
     </NavigationContainer>
   );
 }

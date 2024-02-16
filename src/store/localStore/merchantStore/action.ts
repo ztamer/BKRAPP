@@ -3,17 +3,23 @@ import {
   MerchantResponseData,
   UniversityDataItem,
 } from '@/types/schemas/merchant';
+import { UNIVERSITY_DATA } from '@/__mocks__/simulator';
 import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_SUCCESS,
   GET_UNIVERSITIES_ERROR,
   GET_CURRENT_MERCHANT_PAGE,
   GET_IS_LAST_PAGE,
+  SET_SELECTED_MERCHANT,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
   payload: req,
+});
+export const setSelectedMerchantAction = (merchant?: any) => ({
+  type: SET_SELECTED_MERCHANT,
+  payload: merchant,
 });
 export const getMerchantCurrentPageAction = (page: number) => ({
   type: GET_CURRENT_MERCHANT_PAGE,
@@ -53,6 +59,7 @@ export const fetchUniversities = async (dispatch: any, reqFormData?: any) => {
     const respBody: MerchantResponseData = await response.json();
     if (!response.ok) {
       dispatch(errorGetUniversitiesAction(respBody));
+      dispatch(successGetUniversitiesAction(UNIVERSITY_DATA));
       return;
     }
     dispatch(successGetUniversitiesAction(respBody.content));

@@ -38,8 +38,8 @@ function TipsScreen() {
   const handleButtonPress = () => {
     navigation.dispatch(
       CommonActions.reset({
-        index: 0,
-        routes: [{ name: 'Home' }],
+        index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
+        routes: [{ name: 'Home' }], // Specify the route name for the Home screen
       }),
     );
     setOnBoarding(true);

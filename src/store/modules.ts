@@ -13,6 +13,7 @@ import {
   AlertModule,
   ChallengeModule,
   LoaderModule,
+  LoanModule,
   MerchantModule,
   ValifyModule,
 } from './localStore';
@@ -25,6 +26,7 @@ const activeModules = [
   ChallengeModule.ChallengemoduleInstance,
   AlertModule.AlertModuleInstance,
   LoaderModule.LoaderModuleInstance,
+  LoanModule.LoanModuleInstance,
   ValifyModule.ValifyModuleInstance,
   MerchantModule.MerchantModuleInstance,
   TransferModule.moduleInstance,

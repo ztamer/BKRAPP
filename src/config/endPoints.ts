@@ -8,13 +8,14 @@ export const SESSION = {
   UPDATE: { url: '', method: 'POST', useStorage: false },
 };
 
-const { IMG_URL, GATEWAY_URL, USE_MOCK } = env;
+const { IMG_URL, GATEWAY_URL, USE_MOCK, API_URL } = env;
 
 export const API_BASIC_URL = {
   SECURED_API: `${GATEWAY_URL}/secure/`,
   PUBLIC_API: `${GATEWAY_URL}/public/`,
   UNSECURED_API: `${GATEWAY_URL}/`,
   IMG_URL,
+  API_URL,
 };
 
 export const APIS: any = {
@@ -217,6 +218,7 @@ export const APIS: any = {
       GET_UNIVERSITIES: {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/university/search`,
         method: 'POST',
+        useMock: true,
         mock: UNIVERSITY_DATA,
       },
     },
@@ -226,7 +228,7 @@ export const APIS: any = {
       GET_LOANS: {
         url: `${API_BASIC_URL.SECURED_API}api/loans`,
         method: 'POST',
-        useMock: USE_MOCK,
+        useMock: true, // TODO update when API is ready
         mock: Mock.LoansMock.Loans,
       },
       GET_LOAN_DETAILS: {
@@ -569,7 +571,7 @@ export const APIS: any = {
   },
   BUSINESS_PROCESS: {
     START: {
-      FAB_ONBOARDING_WORKFLOW: {
+      FABFINANCEREQUESTV2: {
         url: `${API_BASIC_URL.PUBLIC_API}onboarding/start`,
         method: 'POST',
         useMock: false,
@@ -631,13 +633,18 @@ export const APIS: any = {
         method: 'GET',
       },
       process: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/workflow/form`,
+        url: `http://fabmisr-gw.local.proxym-it.tn/api/workflow/form`,
+        useMock: false,
+        method: 'GET',
+      },
+      FABFINANCEREQUESTV2: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/form`,
         useMock: false,
         method: 'GET',
       },
     },
     CONTINUE: {
-      FAB_ONBOARDING_WORKFLOW: {
+      FABFINANCEREQUESTV2: {
         url: `${API_BASIC_URL.PUBLIC_API}workflow/tasks`,
         method: 'PUT',
         useMock: false,

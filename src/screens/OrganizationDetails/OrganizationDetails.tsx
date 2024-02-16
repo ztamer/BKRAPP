@@ -12,6 +12,9 @@ import { toNumber } from 'lodash';
 import { CURRENCY } from '@/enums/Currencies';
 import { AcademicLevel, OrganizationLevel } from '@/types/schemas/merchant';
 import { useTranslation } from 'react-i18next';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { useDispatch } from 'react-redux';
+import { Workflows } from '@/enums/Workflows';
 
 function OrganizationDetailsScreen({
   navigation,
@@ -43,6 +46,7 @@ function OrganizationDetailsScreen({
   }, [selectedAcademicLevel]);
   useEffect(() => {
     if (orgDetails) {
+      console.log('ORG DETAILS -----', orgDetails);
       setCategoriesList(orgDetails?.organizationLevels);
     }
   }, [orgDetails]);
@@ -56,8 +60,17 @@ function OrganizationDetailsScreen({
       );
     }
   }, [categoriesList]);
+  const dispatch = useDispatch();
+  const getSimulatorForm = () => {
+    dispatch(
+      BusinessProcessModule.actions.getProcessFormAction({
+        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+      }),
+    );
+  };
   const handleLoanSimulatorRequest = () => {
     if (selectedSubLevel) {
+      void getSimulatorForm();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         academicLevel: selectedSubLevel,
       });

@@ -122,6 +122,14 @@
   "Saving Account": "حساب التوفير",
   "Current account": "حساب جار",
   "Agency choice": "اختيار الوكالة",
-  "Termes and conditions": "Termes and conditions",
+  "Termes and conditions": "الشروط والأحكام",
+  "NID_form_title": "التسجيل",
+  "NID_form_subtitle": "لنبدأ برقم هاتفك المحمول",
+  "Registration_Form_title": "تحقق من معلومات الهوية",
+  "Registration_Form_subtitle": "يرجى التحقق من أن المعلومات الممسوحة تطابق الجهة الأمامية والخلفية لهويتك.",
+  "Loan_Simulation_Form_title": "طلب قرض",
+  "Loan_Simulation_Form_subtitle": "ضع الشروط المثالية للقرض بالنسبة لك",
+  "AdditionalDetails_Form_title": "معلومات شخصية إضافية",
+  "AdditionalDetails_Form_subtitle": "معلومات شخصية إضافية",
   "New password": "كلمة السر الجديدة"
 }

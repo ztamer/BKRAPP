@@ -15,7 +15,6 @@ export type ApplicationStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.UNDER_CONSTRUCTION]: undefined;
   [Pages.LOAN_DETAILS]: { itemId: any };
-  [Pages.ADDITIONAL_INFORMATION_SCREEN]: { userDetails: any };
   [Pages.VALIFY_RECAP_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };

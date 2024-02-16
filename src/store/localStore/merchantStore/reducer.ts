@@ -7,10 +7,12 @@ import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_ERROR,
   GET_UNIVERSITIES_SUCCESS,
+  SET_SELECTED_MERCHANT,
 } from './constant';
 
 const initialState = {
   universitiesList: null,
+  selectedMerchant: null,
   currentMerchantPage: null,
   isMerchantLastPage: false,
   loading: false,
@@ -24,6 +26,9 @@ export const merchantReducer = produce(
     switch (action.type) {
       case GET_CURRENT_MERCHANT_PAGE:
         draft.currentMerchantPage = action.payload;
+        break;
+      case SET_SELECTED_MERCHANT:
+        draft.selectedMerchant = action.payload;
         break;
       case GET_IS_LAST_PAGE:
         draft.isMerchantLastPage = action.payload;

@@ -13,6 +13,9 @@ export const selectMerchantIsLastPage = (state: any) => {
 export const getMerchantLoaderSelector = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.loading;
 };
+export const getSelectedMerchantSelector = (state: any) => {
+  return state[MERCHANT_KEY_IN_STORE]?.selectedMerchant;
+};
 export const getMerchantErrorSelector = (state: any) => {
   state[MERCHANT_KEY_IN_STORE]?.error;
 };

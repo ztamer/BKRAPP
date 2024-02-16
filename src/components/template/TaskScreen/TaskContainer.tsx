@@ -58,7 +58,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   }, [task]);
 
   const submit = (data: any) => {
-    // check if is process started or not and if we are coming form the init form
     if (complete) {
       if (additionalData) {
         dispatch(
@@ -95,6 +94,14 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       console.log(
         'task && task?.taskId === undefined , ',
         task && task?.taskId === undefined,
+      );
+      dispatch(
+        BusinessProcessModule.actions.startProcessAction({
+          processKey: name,
+          request: {
+            additionalData: { ...data, ...additionalData },
+          },
+        }),
       );
     }
     // check if we are coming from a continue process task or a already started process and is OPENED

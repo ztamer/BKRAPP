@@ -6,12 +6,11 @@ import {
   reject as rejectionForm,
 } from '@/__mocks__/businessProcess';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { BaseText, FormIO } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/valifyStore/action';
-import { getCurrentStepSelector } from '@/store/localStore/valifyStore/selectors';
 
 interface TaskProps {
   task: any;
@@ -37,7 +36,6 @@ export const Task: FunctionComponent<TaskProps> = ({
   const [submission, setSubmission] = useState<any>(undefined);
   const [error, setError] = useState<any>(undefined);
   const { gutters } = useTheme();
-  const currentStep: number = useSelector(getCurrentStepSelector);
   const waitingTask = (form: any) => {
     if (form?.formMetaData) {
       setTaskForm(JSON.parse(form?.formMetaData as string));
@@ -73,15 +71,26 @@ export const Task: FunctionComponent<TaskProps> = ({
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       setTaskForm(JSON.parse(defaultTask.form));
       if (defaultTask.data && typeof defaultTask.data === 'string') {
-        setSubmission({ data: JSON.parse(defaultTask.data as string) } || {});
+        const taskObject = JSON.parse(defaultTask.data as string);
+        setSubmission({ data: taskObject } || {});
+        if (taskObject.form_name) {
+          dispatch(
+            updateOnboardingProcessStepAction(taskObject.form_name as string),
+          );
+        }
       } else {
         setSubmission({ data: defaultTask.data } || {});
+        if (defaultTask.data.form_name) {
+          dispatch(
+            updateOnboardingProcessStepAction(
+              defaultTask.data.form_name as string,
+            ),
+          );
+        }
       }
     }
-    dispatch(updateOnboardingProcessStepAction(currentStep + 1));
     // check when process is finished or form is empty
     if (!defaultTask?.form) {
-      dispatch(updateOnboardingProcessStepAction(0));
       dispatch(BusinessProcessModule.actions.clearStartProcess());
       dispatch(
         BusinessProcessModule.actions.getProcessListAction({

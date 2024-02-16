@@ -1,54 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import {
-  BottomSheetContainer,
-  BuisnessProcessWrapper,
-  TaskScreen,
-} from '@/components/template';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { BuisnessProcessWrapper, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { Modals, Pages } from '@/enums/Pages';
-import { useTranslation } from 'react-i18next';
-import { NewAddressModal } from '@/screens/Modals';
+import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import {
-  getCurrentStepSelector,
-  getValifyUserObjectSelector,
-} from '@/store/localStore/valifyStore/selectors';
+import { getValifyUserObjectSelector } from '@/store/localStore/valifyStore/selectors';
 import { ValifyMock } from '@/__mocks__/valify';
 import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';
-import { updateOnboardingProcessStepAction } from '@/store/localStore/valifyStore/action';
+import { useFormTitleAndSubtitle } from '@/hooks/useFormTitleAndSubtitle';
 
 const ValifyRecapInformationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.VALIFY_RECAP_INFORMATION_SCREEN>) => {
   const { fonts, layout } = useTheme();
-  const { t } = useTranslation(['scanner', 'common']);
   const [userData, setUserData] = useState<any>(null);
-  const updateAddressModalRef = useRef<BottomSheetModal>(null);
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
-  const dispatch = useDispatch();
-  const currentStep = useSelector(getCurrentStepSelector);
-  useEffect(() => {
-    if (currentStep === 3) {
-      navigation.navigate(Pages.ADDITIONAL_INFORMATION_SCREEN, {
-        userDetails: userData,
-      });
-    }
-  }, [currentStep]);
-  const closeBottomSheet = () => {
-    if (updateAddressModalRef.current) {
-      updateAddressModalRef.current.close();
-    }
-  };
+  const { title, subtitle } = useFormTitleAndSubtitle();
+
   useEffect(() => {
     let userOCRData;
     if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
@@ -99,11 +75,7 @@ const ValifyRecapInformationScreen = ({
             clear={() => {
               console.log('************clear**********************');
             }}
-            title={
-              currentStep === 3
-                ? t('AdditionalInformation.title')
-                : t('PersonalInformation')
-            }
+            title={title}
             titleStyle={[
               fonts.size_32,
               fonts.bold,
@@ -111,26 +83,16 @@ const ValifyRecapInformationScreen = ({
               fonts.textSecondary,
             ]}
             onProcessEnd={() => {
-              dispatch(updateOnboardingProcessStepAction(0));
               navigation.navigate(Pages.LOGIN_SCREEN);
               // show pop up that registration was made successfully !
             }}
             additionalData={userData}
             ocrUser={userData}
-            subTitle={t('AdditionalInformation.description')}
+            subTitle={subtitle}
             subTitleStyle={[fonts.dark]}
           />
         )}
       </View>
-      <BottomSheetContainer
-        name={Modals.ADD_NEW_ADDRESS_MODAL}
-        ref={updateAddressModalRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={closeBottomSheet}
-        snapPoints={['50%']}>
-        <NewAddressModal />
-      </BottomSheetContainer>
     </BuisnessProcessWrapper>
   );
 };

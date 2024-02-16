@@ -1,63 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
-import { TextInput } from 'react-native-gesture-handler';
-import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper } from '@/components/template';
-import { moderateScale } from '@/helpers/dim';
-import BaseButton from '@/components/atoms/BaseButton/BaseButton';
+import { useEffect } from 'react';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
-import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
-import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
-import { useTranslation } from 'react-i18next';
-import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 import { LoaderModule } from '@/store/localStore';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
+import { BackHandler, Platform } from 'react-native';
 import * as env from '../../../env.json';
 
 const LoginScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.LOGIN_SCREEN>) => {
-  const { fonts, layout, gutters } = useTheme();
-  const { t } = useTranslation(['login', 'common']);
-  const textInputRef = useRef<TextInput>(null);
-  const [password, setPassword] = useState<string>(__DEV__ ? 'PRX1234' : '');
-  const [username, setUsername] = useState<string>(
-    __DEV__ ? '01580414960' : '',
-  );
-  const [hidePassword, setHidePassword] = useState<boolean>(true);
-  const [passwordError, setPasswordError] = useState('');
-  const handleButtonPress = () => {
-    navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
-      requestedAmount: '3000000',
-    });
-    setPasswordError('');
-  };
-  useEffect(() => {
-    dispatch(AuthModule.actions.startKeycloakLogin());
-  }, []);
-  const handleSignUp = () => {
-    navigation.navigate(Pages.REGISTRATION_SCREEN);
-  };
-  const handlePassword = (val: string) => {
-    setPassword(val);
-  };
-  const handleUsername = (val: string) => {
-    setUsername(val);
-  };
-  const togglePassword = () => {
-    setHidePassword(prevState => !prevState);
-  };
-  // ********************
   const dispatch = useDispatch();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -70,7 +24,6 @@ const LoginScreen = ({
     AuthModule.selectors.getAuthUserSelector,
   );
   useEffect(() => {
-    console.log('path ---', path);
     if (!currentUser) {
       dispatch(AuthModule.actions.startKeycloakLogin());
     }
@@ -85,6 +38,26 @@ const LoginScreen = ({
       dispatch(AuthModule.actions.startKeycloakLogin());
     }
   }, [isUserAuthenticated]);
+  useEffect(() => {
+    // Function to handle back button press
+    const handleBackButtonPress = () => {
+      navigation.navigate(Pages.HOME_SCREEN);
+      return true;
+    };
+
+    if (Platform.OS === 'android') {
+      BackHandler.addEventListener('hardwareBackPress', handleBackButtonPress);
+    }
+
+    return () => {
+      if (Platform.OS === 'android') {
+        BackHandler.removeEventListener(
+          'hardwareBackPress',
+          handleBackButtonPress,
+        );
+      }
+    };
+  }, [navigation]);
 
   useEffect(() => {
     if (path?.url) {
@@ -103,84 +76,7 @@ const LoginScreen = ({
       }
     }
   }, [path?.url]);
-  const renderEye: AccessoryRenderFunction = () => (
-    <TouchableWithoutFeedback
-      hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
-      style={[layout.center, layout.itemsEnd, layout.z10]}
-      onPress={togglePassword}>
-      <View>
-        {!hidePassword ? (
-          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeIcon
-              fill={'#00468C'}
-              width={moderateScale(24)}
-              height={moderateScale(24)}
-            />
-          </Animated.View>
-        ) : (
-          <Animated.View entering={ZoomIn} exiting={ZoomOut}>
-            <EyeHiddenIcon
-              fill={'#00468C'}
-              width={moderateScale(24)}
-              height={moderateScale(24)}
-            />
-          </Animated.View>
-        )}
-      </View>
-    </TouchableWithoutFeedback>
-  );
-  return (
-    <BuisnessProcessWrapper>
-      <View style={[layout.colVCenter, layout.fullWidth]}>
-        <Text style={[fonts.size_32, fonts.bold, fonts.dark]}>
-          {t('LoginScreen.Login_sub_title')}
-        </Text>
-        <Text style={fonts.dark}>{t('LoginScreen.Login_title')}</Text>
-        <View
-          style={[
-            layout.fullWidth,
-            gutters.rowGap_12,
-            gutters.marginVertical_12,
-          ]}>
-          <TextInputField
-            ref={textInputRef}
-            placeholder={'+20-- 12345678901'}
-            onChangeText={handleUsername}
-            value={username}
-          />
-          <TextInputField
-            ref={textInputRef}
-            onChangeText={handlePassword}
-            placeholder={t('LoginScreen.Login_Password_Input')}
-            value={password}
-            rightAccessory={renderEye}
-            textContentType={'password'}
-            isError={passwordError !== ''}
-            errorMessage={'random error msg'}
-            secureTextEntry={hidePassword}
-          />
-        </View>
-        <View style={[layout.colCenter, gutters.rowGap_12]}>
-          <TouchableOpacity onPress={() => console.log('open terms of use')}>
-            <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
-              {t('LoginScreen.Login_ForgetPassword_Text')}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={handleSignUp}>
-            <Text style={[fonts.textUnderLine, fonts.textSecondary]}>
-              {t('SignUPScreen.SignUP_BTN')}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-      <BaseButton
-        onPress={handleButtonPress}
-        label={t('LoginScreen.Login_btn')}
-        style={[gutters.marginVertical_80]}
-        width={moderateScale(250)}
-        height={moderateScale(48)}
-      />
-    </BuisnessProcessWrapper>
-  );
+
+  return null;
 };
 export default LoginScreen;

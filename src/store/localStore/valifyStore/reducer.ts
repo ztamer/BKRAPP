@@ -16,7 +16,7 @@ const initialState = {
   loading: false,
   error: null,
   userData: null,
-  currentStep: 0,
+  currentStep: null,
 };
 
 export const valifyReducer = produce(
