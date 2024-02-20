@@ -53,6 +53,7 @@ function App() {
       subscribe.remove();
     };
   }, []);
+
   return (
     <BottomSheetModalProvider>
       <Provider store={store}>

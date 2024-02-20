@@ -8,6 +8,7 @@ import {
   LoanSimulationScreen,
   LoansListScreen,
   LoginScreen,
+  NativeLoanSimulator,
   OrganizationDetailsScreen,
   RegistrationScreen,
   Scanner,
@@ -24,6 +25,7 @@ import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import {
   ApplicationStackParamList,
+  LoanSimulatorStackParamList,
   OnboardingStackParamList,
 } from '@/types/navigation';
 
@@ -99,5 +101,25 @@ function OnboardingStackNavigator() {
     </Stack.Navigator>
   );
 }
+function SimulatorStackNavigator() {
+  const Stack = createStackNavigator<LoanSimulatorStackParamList>();
 
-export { MainStackNavigator, OnboardingStackNavigator };
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Screen
+        name={Pages.NATIVE_LOAN_SIMULATION_SCREEN}
+        component={NativeLoanSimulator}
+      />
+    </Stack.Navigator>
+  );
+}
+
+export {
+  MainStackNavigator,
+  OnboardingStackNavigator,
+  SimulatorStackNavigator,
+};

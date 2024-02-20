@@ -11,6 +11,7 @@ export enum Pages {
   DEPENDENT_DETAILS_SCREEN = 'DependentDetails',
   ORGANIZATION_DETAILS_SCREEN = 'OrganizationDetailsScreen',
   VALIFY_RECAP_INFORMATION_SCREEN = 'ValifyRecapInformationScreen',
+  NATIVE_LOAN_SIMULATION_SCREEN = 'NativeLoanSimulator',
   PASSCODE_SCREEN = 'PassCodeScreen',
   LOANS_LIST = 'LoansList',
   LOAN_DETAILS = 'LoanDetails',
@@ -25,5 +26,5 @@ export enum Modals {
 export enum Navigator {
   MAIN = 'Main',
   ONBOARDING = 'Onboarding',
-  DRAWER = 'Drawer',
+  SIMULATOR = 'Simulator',
 }

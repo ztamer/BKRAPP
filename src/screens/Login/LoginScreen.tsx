@@ -38,12 +38,12 @@ const LoginScreen = ({
       dispatch(AuthModule.actions.startKeycloakLogin());
     }
   }, [isUserAuthenticated]);
+  const handleBackButtonPress = () => {
+    navigation.navigate(Pages.HOME_SCREEN);
+    return true;
+  };
   useEffect(() => {
     // Function to handle back button press
-    const handleBackButtonPress = () => {
-      navigation.navigate(Pages.HOME_SCREEN);
-      return true;
-    };
 
     if (Platform.OS === 'android') {
       BackHandler.addEventListener('hardwareBackPress', handleBackButtonPress);
@@ -70,8 +70,8 @@ const LoginScreen = ({
       ) {
         void WebBrowser.openAuthSessionAsync(
           `${GATEWAY_URL}${url}?handover-token=${token}`,
-        ).then(resp => {
-          console.log('response ----', resp);
+        ).then(() => {
+          handleBackButtonPress();
         });
       }
     }

@@ -46,7 +46,6 @@ function OrganizationDetailsScreen({
   }, [selectedAcademicLevel]);
   useEffect(() => {
     if (orgDetails) {
-      console.log('ORG DETAILS -----', orgDetails);
       setCategoriesList(orgDetails?.organizationLevels);
     }
   }, [orgDetails]);

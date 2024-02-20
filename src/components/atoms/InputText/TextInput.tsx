@@ -89,6 +89,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         style={[
           layout.colHCenter,
           gutters.rowGap_10,
+          layout.fullWidth,
           props?.customStyle?.container,
         ]}>
         {props.label && (

@@ -5,6 +5,7 @@ import { NavigatorScreenParams } from '@react-navigation/native';
 
 export type ApplicationStackParamList = {
   [Navigator.ONBOARDING]: NavigatorScreenParams<OnboardingStackParamList>;
+  [Navigator.SIMULATOR]: NavigatorScreenParams<LoanSimulatorStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
   [Pages.STARTUP_SCREEN]: undefined;
   [Pages.LOGIN_SCREEN]: undefined;
@@ -26,6 +27,11 @@ export type OnboardingStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;
   [Pages.TIPS_SCREEN]: undefined;
 };
+export type LoanSimulatorStackParamList = {
+  [Pages.NATIVE_LOAN_SIMULATION_SCREEN]: undefined;
+};
+export type LoanScreenProps<T extends keyof LoanSimulatorStackParamList> =
+  StackScreenProps<LoanSimulatorStackParamList, T>;
 
 export type ApplicationScreenProps<T extends keyof ApplicationStackParamList> =
   StackScreenProps<ApplicationStackParamList, T>;

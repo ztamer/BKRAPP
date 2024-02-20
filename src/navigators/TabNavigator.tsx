@@ -4,7 +4,7 @@ import { ChartIcon, HomeIcon, PersonIcon } from '@/components/atoms/Icons';
 import { rgba } from 'polished';
 import { moderateScale } from '@/helpers/dim';
 import { UnderConstruction } from '@/screens';
-import { MainStackNavigator } from './StackNavigator';
+import { MainStackNavigator, SimulatorStackNavigator } from './StackNavigator';
 
 interface Route {
   name: string;
@@ -30,7 +30,15 @@ const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
             fill={focused ? ACTIVE_TAB_COLOR : INACTIVE_TAB_COLOR}
           />
         );
-      case 'Loan':
+      case 'Calculator':
+        return (
+          <ChartIcon
+            width={TAB_ICON_WIDTH}
+            height={TAB_ICON_HEIGHT}
+            fill={focused ? ACTIVE_TAB_COLOR : INACTIVE_TAB_COLOR}
+          />
+        );
+      case 'My Loans':
         return (
           <ChartIcon
             width={TAB_ICON_WIDTH}
@@ -78,7 +86,12 @@ function BottomTabNavigator() {
         options={tabScreenOptionStyle}
       />
       <Tab.Screen
-        name={'Loan'}
+        name={'Calculator'}
+        component={SimulatorStackNavigator}
+        options={tabScreenOptionStyle}
+      />
+      <Tab.Screen
+        name={'My Loans'}
         component={UnderConstruction}
         options={tabScreenOptionStyle}
       />
