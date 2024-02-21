@@ -28,6 +28,7 @@ export type PropsType = {
   weight?: TextWeight;
   color?: keyof FontColors;
   style?: StyleProp<TextStyle>;
+  textAlign?: 'auto' | 'left' | 'right' | 'center' | 'justify';
 } & TextProps;
 
 export function BaseText({
@@ -36,6 +37,7 @@ export function BaseText({
   weight = TextWeight.Regular,
   color,
   style,
+  textAlign,
   ...textProps
 }: PropsType) {
   const { fonts } = useTheme();
@@ -103,7 +105,8 @@ export function BaseText({
         color: fonts[color ?? 'dark'].color,
         fontFamily,
         ...textStyles,
-        ...(typeof style === 'object' && style),
+        ...{ style },
+        textAlign,
       }}
       {...textProps}>
       {children}

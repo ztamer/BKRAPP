@@ -2,13 +2,37 @@ import { SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
 
 import type { PropsWithChildren } from 'react';
+import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import React from 'react';
 
-function SafeScreen({ children }: PropsWithChildren) {
-  const { layout, common } = useTheme();
+export type PropsType = {
+  title?: string;
+} & PropsWithChildren;
+function SafeScreen({ title, children }: PropsType) {
+  const { layout, common, gutters } = useTheme();
 
   return (
     <SafeAreaView style={[layout.flex_1, common.backgroundWhite]}>
-      <View style={[layout.itemsCenter, layout.fullHeight]}>{children}</View>
+      {title && (
+        <View style={gutters.marginVertical_20}>
+          <BaseText
+            variant={TextVariant.XL}
+            weight={TextWeight.ExtraBold}
+            textAlign={'center'}>
+            {title}
+          </BaseText>
+        </View>
+      )}
+
+      <View
+        style={[
+          layout.itemsCenter,
+          layout.fullHeight,
+          gutters.paddingHorizontal_24,
+        ]}>
+        {children}
+      </View>
     </SafeAreaView>
   );
 }

@@ -25,7 +25,7 @@ type Amount = {
   unit: Period.YEAR | Period.MONTH;
 };
 
-const BASE_MARKER_SIZE = 15;
+const BASE_MARKER_SIZE = 10;
 
 export type SliderProps = {
   initialValue: number;
@@ -166,7 +166,7 @@ const Slider = ({
             <View
               style={[
                 common.backgroundTertiaryReset10,
-                borders.rounded_16,
+                borders.rounded_24,
                 gutters.marginVertical_5,
                 { width: moderateScale(20), height: moderateScale(20) },
               ]}>
@@ -177,19 +177,15 @@ const Slider = ({
       ) : (
         <Text
           testID={TestIDs.SLIDER_TRACKER}
-          style={[fonts.textLeft, fonts.bold, fonts.size_20, fonts.dark]}>
+          style={[
+            fonts.textLeft,
+            fonts.bold,
+            fonts.size_18,
+            gutters.marginVertical_16,
+            fonts.dark,
+          ]}>
           {`${currentValue} ${Period.MONTH}`}
         </Text>
-      )}
-      {displayInterval && (
-        <View style={[layout.row, layout.justifyBetween, gutters.marginTop_5]}>
-          <Text style={[fonts.size_10, fonts.textLeft]}>
-            {[min, label].join(' ')}
-          </Text>
-          <Text style={[fonts.size_10, fonts.textLeft]}>
-            {[max, label].join(' ')}
-          </Text>
-        </View>
       )}
       <View
         style={[
@@ -222,6 +218,16 @@ const Slider = ({
           </Animated.View>
         </PanGestureHandler>
       </View>
+      {displayInterval && (
+        <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
+          <Text style={[fonts.size_10, fonts.textLeft]}>
+            {[min, label].join(' ')}
+          </Text>
+          <Text style={[fonts.size_10, fonts.textLeft]}>
+            {[max, label].join(' ')}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -239,7 +245,7 @@ const styles = StyleSheet.create({
   markerCircle: {
     height: (BASE_MARKER_SIZE * 4) / 3,
     width: (BASE_MARKER_SIZE * 4) / 3,
-    borderRadius: BASE_MARKER_SIZE / 3,
+    borderRadius: 20,
   },
 });
 

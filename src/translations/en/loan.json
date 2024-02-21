@@ -8,13 +8,16 @@
     "Academic_Levels": "Academic Level"
   },
   "SimulatorScreen": {
-    "Title": "Loan Request",
+    "Title": "Loan Calculator",
+    "Loan_Amount": "Loan Amount",
     "Subtitle": "Set the perfect loan conditions for you",
-    "Apply_BTN": "Apply",
+    "description": "Loan is provided to use based on their profile and uploaded documents",
+    "Apply_BTN": "Go to Homepage",
     "Cost_Label": "Cost for ",
-    "Tenure_Label": "Tenure",
+    "Tenure_Label": "Installment Duration",
     "Interest_Rate": "Interest Rate:",
+    "Indicative_Interest_Rate": "Indicative Interest Rate",
     "Annual_Tuition": "Annual Tuition:",
-    "Monthly_Rate": "Estimated Monthly Rate"
+    "Monthly_Rate": "Installment amount per month"
   }
 }
