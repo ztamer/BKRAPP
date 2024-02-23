@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Pages } from '@/enums/Pages';
@@ -16,7 +16,7 @@ const DependentDetails =
       setDependents(val);
     };
     return (
-      <BuisnessProcessWrapper showLanguageButton={false}>
+      <BusinessProcessWrapper showLanguageButton={false}>
         <View style={[layout.colVCenter, layout.fullWidth]}>
           <View style={gutters.marginVertical_20}>
             <Text
@@ -44,7 +44,7 @@ const DependentDetails =
             />
           </View>
         </View>
-      </BuisnessProcessWrapper>
+      </BusinessProcessWrapper>
     );
   };
 export default DependentDetails;

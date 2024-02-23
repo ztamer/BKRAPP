@@ -30,7 +30,7 @@ function AnimatedDot({
     const width = interpolate(
       progress.value,
       [index - 3, index - 2, index, index + 1, index + 2],
-      [5, 11, 17, 11, 5],
+      [10, 10, 10, 10, 10],
     );
     return {
       opacity,
@@ -38,7 +38,7 @@ function AnimatedDot({
       backgroundColor: '#004',
       transform: [
         {
-          scale: scaleDots ? interpolate(opacity, [0.25, 1], [0.5, 1]) : 1,
+          scale: scaleDots ? interpolate(opacity, [1, 1], [1, 1]) : 1,
         },
       ],
     };

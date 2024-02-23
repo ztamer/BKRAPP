@@ -1,6 +1,7 @@
 export { default as ValifyRecapInformationScreen } from './Scanner/ValifyRecapInformationScreen';
 export { default as DependentDetails } from './DependentDetails/DependentsDetails';
 export { default as LoginScreen } from './Login/LoginScreen';
+export { default as SearchMerchant } from './SearchMerchant/SearchMerchant';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';
 export { default as NativeLoanSimulator } from './LoanSimulation/NativeLoanSimulator';
 export { default as LoanValidationScreen } from './LoanSimulation/LoanValidation';

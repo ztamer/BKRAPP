@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BestDealsSection } from '@/components/organism';
 import { BaseButton } from '@/components/atoms';
@@ -79,7 +79,7 @@ function OrganizationDetailsScreen({
   };
 
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <BestDealsSection
         onPress={() => console.log('press')}
         showDetailsSection={false}
@@ -163,7 +163,7 @@ function OrganizationDetailsScreen({
         width={moderateScale(259)}
         height={moderateScale(39)}
       />
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 }
 

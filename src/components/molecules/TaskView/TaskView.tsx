@@ -44,6 +44,9 @@ export const Task: FunctionComponent<TaskProps> = ({
       setSubmission({ data: JSON.parse(form?.formData as string) });
     }
   };
+  useEffect(() => {
+    console.log('task ----', taskForm);
+  }, [taskForm]);
   const proessingTask = () => {
     if (pauseForm) {
       setTaskForm(pauseForm);

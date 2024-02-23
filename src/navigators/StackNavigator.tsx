@@ -12,6 +12,7 @@ import {
   OrganizationDetailsScreen,
   RegistrationScreen,
   Scanner,
+  SearchMerchant,
   Startup,
   TipsScreen,
   UnderConstruction,
@@ -79,6 +80,7 @@ function MainStackNavigator() {
         name={Pages.UNDER_CONSTRUCTION}
         component={UnderConstruction}
       />
+      <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
         <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />

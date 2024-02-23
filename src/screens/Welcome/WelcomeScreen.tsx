@@ -9,7 +9,7 @@ import useTheme from '@/theme/hooks/useTheme';
 import { moderateScale } from '@/helpers/dim';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 
 type WelcomeScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -25,7 +25,7 @@ const WelcomeScreen: React.FC = () => {
   };
 
   return (
-    <BuisnessProcessWrapper
+    <BusinessProcessWrapper
       showLogo
       showLanguageButton={false}
       showBackButton={false}>
@@ -57,7 +57,7 @@ const WelcomeScreen: React.FC = () => {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 

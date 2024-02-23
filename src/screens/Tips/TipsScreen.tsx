@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { StyleSheet, Text, View } from 'react-native';
 import Carousel, {
   ICarouselInstance,
@@ -128,7 +128,7 @@ function TipsScreen() {
     );
   };
   return (
-    <BuisnessProcessWrapper
+    <BusinessProcessWrapper
       showLogo
       showLanguageButton={false}
       showBackButton={false}>
@@ -156,12 +156,7 @@ function TipsScreen() {
         />
         {!!progressValue && (
           <View
-            style={[
-              layout.row,
-              common.paginationItem,
-              gutters.marginBottom_12,
-              layout.itemsCenter,
-            ]}>
+            style={[layout.row, gutters.marginBottom_12, layout.itemsCenter]}>
             {arrayOfNumbers(TIPS_DATA?.length ?? 0).map(value => (
               <AnimatedDot
                 key={`onboarding-pagination-dot-${value}`}
@@ -181,7 +176,7 @@ function TipsScreen() {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 }
 

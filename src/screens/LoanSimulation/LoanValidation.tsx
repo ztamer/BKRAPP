@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ApplicationScreenProps } from '@/types/navigation';
@@ -33,7 +33,7 @@ const LoanValidationScreen = ({
   }, [reqAmount]);
 
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <ImageVariant
           source={images.simulator.congrats}
@@ -67,7 +67,7 @@ const LoanValidationScreen = ({
         width={moderateScale(150)}
         height={moderateScale(48)}
       />
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default LoanValidationScreen;

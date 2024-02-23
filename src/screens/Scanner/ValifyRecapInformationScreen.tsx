@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper, TaskScreen } from '@/components/template';
+import { BusinessProcessWrapper, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
@@ -65,7 +65,7 @@ const ValifyRecapInformationScreen = ({
     };
   };
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
         {task && (
           <TaskScreen
@@ -93,7 +93,7 @@ const ValifyRecapInformationScreen = ({
           />
         )}
       </View>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default ValifyRecapInformationScreen;

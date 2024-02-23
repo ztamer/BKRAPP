@@ -8,7 +8,7 @@ import {
 import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
-  BuisnessProcessWrapper,
+  BusinessProcessWrapper,
 } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -118,7 +118,7 @@ const RegistrationScreen = ({
     setHidePassword(prevState => !prevState);
   };
   return (
-    <BuisnessProcessWrapper>
+    <BusinessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <Text style={[fonts.size_32, fonts.bold, fonts.dark]}>
           {t('SignUPScreen.SignUP_title')}
@@ -193,7 +193,7 @@ const RegistrationScreen = ({
         snapPoints={['95%']}>
         <TermsAndPoliciesModal />
       </BottomSheetContainer>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default RegistrationScreen;

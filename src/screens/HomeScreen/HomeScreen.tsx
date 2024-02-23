@@ -10,7 +10,6 @@ import {
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { SafeScreen } from '@/components/template';
 import { DropDownSelectBox } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import {
@@ -20,7 +19,6 @@ import {
 } from '@/components/organism';
 import { CATEGORY_LIST } from '@/__mocks__/home';
 import { useTranslation } from 'react-i18next';
-import { LogoutIcon } from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import {
@@ -38,14 +36,16 @@ import { Languages } from '@/enums/Languages';
 import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
+import BusinessProcessWrapper from '../../components/template/BusinessProcessWrapper/BusinessProcessWrapper';
+import BaseButton from '../../components/atoms/BaseButton/BaseButton';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
-  const { fonts, layout, gutters } = useTheme();
+  const { fonts, layout, gutters, borders } = useTheme();
   const [universities, setUniversities] = useState<
     UniversityDataItem[] | null
   >();
   const [selectedCategory, setSelectedCategory] = useState<string>('SCHOOL');
-  const { t } = useTranslation(['common', 'loan']);
+  const { t } = useTranslation(['common', 'loan', 'login']);
   const [refreshing, setRefreshing] = useState(false);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -102,7 +102,9 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       }
     />
   );
-
+  const handleOnSearch = () => {
+    navigation.navigate(Pages.SEARCH_SCREEN);
+  };
   const renderCategoryItem: ListRenderItem<MerchantCategory> = ({ item }) => (
     <TouchableOpacity
       style={gutters.margin_12}
@@ -123,43 +125,41 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     </TouchableOpacity>
   );
   return (
-    <SafeScreen>
+    <BusinessProcessWrapper
+      showBackButton={false}
+      onSearchPress={handleOnSearch}>
+      <Text style={[fonts.textDark, gutters.margin_14]}>
+        <Text style={[fonts.size_16, fonts.textLeft, fonts.bold]}>
+          {t('Greeting')}
+        </Text>
+        {t('App_Description')}
+      </Text>
       <View
         style={[
           layout.row,
           layout.justifyBetween,
           layout.center,
           gutters.marginVertical_16,
-          gutters.marginHorizontal_20,
           gutters.columnGap_20,
         ]}>
-        <Text style={[fonts.size_24, fonts.textLeft, fonts.bold]}>
-          {t('Greeting')}
+        <Text
+          style={[
+            fonts.textDark,
+            fonts.textLeft,
+            { width: moderateScale(150) },
+          ]}>
+          {t('already_registered')}
         </Text>
 
-        {isUserAuthenticated ? (
-          <TouchableOpacity
-            style={[layout.selfEnd, gutters.marginHorizontal_20]}
-            onPress={() => {
-              dispatch(AuthModule.actions.authLogoutRequestAction());
-            }}>
-            <LogoutIcon
-              width={moderateScale(23)}
-              height={moderateScale(23)}
-              style={gutters.marginTop_5}
-            />
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity
-            style={[layout.selfEnd, gutters.marginHorizontal_20]}
-            onPress={() => {
-              navigation.navigate(Pages.STARTUP_SCREEN);
-            }}>
-            <Text style={[fonts.size_14, fonts.textLeft, fonts.bold]}>
-              {t('signup_login_btn')}
-            </Text>
-          </TouchableOpacity>
-        )}
+        <BaseButton
+          onPress={() => {
+            dispatch(AuthModule.actions.authLogoutRequestAction());
+          }}
+          label={t('login:LoginScreen.Login_btn')}
+          style={[borders.rounded_18]}
+          width={moderateScale(175)}
+          height={moderateScale(45)}
+        />
       </View>
 
       <BestDealsSection onPress={() => console.log('press')} />
@@ -235,7 +235,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           />
         </>
       )}
-    </SafeScreen>
+    </BusinessProcessWrapper>
   );
 }
 

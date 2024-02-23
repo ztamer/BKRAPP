@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper, TaskScreen } from '@/components/template';
+import { BusinessProcessWrapper, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,6 +22,7 @@ const LoanSimulationScreen = ({
   const { title, subtitle } = useFormTitleAndSubtitle();
   const dispatch = useDispatch();
   useEffect(() => {
+    console.log('task =====', task);
     if (
       task &&
       task.data &&
@@ -49,7 +50,7 @@ const LoanSimulationScreen = ({
     return { ...levelDetails, requested_amount: levelDetails.fees };
   };
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
         {task && task?.data?.form_name !== OnboardingForms.VALIFY_FORM && (
           <TaskScreen
@@ -77,7 +78,7 @@ const LoanSimulationScreen = ({
           />
         )}
       </View>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default LoanSimulationScreen;

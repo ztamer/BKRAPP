@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import { useTheme } from '@/theme';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
@@ -46,7 +46,7 @@ const LoansList = ({
     // get next page of the list
   };
   return (
-    <BuisnessProcessWrapper>
+    <BusinessProcessWrapper>
       <View style={[layout.colVCenter, layout.fullWidth]}>
         <Text
           style={[
@@ -83,7 +83,7 @@ const LoansList = ({
           />
         </View>
       </View>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default LoansList;

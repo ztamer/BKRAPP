@@ -1,5 +1,6 @@
 {
   "Dashboard": "الرئيسية",
+  "App_Description": "ابدأ التصفح، واختر المنظمة المفضلة، وتقدم بطلبك على الفور!",
   "Accounts": "حسابات",
   "Transfers": "تحويل",
   "Profile": "حساب",
@@ -50,5 +51,6 @@
   "BadRequest": "اقتراح غير جيد",
   "SessionExpired": "انتهت",
   "signup_login_btn": "اشتراك/دخول",
+  "already_registered": "هل لديك حساب؟",
   "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت"
 }

@@ -7,6 +7,7 @@ export type ApplicationStackParamList = {
   [Navigator.ONBOARDING]: NavigatorScreenParams<OnboardingStackParamList>;
   [Navigator.SIMULATOR]: NavigatorScreenParams<LoanSimulatorStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
+  [Pages.SEARCH_SCREEN]: undefined;
   [Pages.STARTUP_SCREEN]: undefined;
   [Pages.LOGIN_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;

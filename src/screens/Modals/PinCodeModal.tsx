@@ -4,7 +4,7 @@ import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import {
   BottomSheetContainer,
-  BuisnessProcessWrapper,
+  BusinessProcessWrapper,
 } from '@/components/template';
 import { Modals, Pages } from '@/enums/Pages';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -43,7 +43,7 @@ const PinCodeModal = () => {
     console.log('pin code ===', code);
   };
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <BottomSheetContainer
         name={Modals.PIN_CODE_MODAL}
         ref={modalRef}
@@ -91,7 +91,7 @@ const PinCodeModal = () => {
           />
         </BottomSheetView>
       </BottomSheetContainer>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 

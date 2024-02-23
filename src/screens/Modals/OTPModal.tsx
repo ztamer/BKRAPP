@@ -12,7 +12,7 @@ import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { useTranslation } from 'react-i18next';
 import {
   BottomSheetContainer,
-  BuisnessProcessWrapper,
+  BusinessProcessWrapper,
 } from '@/components/template';
 import { PINCodeInput } from '@/components/organism';
 
@@ -45,7 +45,7 @@ const OTPModal = () => {
     console.log('pin code ===', code);
   };
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       <BottomSheetContainer
         name={Modals.OTP_MODAL}
         ref={modalRef}
@@ -82,7 +82,7 @@ const OTPModal = () => {
           />
         </BottomSheetView>
       </BottomSheetContainer>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 };
 export default OTPModal;

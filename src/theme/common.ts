@@ -59,13 +59,12 @@ const common = () => {
       halfOpacity: {
         opacity: 0.5,
       },
-      paginationItem: {
-        width: 50,
-      },
       dotStyle: {
-        width: 2,
-        height: 5.5,
-        borderRadius: 11 / 2,
+        width: 10,
+        height: 10,
+        borderRadius: 15,
+        marginRight: 2,
+        marginLeft: 2,
       },
       bulletStyle: {
         width: 4,

@@ -5,7 +5,7 @@ import { useTheme } from '@/theme';
 import { ImageVariant } from '@/components/atoms';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import { OCR_LUNCHING_PARAMS } from '@/config/valifyConfig';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
@@ -142,7 +142,7 @@ function IdentityScanner() {
   };
 
   return (
-    <BuisnessProcessWrapper showLanguageButton={false}>
+    <BusinessProcessWrapper showLanguageButton={false}>
       {isLoading ? (
         <View style={[layout.flex_1, layout.justifyCenter]}>
           <ActivityIndicator size={'large'} />
@@ -177,7 +177,7 @@ function IdentityScanner() {
           />
         </>
       )}
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 }
 export default IdentityScanner;

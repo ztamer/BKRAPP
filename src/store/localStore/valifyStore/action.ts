@@ -4,7 +4,7 @@ import {
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
-  ONBOARDING_STEP,
+  PROCESS_STEP,
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
@@ -22,7 +22,7 @@ export interface ScanPayload {
   };
 }
 export const updateOnboardingProcessStepAction = (step: string) => ({
-  type: ONBOARDING_STEP,
+  type: PROCESS_STEP,
   payload: step,
 });
 export const getValifyTokenAction = (req?: any) => ({

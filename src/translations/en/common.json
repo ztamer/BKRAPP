@@ -1,6 +1,7 @@
 {
   "Dashboard": "Dashboard",
   "Accounts": "Accounts",
+  "App_Description": "Start browsing, choose the preferred entity and apply right away!",
   "Transfers": "Transfers",
   "Profile": "Profile",
   "Converter": "Converter",
@@ -50,5 +51,6 @@
   "BadRequest": "Bad request",
   "SessionExpired": "Session expired",
   "signup_login_btn": "Signup/login",
+  "already_registered": "Already have an account?",
   "CommonError": "Something Went Wrong please check your internet Connexion"
 }

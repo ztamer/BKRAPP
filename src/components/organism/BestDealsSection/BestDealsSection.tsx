@@ -1,13 +1,6 @@
-import React, { useRef } from 'react';
-import {
-  ImageBackground,
-  StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  ViewStyle,
-} from 'react-native';
-import { Dim, moderateScale } from '@/helpers/dim';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import { moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers, isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { BaseButton } from '@/components/atoms';
@@ -17,65 +10,79 @@ import Carousel, {
 } from 'react-native-reanimated-carousel';
 import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { useSharedValue } from 'react-native-reanimated';
-import { BEST_DEALS } from '@/__mocks__/home';
 import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
+import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 
-const CARD_WIDTH = Dim.getHorizontalDimension(335);
-const CARD_HEIGHT = Dim.getDimension(184);
+const CARD_WIDTH = moderateScale(335);
+const CARD_HEIGHT = moderateScale(190);
 type CheckNowProps = {
   onPress: () => void;
+  data?: EducationalOffer[];
   showDetailsSection?: boolean;
+  exploreMoreBtn?: boolean;
 };
 const BestDealsSection = ({
   onPress,
+  data,
   showDetailsSection = true,
+  exploreMoreBtn = true,
 }: CheckNowProps) => {
-  const { common, fonts, gutters, layout } = useTheme();
+  const { common, fonts, gutters, layout, borders } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
+  const [dealsList, setDealsList] = useState<EducationalOffer[]>(
+    data ?? BEST_DEALS,
+  );
   const progressValue = useSharedValue<number>(0);
   const { t } = useTranslation(['common', 'home']);
+  useEffect(() => {
+    if (data) {
+      setDealsList(data);
+    } else {
+      setDealsList(BEST_DEALS);
+    }
+  }, [data]);
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
-        style={[layout.itemsCenter]}>
-        {BEST_DEALS && BEST_DEALS[item] && (
-          <ImageBackground
-            resizeMode={'contain'}
-            source={BEST_DEALS[item].imagePath}
+        style={[
+          layout.itemsCenter,
+          { width: moderateScale(CARD_WIDTH - 20), height: CARD_HEIGHT },
+        ]}>
+        {dealsList && dealsList[item] && showDetailsSection && (
+          <View
+            testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
             style={[
-              styles.illustration,
-              common.roundedBox20,
-              gutters.marginHorizontal_10,
-              gutters.marginVertical_5,
+              common.backgroundTertiaryReset10,
+              gutters.padding_16,
+              layout.absolute,
+              borders.rounded_20,
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
-            {showDetailsSection && (
-              <View
-                testID={TestIDs.SHOW_DETAILS_SECTION}
-                style={[
-                  layout.absolute,
-                  { left: moderateScale(45), top: moderateScale(30) },
-                  isRTL && (layout.mirror as StyleProp<ViewStyle>),
-                  { right: moderateScale(45) },
-                ]}>
-                <Text style={[fonts.bold, fonts.size_24]}>
-                  {BEST_DEALS[item].rate}
-                </Text>
-                <Text>Best Deal on</Text>
-                <Text>{BEST_DEALS[item].category}</Text>
-                <BaseButton
-                  label={t('common:SeeMore')}
-                  onPress={onPress}
-                  style={gutters.marginTop_24}
-                  labelStyle={fonts.size_14}
-                  width={Dim.getHorizontalDimension(85)}
-                  height={Dim.getDimension(35)}
-                />
-              </View>
+            <Text style={[fonts.bold, fonts.size_24, fonts.textDark]}>
+              {i18next.language === Languages.AR
+                ? dealsList[item].titleAR
+                : dealsList[item].titleEN}
+            </Text>
+            <Text style={fonts.textDark}>
+              {i18next.language === Languages.AR
+                ? dealsList[item].descriptionAR
+                : dealsList[item].descriptionEN}
+            </Text>
+            {exploreMoreBtn && (
+              <BaseButton
+                label={t('common:SeeMore')}
+                onPress={onPress}
+                style={gutters.marginTop_14}
+                labelStyle={fonts.size_14}
+                width={moderateScale(85)}
+                height={moderateScale(35)}
+              />
             )}
-          </ImageBackground>
+          </View>
         )}
       </View>
     );
@@ -91,32 +98,28 @@ const BestDealsSection = ({
         style={[layout.itemsCenter]}
         defaultIndex={0}
         autoPlay={false}
-        data={arrayOfNumbers(BEST_DEALS?.length ?? 0)}
+        data={arrayOfNumbers(dealsList?.length ?? 0)}
         scrollAnimationDuration={800}
         renderItem={renderItem}
-        snapEnabled
         mode={'parallax'}
         modeConfig={{
-          parallaxScrollingScale: 0.99,
-          parallaxScrollingOffset: 0,
+          parallaxScrollingScale: 0.9,
+          parallaxScrollingOffset: 1,
         }}
         onProgressChange={(_, absoluteProgress) => {
           progressValue.value = absoluteProgress;
         }}
       />
       {!!progressValue && (
-        <View
-          style={[
-            layout.row,
-            common.paginationItem,
-            gutters.marginVertical_12,
-            layout.itemsCenter,
-          ]}>
-          {arrayOfNumbers(BEST_DEALS?.length ?? 0).map(value => (
+        <View style={[layout.row, layout.itemsCenter]}>
+          {arrayOfNumbers(dealsList?.length ?? 0).map(value => (
             <AnimatedDot
               key={`deals-pagination-dot-${value}`}
               index={value}
-              style={{ ...common.dotStyle, ...common.backgroundWhite }}
+              style={{
+                ...common.dotStyle,
+                ...common.backgroundWhite,
+              }}
               progress={progressValue}
               scaleDots
               testID={`${TestIDs.DOT_PREFIX}-${value}`}
@@ -127,27 +130,4 @@ const BestDealsSection = ({
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  stethoscope_containerBg: {
-    backgroundColor: 'rgba(162, 148, 117, 0.06)',
-  },
-  iconWrapper: {
-    width: 40,
-    height: 40,
-  },
-  iconContainer: {
-    height: moderateScale(58),
-    width: moderateScale(58),
-  },
-  illustration: {
-    height: CARD_HEIGHT,
-    width: CARD_WIDTH,
-  },
-  illustrationContainer: {
-    height: moderateScale(235),
-    width: moderateScale(320),
-  },
-});
-
 export default BestDealsSection;

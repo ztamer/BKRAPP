@@ -9,7 +9,7 @@ import { moderateScale } from '@/helpers/dim';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { useNavigation } from '@react-navigation/native';
-import { BuisnessProcessWrapper } from '@/components/template';
+import { BusinessProcessWrapper } from '@/components/template';
 import Brand from '../../components/molecules/Brand/Brand';
 
 type StartupScreenNavigationProp = StackNavigationProp<
@@ -28,7 +28,7 @@ function Startup() {
   };
 
   return (
-    <BuisnessProcessWrapper showLogo={false} showBackButton={false}>
+    <BusinessProcessWrapper showLogo={false} showBackButton={false}>
       <View style={[layout.center, gutters.rowGap_18, gutters.marginTop_80]}>
         <Brand />
         <BaseButton
@@ -47,7 +47,7 @@ function Startup() {
           height={moderateScale(48)}
         />
       </View>
-    </BuisnessProcessWrapper>
+    </BusinessProcessWrapper>
   );
 }
 
