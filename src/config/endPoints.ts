@@ -47,7 +47,12 @@ export const APIS: any = {
       useMock: false,
     },
     START_KEYCLOAK_LOGIN: {
-      url: `${API_BASIC_URL.UNSECURED_API}authorization/keycloak`,
+      url: `${API_BASIC_URL.UNSECURED_API}authorization`,
+      method: 'GET',
+      useMock: false,
+    },
+    RESUME_LOGIN: {
+      url: `${GATEWAY_URL}`,
       method: 'GET',
       useMock: false,
     },

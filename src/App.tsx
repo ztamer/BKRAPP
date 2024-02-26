@@ -32,18 +32,19 @@ function App() {
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
     const handleDeepLink = (event: any) => {
       const { url } = event;
-      const { requestId, handoverToken } =
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-        globalApplicationContext.getBodyLogin(url.toString());
-      globalApplicationContext.setHandoverTokenValue(handoverToken);
-      if (requestId) {
+
+      //   globalApplicationContext.getBodyLogin(url.toString());
+      // globalApplicationContext.setHandoverTokenValue(handoverToken);
+      const queryParams = globalApplicationContext.parseUrlQueryParams(
+        url as string,
+      );
+      if (queryParams) {
         dispatch(
-          AuthModule.actions.getChallengeInfoAction({
-            pathVariable: { requestId },
-            queryParams: { 'handover-token': handoverToken },
+          AuthModule.actions.authLoginRequestAction({
+            queryParams,
           }),
         );
-      } else if (handoverToken) {
+      } else {
         dispatch(AuthModule.actions.whoAmiAction());
       }
     };
