@@ -14,7 +14,13 @@ export enum TextVariant {
   S = 'S',
   XS = 'XS',
 }
+type TextStyles = {
+  [key: string]: any;
+};
 
+type TextAlignStyle = {
+  textAlign?: 'auto' | 'left' | 'right' | 'center' | 'justify';
+};
 export enum TextWeight {
   Regular = 'Regular',
   Medium = 'Medium',
@@ -22,7 +28,6 @@ export enum TextWeight {
   Bold = 'Bold',
   ExtraBold = 'ExtraBold',
 }
-
 export type PropsType = {
   variant?: TextVariant;
   weight?: TextWeight;
@@ -58,7 +63,7 @@ export function BaseText({
     }
   }, [weight, fonts]);
 
-  const textStyles = useMemo(() => {
+  const textStyles: TextStyles = useMemo(() => {
     switch (variant) {
       case TextVariant.H1:
         return {
@@ -74,6 +79,10 @@ export function BaseText({
         return {
           fontFamily: FontFamilyType.primaryBold,
           fontSize: fonts.size_16.fontSize,
+        };
+      case TextVariant.L:
+        return {
+          fontSize: fonts.size_20.fontSize,
         };
       case TextVariant.XL:
         return {
@@ -91,7 +100,6 @@ export function BaseText({
         return {
           fontSize: fonts.size_10.fontSize,
         };
-      case TextVariant.L:
       default:
         return {
           fontSize: fonts.size_16.fontSize,
@@ -99,16 +107,44 @@ export function BaseText({
     }
   }, [variant, fonts]);
 
+  const textAlignStyle: TextAlignStyle = useMemo(() => {
+    switch (textAlign) {
+      case 'auto':
+        return {
+          textAlign: 'auto',
+        };
+      case 'left':
+        return {
+          textAlign: 'left',
+        };
+      case 'right':
+        return {
+          textAlign: 'right',
+        };
+      case 'center':
+        return {
+          textAlign: 'center',
+        };
+      case 'justify':
+        return {
+          textAlign: 'justify',
+        };
+      default:
+        return {
+          textAlign: 'auto',
+        };
+    }
+  }, [textAlign]);
+
   return (
     <Text
+      {...textProps}
       style={{
         color: fonts[color ?? 'dark'].color,
         fontFamily,
         ...textStyles,
-        ...{ style },
-        textAlign,
-      }}
-      {...textProps}>
+        ...textAlignStyle,
+      }}>
       {children}
     </Text>
   );

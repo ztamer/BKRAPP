@@ -4,6 +4,7 @@ export enum IllustrationSize {
   L = 190,
   M = 128,
   S = 60,
+  XS = 30,
 }
 
 export enum IllustrationName {

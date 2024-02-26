@@ -6,18 +6,13 @@ import {
   FlatList,
   View,
   RefreshControl,
+  TransformsStyle,
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { DropDownSelectBox } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
-import {
-  OrganizationCard,
-  BestDealsSection,
-  LoanCard,
-} from '@/components/organism';
-import { CATEGORY_LIST } from '@/__mocks__/home';
+import { BestDealsSection, LoanCard } from '@/components/organism';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
@@ -36,8 +31,12 @@ import { Languages } from '@/enums/Languages';
 import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { BaseText } from '@/components/atoms';
+import { ArrowPointIcon } from '@/components/atoms/Icons';
 import BusinessProcessWrapper from '../../components/template/BusinessProcessWrapper/BusinessProcessWrapper';
 import BaseButton from '../../components/atoms/BaseButton/BaseButton';
+import DescribedIllustration from '../../components/molecules/Cards/DescribedIllustration';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { fonts, layout, gutters, borders } = useTheme();
@@ -81,18 +80,6 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     handleQuery();
     setRefreshing(false);
   };
-  const handleSigneInBtn = (item: UniversityDataItem) => {
-    navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
-      orgDetails: item,
-    });
-  };
-  const renderItem: ListRenderItem<UniversityDataItem> = ({ item }) => (
-    <OrganizationCard
-      key={item.id}
-      item={item}
-      handleDetails={() => handleSigneInBtn(item)}
-    />
-  );
   const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
     <LoanCard
       key={item.loanId}
@@ -124,44 +111,56 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       </Text>
     </TouchableOpacity>
   );
+  const renderFeaturedItem: ListRenderItem<MerchantCategory> = ({ item }) => (
+    <DescribedIllustration
+      key={item.id}
+      navigateToDetails={() => setSelectedCategory(item.id)}
+      descriptiveText={
+        i18next.language === Languages.AR ? item.valueAR : item.valueEn
+      }
+    />
+  );
   return (
     <BusinessProcessWrapper
       showBackButton={false}
       onSearchPress={handleOnSearch}>
-      <Text style={[fonts.textDark, gutters.margin_14]}>
-        <Text style={[fonts.size_16, fonts.textLeft, fonts.bold]}>
-          {t('Greeting')}
-        </Text>
-        {t('App_Description')}
-      </Text>
-      <View
-        style={[
-          layout.row,
-          layout.justifyBetween,
-          layout.center,
-          gutters.marginVertical_16,
-          gutters.columnGap_20,
-        ]}>
-        <Text
-          style={[
-            fonts.textDark,
-            fonts.textLeft,
-            { width: moderateScale(150) },
-          ]}>
-          {t('already_registered')}
-        </Text>
+      {!isUserAuthenticated && (
+        <>
+          <Text style={[fonts.textDark, gutters.margin_14]}>
+            <Text style={[fonts.size_16, fonts.textLeft, fonts.bold]}>
+              {t('Greeting')}
+            </Text>
+            {t('App_Description')}
+          </Text>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              layout.center,
+              gutters.marginVertical_16,
+              gutters.columnGap_20,
+            ]}>
+            <Text
+              style={[
+                fonts.textDark,
+                fonts.textLeft,
+                { width: moderateScale(150) },
+              ]}>
+              {t('already_registered')}
+            </Text>
 
-        <BaseButton
-          onPress={() => {
-            dispatch(AuthModule.actions.authLogoutRequestAction());
-          }}
-          label={t('login:LoginScreen.Login_btn')}
-          style={[borders.rounded_18]}
-          width={moderateScale(175)}
-          height={moderateScale(45)}
-        />
-      </View>
-
+            <BaseButton
+              onPress={() => {
+                navigation.navigate(Pages.STARTUP_SCREEN);
+              }}
+              label={t('login:LoginScreen.Login_btn')}
+              style={[borders.rounded_18]}
+              width={moderateScale(175)}
+              height={moderateScale(45)}
+            />
+          </View>
+        </>
+      )}
       <BestDealsSection onPress={() => console.log('press')} />
       {isUserAuthenticated && loans && loans.length && (
         <>
@@ -193,48 +192,77 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           </View>
         </>
       )}
-      {universities && (
-        <>
-          <DropDownSelectBox
-            setSelected={val => console.log('selected', val)}
-            data={universities.map(item => ({
-              key: item.id,
-              value:
-                i18next.language === Languages.AR ? item.titleAR : item.name,
-            }))}
-            save={'key'}
-            placeholder={'form_fields.category'}
-            defaultOption={CATEGORY_LIST[1]}
-            search={false}
-            maxWidth={moderateScale(335)}
+      <BaseText
+        variant={TextVariant.L}
+        weight={TextWeight.ExtraBold}
+        textAlign={'center'}>
+        {t('Featured')}
+      </BaseText>
+      <FlatList
+        data={MerchantCategories}
+        renderItem={renderFeaturedItem}
+        horizontal
+        keyExtractor={item => `featured-${item.id}`}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => handleRefresh()}
+            colors={['#0034AF']}
+            tintColor={'#0034AF'}
           />
-          <FlatList
-            data={MerchantCategories}
-            renderItem={renderCategoryItem}
-            horizontal
-            keyExtractor={item => `category-${item.id}`}
-            contentContainerStyle={[
-              gutters.marginHorizontal_80,
-              { height: moderateScale(80) },
-            ]}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={() => handleRefresh()}
-                colors={['#0034AF']}
-                tintColor={'#0034AF'}
-              />
-            }
-            showsVerticalScrollIndicator={false}
-            onEndReached={handleEndReached}
+        }
+        showsVerticalScrollIndicator={false}
+        onEndReached={handleEndReached}
+      />
+      <BaseText
+        variant={TextVariant.L}
+        weight={TextWeight.ExtraBold}
+        textAlign={'center'}>
+        {t('ExplorePerCategory')}
+      </BaseText>
+      <FlatList
+        data={MerchantCategories}
+        renderItem={renderCategoryItem}
+        horizontal
+        keyExtractor={item => `category-${item.id}`}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => handleRefresh()}
+            colors={['#0034AF']}
+            tintColor={'#0034AF'}
           />
-          <FlatList
-            data={universities}
-            renderItem={renderItem}
-            keyExtractor={item => `merchant-${item.id}`}
-          />
-        </>
-      )}
+        }
+        showsVerticalScrollIndicator={false}
+        onEndReached={handleEndReached}
+      />
+      <BaseText
+        variant={TextVariant.L}
+        weight={TextWeight.ExtraBold}
+        textAlign={'center'}>
+        {t('DidntSettle')}
+      </BaseText>
+      <View>
+        <Text style={[fonts.textDark, fonts.size_16]}>
+          Use our calculator and explore how flexible our payment plans are!
+        </Text>
+        <TouchableOpacity
+          style={layout.row}
+          onPress={() => {
+            console.log(Pages.NATIVE_LOAN_SIMULATION_SCREEN);
+          }}>
+          <Text
+            style={[
+              fonts.textDark,
+              fonts.size_16,
+              fonts.textUnderLine,
+              gutters.marginTop_5,
+            ]}>
+            Use loan calculator
+          </Text>
+          <ArrowPointIcon style={layout.rotate90Inverse as TransformsStyle} />
+        </TouchableOpacity>
+      </View>
     </BusinessProcessWrapper>
   );
 }

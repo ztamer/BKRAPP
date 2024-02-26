@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
@@ -35,8 +35,9 @@ function BusinessProcessWrapper({
           showBackButton={showBackButton}
         />
       )}
-
-      <View style={[layout.itemsCenter, layout.fullHeight]}>{children}</View>
+      <ScrollView style={[layout.fullHeight]}>
+        <View style={[layout.itemsCenter]}>{children}</View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

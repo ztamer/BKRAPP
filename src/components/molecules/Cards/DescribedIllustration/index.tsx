@@ -1,35 +1,53 @@
 import { useTheme } from '@/theme';
 import React from 'react';
-import { View, Text } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
+import { moderateScale } from '@/helpers/dim';
+import { ImageVariant } from '@/components/atoms';
 
 interface ClauseProps {
-  index?: number;
-  title: string;
+  imageLink?: string;
   descriptiveText: string;
+  navigateToDetails?: () => void;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
-  index,
-  title,
+  imageLink,
   descriptiveText,
+  navigateToDetails,
 }) => {
-  const { gutters, fonts } = useTheme();
-  const clauseTitle = index ? `${index} ${title}` : title;
+  const { gutters, fonts, layout, borders, common } = useTheme();
   return (
-    <View style={[gutters.marginHorizontal_20]}>
+    <TouchableOpacity
+      onPress={navigateToDetails}
+      style={[
+        gutters.marginHorizontal_10,
+        gutters.padding_5,
+        layout.row,
+        borders.rounded_18,
+        common.backgroundTertiaryReset10,
+        { width: moderateScale(115), height: moderateScale(50) },
+      ]}>
+      <ImageVariant
+        source={
+          imageLink ?? require('../../../../__mocks__/images/home/BICC.png')
+        }
+        resizeMode={'contain'}
+        style={[
+          layout.z1,
+          layout.flex_1,
+          layout.itemsCenter,
+          { width: moderateScale(40), height: moderateScale(40) },
+        ]}
+      />
       <Text
         style={[
           fonts.textLeft,
-          fonts.bold,
           fonts.textDark,
-          fonts.size_18,
-          gutters.marginBottom_10,
+          fonts.size_14,
+          { width: moderateScale(70) },
         ]}>
-        {clauseTitle}
-      </Text>
-      <Text style={[fonts.textLeft, fonts.textDark, fonts.size_16]}>
         {descriptiveText}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 };
 export default DescribedIllustration;
