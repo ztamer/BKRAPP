@@ -153,7 +153,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
 
         <BaseButton
           onPress={() => {
-            dispatch(AuthModule.actions.authLogoutRequestAction());
+            navigation.navigate(Pages.STARTUP_SCREEN);
           }}
           label={t('login:LoginScreen.Login_btn')}
           style={[borders.rounded_18]}

@@ -7,7 +7,6 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import { BackHandler, Platform } from 'react-native';
-import * as env from '../../../env.json';
 
 const LoginScreen = ({
   navigation,
@@ -16,9 +15,9 @@ const LoginScreen = ({
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-
-  const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
-  const { GATEWAY_URL } = env;
+  const keycloakStart = useSelector(
+    AuthModule.selectors.getKeycloakProcessSelector,
+  );
 
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
@@ -58,25 +57,21 @@ const LoginScreen = ({
       }
     };
   }, [navigation]);
+  const openLink = async () => {
+    try {
+      const url = keycloakStart.redirectUrl as string;
+      return await WebBrowser.openAuthSessionAsync(url);
+    } catch (error: any) {
+      console.error(error.message);
+      return undefined;
+    }
+  };
 
   useEffect(() => {
-    if (path?.url) {
-      const { url, token } = path;
-      if (
-        url &&
-        typeof url === 'string' &&
-        token &&
-        typeof token === 'string'
-      ) {
-        void WebBrowser.openAuthSessionAsync(
-          `${GATEWAY_URL}${url}?handover-token=${token}`,
-        ).then(() => {
-          handleBackButtonPress();
-        });
-      }
+    if (keycloakStart.redirectUrl) {
+      void openLink();
     }
-  }, [path?.url]);
-
+  }, [keycloakStart]);
   return null;
 };
 export default LoginScreen;
