@@ -61,6 +61,7 @@ function OrganizationDetailsScreen({
   }, [categoriesList]);
   const dispatch = useDispatch();
   const getSimulatorForm = () => {
+    console.log('GET simulator form ! ---');
     dispatch(
       BusinessProcessModule.actions.getProcessFormAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,

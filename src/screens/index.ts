@@ -6,6 +6,7 @@ export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation
 export { default as NativeLoanSimulator } from './LoanSimulation/NativeLoanSimulator';
 export { default as LoanValidationScreen } from './LoanSimulation/LoanValidation';
 export { default as LoansListScreen } from './LoansList/LoansList';
+export { default as MerchantListScreen } from './MerchantList/MerchantList';
 export { default as LoansDetailsScreen } from './LoanDetails/LoanDetails';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Startup } from './Startup/Startup';

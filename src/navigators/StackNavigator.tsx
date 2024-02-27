@@ -8,6 +8,7 @@ import {
   LoanSimulationScreen,
   LoansListScreen,
   LoginScreen,
+  MerchantListScreen,
   NativeLoanSimulator,
   OrganizationDetailsScreen,
   RegistrationScreen,
@@ -59,6 +60,7 @@ function MainStackNavigator() {
         </>
       )}
       <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+      <Stack.Screen name={Pages.MERCHANT_LIST} component={MerchantListScreen} />
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
       <Stack.Screen
         name={Pages.LOAN_SIMULATION_SCREEN}

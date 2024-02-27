@@ -15,6 +15,7 @@ export type ApplicationStackParamList = {
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.LOANS_LIST]: undefined;
+  [Pages.MERCHANT_LIST]: undefined;
   [Pages.UNDER_CONSTRUCTION]: undefined;
   [Pages.LOAN_DETAILS]: { itemId: any };
   [Pages.VALIFY_RECAP_INFORMATION_SCREEN]: undefined;
