@@ -7,18 +7,17 @@ import {
   LoansDetailsScreen,
   LoanSimulationScreen,
   LoansListScreen,
-  LoginScreen,
   MerchantListScreen,
   NativeLoanSimulator,
-  OrganizationDetailsScreen,
+  MerchantDetailsScreen,
   RegistrationScreen,
   Scanner,
   SearchMerchant,
-  Startup,
   TipsScreen,
   UnderConstruction,
   ValifyRecapInformationScreen,
   WelcomeScreen,
+  ProfileScreen,
 } from '@/screens';
 import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
@@ -29,6 +28,7 @@ import {
   ApplicationStackParamList,
   LoanSimulatorStackParamList,
   OnboardingStackParamList,
+  UserProfileStackParamList,
 } from '@/types/navigation';
 
 function MainStackNavigator() {
@@ -46,12 +46,10 @@ function MainStackNavigator() {
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
       {!isUserAuthenticated && (
         <>
-          <Stack.Screen name={Pages.STARTUP_SCREEN} component={Startup} />
           <Stack.Screen
             name={Pages.REGISTRATION_SCREEN}
             component={RegistrationScreen}
           />
-          <Stack.Screen name={Pages.LOGIN_SCREEN} component={LoginScreen} />
           <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
           <Stack.Screen
             name={Pages.VALIFY_RECAP_INFORMATION_SCREEN}
@@ -75,8 +73,8 @@ function MainStackNavigator() {
         component={DependentDetails}
       />
       <Stack.Screen
-        name={Pages.ORGANIZATION_DETAILS_SCREEN}
-        component={OrganizationDetailsScreen}
+        name={Pages.MERCHANT_DETAILS_SCREEN}
+        component={MerchantDetailsScreen}
       />
       <Stack.Screen
         name={Pages.UNDER_CONSTRUCTION}
@@ -121,9 +119,23 @@ function SimulatorStackNavigator() {
     </Stack.Navigator>
   );
 }
+function ProfileStackNavigator() {
+  const Stack = createStackNavigator<UserProfileStackParamList>();
+
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Screen name={Pages.PROFILE_SCREEN} component={ProfileScreen} />
+    </Stack.Navigator>
+  );
+}
 
 export {
   MainStackNavigator,
   OnboardingStackNavigator,
   SimulatorStackNavigator,
+  ProfileStackNavigator,
 };

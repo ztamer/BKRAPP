@@ -5,16 +5,9 @@ import { waitFor } from '@testing-library/react-native';
 import { EducationalOffer } from '@/__mocks__/home';
 import BestDealsSection from './BestDealsSection';
 
-jest.mock('@/components/atoms', () => {
-  const ActualBaseButton = jest.requireActual('@/components/atoms');
-  return {
-    ...ActualBaseButton,
-    __esModule: true,
-    default: jest
-      .fn()
-      .mockImplementation(props => <ActualBaseButton {...props} />),
-  };
-});
+jest.mock('@/components/atoms/Icons', () => ({
+  ArrowLineIcon: () => null,
+}));
 const mockBestDeals: EducationalOffer[] = [
   {
     id: 1,

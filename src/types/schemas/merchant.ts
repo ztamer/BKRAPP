@@ -9,8 +9,9 @@ export interface MerchantCategory {
   valueEn: string;
 }
 export const MerchantCategories: MerchantCategory[] = [
-  { id: 'SCHOOL', valueAR: 'مدرسة', valueEn: 'School' },
-  { id: 'UNIVERSITY', valueAR: 'جامعة', valueEn: 'University' },
+  { id: 'SCHOOL', valueAR: 'مدرسة', valueEn: 'Schools' },
+  { id: 'UNIVERSITY', valueAR: 'جامعة', valueEn: 'Universities' },
+  { id: 'NURSERY', valueAR: 'حضانة', valueEn: 'Nurseries' },
 ];
 export interface OrganizationLevel {
   id: number;

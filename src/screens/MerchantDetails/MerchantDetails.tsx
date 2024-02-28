@@ -16,10 +16,10 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch } from 'react-redux';
 import { Workflows } from '@/enums/Workflows';
 
-function OrganizationDetailsScreen({
+function MerchantDetailsScreen({
   navigation,
   route,
-}: ApplicationScreenProps<Pages.ORGANIZATION_DETAILS_SCREEN>) {
+}: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
   const { fonts, gutters, layout, borders, common } = useTheme();
   const orgDetails = route.params?.orgDetails;
   const { t } = useTranslation(['loan']);
@@ -168,4 +168,4 @@ function OrganizationDetailsScreen({
   );
 }
 
-export default OrganizationDetailsScreen;
+export default MerchantDetailsScreen;

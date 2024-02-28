@@ -44,7 +44,7 @@ describe('AnimatedDot', () => {
     const dot = toJSON() as ReactTestRendererJSON;
     const propTransformStyle = { ...dot?.props?.style };
     const backgroundColor = propTransformStyle['1']?.backgroundColor;
-    expect(backgroundColor).toBe('#004');
+    expect(backgroundColor).toBe('#0F4B8D');
   });
 
   it('renders with correct additional style', () => {

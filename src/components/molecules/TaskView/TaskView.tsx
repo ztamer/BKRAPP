@@ -44,10 +44,7 @@ export const Task: FunctionComponent<TaskProps> = ({
       setSubmission({ data: JSON.parse(form?.formData as string) });
     }
   };
-  useEffect(() => {
-    console.log('task ----', taskForm);
-  }, [taskForm]);
-  const proessingTask = () => {
+  const processingTask = () => {
     if (pauseForm) {
       setTaskForm(pauseForm);
       setSubmission({ data: {} });
@@ -73,21 +70,19 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (defaultTask && defaultTask.form) {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       setTaskForm(JSON.parse(defaultTask.form));
-      if (defaultTask.data && typeof defaultTask.data === 'string') {
-        const taskObject = JSON.parse(defaultTask.data as string);
+      if (defaultTask.form && typeof defaultTask.form === 'string') {
+        const taskObject = JSON.parse(defaultTask.form as string);
         setSubmission({ data: taskObject } || {});
-        if (taskObject.form_name) {
+        if (taskObject.name) {
           dispatch(
-            updateOnboardingProcessStepAction(taskObject.form_name as string),
+            updateOnboardingProcessStepAction(taskObject.name as string),
           );
         }
       } else {
-        setSubmission({ data: defaultTask.data } || {});
-        if (defaultTask.data.form_name) {
+        setSubmission({ data: defaultTask.form } || {});
+        if (defaultTask.form.name) {
           dispatch(
-            updateOnboardingProcessStepAction(
-              defaultTask.data.form_name as string,
-            ),
+            updateOnboardingProcessStepAction(defaultTask.form.name as string),
           );
         }
       }
@@ -110,7 +105,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         task !== null && waitingTask(task);
         break;
       case 'PROCESSING':
-        proessingTask();
+        processingTask();
         break;
       case 'FINISHED':
         finishedTask();

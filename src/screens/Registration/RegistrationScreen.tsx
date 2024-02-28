@@ -32,6 +32,7 @@ import {
   checkMobileNumberValidity,
   generateRandomPhoneNumber,
 } from '@/helpers/utils';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 
 const RegistrationScreen = ({
   navigation,
@@ -102,11 +103,12 @@ const RegistrationScreen = ({
       </View>
     </TouchableWithoutFeedback>
   );
+  const { openLink } = useLoginScreenLogic();
   const handleAcceptTerms = () => {
     setAcceptTerms(prev => !prev);
   };
   const handleAlreadyRegistered = () => {
-    navigation.navigate(Pages.LOGIN_SCREEN);
+    void openLink();
   };
   const handlePassword = (val: string) => {
     setPassword(val);

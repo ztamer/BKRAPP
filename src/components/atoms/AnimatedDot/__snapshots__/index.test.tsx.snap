@@ -6,7 +6,7 @@ exports[`AnimatedDot renders without crashing 1`] = `
     [
       {},
       {
-        "backgroundColor": "#004",
+        "backgroundColor": "#0F4B8D",
         "opacity": undefined,
         "transform": [
           {

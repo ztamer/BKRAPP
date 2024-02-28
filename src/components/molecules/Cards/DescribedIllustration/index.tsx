@@ -19,12 +19,13 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     <TouchableOpacity
       onPress={navigateToDetails}
       style={[
-        gutters.marginHorizontal_10,
+        gutters.marginHorizontal_5,
         gutters.padding_5,
         layout.row,
-        borders.rounded_18,
-        common.backgroundTertiaryReset10,
-        { width: moderateScale(115), height: moderateScale(50) },
+        borders.rounded_16,
+        common.backgroundWhite,
+        layout.itemsCenter,
+        { width: moderateScale(130), height: moderateScale(70) },
       ]}>
       <ImageVariant
         source={
@@ -34,15 +35,15 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         style={[
           layout.z1,
           layout.flex_1,
-          layout.itemsCenter,
           { width: moderateScale(40), height: moderateScale(40) },
         ]}
       />
       <Text
+        numberOfLines={3}
         style={[
           fonts.textLeft,
           fonts.textDark,
-          fonts.size_14,
+          fonts.size_12,
           { width: moderateScale(70) },
         ]}>
         {descriptiveText}

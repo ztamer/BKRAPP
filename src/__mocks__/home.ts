@@ -12,6 +12,11 @@ export interface EducationalOffer {
   descriptionAR: string;
   category: 'A' | 'B' | 'C';
 }
+export interface Featured {
+  id: number;
+  descriptionEN: string;
+  descriptionAR: string;
+}
 
 export const BEST_DEALS: EducationalOffer[] = [
   {
@@ -52,5 +57,35 @@ export const BEST_DEALS: EducationalOffer[] = [
     descriptionAR:
       'زوروا حضانتنا خلال حدث اليوم المفتوح واحصلوا على خصم 10% على رسوم التسجيل.',
     category: 'A',
+  },
+];
+
+export const FEATURED: Featured[] = [
+  {
+    id: 1,
+    descriptionEN:
+      'Enroll now and get 15% off on tuition fees for the first semester.',
+    descriptionAR:
+      'سجل الآن واحصل على خصم 15% على رسوم الدراسة للفصل الدراسي الأول.',
+  },
+  {
+    id: 2,
+    descriptionEN:
+      'Apply for our scholarship program and get financial aid for your university studies.',
+    descriptionAR:
+      'قدّم لبرنامج المنح الدراسية لدينا واحصل على مساعدة مالية لدراستك الجامعية.',
+  },
+  {
+    id: 3,
+    descriptionEN:
+      'Register your child now and receive a free month of tuition.',
+    descriptionAR: 'سجل طفلك الآن واحصل على شهر دراسي مجاني.',
+  },
+  {
+    id: 4,
+    descriptionEN:
+      'Visit our nursery during the open house event and get 10% off on registration fees.',
+    descriptionAR:
+      'زوروا حضانتنا خلال حدث اليوم المفتوح واحصلوا على خصم 10% على رسوم التسجيل.',
   },
 ];

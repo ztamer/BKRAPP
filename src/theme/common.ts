@@ -35,6 +35,9 @@ const common = () => {
       backgroundWhite: {
         backgroundColor: 'white',
       },
+      backgroundPrimary: {
+        backgroundColor: '#F8F8F8',
+      },
       backgroundBlue: {
         backgroundColor: '#00468C',
       },

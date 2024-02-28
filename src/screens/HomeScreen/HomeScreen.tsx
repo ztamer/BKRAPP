@@ -1,85 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   ListRenderItem,
   Text,
   TouchableOpacity,
   FlatList,
   View,
-  RefreshControl,
-  TransformsStyle,
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { moderateScale } from '@/helpers/dim';
-import { BestDealsSection, LoanCard } from '@/components/organism';
+import {
+  BestDealsSection,
+  FeaturedSection,
+  LoanCard,
+  MerchantGroupsSection,
+} from '@/components/organism';
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import {
-  selectMerchantIsLastPage,
-  selectMerchantList,
-  selectMerchantPage,
-} from '@/store/localStore/merchantStore/selectors';
-import {
-  MerchantCategories,
-  MerchantCategory,
-  UniversityDataItem,
-} from '@/types/schemas/merchant';
-import i18next from 'i18next/index';
-import { Languages } from '@/enums/Languages';
-import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { BaseText } from '@/components/atoms';
-import { ArrowPointIcon } from '@/components/atoms/Icons';
-import BusinessProcessWrapper from '../../components/template/BusinessProcessWrapper/BusinessProcessWrapper';
-import BaseButton from '../../components/atoms/BaseButton/BaseButton';
-import DescribedIllustration from '../../components/molecules/Cards/DescribedIllustration';
+import { BaseButton, BaseText } from '@/components/atoms';
+import { ArrowLineIcon } from '@/components/atoms/Icons';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { FEATURED } from '@/__mocks__/home';
+import { BusinessProcessWrapper } from '@/components/template';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { fonts, layout, gutters, borders } = useTheme();
-  const [universities, setUniversities] = useState<
-    UniversityDataItem[] | null
-  >();
-  const [selectedCategory, setSelectedCategory] = useState<string>('SCHOOL');
   const { t } = useTranslation(['common', 'loan', 'login']);
-  const [refreshing, setRefreshing] = useState(false);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const universitiesList = useSelector(selectMerchantList);
-  const currentMerchantPage = useSelector(selectMerchantPage);
-  const isLastPage = useSelector(selectMerchantIsLastPage);
   const loans = Loans.body.result.filter(item => item.status === 'IN_PROGRESS');
-  const dispatch = useDispatch();
-  const handleQuery = () => {
-    void fetchUniversities(dispatch, {
-      page: 0,
-      size: 10,
-    });
-  };
-  useEffect(() => {
-    if (!universitiesList) {
-      handleQuery();
-    } else {
-      setUniversities(universitiesList);
-    }
-  }, [universitiesList]);
-  const handleEndReached = () => {
-    if (universitiesList && universities && !isLastPage) {
-      void fetchUniversities(dispatch, {
-        page: currentMerchantPage + 1,
-        size: 10,
-      });
-    }
-  };
-  const handleRefresh = () => {
-    setRefreshing(true);
-    handleQuery();
-    setRefreshing(false);
-  };
   const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
     <LoanCard
       key={item.loanId}
@@ -89,42 +44,16 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       }
     />
   );
-  const handleOnSearch = () => {
-    navigation.navigate(Pages.SEARCH_SCREEN);
+  const { openLink } = useLoginScreenLogic();
+  const handleLoginPress = () => {
+    void openLink();
   };
-  const renderCategoryItem: ListRenderItem<MerchantCategory> = ({ item }) => (
-    <TouchableOpacity
-      style={gutters.margin_12}
-      key={item.id}
-      onPress={() => setSelectedCategory(item.id)}>
-      <Text
-        style={[
-          fonts.bold,
-          fonts.size_16,
-          fonts.textDisabled,
-          selectedCategory === item.id && [
-            fonts.textUnderLine,
-            fonts.textSecondary,
-          ],
-        ]}>
-        {i18next.language === Languages.AR ? item.valueAR : item.valueEn}
-      </Text>
-    </TouchableOpacity>
-  );
-  const renderFeaturedItem: ListRenderItem<MerchantCategory> = ({ item }) => (
-    <DescribedIllustration
-      key={item.id}
-      navigateToDetails={() => setSelectedCategory(item.id)}
-      descriptiveText={
-        i18next.language === Languages.AR ? item.valueAR : item.valueEn
-      }
-    />
-  );
+  const handleMerchantSelected = (id: string) => {
+    navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: id });
+  };
   return (
-    <BusinessProcessWrapper
-      showBackButton={false}
-      onSearchPress={handleOnSearch}>
-      {!isUserAuthenticated && (
+    <BusinessProcessWrapper>
+      {!isUserAuthenticated ? (
         <>
           <Text style={[fonts.textDark, gutters.margin_14]}>
             <Text style={[fonts.size_16, fonts.textLeft, fonts.bold]}>
@@ -148,21 +77,17 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               ]}>
               {t('already_registered')}
             </Text>
-
             <BaseButton
-              onPress={() => {
-                navigation.navigate(Pages.STARTUP_SCREEN);
-              }}
+              onPress={() => handleLoginPress()}
               label={t('login:LoginScreen.Login_btn')}
               style={[borders.rounded_18]}
+              light
               width={moderateScale(175)}
               height={moderateScale(45)}
             />
           </View>
         </>
-      )}
-      <BestDealsSection onPress={() => console.log('press')} />
-      {isUserAuthenticated && loans && loans.length && (
+      ) : (
         <>
           <View
             style={[
@@ -188,79 +113,39 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               horizontal
               keyExtractor={item => `loan-pending-${item.loanId}`}
               showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
             />
           </View>
         </>
       )}
-      <BaseText
-        variant={TextVariant.L}
-        weight={TextWeight.ExtraBold}
-        textAlign={'center'}>
-        {t('Featured')}
-      </BaseText>
-      <FlatList
-        data={MerchantCategories}
-        renderItem={renderFeaturedItem}
-        horizontal
-        keyExtractor={item => `featured-${item.id}`}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => handleRefresh()}
-            colors={['#0034AF']}
-            tintColor={'#0034AF'}
-          />
-        }
-        showsVerticalScrollIndicator={false}
-        onEndReached={handleEndReached}
+      <BestDealsSection onPress={() => console.log('press')} />
+      <FeaturedSection
+        data={FEATURED}
+        onPress={id => {
+          console.log('selected featured --', id);
+        }}
       />
-      <BaseText
-        variant={TextVariant.L}
-        weight={TextWeight.ExtraBold}
-        textAlign={'center'}>
-        {t('ExplorePerCategory')}
-      </BaseText>
-      <FlatList
-        data={MerchantCategories}
-        renderItem={renderCategoryItem}
-        horizontal
-        keyExtractor={item => `category-${item.id}`}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => handleRefresh()}
-            colors={['#0034AF']}
-            tintColor={'#0034AF'}
-          />
-        }
-        showsVerticalScrollIndicator={false}
-        onEndReached={handleEndReached}
-      />
-      <BaseText
-        variant={TextVariant.L}
-        weight={TextWeight.ExtraBold}
-        textAlign={'center'}>
-        {t('DidntSettle')}
-      </BaseText>
-      <View>
-        <Text style={[fonts.textDark, fonts.size_16]}>
+      <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
+      <View style={[gutters.marginVertical_10, gutters.rowGap_10]}>
+        <BaseText
+          variant={TextVariant.H2}
+          weight={TextWeight.Bold}
+          textAlign={'left'}>
+          {t('DidntSettle')}
+        </BaseText>
+        <Text style={fonts.textPrimary}>
           Use our calculator and explore how flexible our payment plans are!
         </Text>
         <TouchableOpacity
-          style={layout.row}
+          style={[layout.row, gutters.columnGap_10]}
           onPress={() => {
             console.log(Pages.NATIVE_LOAN_SIMULATION_SCREEN);
           }}>
-          <Text
-            style={[
-              fonts.textDark,
-              fonts.size_16,
-              fonts.textUnderLine,
-              gutters.marginTop_5,
-            ]}>
+          <Text style={[fonts.textPrimary, fonts.textUnderLine]}>
             Use loan calculator
           </Text>
-          <ArrowPointIcon style={layout.rotate90Inverse as TransformsStyle} />
+
+          <ArrowLineIcon />
         </TouchableOpacity>
       </View>
     </BusinessProcessWrapper>

@@ -13,7 +13,7 @@ function SafeScreen({ title, children }: PropsType) {
   const { layout, common, gutters } = useTheme();
 
   return (
-    <SafeAreaView style={[layout.flex_1, common.backgroundWhite]}>
+    <SafeAreaView style={[layout.flex_1, common.backgroundPrimary]}>
       {title && (
         <View style={gutters.marginVertical_20}>
           <BaseText

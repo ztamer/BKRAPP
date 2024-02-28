@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  FlatList,
-  ListRenderItem,
-  RefreshControl,
-  Text,
-  View,
-} from 'react-native';
-import { useTheme } from '@/theme';
-import { BusinessProcessWrapper } from '@/components/template';
+import { FlatList, ListRenderItem, RefreshControl } from 'react-native';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
@@ -20,14 +12,15 @@ import {
 } from '@/store/localStore/merchantStore/selectors';
 import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 import { OrganizationCard } from '@/components/organism';
+import SafeScreen from '../../components/template/SafeScreen/SafeScreen';
 
 const MerchantList = ({
   navigation,
+  route,
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
-  const { fonts, layout, gutters } = useTheme();
-  const { t } = useTranslation(['loan', 'common']);
+  const { t } = useTranslation(['common']);
   const [refreshing, setRefreshing] = useState(false);
-
+  const merchantCategory: string = route.params?.merchantCategory;
   const [universities, setUniversities] = useState<
     UniversityDataItem[] | null
   >();
@@ -57,7 +50,7 @@ const MerchantList = ({
     }
   };
   const handleApplyLoanBtn = (item: UniversityDataItem) => {
-    navigation.navigate(Pages.ORGANIZATION_DETAILS_SCREEN, {
+    navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
       orgDetails: item,
     });
   };
@@ -74,36 +67,25 @@ const MerchantList = ({
     setRefreshing(false);
   };
   return (
-    <BusinessProcessWrapper>
-      <View style={[layout.colVCenter, layout.fullWidth]}>
-        <Text
-          style={[
-            fonts.size_32,
-            fonts.bold,
-            fonts.dark,
-            gutters.marginBottom_24,
-          ]}>
-          {t('Loan_List_Title')}
-        </Text>
-        {universities && (
-          <FlatList
-            data={universities}
-            renderItem={renderItem}
-            keyExtractor={item => `merchant-${item.id}`}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={() => handleRefresh()}
-                colors={['#0034AF']}
-                tintColor={'#0034AF'}
-              />
-            }
-            showsVerticalScrollIndicator={false}
-            onEndReached={handleEndReached}
-          />
-        )}
-      </View>
-    </BusinessProcessWrapper>
+    <SafeScreen title={merchantCategory ?? t('MerchantList')}>
+      {universities && (
+        <FlatList
+          data={universities}
+          renderItem={renderItem}
+          keyExtractor={item => `merchant-${item.id}`}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => handleRefresh()}
+              colors={['#0034AF']}
+              tintColor={'#0034AF'}
+            />
+          }
+          showsVerticalScrollIndicator={false}
+          onEndReached={handleEndReached}
+        />
+      )}
+    </SafeScreen>
   );
 };
 export default MerchantList;

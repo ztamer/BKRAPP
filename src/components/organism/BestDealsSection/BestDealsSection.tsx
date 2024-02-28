@@ -1,9 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import {
+  StyleProp,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers, isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
-import { BaseButton } from '@/components/atoms';
 import Carousel, {
   ICarouselInstance,
   TCarouselProps,
@@ -15,9 +20,10 @@ import { TestIDs } from '@/enums/TestIDs';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
+import { ArrowLineIcon } from '@/components/atoms/Icons';
 
-const CARD_WIDTH = moderateScale(335);
-const CARD_HEIGHT = moderateScale(190);
+const CARD_WIDTH = moderateScale(315);
+const CARD_HEIGHT = moderateScale(150);
 type CheckNowProps = {
   onPress: () => void;
   data?: EducationalOffer[];
@@ -50,37 +56,39 @@ const BestDealsSection = ({
         key={`best-deals-pagination-event-${item}`}
         style={[
           layout.itemsCenter,
-          { width: moderateScale(CARD_WIDTH - 20), height: CARD_HEIGHT },
+          { width: moderateScale(CARD_WIDTH), height: CARD_HEIGHT },
         ]}>
         {dealsList && dealsList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
             style={[
-              common.backgroundTertiaryReset10,
+              common.backgroundWhite,
               gutters.padding_16,
               layout.absolute,
-              borders.rounded_20,
+              gutters.rowGap_14,
+              borders.rounded_16,
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
-            <Text style={[fonts.bold, fonts.size_24, fonts.textDark]}>
+            <Text style={[fonts.bold, fonts.size_18, fonts.textDark]}>
               {i18next.language === Languages.AR
                 ? dealsList[item].titleAR
                 : dealsList[item].titleEN}
             </Text>
-            <Text style={fonts.textDark}>
+            <Text style={[fonts.textDark, fonts.size_14]}>
               {i18next.language === Languages.AR
                 ? dealsList[item].descriptionAR
                 : dealsList[item].descriptionEN}
             </Text>
             {exploreMoreBtn && (
-              <BaseButton
-                label={t('common:SeeMore')}
+              <TouchableOpacity
                 onPress={onPress}
-                style={gutters.marginTop_14}
-                labelStyle={fonts.size_14}
-                width={moderateScale(85)}
-                height={moderateScale(35)}
-              />
+                style={[layout.row, gutters.columnGap_10]}>
+                <Text
+                  style={[fonts.textDark, fonts.size_14, fonts.textUnderLine]}>
+                  {t('common:SeeMore')}
+                </Text>
+                <ArrowLineIcon />
+              </TouchableOpacity>
             )}
           </View>
         )}
@@ -111,14 +119,13 @@ const BestDealsSection = ({
         }}
       />
       {!!progressValue && (
-        <View style={[layout.row, layout.itemsCenter]}>
+        <View style={[layout.row, layout.center]}>
           {arrayOfNumbers(dealsList?.length ?? 0).map(value => (
             <AnimatedDot
               key={`deals-pagination-dot-${value}`}
               index={value}
               style={{
                 ...common.dotStyle,
-                ...common.backgroundWhite,
               }}
               progress={progressValue}
               scaleDots

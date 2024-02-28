@@ -1,49 +1,38 @@
 import { useEffect } from 'react';
-import { ApplicationScreenProps } from '@/types/navigation';
-import { Modals, Pages } from '@/enums/Pages';
+import { useSelector, useDispatch } from 'react-redux';
+import { BackHandler, Platform } from 'react-native';
 import { LoaderModule } from '@/store/localStore';
-import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
-import { BackHandler, Platform } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-const LoginScreen = ({
-  navigation,
-}: ApplicationScreenProps<Pages.LOGIN_SCREEN>) => {
+export function useLoginScreenLogic() {
   const dispatch = useDispatch();
+  const navigation = useNavigation();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
   const keycloakStart = useSelector(
     AuthModule.selectors.getKeycloakProcessSelector,
   );
-
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  useEffect(() => {
-    if (!currentUser) {
-      dispatch(AuthModule.actions.startKeycloakLogin());
-    }
-  }, [currentUser, dispatch]);
 
   useEffect(() => {
     dispatch(LoaderModule.actions.hideLoaderAction());
-    if (isUserAuthenticated) {
-      navigation.navigate(Modals.OTP_MODAL);
-      dispatch(LoaderModule.actions.hideLoaderAction());
-    } else {
+    if (!isUserAuthenticated && !currentUser) {
       dispatch(AuthModule.actions.startKeycloakLogin());
     }
-  }, [isUserAuthenticated]);
+  }, [isUserAuthenticated, currentUser, navigation, dispatch]);
+
   const handleBackButtonPress = () => {
-    navigation.navigate(Pages.HOME_SCREEN);
+    navigation.goBack();
     return true;
   };
-  useEffect(() => {
-    // Function to handle back button press
 
+  useEffect(() => {
     if (Platform.OS === 'android') {
       BackHandler.addEventListener('hardwareBackPress', handleBackButtonPress);
     }
@@ -57,21 +46,15 @@ const LoginScreen = ({
       }
     };
   }, [navigation]);
+
   const openLink = async () => {
     try {
       const url = keycloakStart.redirectUrl as string;
       return await WebBrowser.openAuthSessionAsync(url);
     } catch (error: any) {
-      console.error(error.message);
+      console.error('LOGIN ERROR --', error.message);
       return undefined;
     }
   };
-
-  useEffect(() => {
-    if (keycloakStart.redirectUrl) {
-      void openLink();
-    }
-  }, [keycloakStart]);
-  return null;
-};
-export default LoginScreen;
+  return { openLink };
+}

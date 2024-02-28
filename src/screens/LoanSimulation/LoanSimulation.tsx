@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BusinessProcessWrapper, TaskScreen } from '@/components/template';
+import { SafeScreen, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,6 +9,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { AcademicLevel } from '@/types/schemas/merchant';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useFormTitleAndSubtitle } from '@/hooks/useFormTitleAndSubtitle';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -22,12 +23,7 @@ const LoanSimulationScreen = ({
   const { title, subtitle } = useFormTitleAndSubtitle();
   const dispatch = useDispatch();
   useEffect(() => {
-    console.log('task =====', task);
-    if (
-      task &&
-      task.data &&
-      task.data.form_name === OnboardingForms.VALIFY_FORM
-    ) {
+    if (task && task.data && task.data.name === OnboardingForms.VALIFY_FORM) {
       navigation.navigate(Pages.SCANNER_SCREEN);
     }
   }, [task]);
@@ -46,13 +42,14 @@ const LoanSimulationScreen = ({
     subLevelTitle: 'KG3',
     fees: '300.000',
   };
+  const { openLink } = useLoginScreenLogic();
   const loanRequestMapper = () => {
     return { ...levelDetails, requested_amount: levelDetails.fees };
   };
   return (
-    <BusinessProcessWrapper showLanguageButton={false}>
+    <SafeScreen>
       <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
-        {task && task?.data?.form_name !== OnboardingForms.VALIFY_FORM && (
+        {task && task?.data?.name !== OnboardingForms.VALIFY_FORM && (
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
@@ -68,7 +65,7 @@ const LoanSimulationScreen = ({
               fonts.textSecondary,
             ]}
             onProcessEnd={() => {
-              navigation.navigate(Pages.LOGIN_SCREEN);
+              void openLink();
             }}
             onCustomEvent={startOnboardingProcess}
             additionalData={loanRequestMapper}
@@ -78,7 +75,7 @@ const LoanSimulationScreen = ({
           />
         )}
       </View>
-    </BusinessProcessWrapper>
+    </SafeScreen>
   );
 };
 export default LoanSimulationScreen;

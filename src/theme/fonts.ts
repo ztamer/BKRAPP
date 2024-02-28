@@ -55,6 +55,10 @@ export const staticFontStyles = {
   textDark: {
     color: '#1E1E1E',
   },
+  textPrimary: {
+    color: '#2D3648',
+    fontSize: 14,
+  },
   textSecondary: {
     color: '#0D4261',
   },

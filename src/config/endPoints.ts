@@ -576,7 +576,13 @@ export const APIS: any = {
   },
   BUSINESS_PROCESS: {
     START: {
-      FABFINANCEREQUESTV2: {
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}onboarding/start`,
+        method: 'POST',
+        useMock: false,
+        mock: Mock.BusinessProcessMock.taskWizard,
+      },
+      SECURE: {
         url: `${API_BASIC_URL.PUBLIC_API}onboarding/start`,
         method: 'POST',
         useMock: false,
@@ -627,39 +633,29 @@ export const APIS: any = {
       },
     },
     FORM: {
-      'credit-application-v2': {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/form`,
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/form`,
         useMock: false,
         method: 'GET',
       },
-      checkbook_request: {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/form`,
-        useMock: false,
-        method: 'GET',
-      },
-      process: {
-        url: `http://fabmisr-gw.local.proxym-it.tn/api/workflow/form`,
-        useMock: false,
-        method: 'GET',
-      },
-      FABFINANCEREQUESTV2: {
+      SECURE: {
         url: `${API_BASIC_URL.PUBLIC_API}workflow/form`,
         useMock: false,
         method: 'GET',
       },
     },
     CONTINUE: {
-      FABFINANCEREQUESTV2: {
+      PUBLIC: {
         url: `${API_BASIC_URL.PUBLIC_API}workflow/tasks`,
         method: 'PUT',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,
       },
-      'credit-application-v2': {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/complete`,
+      SECURE: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/tasks`,
         method: 'PUT',
         useMock: false,
-        mock: Mock.BusinessProcessMock.continueWizard,
+        mock: Mock.BusinessProcessMock.taskWizard,
       },
       bankerisefastonBoarding: {
         url: `${API_BASIC_URL.UNSECURED_API}api/on-boarding/resume`,

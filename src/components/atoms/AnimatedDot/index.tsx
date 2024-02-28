@@ -35,7 +35,7 @@ function AnimatedDot({
     return {
       opacity,
       width,
-      backgroundColor: '#004',
+      backgroundColor: '#0F4B8D',
       transform: [
         {
           scale: scaleDots ? interpolate(opacity, [1, 1], [1, 1]) : 1,

@@ -8,9 +8,13 @@ import { isRTL } from '@/helpers/utils';
 import { NotificationIcon, SearchIcon } from '@/components/atoms/Icons';
 
 interface HomeHeaderProps {
-  onSearchPress: () => void;
+  showSearchBtn: boolean;
+  onSearchPress?: () => void;
 }
-const HomeHeader: React.FC<HomeHeaderProps> = ({ onSearchPress }) => {
+const HomeHeader: React.FC<HomeHeaderProps> = ({
+  onSearchPress,
+  showSearchBtn = false,
+}) => {
   const { images, layout, gutters } = useTheme();
   const navigation = useNavigation();
   const handleBackPress = () => {
@@ -30,9 +34,11 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ onSearchPress }) => {
         style={[styles.topImage, gutters.marginHorizontal_20]}
       />
       <View style={layout.row}>
-        <TouchableOpacity onPress={onSearchPress} style={gutters.padding_20}>
-          <SearchIcon height={moderateScale(20)} width={moderateScale(20)} />
-        </TouchableOpacity>
+        {showSearchBtn && (
+          <TouchableOpacity onPress={onSearchPress} style={gutters.padding_20}>
+            <SearchIcon height={moderateScale(20)} width={moderateScale(20)} />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           onPress={handleBackPress}
           style={[gutters.padding_20]}>

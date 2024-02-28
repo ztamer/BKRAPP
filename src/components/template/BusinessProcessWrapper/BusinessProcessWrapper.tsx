@@ -9,6 +9,7 @@ interface BusinessProcessWrapperProps {
   children: ReactNode;
   showLanguageButton?: boolean;
   showLogo?: boolean;
+  showSearchBtn?: boolean;
   showBackButton?: boolean;
   onSearchPress?: () => void;
 }
@@ -16,18 +17,22 @@ function BusinessProcessWrapper({
   children,
   showLanguageButton,
   showLogo,
+  showSearchBtn = false,
   showBackButton,
   onSearchPress,
 }: BusinessProcessWrapperProps) {
-  const { layout, common } = useTheme();
+  const { layout, common, gutters } = useTheme();
   const navigation = useNavigation();
   const routeName =
     navigation.getState().routes[navigation.getState().index].name;
   return (
     <SafeAreaView
-      style={[layout.flex_1, common.backgroundWhite, common.borderNone]}>
-      {routeName === Pages.HOME_SCREEN && onSearchPress ? (
-        <HomeHeader onSearchPress={onSearchPress} />
+      style={[layout.flex_1, common.backgroundPrimary, common.borderNone]}>
+      {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (
+        <HomeHeader
+          onSearchPress={onSearchPress}
+          showSearchBtn={showSearchBtn}
+        />
       ) : (
         <BaseHeader
           showLanguageButton={showLanguageButton}
@@ -35,8 +40,8 @@ function BusinessProcessWrapper({
           showBackButton={showBackButton}
         />
       )}
-      <ScrollView style={[layout.fullHeight]}>
-        <View style={[layout.itemsCenter]}>{children}</View>
+      <ScrollView style={gutters.paddingHorizontal_14}>
+        <View>{children}</View>
       </ScrollView>
     </SafeAreaView>
   );

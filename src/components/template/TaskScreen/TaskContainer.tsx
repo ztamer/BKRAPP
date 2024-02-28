@@ -28,7 +28,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   const { layout } = useTheme();
   const dispatch = useDispatch();
 
-  const [submitListner, setSubmitListner] = useState<any>(false);
+  const [submitListener, setSubmitListener] = useState<any>(false);
 
   const details: BusinessProcessModule.types.Process = useSelector(
     BusinessProcessModule.selectors.getProcessDetailsSelector,
@@ -40,11 +40,11 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
   useEffect(() => {
-    if (submitListner) {
-      setSubmitListner(false);
-      submit(submitListner);
+    if (submitListener) {
+      setSubmitListener(false);
+      submit(submitListener);
     }
-  }, [submitListner]);
+  }, [submitListener]);
 
   useEffect(() => {
     if (task?.processInstanceId) {
@@ -91,10 +91,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       );
       dispatch(BusinessProcessModule.actions.clearGetProcessTask());
     } else if (task && task?.taskId === undefined) {
-      console.log(
-        'task && task?.taskId === undefined , ',
-        task && task?.taskId === undefined,
-      );
+      console.log('Undefined task & taskId ', task);
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
           processKey: name,
@@ -104,7 +101,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         }),
       );
     }
-    // check if we are coming from a continue process task or a already started process and is OPENED
+    // check if we are coming from a continue process task or an already started process and is OPENED
     // if (continueProcessSelector || getProcessTaskSelector)
     else {
       dispatch(
@@ -124,7 +121,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         ocrUser={ocrUser || null}
         processName={name}
         task={task}
-        submit={setSubmitListner}
+        submit={setSubmitListener}
         onCustomEvent={onCustomEvent}
         onProcessEnd={onProcessEnd}
       />

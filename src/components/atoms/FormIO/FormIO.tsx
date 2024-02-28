@@ -91,7 +91,6 @@ const FormIo: FunctionComponent<Props> = ({
         }}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
-
           const { eventType } = receivedData;
           switch (eventType) {
             case 'submit':
