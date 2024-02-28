@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { SafeScreen, TaskScreen } from '@/components/template';
+import { TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,12 +9,13 @@ import { AcademicLevel } from '@/types/schemas/merchant';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useFormTitleAndSubtitle } from '@/hooks/useFormTitleAndSubtitle';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { View } from 'react-native';
 
 const LoanSimulationScreen = ({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout } = useTheme();
+  const { fonts } = useTheme();
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
@@ -47,35 +47,33 @@ const LoanSimulationScreen = ({
     return { ...levelDetails, requested_amount: levelDetails.fees };
   };
   return (
-    <SafeScreen>
-      <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
-        {task && task?.data?.name !== OnboardingForms.VALIFY_FORM && (
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            isLoading={isTaskLoading}
-            clear={() => {
-              console.log('************clear**********************');
-            }}
-            title={title}
-            titleStyle={[
-              fonts.size_32,
-              fonts.bold,
-              fonts.textLeft,
-              fonts.textSecondary,
-            ]}
-            onProcessEnd={() => {
-              void openLink();
-            }}
-            onCustomEvent={startOnboardingProcess}
-            additionalData={loanRequestMapper}
-            ocrUser={loanRequestMapper}
-            subTitle={subtitle}
-            subTitleStyle={[fonts.dark]}
-          />
-        )}
-      </View>
-    </SafeScreen>
+    <View>
+      {task && task?.data?.name !== OnboardingForms.VALIFY_FORM && (
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          isLoading={isTaskLoading}
+          clear={() => {
+            console.log('************clear**********************');
+          }}
+          title={title}
+          titleStyle={[
+            fonts.size_32,
+            fonts.bold,
+            fonts.textLeft,
+            fonts.textSecondary,
+          ]}
+          onProcessEnd={() => {
+            void openLink();
+          }}
+          onCustomEvent={startOnboardingProcess}
+          additionalData={loanRequestMapper}
+          ocrUser={loanRequestMapper}
+          subTitle={subtitle}
+          subTitleStyle={[fonts.dark]}
+        />
+      )}
+    </View>
   );
 };
 export default LoanSimulationScreen;

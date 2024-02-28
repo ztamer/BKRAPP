@@ -5,7 +5,8 @@
   "Loan_Details": "Loan details",
   "Apply_btn": "Apply for loan",
   "OrganizationDetails": {
-    "Academic_Levels": "Academic Level"
+    "Academic_Levels": "Level",
+    "School_year": "School year"
   },
   "SimulatorScreen": {
     "Title": "Loan Calculator",

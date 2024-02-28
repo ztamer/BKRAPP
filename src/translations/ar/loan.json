@@ -5,7 +5,8 @@
   "Loan_Details": "تفاصيل القرض",
   "Apply_btn": "التقدم بطلب للحصول على قرض",
   "OrganizationDetails": {
-    "Academic_Levels": "المستوى الأكاديمي"
+    "Academic_Levels": "المستوى الأكاديمي",
+    "School_year": "العام الدراسي"
   },
   "SimulatorScreen": {
     "Title": "طلب القرض",

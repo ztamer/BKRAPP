@@ -125,6 +125,11 @@ const common = () => {
         borderColor: rgba('#0D4261', 0.2),
         minHeight: Dim.getDimension(38),
       },
+      divider: {
+        borderBottomWidth: 1,
+        borderBottomColor: '#CBD2E0',
+        width: moderateScale(330),
+      },
       bullet: {
         width: 4,
         height: 4,

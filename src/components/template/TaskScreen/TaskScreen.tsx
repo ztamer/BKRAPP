@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 
 import TaskContainer from './TaskContainer';
@@ -30,16 +30,15 @@ const TaskScreen = (props: TaskProps) => {
 
   return (
     <>
-      <BaseText
-        style={[
-          layout.halfWidth,
-          layout.selfCenter,
-          layout.center,
-          props?.titleStyle,
-        ]}
-        variant={TextVariant.XL}>
-        {props?.title}
-      </BaseText>
+      <View style={gutters.marginVertical_20}>
+        <BaseText
+          style={props?.titleStyle}
+          variant={TextVariant.XL}
+          weight={TextWeight.ExtraBold}
+          textAlign={'center'}>
+          {props?.title}
+        </BaseText>
+      </View>
       <BaseText
         style={[
           layout.halfWidth,

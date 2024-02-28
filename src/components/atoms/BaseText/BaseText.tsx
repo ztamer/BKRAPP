@@ -165,13 +165,16 @@ export function BaseText({
   return (
     <Text
       {...textProps}
-      style={{
-        color: fonts[color ?? 'dark'].color,
-        fontFamily,
-        ...textStyles,
-        ...textAlignStyle,
-        ...FontWeight,
-      }}>
+      style={[
+        {
+          color: fonts[color ?? 'dark'].color,
+          fontFamily,
+          ...textStyles,
+          ...textAlignStyle,
+          ...FontWeight,
+        },
+        style,
+      ]}>
       {children}
     </Text>
   );

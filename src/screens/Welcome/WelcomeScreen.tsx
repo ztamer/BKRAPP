@@ -9,7 +9,7 @@ import useTheme from '@/theme/hooks/useTheme';
 import { moderateScale } from '@/helpers/dim';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
-import { BusinessProcessWrapper } from '@/components/template';
+import { BaseHeader } from '@/components/molecules';
 
 type WelcomeScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -25,17 +25,9 @@ const WelcomeScreen: React.FC = () => {
   };
 
   return (
-    <BusinessProcessWrapper
-      showLogo
-      showLanguageButton={false}
-      showBackButton={false}>
-      <View
-        style={[
-          layout.flex_1,
-          layout.fullHeight,
-          layout.center,
-          gutters.marginHorizontal_10,
-        ]}>
+    <>
+      <BaseHeader showLogo showLanguageButton={false} showBackButton={false} />
+      <View style={[layout.flex_1, layout.center, gutters.marginHorizontal_10]}>
         <ImageVariant
           source={images.welcome.illustration}
           style={layout.itemsCenter}
@@ -49,15 +41,15 @@ const WelcomeScreen: React.FC = () => {
         <Text style={[fonts.gray200, gutters.paddingVertical_16]}>
           {t('welcome:description')}
         </Text>
+        <BaseButton
+          onPress={handleButtonPress}
+          label={t('common:GetStarted')}
+          style={gutters.marginVertical_80}
+          width={moderateScale(250)}
+          height={moderateScale(48)}
+        />
       </View>
-      <BaseButton
-        onPress={handleButtonPress}
-        label={t('common:GetStarted')}
-        style={gutters.marginBottom_80}
-        width={moderateScale(250)}
-        height={moderateScale(48)}
-      />
-    </BusinessProcessWrapper>
+    </>
   );
 };
 

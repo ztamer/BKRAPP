@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { BusinessProcessWrapper } from '@/components/template';
-import { moderateScale } from '@/helpers/dim';
-import { BestDealsSection } from '@/components/organism';
-import { BaseButton } from '@/components/atoms';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { DropDownSelectBox } from '@/components/molecules';
+import { SafeScreen } from '@/components/template';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
+import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
+import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
 import { toNumber } from 'lodash';
 import { CURRENCY } from '@/enums/Currencies';
 import { AcademicLevel, OrganizationLevel } from '@/types/schemas/merchant';
@@ -15,22 +14,27 @@ import { useTranslation } from 'react-i18next';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch } from 'react-redux';
 import { Workflows } from '@/enums/Workflows';
+import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
+import { LetterIcon, NetworkIcon, PhoneIcon } from '@/components/atoms/Icons';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 
 function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { fonts, gutters, layout, borders, common } = useTheme();
+  const { fonts, gutters, layout, common } = useTheme();
   const orgDetails = route.params?.orgDetails;
   const { t } = useTranslation(['loan']);
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<OrganizationLevel>();
   const [selectedSubLevel, setSelectedSubLevel] = useState<AcademicLevel>();
-  const [selectedId, setSelectedID] = useState<number>(0);
   const [categoriesList, setCategoriesList] = useState<
     OrganizationLevel[] | null
   >(null);
   const [organizationList, setOrganizationList] = useState<
+    { key: number; value: string }[] | null
+  >();
+  const [schoolYears, setSchoolYears] = useState<
     { key: number; value: string }[] | null
   >();
   const handleSelectLevel = (levelId: number) => {
@@ -39,9 +43,25 @@ function MerchantDetailsScreen({
     );
     setSelectedAcademicLevel(selectedLevel);
   };
+  const handleSelectYear = (yearId: number) => {
+    setSelectedSubLevel(
+      selectedAcademicLevel?.academicLevels.find(item => {
+        return item.id === yearId;
+      }),
+    );
+  };
   useEffect(() => {
     if (selectedAcademicLevel) {
       setSelectedSubLevel(selectedAcademicLevel?.academicLevels[0]);
+      const yearsOfSelectedLevel = selectedAcademicLevel?.academicLevels.map(
+        (item: AcademicLevel) => {
+          return {
+            key: item.id,
+            value: item.subLevelTitle,
+          };
+        },
+      );
+      setSchoolYears(yearsOfSelectedLevel);
     }
   }, [selectedAcademicLevel]);
   useEffect(() => {
@@ -61,7 +81,6 @@ function MerchantDetailsScreen({
   }, [categoriesList]);
   const dispatch = useDispatch();
   const getSimulatorForm = () => {
-    console.log('GET simulator form ! ---');
     dispatch(
       BusinessProcessModule.actions.getProcessFormAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -79,26 +98,97 @@ function MerchantDetailsScreen({
     }
   };
 
+  const renderMerchantImage: ListRenderItem<string> = ({ item }) => (
+    <ImageVariant
+      source={item as ImageSourcePropType}
+      style={[
+        common.roundBorder,
+        gutters.marginVertical_16,
+        {
+          width: moderateScale(95),
+          height: moderateScale(85),
+        },
+      ]}
+    />
+  );
+  const aboutMerchantImages: string[] = [
+    require('@/theme/assets/images/default-illustration.png'),
+    require('@/theme/assets/images/default-illustration.png'),
+    require('@/theme/assets/images/default-illustration.png'),
+    require('@/theme/assets/images/default-illustration.png'),
+    require('@/theme/assets/images/default-illustration.png'),
+  ];
   return (
-    <BusinessProcessWrapper showLanguageButton={false}>
-      <BestDealsSection
-        onPress={() => console.log('press')}
-        showDetailsSection={false}
+    <SafeScreen title={orgDetails?.name}>
+      <ImageVariant
+        source={require('@/__mocks__/images/home/BIS.png')}
+        style={[styles.image, common.roundBorder, gutters.marginTop_32]}
       />
-      <View>
-        <Text style={[fonts.bold, fonts.textSecondary, fonts.size_32]}>
-          {orgDetails?.name}
-        </Text>
+      <FlatList
+        data={aboutMerchantImages}
+        renderItem={renderMerchantImage}
+        horizontal
+        keyExtractor={(item, index) => `img-${index}`}
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+      />
+      <View
+        style={[
+          layout.row,
+          layout.rowHCenter,
+          layout.justifyAround,
+          gutters.columnGap_20,
+        ]}>
+        <LabeledIcon
+          leftIcon={
+            <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
+          }
+          rightLabel={'Call'}
+          underlineLabel
+        />
+        <BaseText>|</BaseText>
+        <LabeledIcon
+          leftIcon={
+            <NetworkIcon width={moderateScale(18)} height={moderateScale(18)} />
+          }
+          rightLabel={'Website'}
+          underlineLabel
+        />
+        <BaseText>|</BaseText>
+        <LabeledIcon
+          leftIcon={
+            <LetterIcon width={moderateScale(18)} height={moderateScale(18)} />
+          }
+          rightLabel={'Email'}
+          underlineLabel
+        />
+      </View>
+      <View
+        style={[
+          gutters.rowGap_14,
+          gutters.marginVertical_16,
+          gutters.paddingBottom_24,
+          common.divider,
+        ]}>
+        <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+          About the school
+        </BaseText>
+        <BaseText variant={TextVariant.M}>
+          Repton Cairo provides inspirational learning opportunities for your
+          children, developing, and nurturing them through every stage of their
+          education. Our pupils follow the English National Curriculum (ENC),
+          organised into 5 Key Stages.
+        </BaseText>
+      </View>
+      <View style={gutters.rowGap_14}>
+        <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+          Apply for a loan!
+        </BaseText>
         {organizationList && (
           <>
-            <Text
-              style={[
-                fonts.textSecondary,
-                fonts.size_16,
-                gutters.marginVertical_12,
-              ]}>
+            <BaseText variant={TextVariant.M}>
               {t('OrganizationDetails.Academic_Levels')}
-            </Text>
+            </BaseText>
             <DropDownSelectBox
               setSelected={(val: any) => handleSelectLevel(toNumber(val))}
               data={organizationList}
@@ -110,62 +200,60 @@ function MerchantDetailsScreen({
             />
           </>
         )}
+        {selectedAcademicLevel && schoolYears && (
+          <>
+            <BaseText variant={TextVariant.M} textAlign={'left'}>
+              {t('OrganizationDetails.School_year')}
+            </BaseText>
+            <DropDownSelectBox
+              setSelected={(val: any) => handleSelectYear(toNumber(val))}
+              data={schoolYears}
+              save={'key'}
+              placeholder={'form_fields.category'}
+              defaultOption={schoolYears[0]}
+              search={false}
+              maxWidth={moderateScale(335)}
+            />
+            {selectedSubLevel && (
+              <BaseText
+                variant={TextVariant.S}
+                style={gutters.marginVertical_16}>
+                {t('SimulatorScreen.Annual_Tuition')}
+                {selectedSubLevel.fees + CURRENCY.EGP}
+              </BaseText>
+            )}
+          </>
+        )}
       </View>
-      {selectedAcademicLevel && (
-        <View style={gutters.marginVertical_24}>
-          <View
-            style={[
-              layout.itemsCenter,
-              layout.row,
-              layout.justifyBetween,
-              { maxWidth: moderateScale(350) },
-            ]}>
-            {selectedAcademicLevel.academicLevels.map((item, index) => (
-              <TouchableOpacity
-                key={item.id}
-                style={[
-                  borders.rounded_24,
-                  gutters.marginHorizontal_5,
-                  index === selectedId
-                    ? common.backgroundBlue
-                    : common.backgroundDisabledBlue,
-                  { width: moderateScale(80), height: moderateScale(26) },
-                ]}
-                onPress={() => {
-                  setSelectedID(index);
-                  setSelectedSubLevel(item);
-                }}>
-                <Text
-                  style={[fonts.textLight, fonts.size_16, layout.selfCenter]}>
-                  {item.subLevelTitle}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {selectedSubLevel && (
-            <Text
-              style={[
-                fonts.textLeft,
-                fonts.textDark,
-                fonts.size_16,
-                gutters.marginVertical_16,
-              ]}>
-              {t('SimulatorScreen.Annual_Tuition')}
-              {selectedSubLevel.fees + CURRENCY.EGP}
-            </Text>
-          )}
-        </View>
-      )}
+      <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+      <BaseText
+        weight={TextWeight.SemiBold}
+        style={[gutters.marginVertical_16]}>
+        <BaseText weight={TextWeight.Bold}>90,000 EGP</BaseText>
+        __
+        <BaseText weight={TextWeight.Bold}>100,000 EGP</BaseText>
+      </BaseText>
       <BaseButton
         label={t('Apply_btn')}
         onPress={handleLoanSimulatorRequest}
-        style={gutters.marginVertical_20}
+        style={[
+          gutters.marginVertical_16,
+          gutters.marginBottom_40,
+          layout.center,
+        ]}
         labelStyle={fonts.size_16}
         width={moderateScale(259)}
         height={moderateScale(39)}
       />
-    </BusinessProcessWrapper>
+    </SafeScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  image: {
+    width: Dim.getDimension(85),
+    height: Dim.getDimension(81),
+  },
+});
 
 export default MerchantDetailsScreen;

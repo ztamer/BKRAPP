@@ -114,7 +114,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     }
   };
   return (
-    <View style={[layout.fullWidth, layout.fullHeight]}>
+    <View style={[layout.fullWidth, layout.fullHeight, layout.center]}>
       <TaskHeader data={details} />
       <TaskView
         setWebViewHeight={setWebViewHeight}

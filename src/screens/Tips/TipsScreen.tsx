@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { BusinessProcessWrapper } from '@/components/template';
 import { StyleSheet, Text, View } from 'react-native';
 import Carousel, {
   ICarouselInstance,
@@ -21,6 +20,7 @@ import i18next from 'i18next/index';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
+import { BaseHeader } from '@/components/molecules';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -128,17 +128,14 @@ function TipsScreen() {
     );
   };
   return (
-    <BusinessProcessWrapper
-      showLogo
-      showLanguageButton={false}
-      showBackButton={false}>
-      <>
+    <>
+      <BaseHeader showLogo showLanguageButton={false} showBackButton={false} />
+      <View style={layout.center}>
         <Carousel
           ref={carouselRef}
           loop={false}
           width={CARD_WIDTH}
           height={CARROUSEL_HEIGHT}
-          style={[layout.itemsCenter]}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
@@ -155,8 +152,7 @@ function TipsScreen() {
           }}
         />
         {!!progressValue && (
-          <View
-            style={[layout.row, gutters.marginBottom_12, layout.itemsCenter]}>
+          <View style={[layout.row, gutters.marginBottom_12]}>
             {arrayOfNumbers(TIPS_DATA?.length ?? 0).map(value => (
               <AnimatedDot
                 key={`onboarding-pagination-dot-${value}`}
@@ -168,15 +164,15 @@ function TipsScreen() {
             ))}
           </View>
         )}
-      </>
-      <BaseButton
-        label={t('Continue')}
-        onPress={handleButtonPress}
-        style={gutters.marginVertical_40}
-        width={moderateScale(250)}
-        height={moderateScale(48)}
-      />
-    </BusinessProcessWrapper>
+        <BaseButton
+          label={t('Continue')}
+          onPress={handleButtonPress}
+          style={gutters.marginVertical_40}
+          width={moderateScale(250)}
+          height={moderateScale(48)}
+        />
+      </View>
+    </>
   );
 }
 

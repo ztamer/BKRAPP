@@ -40,7 +40,12 @@ function BusinessProcessWrapper({
           showBackButton={showBackButton}
         />
       )}
-      <ScrollView style={gutters.paddingHorizontal_14}>
+      <ScrollView
+        style={[
+          layout.fullHeight,
+          gutters.paddingHorizontal_14,
+          gutters.marginBottom_40,
+        ]}>
         <View>{children}</View>
       </ScrollView>
     </SafeAreaView>

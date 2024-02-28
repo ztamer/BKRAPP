@@ -7,3 +7,4 @@ export { default as Clause } from './Cards/Clause';
 export { default as DescribedIllustration } from './Cards/DescribedIllustration';
 export { default as DropDownSelectBox } from './DropDownSelectBox';
 export { default as NavigationItem } from './NavigationItem';
+export { default as LabeledIcon } from './LabeledIcon/LabeledIcon';
