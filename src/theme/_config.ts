@@ -60,7 +60,7 @@ export const config = {
   backgrounds: colorsLight,
   borders: {
     widths: [1, 2],
-    radius: [4, 8, 16, 18, 20, 24],
+    radius: [4, 8, 10, 16, 18, 20, 24],
     colors: colorsLight,
   },
   navigationColors: {

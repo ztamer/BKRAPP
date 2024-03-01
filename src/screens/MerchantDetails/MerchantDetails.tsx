@@ -5,7 +5,13 @@ import { ApplicationScreenProps } from '@/types/navigation';
 import { SafeScreen } from '@/components/template';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
-import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  ListRenderItem,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
 import { toNumber } from 'lodash';
 import { CURRENCY } from '@/enums/Currencies';
@@ -120,131 +126,144 @@ function MerchantDetailsScreen({
   ];
   return (
     <SafeScreen title={orgDetails?.name}>
-      <ImageVariant
-        source={require('@/__mocks__/images/home/BIS.png')}
-        style={[styles.image, common.roundBorder, gutters.marginTop_32]}
-      />
-      <FlatList
-        data={aboutMerchantImages}
-        renderItem={renderMerchantImage}
-        horizontal
-        keyExtractor={(item, index) => `img-${index}`}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-      />
-      <View
-        style={[
-          layout.row,
-          layout.rowHCenter,
-          layout.justifyAround,
-          gutters.columnGap_20,
-        ]}>
-        <LabeledIcon
-          leftIcon={
-            <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
-          }
-          rightLabel={'Call'}
-          underlineLabel
-        />
-        <BaseText>|</BaseText>
-        <LabeledIcon
-          leftIcon={
-            <NetworkIcon width={moderateScale(18)} height={moderateScale(18)} />
-          }
-          rightLabel={'Website'}
-          underlineLabel
-        />
-        <BaseText>|</BaseText>
-        <LabeledIcon
-          leftIcon={
-            <LetterIcon width={moderateScale(18)} height={moderateScale(18)} />
-          }
-          rightLabel={'Email'}
-          underlineLabel
-        />
-      </View>
-      <View
-        style={[
-          gutters.rowGap_14,
-          gutters.marginVertical_16,
-          gutters.paddingBottom_24,
-          common.divider,
-        ]}>
-        <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-          About the school
-        </BaseText>
-        <BaseText variant={TextVariant.M}>
-          Repton Cairo provides inspirational learning opportunities for your
-          children, developing, and nurturing them through every stage of their
-          education. Our pupils follow the English National Curriculum (ENC),
-          organised into 5 Key Stages.
-        </BaseText>
-      </View>
-      <View style={gutters.rowGap_14}>
-        <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-          Apply for a loan!
-        </BaseText>
-        {organizationList && (
-          <>
+      <ScrollView style={[gutters.marginBottom_80]}>
+        <View style={layout.center}>
+          <ImageVariant
+            source={require('@/__mocks__/images/home/BIS.png')}
+            style={[styles.image, common.roundBorder, gutters.marginTop_32]}
+          />
+          <FlatList
+            data={aboutMerchantImages}
+            renderItem={renderMerchantImage}
+            horizontal
+            keyExtractor={(item, index) => `img-${index}`}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+          />
+          <View
+            style={[
+              layout.row,
+              layout.rowHCenter,
+              layout.justifyAround,
+              gutters.columnGap_20,
+            ]}>
+            <LabeledIcon
+              leftIcon={
+                <PhoneIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              }
+              rightLabel={'Call'}
+              underlineLabel
+            />
+            <BaseText>|</BaseText>
+            <LabeledIcon
+              leftIcon={
+                <NetworkIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              }
+              rightLabel={'Website'}
+              underlineLabel
+            />
+            <BaseText>|</BaseText>
+            <LabeledIcon
+              leftIcon={
+                <LetterIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              }
+              rightLabel={'Email'}
+              underlineLabel
+            />
+          </View>
+          <View
+            style={[
+              gutters.rowGap_14,
+              gutters.marginVertical_16,
+              gutters.paddingBottom_24,
+              common.divider,
+            ]}>
+            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+              About the school
+            </BaseText>
             <BaseText variant={TextVariant.M}>
-              {t('OrganizationDetails.Academic_Levels')}
+              Repton Cairo provides inspirational learning opportunities for
+              your children, developing, and nurturing them through every stage
+              of their education. Our pupils follow the English National
+              Curriculum (ENC), organised into 5 Key Stages.
             </BaseText>
-            <DropDownSelectBox
-              setSelected={(val: any) => handleSelectLevel(toNumber(val))}
-              data={organizationList}
-              save={'key'}
-              placeholder={'form_fields.category'}
-              defaultOption={organizationList[0]}
-              search={false}
-              maxWidth={moderateScale(335)}
-            />
-          </>
-        )}
-        {selectedAcademicLevel && schoolYears && (
-          <>
-            <BaseText variant={TextVariant.M} textAlign={'left'}>
-              {t('OrganizationDetails.School_year')}
+          </View>
+          <View style={gutters.rowGap_14}>
+            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+              Apply for a loan!
             </BaseText>
-            <DropDownSelectBox
-              setSelected={(val: any) => handleSelectYear(toNumber(val))}
-              data={schoolYears}
-              save={'key'}
-              placeholder={'form_fields.category'}
-              defaultOption={schoolYears[0]}
-              search={false}
-              maxWidth={moderateScale(335)}
-            />
-            {selectedSubLevel && (
-              <BaseText
-                variant={TextVariant.S}
-                style={gutters.marginVertical_16}>
-                {t('SimulatorScreen.Annual_Tuition')}
-                {selectedSubLevel.fees + CURRENCY.EGP}
-              </BaseText>
+            {organizationList && (
+              <>
+                <BaseText variant={TextVariant.M}>
+                  {t('OrganizationDetails.Academic_Levels')}
+                </BaseText>
+                <DropDownSelectBox
+                  setSelected={(val: any) => handleSelectLevel(toNumber(val))}
+                  data={organizationList}
+                  save={'key'}
+                  placeholder={'form_fields.category'}
+                  defaultOption={organizationList[0]}
+                  search={false}
+                  maxWidth={moderateScale(335)}
+                />
+              </>
             )}
-          </>
-        )}
-      </View>
-      <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
-      <BaseText
-        weight={TextWeight.SemiBold}
-        style={[gutters.marginVertical_16]}>
-        <BaseText weight={TextWeight.Bold}>90,000 EGP</BaseText>
-        __
-        <BaseText weight={TextWeight.Bold}>100,000 EGP</BaseText>
-      </BaseText>
-      <BaseButton
-        label={t('Apply_btn')}
-        onPress={handleLoanSimulatorRequest}
-        style={[
-          gutters.marginVertical_16,
-          gutters.marginBottom_40,
-          layout.center,
-        ]}
-        labelStyle={fonts.size_16}
-        width={moderateScale(259)}
-        height={moderateScale(39)}
-      />
+            {selectedAcademicLevel && schoolYears && (
+              <>
+                <BaseText variant={TextVariant.M} textAlign={'left'}>
+                  {t('OrganizationDetails.School_year')}
+                </BaseText>
+                <DropDownSelectBox
+                  setSelected={(val: any) => handleSelectYear(toNumber(val))}
+                  data={schoolYears}
+                  save={'key'}
+                  placeholder={'form_fields.category'}
+                  defaultOption={schoolYears[0]}
+                  search={false}
+                  maxWidth={moderateScale(335)}
+                />
+                {selectedSubLevel && (
+                  <BaseText
+                    variant={TextVariant.S}
+                    style={gutters.marginVertical_16}>
+                    {t('SimulatorScreen.Annual_Tuition')}
+                    {selectedSubLevel.fees + CURRENCY.EGP}
+                  </BaseText>
+                )}
+              </>
+            )}
+          </View>
+          <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+          <BaseText
+            weight={TextWeight.SemiBold}
+            style={[gutters.marginVertical_16]}>
+            <BaseText weight={TextWeight.Bold}>90,000 EGP</BaseText>
+            __
+            <BaseText weight={TextWeight.Bold}>100,000 EGP</BaseText>
+          </BaseText>
+          <BaseButton
+            label={t('Apply_btn')}
+            onPress={handleLoanSimulatorRequest}
+            style={[
+              gutters.marginVertical_16,
+              gutters.marginBottom_40,
+              layout.center,
+            ]}
+            labelStyle={fonts.size_16}
+            width={moderateScale(259)}
+            height={moderateScale(39)}
+          />
+        </View>
+      </ScrollView>
     </SafeScreen>
   );
 }

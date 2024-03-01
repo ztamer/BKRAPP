@@ -1,4 +1,4 @@
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
 
 import type { PropsWithChildren } from 'react';
@@ -8,8 +8,9 @@ import React from 'react';
 
 export type PropsType = {
   title?: string;
+  centerChildren?: boolean;
 } & PropsWithChildren;
-function SafeScreen({ title, children }: PropsType) {
+function SafeScreen({ title, centerChildren = false, children }: PropsType) {
   const { layout, common, gutters } = useTheme();
 
   return (
@@ -24,11 +25,14 @@ function SafeScreen({ title, children }: PropsType) {
           </BaseText>
         </View>
       )}
-
-      <ScrollView
-        style={[gutters.paddingHorizontal_24, gutters.marginBottom_40]}>
-        <View style={layout.center}>{children}</View>
-      </ScrollView>
+      <View
+        style={[
+          gutters.marginHorizontal_12,
+          gutters.marginBottom_40,
+          centerChildren && layout.center,
+        ]}>
+        {children}
+      </View>
     </SafeAreaView>
   );
 }

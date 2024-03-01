@@ -8,7 +8,6 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { AcademicLevel } from '@/types/schemas/merchant';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useFormTitleAndSubtitle } from '@/hooks/useFormTitleAndSubtitle';
-import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { View } from 'react-native';
 
 const LoanSimulationScreen = ({
@@ -23,7 +22,12 @@ const LoanSimulationScreen = ({
   const { title, subtitle } = useFormTitleAndSubtitle();
   const dispatch = useDispatch();
   useEffect(() => {
-    if (task && task.data && task.data.name === OnboardingForms.VALIFY_FORM) {
+    if (
+      task &&
+      task.data &&
+      (task.data.name === OnboardingForms.VALIFY_FORM ||
+        task.data.form_name === OnboardingForms.VALIFY_FORM)
+    ) {
       navigation.navigate(Pages.SCANNER_SCREEN);
     }
   }, [task]);
@@ -42,10 +46,10 @@ const LoanSimulationScreen = ({
     subLevelTitle: 'KG3',
     fees: '300.000',
   };
-  const { openLink } = useLoginScreenLogic();
   const loanRequestMapper = () => {
     return { ...levelDetails, requested_amount: levelDetails.fees };
   };
+  const loanRequestAdditionalData = loanRequestMapper();
   return (
     <View>
       {task && task?.data?.name !== OnboardingForms.VALIFY_FORM && (
@@ -63,12 +67,9 @@ const LoanSimulationScreen = ({
             fonts.textLeft,
             fonts.textSecondary,
           ]}
-          onProcessEnd={() => {
-            void openLink();
-          }}
           onCustomEvent={startOnboardingProcess}
-          additionalData={loanRequestMapper}
-          ocrUser={loanRequestMapper}
+          additionalData={loanRequestAdditionalData}
+          ocrUser={loanRequestAdditionalData}
           subTitle={subtitle}
           subTitleStyle={[fonts.dark]}
         />

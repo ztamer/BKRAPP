@@ -30,7 +30,7 @@ const TaskScreen = (props: TaskProps) => {
 
   return (
     <>
-      <View style={gutters.marginVertical_20}>
+      <View style={[gutters.marginTop_10, layout.center]}>
         <BaseText
           style={props?.titleStyle}
           variant={TextVariant.XL}
@@ -41,21 +41,14 @@ const TaskScreen = (props: TaskProps) => {
       </View>
       <BaseText
         style={[
-          layout.halfWidth,
-          layout.selfCenter,
           layout.center,
+          gutters.marginHorizontal_24,
           props?.subTitleStyle,
         ]}
         variant={TextVariant.S}>
         {props?.subTitle}
       </BaseText>
-      <View
-        style={[
-          borders.rounded_24,
-          gutters.paddingVertical_5,
-          layout.fullWidth,
-          layout.fullHeight,
-        ]}>
+      <View style={[borders.rounded_24, gutters.marginBottom_80]}>
         {props?.isLoading ? (
           <View style={[layout.flex_1, layout.justifyCenter]}>
             <ActivityIndicator size={'large'} />

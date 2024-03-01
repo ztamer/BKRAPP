@@ -8,6 +8,9 @@ const common = () => {
       roundBorder: {
         borderRadius: moderateScale(8),
       },
+      bgGray: {
+        backgroundColor: '#2D36480D',
+      },
       roundTopBorder: {
         borderTopLeftRadius: 8,
         borderTopRightRadius: 8,

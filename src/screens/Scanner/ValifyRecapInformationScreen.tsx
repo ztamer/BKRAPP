@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BusinessProcessWrapper, TaskScreen } from '@/components/template';
+import { TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
@@ -16,7 +16,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 
 const ValifyRecapInformationScreen =
   ({}: ApplicationScreenProps<Pages.VALIFY_RECAP_INFORMATION_SCREEN>) => {
-    const { fonts, layout } = useTheme();
+    const { fonts, gutters } = useTheme();
     const [userData, setUserData] = useState<any>(null);
     const OCRData = useSelector(getValifyUserObjectSelector);
     const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -69,34 +69,32 @@ const ValifyRecapInformationScreen =
     };
     const { openLink } = useLoginScreenLogic();
     return (
-      <BusinessProcessWrapper showLanguageButton={false}>
-        <View style={[layout.colVCenter, layout.fullWidth, layout.fullHeight]}>
-          {task && (
-            <TaskScreen
-              taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-              task={task}
-              isLoading={isTaskLoading}
-              clear={() => {
-                console.log('************clear**********************');
-              }}
-              title={title}
-              titleStyle={[
-                fonts.size_32,
-                fonts.bold,
-                fonts.textLeft,
-                fonts.textSecondary,
-              ]}
-              onProcessEnd={() => {
-                void openLink();
-              }}
-              additionalData={userData}
-              ocrUser={userData}
-              subTitle={subtitle}
-              subTitleStyle={[fonts.dark]}
-            />
-          )}
-        </View>
-      </BusinessProcessWrapper>
+      <View style={gutters.marginBottom_80}>
+        {task && (
+          <TaskScreen
+            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+            task={task}
+            isLoading={isTaskLoading}
+            clear={() => {
+              console.log('************clear**********************');
+            }}
+            title={title}
+            titleStyle={[
+              fonts.size_32,
+              fonts.bold,
+              fonts.textLeft,
+              fonts.textSecondary,
+            ]}
+            onProcessEnd={() => {
+              void openLink();
+            }}
+            additionalData={userData}
+            ocrUser={userData}
+            subTitle={subtitle}
+            subTitleStyle={[fonts.dark]}
+          />
+        )}
+      </View>
     );
   };
 export default ValifyRecapInformationScreen;

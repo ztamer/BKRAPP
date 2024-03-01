@@ -64,6 +64,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           BusinessProcessModule.actions.continueProcessAction({
             processKey: name,
             request: { additionalData: { ...data, ...additionalData } },
+            queryParams: { processKey: name, taskId: task && task?.taskId },
             id: task && task?.taskId,
           }),
         );
@@ -72,6 +73,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           BusinessProcessModule.actions.continueProcessAction({
             processKey: name,
             request: { additionalData: data },
+            queryParams: { processKey: name, taskId: task && task?.taskId },
             id: task && task?.taskId,
           }),
         );
@@ -91,7 +93,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       );
       dispatch(BusinessProcessModule.actions.clearGetProcessTask());
     } else if (task && task?.taskId === undefined) {
-      console.log('Undefined task & taskId ', task);
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
           processKey: name,
@@ -108,6 +109,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         BusinessProcessModule.actions.continueProcessAction({
           processKey: name,
           request: { additionalData: data, ...additionalData },
+          queryParams: { processKey: name, taskId: task && task?.taskId },
           id: task && task?.taskId,
         }),
       );
