@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
-import {
-  FlatList,
-  ListRenderItem,
-  RefreshControl,
-  Text,
-  View,
-} from 'react-native';
+import { FlatList, ListRenderItem, RefreshControl, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BusinessProcessWrapper } from '@/components/template';
+import { SafeScreen } from '@/components/template';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
@@ -17,9 +11,10 @@ import ListItem from '@/components/organism/ListItem';
 import { getDefaultDateWithTime } from '@/helpers/date-utils';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@/types/schemas/loan';
+import { NoDataFound } from '@/components/molecules';
 
 const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
-  const { fonts, layout, gutters, colors } = useTheme();
+  const { layout, gutters, colors } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
   const [refreshing, setRefreshing] = useState(false);
   const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
@@ -44,17 +39,8 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     // get next page of the list
   };
   return (
-    <BusinessProcessWrapper>
+    <SafeScreen title={t('Loan_List_Title')}>
       <View style={[layout.colVCenter, layout.fullWidth]}>
-        <Text
-          style={[
-            fonts.size_32,
-            fonts.bold,
-            fonts.dark,
-            gutters.marginBottom_24,
-          ]}>
-          {t('Loan_List_Title')}
-        </Text>
         <View
           style={[
             layout.row,
@@ -75,13 +61,14 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             }
             showsVerticalScrollIndicator={false}
             onEndReached={handleEndReached}
-            // ListEmptyComponent={() => (
-            //   <NoDataFound message={t('NO_DATA_FOUND', { ns: 'common' })} />
-            // )}
+            /* eslint-disable-next-line react/no-unstable-nested-components */
+            ListEmptyComponent={() => (
+              <NoDataFound message={t('common:NO_DATA_FOUND')} />
+            )}
           />
         </View>
       </View>
-    </BusinessProcessWrapper>
+    </SafeScreen>
   );
 };
 export default LoansList;

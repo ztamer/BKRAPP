@@ -29,6 +29,7 @@ export type OnboardingStackParamList = {
 };
 export type UserProfileStackParamList = {
   [Pages.PROFILE_SCREEN]: undefined;
+  [Pages.TERMS_CONDITIONS_SCREEN]: undefined;
 };
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;

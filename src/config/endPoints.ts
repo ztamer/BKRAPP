@@ -146,6 +146,12 @@ export const APIS: any = {
         useMock: false,
         mock: Mock.LegalNoticeMock.LegalNotice,
       },
+      TERMS_CONDITIONS: {
+        url: `${API_BASIC_URL.PUBLIC_API}termsAndConditions/all`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.LegalNoticeMock.LegalNotice,
+      },
     },
 
     SIMULATOR: {

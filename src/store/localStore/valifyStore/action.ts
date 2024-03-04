@@ -1,6 +1,9 @@
 import { APIS } from '@/config/endPoints';
 import { OcrDocumentTypes } from '@/config/valifyConfig';
 import {
+  GET_TERMS_CONDITIONS,
+  GET_TERMS_CONDITIONS_ERROR,
+  GET_TERMS_CONDITIONS_SUCCESS,
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
@@ -39,6 +42,20 @@ export const errorGetValifyTokenAction = (error: any) => ({
   type: GET_TOKEN_ERROR,
   payload: error,
 });
+export const getTermsAndConditionsAction = (req?: any) => ({
+  type: GET_TERMS_CONDITIONS,
+  payload: req,
+});
+
+export const successGetTermsAndConditionsAction = (response: any) => ({
+  type: GET_TERMS_CONDITIONS_SUCCESS,
+  payload: response,
+});
+
+export const errorGetTermsAndConditionsAction = (error: any) => ({
+  type: GET_TERMS_CONDITIONS_ERROR,
+  payload: error,
+});
 export const getScanDataAction = (req?: any) => ({
   type: SCAN,
   payload: req,
@@ -54,6 +71,26 @@ export const errorGetScanDataAction = (error: any) => ({
   payload: error,
 });
 
+export const fetchTermsAndConditions = async (dispatch: any) => {
+  try {
+    dispatch(getTermsAndConditionsAction());
+    const response = await fetch(
+      APIS.PUBLIC.LEGAL_NOTICE.TERMS_CONDITIONS.url as RequestInfo,
+      {
+        method: APIS.PUBLIC.LEGAL_NOTICE.TERMS_CONDITIONS.method,
+      },
+    );
+    const respBody = await response.text();
+    console.log('fetchTermsAndConditions ----', respBody);
+    if (!response.ok) {
+      dispatch(errorGetTermsAndConditionsAction(respBody));
+      return;
+    }
+    dispatch(successGetTermsAndConditionsAction(respBody));
+  } catch (error) {
+    dispatch(errorGetTermsAndConditionsAction(error));
+  }
+};
 export const fetchOCRToken = async (dispatch: any) => {
   try {
     dispatch(getValifyTokenAction());

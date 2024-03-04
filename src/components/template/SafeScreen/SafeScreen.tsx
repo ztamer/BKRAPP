@@ -5,24 +5,44 @@ import type { PropsWithChildren } from 'react';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import React from 'react';
+import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
+import { useNavigation } from '@react-navigation/native';
 
 export type PropsType = {
   title?: string;
   centerChildren?: boolean;
+  displayBackIcon?: boolean;
+  displayFilterIcon?: boolean;
 } & PropsWithChildren;
-function SafeScreen({ title, centerChildren = false, children }: PropsType) {
+function SafeScreen({
+  title,
+  centerChildren = false,
+  displayBackIcon = false,
+  displayFilterIcon = false,
+  children,
+}: PropsType) {
   const { layout, common, gutters } = useTheme();
-
+  const navigation = useNavigation();
   return (
     <SafeAreaView style={[layout.flex_1, common.backgroundPrimary]}>
       {title && (
-        <View style={gutters.marginVertical_20}>
+        <View
+          style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
+          {displayBackIcon && (
+            <BackIcon
+              style={gutters.marginTop_5}
+              onPress={() => {
+                navigation.goBack();
+              }}
+            />
+          )}
           <BaseText
-            variant={TextVariant.XL}
-            weight={TextWeight.ExtraBold}
+            variant={TextVariant.L}
+            weight={TextWeight.Bold}
             textAlign={'center'}>
             {title}
           </BaseText>
+          {displayFilterIcon && <FilterIcon />}
         </View>
       )}
       <View

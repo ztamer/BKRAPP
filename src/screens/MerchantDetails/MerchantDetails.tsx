@@ -154,7 +154,7 @@ function MerchantDetailsScreen({
                   height={moderateScale(18)}
                 />
               }
-              rightLabel={'Call'}
+              label={'Call'}
               underlineLabel
               onPress={() => console.log('do smthing')}
             />
@@ -166,7 +166,7 @@ function MerchantDetailsScreen({
                   height={moderateScale(18)}
                 />
               }
-              rightLabel={'Website'}
+              label={'Website'}
               underlineLabel
               onPress={() => console.log('do smthing')}
             />
@@ -178,7 +178,7 @@ function MerchantDetailsScreen({
                   height={moderateScale(18)}
                 />
               }
-              rightLabel={'Email'}
+              label={'Email'}
               underlineLabel
               onPress={() => console.log('do smthing')}
             />

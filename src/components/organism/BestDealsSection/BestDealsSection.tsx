@@ -1,11 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  StyleProp,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, Text, View, ViewStyle } from 'react-native';
 import { moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers, isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
@@ -21,6 +15,7 @@ import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 import { ArrowLineIcon } from '@/components/atoms/Icons';
+import { LabeledIcon } from '@/components/molecules';
 
 const CARD_WIDTH = moderateScale(315);
 const CARD_HEIGHT = moderateScale(150);
@@ -80,15 +75,18 @@ const BestDealsSection = ({
                 : dealsList[item].descriptionEN}
             </Text>
             {exploreMoreBtn && (
-              <TouchableOpacity
+              <LabeledIcon
+                style={layout.selfStart}
+                rightIcon={
+                  <ArrowLineIcon
+                    width={moderateScale(20)}
+                    height={moderateScale(20)}
+                  />
+                }
+                underlineLabel
+                label={t('common:SeeMore')}
                 onPress={onPress}
-                style={[layout.row, gutters.columnGap_10]}>
-                <Text
-                  style={[fonts.textDark, fonts.size_14, fonts.textUnderLine]}>
-                  {t('common:SeeMore')}
-                </Text>
-                <ArrowLineIcon />
-              </TouchableOpacity>
+              />
             )}
           </View>
         )}

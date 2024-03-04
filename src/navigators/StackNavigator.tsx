@@ -18,6 +18,7 @@ import {
   ValifyRecapInformationScreen,
   WelcomeScreen,
   ProfileScreen,
+  TermsAndConditionsScreen,
 } from '@/screens';
 import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
@@ -80,6 +81,10 @@ function MainStackNavigator() {
         component={UnderConstruction}
       />
       <Stack.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
+      <Stack.Screen
+        name={Navigator.SIMULATOR}
+        component={SimulatorStackNavigator}
+      />
       <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
@@ -143,6 +148,10 @@ function ProfileStackNavigator() {
   return (
     <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
       <Stack.Screen name={Pages.PROFILE_SCREEN} component={ProfileScreen} />
+      <Stack.Screen
+        name={Pages.TERMS_CONDITIONS_SCREEN}
+        component={TermsAndConditionsScreen}
+      />
     </Stack.Navigator>
   );
 }

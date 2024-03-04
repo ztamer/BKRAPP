@@ -2,6 +2,9 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  GET_TERMS_CONDITIONS,
+  GET_TERMS_CONDITIONS_ERROR,
+  GET_TERMS_CONDITIONS_SUCCESS,
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
@@ -17,6 +20,7 @@ const initialState = {
   error: null,
   userData: null,
   currentStep: null,
+  termsAndConditions: null,
 };
 
 export const valifyReducer = produce(
@@ -35,6 +39,17 @@ export const valifyReducer = produce(
         draft.token = action.payload;
         break;
       case GET_TOKEN_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_TERMS_CONDITIONS:
+        draft.loading = true;
+        break;
+      case GET_TERMS_CONDITIONS_SUCCESS:
+        draft.loading = false;
+        draft.termsAndConditions = action.payload;
+        break;
+      case GET_TERMS_CONDITIONS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

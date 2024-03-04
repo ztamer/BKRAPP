@@ -6,6 +6,9 @@ export const getCurrentStepSelector = (state: any) => {
 export const getValifyTokenSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.token;
 };
+export const getTermsSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.termsAndConditions;
+};
 export const getValifyUserObjectSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.userData;
 };

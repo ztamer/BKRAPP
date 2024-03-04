@@ -8,4 +8,6 @@ export { default as UserIcon } from './icon-user.svg';
 export { default as UserFilledIcon } from './icon-user-selected.svg';
 export { default as ArrowLineIcon } from './arrow-line-right.svg';
 export { default as CalculatorIcon } from './calculator.svg';
+export { default as FilterIcon } from './mi_filter.svg';
+export { default as BackIcon } from './arrow-back.svg';
 export { default as CalculatorFilledIcon } from './calculator-selected.svg';

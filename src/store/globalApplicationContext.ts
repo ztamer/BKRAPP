@@ -90,7 +90,7 @@ class GlobalApplicationContext extends ApplicationContext {
   }
 
   getAppVersion() {
-    return 'OmTJCjpRmfrp';
+    return 'odBrMnxrVRlT';
   }
 
   getCurrentLanguage(): string {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
@@ -7,8 +7,10 @@ import { Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
 import { LogoutIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { CommonActions } from '@react-navigation/native';
 
 type ProfileSettingsItem = {
   id: number;
@@ -16,7 +18,9 @@ type ProfileSettingsItem = {
   nameAR: string;
 };
 
-const ProfileScreen = ({}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
+const ProfileScreen = ({
+  navigation,
+}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
   const { layout, gutters, fonts } = useTheme();
   const ProfileSettingsList: ProfileSettingsItem[] = [
     { id: 1, nameEn: 'Personal info', nameAR: 'المعلومات الشخصية' },
@@ -28,10 +32,26 @@ const ProfileScreen = ({}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
     { id: 7, nameEn: 'Terms & conditions', nameAR: 'البنود والشروط' },
   ];
   const dispatch = useDispatch();
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
+  const { openLink } = useLoginScreenLogic();
+
   const handleNavigateToItem = (id: number) => {
     console.log('navigation under construction ', id);
+    switch (id) {
+      case 7:
+        navigation.navigate(Pages.TERMS_CONDITIONS_SCREEN);
+        break;
+      default:
+        navigation.goBack();
+    }
   };
-
+  useEffect(() => {
+    if (!isUserAuthenticated) {
+      void openLink();
+    }
+  }, [isUserAuthenticated]);
   return (
     <BusinessProcessWrapper>
       <View style={[layout.colVCenter]}>
@@ -57,10 +77,16 @@ const ProfileScreen = ({}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
               height={moderateScale(18)}
             />
           }
-          rightLabel={'logout'}
+          label={'logout'}
           color={'red500'}
           onPress={() => {
             dispatch(AuthModule.actions.authLogoutRequestAction());
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [{ name: 'Home' }],
+              }),
+            );
           }}
         />
       </View>

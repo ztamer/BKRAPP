@@ -14,4 +14,5 @@ export { default as MerchantDetailsScreen } from './MerchantDetails/MerchantDeta
 export { default as WelcomeScreen } from './Welcome/WelcomeScreen';
 export { default as HomeScreen } from './HomeScreen/HomeScreen';
 export { default as ProfileScreen } from './ProfileScreen/ProfileScreen';
+export { default as TermsAndConditionsScreen } from './TermsAndConditions/TermsAndConditions';
 export { default as UnderConstruction } from './UnderConstraction/UnderConstruction';

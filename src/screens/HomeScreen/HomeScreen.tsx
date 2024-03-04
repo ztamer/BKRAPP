@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  FlatList,
-  ListRenderItem,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { FlatList, ListRenderItem, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Navigator, Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
@@ -27,9 +21,10 @@ import { BaseText } from '@/components/atoms';
 import { ArrowLineIcon } from '@/components/atoms/Icons';
 import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
+import { LabeledIcon } from '@/components/molecules';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
-  const { fonts, layout, gutters } = useTheme();
+  const { layout, gutters } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -75,27 +70,36 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
         }}
       />
       <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
-      <View style={[gutters.marginVertical_10, gutters.rowGap_10]}>
+      <View
+        style={[
+          gutters.marginVertical_10,
+          gutters.rowGap_10,
+          layout.itemsStart,
+        ]}>
         <BaseText
           variant={TextVariant.H2}
           weight={TextWeight.Bold}
           textAlign={'left'}>
           {t('DidntSettle')}
         </BaseText>
-        <Text style={fonts.textPrimary}>
+        <BaseText variant={TextVariant.M}>
           Use our calculator and explore how flexible our payment plans are!
-        </Text>
-        <TouchableOpacity
-          style={[layout.row, gutters.columnGap_10]}
+        </BaseText>
+        <LabeledIcon
+          rightIcon={
+            <ArrowLineIcon
+              width={moderateScale(20)}
+              height={moderateScale(20)}
+            />
+          }
+          underlineLabel
+          label={'Use loan calculator'}
           onPress={() => {
-            console.log(Pages.NATIVE_LOAN_SIMULATION_SCREEN);
-          }}>
-          <Text style={[fonts.textPrimary, fonts.textUnderLine]}>
-            Use loan calculator
-          </Text>
-
-          <ArrowLineIcon />
-        </TouchableOpacity>
+            navigation.navigate(Navigator.SIMULATOR, {
+              screen: Pages.NATIVE_LOAN_SIMULATION_SCREEN,
+            });
+          }}
+        />
       </View>
     </BusinessProcessWrapper>
   );

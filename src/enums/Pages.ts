@@ -13,6 +13,7 @@ export enum Pages {
   NATIVE_LOAN_SIMULATION_SCREEN = 'NativeLoanSimulator',
   PASSCODE_SCREEN = 'PassCodeScreen',
   PROFILE_SCREEN = 'ProfileScreen',
+  TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
