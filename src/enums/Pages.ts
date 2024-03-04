@@ -29,4 +29,5 @@ export enum Navigator {
   ONBOARDING = 'Onboarding',
   SIMULATOR = 'Simulator',
   PROFILE = 'Profile',
+  LOANS = 'Loans',
 }

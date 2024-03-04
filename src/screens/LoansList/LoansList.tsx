@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
@@ -18,9 +18,7 @@ import { getDefaultDateWithTime } from '@/helpers/date-utils';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@/types/schemas/loan';
 
-const LoansList = ({
-  navigation,
-}: ApplicationScreenProps<Pages.LOANS_LIST>) => {
+const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { fonts, layout, gutters, colors } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
   const [refreshing, setRefreshing] = useState(false);

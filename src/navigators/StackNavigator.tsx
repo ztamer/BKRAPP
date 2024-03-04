@@ -1,6 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { Modals, Pages } from '@/enums/Pages';
+import { Modals, Navigator, Pages } from '@/enums/Pages';
 import {
   DependentDetails,
   HomeScreen,
@@ -28,6 +28,7 @@ import {
   ApplicationStackParamList,
   LoanSimulatorStackParamList,
   OnboardingStackParamList,
+  UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
 
@@ -57,9 +58,7 @@ function MainStackNavigator() {
           />
         </>
       )}
-      <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
       <Stack.Screen name={Pages.MERCHANT_LIST} component={MerchantListScreen} />
-      <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
       <Stack.Screen
         name={Pages.LOAN_SIMULATION_SCREEN}
         component={LoanSimulationScreen}
@@ -80,6 +79,7 @@ function MainStackNavigator() {
         name={Pages.UNDER_CONSTRUCTION}
         component={UnderConstruction}
       />
+      <Stack.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
       <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
@@ -89,6 +89,20 @@ function MainStackNavigator() {
   );
 }
 
+function LoanStackNavigator() {
+  const Stack = createStackNavigator<UserLoansStackParamList>();
+
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+      <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
+    </Stack.Navigator>
+  );
+}
 function OnboardingStackNavigator() {
   const Stack = createStackNavigator<OnboardingStackParamList>();
 
@@ -138,4 +152,5 @@ export {
   OnboardingStackNavigator,
   SimulatorStackNavigator,
   ProfileStackNavigator,
+  LoanStackNavigator,
 };

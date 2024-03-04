@@ -7,16 +7,15 @@ export type ApplicationStackParamList = {
   [Navigator.ONBOARDING]: NavigatorScreenParams<OnboardingStackParamList>;
   [Navigator.SIMULATOR]: NavigatorScreenParams<LoanSimulatorStackParamList>;
   [Navigator.PROFILE]: NavigatorScreenParams<UserProfileStackParamList>;
+  [Navigator.LOANS]: NavigatorScreenParams<UserLoansStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
   [Pages.SEARCH_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
-  [Pages.LOANS_LIST]: undefined;
   [Pages.MERCHANT_LIST]: { merchantCategory: string };
   [Pages.UNDER_CONSTRUCTION]: undefined;
-  [Pages.LOAN_DETAILS]: { itemId: any };
   [Pages.VALIFY_RECAP_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
@@ -31,14 +30,23 @@ export type OnboardingStackParamList = {
 export type UserProfileStackParamList = {
   [Pages.PROFILE_SCREEN]: undefined;
 };
+export type UserLoansStackParamList = {
+  [Pages.LOANS_LIST]: undefined;
+  [Pages.LOAN_DETAILS]: { itemId: any };
+};
 
 export type LoanSimulatorStackParamList = {
   [Pages.NATIVE_LOAN_SIMULATION_SCREEN]: undefined;
 };
 export type UserProfileScreenProps<T extends keyof UserProfileStackParamList> =
   StackScreenProps<UserProfileStackParamList, T>;
-export type LoanScreenProps<T extends keyof LoanSimulatorStackParamList> =
-  StackScreenProps<LoanSimulatorStackParamList, T>;
+
+export type UserLoansScreenProps<T extends keyof UserLoansStackParamList> =
+  StackScreenProps<UserLoansStackParamList, T>;
+
+export type LoanSimulatorScreenProps<
+  T extends keyof LoanSimulatorStackParamList,
+> = StackScreenProps<LoanSimulatorStackParamList, T>;
 
 export type ApplicationScreenProps<T extends keyof ApplicationStackParamList> =
   StackScreenProps<ApplicationStackParamList, T>;

@@ -136,7 +136,7 @@ function MerchantDetailsScreen({
             data={aboutMerchantImages}
             renderItem={renderMerchantImage}
             horizontal
-            keyExtractor={(item, index) => `img-${index}`}
+            keyExtractor={(item, index) => `img-${item}-${index}`}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
           />
@@ -156,6 +156,7 @@ function MerchantDetailsScreen({
               }
               rightLabel={'Call'}
               underlineLabel
+              onPress={() => console.log('do smthing')}
             />
             <BaseText>|</BaseText>
             <LabeledIcon
@@ -167,6 +168,7 @@ function MerchantDetailsScreen({
               }
               rightLabel={'Website'}
               underlineLabel
+              onPress={() => console.log('do smthing')}
             />
             <BaseText>|</BaseText>
             <LabeledIcon
@@ -178,6 +180,7 @@ function MerchantDetailsScreen({
               }
               rightLabel={'Email'}
               underlineLabel
+              onPress={() => console.log('do smthing')}
             />
           </View>
           <View

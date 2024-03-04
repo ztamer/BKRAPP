@@ -9,14 +9,14 @@ import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
-import { LoanScreenProps } from '@/types/navigation';
+import { LoanSimulatorScreenProps } from '@/types/navigation';
 import { CommonActions } from '@react-navigation/native';
 import { Period } from '@/enums/TimeZoneUnit';
 import SafeScreen from '../../components/template/SafeScreen/SafeScreen';
 
 const NativeLoanSimulator = ({
   navigation,
-}: LoanScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
+}: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
   const { fonts, layout, gutters, borders } = useTheme();
   const { t } = useTranslation(['loan']);
   const [requestedAmount, setRequestedAmount] = useState<number>(

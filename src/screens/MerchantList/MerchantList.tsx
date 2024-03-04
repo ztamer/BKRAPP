@@ -46,19 +46,15 @@ const MerchantList = ({
   const universitiesList = useSelector(selectMerchantList);
   const currentMerchantPage = useSelector(selectMerchantPage);
   const isLastPage = useSelector(selectMerchantIsLastPage);
-  const startingLetters = [
-    ...new Set(
-      universitiesList?.map(university =>
-        university.name.charAt(0).toUpperCase(),
-      ),
-    ),
-  ].sort((a, b) => a.localeCompare(b));
   const { layout, gutters, borders, common } = useTheme();
   const dispatch = useDispatch();
-  const flatListRef = useRef<FlatList<UniversityDataItem> | null>(null);
-  const [selectedLetter, setSelectedLetter] = useState<string>(
-    startingLetters[0],
-  );
+  const verticalRef = useRef<ScrollView>(null);
+  const flatListRefs = useRef<{
+    [key: string]: FlatList<UniversityDataItem> | null;
+  }>({});
+  const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
+  const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+  const [scrollIndex, setScrollIndex] = useState<number>(0);
   useEffect(() => {
     if (merchantCategory) {
       setTitle(
@@ -82,8 +78,22 @@ const MerchantList = ({
       handleQuery();
     } else {
       setUniversities(universitiesList);
+      setStartingLetters(
+        [
+          ...new Set(
+            universitiesList?.map(university =>
+              university.name.charAt(0).toUpperCase(),
+            ),
+          ),
+        ].sort((a, b) => a.localeCompare(b)),
+      );
     }
   }, [universitiesList]);
+  useEffect(() => {
+    if (startingLetters && startingLetters?.length > 0) {
+      setSelectedLetter(startingLetters[0]);
+    }
+  }, [startingLetters]);
   const handleEndReached = () => {
     if (universitiesList && universities && !isLastPage) {
       void fetchUniversities(dispatch, {
@@ -115,14 +125,24 @@ const MerchantList = ({
     setRefreshing(false);
   };
   const scrollToLetter = (letter: string, index: number) => {
+    setScrollIndex(index);
     setSelectedLetter(letter);
-    if (index !== undefined && flatListRef.current) {
-      flatListRef.current.scrollToIndex({
+  };
+  useEffect(() => {
+    if (
+      startingLetters &&
+      selectedLetter &&
+      verticalRef &&
+      verticalRef.current
+    ) {
+      verticalRef.current.scrollTo({
+        x: 0,
+        y: scrollIndex * 100,
         animated: true,
-        index: index ?? 0,
       });
     }
-  };
+  }, [selectedLetter, startingLetters, scrollIndex, verticalRef]);
+
   const groupedUniversities: { [key: string]: UniversityDataItem[] } = {};
   universitiesList?.forEach(university => {
     const firstLetter = university.name.charAt(0).toUpperCase();
@@ -131,29 +151,39 @@ const MerchantList = ({
     }
     groupedUniversities[firstLetter].push(university);
   });
+  const assignRef = (ref: FlatList<UniversityDataItem>, letter: string) => {
+    if (ref) {
+      flatListRefs.current[letter] = ref;
+    }
+  };
+
   return (
     <SafeScreen title={title ?? t('MerchantList')}>
-      <ScrollView style={gutters.marginBottom_80}>
-        <FlatList
-          style={[
-            layout.row,
-            borders.rounded_16,
-            gutters.padding_10,
-            gutters.marginVertical_12,
-            gutters.columnGap_5,
-            common.bgGray,
-          ]}
-          horizontal
-          data={startingLetters}
-          renderItem={({ item, index }) => (
-            <AlphabetButton
-              letter={item}
-              scrollTo={() => scrollToLetter(item, index)}
-              selectedChar={selectedLetter}
-            />
-          )}
-          keyExtractor={item => item}
-        />
+      <View>
+        {startingLetters && selectedLetter && (
+          <FlatList
+            style={[
+              layout.row,
+              borders.rounded_16,
+              gutters.padding_5,
+              gutters.marginVertical_20,
+              gutters.columnGap_5,
+              common.bgGray,
+            ]}
+            horizontal
+            data={startingLetters}
+            renderItem={({ item, index }) => (
+              <AlphabetButton
+                letter={item}
+                scrollTo={i => scrollToLetter(i, index)}
+                selectedChar={selectedLetter}
+              />
+            )}
+            keyExtractor={item => item}
+          />
+        )}
+      </View>
+      <View style={layout.flex_1}>
         <View>
           <BaseText
             variant={TextVariant.S}
@@ -162,32 +192,38 @@ const MerchantList = ({
             Number of {title} ({universities?.length ?? 0})
           </BaseText>
         </View>
-        {startingLetters.map(letter => (
-          <View key={letter}>
-            <BaseText variant={TextVariant.H3}>{letter}</BaseText>
-            <FlatList
-              ref={flatListRef}
-              data={groupedUniversities[letter]}
-              renderItem={renderItem}
-              horizontal
-              keyExtractor={(university: UniversityDataItem, index: number) =>
-                `merchant-${university.id}-${index}`
-              }
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={handleRefresh}
-                  colors={['#0034AF']}
-                  tintColor={'#0034AF'}
+        <ScrollView nestedScrollEnabled ref={verticalRef} style={layout.shrink}>
+          {startingLetters &&
+            startingLetters.map(letter => (
+              <View key={letter}>
+                <BaseText variant={TextVariant.H3}>{letter}</BaseText>
+                <FlatList
+                  ref={(ref: FlatList<UniversityDataItem>) => {
+                    assignRef(ref, letter);
+                  }}
+                  data={groupedUniversities[letter]}
+                  renderItem={renderItem}
+                  horizontal
+                  keyExtractor={(
+                    university: UniversityDataItem,
+                    index: number,
+                  ) => `merchant-${university.id}-${index}`}
+                  refreshControl={
+                    <RefreshControl
+                      refreshing={refreshing}
+                      onRefresh={handleRefresh}
+                      colors={['#0034AF']}
+                      tintColor={'#0034AF'}
+                    />
+                  }
+                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}
+                  onEndReached={handleEndReached}
                 />
-              }
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              onEndReached={handleEndReached}
-            />
-          </View>
-        ))}
-      </ScrollView>
+              </View>
+            ))}
+        </ScrollView>
+      </View>
     </SafeScreen>
   );
 };

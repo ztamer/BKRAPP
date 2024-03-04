@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Loan } from '@/types/schemas/loan';
 
-const LoanDetails = ({ route }: ApplicationScreenProps<Pages.LOAN_DETAILS>) => {
+const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   const loanId = route.params?.itemId;
   const [loanDetails, setLoanDetails] = useState<Loan>();
 

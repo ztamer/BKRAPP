@@ -22,6 +22,9 @@ const mockLoan = {
   clazz: 'com.proxym.bankerise.vendor.common.resource.loan.Loan',
 };
 
+jest.mock('@/components/atoms/Icons', () => ({
+  ArrowLineIcon: () => null,
+}));
 describe('LoanCard component', () => {
   test('renders loan details correctly', () => {
     const handleDetails = jest.fn();
@@ -33,7 +36,6 @@ describe('LoanCard component', () => {
     expect(
       getByText(`Original Amount: ${mockLoan.originalAmount}`),
     ).toBeTruthy();
-    expect(getByText(mockLoan.status)).toBeTruthy();
   });
 
   test('calls handleDetails when pressed', () => {

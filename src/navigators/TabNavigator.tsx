@@ -11,8 +11,8 @@ import {
   UserIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { UnderConstruction } from '@/screens';
 import {
+  LoanStackNavigator,
   MainStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
@@ -31,52 +31,54 @@ const TAB_ICON_WIDTH = moderateScale(25);
 const TAB_ICON_HEIGHT = moderateScale(22.5);
 const ACTIVE_TAB_COLOR = '#2D3648';
 const INACTIVE_TAB_COLOR = '#2D3648';
-const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
-  tabBarIcon: ({ focused }: IconProps) => {
-    let icon;
-    switch (route.name) {
-      case 'Home':
-        icon = focused ? (
-          <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        ) : (
-          <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        );
-        break;
-      case 'Calculator':
-        icon = focused ? (
-          <CalculatorFilledIcon
-            width={TAB_ICON_WIDTH}
-            height={TAB_ICON_HEIGHT}
-          />
-        ) : (
-          <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        );
-        break;
-      case 'My Loans':
-        icon = focused ? (
-          <ChartFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        ) : (
-          <ChartIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        );
-        break;
-      case 'Profile':
-        icon = focused ? (
-          <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        ) : (
-          <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-        );
-        break;
-      default:
-        icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
-        break;
-    }
-    return icon;
-  },
-  tabBarActiveTintColor: ACTIVE_TAB_COLOR,
-  tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
-  headerShown: false,
-});
+
 function BottomTabNavigator() {
+  const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
+    tabBarIcon: ({ focused }: IconProps) => {
+      let icon;
+      switch (route.name) {
+        case 'Home':
+          icon = focused ? (
+            <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          ) : (
+            <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          );
+          break;
+        case 'Calculator':
+          icon = focused ? (
+            <CalculatorFilledIcon
+              width={TAB_ICON_WIDTH}
+              height={TAB_ICON_HEIGHT}
+            />
+          ) : (
+            <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          );
+          break;
+        case 'My Loans':
+          icon = focused ? (
+            <ChartFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          ) : (
+            <ChartIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          );
+          break;
+        case 'Profile':
+          icon = focused ? (
+            <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          ) : (
+            <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+          );
+          break;
+        default:
+          icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
+          break;
+      }
+      return icon;
+    },
+    tabBarActiveTintColor: ACTIVE_TAB_COLOR,
+    tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
+    headerShown: false,
+  });
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -100,7 +102,7 @@ function BottomTabNavigator() {
       />
       <Tab.Screen
         name={'My Loans'}
-        component={UnderConstruction}
+        component={LoanStackNavigator}
         options={tabScreenOptionStyle}
       />
       <Tab.Screen

@@ -29,6 +29,7 @@ function SafeScreen({ title, centerChildren = false, children }: PropsType) {
         style={[
           gutters.marginHorizontal_12,
           gutters.marginBottom_40,
+          layout.flex_1,
           centerChildren && layout.center,
         ]}>
         {children}

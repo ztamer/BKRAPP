@@ -1,18 +1,23 @@
 import React from 'react';
-import { FlatList, ListRenderItem, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
-import { NavigationItem } from '@/components/molecules';
+import { LabeledIcon, NavigationItem } from '@/components/molecules';
+import { LogoutIcon } from '@/components/atoms/Icons';
+import { moderateScale } from '@/helpers/dim';
+import { useDispatch } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 type ProfileSettingsItem = {
   id: number;
   nameEn: string;
   nameAR: string;
 };
+
 const ProfileScreen = ({}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout } = useTheme();
+  const { layout, gutters, fonts } = useTheme();
   const ProfileSettingsList: ProfileSettingsItem[] = [
     { id: 1, nameEn: 'Personal info', nameAR: 'المعلومات الشخصية' },
     { id: 2, nameEn: 'Support / Contact us', nameAR: 'الدعم / اتصل بنا' },
@@ -22,30 +27,45 @@ const ProfileScreen = ({}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
     { id: 6, nameEn: 'Payment methods', nameAR: 'طرق الدفع' },
     { id: 7, nameEn: 'Terms & conditions', nameAR: 'البنود والشروط' },
   ];
+  const dispatch = useDispatch();
   const handleNavigateToItem = (id: number) => {
     console.log('navigation under construction ', id);
   };
-  const profileItem: ListRenderItem<ProfileSettingsItem> = ({ item }) => (
-    <NavigationItem
-      key={item.id}
-      label={item.nameEn}
-      onPress={() => {
-        handleNavigateToItem(item.id);
-      }}
-    />
-  );
+
   return (
     <BusinessProcessWrapper>
-      <View style={[layout.colVCenter, layout.fullHeight]}>
-        <FlatList
-          data={ProfileSettingsList}
-          renderItem={profileItem}
-          keyExtractor={item => `profile-${item.id}`}
-          showsVerticalScrollIndicator={false}
-          showsHorizontalScrollIndicator={false}
+      <View style={[layout.colVCenter]}>
+        {ProfileSettingsList.map(item => (
+          <NavigationItem
+            key={item.id}
+            label={item.nameEn}
+            onPress={() => handleNavigateToItem(item.id)}
+          />
+        ))}
+      </View>
+      <View
+        style={[
+          gutters.marginVertical_20,
+          layout.itemsStart,
+          gutters.marginHorizontal_12,
+        ]}>
+        <LabeledIcon
+          leftIcon={
+            <LogoutIcon
+              fill={fonts.red500.color}
+              width={moderateScale(18)}
+              height={moderateScale(18)}
+            />
+          }
+          rightLabel={'logout'}
+          color={'red500'}
+          onPress={() => {
+            dispatch(AuthModule.actions.authLogoutRequestAction());
+          }}
         />
       </View>
     </BusinessProcessWrapper>
   );
 };
+
 export default ProfileScreen;

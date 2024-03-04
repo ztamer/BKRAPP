@@ -5,3 +5,4 @@ export { default as FeaturedSection } from './FeaturedSection/FeaturedSection';
 export { default as MerchantGroupsSection } from './MerchantGroupsSection/MerchantGroupsSection';
 export { default as Slider } from './Slider/Slider';
 export { default as LoanCard } from './LoanCard/LoanCard';
+export { default as GreetingSection } from './GreetingSection/GreetingSection';
