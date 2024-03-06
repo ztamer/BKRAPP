@@ -11,12 +11,15 @@ import {
   UserIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import {
   LoanStackNavigator,
   MainStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
+import UnderConstruction from '../screens/UnderConstraction/UnderConstruction';
 
 interface Route {
   name: string;
@@ -33,6 +36,9 @@ const ACTIVE_TAB_COLOR = '#2D3648';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
 function BottomTabNavigator() {
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
   const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
     tabBarIcon: ({ focused }: IconProps) => {
       let icon;
@@ -83,7 +89,6 @@ function BottomTabNavigator() {
     <Tab.Navigator
       screenOptions={{
         tabBarStyle: {
-          position: 'absolute',
           borderTopLeftRadius: 20,
           borderTopRightRadius: 20,
           backgroundColor: 'white',
@@ -102,12 +107,14 @@ function BottomTabNavigator() {
       />
       <Tab.Screen
         name={'My Loans'}
-        component={LoanStackNavigator}
+        component={isUserAuthenticated ? LoanStackNavigator : UnderConstruction}
         options={tabScreenOptionStyle}
       />
       <Tab.Screen
         name={'Profile'}
-        component={ProfileStackNavigator}
+        component={
+          isUserAuthenticated ? ProfileStackNavigator : UnderConstruction
+        }
         options={tabScreenOptionStyle}
       />
     </Tab.Navigator>

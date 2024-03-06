@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native';
 import {
   BottomSheetHandleProps,
   useBottomSheetModal,
@@ -14,6 +8,8 @@ import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { CloseIcon } from '@/components/atoms/Icons';
 import { TestIDs } from '@/enums/TestIDs';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 type ModalHeaderProps = Partial<BottomSheetHandleProps> & {
   title: string;
@@ -31,7 +27,7 @@ const ModalHeader = ({
   onCustomClose,
   closeIconDimension,
 }: ModalHeaderProps) => {
-  const { layout, common, fonts, gutters } = useTheme();
+  const { layout, common, gutters } = useTheme();
   const { dismissAll } = useBottomSheetModal();
   return (
     <View
@@ -57,11 +53,11 @@ const ModalHeader = ({
           width={closeIconDimension ?? Dim.getDimension(12)}
         />
       </TouchableOpacity>
-      <View style={[layout.rowHCenter, styles.textContainer]}>
+      <View style={styles.textContainer}>
         {customTitle || (
-          <Text style={[fonts.textSecondary, fonts.size_24, fonts.capitalize]}>
+          <BaseText variant={TextVariant.H2} textAlign={'center'}>
             {title}
-          </Text>
+          </BaseText>
         )}
       </View>
     </View>

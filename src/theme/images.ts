@@ -5,6 +5,8 @@ const images = () => {
     logo: require('./assets/images/logo.png'),
     completeLogo: require('./assets/images/completeLogo.png'),
     underConstruction: require('./assets/images/temp/under_construction.png'),
+    accessDenied: require('./assets/images/AccessDenied.png'),
+    noDataFound: require('./assets/images/noDataFound.png'),
     translate: require('./assets/images/translate.png'),
     defaultIllustration: require('./assets/images/default-illustration.png'),
     defaultImage: require('./assets/images/no-image.png'),

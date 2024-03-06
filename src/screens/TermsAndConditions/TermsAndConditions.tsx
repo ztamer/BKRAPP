@@ -66,10 +66,7 @@ const TermsAndConditionsScreen =
       }
     }, [terms]);
     return (
-      <SafeScreen
-        title={'Terms & conditions'}
-        displayBackIcon
-        displayFilterIcon>
+      <SafeScreen title={'Terms & conditions'} displayBackIcon>
         <ScrollView>
           <BaseText variant={TextVariant.M}>
             Welcome to FAB! Before you begin using our services, please take a

@@ -12,7 +12,7 @@ const colorsLight = {
   purple500: '#44427D',
   purple100: '#E1E1EF',
   // Primary colors:
-  primary: '#0D4261',
+  primary: '#0F4B8D',
   dark: '#2C2C2C',
   light: '#FFFFFF',
 

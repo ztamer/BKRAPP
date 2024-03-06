@@ -4,6 +4,7 @@ import {
   ListRenderItem,
   RefreshControl,
   ScrollView,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { ApplicationScreenProps } from '@/types/navigation';
@@ -23,12 +24,32 @@ import {
 import { fetchUniversities } from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
-import { DescribedIllustration } from '@/components/molecules';
-import { AlphabetButton, BaseText } from '@/components/atoms';
+import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
+import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import SafeScreen from '../../components/template/SafeScreen/SafeScreen';
 
+export type EducationalSystem = {
+  id: number;
+  nameEn: string;
+  nameAr: string;
+};
+const EducationalSystemMock: EducationalSystem[] = [
+  { id: 0, nameEn: 'ALL', nameAr: 'ALL' },
+  { id: 1, nameEn: 'American', nameAr: 'American' },
+  { id: 2, nameEn: 'British', nameAr: 'British' },
+  {
+    id: 3,
+    nameEn: 'French',
+    nameAr: 'French',
+  },
+  {
+    id: 4,
+    nameEn: 'IB - International Baccalaureate',
+    nameAr: 'IB - International Baccalaureate',
+  },
+];
 const MerchantList = ({
   navigation,
   route,
@@ -55,6 +76,11 @@ const MerchantList = ({
   const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [scrollIndex, setScrollIndex] = useState<number>(0);
+  const [selectedSystem, setSelectedSystem] = useState<number>(0);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [educationalSystem, setEducationalSystem] = useState<
+    EducationalSystem[]
+  >(EducationalSystemMock);
   useEffect(() => {
     if (merchantCategory) {
       setTitle(
@@ -158,7 +184,41 @@ const MerchantList = ({
   };
 
   return (
-    <SafeScreen title={title ?? t('MerchantList')}>
+    <SafeScreen
+      title={title ?? t('MerchantList')}
+      displayBackIcon
+      displayFilterIcon>
+      <View>
+        {educationalSystem && (
+          <FlatList
+            horizontal
+            data={educationalSystem}
+            showsHorizontalScrollIndicator={false}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                onPress={() => {
+                  setSelectedSystem(item.id);
+                }}
+                style={[
+                  layout.center,
+                  gutters.padding_10,
+                  gutters.marginHorizontal_5,
+                  borders.rounded_8,
+                  selectedSystem === item.id
+                    ? common.backgroundBlue
+                    : common.backgroundWhite,
+                ]}>
+                <BaseText
+                  variant={TextVariant.M}
+                  color={selectedSystem === item.id ? 'light' : 'dark'}>
+                  {item.nameEn}
+                </BaseText>
+              </TouchableOpacity>
+            )}
+            keyExtractor={item => `edu-system-${item.id}`}
+          />
+        )}
+      </View>
       <View>
         {startingLetters && selectedLetter && (
           <FlatList

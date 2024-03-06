@@ -1,7 +1,9 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ModalHeader } from '@/components/molecules';
+import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 
 type CombinedHeaderLayoutProp = {
   actionText: string;
@@ -17,24 +19,20 @@ const CombinedHeaderLayout = ({
   children,
   headerTextStyle,
 }: CombinedHeaderLayoutProp) => {
-  const { layout, fonts } = useTheme();
+  const { layout } = useTheme();
 
   return (
-    <View style={[layout.flex_1]}>
+    <View>
       <ModalHeader
         whiteBackground
         customTitle={
-          <Text
-            style={[
-              fonts.textLeft,
-              fonts.size_20,
-              fonts.bold,
-              fonts.textSecondary,
-              headerTextStyle,
-              isLoading ? layout.hide : null,
-            ]}>
+          <BaseText
+            variant={TextVariant.L}
+            weight={TextWeight.Bold}
+            textAlign={'center'}
+            style={[headerTextStyle, isLoading ? layout.hide : null]}>
             {actionText}
-          </Text>
+          </BaseText>
         }
         onCustomClose={handleClose}
         title={''}

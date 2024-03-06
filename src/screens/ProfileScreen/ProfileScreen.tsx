@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
@@ -7,9 +7,8 @@ import { Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
 import { LogoutIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { CommonActions } from '@react-navigation/native';
 
 type ProfileSettingsItem = {
@@ -32,11 +31,6 @@ const ProfileScreen = ({
     { id: 7, nameEn: 'Terms & conditions', nameAR: 'البنود والشروط' },
   ];
   const dispatch = useDispatch();
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
-  const { openLink } = useLoginScreenLogic();
-
   const handleNavigateToItem = (id: number) => {
     console.log('navigation under construction ', id);
     switch (id) {
@@ -47,11 +41,6 @@ const ProfileScreen = ({
         navigation.goBack();
     }
   };
-  useEffect(() => {
-    if (!isUserAuthenticated) {
-      void openLink();
-    }
-  }, [isUserAuthenticated]);
   return (
     <BusinessProcessWrapper>
       <View style={[layout.colVCenter]}>

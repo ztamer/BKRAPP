@@ -4,9 +4,13 @@ import { useTheme } from '@/theme';
 import type { PropsWithChildren } from 'react';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import React from 'react';
+import React, { useRef } from 'react';
 import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
 import { useNavigation } from '@react-navigation/native';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { Modals } from '@/enums/Pages';
+import { BottomSheetContainer } from '@/components/template';
+import FilterModal from '../../../screens/Modals/FilterModal';
 
 export type PropsType = {
   title?: string;
@@ -14,6 +18,8 @@ export type PropsType = {
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
 } & PropsWithChildren;
+const EmptyViewComponent = () => <View />;
+
 function SafeScreen({
   title,
   centerChildren = false,
@@ -23,6 +29,7 @@ function SafeScreen({
 }: PropsType) {
   const { layout, common, gutters } = useTheme();
   const navigation = useNavigation();
+  const filterModalRef = useRef<BottomSheetModal>(null);
   return (
     <SafeAreaView style={[layout.flex_1, common.backgroundPrimary]}>
       {title && (
@@ -42,7 +49,9 @@ function SafeScreen({
             textAlign={'center'}>
             {title}
           </BaseText>
-          {displayFilterIcon && <FilterIcon />}
+          {displayFilterIcon && (
+            <FilterIcon onPress={() => filterModalRef?.current?.present()} />
+          )}
         </View>
       )}
       <View
@@ -54,6 +63,15 @@ function SafeScreen({
         ]}>
         {children}
       </View>
+      <BottomSheetContainer
+        name={Modals.FILTER_MODAL}
+        ref={filterModalRef}
+        handleComponent={EmptyViewComponent}
+        enableDismissOnClose
+        onDismiss={() => console.log('setInitialRoute(undefined)')}
+        snapPoints={['90%', '95%']}>
+        <FilterModal />
+      </BottomSheetContainer>
     </SafeAreaView>
   );
 }

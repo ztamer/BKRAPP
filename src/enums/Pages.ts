@@ -23,7 +23,7 @@ export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
   OTP_MODAL = 'OTPModal',
   PIN_CODE_MODAL = 'PinCodeModal',
-  ADD_NEW_ADDRESS_MODAL = 'AddNewAddressModal',
+  FILTER_MODAL = 'FilterModal',
 }
 export enum Navigator {
   MAIN = 'Main',

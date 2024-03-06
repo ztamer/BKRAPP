@@ -11,6 +11,7 @@ import {
 import Animated, {
   Extrapolation,
   interpolate,
+  SharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
 import { StyleProp, TouchableOpacity, ViewStyle } from 'react-native';
@@ -40,14 +41,14 @@ export const CustomBackdrop = ({
   name,
   modal,
 }: BottomSheetBackdropProps & {
+  animatedIndex: SharedValue<number>;
+  style?: StyleProp<ViewStyle>;
   name?: string;
   modal?: boolean;
 }) => {
-  // animated variables
   const { layout, common } = useTheme();
   const { dismiss } = useBottomSheetModal();
   const { forceClose } = useBottomSheet();
-
   const containerAnimatedStyle = useAnimatedStyle(() => ({
     opacity: interpolate(
       animatedIndex.value,
@@ -55,14 +56,12 @@ export const CustomBackdrop = ({
       [0, 0.25, 0.5],
       Extrapolation.CLAMP,
     ),
+    backgroundColor: 'rgba(128, 128, 128, 1 )',
   }));
-
-  // styles
   const containerStyle = useMemo(
     () => [style, common.borderSecondaryReset, containerAnimatedStyle],
     [style, containerAnimatedStyle],
   );
-
   return (
     <Animated.View style={containerStyle}>
       <TouchableOpacity
@@ -81,6 +80,8 @@ const BottomSheetContainer = React.forwardRef<
 >((props, ref) => {
   const { common } = useTheme();
   const { top } = useSafeAreaInsets();
+  const tabBarHeight = 50; // Adjust this value based on your actual tab bar height
+  const totalTopInset = top + tabBarHeight;
   // variables
   const snapPoints = useMemo(() => props.snapPoints, [props.snapPoints]);
 
@@ -109,7 +110,7 @@ const BottomSheetContainer = React.forwardRef<
         keyboardBehavior={'interactive'}
         keyboardBlurBehavior={'restore'}
         android_keyboardInputMode={'adjustResize'}
-        topInset={top}
+        topInset={totalTopInset}
         enableDynamicSizing={props.enableAnimatedSnaps}
         backgroundStyle={common.backgroundWhite}
         backdropComponent={
