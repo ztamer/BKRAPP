@@ -21,7 +21,7 @@ import {
   selectMerchantList,
   selectMerchantPage,
 } from '@/store/localStore/merchantStore/selectors';
-import { fetchUniversities } from '@/store/localStore/merchantStore/action';
+import { getUniversitiesAction } from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
@@ -93,10 +93,12 @@ const MerchantList = ({
     }
   }, [merchantCategory]);
   const handleQuery = () => {
-    void fetchUniversities(dispatch, {
-      page: 0,
-      size: 10,
-    });
+    dispatch(
+      getUniversitiesAction({
+        page: 0,
+        size: 10,
+      }),
+    );
   };
 
   useEffect(() => {
@@ -122,10 +124,12 @@ const MerchantList = ({
   }, [startingLetters]);
   const handleEndReached = () => {
     if (universitiesList && universities && !isLastPage) {
-      void fetchUniversities(dispatch, {
-        page: currentMerchantPage + 1,
-        size: 10,
-      });
+      dispatch(
+        getUniversitiesAction({
+          page: currentMerchantPage + 1,
+          size: 10,
+        }),
+      );
     }
   };
   const handleApplyLoanBtn = (item: UniversityDataItem) => {

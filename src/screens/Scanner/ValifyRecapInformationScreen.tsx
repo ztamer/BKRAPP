@@ -7,7 +7,7 @@ import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
 import { useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { getValifyUserObjectSelector } from '@/store/localStore/valifyStore/selectors';
+import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { ValifyMock } from '@/__mocks__/valify';
 import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';

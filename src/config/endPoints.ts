@@ -1,6 +1,4 @@
-import { ProcessName, ServiceName, ModuleName } from '@/enums/routes';
 import { Mock } from '@/__mocks__';
-import { AtmList, BranchList } from '@/__mocks__/branchAtm';
 import { UNIVERSITY_DATA } from '@/__mocks__/simulator';
 import * as env from '../../env.json';
 
@@ -102,35 +100,6 @@ export const APIS: any = {
         mock: Mock.ValifyMock.userData,
       },
     },
-    OFFERS: {
-      GET_OFFERS: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/offer/all`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.OffersMock.Offers,
-      },
-      GET_OFFER_BYTYPE: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/offers/bytype`,
-        method: 'GET',
-      },
-      SESSION,
-    },
-    NEWS: {
-      GET_NEWS: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/content/all`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.NewsMock.News,
-      },
-    },
-    PRODUCTS: {
-      GET_PRODUCTS: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/product/all`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.ProductsMock.Products,
-      },
-    },
     FAQS: {
       GET_FAQS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/faq/list`,
@@ -177,14 +146,6 @@ export const APIS: any = {
         mock: Mock.SimulatorMock.SavingsCategories,
       },
     },
-    SECURITY_MENTION: {
-      GET_SECURITY_MENTION: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/securityMention`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.SecurityMentionMock.SecurityMention,
-      },
-    },
     CONTACT: {
       POST_CONTACTS: {
         url: `${API_BASIC_URL.UNSECURED_API}contact`,
@@ -208,13 +169,11 @@ export const APIS: any = {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/branch`,
         method: 'POST',
         useMock: USE_MOCK,
-        mock: BranchList,
       },
       GET_ATMS_LOCATOR: {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/atm`,
         method: 'POST',
         useMock: USE_MOCK,
-        mock: AtmList,
       },
       GET_BRANCH_DETAIL: {
         url: `${API_BASIC_URL.UNSECURED_API}bank/branch/detail`,
@@ -279,237 +238,6 @@ export const APIS: any = {
       },
       GET_ACCOUNT_RIB: {
         url: `${GATEWAY_URL}/rib/pdf`,
-        method: 'POST',
-      },
-    },
-    TRANSFER: {
-      GET_LIST: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/displayTransferListByCustomer`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.TransfersMock.Transfers,
-      },
-      GET_MULTIPLE_LIST: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/displayMultipleTransferListByCustomer`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.TransfersMock.MultipleTransfers,
-      },
-      GET_PERMANENT_LIST: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/displayPermanentTransferListByCustomer`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.TransfersMock.PermanentTransfers,
-      },
-      NEW_OAT: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/personal`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.TRANSFER,
-          service: ServiceName.OWN_ACCOUNT_TRANSFER,
-          process: ProcessName.CREATE,
-        },
-      },
-      ADD_INTERNATIONAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/internationalTransfer`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.TRANSFER,
-          service: ServiceName.INTERNATIONAL_TRANSFER,
-          process: ProcessName.CREATE,
-        },
-      },
-      ADD_WITHINBANK: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/withinBankTransfer`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.TRANSFER,
-          service: ServiceName.WITHIN_BANK_TRANSFER,
-          process: ProcessName.CREATE,
-        },
-      },
-      ADD_NATIONAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/localTransfer`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.TRANSFER,
-          service: ServiceName.LOCAL_TRANSFER,
-          process: ProcessName.CREATE,
-        },
-      },
-      NEW_WB: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/withinBankTransfer`,
-        method: 'POST',
-      },
-      ADD_PERMANENT: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/permanentTransfer`,
-        method: 'POST',
-      },
-      ADD_MULTIPLE: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/multipleTransfer`,
-        method: 'POST',
-      },
-      ADD_CARD: { url: '', method: 'POST' }, // TODO: to be modified
-      GET_ELIGIBLE_ACCOUNT: {
-        url: `${API_BASIC_URL.SECURED_API}api/account/eligibleAccountsList`,
-        method: 'POST',
-      },
-      GET_BENEF_BY_TYPE: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/byType`,
-        useMock: USE_MOCK,
-        mock: Mock.BeneficiariesMock.Beneficiaries,
-        method: 'POST',
-      },
-
-      CANCEL_TRANSFER: {
-        url: `${API_BASIC_URL.SECURED_API}api/transfer/cancelPermanentTransfer`,
-        method: 'POST',
-      },
-    },
-    CARDS: {
-      GET_CARDS: {
-        url: `${API_BASIC_URL.SECURED_API}api/cards`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.CardsMock.Cards,
-      },
-      BLOCK_CARD: {
-        url: `${API_BASIC_URL.SECURED_API}api/cards/blockCard`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.CARDS,
-          service: ServiceName.BLOCK_CARD,
-          process: ProcessName.UPDATE,
-        },
-      },
-      UNBLOCK_CARD: {
-        url: `${API_BASIC_URL.SECURED_API}api/cards/unBlockCard`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.CARDS,
-          service: ServiceName.UNBLOCK_CARD,
-          process: ProcessName.UPDATE,
-        },
-      },
-      GET_CARD: {
-        url: `${API_BASIC_URL.SECURED_API}api/cards/getCard`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.CardsMock.CardDetails,
-      },
-      GET_CARD_TRANSACTIONS_FILE: {
-        url: `${API_BASIC_URL.SECURED_API}card/report/txhistory`,
-        method: 'POST',
-        useMock: false,
-        mock: Mock.CardsMock.Cards,
-      },
-    },
-    BENEFICIARIES: {
-      GET_ALL_BENEFICIARIE: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/all`,
-        method: 'GET',
-        useMock: USE_MOCK,
-        mock: Mock.BeneficiariesMock.Beneficiaries,
-      },
-      GET_BENEFICIARIE_BY_FILTER: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/filtered`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.BeneficiariesMock.FiltredBeneficiaries,
-      },
-      BENEFICIARIE_ADD_INTERNATIONAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/addInternational`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.INTERNATIONAL_BENEFICIARIES,
-          process: ProcessName.CREATE,
-        },
-      },
-      BENEFICIARIE_ADD_LOCAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/addLocal`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.LOCAL_BENEFICIARIES,
-          process: ProcessName.CREATE,
-        },
-      },
-      BENEFICIARIE_ADD_WITHINBANK: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/addwithinbank`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.WITHIN_BANK_BENEFICIARIES,
-          process: ProcessName.CREATE,
-        },
-      },
-      BENEFICIARIE_BY_TYPE: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/byType`,
-        method: 'POST',
-        useMock: USE_MOCK,
-        mock: Mock.BeneficiariesMock.BeneficiariesByType,
-      },
-      BENEFICIARIE_DELETE_INTERNATIONAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/deleteInternational`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.INTERNATIONAL_BENEFICIARIES,
-          process: ProcessName.DELETE,
-        },
-      },
-      BENEFICIARIE_DELETE_LOCAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/deleteLocal`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.LOCAL_BENEFICIARIES,
-          process: ProcessName.DELETE,
-        },
-      },
-      BENEFICIARIE_DELETE_WITHINBANK: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/deleteWithInBank`,
-        method: 'POST',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.WITHIN_BANK_BENEFICIARIES,
-          process: ProcessName.DELETE,
-        },
-      },
-      BENEFICIARIE_UPDATE_INTERNATIONAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/updateInternational`,
-        method: 'PUT',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.INTERNATIONAL_BENEFICIARIES,
-          process: ProcessName.UPDATE,
-        },
-      },
-      BENEFICIARIE_UPDATE_LOCAL: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/updateLocal`,
-        method: 'PUT',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.LOCAL_BENEFICIARIES,
-          process: ProcessName.UPDATE,
-        },
-      },
-      BENEFICIARIE_UPDATE_WITHINBANK: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/updateWithInBank`,
-        method: 'PUT',
-        processDetails: {
-          category: ModuleName.BENEFICIARIES,
-          service: ServiceName.WITHIN_BANK_BENEFICIARIES,
-          process: ProcessName.UPDATE,
-        },
-      },
-      BANK_LIST: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/bank`,
-        method: 'POST',
-      },
-      UPLOAD_AVATAR: {
-        url: `${API_BASIC_URL.SECURED_API}api/beneficiaries/uploadFile`,
         method: 'POST',
       },
     },

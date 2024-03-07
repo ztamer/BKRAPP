@@ -28,6 +28,7 @@ const LoanSimulationScreen = ({
       (task.data.name === OnboardingForms.VALIFY_FORM ||
         task.data.form_name === OnboardingForms.VALIFY_FORM)
     ) {
+      console.log('NAVIGATE TO SCANNER !');
       navigation.navigate(Pages.SCANNER_SCREEN);
     }
   }, [task]);

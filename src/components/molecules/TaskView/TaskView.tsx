@@ -10,7 +10,8 @@ import { useDispatch } from 'react-redux';
 import { BaseText, FormIO } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
-import { updateOnboardingProcessStepAction } from '@/store/localStore/valifyStore/action';
+import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
+import { OnboardingForms } from '@/enums/Workflows';
 
 interface TaskProps {
   task: any;
@@ -56,6 +57,7 @@ export const Task: FunctionComponent<TaskProps> = ({
       setSubmission({ data: {} });
       if (onProcessEnd) {
         onProcessEnd();
+        dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
       }
     }
   };
@@ -123,6 +125,11 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (task) {
       prepareTask();
       props.ocrUser && setSubmission({ data: props.ocrUser });
+
+      if (task.form && typeof task.form === 'string') {
+        const taskObject = JSON.parse(task.form as string);
+        console.log('task form String ----> ', taskObject);
+      }
     }
   }, [task, props.ocrUser]);
   return taskForm?.components?.length > 0 ? (

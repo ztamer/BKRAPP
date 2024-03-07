@@ -125,8 +125,8 @@ function MerchantDetailsScreen({
     require('@/theme/assets/images/default-illustration.png'),
   ];
   return (
-    <SafeScreen title={orgDetails?.name}>
-      <ScrollView style={[gutters.marginBottom_80]}>
+    <SafeScreen title={orgDetails?.name} displayBackIcon>
+      <ScrollView>
         <View style={layout.center}>
           <ImageVariant
             source={require('@/__mocks__/images/home/BIS.png')}

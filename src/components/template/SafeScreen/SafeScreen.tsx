@@ -10,6 +10,7 @@ import { useNavigation } from '@react-navigation/native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Modals } from '@/enums/Pages';
 import { BottomSheetContainer } from '@/components/template';
+import { moderateScale } from '@/helpers/dim';
 import FilterModal from '../../../screens/Modals/FilterModal';
 
 export type PropsType = {
@@ -37,7 +38,11 @@ function SafeScreen({
           style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
           {displayBackIcon && (
             <BackIcon
-              style={gutters.marginTop_5}
+              style={[
+                gutters.marginTop_5,
+                layout.absolute,
+                { left: moderateScale(15) },
+              ]}
               onPress={() => {
                 navigation.goBack();
               }}
@@ -50,14 +55,16 @@ function SafeScreen({
             {title}
           </BaseText>
           {displayFilterIcon && (
-            <FilterIcon onPress={() => filterModalRef?.current?.present()} />
+            <FilterIcon
+              style={[layout.absolute, { right: moderateScale(15) }]}
+              onPress={() => filterModalRef?.current?.present()}
+            />
           )}
         </View>
       )}
       <View
         style={[
           gutters.marginHorizontal_12,
-          gutters.marginBottom_40,
           layout.flex_1,
           centerChildren && layout.center,
         ]}>

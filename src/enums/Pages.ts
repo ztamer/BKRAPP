@@ -24,6 +24,7 @@ export enum Modals {
   OTP_MODAL = 'OTPModal',
   PIN_CODE_MODAL = 'PinCodeModal',
   FILTER_MODAL = 'FilterModal',
+  INFORMATION_MODAL = 'InformationModal',
 }
 export enum Navigator {
   MAIN = 'Main',

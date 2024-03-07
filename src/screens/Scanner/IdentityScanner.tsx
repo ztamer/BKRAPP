@@ -10,28 +10,23 @@ import { OCR_LUNCHING_PARAMS } from '@/config/valifyConfig';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
 import { Pages } from '@/enums/Pages';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ApplicationStackParamList } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import {
   errorGetScanDataAction,
-  fetchOCRToken,
   successGetScanDataAction,
-} from '@/store/localStore/valifyStore/action';
+} from '@/store/localStore/userIdentityStore/action';
 import { useDispatch, useSelector } from 'react-redux';
-import { getValifyTokenSelector } from '@/store/localStore/valifyStore/selectors';
+import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { APIS } from '@/config/endPoints';
+import { UserIdentityModule } from '@/store/localStore';
 
-type ScannerScreenNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.SCANNER_SCREEN
->;
-function IdentityScanner() {
+function IdentityScanner({
+  navigation,
+}: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, fonts, images } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
-  const navigation = useNavigation<ScannerScreenNavigationProp>();
   const token = useSelector(getValifyTokenSelector);
   const dispatch = useDispatch();
 
@@ -40,7 +35,7 @@ function IdentityScanner() {
     if (token) {
       setAuthToken(token as string);
     } else {
-      void fetchOCRToken(dispatch);
+      dispatch(UserIdentityModule.actions.getValifyTokenAction());
     }
   }, [token]);
   const requestCameraPermission = async () => {
@@ -81,18 +76,18 @@ function IdentityScanner() {
       case 5002:
       case 5039:
         console.error('errorMessage ', errorMessage);
-        await fetchOCRToken(dispatch);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction());
         await launchOCR();
         break;
       case 7001:
         console.error('NO INTERNET ', errorMessage);
         setTimeout(() => {
-          void launchOCR();
+          dispatch(UserIdentityModule.actions.getValifyTokenAction());
         }, 2000);
         break;
       case 7004:
         console.error('errorMessage ', errorMessage);
-        await fetchOCRToken(dispatch); // TODO make different handler
+        dispatch(UserIdentityModule.actions.getValifyTokenAction());
         break;
       default:
         console.error('UNKOWEN OCR ERROR ', errorMessage);

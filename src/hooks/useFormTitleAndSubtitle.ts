@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { getCurrentStepSelector } from '@/store/localStore/valifyStore/selectors';
+import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { OnboardingForms } from '@/enums/Workflows';
 
 export const useFormTitleAndSubtitle = () => {

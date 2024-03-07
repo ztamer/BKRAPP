@@ -23,7 +23,7 @@ const initialState = {
   termsAndConditions: null,
 };
 
-export const valifyReducer = produce(
+export const UserIdentityReducer = produce(
   // eslint-disable-next-line @typescript-eslint/default-param-last
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;

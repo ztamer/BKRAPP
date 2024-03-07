@@ -100,13 +100,8 @@ const FilterModal = () => {
       actionText={'Filter'}
       isLoading={false}
       handleClose={closeBottomSheet}>
-      <ScrollView
-        style={layout.flex_1}
-        onLayout={event => {
-          const { height } = event.nativeEvent.layout;
-          console.log('ScrollView height:', height);
-        }}>
-        <View style={[gutters.marginVertical_12]}>
+      <ScrollView>
+        <View style={[gutters.marginVertical_12, layout.flex_1]}>
           <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
             Sorting
           </BaseText>

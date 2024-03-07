@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
-import { getTermsSelector } from '@/store/localStore/valifyStore/selectors';
-import { fetchTermsAndConditions } from '@/store/localStore/valifyStore/action';
+import { getTermsSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { getTermsAndConditionsAction } from '@/store/localStore/userIdentityStore/action';
 import { BaseText } from '@/components/atoms';
 import { SafeScreen } from '@/components/template';
 import { ScrollView, View } from 'react-native';
@@ -62,9 +62,9 @@ const TermsAndConditionsScreen =
       if (terms) {
         setTermsAndConditions(terms as TermAndCondition[]);
       } else {
-        void fetchTermsAndConditions(dispatch);
+        dispatch(getTermsAndConditionsAction());
       }
-    }, [terms]);
+    }, [terms, dispatch]);
     return (
       <SafeScreen title={'Terms & conditions'} displayBackIcon>
         <ScrollView>
