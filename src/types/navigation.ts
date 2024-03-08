@@ -16,7 +16,7 @@ export type ApplicationStackParamList = {
   [Pages.HOME_SCREEN]: undefined;
   [Pages.MERCHANT_LIST]: { merchantCategory: string };
   [Pages.UNDER_CONSTRUCTION]: undefined;
-  [Pages.VALIFY_RECAP_INFORMATION_SCREEN]: undefined;
+  [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: UniversityDataItem };

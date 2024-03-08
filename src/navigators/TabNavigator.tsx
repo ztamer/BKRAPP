@@ -89,10 +89,11 @@ function BottomTabNavigator() {
     <Tab.Navigator
       screenOptions={{
         tabBarStyle: {
+          position: 'absolute',
           borderTopLeftRadius: 20,
           borderTopRightRadius: 20,
           backgroundColor: 'white',
-          borderColor: 'white',
+          borderColor: '#F8F8F8',
         },
       }}>
       <Tab.Screen

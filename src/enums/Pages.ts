@@ -9,7 +9,7 @@ export enum Pages {
   LOAN_VALIDATION_SCREEN = 'LoanValidationScreen',
   DEPENDENT_DETAILS_SCREEN = 'DependentDetails',
   MERCHANT_DETAILS_SCREEN = 'MerchantDetails',
-  VALIFY_RECAP_INFORMATION_SCREEN = 'ValifyRecapInformationScreen',
+  USER_INFORMATION_SCREEN = 'UserInformationScreen',
   NATIVE_LOAN_SIMULATION_SCREEN = 'NativeLoanSimulator',
   PASSCODE_SCREEN = 'PassCodeScreen',
   PROFILE_SCREEN = 'ProfileScreen',

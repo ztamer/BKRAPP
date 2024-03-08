@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { View, Platform, Text, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
-import { ImageVariant } from '@/components/atoms';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
-import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
-import { BusinessProcessWrapper } from '@/components/template';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { SafeScreen } from '@/components/template';
 import { OCR_LUNCHING_PARAMS } from '@/config/valifyConfig';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
@@ -19,11 +18,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { APIS } from '@/config/endPoints';
 import { UserIdentityModule } from '@/store/localStore';
+import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { LightIcon } from '@/components/atoms/Icons';
+import { Stepper } from '@/components/molecules';
+import { StepsProp } from '@/components/molecules/Stepper';
 
 function IdentityScanner({
   navigation,
 }: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
-  const { gutters, layout, fonts, images } = useTheme();
+  const { gutters, layout, colors, borders } = useTheme();
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
@@ -114,7 +118,7 @@ function IdentityScanner({
           }
           dispatch(successGetScanDataAction(response));
           setIsLoading(true);
-          navigation.navigate(Pages.VALIFY_RECAP_INFORMATION_SCREEN);
+          navigation.navigate(Pages.USER_INFORMATION_SCREEN);
         } else {
           console.error('invalid ocr response ', response);
           dispatch(errorGetScanDataAction(response));
@@ -130,49 +134,58 @@ function IdentityScanner({
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
-      navigation.navigate(Pages.VALIFY_RECAP_INFORMATION_SCREEN);
+      navigation.navigate(Pages.USER_INFORMATION_SCREEN);
     } else if (authToken) {
       void launchOCR();
     }
   };
-
+  const steps: StepsProp = [
+    { label: 'National ID', status: 'current' },
+    { label: 'Personal info', status: 'future' },
+    { label: 'Children details', status: 'future' },
+  ];
   return (
-    <BusinessProcessWrapper showLanguageButton={false}>
+    <SafeScreen title={'Loan request'} displayBackIcon>
       {isLoading ? (
         <View style={[layout.flex_1, layout.justifyCenter]}>
           <ActivityIndicator size={'large'} />
         </View>
       ) : (
         <>
-          <View style={[layout.colVCenter]}>
-            <ImageVariant
-              source={images.scan.scan_illustration}
-              style={gutters.marginVertical_16}
-            />
-            <Text
-              style={[
-                fonts.size_24,
-                fonts.bold,
-                fonts.dark,
-                layout.center,
-                gutters.marginVertical_16,
-              ]}>
+          <Stepper steps={steps} />
+          <View style={[gutters.marginVertical_20, gutters.rowGap_18]}>
+            <BaseText
+              variant={TextVariant.H2}
+              color={'primary'}
+              weight={TextWeight.Bold}
+              textAlign={'left'}>
               {t('scanner:subtitle')}
-            </Text>
-            <Text style={[fonts.alignCenter, fonts.dark]}>
-              {t('scanner:scanBtn')}
-            </Text>
+            </BaseText>
+            <View
+              style={[
+                layout.row,
+                layout.justifyStart,
+                gutters.columnGap_20,
+                borders.rounded_4,
+                gutters.paddingVertical_12,
+                { backgroundColor: colors.warning },
+              ]}>
+              <LightIcon style={gutters.marginHorizontal_12} />
+              <BaseText variant={TextVariant.M}>
+                Make sure you re in a well sit place
+              </BaseText>
+            </View>
+            <BaseButton
+              style={[borders.rounded_24, gutters.marginHorizontal_20]}
+              onPress={onScanHandle}
+              label={t('scanner:subtitle')}
+              width={moderateScale(320)}
+              height={moderateScale(55)}
+            />
           </View>
-          <BaseButton
-            onPress={onScanHandle}
-            label={t('scanner:subtitle')}
-            style={[gutters.marginVertical_80]}
-            width={moderateScale(259)}
-            height={moderateScale(39)}
-          />
         </>
       )}
-    </BusinessProcessWrapper>
+    </SafeScreen>
   );
 }
 export default IdentityScanner;

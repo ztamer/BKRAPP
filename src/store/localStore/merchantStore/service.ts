@@ -25,7 +25,8 @@ export class MerchantServices {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
-          this.applicationContext.getApiConfig().PUBLIC.VALIFY.GET_VALIFY_TOKEN,
+          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
+            .GET_UNIVERSITIES,
           {
             ...value,
           },

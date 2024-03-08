@@ -11,7 +11,6 @@ export const OCR_LUNCHING_PARAMS = {
   return_data_validation_error: true,
   review_data: true,
   capture_only_mode: false,
-  primary_color: '#0000FF',
   headers: {},
   enable_logging: true,
 };

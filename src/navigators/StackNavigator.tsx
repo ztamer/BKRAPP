@@ -15,7 +15,7 @@ import {
   SearchMerchant,
   TipsScreen,
   UnderConstruction,
-  ValifyRecapInformationScreen,
+  UserInformationScreen,
   WelcomeScreen,
   ProfileScreen,
   TermsAndConditionsScreen,
@@ -54,8 +54,8 @@ function MainStackNavigator() {
           />
           <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
           <Stack.Screen
-            name={Pages.VALIFY_RECAP_INFORMATION_SCREEN}
-            component={ValifyRecapInformationScreen}
+            name={Pages.USER_INFORMATION_SCREEN}
+            component={UserInformationScreen}
           />
         </>
       )}

@@ -12,7 +12,7 @@ const colorsLight = {
   purple500: '#44427D',
   purple100: '#E1E1EF',
   // Primary colors:
-  primary: '#0F4B8D',
+  primary: '#2D3648',
   dark: '#2C2C2C',
   light: '#FFFFFF',
 
@@ -28,6 +28,7 @@ const colorsLight = {
 
   // Accent colors:
   accent: '#FFB500',
+  warning: '#FFF1CE',
   accentDark: '#FF9C48',
 
   // Grayscale colors:
@@ -35,7 +36,7 @@ const colorsLight = {
   graySoft: '#DEDFE0',
   grayLight: '#C7C7D2',
   grayUltraLight: '#F9F9FA',
-  primaryLight: '#5C529A',
+  primaryLight: '#0F4B8D',
   shadowColor: '#4B7DE1',
 } as const;
 
@@ -47,6 +48,7 @@ const colorsDark = {
   purple500: '#A6A4F0',
   purple100: '#252732',
   purple50: '#1B1A23',
+  primary: '#2D3648',
 } as const;
 
 const sizes = [5, 10, 12, 14, 16, 18, 20, 24, 32, 40, 80] as const;

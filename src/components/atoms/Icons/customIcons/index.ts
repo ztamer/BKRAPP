@@ -11,4 +11,5 @@ export { default as CalculatorIcon } from './calculator.svg';
 export { default as FilterIcon } from './mi_filter.svg';
 export { default as BackIcon } from './arrow-back.svg';
 export { default as InfoIcon } from './info-icon.svg';
+export { default as LightIcon } from './light.svg';
 export { default as CalculatorFilledIcon } from './calculator-selected.svg';

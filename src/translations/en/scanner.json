@@ -1,7 +1,7 @@
 {
   "title": "Scan",
   "scanBtn": "Start Identification",
-  "subtitle": "Scan your ID document",
+  "subtitle": "Scan National ID",
   "description": "Please make sure that all information is within the borders of the scanner",
   "PersonalInformation": "Personal information",
   "AdditionalInformation": {

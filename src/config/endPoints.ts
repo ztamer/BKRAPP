@@ -100,6 +100,14 @@ export const APIS: any = {
         mock: Mock.ValifyMock.userData,
       },
     },
+    MERCHANTS: {
+      GET_UNIVERSITIES: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/university/search`,
+        method: 'POST',
+        useMock: true,
+        mock: UNIVERSITY_DATA,
+      },
+    },
     FAQS: {
       GET_FAQS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/faq/list`,
@@ -182,14 +190,6 @@ export const APIS: any = {
       GET_ATM_DETAIL: {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/atm`,
         method: 'POST',
-      },
-    },
-    MERCHANTS: {
-      GET_UNIVERSITIES: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/university/search`,
-        method: 'POST',
-        useMock: true,
-        mock: UNIVERSITY_DATA,
       },
     },
   },

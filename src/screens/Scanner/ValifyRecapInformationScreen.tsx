@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { useTheme } from '@/theme';
-import { TaskScreen } from '@/components/template';
+import { SafeScreen, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
@@ -11,20 +10,18 @@ import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStor
 import { ValifyMock } from '@/__mocks__/valify';
 import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';
-import { useFormTitleAndSubtitle } from '@/hooks/useFormTitleAndSubtitle';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { Stepper } from '@/components/molecules';
+import { StepsProp } from '@/components/molecules/Stepper';
 
-const ValifyRecapInformationScreen =
-  ({}: ApplicationScreenProps<Pages.VALIFY_RECAP_INFORMATION_SCREEN>) => {
-    const { fonts, gutters } = useTheme();
+const UserInformationScreen =
+  ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
     const [userData, setUserData] = useState<any>(null);
     const OCRData = useSelector(getValifyUserObjectSelector);
     const task = useSelector(BusinessProcessModule.selectors.taskSelector);
     const isTaskLoading = useSelector(
       BusinessProcessModule.selectors.continueProcessLoadingSelector,
     );
-    const { title, subtitle } = useFormTitleAndSubtitle();
-
     useEffect(() => {
       let userOCRData;
       if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
@@ -68,33 +65,32 @@ const ValifyRecapInformationScreen =
       };
     };
     const { openLink } = useLoginScreenLogic();
+    const steps: StepsProp = [
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'current' },
+      { label: 'Children details', status: 'future' },
+    ];
     return (
-      <View style={gutters.marginBottom_80}>
-        {task && (
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            isLoading={isTaskLoading}
-            clear={() => {
-              console.log('************clear**********************');
-            }}
-            title={title}
-            titleStyle={[
-              fonts.size_32,
-              fonts.bold,
-              fonts.textLeft,
-              fonts.textSecondary,
-            ]}
-            onProcessEnd={() => {
-              void openLink();
-            }}
-            additionalData={userData}
-            ocrUser={userData}
-            subTitle={subtitle}
-            subTitleStyle={[fonts.dark]}
-          />
-        )}
-      </View>
+      <SafeScreen title={'Loan request'} displayBackIcon>
+        <Stepper steps={steps} />
+        <View>
+          {task && (
+            <TaskScreen
+              taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+              task={task}
+              isLoading={isTaskLoading}
+              clear={() => {
+                console.log('************clear**********************');
+              }}
+              onProcessEnd={() => {
+                void openLink();
+              }}
+              additionalData={userData}
+              ocrUser={userData}
+            />
+          )}
+        </View>
+      </SafeScreen>
     );
   };
-export default ValifyRecapInformationScreen;
+export default UserInformationScreen;

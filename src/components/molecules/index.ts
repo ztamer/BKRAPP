@@ -10,3 +10,4 @@ export { default as NavigationItem } from './NavigationItem';
 export { default as LabeledIcon } from './LabeledIcon/LabeledIcon';
 export { default as AlphabetButton } from './AlphabetButton';
 export { default as FilterButton } from './FilterButton';
+export { default as Stepper } from './Stepper';
