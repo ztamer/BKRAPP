@@ -8,7 +8,7 @@ import {
   errorGetUniversitiesAction,
   successGetUniversitiesAction,
 } from '@/store/localStore/merchantStore/action';
-import { UniversityDataItem } from '@/types/schemas/merchant';
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 import { MerchantServices } from '@/store/localStore/merchantStore/service';
 import { GET_UNIVERSITIES } from '@/store/localStore/merchantStore/constant';
 
@@ -18,8 +18,7 @@ function* fetchMerchants(data: AnyAction): Generator<any, any, any> {
     const merchantServices = new MerchantServices(
       globalApplicationContext as IApplicationContext,
     );
-
-    const merchantList: UniversityDataItem[] =
+    const merchantList: MerchantBranchDto[] =
       yield merchantServices.fetchMerchantList(data.payload);
     yield put(successGetUniversitiesAction(merchantList));
   } catch (e) {

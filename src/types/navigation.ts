@@ -1,6 +1,6 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
 import type { StackScreenProps } from '@react-navigation/stack';
-import { AcademicLevel, UniversityDataItem } from '@/types/schemas/merchant';
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
 
 export type ApplicationStackParamList = {
@@ -14,12 +14,12 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
-  [Pages.MERCHANT_LIST]: { merchantCategory: string };
+  [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.UNDER_CONSTRUCTION]: undefined;
   [Pages.USER_INFORMATION_SCREEN]: undefined;
-  [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: AcademicLevel };
+  [Pages.LOAN_SIMULATION_SCREEN]: { academicLevel: any };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
-  [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: UniversityDataItem };
+  [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
 };

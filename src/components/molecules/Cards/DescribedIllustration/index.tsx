@@ -6,12 +6,12 @@ import { ImageVariant } from '@/components/atoms';
 
 interface ClauseProps {
   imageLink?: string;
-  descriptiveText: string;
+  descriptiveText?: string;
   navigateToDetails?: () => void;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
   imageLink,
-  descriptiveText,
+  descriptiveText = '',
   navigateToDetails,
 }) => {
   const { gutters, fonts, layout, borders, common } = useTheme();

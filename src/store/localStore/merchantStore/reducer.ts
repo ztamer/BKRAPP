@@ -8,12 +8,14 @@ import {
   GET_UNIVERSITIES_ERROR,
   GET_UNIVERSITIES_SUCCESS,
   SET_SELECTED_MERCHANT,
+  SET_SELECTED_MERCHANT_TYPE,
 } from './constant';
 
 const initialState = {
   universitiesList: null,
   selectedMerchant: null,
   currentMerchantPage: null,
+  merchantSelectedType: null,
   isMerchantLastPage: false,
   loading: false,
   error: null,
@@ -29,6 +31,9 @@ export const merchantReducer = produce(
         break;
       case SET_SELECTED_MERCHANT:
         draft.selectedMerchant = action.payload;
+        break;
+      case SET_SELECTED_MERCHANT_TYPE:
+        draft.merchantSelectedType = action.payload;
         break;
       case GET_IS_LAST_PAGE:
         draft.isMerchantLastPage = action.payload;

@@ -34,9 +34,7 @@ function MerchantDetailsScreen({
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<OrganizationLevel>();
   const [selectedSubLevel, setSelectedSubLevel] = useState<AcademicLevel>();
-  const [categoriesList, setCategoriesList] = useState<
-    OrganizationLevel[] | null
-  >(null);
+  const [categoriesList] = useState<OrganizationLevel[] | null>(null);
   const [organizationList, setOrganizationList] = useState<
     { key: number; value: string }[] | null
   >();
@@ -72,7 +70,7 @@ function MerchantDetailsScreen({
   }, [selectedAcademicLevel]);
   useEffect(() => {
     if (orgDetails) {
-      setCategoriesList(orgDetails?.organizationLevels);
+      // setCategoriesList(orgDetails?.organizationLevels ?? []); TODO once levels are decided
     }
   }, [orgDetails]);
   useEffect(() => {
@@ -125,7 +123,7 @@ function MerchantDetailsScreen({
     require('@/theme/assets/images/default-illustration.png'),
   ];
   return (
-    <SafeScreen title={orgDetails?.name} displayBackIcon>
+    <SafeScreen title={'orgDetails?.name'} displayBackIcon>
       <ScrollView>
         <View style={layout.center}>
           <ImageVariant

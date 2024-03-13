@@ -10,16 +10,12 @@ import {
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
-import {
-  MerchantCategories,
-  MerchantCategory,
-  UniversityDataItem,
-} from '@/types/schemas/merchant';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   selectMerchantIsLastPage,
   selectMerchantList,
   selectMerchantPage,
+  selectMerchantSelectedType,
 } from '@/store/localStore/merchantStore/selectors';
 import { getUniversitiesAction } from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
@@ -28,6 +24,7 @@ import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import SafeScreen from '../../components/template/SafeScreen/SafeScreen';
 
 export type EducationalSystem = {
@@ -56,22 +53,24 @@ const MerchantList = ({
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
   const { t } = useTranslation(['common']);
   const [refreshing, setRefreshing] = useState(false);
-  const merchantCategory: MerchantCategory | undefined =
-    MerchantCategories.find(cat => {
-      return cat.id === route.params?.merchantCategory;
-    });
+  const merchantCategory: IMerchantType | undefined =
+    route.params?.merchantCategory;
   const [universities, setUniversities] = useState<
-    UniversityDataItem[] | null
+    MerchantBranchDto[] | null
   >();
   const [title, setTitle] = useState<string>('');
-  const universitiesList = useSelector(selectMerchantList);
+  const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
+  const merchantType = useSelector(selectMerchantSelectedType);
   const currentMerchantPage = useSelector(selectMerchantPage);
   const isLastPage = useSelector(selectMerchantIsLastPage);
   const { layout, gutters, borders, common } = useTheme();
   const dispatch = useDispatch();
   const verticalRef = useRef<ScrollView>(null);
   const flatListRefs = useRef<{
-    [key: string]: FlatList<UniversityDataItem> | null;
+    [key: string]: FlatList<MerchantBranchDto> | null;
+  }>({});
+  const [groupedUniversities, setGroupedUniversities] = useState<{
+    [key: string]: MerchantBranchDto[] | null;
   }>({});
   const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
@@ -85,16 +84,26 @@ const MerchantList = ({
     if (merchantCategory) {
       setTitle(
         i18next.language === Languages.AR
-          ? merchantCategory.valueAR
+          ? merchantCategory.valueAr
           : merchantCategory.valueEn,
       );
+      if (merchantType && merchantType !== merchantCategory) {
+        handleQuery();
+      }
     } else {
-      setTitle(route.params?.merchantCategory);
+      handleQuery();
     }
-  }, [merchantCategory]);
+  }, [merchantCategory, merchantType]);
   const handleQuery = () => {
     dispatch(
       getUniversitiesAction({
+        filters: [
+          {
+            key: 'branchType',
+            operator: 'EQUAL',
+            value: merchantCategory,
+          },
+        ],
         page: 0,
         size: 10,
       }),
@@ -106,17 +115,56 @@ const MerchantList = ({
       handleQuery();
     } else {
       setUniversities(universitiesList);
-      setStartingLetters(
-        [
-          ...new Set(
-            universitiesList?.map(university =>
-              university.name.charAt(0).toUpperCase(),
-            ),
-          ),
-        ].sort((a, b) => a.localeCompare(b)),
-      );
     }
   }, [universitiesList]);
+  const updateGroupedUniversities = () => {
+    const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
+      {};
+    universities?.forEach(university => {
+      let firstLetter = '';
+      if (i18next.language === Languages.AR && university.descriptionAr) {
+        firstLetter = university.descriptionAr.charAt(0);
+      } else if (
+        i18next.language === Languages.EN &&
+        university.descriptionEn
+      ) {
+        firstLetter = university.descriptionEn.charAt(0).toUpperCase();
+      } else {
+        firstLetter = '#';
+      }
+      if (!updatedGroupedUniversities[firstLetter]) {
+        updatedGroupedUniversities[firstLetter] = [];
+      }
+      updatedGroupedUniversities[firstLetter].push(university);
+    });
+    setGroupedUniversities(updatedGroupedUniversities);
+  };
+  useEffect(() => {
+    if (universities && universities.length) {
+      if (i18next.language === Languages.AR) {
+        setStartingLetters(
+          [
+            ...new Set(
+              universities?.map(university =>
+                university.descriptionAr.charAt(0).toUpperCase(),
+              ),
+            ),
+          ].sort((a, b) => a.localeCompare(b)),
+        );
+      } else {
+        setStartingLetters(
+          [
+            ...new Set(
+              universities?.map(university =>
+                university.descriptionEn.charAt(0).toUpperCase(),
+              ),
+            ),
+          ].sort((a, b) => a.localeCompare(b)),
+        );
+      }
+      updateGroupedUniversities();
+    }
+  }, [universities]);
   useEffect(() => {
     if (startingLetters && startingLetters?.length > 0) {
       setSelectedLetter(startingLetters[0]);
@@ -132,20 +180,21 @@ const MerchantList = ({
       );
     }
   };
-  const handleApplyLoanBtn = (item: UniversityDataItem) => {
+  const handleApplyLoanBtn = (item: MerchantBranchDto) => {
     navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
       orgDetails: item,
     });
   };
-  const renderItem: ListRenderItem<UniversityDataItem> = ({ item }) => (
+  const renderItem: ListRenderItem<MerchantBranchDto> = ({ item }) => (
     <DescribedIllustration
-      imageLink={item.imagePath}
-      key={item.id}
+      key={item.merchant?.id}
       navigateToDetails={() => {
         handleApplyLoanBtn(item);
       }}
       descriptiveText={
-        i18next.language === Languages.AR ? item.titleAR : item.name
+        i18next.language === Languages.AR
+          ? item.merchant?.nameAr
+          : item.merchant?.nameEn
       }
     />
   );
@@ -173,15 +222,7 @@ const MerchantList = ({
     }
   }, [selectedLetter, startingLetters, scrollIndex, verticalRef]);
 
-  const groupedUniversities: { [key: string]: UniversityDataItem[] } = {};
-  universitiesList?.forEach(university => {
-    const firstLetter = university.name.charAt(0).toUpperCase();
-    if (!groupedUniversities[firstLetter]) {
-      groupedUniversities[firstLetter] = [];
-    }
-    groupedUniversities[firstLetter].push(university);
-  });
-  const assignRef = (ref: FlatList<UniversityDataItem>, letter: string) => {
+  const assignRef = (ref: FlatList<any>, letter: string) => {
     if (ref) {
       flatListRefs.current[letter] = ref;
     }
@@ -258,20 +299,21 @@ const MerchantList = ({
         </View>
         <ScrollView nestedScrollEnabled ref={verticalRef} style={layout.shrink}>
           {startingLetters &&
+            groupedUniversities &&
             startingLetters.map(letter => (
               <View key={letter}>
                 <BaseText variant={TextVariant.H3}>{letter}</BaseText>
                 <FlatList
-                  ref={(ref: FlatList<UniversityDataItem>) => {
+                  ref={(ref: FlatList<MerchantBranchDto>) => {
                     assignRef(ref, letter);
                   }}
                   data={groupedUniversities[letter]}
                   renderItem={renderItem}
                   horizontal
                   keyExtractor={(
-                    university: UniversityDataItem,
+                    university: MerchantBranchDto,
                     index: number,
-                  ) => `merchant-${university.id}-${index}`}
+                  ) => `merchant-${university?.merchant?.id ?? ''}-${index}`}
                   refreshControl={
                     <RefreshControl
                       refreshing={refreshing}

@@ -22,6 +22,7 @@ import { ArrowLineIcon } from '@/components/atoms/Icons';
 import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
 import { LabeledIcon } from '@/components/molecules';
+import { IMerchantType } from '@/types/schemas/merchant';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { layout, gutters } = useTheme();
@@ -44,7 +45,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       }}
     />
   );
-  const handleMerchantSelected = (id: string) => {
+  const handleMerchantSelected = (id: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: id });
   };
   return (

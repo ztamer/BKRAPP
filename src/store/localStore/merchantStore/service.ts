@@ -1,5 +1,4 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
-import { UNIVERSITY_DATA } from '@/__mocks__/simulator';
 
 /**
  * Effects core service business
@@ -17,7 +16,7 @@ export class MerchantServices {
   }
 
   /**
-   * Get all issued Effects
+   * Get all merchants
    * @returns {Promise}
    */
 
@@ -32,11 +31,7 @@ export class MerchantServices {
           },
         )
         .then((data: any) => {
-          if (typeof data === 'string') {
-            resolve(UNIVERSITY_DATA);
-          } else {
-            resolve(data);
-          }
+          resolve(data?.content);
         })
         .catch((error: any) => {
           reject(error);

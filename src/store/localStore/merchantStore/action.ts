@@ -1,4 +1,3 @@
-import { UniversityDataItem } from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_SUCCESS,
@@ -6,11 +5,16 @@ import {
   GET_CURRENT_MERCHANT_PAGE,
   GET_IS_LAST_PAGE,
   SET_SELECTED_MERCHANT,
+  SET_SELECTED_MERCHANT_TYPE,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
   payload: req,
+});
+export const setSelectedMerchantTypeAction = (merchant?: any) => ({
+  type: SET_SELECTED_MERCHANT_TYPE,
+  payload: merchant,
 });
 export const setSelectedMerchantAction = (merchant?: any) => ({
   type: SET_SELECTED_MERCHANT,
@@ -25,9 +29,7 @@ export const setLastPageAction = (page: boolean) => ({
   payload: page,
 });
 
-export const successGetUniversitiesAction = (
-  response: UniversityDataItem[],
-) => ({
+export const successGetUniversitiesAction = (response: any[]) => ({
   type: GET_UNIVERSITIES_SUCCESS,
   payload: response,
 });

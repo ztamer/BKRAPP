@@ -1,14 +1,16 @@
-import { UniversityDataItem } from '@/types/schemas/merchant';
 import { MERCHANT_KEY_IN_STORE } from './constant';
 
 export const selectMerchantList = (state: any) => {
-  return state[MERCHANT_KEY_IN_STORE]?.universitiesList as UniversityDataItem[];
+  return state[MERCHANT_KEY_IN_STORE]?.universitiesList as any[];
 };
 export const selectMerchantPage = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.currentMerchantPage as number;
 };
 export const selectMerchantIsLastPage = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.isMerchantLastPage;
+};
+export const selectMerchantSelectedType = (state: any) => {
+  return state[MERCHANT_KEY_IN_STORE]?.merchantSelectedType;
 };
 export const getMerchantLoaderSelector = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.loading;

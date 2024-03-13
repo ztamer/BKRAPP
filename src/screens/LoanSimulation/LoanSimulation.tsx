@@ -4,7 +4,6 @@ import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { AcademicLevel } from '@/types/schemas/merchant';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
@@ -51,7 +50,7 @@ const LoanSimulationScreen = ({
       }),
     );
   };
-  const levelDetails: AcademicLevel = route.params?.academicLevel || {
+  const levelDetails: any = route.params?.academicLevel || {
     id: 3,
     subLevelTitle: 'KG3',
     fees: '300.000',

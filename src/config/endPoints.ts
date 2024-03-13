@@ -1,5 +1,4 @@
 import { Mock } from '@/__mocks__';
-import { UNIVERSITY_DATA } from '@/__mocks__/simulator';
 import * as env from '../../env.json';
 
 export const SESSION = {
@@ -102,10 +101,9 @@ export const APIS: any = {
     },
     MERCHANTS: {
       GET_UNIVERSITIES: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/university/search`,
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchantBranch/search`,
         method: 'POST',
-        useMock: true,
-        mock: UNIVERSITY_DATA,
+        useMock: false,
       },
     },
     FAQS: {
@@ -135,23 +133,19 @@ export const APIS: any = {
       GET_LOANS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/simulator/loans`,
         method: 'GET',
-        mock: Mock.SimulatorMock.carLoan,
       },
       GET_LOAN_CATEGORIES: {
         url: `${API_BASIC_URL.UNSECURED_API}api/simulator/loans/category`,
         method: 'GET',
         useMock: USE_MOCK,
-        mock: Mock.SimulatorMock.LoanCategories,
       },
       GET_SAVINGS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/simulator/saving`,
         method: 'GET',
-        mock: Mock.SimulatorMock.Eapargne,
       },
       GET_SAVING_CATEGORIES: {
         url: `${API_BASIC_URL.UNSECURED_API}api/simulator/saving/category`,
         method: 'GET',
-        mock: Mock.SimulatorMock.SavingsCategories,
       },
     },
     CONTACT: {

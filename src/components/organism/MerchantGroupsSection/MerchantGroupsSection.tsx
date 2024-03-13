@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   FlatList,
   ImageBackground,
   ListRenderItem,
-  RefreshControl,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -14,38 +13,32 @@ import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 
 import i18next from 'i18next/index';
-import { MerchantCategories, MerchantCategory } from '@/types/schemas/merchant';
+import { IMerchantType, merchantType } from '@/types/schemas/merchant';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
+import { useDispatch } from 'react-redux';
+import { setSelectedMerchantTypeAction } from '@/store/localStore/merchantStore/action';
 
 type MerchantGroupsProps = {
-  onPress: (id: string) => void;
+  onPress: (id: IMerchantType) => void;
 };
 const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
-  const [refreshing, setRefreshing] = useState(false);
   const { images, layout } = useTheme();
-  const handleEndReached = () => {
-    // TO do fetch featured next
-  };
-  const handleRefresh = () => {
-    setRefreshing(true);
-    setRefreshing(false);
-  };
-  const handleSelectCategory = (id: string) => {
+  const dispatch = useDispatch();
+  const handleSelectCategory = (id: IMerchantType) => {
+    dispatch(setSelectedMerchantTypeAction(id));
     onPress(id);
   };
-  const renderCategoryItem: ListRenderItem<MerchantCategory> = ({ item }) => (
-    <TouchableOpacity
-      key={item.id}
-      onPress={() => handleSelectCategory(item.id)}>
+  const renderCategoryItem: ListRenderItem<IMerchantType> = ({ item }) => (
+    <TouchableOpacity key={item.id} onPress={() => handleSelectCategory(item)}>
       <ImageBackground
         source={images.defaultIllustration}
         style={[{ width: moderateScale(190), height: moderateScale(110) }]}
         resizeMode={'cover'}>
         <View style={[layout.absolute, styles.bgImage]}>
           <BaseText variant={TextVariant.M}>
-            {i18next.language === Languages.AR ? item.valueAR : item.valueEn}
+            {i18next.language === Languages.AR ? item.valueAr : item.valueEn}
           </BaseText>
         </View>
       </ImageBackground>
@@ -61,21 +54,12 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
         {t('ExplorePerCategory')}
       </BaseText>
       <FlatList
-        data={MerchantCategories}
+        data={merchantType}
         renderItem={renderCategoryItem}
-        numColumns={2}
+        horizontal
         keyExtractor={item => `category-${item.id}`}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => handleRefresh()}
-            colors={['#0034AF']}
-            tintColor={'#0034AF'}
-          />
-        }
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        onEndReached={handleEndReached}
       />
     </View>
   );

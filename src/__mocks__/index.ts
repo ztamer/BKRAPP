@@ -7,7 +7,6 @@ import { FaqsMock } from './faqs';
 import { LegalNoticeMock } from './legalNotice';
 import { LoansMock } from './loans';
 import { NotificationsMock } from './notifications';
-import { SimulatorMock } from './simulator';
 import { GeneralError } from './generalError';
 import { BusinessProcessMock } from './businessProcess';
 
@@ -17,7 +16,6 @@ export const Mock = {
   NotificationsMock,
   LoansMock,
   LegalNoticeMock,
-  SimulatorMock,
   DevicesMock,
   FaqsMock,
   CurrenciesMock,
