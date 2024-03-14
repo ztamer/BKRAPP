@@ -87,6 +87,10 @@ export const APIS: any = {
     },
   },
   PUBLIC: {
+    LOOKUPS: {
+      url: `${API_BASIC_URL.PUBLIC_API}lookups`,
+      method: 'GET',
+    },
     VALIFY: {
       GET_VALIFY_TOKEN: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/accessToken`,
@@ -128,7 +132,6 @@ export const APIS: any = {
         mock: Mock.LegalNoticeMock.LegalNotice,
       },
     },
-
     SIMULATOR: {
       GET_LOANS: {
         url: `${API_BASIC_URL.UNSECURED_API}api/simulator/loans`,

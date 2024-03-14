@@ -6,9 +6,11 @@ import {
 } from '@platform/rise-frontend-core';
 import {
   errorGetUniversitiesAction,
+  getMerchantCurrentPageAction,
+  setLastPageAction,
   successGetUniversitiesAction,
 } from '@/store/localStore/merchantStore/action';
-import { MerchantBranchDto } from '@/types/schemas/merchant';
+import { Response } from '@/types/schemas/merchant';
 import { MerchantServices } from '@/store/localStore/merchantStore/service';
 import { GET_UNIVERSITIES } from '@/store/localStore/merchantStore/constant';
 
@@ -18,9 +20,12 @@ function* fetchMerchants(data: AnyAction): Generator<any, any, any> {
     const merchantServices = new MerchantServices(
       globalApplicationContext as IApplicationContext,
     );
-    const merchantList: MerchantBranchDto[] =
-      yield merchantServices.fetchMerchantList(data.payload);
-    yield put(successGetUniversitiesAction(merchantList));
+    const merchantList: Response = yield merchantServices.fetchMerchantList(
+      data.payload,
+    );
+    yield put(successGetUniversitiesAction(merchantList.content));
+    yield put(setLastPageAction(merchantList.last));
+    yield put(getMerchantCurrentPageAction(merchantList.number));
   } catch (e) {
     yield put(errorGetUniversitiesAction(e));
     LoggerService.error(e);

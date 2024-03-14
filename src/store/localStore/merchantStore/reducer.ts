@@ -14,7 +14,7 @@ import {
 const initialState = {
   universitiesList: null,
   selectedMerchant: null,
-  currentMerchantPage: null,
+  currentMerchantPage: 0,
   merchantSelectedType: null,
   isMerchantLastPage: false,
   loading: false,

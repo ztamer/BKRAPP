@@ -7,6 +7,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
+import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -50,13 +51,13 @@ const LoanSimulationScreen = ({
       }),
     );
   };
-  const levelDetails: any = route.params?.academicLevel || {
-    id: 3,
-    subLevelTitle: 'KG3',
-    fees: '300.000',
-  };
+  const levelDetails: MerchantBranchAcademicYearDto =
+    route.params?.academicLevel;
   const loanRequestMapper = () => {
-    return { ...levelDetails, requested_amount: levelDetails.fees };
+    return {
+      ...levelDetails,
+      requested_amount: levelDetails.tuitionFees.maxAmount,
+    };
   };
   const loanRequestAdditionalData = loanRequestMapper();
   return (

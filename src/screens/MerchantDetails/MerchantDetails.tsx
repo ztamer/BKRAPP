@@ -14,8 +14,7 @@ import {
 } from 'react-native';
 import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
 import { toNumber } from 'lodash';
-import { CURRENCY } from '@/enums/Currencies';
-import { AcademicLevel, OrganizationLevel } from '@/types/schemas/merchant';
+import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { useTranslation } from 'react-i18next';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch } from 'react-redux';
@@ -23,6 +22,8 @@ import { Workflows } from '@/enums/Workflows';
 import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
 import { LetterIcon, NetworkIcon, PhoneIcon } from '@/components/atoms/Icons';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import i18next from 'i18next/index';
+import { Languages } from '@/enums/Languages';
 
 function MerchantDetailsScreen({
   navigation,
@@ -32,57 +33,38 @@ function MerchantDetailsScreen({
   const orgDetails = route.params?.orgDetails;
   const { t } = useTranslation(['loan']);
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
-    useState<OrganizationLevel>();
-  const [selectedSubLevel, setSelectedSubLevel] = useState<AcademicLevel>();
-  const [categoriesList] = useState<OrganizationLevel[] | null>(null);
+    useState<MerchantBranchAcademicYearDto>();
+  const [academicYearList, setAcademicYearList] = useState<
+    MerchantBranchAcademicYearDto[] | null
+  >(null);
   const [organizationList, setOrganizationList] = useState<
     { key: number; value: string }[] | null
   >();
-  const [schoolYears, setSchoolYears] = useState<
-    { key: number; value: string }[] | null
-  >();
   const handleSelectLevel = (levelId: number) => {
-    const selectedLevel = categoriesList?.find(
-      (item: OrganizationLevel) => item.id === levelId,
+    const selectedLevel = academicYearList?.find(
+      (item: MerchantBranchAcademicYearDto) => item.id === levelId,
     );
     setSelectedAcademicLevel(selectedLevel);
   };
-  const handleSelectYear = (yearId: number) => {
-    setSelectedSubLevel(
-      selectedAcademicLevel?.academicLevels.find(item => {
-        return item.id === yearId;
-      }),
-    );
-  };
-  useEffect(() => {
-    if (selectedAcademicLevel) {
-      setSelectedSubLevel(selectedAcademicLevel?.academicLevels[0]);
-      const yearsOfSelectedLevel = selectedAcademicLevel?.academicLevels.map(
-        (item: AcademicLevel) => {
-          return {
-            key: item.id,
-            value: item.subLevelTitle,
-          };
-        },
-      );
-      setSchoolYears(yearsOfSelectedLevel);
-    }
-  }, [selectedAcademicLevel]);
+
   useEffect(() => {
     if (orgDetails) {
-      // setCategoriesList(orgDetails?.organizationLevels ?? []); TODO once levels are decided
+      setAcademicYearList(orgDetails?.merchantBranchAcademicYears);
     }
   }, [orgDetails]);
   useEffect(() => {
-    if (categoriesList) {
+    if (academicYearList) {
       setOrganizationList(
-        categoriesList.map(item => ({
+        academicYearList.map(item => ({
           key: item.id,
-          value: item.levelTitle,
+          value:
+            i18next.language === Languages.AR
+              ? item.academicYear.nameAr
+              : item.academicYear.nameEn,
         })),
       );
     }
-  }, [categoriesList]);
+  }, [academicYearList]);
   const dispatch = useDispatch();
   const getSimulatorForm = () => {
     dispatch(
@@ -92,13 +74,13 @@ function MerchantDetailsScreen({
     );
   };
   const handleLoanSimulatorRequest = () => {
-    if (selectedSubLevel) {
+    if (selectedAcademicLevel) {
       void getSimulatorForm();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-        academicLevel: selectedSubLevel,
+        academicLevel: selectedAcademicLevel,
       });
     } else {
-      console.error('Invalid selectedAcademicLevel:', selectedSubLevel);
+      console.error('Invalid selectedAcademicLevel:');
     }
   };
 
@@ -123,7 +105,13 @@ function MerchantDetailsScreen({
     require('@/theme/assets/images/default-illustration.png'),
   ];
   return (
-    <SafeScreen title={'orgDetails?.name'} displayBackIcon>
+    <SafeScreen
+      title={
+        i18next.language === Languages.AR
+          ? orgDetails.merchant?.nameAr
+          : orgDetails.merchant?.nameEn
+      }
+      displayBackIcon>
       <ScrollView>
         <View style={layout.center}>
           <ImageVariant
@@ -192,10 +180,9 @@ function MerchantDetailsScreen({
               About the school
             </BaseText>
             <BaseText variant={TextVariant.M}>
-              Repton Cairo provides inspirational learning opportunities for
-              your children, developing, and nurturing them through every stage
-              of their education. Our pupils follow the English National
-              Curriculum (ENC), organised into 5 Key Stages.
+              {i18next.language === Languages.AR
+                ? orgDetails.descriptionAr
+                : orgDetails.descriptionEn}
             </BaseText>
           </View>
           <View style={gutters.rowGap_14}>
@@ -218,39 +205,23 @@ function MerchantDetailsScreen({
                 />
               </>
             )}
-            {selectedAcademicLevel && schoolYears && (
-              <>
-                <BaseText variant={TextVariant.M} textAlign={'left'}>
-                  {t('OrganizationDetails.School_year')}
-                </BaseText>
-                <DropDownSelectBox
-                  setSelected={(val: any) => handleSelectYear(toNumber(val))}
-                  data={schoolYears}
-                  save={'key'}
-                  placeholder={'form_fields.category'}
-                  defaultOption={schoolYears[0]}
-                  search={false}
-                  maxWidth={moderateScale(335)}
-                />
-                {selectedSubLevel && (
-                  <BaseText
-                    variant={TextVariant.S}
-                    style={gutters.marginVertical_16}>
-                    {t('SimulatorScreen.Annual_Tuition')}
-                    {selectedSubLevel.fees + CURRENCY.EGP}
-                  </BaseText>
-                )}
-              </>
-            )}
           </View>
-          <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
-          <BaseText
-            weight={TextWeight.SemiBold}
-            style={[gutters.marginVertical_16]}>
-            <BaseText weight={TextWeight.Bold}>90,000 EGP</BaseText>
-            __
-            <BaseText weight={TextWeight.Bold}>100,000 EGP</BaseText>
-          </BaseText>
+          {selectedAcademicLevel && (
+            <>
+              <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+              <BaseText
+                weight={TextWeight.SemiBold}
+                style={[gutters.marginVertical_16]}>
+                <BaseText weight={TextWeight.Bold}>
+                  {selectedAcademicLevel.tuitionFees.minAmount} EGP
+                </BaseText>
+                __
+                <BaseText weight={TextWeight.Bold}>
+                  {selectedAcademicLevel.tuitionFees.maxAmount} EGP
+                </BaseText>
+              </BaseText>
+            </>
+          )}
           <BaseButton
             label={t('Apply_btn')}
             onPress={handleLoanSimulatorRequest}

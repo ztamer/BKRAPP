@@ -17,7 +17,11 @@ import {
   selectMerchantPage,
   selectMerchantSelectedType,
 } from '@/store/localStore/merchantStore/selectors';
-import { getUniversitiesAction } from '@/store/localStore/merchantStore/action';
+import {
+  getMerchantCurrentPageAction,
+  getUniversitiesAction,
+  setSelectedMerchantTypeAction,
+} from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
@@ -60,7 +64,7 @@ const MerchantList = ({
   >();
   const [title, setTitle] = useState<string>('');
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
-  const merchantType = useSelector(selectMerchantSelectedType);
+  const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
   const currentMerchantPage = useSelector(selectMerchantPage);
   const isLastPage = useSelector(selectMerchantIsLastPage);
   const { layout, gutters, borders, common } = useTheme();
@@ -87,13 +91,14 @@ const MerchantList = ({
           ? merchantCategory.valueAr
           : merchantCategory.valueEn,
       );
-      if (merchantType && merchantType !== merchantCategory) {
+      if (previousSelectedMerchantType !== merchantCategory) {
+        dispatch(setSelectedMerchantTypeAction(merchantCategory));
         handleQuery();
       }
     } else {
       handleQuery();
     }
-  }, [merchantCategory, merchantType]);
+  }, [merchantCategory, previousSelectedMerchantType]);
   const handleQuery = () => {
     dispatch(
       getUniversitiesAction({
@@ -101,10 +106,10 @@ const MerchantList = ({
           {
             key: 'branchType',
             operator: 'EQUAL',
-            value: merchantCategory,
+            value: merchantCategory?.id,
           },
         ],
-        page: 0,
+        page: currentMerchantPage,
         size: 10,
       }),
     );
@@ -172,12 +177,8 @@ const MerchantList = ({
   }, [startingLetters]);
   const handleEndReached = () => {
     if (universitiesList && universities && !isLastPage) {
-      dispatch(
-        getUniversitiesAction({
-          page: currentMerchantPage + 1,
-          size: 10,
-        }),
-      );
+      dispatch(getMerchantCurrentPageAction(currentMerchantPage + 1));
+      handleQuery();
     }
   };
   const handleApplyLoanBtn = (item: MerchantBranchDto) => {

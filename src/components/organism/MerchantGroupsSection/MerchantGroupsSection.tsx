@@ -16,8 +16,6 @@ import i18next from 'i18next/index';
 import { IMerchantType, merchantType } from '@/types/schemas/merchant';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
-import { useDispatch } from 'react-redux';
-import { setSelectedMerchantTypeAction } from '@/store/localStore/merchantStore/action';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -25,9 +23,7 @@ type MerchantGroupsProps = {
 const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout } = useTheme();
-  const dispatch = useDispatch();
   const handleSelectCategory = (id: IMerchantType) => {
-    dispatch(setSelectedMerchantTypeAction(id));
     onPress(id);
   };
   const renderCategoryItem: ListRenderItem<IMerchantType> = ({ item }) => (

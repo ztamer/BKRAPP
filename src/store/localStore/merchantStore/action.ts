@@ -1,3 +1,4 @@
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_SUCCESS,
@@ -12,7 +13,7 @@ export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
   payload: req,
 });
-export const setSelectedMerchantTypeAction = (merchant?: any) => ({
+export const setSelectedMerchantTypeAction = (merchant: IMerchantType) => ({
   type: SET_SELECTED_MERCHANT_TYPE,
   payload: merchant,
 });
@@ -29,7 +30,9 @@ export const setLastPageAction = (page: boolean) => ({
   payload: page,
 });
 
-export const successGetUniversitiesAction = (response: any[]) => ({
+export const successGetUniversitiesAction = (
+  response: MerchantBranchDto[],
+) => ({
   type: GET_UNIVERSITIES_SUCCESS,
   payload: response,
 });

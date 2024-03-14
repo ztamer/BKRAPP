@@ -31,7 +31,7 @@ export class MerchantServices {
           },
         )
         .then((data: any) => {
-          resolve(data?.content);
+          resolve(data);
         })
         .catch((error: any) => {
           reject(error);

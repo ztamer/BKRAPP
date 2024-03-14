@@ -48,6 +48,7 @@ export enum Gender {
   ذكر,
   أنثى,
 }
+
 export interface ReferencePersonDto {
   id: number | null;
   fullName: string;
@@ -73,10 +74,10 @@ export interface MerchantDto {
 }
 
 export interface MerchantBranchAcademicYearDto {
-  id: number | null;
-  merchantBranch: MerchantBranchDto | null;
-  academicYear: AcademicYearDto | null;
-  tuitionFees: TuitionFeesDto | null;
+  id: number;
+  merchantBranch: MerchantBranchDto;
+  academicYear: AcademicYearDto;
+  tuitionFees: TuitionFeesDto;
 }
 
 export interface MerchantBranchCurriculumDto {
@@ -152,13 +153,21 @@ export interface AcademicLevelDto {
   curriculums: CurriculumDto[];
   academicYears: AcademicYearDto[];
 }
-export interface AcademicLevel {
-  id: number;
-  subLevelTitle: string;
-  fees: string;
-}
-export interface OrganizationLevel {
-  id: number;
-  levelTitle: string;
-  academicLevels: AcademicLevel[];
+
+export interface Response {
+  content: MerchantBranchDto[];
+  pageable: string;
+  totalElements: number;
+  totalPages: number;
+  last: boolean;
+  size: number;
+  number: number;
+  sort: {
+    empty: boolean;
+    unsorted: boolean;
+    sorted: boolean;
+  };
+  numberOfElements: number;
+  first: boolean;
+  empty: boolean;
 }

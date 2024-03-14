@@ -1,7 +1,8 @@
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 import { MERCHANT_KEY_IN_STORE } from './constant';
 
 export const selectMerchantList = (state: any) => {
-  return state[MERCHANT_KEY_IN_STORE]?.universitiesList as any[];
+  return state[MERCHANT_KEY_IN_STORE]?.universitiesList as MerchantBranchDto[];
 };
 export const selectMerchantPage = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.currentMerchantPage as number;
