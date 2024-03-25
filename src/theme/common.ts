@@ -117,6 +117,9 @@ const common = () => {
       borderError: {
         borderColor: 'red',
       },
+      width90: {
+        width: '80%',
+      },
       borderSecondary: {
         borderColor: '#0D4261',
       },

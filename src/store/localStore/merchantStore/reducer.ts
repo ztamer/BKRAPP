@@ -4,6 +4,12 @@ import { AnyAction } from 'redux';
 import {
   GET_CURRENT_MERCHANT_PAGE,
   GET_IS_LAST_PAGE,
+  GET_MERCHANT_CATEGORIES,
+  GET_MERCHANT_CATEGORIES_ERROR,
+  GET_MERCHANT_CATEGORIES_SUCCESS,
+  GET_MERCHANT_CURRICULUM,
+  GET_MERCHANT_CURRICULUM_ERROR,
+  GET_MERCHANT_CURRICULUM_SUCCESS,
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_ERROR,
   GET_UNIVERSITIES_SUCCESS,
@@ -14,6 +20,8 @@ import {
 const initialState = {
   universitiesList: null,
   selectedMerchant: null,
+  merchantCategories: null,
+  merchantCurriculum: null,
   currentMerchantPage: 0,
   merchantSelectedType: null,
   isMerchantLastPage: false,
@@ -46,6 +54,28 @@ export const merchantReducer = produce(
         draft.universitiesList = action.payload;
         break;
       case GET_UNIVERSITIES_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_MERCHANT_CATEGORIES:
+        draft.loading = true;
+        break;
+      case GET_MERCHANT_CATEGORIES_SUCCESS:
+        draft.loading = false;
+        draft.merchantCategories = action.payload;
+        break;
+      case GET_MERCHANT_CATEGORIES_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_MERCHANT_CURRICULUM:
+        draft.loading = true;
+        break;
+      case GET_MERCHANT_CURRICULUM_SUCCESS:
+        draft.loading = false;
+        draft.merchantCurriculum = action.payload;
+        break;
+      case GET_MERCHANT_CURRICULUM_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

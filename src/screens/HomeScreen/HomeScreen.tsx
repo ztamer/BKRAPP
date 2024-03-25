@@ -45,8 +45,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       }}
     />
   );
-  const handleMerchantSelected = (id: IMerchantType) => {
-    navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: id });
+  const handleMerchantSelected = (item: IMerchantType) => {
+    navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
   return (
     <BusinessProcessWrapper>

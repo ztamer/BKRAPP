@@ -17,27 +17,13 @@ export enum MerchantType {
   NURSERY = 'NURSERY',
 }
 export interface IMerchantType {
-  id: MerchantType;
-  valueAr: string;
-  valueEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  id: number;
+  key: MerchantType;
+  nameAr: string;
+  nameEn: string;
 }
-export const merchantType: IMerchantType[] = [
-  {
-    id: MerchantType.NURSERY,
-    valueEn: 'Nursery',
-    valueAr: 'Nursery',
-  },
-  {
-    id: MerchantType.SCHOOL,
-    valueEn: 'School',
-    valueAr: 'School',
-  },
-  {
-    id: MerchantType.UNIVERSITY,
-    valueEn: 'University',
-    valueAr: 'University',
-  },
-];
 export enum MerchantBranchType {
   MAIN_BRANCH,
   SUB_BRANCH,
@@ -58,9 +44,15 @@ export interface ReferencePersonDto {
   email: string;
   merchantBranch: MerchantBranchDto | null;
 }
-
+export interface EducationalSystem {
+  id: number;
+  nameAr: string;
+  nameEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+}
 export interface MerchantDto {
-  id: number | null;
+  id: number;
   nameAr: string;
   nameEn: string;
   logo: string;
@@ -81,13 +73,13 @@ export interface MerchantBranchAcademicYearDto {
 }
 
 export interface MerchantBranchCurriculumDto {
-  id: number | null;
-  curriculum: CurriculumDto | null;
-  merchantBranch: MerchantBranchDto | null;
+  id: number;
+  curriculum: CurriculumDto;
+  merchantBranch: MerchantBranchDto;
 }
 
 export interface MerchantBranchDto {
-  id: number | null;
+  id: number;
   governorate: string;
   area: string;
   address: string;
@@ -95,7 +87,7 @@ export interface MerchantBranchDto {
   contactNumber: string;
   email: string;
   website: string;
-  merchantBranchType: MerchantBranchType | null;
+  merchantBranchType: MerchantBranchType;
   studentsNumber: number | null;
   gender: Gender | null;
   admissionStartingDate: Date | null;
@@ -103,7 +95,7 @@ export interface MerchantBranchDto {
   descriptionAr: string;
   cifNumber: string;
   cbsId: string;
-  merchant: MerchantDto | null;
+  merchant: MerchantDto;
   merchantBranchCurriculums: MerchantBranchCurriculumDto[];
   merchantBranchAcademicYears: MerchantBranchAcademicYearDto[];
   referencePersons: ReferencePersonDto[];
@@ -111,17 +103,17 @@ export interface MerchantBranchDto {
 }
 
 export interface CurriculumDto {
-  id: number | null;
+  id: number;
   nameEn: string;
   nameAr: string;
   descriptionEn: string;
   descriptionAr: string;
-  academicLevel: AcademicLevelDto | null;
+  academicLevel: AcademicLevelDto;
   merchantBranchCurriculums: MerchantBranchCurriculumDto[];
 }
 
 export interface BankDetailsDto {
-  id: number | null;
+  id: number;
   bankName: string;
   accountNumber: string;
   iban: string;

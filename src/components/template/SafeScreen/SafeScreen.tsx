@@ -48,12 +48,14 @@ function SafeScreen({
               }}
             />
           )}
-          <BaseText
-            variant={TextVariant.L}
-            weight={TextWeight.Bold}
-            textAlign={'center'}>
-            {title}
-          </BaseText>
+          <View style={common.width90}>
+            <BaseText
+              variant={TextVariant.L}
+              weight={TextWeight.Bold}
+              textAlign={'center'}>
+              {title}
+            </BaseText>
+          </View>
           {displayFilterIcon && (
             <FilterIcon
               style={[layout.absolute, { right: moderateScale(15) }]}

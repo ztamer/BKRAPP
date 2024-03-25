@@ -32,7 +32,6 @@ const ProfileScreen = ({
   ];
   const dispatch = useDispatch();
   const handleNavigateToItem = (id: number) => {
-    console.log('navigation under construction ', id);
     switch (id) {
       case 7:
         navigation.navigate(Pages.TERMS_CONDITIONS_SCREEN);

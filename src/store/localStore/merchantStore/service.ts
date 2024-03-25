@@ -1,4 +1,5 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import { EducationalSystem, IMerchantType } from '@/types/schemas/merchant';
 
 /**
  * Effects core service business
@@ -31,6 +32,52 @@ export class MerchantServices {
           },
         )
         .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * Get all merchant Categories
+   * @returns {Promise}
+   */
+
+  fetchMerchantCategoriesList(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
+            .GET_CATEGORIES,
+          {
+            ...value,
+          },
+        )
+        .then((data: IMerchantType[]) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * Get all merchant Curriculum
+   * @returns {Promise}
+   */
+
+  fetchMerchantCurriculumList(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
+            .GET_CURRICULUM,
+          {
+            ...value,
+          },
+        )
+        .then((data: EducationalSystem[]) => {
           resolve(data);
         })
         .catch((error: any) => {

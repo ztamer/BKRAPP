@@ -10,6 +10,7 @@ type User = {
   id: number;
   name: string;
   firstName: string;
+  firstNameAr: string;
   lastName: string;
   email: string;
   phoneNumber: string;

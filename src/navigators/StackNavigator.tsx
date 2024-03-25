@@ -53,10 +53,6 @@ function MainStackNavigator() {
             component={RegistrationScreen}
           />
           <Stack.Screen name={Pages.SCANNER_SCREEN} component={Scanner} />
-          <Stack.Screen
-            name={Pages.USER_INFORMATION_SCREEN}
-            component={UserInformationScreen}
-          />
         </>
       )}
       <Stack.Screen name={Pages.MERCHANT_LIST} component={MerchantListScreen} />
@@ -75,6 +71,10 @@ function MainStackNavigator() {
       <Stack.Screen
         name={Pages.MERCHANT_DETAILS_SCREEN}
         component={MerchantDetailsScreen}
+      />
+      <Stack.Screen
+        name={Pages.USER_INFORMATION_SCREEN}
+        component={UserInformationScreen}
       />
       <Stack.Screen
         name={Pages.UNDER_CONSTRUCTION}

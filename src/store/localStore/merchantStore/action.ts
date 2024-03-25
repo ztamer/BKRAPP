@@ -1,4 +1,8 @@
-import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
+import {
+  IMerchantType,
+  MerchantBranchAcademicYearDto,
+  MerchantBranchDto,
+} from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_SUCCESS,
@@ -7,6 +11,12 @@ import {
   GET_IS_LAST_PAGE,
   SET_SELECTED_MERCHANT,
   SET_SELECTED_MERCHANT_TYPE,
+  GET_MERCHANT_CATEGORIES,
+  GET_MERCHANT_CATEGORIES_SUCCESS,
+  GET_MERCHANT_CATEGORIES_ERROR,
+  GET_MERCHANT_CURRICULUM,
+  GET_MERCHANT_CURRICULUM_SUCCESS,
+  GET_MERCHANT_CURRICULUM_ERROR,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
@@ -17,13 +27,39 @@ export const setSelectedMerchantTypeAction = (merchant: IMerchantType) => ({
   type: SET_SELECTED_MERCHANT_TYPE,
   payload: merchant,
 });
-export const setSelectedMerchantAction = (merchant?: any) => ({
+export const setSelectedMerchantAction = (
+  merchant?: MerchantBranchAcademicYearDto,
+) => ({
   type: SET_SELECTED_MERCHANT,
   payload: merchant,
 });
 export const getMerchantCurrentPageAction = (page: number) => ({
   type: GET_CURRENT_MERCHANT_PAGE,
   payload: page,
+});
+export const getMerchantCategoriesAction = (req?: any) => ({
+  type: GET_MERCHANT_CATEGORIES,
+  payload: req,
+});
+export const getMerchantCategoriesSuccessAction = (response: any) => ({
+  type: GET_MERCHANT_CATEGORIES_SUCCESS,
+  payload: response,
+});
+export const getMerchantCategoriesFailAction = (error: any) => ({
+  type: GET_MERCHANT_CATEGORIES_ERROR,
+  payload: error,
+});
+export const getMerchantCurriculumAction = (req?: any) => ({
+  type: GET_MERCHANT_CURRICULUM,
+  payload: req,
+});
+export const getMerchantCurriculumsSuccessAction = (response: any) => ({
+  type: GET_MERCHANT_CURRICULUM_SUCCESS,
+  payload: response,
+});
+export const getMerchantCurriculumsFailAction = (error: any) => ({
+  type: GET_MERCHANT_CURRICULUM_ERROR,
+  payload: error,
 });
 export const setLastPageAction = (page: boolean) => ({
   type: GET_IS_LAST_PAGE,

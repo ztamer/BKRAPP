@@ -4,6 +4,7 @@ import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TickIcon } from '@/components/atoms/Icons';
 
 interface Step {
   label: string;
@@ -30,15 +31,29 @@ const Stepper: React.FC<StepperProps> = ({ steps }) => {
             gutters.paddingHorizontal_10,
             { width: moderateScale(85) },
           ]}>
-          <View
-            style={[
-              gutters.marginVertical_5,
-              styles.stepIndicator,
-              styles[step.status],
-            ]}
-          />
+          {step.status === 'done' ? (
+            <View
+              style={[
+                gutters.marginVertical_5,
+                styles.stepIndicator,
+                styles[step.status],
+              ]}>
+              <TickIcon
+                style={[gutters.margin_5, gutters.marginBottom_10]}
+                stroke={'white'}
+              />
+            </View>
+          ) : (
+            <View
+              style={[
+                gutters.marginVertical_5,
+                styles.stepIndicator,
+                styles[step.status],
+              ]}
+            />
+          )}
           <BaseText
-            color={step.status === 'current' ? 'primary' : 'gray200'}
+            color={step.status === 'future' ? 'gray200' : 'primary'}
             variant={TextVariant.M}
             weight={TextWeight.SemiBold}>
             {step.label}
@@ -56,7 +71,6 @@ const styles = StyleSheet.create({
   },
   done: {
     backgroundColor: '#2D3648',
-    borderWidth: moderateScale(3),
   },
   current: {
     backgroundColor: '#2D3648',

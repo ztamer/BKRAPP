@@ -8,16 +8,19 @@ import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 
 const LoanSimulationScreen = ({
   navigation,
-  route,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
+    getSelectedMerchantSelector,
+  );
   const dispatch = useDispatch();
   useEffect(() => {
     if (task && task.form) {
@@ -30,13 +33,14 @@ const LoanSimulationScreen = ({
     }
   }, [task]);
   useEffect(() => {
-    if (currentOnboardingStep) {
+    if (
+      currentOnboardingStep &&
+      currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
+      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+    ) {
       if (currentOnboardingStep === OnboardingForms.VALIFY_FORM) {
         navigation.navigate(Pages.SCANNER_SCREEN);
-      } else if (
-        currentOnboardingStep ===
-        OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
-      ) {
+      } else {
         navigation.navigate(Pages.USER_INFORMATION_SCREEN);
       }
     }
@@ -51,19 +55,20 @@ const LoanSimulationScreen = ({
       }),
     );
   };
-  const levelDetails: MerchantBranchAcademicYearDto =
-    route.params?.academicLevel;
   const loanRequestMapper = () => {
     return {
       ...levelDetails,
       requested_amount: levelDetails.tuitionFees.maxAmount,
+      form_school_name: levelDetails.academicYear.nameAr, // TODO update when API is fixed
+      form_school_year: levelDetails.academicYear.nameEn,
     };
   };
   const loanRequestAdditionalData = loanRequestMapper();
   return (
     <SafeScreen title={'Loan calculator'} displayBackIcon>
       {task &&
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM && (
+        (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}

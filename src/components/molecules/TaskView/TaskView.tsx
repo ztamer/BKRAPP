@@ -38,19 +38,15 @@ export const Task: FunctionComponent<TaskProps> = ({
   const [error, setError] = useState<any>(undefined);
   const { gutters } = useTheme();
   const waitingTask = (form: any) => {
-    console.log('waiting form ---', form);
     if (form?.formMetaData) {
-      console.log('waiting formMetaData ---', form?.formMetaData);
       setTaskForm(JSON.parse(form?.formMetaData as string));
     }
     if (form?.formData) {
-      console.log('waiting formData ---', form?.formData);
       setSubmission({ data: JSON.parse(form?.formData as string) });
     }
   };
   const processingTask = () => {
     if (pauseForm) {
-      console.log('PAUSE FORM ---', pauseForm);
       setTaskForm(pauseForm);
       setSubmission({ data: {} });
     }
@@ -95,7 +91,6 @@ export const Task: FunctionComponent<TaskProps> = ({
     }
     // check when process is finished or form is empty
     if (!defaultTask?.form) {
-      console.log('default task form --------', defaultTask?.form);
       dispatch(BusinessProcessModule.actions.clearStartProcess());
       dispatch(
         BusinessProcessModule.actions.getProcessListAction({

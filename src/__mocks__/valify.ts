@@ -31,7 +31,7 @@ const userData: ValifySuccessResponseModel = {
           governorate: 'الإسكندرية',
           husbandName: '',
           isRootOfTrustCompatible: true,
-          maritalStatus: '',
+          maritalStatus: 'M',
           policeStation: 'اول المنتزه',
           profession: 'بكالوريوس تجارة',
           releaseDate: '2021/07',

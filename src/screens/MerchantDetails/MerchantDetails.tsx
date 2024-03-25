@@ -24,6 +24,7 @@ import { LetterIcon, NetworkIcon, PhoneIcon } from '@/components/atoms/Icons';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
+import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 
 function MerchantDetailsScreen({
   navigation,
@@ -76,9 +77,8 @@ function MerchantDetailsScreen({
   const handleLoanSimulatorRequest = () => {
     if (selectedAcademicLevel) {
       void getSimulatorForm();
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-        academicLevel: selectedAcademicLevel,
-      });
+      dispatch(setSelectedMerchantAction(selectedAcademicLevel));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {
       console.error('Invalid selectedAcademicLevel:');
     }

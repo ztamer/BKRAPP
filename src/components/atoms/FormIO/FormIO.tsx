@@ -109,8 +109,11 @@ const FormIo: FunctionComponent<Props> = ({
               // requestFilePermission(event);
               onCustomEvent(receivedData);
               break;
-            case 'download_file_1':
-              // downloadFiles(URLFile, eventType);
+            case 'download_file':
+              void downloadFiles(
+                (receivedData.data.url as string) ?? '',
+                (receivedData?.data?.name as string) ?? '',
+              );
               break;
             case 'file':
               void requestFilePermission(receivedData.event);
@@ -122,10 +125,7 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              void downloadFiles(
-                (receivedData.data.url as string) ?? '',
-                (receivedData?.data?.name as string) ?? '',
-              );
+              console.log('custom event ----');
               break;
 
             default:

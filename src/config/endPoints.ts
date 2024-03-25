@@ -109,6 +109,16 @@ export const APIS: any = {
         method: 'POST',
         useMock: false,
       },
+      GET_CATEGORIES: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/category`,
+        method: 'GET',
+        useMock: false,
+      },
+      GET_CURRICULUM: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/curriculum`,
+        method: 'GET',
+        useMock: false,
+      },
     },
     FAQS: {
       GET_FAQS: {
@@ -314,7 +324,7 @@ export const APIS: any = {
         mock: Mock.BusinessProcessMock.taskWizard,
       },
       SECURE: {
-        url: `${API_BASIC_URL.PUBLIC_API}onboarding/start`,
+        url: `${API_BASIC_URL.SECURED_API}onboarding/start`,
         method: 'POST',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,
@@ -383,7 +393,7 @@ export const APIS: any = {
         mock: Mock.BusinessProcessMock.taskWizard,
       },
       SECURE: {
-        url: `${API_BASIC_URL.PUBLIC_API}workflow/tasks`,
+        url: `${API_BASIC_URL.SECURED_API}api/workflow/tasks`,
         method: 'PUT',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,

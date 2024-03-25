@@ -1,4 +1,4 @@
-export { default as UserInformationScreen } from './Scanner/ValifyRecapInformationScreen';
+export { default as UserInformationScreen } from './Scanner/UserInformationScreen';
 export { default as DependentDetails } from './DependentDetails/DependentsDetails';
 export { default as SearchMerchant } from './SearchMerchant/SearchMerchant';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';

@@ -12,6 +12,7 @@ import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+  selectMerchantCurriculumList,
   selectMerchantIsLastPage,
   selectMerchantList,
   selectMerchantPage,
@@ -19,6 +20,7 @@ import {
 } from '@/store/localStore/merchantStore/selectors';
 import {
   getMerchantCurrentPageAction,
+  getMerchantCurriculumAction,
   getUniversitiesAction,
   setSelectedMerchantTypeAction,
 } from '@/store/localStore/merchantStore/action';
@@ -28,29 +30,13 @@ import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
-import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
-import SafeScreen from '../../components/template/SafeScreen/SafeScreen';
+import {
+  EducationalSystem,
+  IMerchantType,
+  MerchantBranchDto,
+} from '@/types/schemas/merchant';
+import SafeScreen from '@/components/template/SafeScreen/SafeScreen';
 
-export type EducationalSystem = {
-  id: number;
-  nameEn: string;
-  nameAr: string;
-};
-const EducationalSystemMock: EducationalSystem[] = [
-  { id: 0, nameEn: 'ALL', nameAr: 'ALL' },
-  { id: 1, nameEn: 'American', nameAr: 'American' },
-  { id: 2, nameEn: 'British', nameAr: 'British' },
-  {
-    id: 3,
-    nameEn: 'French',
-    nameAr: 'French',
-  },
-  {
-    id: 4,
-    nameEn: 'IB - International Baccalaureate',
-    nameAr: 'IB - International Baccalaureate',
-  },
-];
 const MerchantList = ({
   navigation,
   route,
@@ -66,6 +52,7 @@ const MerchantList = ({
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
   const currentMerchantPage = useSelector(selectMerchantPage);
+  const curriculumList = useSelector(selectMerchantCurriculumList);
   const isLastPage = useSelector(selectMerchantIsLastPage);
   const { layout, gutters, borders, common } = useTheme();
   const dispatch = useDispatch();
@@ -80,23 +67,20 @@ const MerchantList = ({
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [scrollIndex, setScrollIndex] = useState<number>(0);
   const [selectedSystem, setSelectedSystem] = useState<number>(0);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [educationalSystem, setEducationalSystem] = useState<
-    EducationalSystem[]
-  >(EducationalSystemMock);
+    EducationalSystem[] | null
+  >(null);
   useEffect(() => {
     if (merchantCategory) {
       setTitle(
         i18next.language === Languages.AR
-          ? merchantCategory.valueAr
-          : merchantCategory.valueEn,
+          ? merchantCategory.nameAr
+          : merchantCategory.nameEn,
       );
       if (previousSelectedMerchantType !== merchantCategory) {
         dispatch(setSelectedMerchantTypeAction(merchantCategory));
         handleQuery();
       }
-    } else {
-      handleQuery();
     }
   }, [merchantCategory, previousSelectedMerchantType]);
   const handleQuery = () => {
@@ -106,7 +90,7 @@ const MerchantList = ({
           {
             key: 'branchType',
             operator: 'EQUAL',
-            value: merchantCategory?.id,
+            value: merchantCategory?.key,
           },
         ],
         page: currentMerchantPage,
@@ -122,6 +106,22 @@ const MerchantList = ({
       setUniversities(universitiesList);
     }
   }, [universitiesList]);
+  useEffect(() => {
+    if (!curriculumList) {
+      dispatch(getMerchantCurriculumAction());
+    } else {
+      setEducationalSystem([
+        {
+          id: 0,
+          nameEn: 'ALL',
+          nameAr: 'ALL',
+          descriptionAr: '_',
+          descriptionEn: '_',
+        },
+        ...curriculumList,
+      ]);
+    }
+  }, [curriculumList]);
   const updateGroupedUniversities = () => {
     const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
       {};

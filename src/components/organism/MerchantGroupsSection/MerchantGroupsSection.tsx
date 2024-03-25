@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   ImageBackground,
@@ -13,9 +13,12 @@ import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 
 import i18next from 'i18next/index';
-import { IMerchantType, merchantType } from '@/types/schemas/merchant';
+import { IMerchantType } from '@/types/schemas/merchant';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
+import { useDispatch, useSelector } from 'react-redux';
+import { getMerchantCategoriesAction } from '@/store/localStore/merchantStore/action';
+import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/selectors';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -23,6 +26,18 @@ type MerchantGroupsProps = {
 const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout } = useTheme();
+  const merchantCategories = useSelector(selectMerchantCategoriesList);
+  const [merchantTypes, setMerchantTypes] = useState<
+    IMerchantType[] | undefined
+  >();
+  const dispatch = useDispatch();
+  useEffect(() => {
+    if (!merchantCategories) {
+      dispatch(getMerchantCategoriesAction());
+    } else {
+      setMerchantTypes(merchantCategories);
+    }
+  }, [merchantCategories]);
   const handleSelectCategory = (id: IMerchantType) => {
     onPress(id);
   };
@@ -34,7 +49,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
         resizeMode={'cover'}>
         <View style={[layout.absolute, styles.bgImage]}>
           <BaseText variant={TextVariant.M}>
-            {i18next.language === Languages.AR ? item.valueAr : item.valueEn}
+            {i18next.language === Languages.AR ? item.nameAr : item.nameEn}
           </BaseText>
         </View>
       </ImageBackground>
@@ -50,7 +65,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
         {t('ExplorePerCategory')}
       </BaseText>
       <FlatList
-        data={merchantType}
+        data={merchantTypes}
         renderItem={renderCategoryItem}
         horizontal
         keyExtractor={item => `category-${item.id}`}

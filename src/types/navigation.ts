@@ -1,10 +1,6 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
 import type { StackScreenProps } from '@react-navigation/stack';
-import {
-  IMerchantType,
-  MerchantBranchAcademicYearDto,
-  MerchantBranchDto,
-} from '@/types/schemas/merchant';
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
 
 export type ApplicationStackParamList = {
@@ -21,9 +17,7 @@ export type ApplicationStackParamList = {
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.UNDER_CONSTRUCTION]: undefined;
   [Pages.USER_INFORMATION_SCREEN]: undefined;
-  [Pages.LOAN_SIMULATION_SCREEN]: {
-    academicLevel: MerchantBranchAcademicYearDto;
-  };
+  [Pages.LOAN_SIMULATION_SCREEN]: undefined;
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
   [Modals.OTP_MODAL]: undefined;

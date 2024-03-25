@@ -1,4 +1,4 @@
-import { MerchantBranchDto } from '@/types/schemas/merchant';
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { MERCHANT_KEY_IN_STORE } from './constant';
 
 export const selectMerchantList = (state: any) => {
@@ -12,6 +12,12 @@ export const selectMerchantIsLastPage = (state: any) => {
 };
 export const selectMerchantSelectedType = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.merchantSelectedType;
+};
+export const selectMerchantCategoriesList = (state: any) => {
+  return state[MERCHANT_KEY_IN_STORE]?.merchantCategories as IMerchantType[];
+};
+export const selectMerchantCurriculumList = (state: any) => {
+  return state[MERCHANT_KEY_IN_STORE]?.merchantCurriculum;
 };
 export const getMerchantLoaderSelector = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.loading;
