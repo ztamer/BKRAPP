@@ -19,6 +19,7 @@ import {
   WelcomeScreen,
   ProfileScreen,
   TermsAndConditionsScreen,
+  LoadingScreen,
 } from '@/screens';
 import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
@@ -32,10 +33,10 @@ import {
   UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
+import { navigationRef } from '@/navigators/utils';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<ApplicationStackParamList>();
-
   const screenOptionStyle = {
     headerShown: false,
   };
@@ -46,6 +47,9 @@ function MainStackNavigator() {
   return (
     <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      {!navigationRef.isReady() && (
+        <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
+      )}
       {!isUserAuthenticated && (
         <>
           <Stack.Screen

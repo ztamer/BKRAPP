@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   CalculatorFilledIcon,
@@ -13,13 +13,24 @@ import {
 import { moderateScale } from '@/helpers/dim';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
+import { Pages } from '@/enums/Pages';
+import Animated, {
+  FadeIn,
+  Layout as AnimatedLayout,
+} from 'react-native-reanimated';
+import { sharedLocalStorage } from '@/localStorage';
+import { StorageKeys } from '@/enums/StorageKeys';
+import { useTheme } from '@/theme';
+import { NavigationContainer } from '@react-navigation/native';
+
+import UnderConstruction from '../screens/UnderConstraction/UnderConstruction';
 import {
   LoanStackNavigator,
   MainStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
-import UnderConstruction from '../screens/UnderConstraction/UnderConstruction';
 
 interface Route {
   name: string;
@@ -39,6 +50,16 @@ function BottomTabNavigator() {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+  const { layout, common, navigationTheme } = useTheme();
+  const routeName = useRef<string>('');
+  const onNavigationContainerReady = (): void => {
+    routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
+    sharedLocalStorage.remove(StorageKeys.IS_RESTART);
+  };
+  const onStateChange = () => {
+    const currentRouteName = navigationRef?.current?.getCurrentRoute()?.name;
+    routeName.current = currentRouteName ?? '';
+  };
   const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
     tabBarIcon: ({ focused }: IconProps) => {
       let icon;
@@ -86,39 +107,54 @@ function BottomTabNavigator() {
   });
 
   return (
-    <Tab.Navigator
-      screenOptions={{
-        tabBarStyle: {
-          position: 'absolute',
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
-          backgroundColor: 'white',
-          borderColor: '#F8F8F8',
-        },
-      }}>
-      <Tab.Screen
-        name={'Home'}
-        component={MainStackNavigator}
-        options={tabScreenOptionStyle}
-      />
-      <Tab.Screen
-        name={'Calculator'}
-        component={SimulatorStackNavigator}
-        options={tabScreenOptionStyle}
-      />
-      <Tab.Screen
-        name={'My Loans'}
-        component={isUserAuthenticated ? LoanStackNavigator : UnderConstruction}
-        options={tabScreenOptionStyle}
-      />
-      <Tab.Screen
-        name={'Profile'}
-        component={
-          isUserAuthenticated ? ProfileStackNavigator : UnderConstruction
-        }
-        options={tabScreenOptionStyle}
-      />
-    </Tab.Navigator>
+    <NavigationContainer
+      theme={navigationTheme}
+      ref={navigationRef}
+      onUnhandledAction={() => navigateAndSimpleReset(Pages.HOME_SCREEN)}
+      onReady={onNavigationContainerReady}
+      onStateChange={onStateChange}
+      independent>
+      <Animated.View
+        entering={FadeIn}
+        layout={AnimatedLayout.springify()}
+        style={[layout.flex_1, common.backgroundPrimary]}>
+        <Tab.Navigator
+          screenOptions={{
+            tabBarStyle: {
+              position: 'absolute',
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+              backgroundColor: 'white',
+              borderColor: '#F8F8F8',
+            },
+          }}>
+          <Tab.Screen
+            name={'Home'}
+            component={MainStackNavigator}
+            options={tabScreenOptionStyle}
+          />
+          <Tab.Screen
+            name={'Calculator'}
+            component={SimulatorStackNavigator}
+            options={tabScreenOptionStyle}
+          />
+          <Tab.Screen
+            name={'My Loans'}
+            component={
+              isUserAuthenticated ? LoanStackNavigator : UnderConstruction
+            }
+            options={tabScreenOptionStyle}
+          />
+          <Tab.Screen
+            name={'Profile'}
+            component={
+              isUserAuthenticated ? ProfileStackNavigator : UnderConstruction
+            }
+            options={tabScreenOptionStyle}
+          />
+        </Tab.Navigator>
+      </Animated.View>
+    </NavigationContainer>
   );
 }
 

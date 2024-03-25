@@ -9,6 +9,7 @@ export type ApplicationStackParamList = {
   [Navigator.PROFILE]: NavigatorScreenParams<UserProfileStackParamList>;
   [Navigator.LOANS]: NavigatorScreenParams<UserLoansStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
+  [Pages.LOADING]: undefined;
   [Pages.SEARCH_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
   [Pages.PASSCODE_SCREEN]: undefined;

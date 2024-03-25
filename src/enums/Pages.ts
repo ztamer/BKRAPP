@@ -15,6 +15,7 @@ export enum Pages {
   PROFILE_SCREEN = 'ProfileScreen',
   TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
+  LOADING = 'LoadingScreen',
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
   UNDER_CONSTRUCTION = 'UnderConstruction',

@@ -8,7 +8,6 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -17,6 +16,7 @@ import { isRTL, restartApp } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
+import { goBack } from '@/navigators/utils';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -29,7 +29,6 @@ const Header: React.FC<HeaderProps> = ({
   showBackButton = true,
 }) => {
   const { images, layout, gutters } = useTheme();
-  const navigation = useNavigation();
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
@@ -51,10 +50,6 @@ const Header: React.FC<HeaderProps> = ({
   useEffect(() => {
     void updateLanguage();
   }, [language]);
-
-  const handleBackPress = () => {
-    navigation.goBack();
-  };
   return (
     <View
       style={[
@@ -72,9 +67,7 @@ const Header: React.FC<HeaderProps> = ({
       ) : (
         <>
           {showBackButton && (
-            <TouchableOpacity
-              onPress={handleBackPress}
-              style={[gutters.padding_10]}>
+            <TouchableOpacity onPress={goBack} style={[gutters.padding_10]}>
               <ArrowPointIcon
                 style={[layout.rotate90 as StyleProp<ViewStyle>]}
               />

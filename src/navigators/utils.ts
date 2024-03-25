@@ -5,6 +5,7 @@ import {
 } from '@react-navigation/native';
 
 import { ApplicationStackParamList } from '@/types/navigation';
+import { Pages } from '@/enums/Pages';
 
 /**
  * Used to navigating without the navigation prop
@@ -38,12 +39,23 @@ export function navigate(name: string, params?: object) {
 
 export function navigateAndSimpleReset(name: string, index = 0) {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      CommonActions.reset({
-        index,
-        routes: [{ name }],
-      }),
-    );
+    if (name === Pages.HOME_SCREEN) {
+      // If the provided name is Pages.HOME_SCREEN, reset the navigation stack to have only the HOME_SCREEN
+      navigationRef.dispatch(
+        CommonActions.reset({
+          index,
+          routes: [{ name: Pages.HOME_SCREEN }],
+        }),
+      );
+    } else {
+      // Otherwise, perform a simple reset with the provided name
+      navigationRef.dispatch(
+        CommonActions.reset({
+          index,
+          routes: [{ name }],
+        }),
+      );
+    }
   }
 }
 
