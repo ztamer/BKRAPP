@@ -1,36 +1,34 @@
 import React from 'react';
-import { Text, Animated, TouchableOpacity, View } from 'react-native';
+import { Animated, TouchableOpacity, View } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { RectButton, Swipeable } from 'react-native-gesture-handler';
 import { isRTL } from '@/helpers/utils';
-import { DeleteBinIcon, EyeIcon } from '@/components/atoms/Icons';
+import { DeleteBinIcon } from '@/components/atoms/Icons';
 import { useTheme } from '@/theme';
-import { DateTime } from '@/components/atoms';
+import { BaseText } from '@/components/atoms';
+import { Loan } from '@/types/schemas/loan';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { Slider } from '@/components/organism';
 
 type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 
 type ListItemProps = {
-  title: string;
-  description?: string;
-  date: string;
   disableSwipe?: boolean;
-  itemState?: string;
+  item: Loan;
   deleteItem?: () => void;
   showDetails?: () => void;
   disableDetails?: boolean;
 };
-const LIST_ITEM_HEIGHT = Dim.getDimension(109);
+export const LIST_ITEM_HEIGHT = Dim.getDimension(175);
 const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
 const ListItem = ({
-  title,
-  date,
-  description,
   deleteItem,
-  showDetails,
+  item,
   disableSwipe,
   disableDetails,
+  showDetails,
 }: ListItemProps) => {
-  const { layout, fonts, backgrounds, gutters, colors, common } = useTheme();
+  const { layout, fonts, backgrounds, gutters, common } = useTheme();
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
       inputRange: [0, 1],
@@ -64,45 +62,57 @@ const ListItem = ({
       <View
         style={[
           common.roundBorder,
-          backgrounds.gray100,
-          common.borderSecondaryReset,
+          common.backgroundWhite,
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_10,
           layout.crop,
         ]}>
-        <View style={[layout.row, layout.justifyBetween]}>
-          <View style={layout.shrink}>
-            <Text style={[fonts.size_16, fonts.bold]}>{title}</Text>
-            <View style={[layout.row, gutters.columnGap_5]}>
-              {description && (
-                <Text
-                  style={[
-                    fonts.size_12,
-                    fonts.bold,
-                    gutters.marginHorizontal_12,
-                  ]}
-                  numberOfLines={2}
-                  lineBreakMode={'tail'}
-                  textBreakStrategy={'highQuality'}>
-                  {description}
-                </Text>
-              )}
-            </View>
+        <View style={[layout.shrink, gutters.rowGap_10]}>
+          <BaseText variant={TextVariant.S} color={'gray200'}>
+            Loan #{item.id}
+          </BaseText>
+          <View
+            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+            <BaseText variant={TextVariant.M}>{item.bookingDate}</BaseText>
+            <BaseText variant={TextVariant.M}>
+              EGP{item.approvedAmount}
+            </BaseText>
           </View>
-          {!disableDetails && (
-            <TouchableOpacity
-              onPress={showDetails}
-              style={[gutters.marginTop_5, gutters.marginRight_10]}
-              hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}>
-              <EyeIcon height={moderateScale(20)} width={moderateScale(20)} />
-            </TouchableOpacity>
-          )}
+          <View
+            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+            <BaseText variant={TextVariant.M} color={'gray200'}>
+              Upcoming due date
+            </BaseText>
+            <BaseText variant={TextVariant.M} color={'gray200'}>
+              Amount to pay
+            </BaseText>
+          </View>
+          <View style={{ height: moderateScale(10) }}>
+            <Slider
+              initialValue={3}
+              max={6}
+              min={1}
+              displayTracker={false}
+              width={moderateScale(330)}
+              onChange={newVal => console.log(newVal.value)}
+            />
+          </View>
         </View>
         <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
-          <View style={gutters.marginHorizontal_12}>
-            <DateTime date={date} fontColor={colors.primary} />
-          </View>
+          <BaseText variant={TextVariant.M} textAlign={'left'}>
+            3 of 6 installments paid
+          </BaseText>
+          {!disableDetails && (
+            <TouchableOpacity onPress={showDetails}>
+              <BaseText
+                variant={TextVariant.M}
+                textAlign={'right'}
+                style={fonts.textUnderLine}>
+                View details
+              </BaseText>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
     </Swipeable>

@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import ListItem from '@/components/organism/ListItem';
-import { getDefaultDateWithTime } from '@/helpers/date-utils';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@/types/schemas/loan';
 import { NoDataFound } from '@/components/molecules';
@@ -20,9 +19,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
     <ListItem
       key={item.id}
-      title={item.status}
-      description={`loan amount: ${item.approvedAmount} \n loan Status: ${item.status}`}
-      date={getDefaultDateWithTime(item.createdDate)}
+      item={item}
       deleteItem={() => console.log('delete this item ---', item)}
       showDetails={() =>
         navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.id })

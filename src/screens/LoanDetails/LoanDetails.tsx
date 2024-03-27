@@ -1,11 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Loan } from '@/types/schemas/loan';
 import { ACTIVE_LOAN_REQUEST_MOCK } from '@/__mocks__/loans';
+import { SafeScreen } from '@/components/template';
+import { useTheme } from '@/theme';
+import { BaseButton, BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { moderateScale } from '@/helpers/dim';
+import { Slider } from '@/components/organism';
+import { LIST_ITEM_HEIGHT } from '@/components/organism/ListItem';
+import { ClockIcon } from '@/components/atoms/Icons';
+import moment from 'moment-timezone';
 
 const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
+  const { layout, borders, colors, gutters, common } = useTheme();
   const loanId = route.params?.itemId;
   const [loanDetails, setLoanDetails] = useState<Loan>();
 
@@ -29,22 +39,109 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
       </View>
     );
   }
-
+  const handlePayBtn = () => {
+    console.log('PAY');
+  };
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Loan Type: {loanDetails.status}</Text>
-      <Text>Loan ID: {loanDetails.id}</Text>
-      <Text>Transaction Ref: {loanDetails.transactionRef}</Text>
-      <Text>Booking Date: {loanDetails.bookingDate}</Text>
-      <Text>Approved Amount: {loanDetails.approvedAmount}</Text>
-      <Text>Tenor Applied: {loanDetails.tenorApplied}</Text>
-      <Text>Amount Applied: {loanDetails.amountApplied}</Text>
-      <Text>Interest Rate: {loanDetails.interestRate}</Text>
-      <Text>Expected Installment: {loanDetails.expectedInstallment}</Text>
-      <Text>Status: {loanDetails.status}</Text>
-      <Text>Terms and Conditions ID: {loanDetails.termsAndConditions.id}</Text>
-      {/* Render additional details as needed */}
-    </View>
+    <SafeScreen title={'Installments'} displayBackIcon>
+      <BaseText variant={TextVariant.M} textAlign={'left'}>
+        Loan #{loanId}
+      </BaseText>
+      <View
+        style={[
+          common.roundBorder,
+          common.backgroundWhite,
+          { height: LIST_ITEM_HEIGHT },
+          layout.justifyBetween,
+          gutters.padding_10,
+          gutters.marginTop_16,
+          layout.crop,
+        ]}>
+        <View style={[layout.shrink, gutters.rowGap_5]}>
+          <View
+            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              EGP{loanDetails.approvedAmount}
+            </BaseText>
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              EGP{loanDetails.approvedAmount}
+            </BaseText>
+          </View>
+          <View
+            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+            <BaseText variant={TextVariant.M} color={'gray200'}>
+              Loan amount
+            </BaseText>
+            <BaseText variant={TextVariant.M} color={'gray200'}>
+              Remaining
+            </BaseText>
+          </View>
+          <View style={gutters.marginVertical_16}>
+            <Slider
+              initialValue={1}
+              max={6}
+              min={1}
+              displayTracker={false}
+              width={moderateScale(330)}
+              onChange={newVal => console.log(newVal.value)}
+            />
+          </View>
+          <View style={gutters.rowGap_5}>
+            <BaseText variant={TextVariant.M} textAlign={'center'}>
+              0 of 6 installments paid
+            </BaseText>
+
+            <BaseText variant={TextVariant.M} textAlign={'center'}>
+              Monthly installment amount EGP 15,000
+            </BaseText>
+          </View>
+        </View>
+      </View>
+      <View
+        style={[gutters.rowGap_12, gutters.marginTop_16, layout.colVCenter]}>
+        <View
+          style={[
+            layout.row,
+            layout.justifyStart,
+            gutters.columnGap_10,
+            gutters.padding_5,
+            borders.rounded_20,
+            { backgroundColor: colors.warning, width: moderateScale(320) },
+          ]}>
+          <ClockIcon
+            style={gutters.marginHorizontal_5}
+            width={moderateScale(20)}
+          />
+          <BaseText variant={TextVariant.M} style={gutters.marginTop_5}>
+            Upcoming installment due{' '}
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              {moment(loanDetails.bookingDate).format('DD MMM YYYY')}
+            </BaseText>
+          </BaseText>
+        </View>
+        <BaseButton
+          style={[borders.rounded_24, gutters.marginHorizontal_20]}
+          onPress={handlePayBtn}
+          label={'Make a payment'}
+          width={moderateScale(320)}
+          height={moderateScale(55)}
+        />
+        <View
+          style={[
+            layout.row,
+            layout.justifyStart,
+            gutters.padding_5,
+            gutters.paddingVertical_16,
+            borders.rounded_20,
+            common.backgroundWhite,
+            { width: moderateScale(320) },
+          ]}>
+          <BaseText variant={TextVariant.M} style={gutters.marginHorizontal_12}>
+            Set up automatic payment
+          </BaseText>
+        </View>
+      </View>
+    </SafeScreen>
   );
 };
 

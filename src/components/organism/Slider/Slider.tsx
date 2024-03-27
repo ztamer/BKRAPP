@@ -35,6 +35,7 @@ export type SliderProps = {
   onChange: (value: Amount) => void;
   width?: number;
   pointer?: boolean;
+  displayTracker?: boolean;
   displayInterval?: boolean;
 };
 
@@ -47,6 +48,7 @@ const Slider = ({
   label = '',
   pointer = false,
   displayInterval = false,
+  displayTracker = true,
 }: SliderProps) => {
   const { layout, fonts, gutters, common, borders } = useTheme();
   const translationX = useSharedValue(
@@ -158,7 +160,7 @@ const Slider = ({
   }, [currentValue]);
   return (
     <View style={{ width }} testID={TestIDs.SLIDER_CONTAINER}>
-      {pointer ? (
+      {pointer && (
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
           onEnded={handleAmountChange}>
@@ -174,7 +176,8 @@ const Slider = ({
             </View>
           </Animated.View>
         </PanGestureHandler>
-      ) : (
+      )}
+      {displayTracker && (
         <Text
           testID={TestIDs.SLIDER_TRACKER}
           style={[
