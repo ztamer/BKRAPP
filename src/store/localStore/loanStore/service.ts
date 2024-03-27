@@ -1,4 +1,5 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import { getTimezone } from '@/helpers/utils';
 
 /**
  * Effects core service business
@@ -20,14 +21,20 @@ export class LoanServices {
    * @returns {Promise}
    */
 
-  fetchLoansList(value: any) {
+  fetchActiveLoan(value: any) {
+    console.log('fetchActiveLoan- --', value);
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
-          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
-            .GET_UNIVERSITIES,
+          this.applicationContext.getApiConfig().PRIVATE.LOANS.GET_LOAN_REQUEST,
           {
             ...value,
+          },
+          {
+            queryParams: value.payload,
+            headers: {
+              Timezone: getTimezone(),
+            },
           },
         )
         .then((data: any) => {

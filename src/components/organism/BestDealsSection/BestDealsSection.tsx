@@ -23,12 +23,14 @@ type CheckNowProps = {
   onPress: () => void;
   data?: EducationalOffer[];
   showDetailsSection?: boolean;
+  showPagination?: boolean;
   exploreMoreBtn?: boolean;
 };
 const BestDealsSection = ({
   onPress,
   data,
   showDetailsSection = true,
+  showPagination = false,
   exploreMoreBtn = true,
 }: CheckNowProps) => {
   const { common, fonts, gutters, layout, borders } = useTheme();
@@ -116,7 +118,7 @@ const BestDealsSection = ({
           progressValue.value = absoluteProgress;
         }}
       />
-      {!!progressValue && (
+      {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center]}>
           {arrayOfNumbers(dealsList?.length ?? 0).map(value => (
             <AnimatedDot

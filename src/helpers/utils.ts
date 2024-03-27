@@ -1,5 +1,6 @@
 import { I18nManager, Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
+import moment from 'moment-timezone';
 
 const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
 export const { isRTL } = I18nManager;
@@ -51,6 +52,16 @@ export const generateRandomString = (length: number) => {
 };
 export const checkMobileNumberValidity = (mobile: string): boolean => {
   return MOBILE_NUMBER_REGEX.test(mobile);
+};
+export const getTimezone = () => {
+  try {
+    const timezone =
+      Platform.OS === 'ios' ? moment.tz.guess() : moment.tz.guess(true);
+    return timezone;
+  } catch (error) {
+    console.error('Error getting timezone:', error);
+    return null;
+  }
 };
 export const generateRandomPhoneNumber = (): string => {
   const attempts = 0;

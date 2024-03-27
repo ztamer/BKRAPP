@@ -1,5 +1,6 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import { EducationalSystem, IMerchantType } from '@/types/schemas/merchant';
+import { getTimezone } from '@/helpers/utils';
 
 /**
  * Effects core service business
@@ -30,6 +31,11 @@ export class MerchantServices {
           {
             ...value,
           },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
         )
         .then((data: any) => {
           resolve(data);
@@ -53,6 +59,11 @@ export class MerchantServices {
           {
             ...value,
           },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
         )
         .then((data: IMerchantType[]) => {
           resolve(data);
@@ -62,6 +73,7 @@ export class MerchantServices {
         });
     });
   }
+
   /**
    * Get all merchant Curriculum
    * @returns {Promise}
@@ -75,6 +87,11 @@ export class MerchantServices {
             .GET_CURRICULUM,
           {
             ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
           },
         )
         .then((data: EducationalSystem[]) => {

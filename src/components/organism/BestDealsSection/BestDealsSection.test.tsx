@@ -41,7 +41,7 @@ describe('BestDealsSection', () => {
   });
   it('correctly renders animated values', async () => {
     const { getByTestId } = customRender(
-      <BestDealsSection onPress={() => {}} />,
+      <BestDealsSection onPress={() => {}} showPagination />,
     );
     await waitFor(() => {
       const dot0 = getByTestId(`${TestIDs.DOT_PREFIX}-0`);

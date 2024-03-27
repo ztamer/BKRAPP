@@ -12,6 +12,9 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  UPLOAD_DOCUMENT,
+  UPLOAD_DOCUMENT_ERROR,
+  UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -21,6 +24,7 @@ const initialState = {
   userData: null,
   currentStep: null,
   termsAndConditions: null,
+  documentsList: [],
 };
 
 export const UserIdentityReducer = produce(
@@ -50,6 +54,17 @@ export const UserIdentityReducer = produce(
         draft.termsAndConditions = action.payload;
         break;
       case GET_TERMS_CONDITIONS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case UPLOAD_DOCUMENT:
+        draft.loading = true;
+        break;
+      case UPLOAD_DOCUMENT_SUCCESS:
+        draft.loading = false;
+        draft.documentsList.push(action.payload);
+        break;
+      case UPLOAD_DOCUMENT_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

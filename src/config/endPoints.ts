@@ -161,6 +161,12 @@ export const APIS: any = {
         method: 'GET',
       },
     },
+    DOCUMENT: {
+      UPLOAD: {
+        url: `${API_BASIC_URL.PUBLIC_API}upload`,
+        method: 'POST',
+      },
+    },
     CONTACT: {
       POST_CONTACTS: {
         url: `${API_BASIC_URL.UNSECURED_API}contact`,
@@ -219,6 +225,10 @@ export const APIS: any = {
         url: `${API_BASIC_URL.SECURED_API}loan/report/txhistory`,
         method: 'POST',
         useMock: USE_MOCK,
+      },
+      GET_LOAN_REQUEST: {
+        url: `${API_BASIC_URL.SECURED_API}finance/requests/active/byCustomerNid`,
+        method: 'GET',
       },
     },
     ACCOUNT: {

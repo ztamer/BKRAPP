@@ -25,6 +25,7 @@ module.exports = {
     'index.d.ts',
     'react-native.config.js',
     'coverage/**/*.js',
+    'android/eNROLL-sdk/',
   ],
   parserOptions: {
     ecmaFeatures: {

@@ -144,6 +144,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         taskForm={taskForm}
         onCustomEvent={props.onCustomEvent}
         submission={submission}
+        onChange={change}
         onSubmit={(data: any) => {
           if (submit) {
             submit(data);

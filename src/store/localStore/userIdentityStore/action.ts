@@ -10,6 +10,9 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  UPLOAD_DOCUMENT,
+  UPLOAD_DOCUMENT_ERROR,
+  UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
 
 export interface ScanPayload {
@@ -43,6 +46,19 @@ export const errorGetValifyTokenAction = (error: any) => ({
 });
 export const getTermsAndConditionsAction = (req?: any) => ({
   type: GET_TERMS_CONDITIONS,
+  payload: req,
+});
+export const successUploadDocumentAction = (response: any) => ({
+  type: UPLOAD_DOCUMENT_SUCCESS,
+  payload: response,
+});
+
+export const errorUploadDocumentAction = (error: any) => ({
+  type: UPLOAD_DOCUMENT_ERROR,
+  payload: error,
+});
+export const uploadDocumentAction = (req?: any) => ({
+  type: UPLOAD_DOCUMENT,
   payload: req,
 });
 

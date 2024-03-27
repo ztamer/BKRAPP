@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Loan } from '@/types/schemas/loan';
+import { ACTIVE_LOAN_REQUEST_MOCK } from '@/__mocks__/loans';
 
 const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   const loanId = route.params?.itemId;
@@ -11,29 +12,13 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   useEffect(() => {
     const fetchLoanDetails = () => {
       try {
-        const mockData = {
-          loanId: 3,
-          refundAccountNumber: '035183598478731',
-          loanType: 'Car Loan',
-          loanTypeCode: 'CLT',
-          originalAmount: 30000,
-          remainingCapital: 6972.56,
-          installmentAmount: 498.04,
-          nextTermAmount: 498.04,
-          firstTermDate: 1388534400000,
-          lastTermDate: 1609459200000,
-          establishmentDate: 1388707200000,
-          nextPaymentDate: 1572566400000,
-          status: 'IN_PROGRESS',
-          amortizationSchedules: [],
-          clazz: 'com.proxym.bankerise.vendor.common.resource.loan.Loan',
-        };
-        setLoanDetails(mockData);
+        // Simulate fetching loan details from an API
+        const data = ACTIVE_LOAN_REQUEST_MOCK;
+        setLoanDetails(data);
       } catch (error) {
         console.error('Error fetching loan details:', error);
       }
     };
-
     fetchLoanDetails();
   }, [loanId]);
 
@@ -47,28 +32,18 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Loan Type: {loanDetails.loanType}</Text>
-      <Text>Loan ID: {loanDetails.loanId}</Text>
-      <Text>Refund Account Number: {loanDetails.refundAccountNumber}</Text>
-      <Text>Original Amount: {loanDetails.originalAmount}</Text>
-      <Text>Remaining Capital: {loanDetails.remainingCapital}</Text>
-      <Text>Installment Amount: {loanDetails.installmentAmount}</Text>
-      <Text>Next Term Amount: {loanDetails.nextTermAmount}</Text>
-      <Text>
-        First Term Date: {new Date(loanDetails.firstTermDate).toDateString()}
-      </Text>
-      <Text>
-        Last Term Date: {new Date(loanDetails.lastTermDate).toDateString()}
-      </Text>
-      <Text>
-        Establishment Date:
-        {new Date(loanDetails.establishmentDate).toDateString()}
-      </Text>
-      <Text>
-        Next Payment Date:
-        {new Date(loanDetails.nextPaymentDate).toDateString()}
-      </Text>
+      <Text style={styles.title}>Loan Type: {loanDetails.status}</Text>
+      <Text>Loan ID: {loanDetails.id}</Text>
+      <Text>Transaction Ref: {loanDetails.transactionRef}</Text>
+      <Text>Booking Date: {loanDetails.bookingDate}</Text>
+      <Text>Approved Amount: {loanDetails.approvedAmount}</Text>
+      <Text>Tenor Applied: {loanDetails.tenorApplied}</Text>
+      <Text>Amount Applied: {loanDetails.amountApplied}</Text>
+      <Text>Interest Rate: {loanDetails.interestRate}</Text>
+      <Text>Expected Installment: {loanDetails.expectedInstallment}</Text>
       <Text>Status: {loanDetails.status}</Text>
+      <Text>Terms and Conditions ID: {loanDetails.termsAndConditions.id}</Text>
+      {/* Render additional details as needed */}
     </View>
   );
 };

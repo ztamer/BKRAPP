@@ -21,7 +21,27 @@ type User = {
   civility: string;
   idInformation: IDType;
 };
-
+export type Document = {
+  id: string;
+  dateCreated: string; // Assuming you'll handle the date format yourself
+  createdBy: string;
+  size: number;
+  mimeType: string;
+  sourceApplicationId: number;
+  sourceApplicationName: string;
+  metaData: {
+    [key: string]: string; // Assuming additional properties are all strings
+  };
+  userAppId: number;
+  userId: number;
+  originalFileName: string;
+  actualFileName: string;
+  category: string;
+  engineMetaData: string;
+  contentProvider: string;
+  documentProviderId: string;
+  tempFile: boolean;
+};
 type IDType = {
   type: string;
   value: string;

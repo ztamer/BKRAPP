@@ -19,13 +19,13 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const [refreshing, setRefreshing] = useState(false);
   const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
     <ListItem
-      key={item.loanId}
-      title={item.loanType}
-      description={`loan amount: ${item.originalAmount} \n loan Status: ${item.status}`}
-      date={getDefaultDateWithTime(item.establishmentDate)}
+      key={item.id}
+      title={item.status}
+      description={`loan amount: ${item.approvedAmount} \n loan Status: ${item.status}`}
+      date={getDefaultDateWithTime(item.createdDate)}
       deleteItem={() => console.log('delete this item ---', item)}
       showDetails={() =>
-        navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.loanId })
+        navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.id })
       }
     />
   );
@@ -50,7 +50,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             data={Loans.body.result}
             renderItem={renderLoanItem}
             contentContainerStyle={[gutters.rowGap_5, gutters.marginBottom_12]}
-            keyExtractor={item => `loan-request-${item.loanId}`}
+            keyExtractor={item => `loan-request-${item.id}`}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}

@@ -1,21 +1,21 @@
 import {
-  GET_LOAN_REQUESTS_LIST,
-  GET_LOAN_REQUESTS_LIST_ERROR,
-  GET_LOAN_REQUESTS_LIST_SUCCESS,
+  GET_ACTIVE_LOAN_REQUEST,
+  GET_ACTIVE_LOAN_REQUEST_ERROR,
+  GET_ACTIVE_LOAN_REQUEST_SUCCESS,
   LOAN_REQUEST,
 } from './constant';
 
-export const getLoanRequestsListAction = (step: number) => ({
-  type: GET_LOAN_REQUESTS_LIST,
-  payload: step,
+export const getLoanRequestsListAction = (nId?: any) => ({
+  type: GET_ACTIVE_LOAN_REQUEST,
+  payload: nId,
 });
-export const successGetLoanRequestsListAction = (req?: any) => ({
-  type: GET_LOAN_REQUESTS_LIST_SUCCESS,
+export const successGetActiveLoanRequestAction = (req?: any) => ({
+  type: GET_ACTIVE_LOAN_REQUEST_SUCCESS,
   payload: req,
 });
 
-export const errorGetLoanRequestsListAction = (error: any) => ({
-  type: GET_LOAN_REQUESTS_LIST_ERROR,
+export const errorGetActiveLoanRequestAction = (error: any) => ({
+  type: GET_ACTIVE_LOAN_REQUEST_ERROR,
   payload: error,
 });
 

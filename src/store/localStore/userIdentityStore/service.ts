@@ -1,4 +1,6 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import { getTimezone } from '@/helpers/utils';
+import { Document } from '@/types/schemas/types';
 
 /**
  * Effects core service business
@@ -28,6 +30,11 @@ export class UserIdentityServices {
           {
             ...value,
           },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
         )
         .then((data: any) => {
           resolve(data);
@@ -51,8 +58,43 @@ export class UserIdentityServices {
           {
             ...value,
           },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
         )
         .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * POST upload documents
+   * @returns {Promise}
+   */
+
+  uploadDocuments(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.DOCUMENT.UPLOAD,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
+        )
+        .then((data: Document) => {
+          console.log('response upload --', data);
           resolve(data);
         })
         .catch((error: any) => {

@@ -1,5 +1,5 @@
-import React from 'react';
-import { FlatList, ListRenderItem, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Navigator, Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
@@ -12,10 +12,8 @@ import {
   MerchantGroupsSection,
 } from '@/components/organism';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { Loans } from '@/__mocks__/loans';
-import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { ArrowLineIcon } from '@/components/atoms/Icons';
@@ -23,6 +21,9 @@ import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
 import { LabeledIcon } from '@/components/molecules';
 import { IMerchantType } from '@/types/schemas/merchant';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
+import { CurrentUser } from '@/types/schemas/types';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { layout, gutters } = useTheme();
@@ -30,36 +31,48 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const loans = Loans.body.result.filter(item => item.status === 'IN_PROGRESS');
-  const renderLoanItem: ListRenderItem<Loan> = ({ item }) => (
-    <LoanCard
-      key={item.loanId}
-      loan={item}
-      handleDetails={() => {
-        navigation.navigate(Navigator.LOANS, {
-          screen: Pages.LOAN_DETAILS,
-          params: {
-            itemId: item.loanId,
-          },
-        });
-      }}
-    />
+  const [loanRequest, setLoanRequest] = useState<any>(null);
+  const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
   );
+  const dispatch = useDispatch();
+  useEffect(() => {
+    if (
+      isUserAuthenticated &&
+      currentUser &&
+      currentUser.userApp?.user?.identityNumber
+    ) {
+      if (!currentLoanRequest) {
+        dispatch(
+          getLoanRequestsListAction({
+            nid: currentUser.userApp.user.identityNumber,
+          }),
+        );
+      } else {
+        setLoanRequest(currentLoanRequest);
+      }
+    }
+  }, [currentLoanRequest, currentUser, isUserAuthenticated]);
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
   return (
     <BusinessProcessWrapper>
       <GreetingSection />
-      {isUserAuthenticated && (
+      {isUserAuthenticated && loanRequest && (
         <View style={[{ height: moderateScale(160) }, layout.fullWidth]}>
-          <FlatList
-            data={loans}
-            renderItem={renderLoanItem}
-            horizontal
-            keyExtractor={item => `loan-pending-${item.loanId}`}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
+          <LoanCard
+            key={loanRequest.id}
+            loan={loanRequest}
+            handleDetails={() => {
+              navigation.navigate(Navigator.LOANS, {
+                screen: Pages.LOAN_DETAILS,
+                params: {
+                  itemId: loanRequest.id,
+                },
+              });
+            }}
           />
         </View>
       )}

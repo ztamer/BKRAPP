@@ -16,6 +16,7 @@ interface TaskProps {
   complete?: boolean;
   onCustomEvent?: any;
   onProcessEnd?: () => void;
+  change?: (event: any) => void;
   additionalData?: any;
   ocrUser?: any;
   setWebViewHeight?: any;
@@ -62,6 +63,7 @@ const TaskScreen = (props: TaskProps) => {
             ocrUser={props?.ocrUser ? props?.ocrUser : null}
             complete={props?.complete}
             onCustomEvent={props?.onCustomEvent}
+            onChange={props?.change}
             onProcessEnd={props?.onProcessEnd}
             additionalData={props?.additionalData}
             task={props?.task}

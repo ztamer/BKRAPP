@@ -11,6 +11,7 @@ interface DetailsProps {
   complete?: boolean;
   onCustomEvent: any;
   onProcessEnd?: () => void;
+  onChange?: (event: any) => void;
   additionalData: any;
   ocrUser?: any;
   setWebViewHeight?: any;
@@ -20,6 +21,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   name,
   onCustomEvent,
   onProcessEnd,
+  onChange,
   complete,
   additionalData,
   ocrUser,
@@ -123,6 +125,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         ocrUser={ocrUser || null}
         processName={name}
         task={task}
+        change={onChange}
         submit={setSubmitListener}
         onCustomEvent={onCustomEvent}
         onProcessEnd={onProcessEnd}

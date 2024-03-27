@@ -12,6 +12,9 @@ export const getTermsSelector = (state: any) => {
 export const getValifyUserObjectSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.userData;
 };
+export const getUserDocumentsSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.documentsList;
+};
 export const getLoaderSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.loading;
 };

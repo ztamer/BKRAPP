@@ -98,8 +98,10 @@
             window.ReactNativeWebView &&
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
           });
-          form.on('change', function (data) {});
-          handleFile();
+          form.on('change', function (data) {
+            window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));});
+          // handleFile();
         });
       };
       //     window.addEventListener('load', (event) => {

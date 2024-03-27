@@ -182,8 +182,8 @@ build:android:
         cd ..
     # Prevent React Native packager from running each time a build is executed in Xcode
     - export RCT_NO_LAUNCH_PACKAGER=1
-    
-    #- cd ./ios    
+
+    #- cd ./ios
     #- bundle exec fastlane run cocoapods try_repo_update_on_error:true
     # Prevent React Native packager from running each time a build is executed in Xcode
     #- export RCT_NO_LAUNCH_PACKAGER=1
@@ -229,7 +229,7 @@ ios_build_dev:
     # creating an env variable hundling the new versionName
     #- export newVersionName=$(echo -e $CI_COMMIT_TAG | grep -Eo  '[[:digit:]]{1,2}.[[:digit:]]{1,2}.[[:digit:]]{1,2}')
     # updating the info.plist for stg
-    #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/SymptomsChecker copy-Info.plist"
+    #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/FabMisr copy-Info.plist"
     #- echo $newVersionName
   only:
     - develop

@@ -16,6 +16,7 @@ interface Props {
   onSubmit?: any;
   submission?: any;
   onCustomEvent?: any;
+  onChange?: (event: any) => void;
   setWebViewHeight?: (data: any) => void;
 }
 
@@ -24,6 +25,7 @@ const FormIo: FunctionComponent<Props> = ({
   onSubmit,
   submission,
   onCustomEvent,
+  onChange,
   setWebViewHeight,
 }) => {
   const { layout } = useTheme();
@@ -92,6 +94,7 @@ const FormIo: FunctionComponent<Props> = ({
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
           const { eventType } = receivedData;
+          console.log('eventType ---', eventType);
           switch (eventType) {
             case 'submit':
               onSubmit(receivedData.submission.data);
@@ -117,6 +120,12 @@ const FormIo: FunctionComponent<Props> = ({
               break;
             case 'file':
               void requestFilePermission(receivedData.event);
+              break;
+            case 'onChange':
+              console.log('onChange ---', receivedData.data.data);
+              if (onChange) {
+                onChange(receivedData);
+              }
               break;
             case 'height':
               if (setWebViewHeight) {
