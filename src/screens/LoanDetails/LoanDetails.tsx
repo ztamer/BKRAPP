@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { Installment, Loan } from '@/types/schemas/loan';
@@ -61,142 +61,154 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   };
   return (
     <SafeScreen title={'Installments'} displayBackIcon>
-      <BaseText variant={TextVariant.M} textAlign={'left'}>
-        Loan #{loanId}
-      </BaseText>
-      <View
-        style={[
-          common.roundBorder,
-          common.backgroundWhite,
-          { height: LIST_ITEM_HEIGHT },
-          layout.justifyBetween,
-          gutters.padding_10,
-          gutters.marginTop_16,
-          layout.crop,
-        ]}>
-        <View style={[layout.shrink, gutters.rowGap_5]}>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              EGP{loanDetails.approvedAmount}
-            </BaseText>
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              EGP{loanDetails.approvedAmount}
-            </BaseText>
-          </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Loan amount
-            </BaseText>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Remaining
-            </BaseText>
-          </View>
-          <View style={gutters.marginVertical_16}>
-            <Slider
-              initialValue={1}
-              max={6}
-              min={1}
-              displayTracker={false}
-              width={moderateScale(330)}
-              onChange={newVal => console.log(newVal.value)}
-            />
-          </View>
-          <View style={gutters.rowGap_5}>
-            <BaseText variant={TextVariant.M} textAlign={'center'}>
-              0 of 6 installments paid
-            </BaseText>
-
-            <BaseText variant={TextVariant.M} textAlign={'center'}>
-              Monthly installment amount EGP 15,000
-            </BaseText>
-          </View>
-        </View>
-      </View>
-      <View
-        style={[gutters.rowGap_12, gutters.marginTop_16, layout.colVCenter]}>
-        <View
-          style={[
-            layout.row,
-            layout.justifyStart,
-            gutters.columnGap_10,
-            gutters.padding_5,
-            borders.rounded_20,
-            { backgroundColor: colors.warning, width: moderateScale(320) },
-          ]}>
-          <ClockIcon
-            style={gutters.marginHorizontal_5}
-            width={moderateScale(20)}
-          />
-          <BaseText variant={TextVariant.M} style={gutters.marginTop_5}>
-            Upcoming installment due{' '}
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              {moment(loanDetails.bookingDate).format('DD MMM YYYY')}
-            </BaseText>
-          </BaseText>
-        </View>
-        <BaseButton
-          style={[borders.rounded_24, gutters.marginHorizontal_20]}
-          onPress={handlePayBtn}
-          label={'Make a payment'}
-          width={moderateScale(320)}
-          height={moderateScale(55)}
-        />
-        <View
-          style={[
-            layout.row,
-            layout.justifyStart,
-            gutters.padding_5,
-            gutters.paddingVertical_16,
-            borders.rounded_20,
-            common.backgroundWhite,
-            { width: moderateScale(320) },
-          ]}>
-          <BaseText variant={TextVariant.M} style={gutters.marginHorizontal_12}>
-            Set up automatic payment
-          </BaseText>
-        </View>
-      </View>
-      <View
-        style={[
-          layout.row,
-          gutters.columnGap_5,
-          layout.justifyBetween,
-          gutters.marginVertical_12,
-        ]}>
-        <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-          All installment ({InstallmentList.length})
+      <ScrollView style={layout.flex_1}>
+        <BaseText variant={TextVariant.M} textAlign={'left'}>
+          Loan #{loanId}
         </BaseText>
-        <TouchableOpacity onPress={PayInAdvance}>
+        <View
+          style={[
+            common.roundBorder,
+            common.backgroundWhite,
+            { height: LIST_ITEM_HEIGHT },
+            layout.justifyBetween,
+            gutters.padding_10,
+            gutters.marginTop_16,
+            layout.crop,
+          ]}>
+          <View style={[layout.shrink, gutters.rowGap_5]}>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                EGP{loanDetails.approvedAmount}
+              </BaseText>
+              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                EGP{loanDetails.approvedAmount}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Loan amount
+              </BaseText>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Remaining
+              </BaseText>
+            </View>
+            <View style={gutters.marginVertical_16}>
+              <Slider
+                initialValue={1}
+                max={6}
+                min={1}
+                displayTracker={false}
+                width={moderateScale(330)}
+                onChange={newVal => console.log(newVal.value)}
+              />
+            </View>
+            <View style={gutters.rowGap_5}>
+              <BaseText variant={TextVariant.M} textAlign={'center'}>
+                0 of 6 installments paid
+              </BaseText>
+
+              <BaseText variant={TextVariant.M} textAlign={'center'}>
+                Monthly installment amount EGP 15,000
+              </BaseText>
+            </View>
+          </View>
+        </View>
+        <View
+          style={[gutters.rowGap_12, gutters.marginTop_16, layout.colVCenter]}>
+          <View
+            style={[
+              layout.row,
+              layout.justifyStart,
+              gutters.columnGap_10,
+              gutters.padding_5,
+              borders.rounded_20,
+              { backgroundColor: colors.warning, width: moderateScale(320) },
+            ]}>
+            <ClockIcon
+              style={gutters.marginHorizontal_5}
+              width={moderateScale(20)}
+            />
+            <BaseText variant={TextVariant.M} style={gutters.marginTop_5}>
+              Upcoming installment due{' '}
+              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                {moment(loanDetails.bookingDate).format('DD MMM YYYY')}
+              </BaseText>
+            </BaseText>
+          </View>
+          <BaseButton
+            style={[borders.rounded_24, gutters.marginHorizontal_20]}
+            onPress={handlePayBtn}
+            label={'Make a payment'}
+            width={moderateScale(320)}
+            height={moderateScale(55)}
+          />
+          <View
+            style={[
+              layout.row,
+              layout.justifyStart,
+              gutters.padding_5,
+              gutters.paddingVertical_16,
+              borders.rounded_20,
+              common.backgroundWhite,
+              { width: moderateScale(320) },
+            ]}>
+            <BaseText
+              variant={TextVariant.M}
+              style={gutters.marginHorizontal_12}>
+              Set up automatic payment
+            </BaseText>
+          </View>
+        </View>
+        <View
+          style={[
+            layout.row,
+            gutters.columnGap_5,
+            layout.justifyBetween,
+            gutters.marginVertical_12,
+          ]}>
+          <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+            All installment ({InstallmentList.length})
+          </BaseText>
+          <TouchableOpacity onPress={PayInAdvance}>
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'right'}
+              style={fonts.textUnderLine}>
+              Pay in advance
+            </BaseText>
+          </TouchableOpacity>
+        </View>
+        <View style={gutters.marginBottom_80}>
+          <BaseText variant={TextVariant.M} textAlign={'left'}>
+            Upcoming
+          </BaseText>
+          {unpaidInstallments &&
+            unpaidInstallments.map((item, index) => (
+              <InstallmentItem
+                key={`unpaid-installment-${index}`}
+                item={item}
+                index={index}
+              />
+            ))}
+          <View style={[gutters.paddingVertical_10, common.divider]} />
           <BaseText
             variant={TextVariant.M}
-            textAlign={'right'}
-            style={fonts.textUnderLine}>
-            Pay in advance
+            textAlign={'left'}
+            style={gutters.paddingTop_10}>
+            Done
           </BaseText>
-        </TouchableOpacity>
-      </View>
-      <View>
-        <BaseText variant={TextVariant.M} textAlign={'left'}>
-          Upcoming
-        </BaseText>
-        {unpaidInstallments &&
-          unpaidInstallments.map((item, index) => (
-            <InstallmentItem key={`unpaid-installment-${index}`} item={item} />
-          ))}
-        <View style={[gutters.paddingVertical_10, common.divider]} />
-        <BaseText
-          variant={TextVariant.M}
-          textAlign={'left'}
-          style={gutters.paddingTop_10}>
-          Done
-        </BaseText>
-        {paidInstallments &&
-          paidInstallments.map((item, index) => (
-            <InstallmentItem key={`paid-installment-${index}`} item={item} />
-          ))}
-      </View>
+          {paidInstallments &&
+            paidInstallments.map((item, index) => (
+              <InstallmentItem
+                key={`paid-installment-${index}`}
+                item={item}
+                index={index}
+              />
+            ))}
+        </View>
+      </ScrollView>
     </SafeScreen>
   );
 };

@@ -23,6 +23,10 @@ const images = () => {
     otp: {
       illustration: require('./assets/images/otp/otp.png'),
     },
+    paymentMethods: {
+      masterCard: require('./assets/images/payment/Mastercard_logo 2.png'),
+      fawri: require('./assets/images/payment/FAWRI.png'),
+    },
     simulator: {
       congrats: require('./assets/images/simulator/congrats.png'),
     },

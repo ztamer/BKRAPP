@@ -1,20 +1,37 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import moment from 'moment-timezone';
 import { Installment } from '@/types/schemas/loan';
 import { useTheme } from '@/theme';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { BaseText, ImageVariant } from '@/components/atoms';
 
 type InstallmentItemProps = {
+  index: number;
   item: Installment;
 };
 
-const InstallmentItem = ({ item }: InstallmentItemProps) => {
-  const { layout, borders, gutters, common } = useTheme();
-  const borderColor = item.status === 'PAID' ? '#9FC1F0' : '#FFC252';
-
+const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
+  const { layout, borders, gutters, common, images } = useTheme();
+  const getInstallmentLabel = (status: string): string => {
+    switch (status) {
+      case 'UNPAID':
+        return index === 0 ? 'Next' : 'Upcoming';
+      case 'PAID':
+        return 'Paid';
+      default:
+        return 'Done';
+    }
+  };
+  const getInstallmentBorderColor = (status: string): string => {
+    switch (status) {
+      case 'UNPAID':
+        return index === 0 ? '#9FC1F0' : '#FFC252';
+      default:
+        return '#ACE5A1';
+    }
+  };
   return (
     <View style={[layout.relative, gutters.marginTop_12, layout.colVCenter]}>
       <View
@@ -30,22 +47,36 @@ const InstallmentItem = ({ item }: InstallmentItemProps) => {
         <View
           style={[gutters.marginHorizontal_5, { width: moderateScale(180) }]}>
           <BaseText variant={TextVariant.M} textAlign={'left'}>
-            Due date {moment(item.paymentDate).format('DD MMM YYYY')}
+            {item.status === 'UNPAID' ? 'Due date' : 'Paid on'}{' '}
+            {moment(item.paymentDate).format('DD MMM YYYY')}
           </BaseText>
           <BaseText
             variant={TextVariant.M}
             textAlign={'left'}
             color={'gray200'}>
-            Amount due EGP {item.paymentAmount}
+            Amount due EGP
+            {item.paymentAmount}
           </BaseText>
         </View>
         <View style={[layout.justifyStart]}>
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'right'}
-            color={'gray400'}>
-            {item.status}
-          </BaseText>
+          {item.paymentMethod ? (
+            <ImageVariant
+              source={
+                item.paymentMethod === 'PAYPAL'
+                  ? images.paymentMethods.masterCard
+                  : images.paymentMethods.fawri
+              }
+              style={layout.itemsCenter}
+            />
+          ) : (
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'right'}
+              color={'gray400'}
+              weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
+              {getInstallmentLabel(item.status)}
+            </BaseText>
+          )}
         </View>
       </View>
       <View
@@ -54,7 +85,7 @@ const InstallmentItem = ({ item }: InstallmentItemProps) => {
           borders.rounded_4,
           styles.installmentIndicator,
           {
-            borderColor,
+            borderColor: getInstallmentBorderColor(item.status),
           },
         ]}
       />

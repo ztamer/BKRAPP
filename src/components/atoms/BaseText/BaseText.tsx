@@ -82,6 +82,9 @@ export function BaseText({
           fontWeight: '500',
         };
       case TextWeight.Regular:
+        return {
+          fontWeight: '400',
+        };
       default:
         return {
           fontWeight: '400',
