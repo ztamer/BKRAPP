@@ -22,7 +22,6 @@ export class LoanServices {
    */
 
   fetchActiveLoan(value: any) {
-    console.log('fetchActiveLoan- --', value);
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
@@ -31,7 +30,6 @@ export class LoanServices {
             ...value,
           },
           {
-            queryParams: value.payload,
             headers: {
               Timezone: getTimezone(),
             },

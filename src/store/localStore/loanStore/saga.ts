@@ -13,7 +13,6 @@ import {
 } from '@/store/localStore/loanStore/action';
 
 function* fetchLoanRequest(data: AnyAction): Generator<any, any, any> {
-  console.log('DATA ---', data);
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const merchantServices = new LoanServices(
@@ -22,7 +21,6 @@ function* fetchLoanRequest(data: AnyAction): Generator<any, any, any> {
     const currentActiveLoan: Response = yield merchantServices.fetchActiveLoan(
       data,
     );
-    console.log('Response LOAN ', currentActiveLoan);
     yield put(successGetActiveLoanRequestAction(currentActiveLoan));
   } catch (e) {
     yield put(errorGetActiveLoanRequestAction(e));

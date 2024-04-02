@@ -839,3 +839,27 @@
   -ms-user-select: none; /* IE 10 and IE 11 */
   user-select: none; /* Standard syntax */
 }
+table {
+    border-collapse: collapse;
+    display: flex;
+}
+
+/* Display table rows vertically */
+table tr {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Optional: Adjust table header and body width */
+thead, tbody {
+    width: 50%; /* Adjust width as needed */
+}
+
+/* Adjust table cell styling */
+table th, table td {
+    border: 1px solid black; /* Add border to cells */
+    padding: 8px; /* Adjust padding as needed */
+    box-sizing: border-box; /* Ensure border-box sizing */
+    flex: 1; /* Allow cells to expand within row */
+}

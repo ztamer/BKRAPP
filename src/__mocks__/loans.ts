@@ -1,4 +1,4 @@
-import { Loan, LoansResponse } from '@/types/schemas/loan';
+import { Installment, Loan, LoansResponse } from '@/types/schemas/loan';
 
 export const ACTIVE_LOAN_REQUEST_MOCK: Loan = {
   id: 123,
@@ -222,4 +222,39 @@ export const Loans: LoansResponse = {
     result: [ACTIVE_LOAN_REQUEST_MOCK],
   },
 };
-export const LoansMock = { Loans, LoanDetails, ACTIVE_LOAN_REQUEST_MOCK };
+export const InstallmentList: Installment[] = [
+  {
+    paymentDate: '2024-07-22T15:45:30.000Z',
+    paymentAmount: 500,
+    status: 'PAID',
+    paymentMethod: 'FAWRI',
+  },
+  {
+    paymentDate: '2024-08-22T15:45:30.000Z',
+    paymentAmount: 500,
+    status: 'UNPAID',
+  },
+  {
+    paymentDate: '2024-09-22T15:45:30.000Z',
+    paymentAmount: 500,
+    status: 'UNPAID',
+  },
+  {
+    paymentDate: '2024-10-22T15:45:30.000Z',
+    paymentAmount: 500,
+    status: 'UNPAID',
+  },
+  {
+    paymentDate: '2024-10-22T15:45:30.000Z',
+    paymentAmount: 500,
+    status: 'PAID',
+    paymentMethod: 'PAYPAL',
+  },
+];
+
+export const LoansMock = {
+  Loans,
+  LoanDetails,
+  ACTIVE_LOAN_REQUEST_MOCK,
+  InstallmentList,
+};

@@ -7,6 +7,13 @@ interface LoanHeader {
   providerDescription: string;
   messageType: string;
 }
+export interface Installment {
+  paymentDate: string;
+  paymentAmount: number;
+  status: 'PAID' | 'UNPAID';
+  paymentMethod?: 'FAWRI' | 'PAYPAL';
+}
+
 export interface Loan {
   id: number;
   createdDate: string; // Assuming you'll handle the date format yourself

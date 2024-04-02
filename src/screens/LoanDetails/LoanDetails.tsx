@@ -1,24 +1,38 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
-import { Loan } from '@/types/schemas/loan';
-import { ACTIVE_LOAN_REQUEST_MOCK } from '@/__mocks__/loans';
+import { Installment, Loan } from '@/types/schemas/loan';
+import { ACTIVE_LOAN_REQUEST_MOCK, InstallmentList } from '@/__mocks__/loans';
 import { SafeScreen } from '@/components/template';
 import { useTheme } from '@/theme';
 import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
-import { Slider } from '@/components/organism';
+import { InstallmentItem, Slider } from '@/components/organism';
 import { LIST_ITEM_HEIGHT } from '@/components/organism/ListItem';
 import { ClockIcon } from '@/components/atoms/Icons';
 import moment from 'moment-timezone';
 
 const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
-  const { layout, borders, colors, gutters, common } = useTheme();
+  const { layout, fonts, borders, colors, gutters, common } = useTheme();
   const loanId = route.params?.itemId;
   const [loanDetails, setLoanDetails] = useState<Loan>();
+  const [paidInstallments, setPaidInstallments] = useState<
+    Installment[] | null
+  >();
+  const [unpaidInstallments, setUnpaidInstallments] = useState<
+    Installment[] | null
+  >();
 
+  useEffect(() => {
+    if (InstallmentList) {
+      const unpaid = InstallmentList.filter(value => value.status === 'UNPAID');
+      const paid = InstallmentList.filter(value => value.status === 'PAID');
+      setUnpaidInstallments(unpaid);
+      setPaidInstallments(paid);
+    }
+  }, [InstallmentList]);
   useEffect(() => {
     const fetchLoanDetails = () => {
       try {
@@ -34,13 +48,16 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
 
   if (!loanDetails) {
     return (
-      <View style={styles.container}>
+      <View>
         <Text>Loading...</Text>
       </View>
     );
   }
   const handlePayBtn = () => {
     console.log('PAY');
+  };
+  const PayInAdvance = () => {
+    console.log('PAY in advance');
   };
   return (
     <SafeScreen title={'Installments'} displayBackIcon>
@@ -141,23 +158,47 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
           </BaseText>
         </View>
       </View>
+      <View
+        style={[
+          layout.row,
+          gutters.columnGap_5,
+          layout.justifyBetween,
+          gutters.marginVertical_12,
+        ]}>
+        <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+          All installment ({InstallmentList.length})
+        </BaseText>
+        <TouchableOpacity onPress={PayInAdvance}>
+          <BaseText
+            variant={TextVariant.M}
+            textAlign={'right'}
+            style={fonts.textUnderLine}>
+            Pay in advance
+          </BaseText>
+        </TouchableOpacity>
+      </View>
+      <View>
+        <BaseText variant={TextVariant.M} textAlign={'left'}>
+          Upcoming
+        </BaseText>
+        {unpaidInstallments &&
+          unpaidInstallments.map((item, index) => (
+            <InstallmentItem key={`unpaid-installment-${index}`} item={item} />
+          ))}
+        <View style={[gutters.paddingVertical_10, common.divider]} />
+        <BaseText
+          variant={TextVariant.M}
+          textAlign={'left'}
+          style={gutters.paddingTop_10}>
+          Done
+        </BaseText>
+        {paidInstallments &&
+          paidInstallments.map((item, index) => (
+            <InstallmentItem key={`paid-installment-${index}`} item={item} />
+          ))}
+      </View>
     </SafeScreen>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    padding: 10,
-    backgroundColor: '#fff',
-    borderRadius: 5,
-    margin: 10,
-    borderWidth: 1,
-    borderColor: '#ccc',
-  },
-  title: {
-    fontWeight: 'bold',
-    marginBottom: 5,
-  },
-});
 
 export default LoanDetails;

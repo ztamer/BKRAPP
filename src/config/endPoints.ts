@@ -227,7 +227,7 @@ export const APIS: any = {
         useMock: USE_MOCK,
       },
       GET_LOAN_REQUEST: {
-        url: `${API_BASIC_URL.SECURED_API}finance/requests/active/byCustomerNid`,
+        url: `${API_BASIC_URL.SECURED_API}finance/requests/active`,
         method: 'GET',
       },
     },
