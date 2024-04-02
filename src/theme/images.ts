@@ -25,7 +25,7 @@ const images = () => {
     },
     paymentMethods: {
       masterCard: require('./assets/images/payment/Mastercard_logo.png'),
-      fawri: require('./assets/images/payment/FAWRI.png'),
+      fawri: require('./assets/images/payment/fawri.png'),
     },
     simulator: {
       congrats: require('./assets/images/simulator/congrats.png'),
