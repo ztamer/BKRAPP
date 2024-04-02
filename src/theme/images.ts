@@ -24,7 +24,7 @@ const images = () => {
       illustration: require('./assets/images/otp/otp.png'),
     },
     paymentMethods: {
-      masterCard: require('./assets/images/payment/Mastercard_logo 2.png'),
+      masterCard: require('./assets/images/payment/Mastercard_logo.png'),
       fawri: require('./assets/images/payment/FAWRI.png'),
     },
     simulator: {

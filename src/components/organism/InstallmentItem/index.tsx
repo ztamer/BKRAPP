@@ -66,7 +66,6 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
                   ? images.paymentMethods.masterCard
                   : images.paymentMethods.fawri
               }
-              style={layout.itemsCenter}
             />
           ) : (
             <BaseText
