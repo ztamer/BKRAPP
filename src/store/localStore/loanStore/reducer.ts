@@ -29,11 +29,11 @@ export const loanReducer = produce(
         break;
       case GET_ACTIVE_LOAN_REQUEST_SUCCESS:
         draft.loading = false;
-        draft.loansList = action.payload;
+        draft.activeLoanRequest = action.payload;
         break;
       case LOAN_REQUEST:
         draft.loading = false;
-        draft.activeLoanRequest = action.payload;
+        draft.loansList = action.payload;
         break;
       default:
         return safeDraft;

@@ -17,7 +17,7 @@ import { toNumber } from 'lodash';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { useTranslation } from 'react-i18next';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Workflows } from '@/enums/Workflows';
 import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
 import { LetterIcon, NetworkIcon, PhoneIcon } from '@/components/atoms/Icons';
@@ -25,6 +25,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 
 function MerchantDetailsScreen({
   navigation,
@@ -41,6 +42,7 @@ function MerchantDetailsScreen({
   const [organizationList, setOrganizationList] = useState<
     { key: number; value: string }[] | null
   >();
+  const currentLoanRequest = useSelector(getLoanRequestSelector);
   const handleSelectLevel = (levelId: number) => {
     const selectedLevel = academicYearList?.find(
       (item: MerchantBranchAcademicYearDto) => item.id === levelId,
@@ -222,18 +224,28 @@ function MerchantDetailsScreen({
               </BaseText>
             </>
           )}
-          <BaseButton
-            label={t('Apply_btn')}
-            onPress={handleLoanSimulatorRequest}
-            style={[
-              gutters.marginVertical_16,
-              gutters.marginBottom_40,
-              layout.center,
-            ]}
-            labelStyle={fonts.size_16}
-            width={moderateScale(259)}
-            height={moderateScale(39)}
-          />
+          {currentLoanRequest ? (
+            <BaseButton
+              label={t('Apply_btn')}
+              onPress={handleLoanSimulatorRequest}
+              style={[
+                gutters.marginVertical_16,
+                gutters.marginBottom_40,
+                layout.center,
+              ]}
+              labelStyle={fonts.size_16}
+              width={moderateScale(259)}
+              height={moderateScale(39)}
+            />
+          ) : (
+            <BaseText
+              textAlign={'center'}
+              color={'gray200'}
+              variant={TextVariant.M}>
+              You have a lone request Under process! you are not allowed to
+              proceed for another
+            </BaseText>
+          )}
         </View>
       </ScrollView>
     </SafeScreen>
