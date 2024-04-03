@@ -5,7 +5,16 @@ import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_ACTIVE_LOAN_REQUEST_ERROR,
   GET_ACTIVE_LOAN_REQUEST_SUCCESS,
+  INITIATE_LOAN_PAYMENT,
+  INITIATE_LOAN_PAYMENT_ERROR,
+  INITIATE_LOAN_PAYMENT_SUCCESS,
   LOAN_REQUEST,
+  MAKE_LOAN_PAYMENT_NEW_CARD,
+  MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
+  MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
+  MAKE_LOAN_PAYMENT_SAVED_CARD,
+  MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
+  MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -13,6 +22,7 @@ const initialState = {
   loading: false,
   error: null,
   activeLoanRequest: null,
+  initiatePaymentObj: null,
 };
 
 export const loanReducer = produce(
@@ -30,6 +40,35 @@ export const loanReducer = produce(
       case GET_ACTIVE_LOAN_REQUEST_SUCCESS:
         draft.loading = false;
         draft.activeLoanRequest = action.payload;
+        break;
+      case INITIATE_LOAN_PAYMENT:
+        draft.loading = true;
+        break;
+      case INITIATE_LOAN_PAYMENT_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case INITIATE_LOAN_PAYMENT_SUCCESS:
+        draft.loading = false;
+        draft.initiatePaymentObj = action.payload;
+        break;
+      case MAKE_LOAN_PAYMENT_NEW_CARD:
+        draft.loading = true;
+        break;
+      case MAKE_LOAN_PAYMENT_NEW_CARD_ERROR:
+        draft.loading = false;
+        break;
+      case MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS:
+        draft.loading = false;
+        break;
+      case MAKE_LOAN_PAYMENT_SAVED_CARD:
+        draft.loading = true;
+        break;
+      case MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR:
+        draft.loading = false;
+        break;
+      case MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS:
+        draft.loading = false;
         break;
       case LOAN_REQUEST:
         draft.loading = false;

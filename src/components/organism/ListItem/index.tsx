@@ -9,6 +9,7 @@ import { BaseText } from '@/components/atoms';
 import { Loan } from '@/types/schemas/loan';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { Slider } from '@/components/organism';
+import moment from 'moment-timezone';
 
 type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 
@@ -74,7 +75,9 @@ const ListItem = ({
           </BaseText>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M}>{item.bookingDate}</BaseText>
+            <BaseText variant={TextVariant.M}>
+              {moment(item.bookingDate).format('DD MMM YYYY')}
+            </BaseText>
             <BaseText variant={TextVariant.M}>
               EGP{item.approvedAmount}
             </BaseText>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { SafeScreen } from '@/components/template';
@@ -8,6 +8,9 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { FilterButton } from '@/components/molecules';
+import { useDispatch, useSelector } from 'react-redux';
+import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
+import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
 
 export interface ICard {
   cardNumber: string;
@@ -15,6 +18,7 @@ export interface ICard {
 }
 const SelectPaymentCard = ({
   route,
+  navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { layout, borders, gutters, common, fonts } = useTheme();
   const loanId = route.params?.paymentDetails;
@@ -22,11 +26,33 @@ const SelectPaymentCard = ({
     { cardNumber: 'XXXX 8456', token: 'azertyuikjhgsdfghjkl' },
     { cardNumber: 'XXXX 8226', token: 'azertyuikjhgsdfghjkl' },
   ];
+  const dispatch = useDispatch();
+  const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const handlePayBtn = () => {
     console.log('pay !');
+    if (intObjPayment) {
+      const paymentPayload = {
+        apiOperation: 'PAY',
+        authentication: {
+          transactionId: intObjPayment.id,
+        },
+        order: {
+          amount: '93',
+          currency: 'EGP',
+          reference: '554354454646',
+        },
+        sourceOfFunds: {
+          token: '5123458983702346',
+        },
+      };
+      dispatch(makeOldCardPaymentAction(paymentPayload));
+    }
   };
   const handleSelectCard = (item: ICard) => {
     console.log('Card !', item);
+  };
+  const handlePayWithNewCard = () => {
+    navigation.navigate(Pages.PAYMENT_PAGE);
   };
   return (
     <SafeScreen title={'Choose payment card'} displayBackIcon>
@@ -54,12 +80,14 @@ const SelectPaymentCard = ({
           />
         ))}
 
-        <BaseText
-          variant={TextVariant.M}
-          textAlign={'left'}
-          style={fonts.textUnderLine}>
-          + Pay with another card
-        </BaseText>
+        <TouchableOpacity onPress={handlePayWithNewCard}>
+          <BaseText
+            variant={TextVariant.M}
+            textAlign={'left'}
+            style={fonts.textUnderLine}>
+            + Pay with another card
+          </BaseText>
+        </TouchableOpacity>
         <View style={[gutters.marginVertical_24, common.divider]} />
 
         <View style={[gutters.rowGap_14, gutters.marginBottom_24]}>

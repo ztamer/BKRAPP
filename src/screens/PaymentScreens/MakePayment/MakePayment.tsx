@@ -8,6 +8,8 @@ import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import TextInput from '@/components/atoms/InputText/TextInput';
+import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
+import { useDispatch } from 'react-redux';
 
 const MakePayment = ({
   route,
@@ -16,7 +18,29 @@ const MakePayment = ({
   const { layout, borders, gutters, common, images, fonts } = useTheme();
   const loanId = route.params?.paymentDetails;
   const [updateAmount, setUpdateAmount] = useState<boolean>(false);
+
+  const dispatch = useDispatch();
   const handlePayBtn = () => {
+    const initPaymentPayload = {
+      apiOperation: 'INITIATE_CHECKOUT',
+      interaction: {
+        operation: 'PURCHASE',
+        merchant: {
+          name: 'Test',
+          address: {
+            line1: '200 Sample St',
+            line2: '1234 Example Town',
+          },
+        },
+      },
+      order: {
+        currency: 'EGP',
+        id: '0000774',
+        amount: 75.0,
+        description: 'ordered goods',
+      },
+    };
+    dispatch(initiatePaymentAction(initPaymentPayload));
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
       paymentDetails: 30000,
     });

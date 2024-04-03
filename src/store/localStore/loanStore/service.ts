@@ -43,4 +43,87 @@ export class LoanServices {
         });
     });
   }
+  /**
+   * INIT payment
+   * @returns {Promise}
+   */
+
+  initiateLoanPayment(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.PAYMENT
+            .INITIATE_PAYMENT,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * make  payment with new card
+   * @returns {Promise}
+   */
+
+  makeLoanPaymentWithCard(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.PAYMENT.MAKE_PAYMENT,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * make  payment with saved card (token)
+   * @returns {Promise}
+   */
+
+  makeLoanPaymentWithToken(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.PAYMENT
+            .MAKE_TOKEN_PAYMENT,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
 }

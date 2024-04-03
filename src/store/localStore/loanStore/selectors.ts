@@ -6,6 +6,9 @@ export const getLoansListSelector = (state: any) => {
 export const getLoanRequestSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.activeLoanRequest;
 };
+export const getPaymentInitiatorSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.initiatePaymentObj;
+};
 export const getLoaderSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.loading;
 };

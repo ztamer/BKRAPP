@@ -19,6 +19,7 @@ export enum Pages {
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
   MAKE_PAYMENT = 'MakePayment',
+  PAYMENT_PAGE = 'PaymentPage',
   ADVANCE_PAYMENT = 'AdvancePayment',
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   UNDER_CONSTRUCTION = 'UnderConstruction',

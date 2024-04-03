@@ -24,6 +24,7 @@ import {
   MakePayment,
   AdvancePayment,
   SelectPaymentCard,
+  PaymentPage,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -118,6 +119,7 @@ function LoanStackNavigator() {
         component={SelectPaymentCard}
       />
       <Stack.Screen name={Pages.ADVANCE_PAYMENT} component={AdvancePayment} />
+      <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
     </Stack.Navigator>
   );
 }
