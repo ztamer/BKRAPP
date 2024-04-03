@@ -35,6 +35,9 @@ export type UserProfileStackParamList = {
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.LOAN_DETAILS]: { itemId: any };
+  [Pages.MAKE_PAYMENT]: { paymentDetails: any };
+  [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
+  [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
 };
 
 export type LoanSimulatorStackParamList = {

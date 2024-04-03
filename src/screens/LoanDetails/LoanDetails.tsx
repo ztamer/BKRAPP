@@ -14,7 +14,10 @@ import { LIST_ITEM_HEIGHT } from '@/components/organism/ListItem';
 import { ClockIcon } from '@/components/atoms/Icons';
 import moment from 'moment-timezone';
 
-const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
+const LoanDetails = ({
+  route,
+  navigation,
+}: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common } = useTheme();
   const loanId = route.params?.itemId;
   const [loanDetails, setLoanDetails] = useState<Loan>();
@@ -55,9 +58,15 @@ const LoanDetails = ({ route }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
   }
   const handlePayBtn = () => {
     console.log('PAY');
+    navigation.navigate(Pages.MAKE_PAYMENT, {
+      paymentDetails: 30000,
+    });
   };
   const PayInAdvance = () => {
     console.log('PAY in advance');
+    navigation.navigate(Pages.ADVANCE_PAYMENT, {
+      paymentDetails: 30000,
+    });
   };
   return (
     <SafeScreen title={'Installments'} displayBackIcon>

@@ -17,3 +17,6 @@ export { default as HomeScreen } from './HomeScreen/HomeScreen';
 export { default as ProfileScreen } from './ProfileScreen/ProfileScreen';
 export { default as TermsAndConditionsScreen } from './TermsAndConditions/TermsAndConditions';
 export { default as UnderConstruction } from './UnderConstraction/UnderConstruction';
+export { default as SelectPaymentCard } from './SelectPaymentCard/SelectPaymentCard';
+export { default as MakePayment } from './MakePayment/MakePayment';
+export { default as AdvancePayment } from './AdvancePayment/AdvancePayment';

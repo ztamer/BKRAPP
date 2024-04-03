@@ -11,7 +11,6 @@ import {
 } from '@retail/rise-frontend-state-management';
 import {
   getCurrentStepSelector,
-  getUserDocumentsSelector,
   getValifyUserObjectSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
 import { ValifyMock } from '@/__mocks__/valify';
@@ -28,7 +27,6 @@ const UserInformationScreen = ({
 }: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
   const [userData, setUserData] = useState<any>(null);
   const OCRData = useSelector(getValifyUserObjectSelector);
-  const userDocuments = useSelector(getUserDocumentsSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
@@ -42,9 +40,7 @@ const UserInformationScreen = ({
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const dispatch = useDispatch();
-  useEffect(() => {
-    console.log('DOCUMENTS UPLOADED ----', userDocuments);
-  }, [userDocuments]);
+
   useEffect(() => {
     let userOCRData;
     if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {

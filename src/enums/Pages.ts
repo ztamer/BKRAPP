@@ -18,6 +18,9 @@ export enum Pages {
   LOADING = 'LoadingScreen',
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
+  MAKE_PAYMENT = 'MakePayment',
+  ADVANCE_PAYMENT = 'AdvancePayment',
+  SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   UNDER_CONSTRUCTION = 'UnderConstruction',
 }
 export enum Modals {

@@ -16,7 +16,10 @@ import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
 import { toNumber } from 'lodash';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { useTranslation } from 'react-i18next';
-import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import {
+  AuthModule,
+  BusinessProcessModule,
+} from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { Workflows } from '@/enums/Workflows';
 import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
@@ -34,6 +37,9 @@ function MerchantDetailsScreen({
   const { fonts, gutters, layout, common } = useTheme();
   const orgDetails = route.params?.orgDetails;
   const { t } = useTranslation(['loan']);
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<MerchantBranchAcademicYearDto>();
   const [academicYearList, setAcademicYearList] = useState<
@@ -224,7 +230,7 @@ function MerchantDetailsScreen({
               </BaseText>
             </>
           )}
-          {currentLoanRequest ? (
+          {!currentLoanRequest || !isUserAuthenticated ? (
             <BaseButton
               label={t('Apply_btn')}
               onPress={handleLoanSimulatorRequest}

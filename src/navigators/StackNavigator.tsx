@@ -20,8 +20,11 @@ import {
   ProfileScreen,
   TermsAndConditionsScreen,
   LoadingScreen,
+  LoanValidationScreen,
+  MakePayment,
+  AdvancePayment,
+  SelectPaymentCard,
 } from '@/screens';
-import LoanValidation from '@/screens/LoanSimulation/LoanValidation';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
 import { useSelector } from 'react-redux';
@@ -66,7 +69,7 @@ function MainStackNavigator() {
       />
       <Stack.Screen
         name={Pages.LOAN_VALIDATION_SCREEN}
-        component={LoanValidation}
+        component={LoanValidationScreen}
       />
       <Stack.Screen
         name={Pages.DEPENDENT_DETAILS_SCREEN}
@@ -109,6 +112,12 @@ function LoanStackNavigator() {
     <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
       <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
+      <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
+      <Stack.Screen
+        name={Pages.SELECT_PAYMENT_CARD}
+        component={SelectPaymentCard}
+      />
+      <Stack.Screen name={Pages.ADVANCE_PAYMENT} component={AdvancePayment} />
     </Stack.Navigator>
   );
 }

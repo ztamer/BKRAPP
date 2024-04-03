@@ -43,13 +43,12 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       currentUser &&
       currentUser.userApp?.user?.identityNumber
     ) {
-      if (!currentLoanRequest) {
-        dispatch(
-          getLoanRequestsListAction({
-            nid: currentUser.userApp.user.identityNumber,
-          }),
-        );
-      } else {
+      dispatch(
+        getLoanRequestsListAction({
+          nid: currentUser.userApp.user.identityNumber,
+        }),
+      );
+      if (currentLoanRequest) {
         setLoanRequest(currentLoanRequest);
       }
     }
