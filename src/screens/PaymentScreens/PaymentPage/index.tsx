@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { WebView } from 'react-native-webview';
 import { useSelector } from 'react-redux';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
@@ -7,31 +7,18 @@ import { Pages } from '@/enums/Pages';
 
 const PaymentPage = ({}: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
   const initObjPayment = useSelector(getPaymentInitiatorSelector);
-  const [sessionId, setSessionId] = useState<string | null>('');
-
+  const [webViewContent, setWebViewContent] = useState<string>('');
+  const webViewRef = useRef<WebView>(null); // Reference to the WebView component
   useEffect(() => {
     if (initObjPayment && initObjPayment.id) {
-      setSessionId(initObjPayment.id as string);
-    }
-  }, [initObjPayment]);
-
-  useEffect(() => {
-    console.log('sessionId:', sessionId);
-  }, [sessionId]);
-
-  useEffect(() => {
-    console.log('initObjPayment:', initObjPayment);
-  }, [initObjPayment]);
-
-  useEffect(() => {
-    if (sessionId) {
       const htmlContent = `
       <html>
       <head>
         <title>Payment Page</title>
-        <script src='https://fabmisr.gateway.mastercard.com/static/checkout/checkout.min.js'></script>
+        <script src="https://fabmisr.gateway.mastercard.com/static/checkout/checkout.min.js"></script>
         <script>
-          (function() {          
+          (function() {  
+            console.log('START ---------');
             function errorCallback(error) {
               console.log('errorCallback ---', JSON.stringify(error));
             }
@@ -44,41 +31,42 @@ const PaymentPage = ({}: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
               console.log('Payment cancelled');
             }
             
-            // Configure the Checkout with the session ID
             Checkout.configure({
               session: {
-                id: '${sessionId}'
+                id: '${initObjPayment?.id as string}'
               },
               onError: errorCallback,
               onComplete: completeCallback,
               onCancel: cancelCallback
             });
     
-            // Call Checkout.showPaymentPage() after configuring Checkout
             Checkout.showPaymentPage();
           })();
         </script>
       </head>
       <body>
-          <div id='embed-target'> </div> 
+          <div id="embed-target"> </div> 
       </body>
       </html>
     `;
-
       console.log('htmlContent ----------', htmlContent);
-
-      // Load WebView with the generated HTML content
       setWebViewContent(htmlContent);
     }
-  }, [sessionId]);
-
-  const [webViewContent, setWebViewContent] = useState<string>('');
-
-  return sessionId ? (
+  }, [initObjPayment]);
+  return webViewContent ? (
     <WebView
+      ref={webViewRef}
       originWhitelist={['*']}
       source={{ html: webViewContent }}
       javaScriptEnabled
+      onError={syntheticEvent => {
+        const { nativeEvent } = syntheticEvent;
+        console.error('WebView error: ', nativeEvent);
+      }}
+      onHttpError={syntheticEvent => {
+        const { nativeEvent } = syntheticEvent;
+        console.error('WebView HTTP error: ', nativeEvent);
+      }}
     />
   ) : null;
 };
