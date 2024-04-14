@@ -1,0 +1,201 @@
+import React, { useEffect, useState } from 'react';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@/theme';
+import { UserProfileScreenProps } from '@/types/navigation';
+import { Pages } from '@/enums/Pages';
+import { CurrentUser } from '@/types/schemas/types';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { ArrowLineIcon, EditIcon } from '@/components/atoms/Icons';
+import ToggleSwitch from 'toggle-switch-react-native';
+import i18next from 'i18next/index';
+import { Languages } from '@/enums/Languages';
+import { SafeScreen } from '@/components/template';
+
+export interface UserPersonalDataItem {
+  key: string;
+  label: string;
+  value: string;
+}
+
+const UserProfileDetails = ({
+  navigation,
+}: UserProfileScreenProps<Pages.USER_PROFILE_DETAILS_SCREEN>) => {
+  const { layout, gutters, fonts, common } = useTheme();
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
+  const [biometricIdStatus, setBiometricIdStatus] = useState<boolean>(true);
+  const [userPersonalData, setUserPersonalData] = useState<
+    UserPersonalDataItem[] | null
+  >(null);
+  useEffect(() => {
+    if (currentUser && currentUser?.userApp?.user) {
+      const data: UserPersonalDataItem[] = [
+        {
+          key: 'MOBILE',
+          label: 'Phone number',
+          value: currentUser?.userApp?.user?.phoneNumber,
+        },
+        {
+          key: 'EMAIL',
+          label: 'Email',
+          value: currentUser?.userApp?.user?.email,
+        },
+        { key: 'PASSWORD', label: 'Password', value: '**********' },
+        {
+          key: 'EMPLOYMENT',
+          label: 'Employment type',
+          value: currentUser?.userApp?.user?.employedType,
+        },
+        { key: 'CHILDREN', label: 'Number of children', value: '3' },
+      ];
+      setUserPersonalData(data);
+    }
+  }, [currentUser]);
+  return (
+    <SafeScreen title={'Personal info'} displayBackIcon>
+      <ScrollView style={[layout.fullHeight, gutters.marginBottom_40]}>
+        {userPersonalData &&
+          userPersonalData.map(item => (
+            <View key={item.key}>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  gutters.marginVertical_16,
+                ]}>
+                <View style={gutters.rowGap_5}>
+                  <BaseText color={'gray200'} variant={TextVariant.M}>
+                    {item.label}
+                  </BaseText>
+                  <BaseText variant={TextVariant.M}>{item.value}</BaseText>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    if (item.key === 'MOBILE') {
+                      navigation.navigate(Pages.EDIT_MOBILE_NUMBER);
+                    }
+                  }}
+                  style={[layout.row, layout.center]}>
+                  <EditIcon />
+                  <BaseText variant={TextVariant.M} style={fonts.textUnderLine}>
+                    Edit
+                  </BaseText>
+                </TouchableOpacity>
+              </View>
+              <View
+                style={[
+                  common.divider,
+                  layout.center,
+                  layout.itemsCenter,
+                  layout.fullWidth,
+                ]}
+              />
+            </View>
+          ))}
+        <View>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              gutters.marginVertical_16,
+            ]}>
+            <View style={gutters.rowGap_5}>
+              <BaseText color={'gray200'} variant={TextVariant.M}>
+                Manage my cards
+              </BaseText>
+              <BaseText variant={TextVariant.M}>No cards saved</BaseText>
+            </View>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate(Pages.MANAGE_SAVED_CARDS);
+              }}
+              style={[layout.row, layout.center]}>
+              <ArrowLineIcon />
+            </TouchableOpacity>
+          </View>
+          <View
+            style={[
+              common.divider,
+              layout.center,
+              layout.itemsCenter,
+              layout.fullWidth,
+            ]}
+          />
+        </View>
+        <View>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              gutters.marginVertical_16,
+            ]}>
+            <BaseText variant={TextVariant.M}>Uploaded documents</BaseText>
+            <TouchableOpacity
+              onPress={() => {
+                console.log('update');
+              }}
+              style={[layout.row, layout.center]}>
+              <ArrowLineIcon />
+            </TouchableOpacity>
+          </View>
+          <View
+            style={[
+              common.divider,
+              layout.center,
+              layout.itemsCenter,
+              layout.fullWidth,
+            ]}
+          />
+        </View>
+        <View>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              gutters.marginVertical_16,
+            ]}>
+            <BaseText variant={TextVariant.M}>Biometric ID</BaseText>
+            <ToggleSwitch
+              isOn={biometricIdStatus}
+              onColor={'#0F4B8D'}
+              offColor={'#B0BBD2'}
+              size={'medium'}
+              onToggle={isOn => setBiometricIdStatus(isOn)}
+            />
+          </View>
+          <View
+            style={[
+              common.divider,
+              layout.center,
+              layout.itemsCenter,
+              layout.fullWidth,
+            ]}
+          />
+        </View>
+        <View>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              gutters.marginVertical_16,
+            ]}>
+            <BaseText variant={TextVariant.M}>Change language</BaseText>
+            <TouchableOpacity
+              onPress={() => console.log('updateLanguage')}
+              style={[layout.row, layout.center]}>
+              <BaseText variant={TextVariant.M} color={'primary'}>
+                {i18next.language === Languages.AR ? 'English' : 'عربي'}
+              </BaseText>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeScreen>
+  );
+};
+
+export default UserProfileDetails;

@@ -3,6 +3,7 @@ import { IllustrationName } from '@/enums/Illustration';
 const images = () => {
   return {
     logo: require('./assets/images/logo.png'),
+    flag: require('./assets/images/flag.png'),
     completeLogo: require('./assets/images/completeLogo.png'),
     underConstruction: require('./assets/images/temp/under_construction.png'),
     accessDenied: require('./assets/images/AccessDenied.png'),

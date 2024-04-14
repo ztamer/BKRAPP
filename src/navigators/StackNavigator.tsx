@@ -25,6 +25,12 @@ import {
   AdvancePayment,
   SelectPaymentCard,
   PaymentPage,
+  UserProfileDetails,
+  BranchLocatorScreen,
+  PaymentMethodsScreen,
+  ManageSavedCards,
+  UpdateMobileNumber,
+  VerifyMobileNumber,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -164,8 +170,32 @@ function ProfileStackNavigator() {
     <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
       <Stack.Screen name={Pages.PROFILE_SCREEN} component={ProfileScreen} />
       <Stack.Screen
+        name={Pages.USER_PROFILE_DETAILS_SCREEN}
+        component={UserProfileDetails}
+      />
+      <Stack.Screen
+        name={Pages.BRANCH_LOCATOR_SCREEN}
+        component={BranchLocatorScreen}
+      />
+      <Stack.Screen
+        name={Pages.PAYMENT_METHODS}
+        component={PaymentMethodsScreen}
+      />
+      <Stack.Screen
         name={Pages.TERMS_CONDITIONS_SCREEN}
         component={TermsAndConditionsScreen}
+      />
+      <Stack.Screen
+        name={Pages.MANAGE_SAVED_CARDS}
+        component={ManageSavedCards}
+      />
+      <Stack.Screen
+        name={Pages.EDIT_MOBILE_NUMBER}
+        component={UpdateMobileNumber}
+      />
+      <Stack.Screen
+        name={Pages.VERIFY_MOBILE_NUMBER}
+        component={VerifyMobileNumber}
       />
     </Stack.Navigator>
   );

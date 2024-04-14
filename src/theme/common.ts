@@ -128,7 +128,8 @@ const common = () => {
       },
       textInputContainer: {
         borderWidth: 1,
-        borderColor: rgba('#0D4261', 0.2),
+        borderColor: '#DFE5F1',
+        backgroundColor: '#F4F4F4',
         minHeight: Dim.getDimension(38),
       },
       divider: {

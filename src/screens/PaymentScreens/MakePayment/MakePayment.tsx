@@ -7,7 +7,7 @@ import { useTheme } from '@/theme';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
-import TextInput from '@/components/atoms/InputText/TextInput';
+import TextInput from '@/components/atoms/TextInput/TextInput';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useDispatch } from 'react-redux';
 

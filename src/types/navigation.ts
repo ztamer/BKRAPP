@@ -30,7 +30,15 @@ export type OnboardingStackParamList = {
 };
 export type UserProfileStackParamList = {
   [Pages.PROFILE_SCREEN]: undefined;
+  [Pages.USER_PROFILE_DETAILS_SCREEN]: undefined;
+  [Pages.BRANCH_LOCATOR_SCREEN]: undefined;
+  [Pages.PAYMENT_METHODS]: undefined;
   [Pages.TERMS_CONDITIONS_SCREEN]: undefined;
+  [Pages.MANAGE_SAVED_CARDS]: undefined;
+  [Pages.EDIT_MOBILE_NUMBER]: undefined;
+  [Pages.VERIFY_MOBILE_NUMBER]: {
+    mobileNumber: string;
+  };
 };
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
@@ -38,7 +46,7 @@ export type UserLoansStackParamList = {
   [Pages.MAKE_PAYMENT]: { paymentDetails: any };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
   [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
-  [Pages.PAYMENT_PAGE]: undefined;
+  [Pages.PAYMENT_PAGE]: { sessionID: string };
 };
 
 export type LoanSimulatorStackParamList = {

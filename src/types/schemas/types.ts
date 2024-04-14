@@ -19,6 +19,7 @@ type User = {
   identityNumber: string;
   loginAccounts: Array<Company>;
   civility: string;
+  employedType: string;
   idInformation: IDType;
 };
 export type Document = {

@@ -33,6 +33,15 @@ const ProfileScreen = ({
   const dispatch = useDispatch();
   const handleNavigateToItem = (id: number) => {
     switch (id) {
+      case 1:
+        navigation.navigate(Pages.USER_PROFILE_DETAILS_SCREEN);
+        break;
+      case 5:
+        navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
+        break;
+      case 6:
+        navigation.navigate(Pages.PAYMENT_METHODS);
+        break;
       case 7:
         navigation.navigate(Pages.TERMS_CONDITIONS_SCREEN);
         break;

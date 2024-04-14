@@ -52,7 +52,9 @@ const SelectPaymentCard = ({
     console.log('Card !', item);
   };
   const handlePayWithNewCard = () => {
-    navigation.navigate(Pages.PAYMENT_PAGE);
+    if (intObjPayment && intObjPayment.id) {
+      navigation.navigate(Pages.PAYMENT_PAGE, { sessionID: intObjPayment.id });
+    }
   };
   return (
     <SafeScreen title={'Choose payment card'} displayBackIcon>

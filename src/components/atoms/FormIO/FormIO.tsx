@@ -122,7 +122,6 @@ const FormIo: FunctionComponent<Props> = ({
               void requestFilePermission(receivedData.event);
               break;
             case 'onChange':
-              console.log('onChange ---', receivedData.data.data);
               if (onChange) {
                 onChange(receivedData);
               }
@@ -134,7 +133,7 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              console.log('custom event ----');
+              console.log('custom ---', receivedData.data.data);
               break;
 
             default:

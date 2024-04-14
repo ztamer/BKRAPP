@@ -17,7 +17,7 @@ import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
-import { AccessoryRenderFunction } from '@/components/atoms/InputText/TextInput';
+import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';

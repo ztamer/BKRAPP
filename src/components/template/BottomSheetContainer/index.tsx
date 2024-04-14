@@ -25,6 +25,7 @@ interface BottomSheetContainerParams extends BottomSheetModalProps {
   snapPoints: (string | number)[];
   index?: number;
   disableDrop?: boolean;
+  backDropColor?: string;
   disablePanDownToClose?: boolean;
   enableDismissOnClose?: boolean;
   handleChange?: (index: number) => void;
@@ -40,11 +41,13 @@ export const CustomBackdrop = ({
   style,
   name,
   modal,
+  modalBackground,
 }: BottomSheetBackdropProps & {
   animatedIndex: SharedValue<number>;
   style?: StyleProp<ViewStyle>;
   name?: string;
   modal?: boolean;
+  modalBackground?: string;
 }) => {
   const { layout, common } = useTheme();
   const { dismiss } = useBottomSheetModal();
@@ -56,7 +59,7 @@ export const CustomBackdrop = ({
       [0, 0.25, 0.5],
       Extrapolation.CLAMP,
     ),
-    backgroundColor: 'rgba(128, 128, 128, 1 )',
+    backgroundColor: modalBackground ?? 'rgba(128, 128, 128, 1 )',
   }));
   const containerStyle = useMemo(
     () => [style, common.borderSecondaryReset, containerAnimatedStyle],
@@ -112,10 +115,15 @@ const BottomSheetContainer = React.forwardRef<
         android_keyboardInputMode={'adjustResize'}
         topInset={totalTopInset}
         enableDynamicSizing={props.enableAnimatedSnaps}
-        backgroundStyle={common.backgroundWhite}
+        backgroundStyle={common.backgroundPrimary}
         backdropComponent={
           (!props.disableDrop &&
-            (p => CustomBackdrop({ name: props.name, ...p }))) ||
+            (p =>
+              CustomBackdrop({
+                name: props.name,
+                modalBackground: props.backDropColor,
+                ...p,
+              }))) ||
           null
         }
         onChange={handleSheetChanges}

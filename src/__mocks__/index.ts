@@ -9,12 +9,14 @@ import { LoansMock } from './loans';
 import { NotificationsMock } from './notifications';
 import { GeneralError } from './generalError';
 import { BusinessProcessMock } from './businessProcess';
+import { MerchantMock } from './merchants';
 
 export const Mock = {
   AccountsMock,
   AuthenticationMock,
   NotificationsMock,
   LoansMock,
+  MerchantMock,
   LegalNoticeMock,
   DevicesMock,
   FaqsMock,

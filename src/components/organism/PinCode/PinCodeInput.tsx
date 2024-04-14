@@ -1,18 +1,19 @@
 import {
   InteractionManager,
   Pressable,
-  View,
+  StyleSheet,
   Text,
   TouchableOpacity,
+  View,
   ViewStyle,
-  StyleSheet,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
-import { TextInputField } from '@/components/atoms';
+import { BaseText, TextInputField } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const CELL_COUNT = 4;
 type PinCodeProps = {
@@ -30,7 +31,7 @@ const PinCodeInput = ({
   showTimer = true,
 }: PinCodeProps) => {
   const [code, setCode] = useState('');
-  const { layout, common, gutters, fonts } = useTheme();
+  const { layout, common, borders, gutters, fonts } = useTheme();
   const [containerIsFocused, setContainerIsFocused] = useState(false);
   const [timer, setTimer] = useState(timeToReach);
   const { t } = useTranslation(['login']);
@@ -49,7 +50,7 @@ const PinCodeInput = ({
     });
   }, []);
   const toDigitInput = (_value: number, idx: number) => {
-    const emptyInputChar = ' ';
+    const emptyInputChar = '__';
     const digit = code?.[idx] || emptyInputChar;
 
     const isCurrentDigit = idx === code?.length;
@@ -57,10 +58,10 @@ const PinCodeInput = ({
     const isCodeFull = code?.length === cellCount;
     const getStyle = (): ViewStyle => {
       return {
-        width: moderateScale(42),
-        height: moderateScale(42),
-        backgroundColor: digit !== ' ' ? '#00317D' : '#ecf0f1',
-        borderColor: timer > 0 || code || !showTimer ? '#00468C' : 'red',
+        width: moderateScale(66),
+        height: moderateScale(75),
+        backgroundColor: digit !== emptyInputChar ? '#DFE5F1' : '#F4F4F4',
+        borderColor: timer > 0 || code || !showTimer ? '#DFE5F1' : 'red',
       };
     };
     const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);
@@ -69,15 +70,18 @@ const PinCodeInput = ({
         key={idx}
         style={[
           gutters.margin_5,
-          common.borderOne,
-          common.backgroundWhite,
+          common.textInputContainer,
+          layout.rowHCenter,
+          common.roundedInputContainer,
           containerIsFocused && isFocused && common.borderSecondary,
           layout.z10,
-          common.border20,
           layout.center,
+          borders.rounded_20,
           getStyle(),
         ]}>
-        <Text style={[fonts.light, fonts.size_18]}>{digit}</Text>
+        <BaseText variant={TextVariant.L} color={'gray200'}>
+          {digit}
+        </BaseText>
       </View>
     );
   };
@@ -173,9 +177,5 @@ const styles = StyleSheet.create({
     height: 0,
     width: 0,
     opacity: 0,
-  },
-  codeInputCellContainer: {
-    height: 50,
-    width: 50,
   },
 });

@@ -21,3 +21,9 @@ export { default as SelectPaymentCard } from '@/screens/PaymentScreens/SelectPay
 export { default as MakePayment } from '@/screens/PaymentScreens/MakePayment/MakePayment';
 export { default as AdvancePayment } from '@/screens/PaymentScreens/AdvancePayment/AdvancePayment';
 export { default as PaymentPage } from '@/screens/PaymentScreens/PaymentPage';
+export { default as UserProfileDetails } from '@/screens/ProfileScreen/UserProfileDetails';
+export { default as BranchLocatorScreen } from '@/screens/BranchLocatorScreen/BranchLocatorScreen';
+export { default as PaymentMethodsScreen } from '@/screens/PaymentMethods/PaymentMethods';
+export { default as ManageSavedCards } from '@/screens/ManageSavedCards/ManageSavedCards';
+export { default as UpdateMobileNumber } from '@/screens/ProfileScreen/UpdateMobileNumber';
+export { default as VerifyMobileNumber } from '@/screens/ProfileScreen/VerifyMobileNumber';
