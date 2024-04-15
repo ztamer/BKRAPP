@@ -36,7 +36,8 @@ const EditEmailMobile = ({
         /^[٠]{1}[١]{1}[٠-٩]{9}$/.test(mobileNumber)
       );
     }
-    return email !== '';
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return email !== '' && emailRegex.test(email);
   };
   return (
     <SafeScreen

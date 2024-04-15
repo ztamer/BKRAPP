@@ -27,3 +27,4 @@ export { default as PaymentMethodsScreen } from '@/screens/PaymentMethods/Paymen
 export { default as ManageSavedCards } from '@/screens/ManageSavedCards/ManageSavedCards';
 export { default as EditEmailMobile } from '@/screens/ProfileScreen/EditEmailMobile';
 export { default as VerifyMobileNumberOrEmail } from '@/screens/ProfileScreen/VerifyMobileNumberOrEmail';
+export { default as EditPassword } from '@/screens/ProfileScreen/EditPassword';

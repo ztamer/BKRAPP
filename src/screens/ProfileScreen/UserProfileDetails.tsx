@@ -83,6 +83,8 @@ const UserProfileDetails = ({
                       navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
                         isMobileEdit: false,
                       });
+                    } else if (item.key === 'PASSWORD') {
+                      navigation.navigate(Pages.EDIT_PASSWORD);
                     }
                   }}
                   style={[layout.row, layout.center]}>

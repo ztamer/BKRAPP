@@ -31,6 +31,7 @@ import {
   ManageSavedCards,
   EditEmailMobile,
   VerifyMobileNumberOrEmail,
+  EditPassword,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -193,6 +194,7 @@ function ProfileStackNavigator() {
         name={Pages.EDIT_MOBILE_OR_EMAIL}
         component={EditEmailMobile}
       />
+      <Stack.Screen name={Pages.EDIT_PASSWORD} component={EditPassword} />
       <Stack.Screen
         name={Pages.VERIFY_MOBILE_OR_EMAIL}
         component={VerifyMobileNumberOrEmail}

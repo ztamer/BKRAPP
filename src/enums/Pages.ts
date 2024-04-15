@@ -17,6 +17,7 @@ export enum Pages {
   BRANCH_LOCATOR_SCREEN = 'BranchLocatorScreen',
   MANAGE_SAVED_CARDS = 'ManageSavedCards',
   EDIT_MOBILE_OR_EMAIL = 'EditEmailMobile',
+  EDIT_PASSWORD = 'EditPassword',
   VERIFY_MOBILE_OR_EMAIL = 'VerifyMobileNumberOrEmail',
   TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
