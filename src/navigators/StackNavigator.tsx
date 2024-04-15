@@ -29,8 +29,8 @@ import {
   BranchLocatorScreen,
   PaymentMethodsScreen,
   ManageSavedCards,
-  UpdateMobileNumber,
-  VerifyMobileNumber,
+  EditEmailMobile,
+  VerifyMobileNumberOrEmail,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -190,12 +190,12 @@ function ProfileStackNavigator() {
         component={ManageSavedCards}
       />
       <Stack.Screen
-        name={Pages.EDIT_MOBILE_NUMBER}
-        component={UpdateMobileNumber}
+        name={Pages.EDIT_MOBILE_OR_EMAIL}
+        component={EditEmailMobile}
       />
       <Stack.Screen
-        name={Pages.VERIFY_MOBILE_NUMBER}
-        component={VerifyMobileNumber}
+        name={Pages.VERIFY_MOBILE_OR_EMAIL}
+        component={VerifyMobileNumberOrEmail}
       />
     </Stack.Navigator>
   );

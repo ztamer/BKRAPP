@@ -16,8 +16,8 @@ export enum Pages {
   USER_PROFILE_DETAILS_SCREEN = 'UserProfileDetails',
   BRANCH_LOCATOR_SCREEN = 'BranchLocatorScreen',
   MANAGE_SAVED_CARDS = 'ManageSavedCards',
-  EDIT_MOBILE_NUMBER = 'UpdateMobileNumber',
-  VERIFY_MOBILE_NUMBER = 'VerifyMobileNumber',
+  EDIT_MOBILE_OR_EMAIL = 'EditEmailMobile',
+  VERIFY_MOBILE_OR_EMAIL = 'VerifyMobileNumberOrEmail',
   TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
   LOADING = 'LoadingScreen',
@@ -39,7 +39,6 @@ export enum Modals {
   ENHANCE_LOAN_MODAL = 'EnhanceLoanModal',
 }
 export enum Navigator {
-  MAIN = 'Main',
   ONBOARDING = 'Onboarding',
   SIMULATOR = 'Simulator',
   PROFILE = 'Profile',

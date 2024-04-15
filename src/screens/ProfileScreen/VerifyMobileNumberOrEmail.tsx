@@ -8,11 +8,11 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { OTPModal } from '@/screens/Modals';
 
-const VerifyMobileNumber = ({
+const VerifyMobileNumberOrEmail = ({
   route,
-}: UserProfileScreenProps<Pages.VERIFY_MOBILE_NUMBER>) => {
+}: UserProfileScreenProps<Pages.VERIFY_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, common } = useTheme();
-  const { mobileNumber } = route.params;
+  const { mobileNumber, isMobileEdit, email } = route.params;
   const [showModal, setShowModal] = useState(false); // State to control modal visibility
   const displayModal = () => {
     setShowModal(true);
@@ -21,7 +21,9 @@ const VerifyMobileNumber = ({
     displayModal();
   }, []);
   return (
-    <SafeScreen title={'Verify mobile number'} displayBackIcon>
+    <SafeScreen
+      title={isMobileEdit ? 'Verify mobile number' : 'Check your email'}
+      displayBackIcon>
       {showModal && <OTPModal />}
       <View
         style={[
@@ -31,13 +33,17 @@ const VerifyMobileNumber = ({
           gutters.rowGap_14,
         ]}>
         <BaseText variant={TextVariant.M} textAlign={'left'}>
-          We’ve sent you a message with an OTP to your number +20 {mobileNumber}{' '}
-          to verify it
+          {isMobileEdit
+            ? `We’ve sent you a message with an OTP to your number +20 ${
+                mobileNumber ?? ''
+              } to verify it`
+            : `We’ve sent you a message with an OTP to your email ${
+                email ?? ''
+              }`}
         </BaseText>
-        <View style={[layout.row, gutters.columnGap_14]} />
       </View>
     </SafeScreen>
   );
 };
 
-export default VerifyMobileNumber;
+export default VerifyMobileNumberOrEmail;

@@ -76,7 +76,13 @@ const UserProfileDetails = ({
                 <TouchableOpacity
                   onPress={() => {
                     if (item.key === 'MOBILE') {
-                      navigation.navigate(Pages.EDIT_MOBILE_NUMBER);
+                      navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                        isMobileEdit: true,
+                      });
+                    } else if (item.key === 'EMAIL') {
+                      navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                        isMobileEdit: false,
+                      });
                     }
                   }}
                   style={[layout.row, layout.center]}>

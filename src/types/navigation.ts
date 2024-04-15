@@ -35,9 +35,13 @@ export type UserProfileStackParamList = {
   [Pages.PAYMENT_METHODS]: undefined;
   [Pages.TERMS_CONDITIONS_SCREEN]: undefined;
   [Pages.MANAGE_SAVED_CARDS]: undefined;
-  [Pages.EDIT_MOBILE_NUMBER]: undefined;
-  [Pages.VERIFY_MOBILE_NUMBER]: {
-    mobileNumber: string;
+  [Pages.EDIT_MOBILE_OR_EMAIL]: {
+    isMobileEdit: boolean;
+  };
+  [Pages.VERIFY_MOBILE_OR_EMAIL]: {
+    mobileNumber?: string;
+    email?: string;
+    isMobileEdit: boolean;
   };
 };
 export type UserLoansStackParamList = {

@@ -25,5 +25,5 @@ export { default as UserProfileDetails } from '@/screens/ProfileScreen/UserProfi
 export { default as BranchLocatorScreen } from '@/screens/BranchLocatorScreen/BranchLocatorScreen';
 export { default as PaymentMethodsScreen } from '@/screens/PaymentMethods/PaymentMethods';
 export { default as ManageSavedCards } from '@/screens/ManageSavedCards/ManageSavedCards';
-export { default as UpdateMobileNumber } from '@/screens/ProfileScreen/UpdateMobileNumber';
-export { default as VerifyMobileNumber } from '@/screens/ProfileScreen/VerifyMobileNumber';
+export { default as EditEmailMobile } from '@/screens/ProfileScreen/EditEmailMobile';
+export { default as VerifyMobileNumberOrEmail } from '@/screens/ProfileScreen/VerifyMobileNumberOrEmail';
