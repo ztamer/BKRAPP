@@ -12,6 +12,9 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  UPDATE_PASSWORD,
+  UPDATE_PASSWORD_ERROR,
+  UPDATE_PASSWORD_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
@@ -43,6 +46,16 @@ export const UserIdentityReducer = produce(
         draft.token = action.payload;
         break;
       case GET_TOKEN_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case UPDATE_PASSWORD:
+        draft.loading = true;
+        break;
+      case UPDATE_PASSWORD_SUCCESS:
+        draft.loading = false;
+        break;
+      case UPDATE_PASSWORD_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

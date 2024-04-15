@@ -6,13 +6,16 @@ import {
 } from '@platform/rise-frontend-core';
 import {
   errorGetValifyTokenAction,
+  errorUpdatePasswordAction,
   errorUploadDocumentAction,
   successGetValifyTokenAction,
+  successUpdatePasswordAction,
   successUploadDocumentAction,
 } from '@/store/localStore/userIdentityStore/action';
 import {
   GET_TERMS_CONDITIONS,
   GET_TOKEN,
+  UPDATE_PASSWORD,
   UPLOAD_DOCUMENT,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
@@ -64,8 +67,22 @@ function* uploadDocument(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
+function* updatePassword(data: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const identityServices = new UserIdentityServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const termsList: any = yield identityServices.updatePassword(data.payload);
+    yield put(successUpdatePasswordAction(termsList));
+  } catch (e) {
+    yield put(errorUpdatePasswordAction(e));
+    LoggerService.error(e);
+  }
+}
 export function* UserIdentitySagas() {
   yield takeEvery(GET_TOKEN, getIdentityVerificationToken);
+  yield takeEvery(UPDATE_PASSWORD, updatePassword);
   yield takeEvery(GET_TERMS_CONDITIONS, fetchTermsAndConditions);
   yield takeEvery(UPLOAD_DOCUMENT, uploadDocument);
 }

@@ -102,4 +102,34 @@ export class UserIdentityServices {
         });
     });
   }
+  /**
+   * POST update password
+   * @returns {Promise}
+   */
+
+  updatePassword(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PRIVATE.PROFILE
+            .UPDATE_PASSWORD,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
+        )
+        .then((data: any) => {
+          console.log('response updatePassword --', data);
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
 }

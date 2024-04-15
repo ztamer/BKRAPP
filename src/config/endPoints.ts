@@ -303,7 +303,10 @@ export const APIS: any = {
         url: `${API_BASIC_URL.SECURED_API}api/user/uploadPhotoUser`,
         method: 'POST',
       },
-      UPDATE_PASSWORD: { url: '', method: 'POST' },
+      UPDATE_PASSWORD: {
+        url: `${API_BASIC_URL.SECURED_API}user/password`,
+        method: 'POST',
+      },
       SESSION,
       // UPLOAD_FILE: {url:  'uploadFile?path=avatar', method: 'POST'}
     },

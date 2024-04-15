@@ -10,6 +10,9 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  UPDATE_PASSWORD,
+  UPDATE_PASSWORD_ERROR,
+  UPDATE_PASSWORD_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
@@ -42,6 +45,20 @@ export const successGetValifyTokenAction = (response: any) => ({
 
 export const errorGetValifyTokenAction = (error: any) => ({
   type: GET_TOKEN_ERROR,
+  payload: error,
+});
+export const updatePasswordAction = (req?: any) => ({
+  type: UPDATE_PASSWORD,
+  payload: req,
+});
+
+export const successUpdatePasswordAction = (response: any) => ({
+  type: UPDATE_PASSWORD_SUCCESS,
+  payload: response,
+});
+
+export const errorUpdatePasswordAction = (error: any) => ({
+  type: UPDATE_PASSWORD_ERROR,
   payload: error,
 });
 export const getTermsAndConditionsAction = (req?: any) => ({
