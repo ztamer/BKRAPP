@@ -3,6 +3,7 @@ import {
   LoaderService,
   handleAppVersionBody,
   LoggerService,
+  IApplicationContext,
 } from '@platform/rise-frontend-core';
 import { APIS } from '@/config/endPoints';
 import { getI18n } from 'react-i18next';
@@ -21,8 +22,16 @@ import activeModules from '@/store/modules';
 import { showAlertAction } from './localStore/alertStore/action';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 
-class GlobalApplicationContext extends ApplicationContext {
+class GlobalApplicationContext
+  extends ApplicationContext
+  implements IApplicationContext
+{
   globalState = MainModule.GlobalState.getInstance(this, activeModules);
+
+  setCurrentLanguage(language: string): void {
+    // Implementation of setCurrentLanguage method
+    void getI18n().changeLanguage(language);
+  }
 
   disableError(): any {
     LoggerService.disableAll();
