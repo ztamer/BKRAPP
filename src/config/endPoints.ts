@@ -57,6 +57,10 @@ export const APIS: any = {
       url: `${API_BASIC_URL.UNSECURED_API}secured/users/me`,
       method: 'GET',
     },
+    BIOMETRIC_VALIDATION: {
+      url: `${API_BASIC_URL.SECURED_API}biometric/validate`,
+      method: 'POST',
+    },
   },
   CHALLENGE: {
     OTP: {
@@ -220,6 +224,18 @@ export const APIS: any = {
         method: 'PUT',
       },
     },
+    CARDS: {
+      LIST: {
+        url: `${API_BASIC_URL.PUBLIC_API}mastercard/get`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.MockedPaymentCards,
+      },
+      DELETE: {
+        url: `${API_BASIC_URL.PUBLIC_API}mastercard/delete`,
+        method: 'DELETE',
+      },
+    },
   },
   PRIVATE: {
     LOANS: {
@@ -308,7 +324,6 @@ export const APIS: any = {
         method: 'POST',
       },
       SESSION,
-      // UPLOAD_FILE: {url:  'uploadFile?path=avatar', method: 'POST'}
     },
     SETTINGS: {
       UPDATE_MIN_MAX: {
@@ -356,37 +371,6 @@ export const APIS: any = {
         method: 'POST',
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,
-      },
-    },
-    LIST: {
-      'credit-application-v2': {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/instances`,
-        useMock: false,
-        mock: Mock.BusinessProcessMock.list,
-        method: 'GET',
-      },
-      checkbook_request: {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/instances`,
-        useMock: false,
-        mock: Mock.BusinessProcessMock.list,
-        method: 'GET',
-      },
-    },
-    DETAILS: {
-      'credit-application-v2': {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/details`,
-        useMock: false,
-        method: 'GET',
-      },
-      bankerisefastonBoarding: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/on-boarding/details`,
-        useMock: false,
-        method: 'GET',
-      },
-      checkbook_request: {
-        url: `${API_BASIC_URL.SECURED_API}api/workflow/details`,
-        useMock: false,
-        method: 'GET',
       },
     },
     TASK: {

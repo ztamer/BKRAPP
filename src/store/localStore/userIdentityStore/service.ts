@@ -1,6 +1,7 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import { getTimezone } from '@/helpers/utils';
-import { Document } from '@/types/schemas/types';
+import { Document, ErrorResponse } from '@/types/schemas/types';
+import { CardObject } from '@/types/schemas/card';
 
 /**
  * Effects core service business
@@ -94,7 +95,6 @@ export class UserIdentityServices {
           },
         )
         .then((data: Document) => {
-          console.log('response upload --', data);
           resolve(data);
         })
         .catch((error: any) => {
@@ -128,6 +128,65 @@ export class UserIdentityServices {
           resolve(data);
         })
         .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * GET Saved Cards
+   * @returns {Promise}
+   */
+
+  getSavedCards(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.CARDS.LIST,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            pathVariable: value.customerId,
+            showLoader: true,
+          },
+        )
+        .then((data: CardObject[]) => {
+          console.log('response getSavedCards --', data);
+          resolve(data);
+        })
+        .catch((error: ErrorResponse) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * POST Validate with biometric
+   * @returns {Promise}
+   */
+
+  biometricValidation(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().AUTH.BIOMETRIC_VALIDATION,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
+        )
+        .then((data: any) => {
+          console.log('response biometricValidation --', data);
+          resolve(data);
+        })
+        .catch((error: ErrorResponse) => {
           reject(error);
         });
     });

@@ -10,6 +10,7 @@ import { NotificationsMock } from './notifications';
 import { GeneralError } from './generalError';
 import { BusinessProcessMock } from './businessProcess';
 import { MerchantMock } from './merchants';
+import { MockedPaymentCards } from './cards';
 
 export const Mock = {
   AccountsMock,
@@ -24,4 +25,5 @@ export const Mock = {
   GeneralError,
   ValifyMock,
   BusinessProcessMock,
+  MockedPaymentCards,
 };

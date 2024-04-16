@@ -1,5 +1,8 @@
 import { OcrDocumentTypes } from '@/config/valifyConfig';
 import {
+  GET_SAVED_CARDS,
+  GET_SAVED_CARDS_ERROR,
+  GET_SAVED_CARDS_SUCCESS,
   GET_TERMS_CONDITIONS,
   GET_TERMS_CONDITIONS_ERROR,
   GET_TERMS_CONDITIONS_SUCCESS,
@@ -16,6 +19,9 @@ import {
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
+  VALIDATE_BIOMETRIC,
+  VALIDATE_BIOMETRIC_ERROR,
+  VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
 export interface ScanPayload {
@@ -59,6 +65,34 @@ export const successUpdatePasswordAction = (response: any) => ({
 
 export const errorUpdatePasswordAction = (error: any) => ({
   type: UPDATE_PASSWORD_ERROR,
+  payload: error,
+});
+export const getSavedCardsAction = (req?: any) => ({
+  type: GET_SAVED_CARDS,
+  payload: req,
+});
+
+export const successGetSavedCardsAction = (response: any) => ({
+  type: GET_SAVED_CARDS_SUCCESS,
+  payload: response,
+});
+
+export const errorGetSavedCardsAction = (error: any) => ({
+  type: GET_SAVED_CARDS_ERROR,
+  payload: error,
+});
+export const validateBiometricAction = (req?: any) => ({
+  type: VALIDATE_BIOMETRIC,
+  payload: req,
+});
+
+export const successValidateBiometricAction = (response: any) => ({
+  type: VALIDATE_BIOMETRIC_SUCCESS,
+  payload: response,
+});
+
+export const errorValidateBiometricAction = (error: any) => ({
+  type: VALIDATE_BIOMETRIC_ERROR,
   payload: error,
 });
 export const getTermsAndConditionsAction = (req?: any) => ({

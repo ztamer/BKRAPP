@@ -2,6 +2,9 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  GET_SAVED_CARDS,
+  GET_SAVED_CARDS_ERROR,
+  GET_SAVED_CARDS_SUCCESS,
   GET_TERMS_CONDITIONS,
   GET_TERMS_CONDITIONS_ERROR,
   GET_TERMS_CONDITIONS_SUCCESS,
@@ -18,6 +21,9 @@ import {
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
+  VALIDATE_BIOMETRIC,
+  VALIDATE_BIOMETRIC_ERROR,
+  VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -28,6 +34,8 @@ const initialState = {
   currentStep: null,
   termsAndConditions: null,
   documentsList: [],
+  cardsList: null,
+  biometricDetails: null,
 };
 
 export const UserIdentityReducer = produce(
@@ -49,6 +57,17 @@ export const UserIdentityReducer = produce(
         draft.loading = false;
         draft.error = action.payload;
         break;
+      case VALIDATE_BIOMETRIC:
+        draft.loading = true;
+        break;
+      case VALIDATE_BIOMETRIC_SUCCESS:
+        draft.loading = false;
+        draft.biometricDetails = action.payload;
+        break;
+      case VALIDATE_BIOMETRIC_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
       case UPDATE_PASSWORD:
         draft.loading = true;
         break;
@@ -56,6 +75,17 @@ export const UserIdentityReducer = produce(
         draft.loading = false;
         break;
       case UPDATE_PASSWORD_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_SAVED_CARDS:
+        draft.loading = true;
+        break;
+      case GET_SAVED_CARDS_SUCCESS:
+        draft.loading = false;
+        draft.cardsList = action.payload;
+        break;
+      case GET_SAVED_CARDS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

@@ -3,6 +3,9 @@ import { VALIFY_KEY_IN_STORE } from './constant';
 export const getCurrentStepSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.currentStep;
 };
+export const getCardsSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.cardsList;
+};
 export const getValifyTokenSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.token;
 };

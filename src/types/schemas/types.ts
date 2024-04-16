@@ -11,6 +11,7 @@ type User = {
   name: string;
   firstName: string;
   firstNameAr: string;
+  fullName: string;
   lastName: string;
   email: string;
   phoneNumber: string;
@@ -149,4 +150,8 @@ export type Company = {
   }[];
   accounts: any[];
   manager: boolean;
+};
+export type ErrorResponse = {
+  businessCode: string;
+  message: string;
 };

@@ -1,0 +1,40 @@
+import { CardObject } from '@/types/schemas/card';
+
+export const MockedPaymentCards: CardObject[] = [
+  {
+    id: 1,
+    customerId: 'customer1',
+    token: 'token1',
+    mastercardHashedNumber: 'hashedNumber1',
+    expiryDate: '10/25',
+    holderName: 'John Doe',
+    isDefault: true,
+    brand: 'Mastercard',
+    fundingMethod: 'credit',
+    scheme: 'visa',
+  },
+  {
+    id: 2,
+    customerId: 'customer2',
+    token: 'token2',
+    mastercardHashedNumber: 'hashedNumber2',
+    expiryDate: '12/23',
+    holderName: 'Jane Smith',
+    isDefault: false,
+    brand: 'Visa',
+    fundingMethod: 'debit',
+    scheme: 'mastercard',
+  },
+  {
+    id: 3,
+    customerId: 'customer2',
+    token: 'token2',
+    mastercardHashedNumber: 'hashedNumber2',
+    expiryDate: '12/23',
+    holderName: 'Jane Smith',
+    isDefault: false,
+    brand: 'Visa',
+    fundingMethod: 'debit',
+    scheme: 'mastercard',
+  },
+];

@@ -28,7 +28,7 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
     if (currentUser) {
       dispatch(
         updatePasswordAction({
-          userName: currentUser?.userApp.user.firstName,
+          userName: currentUser?.userApp.user.phoneNumber,
           mobile: currentUser?.userApp.user.phoneNumber,
           email: currentUser?.userApp.user.email,
           newPassword: password,
@@ -36,23 +36,6 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
       );
     }
   };
-  // const isValidInput = () => {
-  //   const capitalRegex = /[A-Z]/;
-  //   const smallRegex = /[a-z]/;
-  //   const numberRegex = /[0-9]/;
-  //   const specialCharRegex = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/;
-  //   const isPasswordValid =
-  //     capitalRegex.test(password) &&
-  //     smallRegex.test(password) &&
-  //     numberRegex.test(password) &&
-  //     specialCharRegex.test(password);
-  //   if (isPasswordValid) {
-  //     setPasswordError('');
-  //   } else {
-  //     setPasswordError('Password should be valid password!');
-  //   }
-  //   return isPasswordValid;
-  // };
 
   useEffect(() => {
     const isValidInput = () => {
