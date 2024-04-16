@@ -2181,10 +2181,24 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@pkgjs/parseargs/-/parseargs-0.11.0.tgz#a77ea742fab25775145434eb1d2328cf5013ac33"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
 
-"@platform/rise-frontend-core@4.2.0-alpha.1", "@platform/rise-frontend-core@^4.2.0-alpha.1":
+"@platform/rise-frontend-core@4.2.0-alpha.1":
   version "4.2.0-alpha.1"
   resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.0-alpha.1.tgz#5c1b42f369ef2251fa07ed68931723312c265c75"
   integrity sha512-vlySAX+HGvpYwTpoU7tB0QMq7q9RIUNXYHgCWSli0rCFCHJZQu72lqsQflLF81daTar0AHx4qMUYWPlVHTZYyw==
+  dependencies:
+    axios "^0.21.1"
+    dayjs "^1.10.4"
+    json-loader "0.5.7"
+    loglevel "^1.7.1"
+    ramda "^0.27.1"
+    typedoc "^0.22.9"
+    uuid "^9.0.0"
+    yup "^0.32.8"
+
+"@platform/rise-frontend-core@^4.2.0":
+  version "4.2.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.0.tgz#c6ceae7fa1f259193af1443d301a96089cbcc77f"
+  integrity sha512-/FoS90yEGX3HQcpIV8XKxpv1pL64AL83DWxCjZxsM0/+WIVl2gksl7eMB/p4gXxup6WYcrWOO08TTGwGIs8eAw==
   dependencies:
     axios "^0.21.1"
     dayjs "^1.10.4"
@@ -2560,22 +2574,22 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@redux-saga/types/-/types-1.2.1.tgz#9403f51c17cae37edf870c6bc0c81c1ece5ccef8"
   integrity sha512-1dgmkh+3so0+LlBWRhGA33ua4MYr7tUOj+a9Si28vUi0IUFNbff1T3sgpeDJI/LaC75bBYnQ0A3wXjn0OrRNBA==
 
-"@retail/rise-frontend-business@1.1.1", "@retail/rise-frontend-business@^1.1.1":
-  version "1.1.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.1.tgz#6e85d0b747b73eeb1ba866648ae234470110b3b5"
-  integrity sha512-AE8ierCBdmf23VSVeAvdfleHqJUfTAx+9e3rbaD1mTFuZOZIJ9CeY6shweIjSbVLZ1HX1GKGNhF5edvE3kFOFQ==
+"@retail/rise-frontend-business@1.1.2", "@retail/rise-frontend-business@^1.1.2":
+  version "1.1.2"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.2.tgz#34bd22fb896188ab8afd3a76ce6b2c09eae9d7a6"
+  integrity sha512-I9NPi1GJPq8CModVIx5+mvf8tBvWN9sCVvIeGacNyH50cpPtWZScSENnMlTN+V2hG1BG3vqVvVCtvqcqBFBoqQ==
   dependencies:
-    "@platform/rise-frontend-core" "^4.2.0-alpha.1"
+    "@platform/rise-frontend-core" "^4.2.0"
     ramda "^0.27.1"
     typedoc "^0.22.9"
 
-"@retail/rise-frontend-state-management@1.1.1":
-  version "1.1.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.1.tgz#2432f1275129fec53791679b8f4da6d6a23296a8"
-  integrity sha512-/Ie2MncHi3u+KvGrgX52AkXn+gG2uYImFyzqoolPJNide8il++5/piC6cXUTgsx5J7S6c7Ug+uBwPcBMMTTrUw==
+"@retail/rise-frontend-state-management@1.1.2":
+  version "1.1.2"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.2.tgz#3dba7dd2071a8d4573c77f7734182d514d631a5c"
+  integrity sha512-VcbHs/Ze+Y6ZKb9p/SyFqWxoSzki3mxkEGhqwW/yiRa3yO7jranJPq/x8LHkVufmY/JiBcPXNYj/PxE0AM6UZw==
   dependencies:
-    "@platform/rise-frontend-core" "^4.2.0-alpha.1"
-    "@retail/rise-frontend-business" "^1.1.1"
+    "@platform/rise-frontend-core" "^4.2.0"
+    "@retail/rise-frontend-business" "^1.1.2"
     immer "^8.0.0"
     loglevel "^1.7.1"
     ramda "^0.27.1"
