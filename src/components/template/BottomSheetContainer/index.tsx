@@ -18,6 +18,7 @@ import { StyleProp, TouchableOpacity, ViewStyle } from 'react-native';
 import { BottomSheetModalProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetModal/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
+import { Portal } from '@gorhom/portal';
 
 interface BottomSheetContainerParams extends BottomSheetModalProps {
   name: string;
@@ -95,46 +96,47 @@ const BottomSheetContainer = React.forwardRef<
     },
     [props],
   );
-
-  // renders
-
   return (
-    <BottomSheetModalProvider>
-      <BottomSheetModal
-        ref={ref}
-        stackBehavior={props.stackBehavior}
-        enablePanDownToClose={!props.disablePanDownToClose}
-        index={props.index}
-        name={props.name}
-        snapPoints={snapPoints}
-        onAnimate={props.onAnimate}
-        handleHeight={props.handleHeight}
-        handleIndicatorStyle={props.indicatorStyle}
-        keyboardBehavior={'interactive'}
-        keyboardBlurBehavior={'restore'}
-        android_keyboardInputMode={'adjustResize'}
-        topInset={totalTopInset}
-        enableDynamicSizing={props.enableAnimatedSnaps}
-        backgroundStyle={common.backgroundPrimary}
-        backdropComponent={
-          (!props.disableDrop &&
-            (p =>
-              CustomBackdrop({
-                name: props.name,
-                modalBackground: props.backDropColor,
-                ...p,
-              }))) ||
-          null
-        }
-        onChange={handleSheetChanges}
-        handleStyle={props.handleStyle}
-        handleComponent={props.handleComponent}
-        enableDismissOnClose={props.enableDismissOnClose}
-        enableContentPanningGesture={props.enableContentPanningGesture ?? true}
-        onDismiss={props.onDismiss}>
-        {props.children}
-      </BottomSheetModal>
-    </BottomSheetModalProvider>
+    <Portal>
+      <BottomSheetModalProvider>
+        <BottomSheetModal
+          ref={ref}
+          stackBehavior={props.stackBehavior}
+          enablePanDownToClose={!props.disablePanDownToClose}
+          index={props.index}
+          name={props.name}
+          snapPoints={snapPoints}
+          onAnimate={props.onAnimate}
+          handleHeight={props.handleHeight}
+          handleIndicatorStyle={props.indicatorStyle}
+          keyboardBehavior={'interactive'}
+          keyboardBlurBehavior={'restore'}
+          android_keyboardInputMode={'adjustResize'}
+          topInset={totalTopInset}
+          enableDynamicSizing={props.enableAnimatedSnaps}
+          backgroundStyle={common.backgroundPrimary}
+          backdropComponent={
+            (!props.disableDrop &&
+              (p =>
+                CustomBackdrop({
+                  name: props.name,
+                  modalBackground: props.backDropColor,
+                  ...p,
+                }))) ||
+            null
+          }
+          onChange={handleSheetChanges}
+          handleStyle={props.handleStyle}
+          handleComponent={props.handleComponent}
+          enableDismissOnClose={props.enableDismissOnClose}
+          enableContentPanningGesture={
+            props.enableContentPanningGesture ?? true
+          }
+          onDismiss={props.onDismiss}>
+          {props.children}
+        </BottomSheetModal>
+      </BottomSheetModalProvider>
+    </Portal>
   );
 });
 export default BottomSheetContainer;

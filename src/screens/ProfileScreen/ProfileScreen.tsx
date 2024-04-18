@@ -21,6 +21,7 @@ const ProfileScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
   const { layout, gutters, fonts } = useTheme();
+
   const ProfileSettingsList: ProfileSettingsItem[] = [
     { id: 1, nameEn: 'Personal info', nameAR: 'المعلومات الشخصية' },
     { id: 2, nameEn: 'Support / Contact us', nameAR: 'الدعم / اتصل بنا' },
@@ -50,7 +51,10 @@ const ProfileScreen = ({
     }
   };
   return (
-    <BusinessProcessWrapper>
+    <BusinessProcessWrapper
+      onNotificationPress={() => {
+        // navigation.navigate(Pages.NOTIFICATION_SCREEN);
+      }}>
       <View style={[layout.colVCenter]}>
         {ProfileSettingsList.map(item => (
           <NavigationItem

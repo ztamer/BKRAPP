@@ -13,6 +13,7 @@ import ToggleSwitch from 'toggle-switch-react-native';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { SafeScreen } from '@/components/template';
+import TouchID from 'react-native-touch-id';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -31,6 +32,31 @@ const UserProfileDetails = ({
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
   >(null);
+  const authenticate = () => {
+    const optionalConfigObject = {
+      title: 'First Abudhabi Bank',
+      imageColor: '#B69377', // Android
+      imageErrorColor: '#B69377', // Android
+      sensorDescription: 'Touch sensor', // Android
+      sensorErrorDescription: 'Failed', // Android
+      cancelText: 'Cancel', // Android
+      fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
+      unifiedErrors: false, // use unified error messages (default false)
+      passcodeFallback: true, // iOS: allows the device to fall back to using the passcode if faceid or touch is not available. This does not mean that if touchid or faceid fails the first few times, it will revert to a passcode; rather, if the former are not enrolled, then it will use the passcode.
+    };
+
+    TouchID.authenticate('Scan your fingerprint please', optionalConfigObject)
+      .then((success: any) => {
+        // Authentication was successful
+        console.log('Authentication successful', success);
+        // You can navigate to another screen or perform any action here
+      })
+      .catch((e: any) => {
+        // Authentication failed
+        console.log('Authentication failed', e);
+        // Handle the error, e.g., show an error message to the user
+      });
+  };
   useEffect(() => {
     if (currentUser && currentUser?.userApp?.user) {
       const data: UserPersonalDataItem[] = [
@@ -172,7 +198,10 @@ const UserProfileDetails = ({
               onColor={'#0F4B8D'}
               offColor={'#B0BBD2'}
               size={'medium'}
-              onToggle={isOn => setBiometricIdStatus(isOn)}
+              onToggle={isOn => {
+                setBiometricIdStatus(isOn);
+                authenticate();
+              }}
             />
           </View>
           <View

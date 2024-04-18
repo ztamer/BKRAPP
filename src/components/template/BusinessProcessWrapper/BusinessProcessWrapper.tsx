@@ -12,6 +12,7 @@ interface BusinessProcessWrapperProps {
   showSearchBtn?: boolean;
   showBackButton?: boolean;
   onSearchPress?: () => void;
+  onNotificationPress?: () => void;
 }
 function BusinessProcessWrapper({
   children,
@@ -20,6 +21,7 @@ function BusinessProcessWrapper({
   showSearchBtn = false,
   showBackButton,
   onSearchPress,
+  onNotificationPress,
 }: BusinessProcessWrapperProps) {
   const { layout, common, gutters } = useTheme();
   const navigation = useNavigation();
@@ -30,6 +32,7 @@ function BusinessProcessWrapper({
       style={[layout.flex_1, common.backgroundPrimary, common.borderNone]}>
       {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (
         <HomeHeader
+          onNotificationPress={onNotificationPress}
           onSearchPress={onSearchPress}
           showSearchBtn={showSearchBtn}
         />

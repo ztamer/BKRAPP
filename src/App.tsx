@@ -1,4 +1,4 @@
-import 'react-native-gesture-handler';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/theme';
 import ApplicationNavigator from '@/navigators/Application';
@@ -12,7 +12,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { Linking } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 
@@ -26,7 +26,6 @@ if (__DEV__) {
 function App() {
   const store = globalState.getStore();
   const dispatch = globalState.getDispatch();
-
   useEffect(() => {
     Instana.setup(INSTANA_KEY, INSTANA_URL, null);
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
@@ -54,19 +53,25 @@ function App() {
       subscribe.remove();
     };
   }, []);
-
+  const styles = StyleSheet.create({
+    flex1: {
+      flex: 1,
+    },
+  });
   return (
-    <BottomSheetModalProvider>
-      <Provider store={store}>
-        <SafeAreaProvider>
-          <QueryClientProvider client={queryClient}>
-            <ThemeProvider storage={storage}>
-              <ApplicationNavigator />
-            </ThemeProvider>
-          </QueryClientProvider>
-        </SafeAreaProvider>
-      </Provider>
-    </BottomSheetModalProvider>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={styles.flex1}>
+        <ThemeProvider storage={storage}>
+          <BottomSheetModalProvider>
+            <Provider store={store}>
+              <QueryClientProvider client={queryClient}>
+                <ApplicationNavigator />
+              </QueryClientProvider>
+            </Provider>
+          </BottomSheetModalProvider>
+        </ThemeProvider>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }
 

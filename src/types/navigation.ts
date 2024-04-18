@@ -23,6 +23,7 @@ export type ApplicationStackParamList = {
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
+  [Pages.NOTIFICATION_SCREEN]: undefined;
 };
 export type OnboardingStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;
@@ -52,6 +53,7 @@ export type UserLoansStackParamList = {
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
   [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
   [Pages.PAYMENT_PAGE]: { sessionID: string };
+  [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
 };
 
 export type LoanSimulatorStackParamList = {

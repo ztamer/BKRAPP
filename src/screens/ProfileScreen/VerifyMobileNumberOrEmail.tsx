@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
@@ -6,25 +6,28 @@ import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { OTPModal } from '@/screens/Modals';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { PINCodeInput } from '@/components/organism';
 
 const VerifyMobileNumberOrEmail = ({
   route,
 }: UserProfileScreenProps<Pages.VERIFY_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, common } = useTheme();
   const { mobileNumber, isMobileEdit, email } = route.params;
-  const [showModal, setShowModal] = useState(false); // State to control modal visibility
-  const displayModal = () => {
-    setShowModal(true);
-  };
+  const otpModalRef = useRef<BottomSheetModal>(null);
+
   useEffect(() => {
-    displayModal();
-  }, []);
+    if (otpModalRef) {
+      otpModalRef?.current?.present();
+    }
+  }, [otpModalRef]);
+  const handleFulfill = (code: string) => {
+    console.log('pin code ===', code);
+  };
   return (
     <SafeScreen
       title={isMobileEdit ? 'Verify mobile number' : 'Check your email'}
       displayBackIcon>
-      {showModal && <OTPModal />}
       <View
         style={[
           gutters.marginVertical_16,
@@ -42,6 +45,7 @@ const VerifyMobileNumberOrEmail = ({
               }`}
         </BaseText>
       </View>
+      <PINCodeInput onFulfill={handleFulfill} showTimer />
     </SafeScreen>
   );
 };

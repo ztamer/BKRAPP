@@ -19,7 +19,7 @@ export type PropsType = {
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
 } & PropsWithChildren;
-const EmptyViewComponent = () => <View />;
+export const EmptyViewComponent = () => <View />;
 
 function SafeScreen({
   title,

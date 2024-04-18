@@ -27,6 +27,8 @@ export enum Pages {
   MAKE_PAYMENT = 'MakePayment',
   PAYMENT_PAGE = 'PaymentPage',
   PAYMENT_METHODS = 'PaymentMethodsScreen',
+  PAYMENT_CONFIRMATION = 'PaymentConfirmation',
+  NOTIFICATION_SCREEN = 'NotificationScreen',
   ADVANCE_PAYMENT = 'AdvancePayment',
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   UNDER_CONSTRUCTION = 'UnderConstruction',

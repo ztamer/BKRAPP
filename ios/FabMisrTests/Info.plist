@@ -22,5 +22,7 @@
 	<string>1</string>
 	<key>NSCameraUsageDescription</key>
 	<string>We need access to your camera for Valify SDK</string>
+	<key>NSFaceIDUsageDescription</key>
+    <string>FAB requires Biometrics access to allow you quick and secure access.</string>
 </dict>
 </plist>

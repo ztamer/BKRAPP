@@ -58,7 +58,10 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
   return (
-    <BusinessProcessWrapper>
+    <BusinessProcessWrapper
+      onNotificationPress={() =>
+        navigation.navigate(Pages.NOTIFICATION_SCREEN)
+      }>
       <GreetingSection />
       {isUserAuthenticated && loanRequest && (
         <View style={[{ height: moderateScale(160) }, layout.fullWidth]}>

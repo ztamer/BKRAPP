@@ -18,7 +18,7 @@ export const API_BASIC_URL = {
 export const APIS: any = {
   AUTH: {
     LOGIN: {
-      url: `${API_BASIC_URL.UNSECURED_API}login/oauth2/code/front`,
+      url: `${API_BASIC_URL.UNSECURED_API}login/oauth2/code/fabmisr-front-client`,
       method: 'POST',
       useMock: USE_MOCK,
       mock: Mock.AuthenticationMock.Login,

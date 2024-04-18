@@ -2,36 +2,38 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Modals, Navigator, Pages } from '@/enums/Pages';
 import {
+  AdvancePayment,
+  BranchLocatorScreen,
   DependentDetails,
+  EditEmailMobile,
+  EditPassword,
   HomeScreen,
+  LoadingScreen,
   LoansDetailsScreen,
   LoanSimulationScreen,
   LoansListScreen,
+  LoanValidationScreen,
+  MakePayment,
+  ManageSavedCards,
+  MerchantDetailsScreen,
   MerchantListScreen,
   NativeLoanSimulator,
-  MerchantDetailsScreen,
+  NotificationScreen,
+  PaymentMethodsScreen,
+  PaymentPage,
+  PaymentScreen,
+  ProfileScreen,
   RegistrationScreen,
   Scanner,
   SearchMerchant,
+  SelectPaymentCard,
+  TermsAndConditionsScreen,
   TipsScreen,
   UnderConstruction,
   UserInformationScreen,
-  WelcomeScreen,
-  ProfileScreen,
-  TermsAndConditionsScreen,
-  LoadingScreen,
-  LoanValidationScreen,
-  MakePayment,
-  AdvancePayment,
-  SelectPaymentCard,
-  PaymentPage,
   UserProfileDetails,
-  BranchLocatorScreen,
-  PaymentMethodsScreen,
-  ManageSavedCards,
-  EditEmailMobile,
   VerifyMobileNumberOrEmail,
-  EditPassword,
+  WelcomeScreen,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -56,9 +58,16 @@ function MainStackNavigator() {
     AuthModule.selectors.getIsLoggedInSelector,
   );
   return (
-    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+    <Stack.Navigator
+      key={variant}
+      screenOptions={screenOptionStyle}
+      initialRouteName={Pages.HOME_SCREEN}>
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
-      {!navigationRef.isReady() && (
+      <Stack.Screen
+        name={Pages.NOTIFICATION_SCREEN}
+        component={NotificationScreen}
+      />
+      {!navigationRef.current?.isReady() && (
         <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
       )}
       {!isUserAuthenticated && (
@@ -117,7 +126,10 @@ function LoanStackNavigator() {
   };
   const { variant } = useTheme();
   return (
-    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+    <Stack.Navigator
+      key={variant}
+      screenOptions={screenOptionStyle}
+      initialRouteName={Pages.LOANS_LIST}>
       <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
       <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
@@ -127,6 +139,10 @@ function LoanStackNavigator() {
       />
       <Stack.Screen name={Pages.ADVANCE_PAYMENT} component={AdvancePayment} />
       <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
+      <Stack.Screen
+        name={Pages.PAYMENT_CONFIRMATION}
+        component={PaymentScreen}
+      />
     </Stack.Navigator>
   );
 }
@@ -138,7 +154,10 @@ function OnboardingStackNavigator() {
   };
   const { variant } = useTheme();
   return (
-    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+    <Stack.Navigator
+      key={variant}
+      screenOptions={screenOptionStyle}
+      initialRouteName={Pages.WELCOME_SCREEN}>
       <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
       <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
     </Stack.Navigator>
@@ -168,7 +187,10 @@ function ProfileStackNavigator() {
   };
   const { variant } = useTheme();
   return (
-    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+    <Stack.Navigator
+      key={variant}
+      screenOptions={screenOptionStyle}
+      initialRouteName={Pages.PROFILE_SCREEN}>
       <Stack.Screen name={Pages.PROFILE_SCREEN} component={ProfileScreen} />
       <Stack.Screen
         name={Pages.USER_PROFILE_DETAILS_SCREEN}

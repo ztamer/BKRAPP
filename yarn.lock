@@ -1795,7 +1795,7 @@
     "@gorhom/portal" "1.0.14"
     invariant "^2.2.4"
 
-"@gorhom/portal@1.0.14":
+"@gorhom/portal@1.0.14", "@gorhom/portal@^1.0.14":
   version "1.0.14"
   resolved "https://repos.proxym-group.net/repository/npm-group/@gorhom/portal/-/portal-1.0.14.tgz#1953edb76aaba80fb24021dc774550194a18e111"
   integrity sha512-MXyL4xvCjmgaORr/rtryDNFy3kU4qUbKlwtQqqsygd0xX3mhKjOLn6mQK8wfu0RkoE0pBE0nAasRoHua+/QZ7A==
@@ -2181,21 +2181,7 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@pkgjs/parseargs/-/parseargs-0.11.0.tgz#a77ea742fab25775145434eb1d2328cf5013ac33"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
 
-"@platform/rise-frontend-core@4.2.0-alpha.1":
-  version "4.2.0-alpha.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.0-alpha.1.tgz#5c1b42f369ef2251fa07ed68931723312c265c75"
-  integrity sha512-vlySAX+HGvpYwTpoU7tB0QMq7q9RIUNXYHgCWSli0rCFCHJZQu72lqsQflLF81daTar0AHx4qMUYWPlVHTZYyw==
-  dependencies:
-    axios "^0.21.1"
-    dayjs "^1.10.4"
-    json-loader "0.5.7"
-    loglevel "^1.7.1"
-    ramda "^0.27.1"
-    typedoc "^0.22.9"
-    uuid "^9.0.0"
-    yup "^0.32.8"
-
-"@platform/rise-frontend-core@^4.2.0":
+"@platform/rise-frontend-core@4.2.0", "@platform/rise-frontend-core@^4.2.0":
   version "4.2.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.0.tgz#c6ceae7fa1f259193af1443d301a96089cbcc77f"
   integrity sha512-/FoS90yEGX3HQcpIV8XKxpv1pL64AL83DWxCjZxsM0/+WIVl2gksl7eMB/p4gXxup6WYcrWOO08TTGwGIs8eAw==
@@ -2574,22 +2560,22 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@redux-saga/types/-/types-1.2.1.tgz#9403f51c17cae37edf870c6bc0c81c1ece5ccef8"
   integrity sha512-1dgmkh+3so0+LlBWRhGA33ua4MYr7tUOj+a9Si28vUi0IUFNbff1T3sgpeDJI/LaC75bBYnQ0A3wXjn0OrRNBA==
 
-"@retail/rise-frontend-business@1.1.2", "@retail/rise-frontend-business@^1.1.2":
-  version "1.1.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.2.tgz#34bd22fb896188ab8afd3a76ce6b2c09eae9d7a6"
-  integrity sha512-I9NPi1GJPq8CModVIx5+mvf8tBvWN9sCVvIeGacNyH50cpPtWZScSENnMlTN+V2hG1BG3vqVvVCtvqcqBFBoqQ==
+"@retail/rise-frontend-business@1.1.3-alpha.0", "@retail/rise-frontend-business@^1.1.3-alpha.0":
+  version "1.1.3-alpha.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.3-alpha.0.tgz#1c4582788c33302b06ed0b6d8867c40df6d001b9"
+  integrity sha512-8nfiA/5ucgfPFpMxOdKJeKDY978dvKL2iRb9qKugG4Vw3pn1a3mPwi8L7W17uqO2cBkGuVY4bTU+0HMAEoQ/7w==
   dependencies:
     "@platform/rise-frontend-core" "^4.2.0"
     ramda "^0.27.1"
     typedoc "^0.22.9"
 
-"@retail/rise-frontend-state-management@1.1.2":
-  version "1.1.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.2.tgz#3dba7dd2071a8d4573c77f7734182d514d631a5c"
-  integrity sha512-VcbHs/Ze+Y6ZKb9p/SyFqWxoSzki3mxkEGhqwW/yiRa3yO7jranJPq/x8LHkVufmY/JiBcPXNYj/PxE0AM6UZw==
+"@retail/rise-frontend-state-management@1.1.3-alpha.0":
+  version "1.1.3-alpha.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.3-alpha.0.tgz#527599c696d1e70f73fb5109a20719050cc1f04c"
+  integrity sha512-sVRdDcXqPjRzt+j7LOtz1SZw+mkGhSS+rsM2ZqjDsmj4DKQGVq+4By4w+wM7UAZ3tdJbOODM92at4ty0X+tAZw==
   dependencies:
     "@platform/rise-frontend-core" "^4.2.0"
-    "@retail/rise-frontend-business" "^1.1.2"
+    "@retail/rise-frontend-business" "^1.1.3-alpha.0"
     immer "^8.0.0"
     loglevel "^1.7.1"
     ramda "^0.27.1"
@@ -9096,6 +9082,11 @@ react-native-toast-notifications@^3.4.0:
   version "3.4.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-toast-notifications/-/react-native-toast-notifications-3.4.0.tgz#9f2c79ec80fba4af6b788ecddf704f94cf21dbc2"
   integrity sha512-ZvB//jLhRiBRemtcH7vGP1maiKCikqtW4aDqo+QYvEIOcX0y3GrjxRayVAqI4oh0qJgd/26DkbM8COobj+0MEQ==
+
+react-native-touch-id@^4.4.1:
+  version "4.4.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-touch-id/-/react-native-touch-id-4.4.1.tgz#8b1bb2d04c30bac36bb9696d2d723e719c4a8b08"
+  integrity sha512-1jTl8fC+0fxvqegy/XXTyo6vMvPhjzkoDdaqoYZx0OH8AT250NuXnNPyKktvigIcys3+2acciqOeaCall7lrvg==
 
 react-native-webview@^13.6.3:
   version "13.6.3"

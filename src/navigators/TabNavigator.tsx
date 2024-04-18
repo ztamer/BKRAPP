@@ -127,16 +127,35 @@ function BottomTabNavigator() {
               backgroundColor: 'white',
               borderColor: '#F8F8F8',
             },
-          }}>
+          }}
+          initialRouteName={Pages.HOME_SCREEN}>
           <Tab.Screen
             name={'Home'}
             component={MainStackNavigator}
             options={tabScreenOptionStyle}
+            listeners={({ navigation }) => ({
+              tabPress: e => {
+                e.preventDefault();
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'Home' }],
+                });
+              },
+            })}
           />
           <Tab.Screen
             name={'Calculator'}
             component={SimulatorStackNavigator}
             options={tabScreenOptionStyle}
+            listeners={({ navigation }) => ({
+              tabPress: e => {
+                e.preventDefault();
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'Calculator' }],
+                });
+              },
+            })}
           />
           <Tab.Screen
             name={'My Loans'}
@@ -144,6 +163,15 @@ function BottomTabNavigator() {
               isUserAuthenticated ? LoanStackNavigator : UnderConstruction
             }
             options={tabScreenOptionStyle}
+            listeners={({ navigation }) => ({
+              tabPress: e => {
+                e.preventDefault();
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'My Loans' }],
+                });
+              },
+            })}
           />
           <Tab.Screen
             name={'Profile'}
@@ -151,6 +179,15 @@ function BottomTabNavigator() {
               isUserAuthenticated ? ProfileStackNavigator : UnderConstruction
             }
             options={tabScreenOptionStyle}
+            listeners={({ navigation }) => ({
+              tabPress: e => {
+                e.preventDefault();
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'Profile' }],
+                });
+              },
+            })}
           />
         </Tab.Navigator>
       </Animated.View>
