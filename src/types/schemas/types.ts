@@ -8,6 +8,7 @@ type Role = {
 
 type User = {
   id: number;
+  nbrDependents: number;
   name: string;
   firstName: string;
   firstNameAr: string;

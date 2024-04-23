@@ -37,6 +37,9 @@ const ProfileScreen = ({
       case 1:
         navigation.navigate(Pages.USER_PROFILE_DETAILS_SCREEN);
         break;
+      case 3:
+        navigation.navigate(Pages.FAQ_SCREEN);
+        break;
       case 5:
         navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
         break;

@@ -34,6 +34,7 @@ import {
   UserProfileDetails,
   VerifyMobileNumberOrEmail,
   WelcomeScreen,
+  FAQsScreen,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -200,6 +201,7 @@ function ProfileStackNavigator() {
         name={Pages.BRANCH_LOCATOR_SCREEN}
         component={BranchLocatorScreen}
       />
+      <Stack.Screen name={Pages.FAQ_SCREEN} component={FAQsScreen} />
       <Stack.Screen
         name={Pages.PAYMENT_METHODS}
         component={PaymentMethodsScreen}

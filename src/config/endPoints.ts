@@ -61,6 +61,16 @@ export const APIS: any = {
       url: `${API_BASIC_URL.SECURED_API}biometric/validate`,
       method: 'POST',
     },
+    BIOMETRIC_ENROLL_PROCESS: {
+      START: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/start`,
+        method: 'POST',
+      },
+      VALIDATE: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/validate`,
+        method: 'POST',
+      },
+    },
   },
   CHALLENGE: {
     OTP: {
@@ -127,7 +137,7 @@ export const APIS: any = {
     },
     FAQS: {
       GET_FAQS: {
-        url: `${API_BASIC_URL.UNSECURED_API}api/faq/list`,
+        url: `${API_BASIC_URL.PUBLIC_API}faq/list`,
         method: 'GET',
         useMock: false,
         mock: Mock.FaqsMock.Faqs,
@@ -321,6 +331,10 @@ export const APIS: any = {
       },
       UPDATE_PASSWORD: {
         url: `${API_BASIC_URL.SECURED_API}user/password`,
+        method: 'POST',
+      },
+      UPDATE_PROFILE: {
+        url: `${API_BASIC_URL.SECURED_API}user/update`,
         method: 'POST',
       },
       SESSION,

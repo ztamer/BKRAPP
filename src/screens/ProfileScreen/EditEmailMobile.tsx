@@ -12,6 +12,8 @@ import {
 } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
+import { useDispatch } from 'react-redux';
+import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
 
 const EditEmailMobile = ({
   route,
@@ -21,7 +23,14 @@ const EditEmailMobile = ({
   const { isMobileEdit } = route.params;
   const [mobileNumber, setMobileNumber] = useState<string>('');
   const [email, setEmail] = useState<string>('');
+  const dispatch = useDispatch();
   const handleOTPVerification = () => {
+    dispatch(
+      updateProfileAction({
+        type: isMobileEdit ? 'PHONE_NUMBER' : 'EMAIL',
+        value: isMobileEdit ? mobileNumber : email,
+      }),
+    );
     navigation.navigate(Pages.VERIFY_MOBILE_OR_EMAIL, {
       mobileNumber,
       email,

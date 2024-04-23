@@ -2,6 +2,9 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  GET_FAQS,
+  GET_FAQS_ERROR,
+  GET_FAQS_SUCCESS,
   GET_SAVED_CARDS,
   GET_SAVED_CARDS_ERROR,
   GET_SAVED_CARDS_SUCCESS,
@@ -15,6 +18,9 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  START_BIOMETRIC_PROCESS,
+  START_BIOMETRIC_PROCESS_ERROR,
+  START_BIOMETRIC_PROCESS_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -23,6 +29,9 @@ import {
   UPLOAD_DOCUMENT_SUCCESS,
   VALIDATE_BIOMETRIC,
   VALIDATE_BIOMETRIC_ERROR,
+  VALIDATE_BIOMETRIC_PROCESS,
+  VALIDATE_BIOMETRIC_PROCESS_ERROR,
+  VALIDATE_BIOMETRIC_PROCESS_SUCCESS,
   VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
@@ -36,6 +45,8 @@ const initialState = {
   documentsList: [],
   cardsList: null,
   biometricDetails: null,
+  biometricSecret: null,
+  faqList: null,
 };
 
 export const UserIdentityReducer = produce(
@@ -65,6 +76,27 @@ export const UserIdentityReducer = produce(
         draft.biometricDetails = action.payload;
         break;
       case VALIDATE_BIOMETRIC_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case START_BIOMETRIC_PROCESS:
+        draft.loading = true;
+        break;
+      case START_BIOMETRIC_PROCESS_SUCCESS:
+        draft.loading = false;
+        draft.biometricSecret = action.payload;
+        break;
+      case START_BIOMETRIC_PROCESS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS:
+        draft.loading = true;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS_SUCCESS:
+        draft.loading = false;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;
@@ -119,6 +151,17 @@ export const UserIdentityReducer = produce(
         draft.userData = action.payload;
         break;
       case SCAN_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_FAQS:
+        draft.loading = true;
+        break;
+      case GET_FAQS_SUCCESS:
+        draft.loading = false;
+        draft.faqList = action.payload;
+        break;
+      case GET_FAQS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

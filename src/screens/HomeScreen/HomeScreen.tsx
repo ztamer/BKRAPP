@@ -118,6 +118,33 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           }}
         />
       </View>
+      <View
+        style={[
+          gutters.marginVertical_10,
+          gutters.rowGap_10,
+          layout.itemsStart,
+        ]}>
+        <BaseText
+          variant={TextVariant.H2}
+          weight={TextWeight.Bold}
+          textAlign={'left'}>
+          Didn t find what you re looking for?
+        </BaseText>
+        <BaseText variant={TextVariant.M}>
+          Contact us and we can manage to make it work for the school you want
+        </BaseText>
+        <LabeledIcon
+          rightIcon={
+            <ArrowLineIcon
+              width={moderateScale(20)}
+              height={moderateScale(20)}
+            />
+          }
+          underlineLabel
+          label={'Contact customer service'}
+          onPress={() => {}}
+        />
+      </View>
     </BusinessProcessWrapper>
   );
 }

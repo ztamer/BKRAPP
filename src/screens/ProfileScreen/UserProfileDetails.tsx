@@ -4,7 +4,7 @@ import { useTheme } from '@/theme';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { CurrentUser } from '@/types/schemas/types';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
@@ -14,11 +14,12 @@ import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
+import { biometricEnrollStartAction } from '@/store/localStore/userIdentityStore/action';
 
 export interface UserPersonalDataItem {
   key: string;
   label: string;
-  value: string;
+  value: string | number;
 }
 
 const UserProfileDetails = ({
@@ -32,6 +33,28 @@ const UserProfileDetails = ({
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
   >(null);
+  const dispatch = useDispatch();
+  const isTouchIdSupported = () => {
+    const optionalConfigObject = {
+      unifiedErrors: false, // use unified error messages (default false)
+      passcodeFallback: false, // if true is passed, it will allow isSupported to return an error if the device is not enrolled in touch id/face id etc. Otherwise, it will just tell you what method is supported, even if the user is not enrolled.  (default false)
+    };
+
+    TouchID.isSupported(optionalConfigObject)
+      .then(biometryType => {
+        // Success code
+        console.log('biometryType ----.', biometryType);
+        if (biometryType) {
+          console.log('Biometric is supported.');
+          dispatch(biometricEnrollStartAction({}));
+          authenticate();
+        }
+      })
+      .catch(error => {
+        // Failure code
+        console.log(error);
+      });
+  };
   const authenticate = () => {
     const optionalConfigObject = {
       title: 'First Abudhabi Bank',
@@ -44,12 +67,11 @@ const UserProfileDetails = ({
       unifiedErrors: false, // use unified error messages (default false)
       passcodeFallback: true, // iOS: allows the device to fall back to using the passcode if faceid or touch is not available. This does not mean that if touchid or faceid fails the first few times, it will revert to a passcode; rather, if the former are not enrolled, then it will use the passcode.
     };
-
     TouchID.authenticate('Scan your fingerprint please', optionalConfigObject)
       .then((success: any) => {
         // Authentication was successful
         console.log('Authentication successful', success);
-        // You can navigate to another screen or perform any action here
+        // Generate a random key associated to this
       })
       .catch((e: any) => {
         // Authentication failed
@@ -76,7 +98,11 @@ const UserProfileDetails = ({
           label: 'Employment type',
           value: currentUser?.userApp?.user?.employedType,
         },
-        { key: 'CHILDREN', label: 'Number of children', value: '3' },
+        {
+          key: 'CHILDREN',
+          label: 'Number of children',
+          value: currentUser?.userApp?.user?.nbrDependents,
+        },
       ];
       setUserPersonalData(data);
     }
@@ -200,7 +226,7 @@ const UserProfileDetails = ({
               size={'medium'}
               onToggle={isOn => {
                 setBiometricIdStatus(isOn);
-                authenticate();
+                isTouchIdSupported();
               }}
             />
           </View>

@@ -24,54 +24,23 @@ export type TermAndCondition = {
     en: string;
   };
 };
-const termsAndConditionsMock: TermAndCondition[] = [
-  {
-    id: 1,
-    name: 'Term 1',
-    description: {
-      ar: 'وصف باللغة العربية للشروط والأحكام 1',
-      en: 'By accessing or using FAB, you agree to comply with and be bound by these terms and conditions.',
-    },
-    titles: {
-      ar: 'عنوان الشروط والأحكام 1',
-      en: 'Title of Term and Condition 1',
-    },
-  },
-  {
-    id: 2,
-    name: 'Term 2',
-    description: {
-      ar: 'وصف باللغة العربية للشروط والأحكام 2',
-      en: 'FAB facilitates the application process for educational loans. Users are responsible for providing accurate information during the application process.',
-    },
-    titles: {
-      ar: 'عنوان الشروط والأحكام 2',
-      en: 'Title of Term and Condition 2',
-    },
-  },
-];
 const TermsAndConditionsScreen =
   ({}: UserProfileScreenProps<Pages.TERMS_CONDITIONS_SCREEN>) => {
     const { gutters } = useTheme();
     const dispatch = useDispatch();
     const terms = useSelector(getTermsSelector);
-    const [termsAndConditions, setTermsAndConditions] = useState<
-      TermAndCondition[]
-    >(termsAndConditionsMock);
+    const [termsAndConditions, setTermsAndConditions] =
+      useState<TermAndCondition[]>();
     useEffect(() => {
       if (terms) {
         setTermsAndConditions(terms as TermAndCondition[]);
       } else {
         dispatch(getTermsAndConditionsAction());
       }
-    }, [terms, dispatch]);
+    }, [terms, dispatch, termsAndConditions]);
     return (
       <SafeScreen title={'Terms & conditions'} displayBackIcon>
         <ScrollView>
-          <BaseText variant={TextVariant.M}>
-            Welcome to FAB! Before you begin using our services, please take a
-            moment to read through our terms and conditions.
-          </BaseText>
           {termsAndConditions &&
             termsAndConditions.map(term => (
               <View

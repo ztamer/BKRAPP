@@ -11,6 +11,7 @@ export { default as LoansDetailsScreen } from './LoanDetails/LoanDetails';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Scanner } from './Scanner/IdentityScanner';
 export { default as TipsScreen } from './Tips/TipsScreen';
+export { default as FAQsScreen } from './FAQsScreen/FAQsScreen';
 export { default as MerchantDetailsScreen } from './MerchantDetails/MerchantDetails';
 export { default as WelcomeScreen } from './Welcome/WelcomeScreen';
 export { default as HomeScreen } from './HomeScreen/HomeScreen';
