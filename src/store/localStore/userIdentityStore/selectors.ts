@@ -3,9 +3,6 @@ import { VALIFY_KEY_IN_STORE } from './constant';
 export const getCurrentStepSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.currentStep;
 };
-export const getBiometricSecretSelector = (state: any) => {
-  return state[VALIFY_KEY_IN_STORE]?.biometricDetails;
-};
 export const getFAQsList = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.faqList;
 };

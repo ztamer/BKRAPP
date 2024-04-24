@@ -14,7 +14,10 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   );
 
   getSubmitChallengeApiConfig(): any {
-    return APIS.CHALLENGE.OTP;
+    if (this.globalState.getStore().getState().auth.currentUser) {
+      return APIS.CHALLENGE.SECURED.VALIDATE_OTP;
+    }
+    return APIS.CHALLENGE.PUBLIC.VALIDATE_OTP;
   }
 
   showChallenge() {
@@ -37,9 +40,10 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
       })
       .then(
         (challengeResponse: any) => {
-          // globalState
-          //   .getStore()
-          //   .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
+          console.log('challengeResponse ----', challengeResponse);
+          this.globalState
+            .getStore()
+            .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           this.initialResolve(challengeResponse);
         },
         (err: { response: { data: { businessCode: string } } }) => {
@@ -47,14 +51,14 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
             this.initialReject(err);
           }
           if (err?.response?.data.businessCode === 'OTP.304') {
-            // globalState
-            //   .getStore()
-            //   .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
+            this.globalState
+              .getStore()
+              .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           }
           if (err?.response?.data.businessCode === 'OTP.305') {
-            // globalState
-            //   .getStore()
-            //   .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
+            this.globalState
+              .getStore()
+              .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           }
         },
       );

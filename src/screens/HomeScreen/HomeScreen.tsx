@@ -64,15 +64,16 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       }>
       <GreetingSection />
       {isUserAuthenticated && loanRequest && (
-        <View style={[{ height: moderateScale(160) }, layout.fullWidth]}>
+        <View style={[gutters.marginVertical_16, layout.fullWidth]}>
           <LoanCard
+            cardHeight={moderateScale(145)}
             key={loanRequest.id}
             loan={loanRequest}
             handleDetails={() => {
               navigation.navigate(Navigator.LOANS, {
-                screen: Pages.LOAN_DETAILS,
+                screen: Pages.LOAN_REQUEST_DETAILS,
                 params: {
-                  itemId: loanRequest.id,
+                  item: loanRequest,
                 },
               });
             }}
@@ -121,6 +122,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       <View
         style={[
           gutters.marginVertical_10,
+          gutters.marginBottom_40,
           gutters.rowGap_10,
           layout.itemsStart,
         ]}>

@@ -57,10 +57,6 @@ export const APIS: any = {
       url: `${API_BASIC_URL.UNSECURED_API}secured/users/me`,
       method: 'GET',
     },
-    BIOMETRIC_VALIDATION: {
-      url: `${API_BASIC_URL.SECURED_API}biometric/validate`,
-      method: 'POST',
-    },
     BIOMETRIC_ENROLL_PROCESS: {
       START: {
         url: `${API_BASIC_URL.SECURED_API}biometric/enroll/start`,
@@ -73,21 +69,33 @@ export const APIS: any = {
     },
   },
   CHALLENGE: {
-    OTP: {
-      url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/validateAndContinue`,
-      method: 'POST',
+    SECURED: {
+      BIOMETRIC_VALIDATION: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/validate`,
+        method: 'POST',
+      },
+      VALIDATE_OTP: {
+        url: `${API_BASIC_URL.SECURED_API}/otp/challenge/validate`,
+        method: 'POST',
+      },
+      RESEND_OTP: {
+        url: `${API_BASIC_URL.SECURED_API}/otp/challenge/resend`,
+        method: 'GET',
+      },
     },
-    SEQ: {
-      url: `${API_BASIC_URL.SECURED_API}api/secretquestion/validateAndContinue`,
-      method: 'POST',
-    },
-    CONTINUE: {
-      url: `${API_BASIC_URL.UNSECURED_API}core/continue`,
-      method: 'POST',
-    },
-    CHECK_PASSWORD: {
-      url: `${API_BASIC_URL.UNSECURED_API}challenge/check-password/validateAndContinue`,
-      method: 'POST',
+    PUBLIC: {
+      BIOMETRIC_VALIDATION: {
+        url: `${API_BASIC_URL.PUBLIC_API}biometric/validate`,
+        method: 'POST',
+      },
+      VALIDATE_OTP: {
+        url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/validate`,
+        method: 'POST',
+      },
+      RESEND_OTP: {
+        url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/resend`,
+        method: 'GET',
+      },
     },
   },
   SECRET_QUESTION: {

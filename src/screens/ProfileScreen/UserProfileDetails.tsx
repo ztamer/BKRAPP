@@ -14,7 +14,8 @@ import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
-import { biometricEnrollStartAction } from '@/store/localStore/userIdentityStore/action';
+import ReactNativeBiometrics from 'react-native-biometrics';
+import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -34,13 +35,15 @@ const UserProfileDetails = ({
     UserPersonalDataItem[] | null
   >(null);
   const dispatch = useDispatch();
-  const isTouchIdSupported = () => {
+  const rnBiometrics = new ReactNativeBiometrics();
+
+  const isTouchIdSupported = async () => {
     const optionalConfigObject = {
       unifiedErrors: false, // use unified error messages (default false)
       passcodeFallback: false, // if true is passed, it will allow isSupported to return an error if the device is not enrolled in touch id/face id etc. Otherwise, it will just tell you what method is supported, even if the user is not enrolled.  (default false)
     };
 
-    TouchID.isSupported(optionalConfigObject)
+    await TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
         // Success code
         console.log('biometryType ----.', biometryType);
@@ -71,7 +74,15 @@ const UserProfileDetails = ({
       .then((success: any) => {
         // Authentication was successful
         console.log('Authentication successful', success);
-        // Generate a random key associated to this
+        void rnBiometrics.createKeys().then(resultObject => {
+          const { publicKey } = resultObject;
+          console.log('publicKey ------', publicKey);
+          if (publicKey) {
+            // setBiometricSecret(publicKey);
+          } else {
+            console.error('Biometric authentication failed');
+          }
+        });
       })
       .catch((e: any) => {
         // Authentication failed
@@ -226,7 +237,7 @@ const UserProfileDetails = ({
               size={'medium'}
               onToggle={isOn => {
                 setBiometricIdStatus(isOn);
-                isTouchIdSupported();
+                void isTouchIdSupported();
               }}
             />
           </View>

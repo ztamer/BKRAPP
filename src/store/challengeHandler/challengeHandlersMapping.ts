@@ -4,18 +4,16 @@ import {
   LoggerService,
 } from '@platform/rise-frontend-core';
 import { OtpChallengeHandler } from './otpChallengeHandler';
-import { SecretQuestionChallengeHandler } from './secretQuestionChallengeHandler';
-import { CheckPasswordChallengeHandler } from './checkPasswordChallenge';
+import { FingerPrintChallengeHandler } from './fingerPrintChallengeHandler';
 
 class ChallengeHandlersMapping extends CoreChallengeHandlersMapping {
   static getChallengeHandlerClassByStatusCode(responseCode: string): any {
     switch (responseCode) {
       case 'OTP.300':
         return OtpChallengeHandler;
-      case 'SEQ-404':
-        return SecretQuestionChallengeHandler;
-      case 'PWC.300':
-        return CheckPasswordChallengeHandler;
+      case 'FPE_0001':
+      case 'FPE_0002':
+        return FingerPrintChallengeHandler;
 
       default: {
         LoggerService.warn(

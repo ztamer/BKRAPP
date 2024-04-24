@@ -5,9 +5,6 @@ import {
   LoggerService,
 } from '@platform/rise-frontend-core';
 import {
-  biometricEnrollValidationAction,
-  errorBiometricEnrollStartAction,
-  errorBiometricEnrollValidationAction,
   errorGetFAQsAction,
   errorGetSavedCardsAction,
   errorGetTermsAndConditionsAction,
@@ -15,9 +12,6 @@ import {
   errorUpdatePasswordAction,
   errorUpdateProfileAction,
   errorUploadDocumentAction,
-  errorValidateBiometricAction,
-  successBiometricEnrollStartAction,
-  successBiometricEnrollValidationAction,
   successGetFAQsAction,
   successGetSavedCardsAction,
   successGetTermsAndConditionsAction,
@@ -25,19 +19,15 @@ import {
   successUpdatePasswordAction,
   successUpdateProfileAction,
   successUploadDocumentAction,
-  successValidateBiometricAction,
 } from '@/store/localStore/userIdentityStore/action';
 import {
   GET_FAQS,
   GET_SAVED_CARDS,
   GET_TERMS_CONDITIONS,
   GET_TOKEN,
-  START_BIOMETRIC_PROCESS,
   UPDATE_PASSWORD,
   UPDATE_PROFILE,
   UPLOAD_DOCUMENT,
-  VALIDATE_BIOMETRIC,
-  VALIDATE_BIOMETRIC_PROCESS,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
 import { CardObject } from '@/types/schemas/card';
@@ -147,70 +137,10 @@ function* fetchFAQsList(): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* validateWithBiometric(data: AnyAction): Generator<any, any, any> {
-  try {
-    const globalApplicationContext = yield getContext('applicationContext');
-    const identityServices = new UserIdentityServices(
-      globalApplicationContext as IApplicationContext,
-    );
-    const cards: CardObject[] = yield identityServices.biometricValidation(
-      data.payload,
-    );
-    yield put(successValidateBiometricAction(cards));
-  } catch (e) {
-    yield put(errorValidateBiometricAction(e));
-    LoggerService.error(e);
-  }
-}
-function* validateBiometricProcess(data: AnyAction): Generator<any, any, any> {
-  try {
-    const globalApplicationContext = yield getContext('applicationContext');
-    const identityServices = new UserIdentityServices(
-      globalApplicationContext as IApplicationContext,
-    );
-    const cards: CardObject[] =
-      yield identityServices.biometricEnrollValidation(data.payload);
-    yield put(successBiometricEnrollValidationAction(cards));
-  } catch (e) {
-    yield put(errorBiometricEnrollValidationAction(e));
-    LoggerService.error(e);
-  }
-}
-function* startBiometricProcess(data: AnyAction): Generator<any, any, any> {
-  try {
-    const globalApplicationContext = yield getContext('applicationContext');
-    const identityServices = new UserIdentityServices(
-      globalApplicationContext as IApplicationContext,
-    );
-    const biometrics = yield identityServices.biometricEnrollStart(
-      data.payload,
-    );
-    yield put(successBiometricEnrollStartAction(biometrics));
-    console.log('biometrics ---- ', biometrics);
-    yield put(
-      biometricEnrollValidationAction({
-        requestId: '{{request-id}}',
-        encryptionKey: '{{encryption-key}}',
-        response: {
-          content: {
-            modelVersion: '1.0.0',
-            biometricSecret: '{{hmacSecret}}',
-          },
-        },
-      }),
-    );
-  } catch (e) {
-    yield put(errorBiometricEnrollStartAction(e));
-    LoggerService.error(e);
-  }
-}
 export function* UserIdentitySagas() {
   yield takeEvery(GET_TOKEN, getIdentityVerificationToken);
   yield takeEvery(GET_FAQS, fetchFAQsList);
   yield takeEvery(GET_SAVED_CARDS, fetchSavedCards);
-  yield takeEvery(VALIDATE_BIOMETRIC, validateWithBiometric);
-  yield takeEvery(START_BIOMETRIC_PROCESS, startBiometricProcess);
-  yield takeEvery(VALIDATE_BIOMETRIC_PROCESS, validateBiometricProcess);
   yield takeEvery(UPDATE_PASSWORD, updatePassword);
   yield takeEvery(GET_TERMS_CONDITIONS, fetchTermsAndConditions);
   yield takeEvery(UPLOAD_DOCUMENT, uploadDocument);

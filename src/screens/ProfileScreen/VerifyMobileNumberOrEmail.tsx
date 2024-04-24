@@ -15,7 +15,6 @@ const VerifyMobileNumberOrEmail = ({
   const { gutters, layout, common } = useTheme();
   const { mobileNumber, isMobileEdit, email } = route.params;
   const otpModalRef = useRef<BottomSheetModal>(null);
-
   useEffect(() => {
     if (otpModalRef) {
       otpModalRef?.current?.present();

@@ -18,21 +18,12 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
-  START_BIOMETRIC_PROCESS,
-  START_BIOMETRIC_PROCESS_ERROR,
-  START_BIOMETRIC_PROCESS_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
-  VALIDATE_BIOMETRIC,
-  VALIDATE_BIOMETRIC_ERROR,
-  VALIDATE_BIOMETRIC_PROCESS,
-  VALIDATE_BIOMETRIC_PROCESS_ERROR,
-  VALIDATE_BIOMETRIC_PROCESS_SUCCESS,
-  VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -65,38 +56,6 @@ export const UserIdentityReducer = produce(
         draft.token = action.payload;
         break;
       case GET_TOKEN_ERROR:
-        draft.loading = false;
-        draft.error = action.payload;
-        break;
-      case VALIDATE_BIOMETRIC:
-        draft.loading = true;
-        break;
-      case VALIDATE_BIOMETRIC_SUCCESS:
-        draft.loading = false;
-        draft.biometricDetails = action.payload;
-        break;
-      case VALIDATE_BIOMETRIC_ERROR:
-        draft.loading = false;
-        draft.error = action.payload;
-        break;
-      case START_BIOMETRIC_PROCESS:
-        draft.loading = true;
-        break;
-      case START_BIOMETRIC_PROCESS_SUCCESS:
-        draft.loading = false;
-        draft.biometricSecret = action.payload;
-        break;
-      case START_BIOMETRIC_PROCESS_ERROR:
-        draft.loading = false;
-        draft.error = action.payload;
-        break;
-      case VALIDATE_BIOMETRIC_PROCESS:
-        draft.loading = true;
-        break;
-      case VALIDATE_BIOMETRIC_PROCESS_SUCCESS:
-        draft.loading = false;
-        break;
-      case VALIDATE_BIOMETRIC_PROCESS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

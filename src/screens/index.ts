@@ -8,6 +8,7 @@ export { default as LoansListScreen } from './LoansList/LoansList';
 export { default as LoadingScreen } from './LoadingScreen/LoadingScreen';
 export { default as MerchantListScreen } from './MerchantList/MerchantList';
 export { default as LoansDetailsScreen } from './LoanDetails/LoanDetails';
+export { default as LoanRequestDetails } from './LoanRequestDetails/LoanRequestDetails';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Scanner } from './Scanner/IdentityScanner';
 export { default as TipsScreen } from './Tips/TipsScreen';

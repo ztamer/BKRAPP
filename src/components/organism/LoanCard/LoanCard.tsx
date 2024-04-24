@@ -11,10 +11,11 @@ import { ArrowLineIcon } from '@/components/atoms/Icons';
 interface LoanCardProps {
   loan: Loan;
   handleDetails: () => void;
+  cardHeight?: number;
 }
 const CARD_WIDTH = moderateScale(300);
 const CARD_HEIGHT = moderateScale(175);
-const LoanCard = ({ loan, handleDetails }: LoanCardProps) => {
+const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
   const { gutters, borders, fonts, backgrounds, layout } = useTheme();
 
   return (
@@ -22,33 +23,48 @@ const LoanCard = ({ loan, handleDetails }: LoanCardProps) => {
       testID={TestIDs.LOAN_CARD}
       style={[
         styles.container,
-        layout.itemsCenter,
+        layout.itemsStart,
         gutters.marginHorizontal_20,
+        { height: cardHeight ?? CARD_HEIGHT },
       ]}
       onPress={handleDetails}>
       <View
         style={[
           borders.rounded_24,
-          gutters.paddingHorizontal_10,
-          layout.colCenter,
+          gutters.padding_14,
           backgrounds.light,
+          gutters.rowGap_12,
           { width: moderateScale(300), height: moderateScale(160) },
         ]}>
         <BaseText variant={TextVariant.H2} weight={TextWeight.Bold}>
-          {loan.loanType}
+          {loan.status === 'PRE_APPROVED' ? 'Pending approval' : 'Congrats!'}
         </BaseText>
-        <BaseText variant={TextVariant.M}>________________</BaseText>
-        <BaseText variant={TextVariant.M}>
-          Original Amount: {loan.originalAmount}
-        </BaseText>
-        <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-          {loan.status}
-        </BaseText>
+        {loan.status === 'PRE_APPROVED' ? (
+          <BaseText variant={TextVariant.M}>
+            Your documents to enhance your loan amount are well received and
+            under review.
+          </BaseText>
+        ) : (
+          <BaseText variant={TextVariant.M}>
+            Your approved loan amount has been enhanced to
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              {' '}
+              {loan.originalAmount ?? 'EGP 70,000'}{' '}
+            </BaseText>
+            . Please visit the nearest FAB branch within 30 days with the
+            required documents
+          </BaseText>
+        )}
         <TouchableOpacity
-          style={[layout.row, gutters.columnGap_5, gutters.marginTop_24]}
+          style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
           onPress={handleDetails}>
-          <BaseText variant={TextVariant.S} style={fonts.textUnderLine}>
-            View required documents
+          <BaseText
+            variant={TextVariant.M}
+            style={fonts.textUnderLine}
+            textAlign={'left'}>
+            {loan.status === 'PRE_APPROVED'
+              ? 'Loan request details'
+              : 'View required documents'}
           </BaseText>
           <ArrowLineIcon width={moderateScale(20)} />
         </TouchableOpacity>
@@ -60,7 +76,6 @@ const LoanCard = ({ loan, handleDetails }: LoanCardProps) => {
 const styles = StyleSheet.create({
   container: {
     width: CARD_WIDTH,
-    height: CARD_HEIGHT,
   },
 });
 

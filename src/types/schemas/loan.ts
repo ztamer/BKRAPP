@@ -1,3 +1,85 @@
+export interface IncomeDetails {
+  availableDbrRoom: number;
+  dbr: number;
+  dbrAmount: number;
+  highestCreditCardAmount?: number;
+  id: number;
+  liabilityAmount: number;
+  monthlyIncome: number;
+  preApprovedAmount: number;
+  totalMonthlyObligation?: number;
+  usedIncome: 'LIABILITY' | 'CREDIT_CARD' | 'ISCORE';
+  approvedIncome?: boolean;
+}
+
+interface FabCustomer {
+  audience: string;
+  backImgTrx: string;
+  createdDate: number;
+  customerAddList: any[]; // Define the actual type for customerAddList
+  customerContacts: any[]; // Define the actual type for customerContacts
+  dateOfBirth: number;
+  email: string;
+  employedType: string;
+  fabGender: string;
+  fcn: string;
+  firstNameAr: string;
+  frontImgTrx: string;
+  fullName: string;
+  id: number;
+  identityCarteExpiryDate: number;
+  identityCarteReleaseDate: number;
+  identityNumber: string;
+  keycloakId: string;
+  lastNameAr: string;
+  maritalStatus: string;
+  name: string;
+  nbrDependents: number;
+  occupation: string;
+  phoneNumber: string;
+  placeOfBirthAr: string;
+  religion: string;
+  riskCategory: string;
+  riskScore: number;
+}
+
+interface IscoreDetails {
+  createdDate: number;
+  customerSecurityIndicator: string;
+  fabCustomer: FabCustomer;
+}
+export interface Facility {
+  id: number;
+}
+
+export interface ObjectDetails {
+  facilityId: number;
+}
+export interface LoanRequest {
+  accordedAmount: number;
+  amountApplied: number;
+  createdDate: string;
+  customerJourney: string;
+  expectedInstallment: number;
+  id: number;
+  incomes: Installment[];
+  interestRate: number;
+  iscoreDetails: IscoreDetails;
+  facilities: Facility[][];
+  highestCreditCardAmount: number;
+  isNotHit: boolean;
+  iscoreCustomerCategory: string;
+  liabilityAmount: number;
+  monthlyObligation: number;
+  nbSecuredFacilities: number;
+  nbUnsecuredFacilities: number;
+  path: string;
+  reportedDate: string;
+  score: number;
+  status: string;
+  tenorApplied: number;
+  transactionRef: string;
+}
 interface LoanHeader {
   statusCode: string;
   errorMsg: string;

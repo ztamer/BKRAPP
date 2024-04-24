@@ -1,18 +1,11 @@
-import { CHALLENGE_KEY_INSTORE } from './constant';
+import { CHALLENGE_KEY_IN_STORE } from './constant';
 
-export const getCHallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.challenge;
+export const getChallengeSelector = (state: any) =>
+  state[CHALLENGE_KEY_IN_STORE]?.challenge;
 export const getLoaderSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.loading;
-export const getshowChallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.showChallenge;
-
-export const getSqChallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.sqChallenge;
-export const getSqShowChallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.showSqChallenge;
-
-export const getPwdChallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.pwdChallenge;
-export const getPwdShowChallengeSelector = (state: any) =>
-  state[CHALLENGE_KEY_INSTORE]?.pwdShowChallenge;
+  state[CHALLENGE_KEY_IN_STORE]?.loading;
+export const getShowChallengeSelector = (state: any) =>
+  state[CHALLENGE_KEY_IN_STORE]?.showChallenge;
+export const getBiometricSecretSelector = (state: any) => {
+  return state[CHALLENGE_KEY_IN_STORE]?.biometricDetails;
+};

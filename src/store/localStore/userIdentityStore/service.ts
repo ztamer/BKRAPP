@@ -5,7 +5,7 @@ import { CardObject } from '@/types/schemas/card';
 
 /**
  * Effects core service business
- * @class LoanServices
+ * @class UserIdentityServices
  */
 export class UserIdentityServices {
   private apiService: ApiService;
@@ -184,95 +184,6 @@ export class UserIdentityServices {
         )
         .then((data: CardObject[]) => {
           console.log('response getSavedCards --', data);
-          resolve(data);
-        })
-        .catch((error: ErrorResponse) => {
-          reject(error);
-        });
-    });
-  }
-  /**
-   * POST Validate with biometric
-   * @returns {Promise}
-   */
-
-  biometricValidation(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().AUTH.BIOMETRIC_VALIDATION,
-          {
-            ...value,
-          },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-            showLoader: true,
-          },
-        )
-        .then((data: any) => {
-          console.log('response biometricValidation --', data);
-          resolve(data);
-        })
-        .catch((error: ErrorResponse) => {
-          reject(error);
-        });
-    });
-  }
-  /**
-   * POST Start biometric process
-   * @returns {Promise}
-   */
-
-  biometricEnrollStart(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().AUTH.BIOMETRIC_ENROLL_PROCESS
-            .START,
-          {
-            ...value,
-          },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-            showLoader: true,
-          },
-        )
-        .then((data: any) => {
-          console.log('response biometricValidation --', data);
-          resolve(data);
-        })
-        .catch((error: ErrorResponse) => {
-          reject(error);
-        });
-    });
-  }
-  /**
-   * POST Validate biometric process
-   * @returns {Promise}
-   */
-
-  biometricEnrollValidation(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().AUTH.BIOMETRIC_ENROLL_PROCESS
-            .VALIDATE,
-          {
-            ...value,
-          },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-            showLoader: true,
-          },
-        )
-        .then((data: any) => {
-          console.log('response biometricValidation --', data);
           resolve(data);
         })
         .catch((error: ErrorResponse) => {

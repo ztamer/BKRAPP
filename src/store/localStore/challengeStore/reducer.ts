@@ -2,17 +2,18 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 import {
   HIDE_CHALLENGE,
-  HIDE_CHECKPWDCHALLENGE,
-  HIDE_SQCHALLENGE,
   SHOW_CHALLENGE,
-  SHOW_CHECKPWDCHALLENGE,
-  SHOW_SQCHALLENGE,
+  START_BIOMETRIC_PROCESS,
+  START_BIOMETRIC_PROCESS_ERROR,
+  START_BIOMETRIC_PROCESS_SUCCESS,
   SUBMIT_CHALLENGE,
   SUBMIT_CHALLENGE_ERROR,
-  SUBMIT_CHECKPWDCHALLENGE,
-  SUBMIT_CHECKPWDCHALLENGE_ERROR,
-  SUBMIT_SQCHALLENGE,
-  SUBMIT_SQCHALLENGE_ERROR,
+  VALIDATE_BIOMETRIC,
+  VALIDATE_BIOMETRIC_ERROR,
+  VALIDATE_BIOMETRIC_PROCESS,
+  VALIDATE_BIOMETRIC_PROCESS_ERROR,
+  VALIDATE_BIOMETRIC_PROCESS_SUCCESS,
+  VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -21,16 +22,7 @@ const initialState = {
   answer: null,
   loading: false,
   error: null,
-  sqChallenge: null,
-  showSqChallenge: false,
-  sqAnswer: null,
-  sqLoading: false,
-  sqError: null,
-  pwdChallenge: null,
-  pwdShowChallenge: false,
-  pwdAnswer: null,
-  pwdLoading: false,
-  pwdError: null,
+  biometricDetails: null,
 };
 
 export const challengeReducer = produce(
@@ -42,57 +34,50 @@ export const challengeReducer = produce(
         draft.challenge = action.payload;
         draft.showChallenge = true;
         break;
-      case SHOW_SQCHALLENGE:
-        draft.sqChallenge = action.payload;
-        draft.showSqChallenge = true;
-        break;
-      case SHOW_CHECKPWDCHALLENGE:
-        draft.pwdChallenge = action.payload;
-        draft.pwdShowChallenge = true;
-        break;
-
       case HIDE_CHALLENGE:
         draft.answer = null;
         draft.challenge = null;
         draft.showChallenge = false;
         draft.loading = false;
         break;
-      case HIDE_SQCHALLENGE:
-        draft.sqAnswer = null;
-        draft.sqChallenge = null;
-        draft.showSqChallenge = false;
-        draft.sqLoading = false;
-        break;
-
-      case HIDE_CHECKPWDCHALLENGE:
-        draft.pwdAnswer = null;
-        draft.pwdChallenge = null;
-        draft.pwdShowChallenge = false;
-        draft.pwdLoading = false;
-        break;
-
       case SUBMIT_CHALLENGE:
         draft.loading = true;
         draft.answer = action.payload;
         break;
-      case SUBMIT_SQCHALLENGE:
-        draft.sqLoading = true;
-        draft.sqAnswer = action.payload;
-        break;
-
-      case SUBMIT_CHECKPWDCHALLENGE:
-        draft.pwdLoading = true;
-        draft.pwdAnswer = action.payload;
-        break;
-
       case SUBMIT_CHALLENGE_ERROR:
         draft.loading = true;
         break;
-      case SUBMIT_SQCHALLENGE_ERROR:
-        draft.sqLoading = true;
+      case VALIDATE_BIOMETRIC:
+        draft.loading = true;
         break;
-      case SUBMIT_CHECKPWDCHALLENGE_ERROR:
-        draft.pwdLoading = true;
+      case VALIDATE_BIOMETRIC_SUCCESS:
+        draft.loading = false;
+        draft.biometricDetails = action.payload;
+        break;
+      case VALIDATE_BIOMETRIC_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case START_BIOMETRIC_PROCESS:
+        draft.loading = true;
+        break;
+      case START_BIOMETRIC_PROCESS_SUCCESS:
+        draft.loading = false;
+        draft.biometricSecret = action.payload;
+        break;
+      case START_BIOMETRIC_PROCESS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS:
+        draft.loading = true;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS_SUCCESS:
+        draft.loading = false;
+        break;
+      case VALIDATE_BIOMETRIC_PROCESS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
         break;
       default:
         return safeDraft;

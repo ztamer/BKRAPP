@@ -39,7 +39,7 @@ const GreetingSection = () => {
             layout.justifyBetween,
             layout.center,
             gutters.marginVertical_16,
-            gutters.columnGap_20,
+            gutters.columnGap_10,
           ]}>
           <Text
             style={[

@@ -2,12 +2,13 @@ import React from 'react';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import {
-  TouchableOpacity,
-  Text,
   StyleProp,
-  ViewStyle,
   TextStyle,
+  TouchableOpacity,
+  ViewStyle,
 } from 'react-native';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 interface BaseButtonProps {
   label: string;
@@ -30,7 +31,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   light,
   disabled = false,
 }) => {
-  const { common, fonts, layout } = useTheme();
+  const { common, layout } = useTheme();
 
   return (
     <TouchableOpacity
@@ -49,16 +50,13 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         },
       ]}
       onPress={onPress}>
-      <Text
-        style={[
-          fonts.textLight,
-          fonts.size_16,
-          fonts.bold,
-          labelStyle,
-          light && fonts.textSecondary,
-        ]}>
+      <BaseText
+        variant={TextVariant.H3}
+        textAlign={'center'}
+        color={light ? 'dark' : 'light'}
+        style={labelStyle}>
         {label}
-      </Text>
+      </BaseText>
     </TouchableOpacity>
   );
 };

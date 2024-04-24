@@ -25,6 +25,7 @@ export enum Pages {
   LOADING = 'LoadingScreen',
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
+  LOAN_REQUEST_DETAILS = 'LoanRequestDetails',
   MAKE_PAYMENT = 'MakePayment',
   PAYMENT_PAGE = 'PaymentPage',
   PAYMENT_METHODS = 'PaymentMethodsScreen',

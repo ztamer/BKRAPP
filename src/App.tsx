@@ -15,6 +15,7 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { Linking, StyleSheet } from 'react-native';
 import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
+import { BiometricProvider } from '@/contexts/BiometricContext';
 
 const queryClient = new QueryClient();
 
@@ -31,20 +32,21 @@ function App() {
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
     const handleDeepLink = (event: any) => {
       const { url } = event;
-
-      //   globalApplicationContext.getBodyLogin(url.toString());
-      // globalApplicationContext.setHandoverTokenValue(handoverToken);
-      const queryParams = globalApplicationContext.parseUrlQueryParams(
-        url as string,
-      );
-      if (queryParams) {
-        dispatch(
-          AuthModule.actions.authLoginRequestAction({
-            queryParams,
-          }),
+      if (!url.toString().includes('logout')) {
+        //   globalApplicationContext.getBodyLogin(url.toString());
+        // globalApplicationContext.setHandoverTokenValue(handoverToken);
+        const queryParams = globalApplicationContext.parseUrlQueryParams(
+          url as string,
         );
-      } else {
-        dispatch(AuthModule.actions.whoAmiAction());
+        if (queryParams) {
+          dispatch(
+            AuthModule.actions.authLoginRequestAction({
+              queryParams,
+            }),
+          );
+        } else {
+          dispatch(AuthModule.actions.whoAmiAction());
+        }
       }
     };
 
@@ -59,19 +61,21 @@ function App() {
     },
   });
   return (
-    <SafeAreaProvider>
-      <GestureHandlerRootView style={styles.flex1}>
-        <ThemeProvider storage={storage}>
-          <BottomSheetModalProvider>
-            <Provider store={store}>
-              <QueryClientProvider client={queryClient}>
-                <ApplicationNavigator />
-              </QueryClientProvider>
-            </Provider>
-          </BottomSheetModalProvider>
-        </ThemeProvider>
-      </GestureHandlerRootView>
-    </SafeAreaProvider>
+    <BiometricProvider>
+      <SafeAreaProvider>
+        <GestureHandlerRootView style={styles.flex1}>
+          <ThemeProvider storage={storage}>
+            <BottomSheetModalProvider>
+              <Provider store={store}>
+                <QueryClientProvider client={queryClient}>
+                  <ApplicationNavigator />
+                </QueryClientProvider>
+              </Provider>
+            </BottomSheetModalProvider>
+          </ThemeProvider>
+        </GestureHandlerRootView>
+      </SafeAreaProvider>
+    </BiometricProvider>
   );
 }
 

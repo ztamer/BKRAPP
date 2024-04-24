@@ -15,9 +15,6 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
-  START_BIOMETRIC_PROCESS,
-  START_BIOMETRIC_PROCESS_ERROR,
-  START_BIOMETRIC_PROCESS_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -27,11 +24,6 @@ import {
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
-  VALIDATE_BIOMETRIC,
-  VALIDATE_BIOMETRIC_ERROR,
-  VALIDATE_BIOMETRIC_PROCESS_ERROR,
-  VALIDATE_BIOMETRIC_PROCESS_SUCCESS,
-  VALIDATE_BIOMETRIC_SUCCESS,
 } from './constant';
 
 export const updateOnboardingProcessStepAction = (step: string) => ({
@@ -92,48 +84,6 @@ export const successGetSavedCardsAction = (response: any) => ({
 
 export const errorGetSavedCardsAction = (error: any) => ({
   type: GET_SAVED_CARDS_ERROR,
-  payload: error,
-});
-export const biometricEnrollStartAction = (req?: any) => ({
-  type: START_BIOMETRIC_PROCESS,
-  payload: req,
-});
-
-export const successBiometricEnrollStartAction = (response: any) => ({
-  type: START_BIOMETRIC_PROCESS_SUCCESS,
-  payload: response,
-});
-
-export const errorBiometricEnrollStartAction = (error: any) => ({
-  type: START_BIOMETRIC_PROCESS_ERROR,
-  payload: error,
-});
-export const biometricEnrollValidationAction = (req?: any) => ({
-  type: VALIDATE_BIOMETRIC_SUCCESS,
-  payload: req,
-});
-
-export const successBiometricEnrollValidationAction = (response: any) => ({
-  type: VALIDATE_BIOMETRIC_PROCESS_SUCCESS,
-  payload: response,
-});
-
-export const errorBiometricEnrollValidationAction = (error: any) => ({
-  type: VALIDATE_BIOMETRIC_PROCESS_ERROR,
-  payload: error,
-});
-export const validateBiometricAction = (req?: any) => ({
-  type: VALIDATE_BIOMETRIC,
-  payload: req,
-});
-
-export const successValidateBiometricAction = (response: any) => ({
-  type: VALIDATE_BIOMETRIC_SUCCESS,
-  payload: response,
-});
-
-export const errorValidateBiometricAction = (error: any) => ({
-  type: VALIDATE_BIOMETRIC_ERROR,
   payload: error,
 });
 export const successUploadDocumentAction = (response: any) => ({

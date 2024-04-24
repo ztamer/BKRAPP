@@ -16,10 +16,15 @@ export function useLoginScreenLogic() {
   const keycloakStart = useSelector(
     AuthModule.selectors.getKeycloakProcessSelector,
   );
+  const logoutUrl = useSelector(AuthModule.selectors.getLogoutUrl);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-
+  useEffect(() => {
+    if (logoutUrl?.redirectUrl) {
+      void WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
+    }
+  }, [logoutUrl]);
   useEffect(() => {
     dispatch(LoaderModule.actions.hideLoaderAction());
     if (!isUserAuthenticated && !currentUser) {

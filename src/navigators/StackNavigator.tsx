@@ -35,6 +35,7 @@ import {
   VerifyMobileNumberOrEmail,
   WelcomeScreen,
   FAQsScreen,
+  LoanRequestDetails,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -133,6 +134,10 @@ function LoanStackNavigator() {
       initialRouteName={Pages.LOANS_LIST}>
       <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
+      <Stack.Screen
+        name={Pages.LOAN_REQUEST_DETAILS}
+        component={LoanRequestDetails}
+      />
       <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
       <Stack.Screen
         name={Pages.SELECT_PAYMENT_CARD}
