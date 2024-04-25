@@ -6,3 +6,4 @@ export { default as Slider } from './Slider/Slider';
 export { default as LoanCard } from './LoanCard/LoanCard';
 export { default as InstallmentItem } from './InstallmentItem/index';
 export { default as GreetingSection } from './GreetingSection/GreetingSection';
+export { default as IllustratedCardItem } from './IllustratedCardItem/IllustratedCardItem';

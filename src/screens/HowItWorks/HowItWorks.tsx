@@ -1,22 +1,20 @@
 import React from 'react';
 import { View } from 'react-native';
-import { BaseText, ImageVariant } from '@/components/atoms';
 import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { moderateScale } from '@/helpers/dim';
 import { ScrollView } from 'react-native-gesture-handler';
+import { IllustratedCardItem } from '@/components/organism';
 
 const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
-  const { layout, gutters, borders, images } = useTheme();
+  const { layout, gutters, images } = useTheme();
   const HOW_IT_WORKS_LIST_MOCK = [
     {
       id: 1,
-      illustration: images.defaultIllustration,
+      illustration: images.defaultImage,
       titleEn: 'Choose the entity you’d like to apply to ',
       titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
       descriptionEn: `Select a wide range of schools and universities with a diverse educational systems`,
@@ -25,7 +23,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 2,
-      illustration: images.defaultIllustration,
+      illustration: images.defaultImage,
       titleEn: 'Follow the steps',
       titleAr: 'اتبع الخطوات',
       descriptionEn:
@@ -34,7 +32,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 3,
-      illustration: images.defaultIllustration,
+      illustration: images.defaultImage,
       titleEn: 'Get response through the app',
       titleAr: 'احصل على الرد من خلال التطبيق',
       descriptionEn: 'Receive primary response and view through the app',
@@ -42,7 +40,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 4,
-      illustration: images.defaultIllustration,
+      illustration: images.defaultImage,
       titleEn: 'Visit branch, start installing',
       titleAr: 'قم بزيارة الفرع وابدأ بالتثبيت',
       descriptionEn:
@@ -52,7 +50,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 5,
-      illustration: images.defaultIllustration,
+      illustration: images.defaultImage,
       titleEn: 'Choose the entity you’d like to apply to ',
       titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
       descriptionEn:
@@ -66,35 +64,21 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
       <ScrollView style={[layout.flex_1]}>
         <View style={[layout.colVCenter, gutters.marginBottom_80]}>
           {HOW_IT_WORKS_LIST_MOCK.map((item, index) => (
-            <View
+            <IllustratedCardItem
               key={item.id}
-              style={[
-                gutters.marginHorizontal_5,
-                gutters.rowGap_5,
-                borders.rounded_8,
-              ]}>
-              <ImageVariant
-                source={images.defaultImage}
-                resizeMode={'cover'}
-                style={[
-                  layout.itemsCenter,
-                  borders.rounded_20,
-                  gutters.marginVertical_20,
-                  { height: moderateScale(110), width: moderateScale(300) },
-                ]}
-              />
-              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {index + 1} {'. '}{' '}
-                {i18next.language === Languages.AR
-                  ? item.titleAr
-                  : item.titleEn}
-              </BaseText>
-              <BaseText variant={TextVariant.M}>
-                {i18next.language === Languages.AR
+              title={
+                i18next.language === Languages.AR ? item.titleAr : item.titleEn
+              }
+              description={
+                i18next.language === Languages.AR
                   ? item.descriptionAr
-                  : item.descriptionEn}
-              </BaseText>
-            </View>
+                  : item.descriptionEn
+              }
+              showNumbering
+              withIllustration
+              illustrationPath={item.illustration}
+              index={index}
+            />
           ))}
         </View>
       </ScrollView>
