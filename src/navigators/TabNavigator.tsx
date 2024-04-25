@@ -175,9 +175,7 @@ function BottomTabNavigator() {
           />
           <Tab.Screen
             name={'Profile'}
-            component={
-              isUserAuthenticated ? ProfileStackNavigator : UnderConstruction
-            }
+            component={ProfileStackNavigator}
             options={tabScreenOptionStyle}
             listeners={({ navigation }) => ({
               tabPress: e => {

@@ -49,6 +49,7 @@ import {
   UserProfileStackParamList,
 } from '@/types/navigation';
 import { navigationRef } from '@/navigators/utils';
+import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -219,6 +220,7 @@ function ProfileStackNavigator() {
         name={Pages.MANAGE_SAVED_CARDS}
         component={ManageSavedCards}
       />
+      <Stack.Screen name={Pages.HOW_IT_WORKS} component={HowItWorks} />
       <Stack.Screen
         name={Pages.EDIT_MOBILE_OR_EMAIL}
         component={EditEmailMobile}

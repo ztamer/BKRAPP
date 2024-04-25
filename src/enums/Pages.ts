@@ -14,6 +14,7 @@ export enum Pages {
   PASSCODE_SCREEN = 'PassCodeScreen',
   PROFILE_SCREEN = 'ProfileScreen',
   FAQ_SCREEN = 'FAQsScreen',
+  HOW_IT_WORKS = 'HowItWorks',
   USER_PROFILE_DETAILS_SCREEN = 'UserProfileDetails',
   BRANCH_LOCATOR_SCREEN = 'BranchLocatorScreen',
   MANAGE_SAVED_CARDS = 'ManageSavedCards',
