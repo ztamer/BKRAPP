@@ -20,7 +20,7 @@ type Topic = {
 };
 
 const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
-  const { layout, gutters, borders, common } = useTheme();
+  const { layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const storedFAQs: FAQDto[] | null = useSelector(getFAQsList);
   const [faqTopicsList, setFaqTopicsList] = useState<Topic[]>([]);
@@ -92,8 +92,8 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
                 gutters.marginHorizontal_5,
                 borders.rounded_8,
                 selectedTopic === topic
-                  ? common.backgroundBlue
-                  : common.backgroundWhite,
+                  ? backgrounds.primary
+                  : backgrounds.light,
               ]}>
               <BaseText
                 variant={TextVariant.M}

@@ -26,7 +26,7 @@ const clauses = [
   },
 ];
 const TermsAndPoliciesModal = () => {
-  const { layout, gutters, common, images } = useTheme();
+  const { layout, gutters, common, images, borders } = useTheme();
   const { dismissAll } = useBottomSheetModal();
   const { t } = useTranslation(['login', 'common']);
   return (
@@ -38,7 +38,7 @@ const TermsAndPoliciesModal = () => {
         <Image
           source={images.termsAndPolicies.terms}
           style={[
-            common.roundBorder,
+            borders.rounded_8,
             gutters.marginVertical_5,
             layout.selfCenter,
             {

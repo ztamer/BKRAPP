@@ -28,11 +28,11 @@ function SafeScreen({
   displayFilterIcon = false,
   children,
 }: PropsType) {
-  const { layout, common, gutters } = useTheme();
+  const { layout, common, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
   const filterModalRef = useRef<BottomSheetModal>(null);
   return (
-    <SafeAreaView style={[layout.flex_1, common.backgroundPrimary]}>
+    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
       {title && (
         <View
           style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
@@ -77,7 +77,11 @@ function SafeScreen({
         ref={filterModalRef}
         handleComponent={EmptyViewComponent}
         enableDismissOnClose
-        onDismiss={() => console.log('setInitialRoute(undefined)')}
+        onDismiss={() =>
+          filterModalRef &&
+          filterModalRef.current &&
+          filterModalRef.current.close()
+        }
         snapPoints={['90%', '95%']}>
         <FilterModal />
       </BottomSheetContainer>

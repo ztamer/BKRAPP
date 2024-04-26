@@ -15,7 +15,8 @@ const MakePayment = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
-  const { layout, borders, gutters, common, images, fonts } = useTheme();
+  const { layout, borders, gutters, common, images, backgrounds, fonts } =
+    useTheme();
   const loanId = route.params?.paymentDetails;
   const [updateAmount, setUpdateAmount] = useState<boolean>(false);
 
@@ -78,7 +79,7 @@ const MakePayment = ({
             style={[
               gutters.rowGap_10,
               gutters.marginBottom_18,
-              common.backgroundWhite,
+              backgrounds.light,
               borders.rounded_20,
               gutters.padding_12,
             ]}>

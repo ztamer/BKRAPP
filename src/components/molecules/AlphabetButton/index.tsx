@@ -17,7 +17,7 @@ const AlphabetButton = ({
   scrollTo,
   selectedChar,
 }: AlphabetButtonProps) => {
-  const { gutters, borders, common, layout } = useTheme();
+  const { gutters, borders, backgrounds, layout } = useTheme();
   return (
     <TouchableOpacity
       onPress={() => scrollTo(letter)}
@@ -25,7 +25,7 @@ const AlphabetButton = ({
         borders.rounded_10,
         gutters.padding_5,
         layout.itemsCenter,
-        letter === selectedChar && common.backgroundWhite,
+        letter === selectedChar && backgrounds.light,
         {
           width: WIDTH,
           height: HEIGHT,

@@ -7,4 +7,5 @@ export enum ErrorMsgTypes {
   Error = 'Error',
   Info = 'Info',
   Success = 'Success',
+  Process = 'PROCESS',
 }

@@ -50,7 +50,7 @@ function BottomTabNavigator() {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const { layout, common, navigationTheme } = useTheme();
+  const { layout, navigationTheme, backgrounds } = useTheme();
   const routeName = useRef<string>('');
   const onNavigationContainerReady = (): void => {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
@@ -117,7 +117,7 @@ function BottomTabNavigator() {
       <Animated.View
         entering={FadeIn}
         layout={AnimatedLayout.springify()}
-        style={[layout.flex_1, common.backgroundPrimary]}>
+        style={[layout.flex_1, backgrounds.base]}>
         <Tab.Navigator
           screenOptions={{
             tabBarStyle: {

@@ -30,7 +30,8 @@ const CARD_WIDTH = Dim.getHorizontalDimension(315);
 const CARD_HEIGHT = Dim.getDimension(439);
 const CARROUSEL_HEIGHT = Dim.getDimension(580);
 function TipsScreen() {
-  const { layout, gutters, common, fonts, images } = useTheme();
+  const { layout, gutters, common, fonts, images, borders, backgrounds } =
+    useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
   // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
@@ -93,9 +94,9 @@ function TipsScreen() {
               source={TIPS_DATA[item].imagePath}
               style={[
                 styles.image,
-                common.roundBorder,
+                borders.rounded_8,
                 gutters.marginTop_32,
-                common.backgroundWhite,
+                backgrounds.light,
               ]}
             />
             <Text
@@ -157,7 +158,7 @@ function TipsScreen() {
               <AnimatedDot
                 key={`onboarding-pagination-dot-${value}`}
                 index={value}
-                style={{ ...common.dotStyle, ...common.backgroundWhite }}
+                style={{ ...common.dotStyle, ...backgrounds.light }}
                 progress={progressValue}
                 scaleDots
               />

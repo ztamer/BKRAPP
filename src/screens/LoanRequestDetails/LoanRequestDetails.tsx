@@ -15,7 +15,7 @@ import { ExpandableView } from '@/components/molecules';
 const LoanRequestDetails = ({
   route,
 }: UserLoansScreenProps<Pages.LOAN_REQUEST_DETAILS>) => {
-  const { layout, borders, colors, gutters, common } = useTheme();
+  const { layout, borders, colors, gutters, common, backgrounds } = useTheme();
   const loan = route.params?.item;
   const [loanDetails, setLoanDetails] = useState<LoanRequest>();
 
@@ -72,7 +72,7 @@ const LoanRequestDetails = ({
         <View
           style={[
             borders.rounded_20,
-            common.backgroundWhite,
+            backgrounds.light,
             gutters.padding_16,
             gutters.marginTop_20,
             layout.crop,

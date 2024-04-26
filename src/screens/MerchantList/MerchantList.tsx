@@ -54,7 +54,7 @@ const MerchantList = ({
   const currentMerchantPage = useSelector(selectMerchantPage);
   const curriculumList = useSelector(selectMerchantCurriculumList);
   const isLastPage = useSelector(selectMerchantIsLastPage);
-  const { layout, gutters, borders, common } = useTheme();
+  const { layout, gutters, borders, common, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const verticalRef = useRef<ScrollView>(null);
   const flatListRefs = useRef<{
@@ -251,12 +251,12 @@ const MerchantList = ({
                   gutters.marginHorizontal_5,
                   borders.rounded_8,
                   selectedSystem === item.id
-                    ? common.backgroundBlue
-                    : common.backgroundWhite,
+                    ? backgrounds.primary
+                    : backgrounds.light,
                 ]}>
                 <BaseText
                   variant={TextVariant.M}
-                  color={selectedSystem === item.id ? 'light' : 'dark'}>
+                  color={selectedSystem === item.id ? 'light' : 'primary'}>
                   {item.nameEn}
                 </BaseText>
               </TouchableOpacity>

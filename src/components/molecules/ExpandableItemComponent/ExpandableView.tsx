@@ -27,9 +27,9 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   collapsedBoxHeight = moderateScale(80),
   descriptionStyle,
   titleStyle,
-  icon, // New dynamic icon prop
+  icon,
 }) => {
-  const { layout, borders, common, gutters } = useTheme();
+  const { layout, borders, gutters, backgrounds } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const rotationValue = useSharedValue(0);
   const heightValue = useSharedValue(collapsedBoxHeight);
@@ -69,7 +69,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
         borders.rounded_8,
         borders.w_1,
         layout.crop,
-        common.backgroundWhite,
+        backgrounds.light,
       ]}>
       <Pressable
         onPress={toggleExpand}

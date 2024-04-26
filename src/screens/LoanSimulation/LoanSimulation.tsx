@@ -9,6 +9,8 @@ import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/sel
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import { AlertModule } from '@/store/localStore';
+import { CommonActions } from '@react-navigation/native';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -30,6 +32,21 @@ const LoanSimulationScreen = ({
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
+    } else if (task && task.status) {
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: 'PROCESS',
+          payload: {
+            code: task.status,
+          },
+        }),
+      );
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [{ name: 'Home' }],
+        }),
+      ); // TODO should navigate on alert hide action
     }
   }, [task]);
   useEffect(() => {

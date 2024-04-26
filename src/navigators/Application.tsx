@@ -3,11 +3,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { useTheme } from '@/theme';
 
 import { navigationRef } from '@/navigators/utils';
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import BottomTabNavigator from '@/navigators/TabNavigator';
+import { AppAlert } from '@/components/organism';
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
@@ -29,6 +30,7 @@ function ApplicationNavigator() {
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}>
       {!onBoarding ? <OnboardingStackNavigator /> : <BottomTabNavigator />}
+      <AppAlert />
     </NavigationContainer>
   );
 }

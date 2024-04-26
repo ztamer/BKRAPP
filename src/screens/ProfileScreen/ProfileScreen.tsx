@@ -1,18 +1,20 @@
-import React from 'react';
-import { View } from 'react-native';
+import React, { useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
-import { LogoutIcon } from '@/components/atoms/Icons';
+import { CloseIcon, LogoutIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { CommonActions } from '@react-navigation/native';
-import { BaseButton } from '@/components/atoms';
+import { BaseButton, BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import Modal from 'react-native-modal';
+import { CommonActions } from '@react-navigation/native';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 
 type ProfileSettingsItem = {
   id: number;
@@ -24,13 +26,13 @@ type ProfileSettingsItem = {
 const ProfileScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout, gutters, fonts, borders } = useTheme();
+  const { layout, gutters, fonts, borders, backgrounds } = useTheme();
   const { t } = useTranslation(['login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
   const { openLink } = useLoginScreenLogic();
-
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const handleLoginPress = () => {
     void openLink();
   };
@@ -59,6 +61,15 @@ const ProfileScreen = ({
     },
   ];
   const dispatch = useDispatch();
+  const handleLogout = () => {
+    dispatch(AuthModule.actions.authLogoutRequestAction());
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'Home' }],
+      }),
+    );
+  };
   const handleNavigateToItem = (id: number) => {
     switch (id) {
       case 1:
@@ -126,17 +137,65 @@ const ProfileScreen = ({
             label={'logout'}
             color={'red500'}
             onPress={() => {
-              dispatch(AuthModule.actions.authLogoutRequestAction());
-              navigation.dispatch(
-                CommonActions.reset({
-                  index: 0,
-                  routes: [{ name: 'Home' }],
-                }),
-              );
+              setIsModalVisible(true);
             }}
           />
         </View>
       )}
+      <Modal
+        isVisible={isModalVisible}
+        onSwipeComplete={() => setIsModalVisible(false)}
+        swipeDirection={'left'}>
+        <View
+          style={[
+            layout.selfCenter,
+            backgrounds.light,
+            borders.rounded_20,
+            { width: moderateScale(335), height: moderateScale(218) },
+          ]}>
+          <View
+            style={[
+              gutters.marginVertical_20,
+              gutters.marginHorizontal_12,
+              layout.row,
+              layout.justifyCenter,
+              gutters.columnGap_14,
+            ]}>
+            <BaseText
+              variant={TextVariant.H3}
+              weight={TextWeight.Bold}
+              textAlign={'center'}>
+              Are you sure you want to log out?
+            </BaseText>
+            <TouchableOpacity
+              style={[
+                layout.selfCenter,
+                gutters.paddingHorizontal_14,
+                { width: moderateScale(15), height: moderateScale(10) },
+              ]}
+              onPress={() => setIsModalVisible(false)}>
+              <CloseIcon />
+            </TouchableOpacity>
+          </View>
+          <View style={[layout.colVCenter, gutters.rowGap_20]}>
+            <BaseButton
+              onPress={() => handleLogout()}
+              label={'Log out'}
+              style={[borders.rounded_20, backgrounds.red500, borders.red500]}
+              width={moderateScale(295)}
+              height={moderateScale(42)}
+            />
+            <BaseButton
+              onPress={() => setIsModalVisible(false)}
+              label={'cancel'}
+              light
+              style={[borders.rounded_20]}
+              width={moderateScale(295)}
+              height={moderateScale(42)}
+            />
+          </View>
+        </View>
+      </Modal>
     </BusinessProcessWrapper>
   );
 };

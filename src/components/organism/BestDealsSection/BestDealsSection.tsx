@@ -33,7 +33,7 @@ const BestDealsSection = ({
   showPagination = false,
   exploreMoreBtn = true,
 }: CheckNowProps) => {
-  const { common, fonts, gutters, layout, borders } = useTheme();
+  const { common, fonts, gutters, layout, borders, backgrounds } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const [dealsList, setDealsList] = useState<EducationalOffer[]>(
     data ?? BEST_DEALS,
@@ -59,7 +59,7 @@ const BestDealsSection = ({
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
             style={[
-              common.backgroundWhite,
+              backgrounds.light,
               gutters.padding_16,
               layout.absolute,
               gutters.rowGap_14,

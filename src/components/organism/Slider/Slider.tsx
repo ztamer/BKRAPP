@@ -50,7 +50,7 @@ const Slider = ({
   displayInterval = false,
   displayTracker = true,
 }: SliderProps) => {
-  const { layout, fonts, gutters, common, borders } = useTheme();
+  const { layout, fonts, gutters, common, borders, backgrounds } = useTheme();
   const translationX = useSharedValue(
     interpolate(
       initialValue,
@@ -202,7 +202,7 @@ const Slider = ({
           style={[
             layout.absolute,
             styles.SliderContainer,
-            common.backgroundBlue,
+            backgrounds.primary,
             trackStyle,
           ]}
         />
@@ -212,12 +212,12 @@ const Slider = ({
           <Animated.View
             style={[
               styles.Marker,
-              common.backgroundWhite,
+              backgrounds.light,
               layout.center,
               common.shadowPrimary,
               animatedStyle,
             ]}>
-            <View style={[styles.markerCircle, common.backgroundBlue]} />
+            <View style={[styles.markerCircle, backgrounds.primary]} />
           </Animated.View>
         </PanGestureHandler>
       </View>

@@ -16,6 +16,7 @@ import { Linking, StyleSheet } from 'react-native';
 import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
+import { GlobalLoader } from '@/components/molecules';
 
 const queryClient = new QueryClient();
 
@@ -70,6 +71,7 @@ function App() {
                 <QueryClientProvider client={queryClient}>
                   <ApplicationNavigator />
                 </QueryClientProvider>
+                <GlobalLoader />
               </Provider>
             </BottomSheetModalProvider>
           </ThemeProvider>

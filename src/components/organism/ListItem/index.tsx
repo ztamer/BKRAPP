@@ -29,7 +29,7 @@ const ListItem = ({
   disableDetails,
   showDetails,
 }: ListItemProps) => {
-  const { layout, fonts, backgrounds, gutters, common } = useTheme();
+  const { layout, fonts, backgrounds, gutters, borders } = useTheme();
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
       inputRange: [0, 1],
@@ -40,7 +40,7 @@ const ListItem = ({
       <RectButton onPress={deleteItem} style={[{ width: SIDE_BUTTON_WIDTH }]}>
         <Animated.View
           style={[
-            common.roundBorder,
+            borders.rounded_8,
             layout.center,
             backgrounds.gray100,
             gutters.marginLeft_10,
@@ -62,8 +62,8 @@ const ListItem = ({
           : { renderRightActions }))}>
       <View
         style={[
-          common.roundBorder,
-          common.backgroundWhite,
+          borders.rounded_8,
+          backgrounds.light,
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_10,

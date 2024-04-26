@@ -34,7 +34,7 @@ function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { fonts, gutters, layout, common } = useTheme();
+  const { fonts, gutters, layout, common, borders } = useTheme();
   const orgDetails = route.params?.orgDetails;
   const { t } = useTranslation(['loan']);
   const isUserAuthenticated = useSelector(
@@ -96,7 +96,7 @@ function MerchantDetailsScreen({
     <ImageVariant
       source={item as ImageSourcePropType}
       style={[
-        common.roundBorder,
+        borders.rounded_8,
         gutters.marginVertical_16,
         {
           width: moderateScale(95),
@@ -124,7 +124,7 @@ function MerchantDetailsScreen({
         <View style={layout.center}>
           <ImageVariant
             source={require('@/__mocks__/images/home/BIS.png')}
-            style={[styles.image, common.roundBorder, gutters.marginTop_32]}
+            style={[styles.image, borders.rounded_8, gutters.marginTop_32]}
           />
           <FlatList
             data={aboutMerchantImages}

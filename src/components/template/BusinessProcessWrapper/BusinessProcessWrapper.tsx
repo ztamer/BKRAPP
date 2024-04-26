@@ -23,13 +23,12 @@ function BusinessProcessWrapper({
   onSearchPress,
   onNotificationPress,
 }: BusinessProcessWrapperProps) {
-  const { layout, common, gutters } = useTheme();
+  const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
   const routeName =
     navigation.getState().routes[navigation.getState().index].name;
   return (
-    <SafeAreaView
-      style={[layout.flex_1, common.backgroundPrimary, common.borderNone]}>
+    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
       {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (
         <HomeHeader
           onNotificationPress={onNotificationPress}

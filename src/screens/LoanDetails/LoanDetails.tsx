@@ -18,7 +18,8 @@ const LoanDetails = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
-  const { layout, fonts, borders, colors, gutters, common } = useTheme();
+  const { layout, fonts, borders, colors, gutters, common, backgrounds } =
+    useTheme();
   const loanId = route.params?.itemId;
   const [loanDetails, setLoanDetails] = useState<Loan>();
   const [paidInstallments, setPaidInstallments] = useState<
@@ -76,8 +77,8 @@ const LoanDetails = ({
         </BaseText>
         <View
           style={[
-            common.roundBorder,
-            common.backgroundWhite,
+            borders.rounded_8,
+            backgrounds.light,
             { height: LIST_ITEM_HEIGHT },
             layout.justifyBetween,
             gutters.padding_10,
@@ -160,7 +161,7 @@ const LoanDetails = ({
               gutters.padding_5,
               gutters.paddingVertical_16,
               borders.rounded_20,
-              common.backgroundWhite,
+              backgrounds.light,
               { width: moderateScale(320) },
             ]}>
             <BaseText

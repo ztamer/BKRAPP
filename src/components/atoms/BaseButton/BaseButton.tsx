@@ -31,16 +31,16 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   light,
   disabled = false,
 }) => {
-  const { common, layout } = useTheme();
+  const { common, layout, backgrounds, borders } = useTheme();
 
   return (
     <TouchableOpacity
       style={[
-        common.border10,
+        borders.rounded_10,
         common.borderOne,
-        light
-          ? common.backgroundWhite
-          : [common.backgroundBlue, common.borderNone],
+        borders.w_1,
+        borders.primary,
+        light ? backgrounds.light : backgrounds.primary,
         disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
@@ -53,7 +53,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
       <BaseText
         variant={TextVariant.H3}
         textAlign={'center'}
-        color={light ? 'dark' : 'light'}
+        color={light ? 'primary' : 'light'}
         style={labelStyle}>
         {label}
       </BaseText>

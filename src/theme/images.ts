@@ -2,6 +2,7 @@ import { IllustrationName } from '@/enums/Illustration';
 
 const images = () => {
   return {
+    loader: require('./assets/images/Loader/Loader.gif'),
     logo: require('./assets/images/logo.png'),
     flag: require('./assets/images/flag.png'),
     completeLogo: require('./assets/images/completeLogo.png'),

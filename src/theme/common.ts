@@ -5,9 +5,6 @@ import { Dim, moderateScale } from '@/helpers/dim';
 const common = () => {
   return {
     ...StyleSheet.create({
-      roundBorder: {
-        borderRadius: moderateScale(8),
-      },
       bgGray: {
         backgroundColor: '#2D36480D',
       },
@@ -37,12 +34,6 @@ const common = () => {
       },
       backgroundWhite: {
         backgroundColor: 'white',
-      },
-      backgroundPrimary: {
-        backgroundColor: '#F8F8F8',
-      },
-      backgroundBlue: {
-        backgroundColor: '#00468C',
       },
       backgroundDisabledBlue: {
         backgroundColor: rgba('#00468C', 0.5),

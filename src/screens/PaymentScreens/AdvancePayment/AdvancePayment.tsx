@@ -16,8 +16,16 @@ const AdvancePayment = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.ADVANCE_PAYMENT>) => {
-  const { layout, borders, gutters, common, images, fonts, colors } =
-    useTheme();
+  const {
+    layout,
+    borders,
+    gutters,
+    common,
+    images,
+    fonts,
+    backgrounds,
+    colors,
+  } = useTheme();
   const loanId = route.params?.paymentDetails;
   const handlePayBtn = () => {
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
@@ -59,7 +67,7 @@ const AdvancePayment = ({
               layout.justifyBetween,
               gutters.rowGap_10,
               gutters.marginBottom_18,
-              common.backgroundWhite,
+              backgrounds.light,
               borders.rounded_20,
               gutters.padding_12,
             ]}>

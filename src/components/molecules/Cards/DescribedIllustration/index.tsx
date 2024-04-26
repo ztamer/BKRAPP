@@ -14,7 +14,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   descriptiveText = '',
   navigateToDetails,
 }) => {
-  const { gutters, fonts, layout, borders, common } = useTheme();
+  const { gutters, fonts, layout, borders, backgrounds } = useTheme();
   return (
     <TouchableOpacity
       onPress={navigateToDetails}
@@ -23,7 +23,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         gutters.padding_5,
         layout.row,
         borders.rounded_16,
-        common.backgroundWhite,
+        backgrounds.light,
         layout.itemsCenter,
         { width: moderateScale(130), height: moderateScale(70) },
       ]}>

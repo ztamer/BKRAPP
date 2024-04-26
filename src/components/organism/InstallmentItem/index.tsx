@@ -13,7 +13,7 @@ type InstallmentItemProps = {
 };
 
 const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
-  const { layout, borders, gutters, common, images } = useTheme();
+  const { layout, borders, gutters, images, backgrounds } = useTheme();
   const getInstallmentLabel = (status: string): string => {
     switch (status) {
       case 'UNPAID':
@@ -36,7 +36,7 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
     <View style={[layout.relative, gutters.marginTop_12, layout.colVCenter]}>
       <View
         style={[
-          common.backgroundWhite,
+          backgrounds.light,
           borders.rounded_20,
           layout.row,
           layout.justifyBetween,

@@ -89,7 +89,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
     visibleItemCount = 2,
   } = props;
   const oldOption = React.useRef<T>(undefined);
-  const { layout, common, gutters } = useTheme();
+  const { layout, common, gutters, borders, backgrounds } = useTheme();
   const [firstRender, setFirstRender] = React.useState<boolean>(true);
   const [selectedValue, setSelectedValue] = React.useState<any>('');
   const [height, setHeight] = React.useState<number>(maxHeight ?? 150);
@@ -177,13 +177,13 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
           style={[
             gutters.paddingHorizontal_18,
             gutters.paddingVertical_10,
-            common.roundBorder,
-            common.borderOne,
+            borders.rounded_8,
+            borders.w_1,
             layout.z10,
             layout.row,
             layout.justifyBetween,
             common.borderSecondaryReset,
-            common.backgroundWhite,
+            backgrounds.light,
             {
               width: maxWidth ?? Dim.getHorizontalDimension(220),
             },
@@ -246,14 +246,14 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
           testID={TestIDs.DROPDOWN_INPUT_PLACEHOLDER}
           style={[
             gutters.paddingHorizontal_5,
-            common.roundBorder,
-            common.borderOne,
+            borders.rounded_8,
+            borders.w_1,
             layout.row,
             layout.z10,
             layout.justifyBetween,
             layout.itemsCenter,
             common.borderSecondaryReset,
-            common.backgroundWhite,
+            backgrounds.light,
             {
               height: DEFAULT_DROPDOWN_CONTAINER,
               width: maxWidth ?? Dim.getHorizontalDimension(220),
@@ -308,10 +308,10 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
         <TouchableOpacity onPress={hideDropDown} style={layout.flex_1}>
           <View
             style={[
-              common.roundBorder,
+              borders.rounded_8,
               common.borderSecondaryReset,
-              common.borderOne,
-              common.backgroundWhite,
+              borders.w_1,
+              backgrounds.light,
               layout.absolute,
               gutters.padding_5,
               {
@@ -355,7 +355,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
                           gutters.paddingHorizontal_10,
                           gutters.paddingVertical_10,
                           common.backgroundTertiaryReset10,
-                          common.roundBorder,
+                          borders.rounded_8,
                           { height: itemHeight },
                           dropdownSelectedItemStyles,
                         ]}

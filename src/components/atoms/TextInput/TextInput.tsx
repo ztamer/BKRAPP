@@ -57,7 +57,7 @@ type TextProps = TextInputProps & {
 const TEXT_MULTILINE_HEIGHT = Dim.getDimension(110);
 const TextInput = React.forwardRef<GestureTextInput, TextProps>(
   (props: TextProps, ref) => {
-    const { fonts, common, layout, gutters } = useTheme();
+    const { fonts, common, layout, gutters, backgrounds } = useTheme();
     const [isFocused, setIsFocused] = useState<boolean>(false);
     const handleFocus = useCallback(() => {
       if (props.isBottomSheet) {
@@ -111,10 +111,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             gutters.paddingHorizontal_12,
             isFocused && common.borderSecondary,
             props.isError && common.borderError,
-            props.editable === false && [
-              common.backgroundWhite,
-              common.borderNone,
-            ],
+            props.editable === false && [backgrounds.light, common.borderNone],
           ]}>
           {props.leftAccessory && props.leftAccessory(20)}
           <CustomTextInput

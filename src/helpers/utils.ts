@@ -11,6 +11,13 @@ export const clamp = (val: number, min = 0, max = 1) =>
   Math.max(min, Math.min(max, val));
 export const restartApp = () => RNRestart.restart();
 
+export const getNestedObject = (nestedObj, pathArr) => {
+  return pathArr.reduce(
+    (obj, key) => (obj && obj[key] !== 'undefined' ? obj[key] : undefined),
+    nestedObj,
+  );
+};
+
 export const capitalizeFirstLetter = (val: string): string => {
   return val.charAt(0).toUpperCase() + val.slice(1);
 };
