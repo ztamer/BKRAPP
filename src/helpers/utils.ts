@@ -11,9 +11,10 @@ export const clamp = (val: number, min = 0, max = 1) =>
   Math.max(min, Math.min(max, val));
 export const restartApp = () => RNRestart.restart();
 
-export const getNestedObject = (nestedObj, pathArr) => {
+export const getNestedObject = <T>(nestedObj: T, pathArr: string[]): any => {
   return pathArr.reduce(
-    (obj, key) => (obj && obj[key] !== 'undefined' ? obj[key] : undefined),
+    (obj: any, key: string) =>
+      obj && obj[key] !== 'undefined' ? obj[key] : undefined,
     nestedObj,
   );
 };

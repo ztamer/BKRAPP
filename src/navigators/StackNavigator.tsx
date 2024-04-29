@@ -36,6 +36,7 @@ import {
   WelcomeScreen,
   FAQsScreen,
   LoanRequestDetails,
+  UploadedDocuments,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -215,6 +216,10 @@ function ProfileStackNavigator() {
       <Stack.Screen
         name={Pages.TERMS_CONDITIONS_SCREEN}
         component={TermsAndConditionsScreen}
+      />
+      <Stack.Screen
+        name={Pages.UPLOADED_DOCUMENTS}
+        component={UploadedDocuments}
       />
       <Stack.Screen
         name={Pages.MANAGE_SAVED_CARDS}

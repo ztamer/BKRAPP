@@ -2,6 +2,12 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  FETCH_DOCUMENT,
+  FETCH_DOCUMENT_ERROR,
+  FETCH_DOCUMENT_SUCCESS,
+  GET_DOCUMENT_BY_ID,
+  GET_DOCUMENT_BY_ID_ERROR,
+  GET_DOCUMENT_BY_ID_SUCCESS,
   GET_FAQS,
   GET_FAQS_ERROR,
   GET_FAQS_SUCCESS,
@@ -96,9 +102,29 @@ export const UserIdentityReducer = produce(
         break;
       case UPLOAD_DOCUMENT_SUCCESS:
         draft.loading = false;
-        draft.documentsList.push(action.payload);
         break;
       case UPLOAD_DOCUMENT_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case FETCH_DOCUMENT:
+        draft.loading = true;
+        break;
+      case FETCH_DOCUMENT_SUCCESS:
+        draft.loading = false;
+        draft.documentsList = action.payload;
+        break;
+      case FETCH_DOCUMENT_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_DOCUMENT_BY_ID:
+        draft.loading = true;
+        break;
+      case GET_DOCUMENT_BY_ID_SUCCESS:
+        draft.loading = false;
+        break;
+      case GET_DOCUMENT_BY_ID_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

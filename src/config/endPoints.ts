@@ -185,9 +185,17 @@ export const APIS: any = {
       },
     },
     DOCUMENT: {
-      UPLOAD: {
+      UPLOAD_DOCUMENT: {
         url: `${API_BASIC_URL.PUBLIC_API}upload`,
         method: 'POST',
+      },
+      FETCH_DOCUMENT_LIST: {
+        url: `${API_BASIC_URL.SECURED_API}user/get/files/by-customer`,
+        method: 'GET',
+      },
+      GET_DOCUMENT_CONTENT: {
+        url: `${API_BASIC_URL.SECURED_API}user/get/file/by-id`,
+        method: 'GET',
       },
     },
     CONTACT: {

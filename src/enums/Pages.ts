@@ -15,6 +15,7 @@ export enum Pages {
   PROFILE_SCREEN = 'ProfileScreen',
   FAQ_SCREEN = 'FAQsScreen',
   HOW_IT_WORKS = 'HowItWorks',
+  UPLOADED_DOCUMENTS = 'UploadedDocuments',
   USER_PROFILE_DETAILS_SCREEN = 'UserProfileDetails',
   BRANCH_LOCATOR_SCREEN = 'BranchLocatorScreen',
   MANAGE_SAVED_CARDS = 'ManageSavedCards',

@@ -85,7 +85,6 @@ const EditEmailMobile = ({
                 keyboardType={'phone-pad'}
                 placeholder={'000 000 0000'}
                 onChangeText={(newMob: string) => {
-                  console.log('new Mobile verification ');
                   setMobileNumber(newMob);
                 }}
                 value={mobileNumber}

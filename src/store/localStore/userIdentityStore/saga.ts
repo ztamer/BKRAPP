@@ -5,6 +5,8 @@ import {
   LoggerService,
 } from '@platform/rise-frontend-core';
 import {
+  errorFetchDocumentsAction,
+  errorGetDocumentByIdAction,
   errorGetFAQsAction,
   errorGetSavedCardsAction,
   errorGetTermsAndConditionsAction,
@@ -12,6 +14,8 @@ import {
   errorUpdatePasswordAction,
   errorUpdateProfileAction,
   errorUploadDocumentAction,
+  successFetchDocumentsAction,
+  successGetDocumentByIdAction,
   successGetFAQsAction,
   successGetSavedCardsAction,
   successGetTermsAndConditionsAction,
@@ -21,6 +25,8 @@ import {
   successUploadDocumentAction,
 } from '@/store/localStore/userIdentityStore/action';
 import {
+  FETCH_DOCUMENT,
+  GET_DOCUMENT_BY_ID,
   GET_FAQS,
   GET_SAVED_CARDS,
   GET_TERMS_CONDITIONS,
@@ -76,6 +82,38 @@ function* uploadDocument(data: AnyAction): Generator<any, any, any> {
     yield put(successUploadDocumentAction(termsList));
   } catch (e) {
     yield put(errorUploadDocumentAction(e));
+    LoggerService.error(e);
+  }
+}
+function* fetchDocuments(data: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const identityServices = new UserIdentityServices(
+      globalApplicationContext as IApplicationContext,
+    );
+
+    const termsList: any = yield identityServices.documentsListPerUser(
+      data.payload,
+    );
+    yield put(successFetchDocumentsAction(termsList));
+  } catch (e) {
+    yield put(errorFetchDocumentsAction(e));
+    LoggerService.error(e);
+  }
+}
+function* fetchDocumentContent(data: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const identityServices = new UserIdentityServices(
+      globalApplicationContext as IApplicationContext,
+    );
+
+    const termsList: any = yield identityServices.getDocumentContent(
+      data.payload,
+    );
+    yield put(successGetDocumentByIdAction(termsList));
+  } catch (e) {
+    yield put(errorGetDocumentByIdAction(e));
     LoggerService.error(e);
   }
 }
@@ -145,4 +183,6 @@ export function* UserIdentitySagas() {
   yield takeEvery(GET_TERMS_CONDITIONS, fetchTermsAndConditions);
   yield takeEvery(UPLOAD_DOCUMENT, uploadDocument);
   yield takeEvery(UPDATE_PROFILE, updateProfile);
+  yield takeEvery(FETCH_DOCUMENT, fetchDocuments);
+  yield takeEvery(GET_DOCUMENT_BY_ID, fetchDocumentContent);
 }

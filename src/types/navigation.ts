@@ -38,6 +38,7 @@ export type UserProfileStackParamList = {
   [Pages.PAYMENT_METHODS]: undefined;
   [Pages.TERMS_CONDITIONS_SCREEN]: undefined;
   [Pages.MANAGE_SAVED_CARDS]: undefined;
+  [Pages.UPLOADED_DOCUMENTS]: undefined;
   [Pages.EDIT_PASSWORD]: undefined;
   [Pages.FAQ_SCREEN]: undefined;
   [Pages.EDIT_MOBILE_OR_EMAIL]: {

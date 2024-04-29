@@ -1,4 +1,10 @@
 import {
+  FETCH_DOCUMENT,
+  FETCH_DOCUMENT_ERROR,
+  FETCH_DOCUMENT_SUCCESS,
+  GET_DOCUMENT_BY_ID,
+  GET_DOCUMENT_BY_ID_ERROR,
+  GET_DOCUMENT_BY_ID_SUCCESS,
   GET_FAQS,
   GET_FAQS_ERROR,
   GET_FAQS_SUCCESS,
@@ -97,6 +103,32 @@ export const errorUploadDocumentAction = (error: any) => ({
 });
 export const uploadDocumentAction = (req?: any) => ({
   type: UPLOAD_DOCUMENT,
+  payload: req,
+});
+export const successFetchDocumentsAction = (response: any) => ({
+  type: FETCH_DOCUMENT_SUCCESS,
+  payload: response,
+});
+
+export const errorFetchDocumentsAction = (error: any) => ({
+  type: FETCH_DOCUMENT_ERROR,
+  payload: error,
+});
+export const fetchDocumentsAction = (req?: any) => ({
+  type: FETCH_DOCUMENT,
+  payload: req,
+});
+export const successGetDocumentByIdAction = (response: any) => ({
+  type: GET_DOCUMENT_BY_ID_SUCCESS,
+  payload: response,
+});
+
+export const errorGetDocumentByIdAction = (error: any) => ({
+  type: GET_DOCUMENT_BY_ID_ERROR,
+  payload: error,
+});
+export const getDocumentByIdAction = (req: any) => ({
+  type: GET_DOCUMENT_BY_ID,
   payload: req,
 });
 export const getTermsAndConditionsAction = (req?: any) => ({

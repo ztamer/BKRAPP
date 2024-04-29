@@ -32,3 +32,4 @@ export { default as VerifyMobileNumberOrEmail } from '@/screens/ProfileScreen/Ve
 export { default as EditPassword } from '@/screens/ProfileScreen/EditPassword';
 export { default as PaymentScreen } from '@/screens/PaymentScreens/PaymentConfirmation/PaymentConfirmation';
 export { default as NotificationScreen } from '@/screens/NotificationScreen/NotificationScreen';
+export { default as UploadedDocuments } from '@/screens/UploadedDocuments/UploadedDocuments';

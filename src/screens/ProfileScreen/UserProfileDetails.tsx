@@ -207,7 +207,7 @@ const UserProfileDetails = ({
             <BaseText variant={TextVariant.M}>Uploaded documents</BaseText>
             <TouchableOpacity
               onPress={() => {
-                console.log('update');
+                navigation.navigate(Pages.UPLOADED_DOCUMENTS);
               }}
               style={[layout.row, layout.center]}>
               <ArrowLineIcon />

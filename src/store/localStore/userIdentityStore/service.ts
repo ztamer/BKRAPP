@@ -83,13 +83,75 @@ export class UserIdentityServices {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
-          this.applicationContext.getApiConfig().PUBLIC.DOCUMENT.UPLOAD,
+          this.applicationContext.getApiConfig().PUBLIC.DOCUMENT
+            .UPLOAD_DOCUMENT,
           {
             ...value,
           },
           {
             headers: {
               Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
+        )
+        .then((data: Document) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * GET FETCH documents
+   * @returns {Promise}
+   */
+
+  documentsListPerUser(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.DOCUMENT
+            .FETCH_DOCUMENT_LIST,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            showLoader: true,
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+  /**
+   * GET documentContent
+   * @returns {Promise}
+   */
+
+  getDocumentContent(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.DOCUMENT
+            .GET_DOCUMENT_CONTENT,
+          {
+            ...value,
+          },
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            queryParams: {
+              uuid: value,
             },
             showLoader: true,
           },

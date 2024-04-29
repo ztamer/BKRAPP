@@ -99,51 +99,55 @@ const AppAlert = () => {
   }, [showAlertStatus]);
 
   return (
-    <Modal isVisible={showAlertStatus} onBackdropPress={() => onCancel()}>
-      <View
-        style={[
-          borders.rounded_8,
-          layout.selfCenter,
-          gutters.padding_20,
-          gutters.paddingVertical_16,
-          backgrounds.light,
-          gutters.rowGap_12,
-          { width: moderateScale(300), height: moderateScale(170) },
-        ]}>
-        <View
-          style={[
-            layout.row,
-            gutters.marginHorizontal_20,
-            layout.justifyBetween,
-          ]}>
-          <BaseText
-            variant={TextVariant.L}
-            textAlign={'center'}
-            weight={TextWeight.Bold}>
-            {type.title}
-          </BaseText>
-          <Pressable onPress={() => onCancel()}>
-            <CloseIcon width={12} height={12} />
-          </Pressable>
-        </View>
-        {showAlertStatus && (
-          <>
-            {type.title === ErrorMsgTypes.Error && (
-              <ErrorIcon style={layout.selfCenter} />
+    <View>
+      {showAlertStatus && (
+        <Modal isVisible={showAlertStatus} onBackdropPress={() => onCancel()}>
+          <View
+            style={[
+              borders.rounded_8,
+              layout.selfCenter,
+              gutters.padding_20,
+              gutters.paddingVertical_16,
+              backgrounds.light,
+              gutters.rowGap_12,
+              { width: moderateScale(300), height: moderateScale(170) },
+            ]}>
+            <View
+              style={[
+                layout.row,
+                gutters.marginHorizontal_20,
+                layout.justifyBetween,
+              ]}>
+              <BaseText
+                variant={TextVariant.L}
+                textAlign={'center'}
+                weight={TextWeight.Bold}>
+                {type.title}
+              </BaseText>
+              <Pressable onPress={() => onCancel()}>
+                <CloseIcon width={12} height={12} />
+              </Pressable>
+            </View>
+            {showAlertStatus && (
+              <>
+                {type.title === ErrorMsgTypes.Error && (
+                  <ErrorIcon style={layout.selfCenter} />
+                )}
+                {type.title === ErrorMsgTypes.Info && (
+                  <InfoIcon style={layout.selfCenter} />
+                )}
+                {type.title === ErrorMsgTypes.Success && (
+                  <SuccessIcon style={layout.selfCenter} />
+                )}
+                <BaseText variant={TextVariant.M} textAlign={'center'}>
+                  {getAlertMsg()}
+                </BaseText>
+              </>
             )}
-            {type.title === ErrorMsgTypes.Info && (
-              <InfoIcon style={layout.selfCenter} />
-            )}
-            {type.title === ErrorMsgTypes.Success && (
-              <SuccessIcon style={layout.selfCenter} />
-            )}
-            <BaseText variant={TextVariant.M} textAlign={'center'}>
-              {getAlertMsg()}
-            </BaseText>
-          </>
-        )}
-      </View>
-    </Modal>
+          </View>
+        </Modal>
+      )}
+    </View>
   );
 };
 export default AppAlert;
