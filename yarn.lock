@@ -2181,24 +2181,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@pkgjs/parseargs/-/parseargs-0.11.0.tgz#a77ea742fab25775145434eb1d2328cf5013ac33"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
 
-"@platform/rise-frontend-core@4.2.1-alpha.1":
-  version "4.2.1-alpha.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.1-alpha.1.tgz#e3ad5b6e53211410b9e755e377abee6b2ad6ce31"
-  integrity sha512-tEuaqCUCiFwNsoXgqVsocrGt/Y1usb7wC26k47xNYaIRWiNSBgPEh9F2APGtmAIPS7iC8b7GKTfZue4rDMZ6OQ==
-  dependencies:
-    axios "^0.21.1"
-    dayjs "^1.10.4"
-    json-loader "0.5.7"
-    loglevel "^1.7.1"
-    ramda "^0.27.1"
-    typedoc "^0.22.9"
-    uuid "^9.0.0"
-    yup "^0.32.8"
-
-"@platform/rise-frontend-core@^4.2.0":
-  version "4.2.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.0.tgz#c6ceae7fa1f259193af1443d301a96089cbcc77f"
-  integrity sha512-/FoS90yEGX3HQcpIV8XKxpv1pL64AL83DWxCjZxsM0/+WIVl2gksl7eMB/p4gXxup6WYcrWOO08TTGwGIs8eAw==
+"@platform/rise-frontend-core@4.2.1", "@platform/rise-frontend-core@^4.2.0":
+  version "4.2.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@platform/rise-frontend-core/-/rise-frontend-core-4.2.1.tgz#63d9757a8996d1e1c90991043de087b14e3312ca"
+  integrity sha512-XxCP74uaKUgvwRuqjjPeek8WGoc/V8zZSQuUZOycCg4/4+8s8bVyAgA2E33ShuhnQFxBafHl0jrY0YwGgEg+Hg==
   dependencies:
     axios "^0.21.1"
     dayjs "^1.10.4"
