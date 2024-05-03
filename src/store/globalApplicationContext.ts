@@ -21,6 +21,7 @@ import _ from 'lodash';
 import activeModules from '@/store/modules';
 import { showAlertAction } from './localStore/alertStore/action';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
+import * as env from '../../env.json';
 
 class GlobalApplicationContext
   extends ApplicationContext
@@ -99,7 +100,7 @@ class GlobalApplicationContext
   }
 
   getAppVersion() {
-    return 'oSfSrzuiq9pK';
+    return 'VNYnMlvjxJNY';
   }
 
   getCurrentLanguage(): string {
@@ -170,6 +171,10 @@ class GlobalApplicationContext
     const regex = new RegExp(`[?&]${newName}=([^&#]*)`);
     const results = regex.exec(urlToCheck as string);
     return results === null ? '' : decodeURIComponent(results[1]);
+  }
+
+  getUserAgent(): string {
+    return env.MODE === 'QA' ? 'https' : super.getUserAgent();
   }
 }
 
