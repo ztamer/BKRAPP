@@ -5,14 +5,12 @@ export const SESSION = {
   UPDATE: { url: '', method: 'POST', useStorage: false },
 };
 
-const { IMG_URL, GATEWAY_URL, USE_MOCK, API_URL } = env;
+const { GATEWAY_URL, USE_MOCK } = env;
 
 export const API_BASIC_URL = {
   SECURED_API: `${GATEWAY_URL}/secure/`,
   PUBLIC_API: `${GATEWAY_URL}/public/`,
   UNSECURED_API: `${GATEWAY_URL}/`,
-  IMG_URL,
-  API_URL,
 };
 
 export const APIS: any = {
@@ -127,9 +125,9 @@ export const APIS: any = {
     },
     MERCHANTS: {
       GET_UNIVERSITIES: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchantBranch/search`,
-        method: 'POST',
-        useMock: true,
+        url: `${API_BASIC_URL.PUBLIC_API}merchant`,
+        method: 'GET',
+        useMock: false,
         mock: Mock.MerchantMock.MERCHANT_LIST,
       },
       GET_CATEGORIES: {

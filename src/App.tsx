@@ -17,6 +17,7 @@ import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
 import { GlobalLoader } from '@/components/molecules';
+import { OtpModal } from './components/organism';
 
 const queryClient = new QueryClient();
 
@@ -72,6 +73,7 @@ function App() {
                   <ApplicationNavigator />
                 </QueryClientProvider>
                 <GlobalLoader />
+                <OtpModal />
               </Provider>
             </BottomSheetModalProvider>
           </ThemeProvider>

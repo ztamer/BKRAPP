@@ -2,6 +2,7 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS,
   GET_ACTIVE_LOAN_REQUEST,
   GET_ACTIVE_LOAN_REQUEST_ERROR,
   GET_ACTIVE_LOAN_REQUEST_SUCCESS,
@@ -40,6 +41,9 @@ export const loanReducer = produce(
       case GET_ACTIVE_LOAN_REQUEST_SUCCESS:
         draft.loading = false;
         draft.activeLoanRequest = action.payload;
+        break;
+      case CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS:
+        draft.activeLoanRequest = null;
         break;
       case INITIATE_LOAN_PAYMENT:
         draft.loading = true;

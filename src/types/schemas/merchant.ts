@@ -1,8 +1,7 @@
 export interface TuitionFeesDto {
-  id: number | null;
-  minAmount: number | null;
-  maxAmount: number | null;
-  merchantBranchAcademicYears: MerchantBranchAcademicYearDto[];
+  id: number;
+  minAmount: number;
+  maxAmount: number;
 }
 export enum AccountStatus {
   ACTIVE,
@@ -55,19 +54,15 @@ export interface MerchantDto {
   id: number;
   nameAr: string;
   nameEn: string;
-  logo: string;
-  status: AccountStatus | null;
-  agreementType: boolean | null;
+  status: string;
+  agreementType: boolean;
   merchantCategory: string;
-  merchantTypeEn: MerchantType | null;
-  commercialRegister: string;
-  merchantTypeAr: string;
-  merchantBranches: MerchantBranchDto[];
+  merchantType: string;
 }
 
 export interface MerchantBranchAcademicYearDto {
+  merchantBranchId?: number;
   id: number;
-  merchantBranch: MerchantBranchDto;
   academicYear: AcademicYearDto;
   tuitionFees: TuitionFeesDto;
 }
@@ -80,26 +75,25 @@ export interface MerchantBranchCurriculumDto {
 
 export interface MerchantBranchDto {
   id: number;
+  name: string;
+  phoneNumber: string;
+  email: string;
+  audience: string;
   governorate: string;
   area: string;
-  address: string;
-  branchType: MerchantType;
+  branchType: string;
   contactNumber: string;
-  email: string;
+  contactNumber2: string;
+  contactNumber3: string;
+  branchNameEn: string;
+  branchNameAr: string;
   website: string;
-  merchantBranchType: MerchantBranchType;
-  studentsNumber: number | null;
-  gender: Gender | null;
-  admissionStartingDate: Date | null;
+  merchantBranchType: string;
   descriptionEn: string;
   descriptionAr: string;
-  cifNumber: string;
-  cbsId: string;
   merchant: MerchantDto;
-  merchantBranchCurriculums: MerchantBranchCurriculumDto[];
   merchantBranchAcademicYears: MerchantBranchAcademicYearDto[];
-  referencePersons: ReferencePersonDto[];
-  bankDetails: BankDetailsDto[];
+  username: string;
 }
 
 export interface CurriculumDto {
@@ -127,13 +121,11 @@ export interface BankDetailsDto {
 }
 
 export interface AcademicYearDto {
-  id: number | null;
+  id: number;
   nameEn: string;
   nameAr: string;
   descriptionEn: string;
   descriptionAr: string;
-  academicLevel: AcademicLevelDto | null;
-  merchantBranchAcademicYears: MerchantBranchAcademicYearDto[];
 }
 
 export interface AcademicLevelDto {

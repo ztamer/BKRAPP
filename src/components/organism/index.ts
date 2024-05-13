@@ -8,3 +8,4 @@ export { default as InstallmentItem } from './InstallmentItem/index';
 export { default as GreetingSection } from './GreetingSection/GreetingSection';
 export { default as IllustratedCardItem } from './IllustratedCardItem/IllustratedCardItem';
 export { default as AppAlert } from './AppAlert/AppAlert';
+export { default as OtpModal } from './OtpChallenge/OtpModal';

@@ -11,6 +11,7 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { AlertModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
+import { Platform } from 'react-native';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -66,18 +67,15 @@ const LoanSimulationScreen = ({
     dispatch(
       BusinessProcessModule.actions.startProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-        request: {
-          additionalData: {},
-        },
       }),
     );
   };
   const loanRequestMapper = () => {
     return {
-      ...levelDetails,
-      requested_amount: levelDetails.tuitionFees.maxAmount,
-      form_school_name: levelDetails.academicYear.nameAr, // TODO update when API is fixed
-      form_school_year: levelDetails.academicYear.nameEn,
+      os_version: Platform.Version,
+      os_type: Platform.OS,
+      academic_year_id: levelDetails.academicYear?.id,
+      merchant_branch_id: levelDetails.merchantBranchId,
     };
   };
   const loanRequestAdditionalData = loanRequestMapper();

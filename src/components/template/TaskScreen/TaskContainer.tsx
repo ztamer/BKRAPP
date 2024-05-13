@@ -74,7 +74,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         dispatch(
           BusinessProcessModule.actions.continueProcessAction({
             processKey: name,
-            request: { additionalData: data },
+            request: { additionalData: { ...data } },
             queryParams: { processKey: name, taskId: task && task?.taskId },
             id: task && task?.taskId,
           }),
@@ -87,8 +87,15 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           request: {
             additionalData:
               name === 'process'
-                ? { ...data, ...additionalData, initiator: data.nid }
-                : { ...data, ...additionalData },
+                ? {
+                    ...data,
+                    ...additionalData,
+                    initiator: data.nid,
+                  }
+                : {
+                    ...data,
+                    ...additionalData,
+                  },
           },
           // id: task.processInstanceId,
         }),
@@ -99,7 +106,10 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         BusinessProcessModule.actions.startProcessAction({
           processKey: name,
           request: {
-            additionalData: { ...data, ...additionalData },
+            additionalData: {
+              ...data,
+              ...additionalData,
+            },
           },
         }),
       );
@@ -110,7 +120,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: name,
-          request: { additionalData: data, ...additionalData },
+          request: { additionalData: { ...data, ...additionalData } },
           queryParams: { processKey: name, taskId: task && task?.taskId },
           id: task && task?.taskId,
         }),

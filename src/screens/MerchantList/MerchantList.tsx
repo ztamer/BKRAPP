@@ -128,12 +128,12 @@ const MerchantList = ({
     universities?.forEach(university => {
       let firstLetter = '';
       if (i18next.language === Languages.AR && university.descriptionAr) {
-        firstLetter = university.descriptionAr.charAt(0);
+        firstLetter = university.descriptionAr?.charAt(0);
       } else if (
         i18next.language === Languages.EN &&
         university.descriptionEn
       ) {
-        firstLetter = university.descriptionEn.charAt(0).toUpperCase();
+        firstLetter = university.descriptionEn?.charAt(0).toUpperCase();
       } else {
         firstLetter = '#';
       }
@@ -151,7 +151,7 @@ const MerchantList = ({
           [
             ...new Set(
               universities?.map(university =>
-                university.descriptionAr.charAt(0).toUpperCase(),
+                university.descriptionAr?.charAt(0).toUpperCase(),
               ),
             ),
           ].sort((a, b) => a.localeCompare(b)),
@@ -161,7 +161,7 @@ const MerchantList = ({
           [
             ...new Set(
               universities?.map(university =>
-                university.descriptionEn.charAt(0).toUpperCase(),
+                university.descriptionEn?.charAt(0).toUpperCase(),
               ),
             ),
           ].sort((a, b) => a.localeCompare(b)),

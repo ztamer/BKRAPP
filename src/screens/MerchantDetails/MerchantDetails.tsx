@@ -14,7 +14,10 @@ import {
 } from 'react-native';
 import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
 import { toNumber } from 'lodash';
-import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import {
+  MerchantBranchAcademicYearDto,
+  MerchantBranchDto,
+} from '@/types/schemas/merchant';
 import { useTranslation } from 'react-i18next';
 import {
   AuthModule,
@@ -35,25 +38,36 @@ function MerchantDetailsScreen({
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
   const { fonts, gutters, layout, common, borders } = useTheme();
-  const orgDetails = route.params?.orgDetails;
+
+  const orgDetails: MerchantBranchDto = route.params?.orgDetails;
+
   const { t } = useTranslation(['loan']);
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
   const [selectedAcademicLevel, setSelectedAcademicLevel] =
     useState<MerchantBranchAcademicYearDto>();
+
   const [academicYearList, setAcademicYearList] = useState<
     MerchantBranchAcademicYearDto[] | null
   >(null);
+
   const [organizationList, setOrganizationList] = useState<
     { key: number; value: string }[] | null
   >();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
+
   const handleSelectLevel = (levelId: number) => {
     const selectedLevel = academicYearList?.find(
       (item: MerchantBranchAcademicYearDto) => item.id === levelId,
     );
-    setSelectedAcademicLevel(selectedLevel);
+    if (selectedLevel) {
+      setSelectedAcademicLevel({
+        ...selectedLevel,
+        merchantBranchId: orgDetails.id,
+      });
+    }
   };
 
   useEffect(() => {

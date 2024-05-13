@@ -1,4 +1,5 @@
 import {
+  CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS,
   GET_ACTIVE_LOAN_REQUEST,
   GET_ACTIVE_LOAN_REQUEST_ERROR,
   GET_ACTIVE_LOAN_REQUEST_SUCCESS,
@@ -26,6 +27,10 @@ export const successGetActiveLoanRequestAction = (req?: any) => ({
 export const errorGetActiveLoanRequestAction = (error: any) => ({
   type: GET_ACTIVE_LOAN_REQUEST_ERROR,
   payload: error,
+});
+
+export const clearGetActiveLoanRequestAction = () => ({
+  type: CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS,
 });
 
 export const initiatePaymentAction = (req?: any) => ({
