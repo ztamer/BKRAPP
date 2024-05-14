@@ -99,8 +99,9 @@ class GlobalApplicationContext
   }
 
   getAppVersion() {
-    return 'oSfSrzuiq9pK';
-    // return 'VNYnMlvjxJNY';
+    // QA
+    // return 'oSfSrzuiq9pK';
+    return 'VNYnMlvjxJNY';
   }
 
   getCurrentLanguage(): string {
