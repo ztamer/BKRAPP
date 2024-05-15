@@ -55,10 +55,6 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (completeForm) {
       setTaskForm(completeForm);
       setSubmission({ data: {} });
-      if (onProcessEnd) {
-        onProcessEnd();
-        dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
-      }
     }
   };
 
@@ -100,8 +96,17 @@ export const Task: FunctionComponent<TaskProps> = ({
     }
   };
   const prepareTask = () => {
+    const form = task.form || null;
     const status = task?.status;
+
     setError(task?.error);
+
+    if (!form?.formMetaData) {
+      // show success modal and goback if no errors
+      if (!task.businessCode && !task.message) {
+        dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
+      }
+    }
     switch (status) {
       case 'WAITING':
         task !== null && waitingTask(task);
@@ -122,16 +127,18 @@ export const Task: FunctionComponent<TaskProps> = ({
   };
 
   useEffect(() => {
-    if (task) {
-      prepareTask();
-      props.ocrUser && setSubmission({ data: props.ocrUser });
+    if (!task) {
+      return;
+    }
+    prepareTask();
+    props.ocrUser && setSubmission({ data: props.ocrUser });
 
-      if (task.form && typeof task.form === 'string') {
-        const taskObject = JSON.parse(task.form as string);
-        console.log('task form String ----> ', taskObject);
-      }
+    if (task.form && typeof task.form === 'string') {
+      const taskObject = JSON.parse(task.form as string);
+      console.log('task form String ----> ', taskObject);
     }
   }, [task, props.ocrUser]);
+
   return taskForm?.components?.length > 0 ? (
     <>
       <BaseText

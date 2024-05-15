@@ -35,7 +35,7 @@ const FormIo: FunctionComponent<Props> = ({
     globalApplicationContext.getFormioPluginProperties
   };
   window.formioData = ${JSON.stringify(taskForm)}
-  window.submission = ${JSON.stringify(submission)}
+  window.submission = ${JSON.stringify(submission ?? { data: {} })}
   window.languageParam = '${i18n.language}'
   window.enParam = ${JSON.stringify(formioEn)}
   window.arParam = ${JSON.stringify(formioAr)}

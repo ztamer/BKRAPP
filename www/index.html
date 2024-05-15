@@ -68,6 +68,7 @@
             ar: window.arParam,
           },
         }).then((form) => {
+          form.triggerRedraw();
           globalForm = form;
           form.submission = window.submission;
           form.nosubmit = true;
@@ -99,6 +100,7 @@
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
           });
           form.on('change', function (data) {
+            console.log("🚀 ~ data:", data);
             window.ReactNativeWebView &&
             window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));});
           // handleFile();

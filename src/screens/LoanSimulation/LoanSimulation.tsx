@@ -34,6 +34,10 @@ const LoanSimulationScreen = ({
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
     } else if (task && task.status) {
+      if (task?.referenceNumber) {
+        navigation.navigate(Pages.USER_INFORMATION_SCREEN);
+        return;
+      }
       dispatch(
         AlertModule.actions.showAlertAction({
           type: 'PROCESS',
@@ -58,8 +62,6 @@ const LoanSimulationScreen = ({
     ) {
       if (currentOnboardingStep === OnboardingForms.VALIFY_FORM) {
         navigation.navigate(Pages.SCANNER_SCREEN);
-      } else {
-        navigation.navigate(Pages.USER_INFORMATION_SCREEN);
       }
     }
   }, [currentOnboardingStep]);
