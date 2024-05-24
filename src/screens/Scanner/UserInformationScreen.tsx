@@ -164,9 +164,6 @@ const UserInformationScreen = ({
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
             isLoading={isTaskLoading}
-            clear={() => {
-              console.log('************clear**********************');
-            }}
             onProcessEnd={() => {
               navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
                 requestedAmount: '500.000',

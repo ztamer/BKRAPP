@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Navigator, Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
@@ -7,7 +7,6 @@ import { moderateScale } from '@/helpers/dim';
 import {
   BestDealsSection,
   FeaturedSection,
-  GreetingSection,
   LoanCard,
   MerchantGroupsSection,
 } from '@/components/organism';
@@ -19,10 +18,13 @@ import { IMerchantType } from '@/types/schemas/merchant';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { CurrentUser } from '@/types/schemas/types';
+import { BaseButton } from '@/components/atoms';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { useTranslation } from 'react-i18next';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
-  const { layout, gutters } = useTheme();
-  // const { t } = useTranslation(['common', 'loan', 'login']);
+  const { layout, gutters, borders, backgrounds, fonts } = useTheme();
+  const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -52,12 +54,47 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
+  const { openLink } = useLoginScreenLogic();
+
+  const handleLoginPress = () => {
+    void openLink();
+  };
   return (
     <BusinessProcessWrapper
       onNotificationPress={() =>
         navigation.navigate(Pages.NOTIFICATION_SCREEN)
       }>
-      <GreetingSection />
+      {!isUserAuthenticated && (
+        <View
+          style={[
+            borders.rounded_20,
+            layout.row,
+            layout.justifyBetween,
+            layout.center,
+            layout.fullWidth,
+            gutters.columnGap_10,
+            gutters.padding_10,
+            gutters.marginVertical_16,
+            borders.roundedTopEnd_20,
+            borders.roundedTopStart_20,
+            backgrounds.primaryLight500,
+            { marginRight: 'auto', marginLeft: 'auto' },
+          ]}>
+          <View style={[layout.width60]}>
+            <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+              {t('already_registered')}
+            </Text>
+            <Text style={[fonts.textDark, fonts.textLeft]}>
+              {t('login_description')}
+            </Text>
+          </View>
+          <BaseButton
+            onPress={() => handleLoginPress()}
+            label={t('login:LoginScreen.Login_btn')}
+            light
+          />
+        </View>
+      )}
       {isUserAuthenticated && loanRequest && (
         <View style={[gutters.marginVertical_16, layout.fullWidth]}>
           <LoanCard
@@ -75,7 +112,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           />
         </View>
       )}
-      <BestDealsSection onPress={() => console.log('press')} />
+      <BestDealsSection showPagination onPress={() => console.log('press')} />
       <FeaturedSection
         data={FEATURED}
         onPress={id => {

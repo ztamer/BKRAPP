@@ -10,4 +10,5 @@ module.exports = {
     },
     android: {},
   },
+  assets: ['./src/theme/assets/fonts/IBMPlexSans'],
 };

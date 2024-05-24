@@ -15,6 +15,9 @@ export const generateGutters = (): Gutters => {
       [`marginTop_${curr}`]: {
         marginTop: curr,
       },
+      [`negative_marginTop_${curr}`]: {
+        marginTop: -curr,
+      },
       [`marginRight_${curr}`]: {
         marginRight: curr,
       },
@@ -26,6 +29,9 @@ export const generateGutters = (): Gutters => {
       },
       [`marginHorizontal_${curr}`]: {
         marginHorizontal: curr,
+      },
+      [`marginAuto`]: {
+        marginHorizontal: 'auto',
       },
       [`padding_${curr}`]: {
         padding: curr,

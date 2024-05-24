@@ -5,7 +5,7 @@ const images = () => {
     loader: require('./assets/images/Loader/Loader.gif'),
     logo: require('./assets/images/logo.png'),
     flag: require('./assets/images/flag.png'),
-    completeLogo: require('./assets/images/completeLogo.png'),
+    completeLogo: require('./assets/images/lime-logo.png'),
     underConstruction: require('./assets/images/temp/under_construction.png'),
     accessDenied: require('./assets/images/AccessDenied.png'),
     noDataFound: require('./assets/images/noDataFound.png'),
@@ -14,6 +14,7 @@ const images = () => {
     defaultImage: require('./assets/images/no-image.png'),
     welcome: {
       illustration: require('./assets/images/welcome/welcome-1.png'),
+      headerBg: require('./assets/images/welcome/welcomeHeader.png'),
     },
     scan: {
       identityCard: require('./assets/images/scan/EG_ID_card.png'),
@@ -45,6 +46,14 @@ const images = () => {
       [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
       [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
       [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),
+    },
+    common: {
+      slider_dot: require('./assets/images/slider-dot.png'),
+      slider_dot_active: require('./assets/images/slider-dot-active.png'),
+      offerImg: require('./assets/images/offre-image.png'),
+      schoolsIllustration: require('./assets/images/schools.png'),
+      universitiesIllustration: require('./assets/images/universities.png'),
+      nurseriesIllustration: require('./assets/images/nurseries.png'),
     },
   };
 };
