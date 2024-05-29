@@ -15,7 +15,8 @@ type Margins =
   | 'marginRight'
   | 'marginLeft'
   | 'marginVertical'
-  | 'marginHorizontal';
+  | 'marginHorizontal'
+  | 'marginAuto';
 
 type MarginKeys = `${Margins}_${ArrayValue<typeof config.gutters>}`;
 
@@ -24,6 +25,28 @@ type MarginGutters = {
     [K in Extract<RemoveAfterSeparator<key>, Margins>]: ToNumber<
       RemoveBeforeSeparator<key>
     >;
+  };
+};
+type NegativeMargins =
+  | 'negative_margin'
+  | 'negative_marginBottom'
+  | 'negative_marginTop'
+  | 'negative_marginRight'
+  | 'negative_marginLeft'
+  | 'negative_marginVertical'
+  | 'negative_marginHorizontal'
+  | 'negative_marginAuto';
+
+type NegativeMarginKeys = `${NegativeMargins}_${ArrayValue<
+  typeof config.gutters
+>}`;
+
+type NegativeMarginGutters = {
+  [key in NegativeMarginKeys]: {
+    [K in Extract<
+      RemoveAfterSeparator<RemoveBeforeSeparator<key>>,
+      NegativeMargins
+    >]: ToNumber<RemoveBeforeSeparator<key>>;
   };
 };
 
@@ -57,6 +80,7 @@ type GapsGutters = {
   };
 };
 export type Gutters = MarginGutters &
+  NegativeMarginGutters &
   GapsGutters &
   PaddingGutters &
   typeof staticGutterStyles;

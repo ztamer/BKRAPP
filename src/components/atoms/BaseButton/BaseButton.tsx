@@ -36,24 +36,24 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   return (
     <TouchableOpacity
       style={[
-        borders.rounded_10,
+        borders.rounded_50,
         common.borderOne,
         borders.w_1,
         borders.primary,
-        light ? backgrounds.light : backgrounds.primary,
+        light ? backgrounds.primary : backgrounds.light,
         disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
         {
-          width: width ?? moderateScale(201),
-          height: height ?? moderateScale(60),
+          width: width ?? moderateScale(100),
+          height: height ?? moderateScale(48),
         },
       ]}
       onPress={onPress}>
       <BaseText
         variant={TextVariant.H3}
         textAlign={'center'}
-        color={light ? 'primary' : 'light'}
+        color={light ? 'primaryLight' : 'primary'}
         style={labelStyle}>
         {label}
       </BaseText>

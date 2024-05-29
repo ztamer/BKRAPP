@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
 import { useNavigation } from '@react-navigation/native';
 import { Pages } from '@/enums/Pages';
+import { GreetingSection } from '@/components/organism';
+import React from 'react';
 
 interface BusinessProcessWrapperProps {
   children: ReactNode;
@@ -23,18 +25,21 @@ function BusinessProcessWrapper({
   onSearchPress,
   onNotificationPress,
 }: BusinessProcessWrapperProps) {
-  const { layout, gutters, backgrounds } = useTheme();
+  const { layout, gutters, backgrounds, borders } = useTheme();
   const navigation = useNavigation();
   const routeName =
     navigation.getState().routes[navigation.getState().index].name;
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
       {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (
-        <HomeHeader
-          onNotificationPress={onNotificationPress}
-          onSearchPress={onSearchPress}
-          showSearchBtn={showSearchBtn}
-        />
+        <>
+          <HomeHeader
+            onNotificationPress={onNotificationPress}
+            onSearchPress={onSearchPress}
+            showSearchBtn={showSearchBtn}
+          />
+          <GreetingSection />
+        </>
       ) : (
         <BaseHeader
           showLanguageButton={showLanguageButton}
@@ -47,6 +52,9 @@ function BusinessProcessWrapper({
           layout.fullHeight,
           gutters.paddingHorizontal_14,
           gutters.marginBottom_40,
+          gutters.negative_marginTop_24,
+          backgrounds.base,
+          borders.rounded_24,
         ]}>
         <View>{children}</View>
       </ScrollView>

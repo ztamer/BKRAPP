@@ -20,7 +20,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   showNotificationBtn = true,
   onNotificationPress,
 }) => {
-  const { images, layout, gutters } = useTheme();
+  const { images, layout, gutters, backgrounds } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -30,12 +30,13 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         layout.fullWidth,
         layout.row,
         layout.justifyBetween,
+        backgrounds.primaryLight,
         isRTL && layout.rowReverse,
       ]}>
       <ImageVariant
         source={images.completeLogo}
         resizeMode={'contain'}
-        style={[styles.topImage, gutters.marginHorizontal_20]}
+        style={[styles.topImage, gutters.marginHorizontal_10]}
       />
       <View style={layout.row}>
         {showSearchBtn && showNotificationBtn && (

@@ -57,9 +57,9 @@ const common = () => {
         opacity: 0.5,
       },
       dotStyle: {
-        width: 10,
-        height: 10,
-        borderRadius: 15,
+        width: 100,
+        height: 50,
+        borderRadius: 0,
         marginRight: 2,
         marginLeft: 2,
       },

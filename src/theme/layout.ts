@@ -74,6 +74,45 @@ export default {
   halfHeight: {
     height: '50%',
   },
+  width90: {
+    width: '90%',
+  },
+  height90: {
+    height: '90%',
+  },
+  width80: {
+    width: '80%',
+  },
+  height80: {
+    height: '80%',
+  },
+  width70: {
+    width: '70%',
+  },
+  height70: {
+    height: '70%',
+  },
+  width60: {
+    width: '60%',
+  },
+  height60: {
+    height: '60%',
+  },
+  width20: {
+    width: '20%',
+  },
+  height20: {
+    height: '20%',
+  },
+  width40: {
+    width: '40%',
+  },
+  height40: {
+    height: '40%',
+  },
+  marginAuto: {
+    margin: 'auto',
+  },
   fullWidth: {
     width: '100%',
   },

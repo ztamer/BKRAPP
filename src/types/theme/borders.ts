@@ -15,10 +15,45 @@ export type BorderColors = {
 };
 
 type BorderRadiusKeys = `rounded_${ArrayValue<typeof config.borders.radius>}`;
-
 export type BorderRadius = {
   [key in BorderRadiusKeys]: {
     borderRadius: ToNumber<RemoveBeforeSeparator<key>>;
+  };
+};
+
+type BorderTopStartRadiusKeys = `roundedTopStart_${ArrayValue<
+  typeof config.borders.radius
+>}`;
+export type BorderTopStartRadius = {
+  [key in BorderTopStartRadiusKeys]: {
+    borderTopStartRadius: ToNumber<RemoveBeforeSeparator<key>>;
+  };
+};
+
+type BorderTopEndRadiusKeys = `roundedTopEnd_${ArrayValue<
+  typeof config.borders.radius
+>}`;
+export type BorderTopEndRadius = {
+  [key in BorderTopEndRadiusKeys]: {
+    borderTopEndRadius: ToNumber<RemoveBeforeSeparator<key>>;
+  };
+};
+
+type BorderBottomStartRadiusKeys = `roundedBottomStart_${ArrayValue<
+  typeof config.borders.radius
+>}`;
+export type BorderBottomStartRadius = {
+  [key in BorderBottomStartRadiusKeys]: {
+    borderBottomStartRadius: ToNumber<RemoveBeforeSeparator<key>>;
+  };
+};
+
+type BorderBottomEndRadiusKeys = `roundedBottomEnd_${ArrayValue<
+  typeof config.borders.radius
+>}`;
+export type BorderBottomEndRadius = {
+  [key in BorderBottomEndRadiusKeys]: {
+    borderBottomEndRadius: ToNumber<RemoveBeforeSeparator<key>>;
   };
 };
 
@@ -32,5 +67,9 @@ export type BorderWidths = {
 
 export type Borders = BorderColors &
   BorderRadius &
+  BorderTopStartRadius &
+  BorderTopEndRadius &
+  BorderBottomStartRadius &
+  BorderBottomEndRadius &
   BorderWidths &
   typeof staticBorderStyles;

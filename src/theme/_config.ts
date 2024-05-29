@@ -12,13 +12,16 @@ const colorsLight = {
   purple500: '#44427D',
   purple100: '#E1E1EF',
   // Primary colors:
-  primary: '#00468C',
+  primary: '#006A73',
+  primaryLight: '#C3D72D',
+  primaryLight400: '#ecf3be',
+  primaryLight500: '#D1E4E6',
   dark: '#2C2C2C',
   light: '#FFFFFF',
-  base: '#F8F8F8',
+  base: '#F8FCFC',
   // Secondary colors:
-  secondary: '#49C4E9',
-  secondaryDark: '#FFE6D1',
+  secondary: '#809ED1',
+  secondaryDark: '#49499C',
 
   // Alert colors:
   error: '#FF3B3B',
@@ -36,7 +39,6 @@ const colorsLight = {
   graySoft: '#DEDFE0',
   grayLight: '#C7C7D2',
   grayUltraLight: '#F9F9FA',
-  primaryLight: '#0F4B8D',
   shadowColor: '#4B7DE1',
 } as const;
 
@@ -51,7 +53,7 @@ const colorsDark = {
   primary: '#2D3648',
 } as const;
 
-const sizes = [5, 10, 12, 14, 16, 18, 20, 24, 32, 40, 80] as const;
+const sizes = [5, 10, 12, 14, 15, 16, 18, 20, 24, 32, 40, 80] as const;
 
 export const config = {
   fonts: {
@@ -62,7 +64,7 @@ export const config = {
   backgrounds: colorsLight,
   borders: {
     widths: [1, 2],
-    radius: [4, 8, 10, 16, 18, 20, 24],
+    radius: [4, 8, 10, 16, 18, 20, 24, 36, 50],
     colors: colorsLight,
   },
   navigationColors: {

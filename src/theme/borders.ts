@@ -34,6 +34,18 @@ export const generateBorderRadius = () => {
       [`rounded_${radius}`]: {
         borderRadius: radius,
       },
+      [`roundedTopStart_${radius}`]: {
+        borderTopStartRadius: radius,
+      },
+      [`roundedTopEnd_${radius}`]: {
+        borderTopEndRadius: radius,
+      },
+      [`roundedBottomStart_${radius}`]: {
+        borderBottomStartRadius: radius,
+      },
+      [`roundedBottomEnd_${radius}`]: {
+        borderBottomEndRadius: radius,
+      },
     });
   }, {} as BorderRadius);
 };

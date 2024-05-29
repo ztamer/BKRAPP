@@ -25,7 +25,11 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         borders.rounded_16,
         backgrounds.light,
         layout.itemsCenter,
-        { width: moderateScale(130), height: moderateScale(70) },
+        {
+          width: moderateScale(250),
+          height: moderateScale(70),
+          shadowColor: '#006A7326',
+        },
       ]}>
       <ImageVariant
         source={
@@ -35,7 +39,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         style={[
           layout.z1,
           layout.flex_1,
-          { width: moderateScale(40), height: moderateScale(40) },
+          { width: moderateScale(30), height: moderateScale(50) },
         ]}
       />
       <Text
@@ -44,7 +48,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           fonts.textLeft,
           fonts.textDark,
           fonts.size_12,
-          { width: moderateScale(70) },
+          { width: moderateScale(180) },
         ]}>
         {descriptiveText}
       </Text>
