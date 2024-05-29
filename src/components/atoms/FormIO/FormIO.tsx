@@ -10,6 +10,7 @@ import { formio as formioAr } from '@/translations/ar';
 import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
 import { useTheme } from '@/theme';
+import * as env from '../../../../env.json';
 
 interface Props {
   taskForm?: any;
@@ -39,6 +40,7 @@ const FormIo: FunctionComponent<Props> = ({
   window.languageParam = '${i18n.language}'
   window.enParam = ${JSON.stringify(formioEn)}
   window.arParam = ${JSON.stringify(formioAr)}
+  window.formioBaseUrl = ${JSON.stringify(env.GATEWAY_URL)};
   `;
 
   useEffect(() => {

@@ -189,6 +189,9 @@ const UserInformationScreen = ({
                   }),
                 );
               }
+              if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+                setUserData(null);
+              }
             }}
             onCustomEvent={() => {
               console.log('onCustomEvent');

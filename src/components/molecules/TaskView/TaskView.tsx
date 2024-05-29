@@ -55,6 +55,10 @@ export const Task: FunctionComponent<TaskProps> = ({
     if (completeForm) {
       setTaskForm(completeForm);
       setSubmission({ data: {} });
+      if (onProcessEnd) {
+        onProcessEnd();
+        dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
+      }
     }
   };
 

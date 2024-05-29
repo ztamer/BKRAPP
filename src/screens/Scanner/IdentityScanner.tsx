@@ -172,7 +172,7 @@ function IdentityScanner({
               ]}>
               <LightIcon style={gutters.marginHorizontal_12} />
               <BaseText variant={TextVariant.M}>
-                Make sure you re in a well sit place
+                Make sure you re in a well lit place
               </BaseText>
             </View>
             <BaseButton
