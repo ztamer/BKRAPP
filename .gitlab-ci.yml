@@ -1,8 +1,7 @@
 variables:
   # ios runner variables: DO NOT MODIFY
-  USER_HOME: '/Users/support'
   CI_KEYCHAIN_NAME: 'ci.keychain'
-  CI_KEYCHAIN_PATH: '$USER_HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db'
+  CI_KEYCHAIN_PATH: 'Library/Keychains/$CI_KEYCHAIN_NAME-db'
   # ios project variables
   APP_IDENTIFIER: 'com.fabmisr'
   SCHEME: 'FabMisr'
@@ -147,7 +146,7 @@ build:android:
 .build-ios: &ios-build
   stage: build
   tags:
-    - ios_legacy_xcode_14_2
+    - ios_xcode_$XCODE_VERSION
   before_script:
     - export PROJECT_DIR=${CI_PROJECT_DIR}
   script:
@@ -155,8 +154,7 @@ build:android:
     #- cd ./ios
     - bundle install
     #- bundle update --bundler
-    - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD
-      $HOME/Library/Keychains/$CI_KEYCHAIN_NAME-db
+    - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD $HOME/$CI_KEYCHAIN_PATH
     - |
       bundle exec fastlane ios prepare_signature \
         project:"$PROJECT" \
@@ -201,7 +199,8 @@ build:android:
         type:"$EXPORT_METHOD_ALIAS" \
         keychain_name:"$CI_KEYCHAIN_NAME" \
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
-        git_branch:"ProxymIT"
+        git_branch:"ProxymIT" \
+        xcode_version:"$XCODE_VERSION"
   artifacts:
     when: on_success
     paths:
@@ -219,6 +218,8 @@ ios_build_dev:
     NO_FLIPPER: 1
     # this variable is used to enable Fabric arch
     RCT_NEW_ARCH_ENABLED: 1
+    # this selects the xcode version to use
+    XCODE_VERSION: "15_4"
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
