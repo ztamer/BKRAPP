@@ -14,6 +14,7 @@ import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 import { BaseButton } from '@/components/atoms';
+import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 
 const CARD_WIDTH = moderateScale(350);
@@ -144,27 +145,7 @@ const BestDealsSection = ({
       />
       {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center, { gap: 10 }]}>
-          {arrayOfNumbers(3).map(value => (
-            <View style={[layout.relative, { width: 32 }]} key={value}>
-              <ImageVariant
-                source={images.common.slider_dot_active}
-                style={{
-                  width: 32,
-                  height: 18,
-                  position: 'absolute',
-                  top: 7,
-                  left: 0,
-                  opacity: progressIndex === value ? 1 : 0,
-                }}
-                resizeMode={'contain'}
-              />
-              <ImageVariant
-                source={images.common.slider_dot}
-                style={{ width: 32 }}
-                resizeMode={'contain'}
-              />
-            </View>
-          ))}
+          <Pagination progressIndex={progressIndex} />
         </View>
       )}
     </>

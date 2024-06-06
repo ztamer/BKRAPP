@@ -1,16 +1,15 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Carousel, {
   ICarouselInstance,
   TCarouselProps,
 } from 'react-native-reanimated-carousel';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { useSharedValue } from 'react-native-reanimated';
+import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { OnboardingStackParamList } from '@/types/navigation';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import useTheme from '@/theme/hooks/useTheme';
-import AnimatedDot from '@/components/atoms/AnimatedDot';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -21,36 +20,43 @@ import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
 import { BaseHeader } from '@/components/molecules';
+import Pagination from '@/components/molecules/Pagination/pagination';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
   Pages.TIPS_SCREEN
 >;
-const CARD_WIDTH = Dim.getHorizontalDimension(315);
-const CARD_HEIGHT = Dim.getDimension(439);
-const CARROUSEL_HEIGHT = Dim.getDimension(580);
+
 function TipsScreen() {
-  const { layout, gutters, common, fonts, images, borders, backgrounds } =
-    useTheme();
+  const { layout, gutters, fonts, images, backgrounds } = useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
   // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
-        routes: [{ name: 'Home' }], // Specify the route name for the Home screen
-      }),
-    );
-    setOnBoarding(true);
+    if (progressIndex === 2) {
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
+          routes: [{ name: 'Home' }], // Specify the route name for the Home screen
+        }),
+      );
+      setOnBoarding(true);
+    } else {
+      carouselRef.current?.scrollTo({ index: progressIndex + 1 });
+    }
+  };
+  const handleButtonBackPress = () => {
+    carouselRef.current?.scrollTo({ index: progressIndex - 1 });
   };
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
+  const [progressIndex, setProgressIndex] = useState(0);
   const TIPS_DATA = [
     {
       id: 1,
       imagePath: images.tips.tip_1,
+      imageContentPath: images.tips.illustration_tip_1,
       titleAR: 'استكشاف بلا حدود',
       descriptionAR:
         'انغمس في مجموعتنا الواسعة من معاملات المنتجات مع الآخرين.',
@@ -61,6 +67,7 @@ function TipsScreen() {
     {
       id: 2,
       imagePath: images.tips.tip_2,
+      imageContentPath: images.tips.illustration_tip_2,
       titleAR: 'خطط سداد مرنة',
       descriptionAR:
         'قم بتخصيص مدفوعاتك لتناسب ميزانيتك. سواء كان ذلك أسبوعيًا، أو نصف أسبوعي، أو شهريًا - فأنت المسيطر.',
@@ -71,6 +78,7 @@ function TipsScreen() {
     {
       id: 3,
       imagePath: images.tips.tip_3,
+      imageContentPath: images.tips.illustration_tip_3,
       titleAR: 'التحقق السريع',
       descriptionAR:
         'احصل على التحقق بسرعة مع بنك أبوظبي الأول. ابدأ الدراسة عاجلاً، لا داعي للانتظار',
@@ -85,8 +93,9 @@ function TipsScreen() {
         key={`onboarding-pagination-event-${item}`}
         style={[
           layout.itemsCenter,
-          gutters.marginTop_80,
-          { height: CARD_HEIGHT },
+          gutters.marginTop_12,
+          layout.fullWidth,
+          { height: 200 },
         ]}>
         {TIPS_DATA && TIPS_DATA[item] && (
           <>
@@ -94,11 +103,25 @@ function TipsScreen() {
               source={TIPS_DATA[item].imagePath}
               style={[
                 styles.image,
-                borders.rounded_8,
-                gutters.marginTop_32,
-                backgrounds.light,
+                { marginTop: TIPS_DATA[item].id === 2 ? 6 : 0 },
               ]}
+              resizeMode={'contain'}
             />
+            <Animated.View
+              key={`onboarding-img-${progressIndex}`}
+              style={[
+                {
+                  top: 13,
+                  opacity: TIPS_DATA[item].id - 1 === progressIndex ? 1 : 0,
+                },
+                layout.absolute,
+              ]}>
+              <ImageVariant
+                source={TIPS_DATA[item].imageContentPath}
+                style={[styles.imageContent]}
+                resizeMode={'contain'}
+              />
+            </Animated.View>
             <Text
               key={`tip-title-${item}`}
               style={[
@@ -106,6 +129,7 @@ function TipsScreen() {
                 fonts.size_24,
                 fonts.textDark,
                 fonts.alignCenter,
+                gutters.marginTop_80,
               ]}>
               {i18next.language === Languages.AR
                 ? TIPS_DATA[item].titleAR
@@ -130,48 +154,78 @@ function TipsScreen() {
   };
   return (
     <>
-      <BaseHeader showLogo showLanguageButton={false} showBackButton={false} />
-      <View style={layout.center}>
+      <View style={[backgrounds.light]}>
+        <BaseHeader showLogo showLanguageButton showBackButton={false} />
+      </View>
+      <View style={[layout.center, layout.fullWidth, backgrounds.light]}>
         <Carousel
           ref={carouselRef}
           loop={false}
-          width={CARD_WIDTH}
-          height={CARROUSEL_HEIGHT}
+          width={Dim.getHorizontalDimension(375)}
+          height={580}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
-          scrollAnimationDuration={800}
+          scrollAnimationDuration={300}
           renderItem={renderItem}
           snapEnabled
           mode={'parallax'}
           modeConfig={{
-            parallaxScrollingScale: 0.98,
-            parallaxScrollingOffset: 0,
+            parallaxScrollingScale: 1,
+            parallaxScrollingOffset: 1,
           }}
           onProgressChange={(_, absoluteProgress) => {
-            progressValue.value = absoluteProgress;
+            progressValue.value = withTiming(absoluteProgress, {
+              duration: 400,
+            });
+            const currentIndex = carouselRef.current?.getCurrentIndex();
+            if (currentIndex === TIPS_DATA.length - 1) {
+              setProgressIndex(2);
+            } else {
+              setProgressIndex(currentIndex === 0 ? 0 : 1);
+            }
           }}
         />
         {!!progressValue && (
-          <View style={[layout.row, gutters.marginBottom_12]}>
-            {arrayOfNumbers(TIPS_DATA?.length ?? 0).map(value => (
-              <AnimatedDot
-                key={`onboarding-pagination-dot-${value}`}
-                index={value}
-                style={{ ...common.dotStyle, ...backgrounds.light }}
-                progress={progressValue}
-                scaleDots
-              />
-            ))}
+          <View
+            style={[
+              layout.row,
+              layout.center,
+              layout.absolute,
+              { gap: 10, top: 450 },
+            ]}>
+            <Pagination progressIndex={progressIndex} />
           </View>
         )}
-        <BaseButton
-          label={t('Continue')}
-          onPress={handleButtonPress}
-          style={gutters.marginVertical_40}
-          width={moderateScale(250)}
-          height={moderateScale(48)}
-        />
+        <View
+          style={[
+            layout.fullWidth,
+            layout.row,
+            gutters.paddingHorizontal_16,
+            { gap: 10 },
+          ]}>
+          {progressIndex !== 0 && (
+            <BaseButton
+              label={t('Back')}
+              onPress={handleButtonBackPress}
+              style={[gutters.marginVertical_40]}
+              width={106}
+              height={moderateScale(48)}
+            />
+          )}
+          <BaseButton
+            label={t('Continue')}
+            onPress={handleButtonPress}
+            style={[gutters.marginVertical_40]}
+            width={
+              progressIndex === 0
+                ? Dim.getFullWidth() - 26
+                : Dim.getFullWidth() - 142
+            }
+            height={moderateScale(48)}
+            light
+          />
+        </View>
       </View>
     </>
   );
@@ -179,8 +233,12 @@ function TipsScreen() {
 
 const styles = StyleSheet.create({
   image: {
-    width: Dim.getDimension(338),
-    height: Dim.getDimension(338),
+    width: Dim.getHorizontalDimension(374),
+    height: Dim.getDimension(420),
+  },
+  imageContent: {
+    width: Dim.getHorizontalDimension(374),
+    height: Dim.getDimension(420),
   },
 });
 export default TipsScreen;

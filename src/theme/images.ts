@@ -6,6 +6,7 @@ const images = () => {
     logo: require('./assets/images/logo.png'),
     flag: require('./assets/images/flag.png'),
     completeLogo: require('./assets/images/lime-logo.png'),
+    completeLogoLight: require('./assets/images/logoLight.png'),
     underConstruction: require('./assets/images/temp/under_construction.png'),
     accessDenied: require('./assets/images/AccessDenied.png'),
     noDataFound: require('./assets/images/noDataFound.png'),
@@ -36,9 +37,12 @@ const images = () => {
       congrats: require('./assets/images/simulator/congrats.png'),
     },
     tips: {
-      tip_1: require('./assets/images/tips/card-pana.png'),
-      tip_2: require('./assets/images/tips/Wallet-amico.png'),
-      tip_3: require('./assets/images/tips/tip3.png'),
+      tip_1: require('./assets/images/tips/firstTip.png'),
+      tip_2: require('./assets/images/tips/secondTip.png'),
+      tip_3: require('./assets/images/tips/thirdTip.png'),
+      illustration_tip_1: require('./assets/images/tips/illustration_tip_1.png'),
+      illustration_tip_2: require('./assets/images/tips/illustration_tip_2.png'),
+      illustration_tip_3: require('./assets/images/tips/illustration_tip_3.png'),
     },
     illustration: {
       [IllustrationName.OTP]: require('./assets/images/illustration/otp.png'),

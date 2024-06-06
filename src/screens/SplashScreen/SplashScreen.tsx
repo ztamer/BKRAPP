@@ -9,7 +9,7 @@ type StartUpProps = {
 };
 
 function SplashScreen({ setIsLoading }: StartUpProps) {
-  const { layout } = useTheme();
+  const { layout, backgrounds, images } = useTheme();
   const init = async () => {
     await new Promise(resolve => {
       setTimeout(() => {
@@ -31,11 +31,9 @@ function SplashScreen({ setIsLoading }: StartUpProps) {
         layout.col,
         layout.itemsCenter,
         layout.justifyCenter,
+        backgrounds.primary,
       ]}>
-      <Image
-        source={require('../../theme/assets/images/logo.png')}
-        style={styles.logoPosition}
-      />
+      <Image source={images.completeLogoLight} style={styles.logoPosition} />
     </View>
   );
 }

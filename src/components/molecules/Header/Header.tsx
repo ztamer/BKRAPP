@@ -75,14 +75,9 @@ const Header: React.FC<HeaderProps> = ({
           )}
           {showLogo && (
             <ImageVariant
-              source={images.logo}
+              source={images.completeLogo}
               resizeMode={'contain'}
-              style={[
-                layout.z1,
-                layout.flex_1,
-                layout.itemsCenter,
-                styles.topImage,
-              ]}
+              style={[styles.topImage, gutters.marginHorizontal_10]}
             />
           )}
           {showLanguageButton && (

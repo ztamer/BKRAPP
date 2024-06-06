@@ -3,9 +3,9 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   CalculatorFilledIcon,
   CalculatorIcon,
-  ChartFilledIcon,
-  ChartIcon,
   HomeFilledIcon,
+  LoanFilledIcon,
+  LoanIcon,
   NavHomeIcon,
   UserFilledIcon,
   UserIcon,
@@ -41,8 +41,8 @@ interface IconProps {
 }
 
 const Tab = createBottomTabNavigator();
-const TAB_ICON_WIDTH = moderateScale(25);
-const TAB_ICON_HEIGHT = moderateScale(22.5);
+const TAB_ICON_WIDTH = moderateScale(35);
+const TAB_ICON_HEIGHT = moderateScale(30);
 const ACTIVE_TAB_COLOR = '#2D3648';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
@@ -83,9 +83,9 @@ function BottomTabNavigator() {
           break;
         case 'My Loans':
           icon = focused ? (
-            <ChartFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
           ) : (
-            <ChartIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            <LoanIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
           );
           break;
         case 'Profile':
