@@ -18,15 +18,20 @@ default_platform(:ios)
 platform :ios do
 
   desc "Select the Xcode version to be used"
-  lane :prepare_xcode do
-    #xcversion(version: "14")
-    xcode_select "/Applications/Xcode_14_2.app"
+  lane :prepare_xcode do |options|
+    # Select the Xcode version to be used
+    if options[:xcode_version]
+      # if Xcode version is specified, use that version
+      $v = options[:xcode_version]
+      xcode_select "/Applications/Xcode_#$v.app"
+    else
+      # otherwise use latest xcode version available on the runner
+      xcode_select "/Applications/Xcode.app"
+    end
   end
 
   desc "Import and install the right certificate and provisionning profile"
   lane :prepare_signature do |options|
-    prepare_xcode()
-
     match(
       readonly: true,
       keychain_name: options[:keychain_name],
@@ -78,7 +83,10 @@ platform :ios do
 
   desc "Export a distribution build"
   lane :build_and_export do |options|
-    prepare_xcode()
+    prepare_xcode(
+      xcode_version: options[:xcode_version]
+    )
+
     match(
       readonly: true,
       keychain_name: options[:keychain_name],
@@ -124,8 +132,6 @@ platform :ios do
 
   desc "Deploys a new build on TestFlight"
   lane :deploy_testflight do |options|
-    prepare_xcode()
-
     pilot(
       ipa: options[:ipa_path],
       team_name: options[:team_name], # The name of the App Store Connect team (needed if enrolled in multiple teams)

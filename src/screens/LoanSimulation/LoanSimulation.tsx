@@ -27,14 +27,14 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   useEffect(() => {
     if (task && task.form) {
-      if (task.form && typeof task.form === 'string') {
+      if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
     } else if (task && task.status) {
-      if (task?.referenceNumber) {
+      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         navigation.navigate(Pages.USER_INFORMATION_SCREEN);
         return;
       }
@@ -60,7 +60,10 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
       currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
     ) {
-      if (currentOnboardingStep === OnboardingForms.VALIFY_FORM) {
+      if (
+        currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS
+      ) {
         navigation.navigate(Pages.SCANNER_SCREEN);
       }
     }
@@ -89,6 +92,9 @@ const LoanSimulationScreen = ({
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
+            clear={() => {
+              console.log('clear action');
+            }}
             isLoading={isTaskLoading}
             onCustomEvent={startOnboardingProcess}
             additionalData={loanRequestAdditionalData}

@@ -234,20 +234,6 @@ export const APIS: any = {
         method: 'POST',
       },
     },
-    PAYMENT: {
-      INITIATE_PAYMENT: {
-        url: `${API_BASIC_URL.PUBLIC_API}payment/createsession`,
-        method: 'POST',
-      },
-      MAKE_PAYMENT: {
-        url: `${API_BASIC_URL.PUBLIC_API}payment/pay`,
-        method: 'PUT',
-      },
-      MAKE_TOKEN_PAYMENT: {
-        url: `${API_BASIC_URL.PUBLIC_API}payment/paywithtoken`,
-        method: 'PUT',
-      },
-    },
     CARDS: {
       LIST: {
         url: `${API_BASIC_URL.PUBLIC_API}mastercard/get`,
@@ -262,6 +248,20 @@ export const APIS: any = {
     },
   },
   PRIVATE: {
+    PAYMENT: {
+      INITIATE_PAYMENT: {
+        url: `${API_BASIC_URL.UNSECURED_API}payment/createsession`,
+        method: 'POST',
+      },
+      MAKE_PAYMENT: {
+        url: `${API_BASIC_URL.UNSECURED_API}payment/pay`,
+        method: 'PUT',
+      },
+      MAKE_TOKEN_PAYMENT: {
+        url: `${API_BASIC_URL.UNSECURED_API}payment/paywithtoken`,
+        method: 'PUT',
+      },
+    },
     LOANS: {
       GET_LOANS: {
         url: `${API_BASIC_URL.SECURED_API}api/loans`,

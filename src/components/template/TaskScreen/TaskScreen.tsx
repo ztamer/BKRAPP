@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -11,6 +11,7 @@ interface TaskProps {
   task: any;
   isLoading: any;
   title?: string;
+  clear: any;
   subTitle?: string;
   complete?: boolean;
   onCustomEvent?: any;
@@ -24,6 +25,10 @@ interface TaskProps {
 }
 const TaskScreen = (props: TaskProps) => {
   const { layout, borders, gutters } = useTheme();
+  useEffect(() => {
+    console.log('nothing');
+    return props?.clear;
+  }, []);
 
   return (
     <>

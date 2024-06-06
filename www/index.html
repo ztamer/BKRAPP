@@ -60,6 +60,7 @@
         Formio.registerPlugin(window.formIoPluginProperties, 'customPlugin');
         Formio.Components.setComponents(bankeriseCustom.default.components);
         Formio.Templates.current = bankeriseCustom.default.templates;
+        Formio.setBaseUrl(window.formioBaseUrl);
         Formio.createForm(document.getElementById('formio'), window.formioData, {
           language: window.languageParam,
           i18n: {
@@ -100,7 +101,6 @@
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
           });
           form.on('change', function (data) {
-            console.log("🚀 ~ data:", data);
             window.ReactNativeWebView &&
             window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));});
           // handleFile();

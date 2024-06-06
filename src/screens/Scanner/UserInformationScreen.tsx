@@ -186,12 +186,18 @@ const UserInformationScreen = ({
                   }),
                 );
               }
+              if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+                setUserData(null);
+              }
             }}
             onCustomEvent={() => {
               console.log('onCustomEvent');
             }}
             additionalData={userData}
             ocrUser={userData}
+            clear={() => {
+              console.log('Clear action inside userInfo');
+            }}
           />
         )}
       </View>
