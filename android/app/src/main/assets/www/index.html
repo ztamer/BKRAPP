@@ -101,7 +101,6 @@
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
           });
           form.on('change', function (data) {
-            console.log("🚀 ~ data:", data);
             window.ReactNativeWebView &&
             window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));});
           // handleFile();

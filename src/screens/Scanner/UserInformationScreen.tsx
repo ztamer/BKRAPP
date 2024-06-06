@@ -195,6 +195,9 @@ const UserInformationScreen = ({
             }}
             additionalData={userData}
             ocrUser={userData}
+            clear={() => {
+              console.log('Clear action inside userInfo');
+            }}
           />
         )}
       </View>

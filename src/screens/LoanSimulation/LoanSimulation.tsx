@@ -92,6 +92,9 @@ const LoanSimulationScreen = ({
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
+            clear={() => {
+              console.log('clear action');
+            }}
             isLoading={isTaskLoading}
             onCustomEvent={startOnboardingProcess}
             additionalData={loanRequestAdditionalData}
