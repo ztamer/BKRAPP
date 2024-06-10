@@ -1,5 +1,6 @@
 export enum Workflows {
-  FAB_ONBOARDING_WORKFLOW = 'FABFINANCEREQUESTV5',
+  // For QA keep it as V3
+  FAB_ONBOARDING_WORKFLOW = 'FABFINANCEREQUESTV3',
 }
 export enum OnboardingForms {
   VALIFY_FORM = 'VALIFY_FORM',

@@ -3082,10 +3082,10 @@
     "@urql/core" ">=2.3.1"
     wonka "^4.0.14"
 
-"@valifysolutions/react-native-vidvocr@^1.4.2":
-  version "1.4.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-1.4.2.tgz#359ad5968eec1d11cdedefbe58ebffcb1cd7530c"
-  integrity sha512-vz0FKsTke9579DDddu286WXWt1K7xdCvgp1DC56ae00y2wRBO13E00bJss5WL0ivd2VTt00WDI6K4sZzj2VyDQ==
+"@valifysolutions/react-native-vidvocr@1.5.3":
+  version "1.5.3"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-1.5.3.tgz#f611557d08e4a67ee3237f2644992409d5a04dd1"
+  integrity sha512-2UaTSU0gXIPu+T6tgsUkn22+UCTPZ+9VS3YX4WGar4ptTM36e5phHiZYnL27xFo4iJ2LmXR0LX7DWrZuuJVabA==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"

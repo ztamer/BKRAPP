@@ -107,6 +107,7 @@ function IdentityScanner({
           response &&
           response?.nameValuePairs &&
           response?.nameValuePairs?.state === 'SUCCESS';
+
         if (valifyValidityTest) {
           const { nationalIdBack, nationalIdFront } =
             response.nameValuePairs.ocrResult.captures;
