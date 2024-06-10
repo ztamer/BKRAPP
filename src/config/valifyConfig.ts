@@ -1,7 +1,7 @@
 import i18next from 'i18next/index';
 
 export const VALIFY_BASE_URL = 'https://www.valifystage.com/';
-export const BUNDLE_KEY = '282edabf6c004dffb72087f5dfaf73c1';
+export const BUNDLE_KEY = '98b65e1fc6fd47f49f746c84408f98f7';
 export const OCR_LUNCHING_PARAMS = {
   access_token: null,
   base_url: VALIFY_BASE_URL,
