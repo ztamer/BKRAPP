@@ -110,21 +110,21 @@ function MerchantDetailsScreen({
     <ImageVariant
       source={item as ImageSourcePropType}
       style={[
-        borders.rounded_8,
-        gutters.marginVertical_16,
+        borders.rounded_20,
+        gutters.marginHorizontal_10,
         {
-          width: moderateScale(95),
-          height: moderateScale(85),
+          width: moderateScale(266),
+          height: moderateScale(200),
         },
       ]}
     />
   );
   const aboutMerchantImages: string[] = [
-    require('@/theme/assets/images/default-illustration.png'),
-    require('@/theme/assets/images/default-illustration.png'),
-    require('@/theme/assets/images/default-illustration.png'),
-    require('@/theme/assets/images/default-illustration.png'),
-    require('@/theme/assets/images/default-illustration.png'),
+    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board.png'),
   ];
   return (
     <SafeScreen
@@ -136,10 +136,6 @@ function MerchantDetailsScreen({
       displayBackIcon>
       <ScrollView>
         <View style={layout.center}>
-          <ImageVariant
-            source={require('@/__mocks__/images/home/BIS.png')}
-            style={[styles.image, borders.rounded_8, gutters.marginTop_32]}
-          />
           <FlatList
             data={aboutMerchantImages}
             renderItem={renderMerchantImage}
@@ -147,6 +143,10 @@ function MerchantDetailsScreen({
             keyExtractor={(item, index) => `img-${item}-${index}`}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
+          />
+          <ImageVariant
+            source={require('@/__mocks__/images/home/BIS.png')}
+            style={[styles.image, borders.rounded_8, gutters.marginTop_32]}
           />
           <View
             style={[

@@ -54,7 +54,7 @@ const MerchantList = ({
   const currentMerchantPage = useSelector(selectMerchantPage);
   const curriculumList = useSelector(selectMerchantCurriculumList);
   const isLastPage = useSelector(selectMerchantIsLastPage);
-  const { layout, gutters, borders, common, backgrounds } = useTheme();
+  const { layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const verticalRef = useRef<ScrollView>(null);
   const flatListRefs = useRef<{
@@ -187,17 +187,19 @@ const MerchantList = ({
     });
   };
   const renderItem: ListRenderItem<MerchantBranchDto> = ({ item }) => (
-    <DescribedIllustration
-      key={item.merchant?.id}
-      navigateToDetails={() => {
-        handleApplyLoanBtn(item);
-      }}
-      descriptiveText={
-        i18next.language === Languages.AR
-          ? item.merchant?.nameAr
-          : item.merchant?.nameEn
-      }
-    />
+    <View style={[layout.halfWidth]}>
+      <DescribedIllustration
+        key={item.merchant?.id}
+        navigateToDetails={() => {
+          handleApplyLoanBtn(item);
+        }}
+        descriptiveText={
+          i18next.language === Languages.AR
+            ? item.merchant?.nameAr
+            : item.merchant?.nameEn
+        }
+      />
+    </View>
   );
   const handleRefresh = () => {
     setRefreshing(true);
@@ -247,16 +249,19 @@ const MerchantList = ({
                 }}
                 style={[
                   layout.center,
-                  gutters.padding_10,
+                  gutters.paddingVertical_10,
+                  gutters.paddingHorizontal_16,
                   gutters.marginHorizontal_5,
-                  borders.rounded_8,
+                  borders.rounded_50,
                   selectedSystem === item.id
                     ? backgrounds.primary
-                    : backgrounds.light,
+                    : backgrounds.primaryLight500,
                 ]}>
                 <BaseText
                   variant={TextVariant.M}
-                  color={selectedSystem === item.id ? 'light' : 'primary'}>
+                  color={
+                    selectedSystem === item.id ? 'primaryLight' : 'primary'
+                  }>
                   {item.nameEn}
                 </BaseText>
               </TouchableOpacity>
@@ -272,9 +277,8 @@ const MerchantList = ({
               layout.row,
               borders.rounded_16,
               gutters.padding_5,
-              gutters.marginVertical_20,
+              gutters.marginVertical_10,
               gutters.columnGap_5,
-              common.bgGray,
             ]}
             horizontal
             data={startingLetters}
@@ -298,16 +302,25 @@ const MerchantList = ({
             Number of {title} ({universities?.length ?? 0})
           </BaseText>
         </View>
-        <ScrollView nestedScrollEnabled ref={verticalRef} style={layout.shrink}>
+        <ScrollView
+          nestedScrollEnabled
+          ref={verticalRef}
+          style={[layout.fullWidth, layout.relative, layout.shrink]}>
           {startingLetters &&
             groupedUniversities &&
             startingLetters.map(letter => (
-              <View key={letter}>
-                <BaseText variant={TextVariant.H3}>{letter}</BaseText>
+              <View key={letter} style={[layout.fullWidth, layout.relative]}>
+                <BaseText
+                  variant={TextVariant.H3}
+                  textAlign={'center'}
+                  line={'through'}>
+                  {letter}
+                </BaseText>
                 <FlatList
                   ref={(ref: FlatList<MerchantBranchDto>) => {
                     assignRef(ref, letter);
                   }}
+                  style={[layout.fullWidth, layout.relative]}
                   data={groupedUniversities[letter]}
                   renderItem={renderItem}
                   horizontal

@@ -53,7 +53,9 @@ const colorsDark = {
   primary: '#2D3648',
 } as const;
 
-const sizes = [5, 10, 12, 14, 15, 16, 18, 20, 24, 32, 40, 80] as const;
+const sizes = [
+  5, 10, 12, 14, 15, 16, 18, 20, 24, 32, 40, 50, 60, 80, 100, 160, 180, 200,
+] as const;
 
 export const config = {
   fonts: {

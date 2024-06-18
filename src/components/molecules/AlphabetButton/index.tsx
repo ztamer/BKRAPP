@@ -1,6 +1,6 @@
 import { TouchableOpacity } from 'react-native';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import React from 'react';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
@@ -10,8 +10,8 @@ type AlphabetButtonProps = {
   scrollTo: (letter: string) => void;
   selectedChar: string;
 };
-const HEIGHT = moderateScale(35);
-const WIDTH = moderateScale(35);
+const HEIGHT = moderateScale(40);
+const WIDTH = moderateScale(40);
 const AlphabetButton = ({
   letter,
   scrollTo,
@@ -22,16 +22,19 @@ const AlphabetButton = ({
     <TouchableOpacity
       onPress={() => scrollTo(letter)}
       style={[
-        borders.rounded_10,
+        borders.rounded_50,
         gutters.padding_5,
         layout.itemsCenter,
-        letter === selectedChar && backgrounds.light,
+        layout.justifyCenter,
+        letter === selectedChar && backgrounds.primaryLight,
         {
           width: WIDTH,
           height: HEIGHT,
         },
       ]}>
-      <BaseText variant={TextVariant.M}>{letter}</BaseText>
+      <BaseText weight={TextWeight.Bold} variant={TextVariant.L}>
+        {letter}
+      </BaseText>
     </TouchableOpacity>
   );
 };

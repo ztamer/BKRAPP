@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Navigator, Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import {
   BestDealsSection,
   FeaturedSection,
@@ -64,62 +64,70 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       onNotificationPress={() =>
         navigation.navigate(Pages.NOTIFICATION_SCREEN)
       }>
-      {!isUserAuthenticated && (
-        <View
-          style={[
-            borders.rounded_20,
-            layout.row,
-            layout.justifyBetween,
-            layout.center,
-            layout.fullWidth,
-            gutters.columnGap_10,
-            gutters.padding_10,
-            gutters.marginVertical_16,
-            borders.roundedTopEnd_20,
-            borders.roundedTopStart_20,
-            backgrounds.primaryLight500,
-            { marginRight: 'auto', marginLeft: 'auto' },
-          ]}>
-          <View style={[layout.width60]}>
-            <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
-              {t('already_registered')}
-            </Text>
-            <Text style={[fonts.textDark, fonts.textLeft]}>
-              {t('login_description')}
-            </Text>
+      <View
+        style={[
+          backgrounds.base,
+          gutters.paddingHorizontal_14,
+          borders.rounded_24,
+          { height: Dim.getDimension(1150) },
+        ]}>
+        {!isUserAuthenticated && (
+          <View
+            style={[
+              borders.rounded_20,
+              layout.row,
+              layout.justifyBetween,
+              layout.center,
+              layout.fullWidth,
+              gutters.columnGap_10,
+              gutters.padding_10,
+              gutters.marginVertical_16,
+              borders.roundedTopEnd_20,
+              borders.roundedTopStart_20,
+              backgrounds.primaryLight500,
+              { marginVertical: 'auto' },
+            ]}>
+            <View style={[layout.width60]}>
+              <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+                {t('already_registered')}
+              </Text>
+              <Text style={[fonts.textDark, fonts.textLeft]}>
+                {t('login_description')}
+              </Text>
+            </View>
+            <BaseButton
+              onPress={() => handleLoginPress()}
+              label={t('login:LoginScreen.Login_btn')}
+              light
+            />
           </View>
-          <BaseButton
-            onPress={() => handleLoginPress()}
-            label={t('login:LoginScreen.Login_btn')}
-            light
-          />
-        </View>
-      )}
-      {isUserAuthenticated && loanRequest && (
-        <View style={[gutters.marginVertical_16, layout.fullWidth]}>
-          <LoanCard
-            cardHeight={moderateScale(145)}
-            key={loanRequest.id}
-            loan={loanRequest}
-            handleDetails={() => {
-              navigation.navigate(Navigator.LOANS, {
-                screen: Pages.LOAN_REQUEST_DETAILS,
-                params: {
-                  item: loanRequest,
-                },
-              });
-            }}
-          />
-        </View>
-      )}
-      <BestDealsSection showPagination onPress={() => console.log('press')} />
-      <FeaturedSection
-        data={FEATURED}
-        onPress={id => {
-          console.log('selected featured --', id);
-        }}
-      />
-      <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
+        )}
+        {isUserAuthenticated && loanRequest && (
+          <View style={[gutters.marginVertical_16, layout.fullWidth]}>
+            <LoanCard
+              cardHeight={moderateScale(145)}
+              key={loanRequest.id}
+              loan={loanRequest}
+              handleDetails={() => {
+                navigation.navigate(Navigator.LOANS, {
+                  screen: Pages.LOAN_REQUEST_DETAILS,
+                  params: {
+                    item: loanRequest,
+                  },
+                });
+              }}
+            />
+          </View>
+        )}
+        <BestDealsSection showPagination onPress={() => console.log('press')} />
+        <FeaturedSection
+          data={FEATURED}
+          onPress={id => {
+            console.log('selected featured --', id);
+          }}
+        />
+        <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
+      </View>
     </BusinessProcessWrapper>
   );
 }
