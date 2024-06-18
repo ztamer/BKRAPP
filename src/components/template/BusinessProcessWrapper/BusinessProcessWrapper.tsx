@@ -1,4 +1,4 @@
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
@@ -6,6 +6,10 @@ import { useNavigation } from '@react-navigation/native';
 import { Pages } from '@/enums/Pages';
 import { GreetingSection } from '@/components/organism';
 import React from 'react';
+import Animated, {
+  useAnimatedScrollHandler,
+  useSharedValue,
+} from 'react-native-reanimated';
 
 interface BusinessProcessWrapperProps {
   children: ReactNode;
@@ -25,7 +29,12 @@ function BusinessProcessWrapper({
   onSearchPress,
   onNotificationPress,
 }: BusinessProcessWrapperProps) {
-  const { layout, gutters, backgrounds, borders } = useTheme();
+  const translationY = useSharedValue(0);
+
+  const scrollHandler = useAnimatedScrollHandler(event => {
+    translationY.value = event.contentOffset.y;
+  });
+  const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
   const routeName =
     navigation.getState().routes[navigation.getState().index].name;
@@ -37,6 +46,7 @@ function BusinessProcessWrapper({
             onNotificationPress={onNotificationPress}
             onSearchPress={onSearchPress}
             showSearchBtn={showSearchBtn}
+            scroll={translationY}
           />
           <GreetingSection />
         </>
@@ -47,17 +57,20 @@ function BusinessProcessWrapper({
           showBackButton={showBackButton}
         />
       )}
-      <ScrollView
+      <Animated.ScrollView
+        onScroll={scrollHandler}
         style={[
           layout.fullHeight,
-          gutters.paddingHorizontal_14,
-          gutters.marginBottom_40,
+          layout.absolute,
+          layout.top0,
+          layout.right0,
+          layout.left0,
+          gutters.paddingTop_180,
+          gutters.paddingBottom_40,
           gutters.negative_marginTop_24,
-          backgrounds.base,
-          borders.rounded_24,
         ]}>
         <View>{children}</View>
-      </ScrollView>
+      </Animated.ScrollView>
     </SafeAreaView>
   );
 }

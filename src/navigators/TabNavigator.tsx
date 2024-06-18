@@ -43,7 +43,7 @@ interface IconProps {
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(35);
 const TAB_ICON_HEIGHT = moderateScale(30);
-const ACTIVE_TAB_COLOR = '#2D3648';
+const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
 function BottomTabNavigator() {
@@ -126,6 +126,8 @@ function BottomTabNavigator() {
               borderTopRightRadius: 20,
               backgroundColor: 'white',
               borderColor: '#F8F8F8',
+              height: 60,
+              paddingBottom: 5,
             },
           }}
           initialRouteName={Pages.HOME_SCREEN}>

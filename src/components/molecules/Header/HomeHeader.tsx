@@ -7,19 +7,34 @@ import { isRTL } from '@/helpers/utils';
 import { NotificationIcon, SearchIcon } from '@/components/atoms/Icons';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import Animated, {
+  clamp,
+  SharedValue,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 
 interface HomeHeaderProps {
   showSearchBtn: boolean;
   showNotificationBtn?: boolean;
   onSearchPress?: () => void;
   onNotificationPress?: () => void;
+  scroll?: SharedValue<number>;
 }
 const HomeHeader: React.FC<HomeHeaderProps> = ({
   onSearchPress,
   showSearchBtn = false,
   showNotificationBtn = true,
   onNotificationPress,
+  scroll,
 }) => {
+  const stylez = useAnimatedStyle(() => {
+    return (
+      (scroll && {
+        height: clamp(scroll.value - 100, 0, 80),
+      }) ||
+      {}
+    );
+  });
   const { images, layout, gutters, backgrounds } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -28,11 +43,24 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     <View
       style={[
         layout.fullWidth,
+        layout.absolute,
+        layout.top0,
+        layout.right0,
+        layout.left0,
         layout.row,
         layout.justifyBetween,
-        backgrounds.primaryLight,
         isRTL && layout.rowReverse,
+        { height: 70, zIndex: 2 },
       ]}>
+      <Animated.View
+        style={[
+          layout.absolute,
+          layout.fullWidth,
+          layout.bottom0,
+          backgrounds.light,
+          stylez,
+        ]}
+      />
       <ImageVariant
         source={images.completeLogo}
         resizeMode={'contain'}

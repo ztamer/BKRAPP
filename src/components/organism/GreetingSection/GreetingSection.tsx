@@ -26,8 +26,8 @@ const GreetingSection = () => {
           layout.relative,
           backgrounds.primaryLight,
           gutters.paddingHorizontal_14,
-          gutters.paddingVertical_10,
-          gutters.paddingBottom_40,
+          gutters.paddingBottom_60,
+          gutters.paddingTop_60,
         ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>

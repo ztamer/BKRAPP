@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { useTheme } from '@/theme';
-import { StyleProp, Text, TextProps, TextStyle } from 'react-native';
+import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
 import FontFamilyType from '@/enums/FontFamily';
 import { FontColors } from '@/types/theme/fonts';
 
@@ -33,6 +33,7 @@ export type PropsType = {
   weight?: TextWeight;
   color?: keyof FontColors;
   style?: StyleProp<TextStyle>;
+  line?: 'bottom' | 'through';
   textAlign?: 'auto' | 'left' | 'right' | 'center' | 'justify';
 } & TextProps;
 
@@ -43,6 +44,7 @@ export function BaseText({
   color,
   style,
   textAlign,
+  line,
   ...textProps
 }: PropsType) {
   const { fonts } = useTheme();
@@ -166,20 +168,40 @@ export function BaseText({
   }, [textAlign]);
 
   return (
-    <Text
-      {...textProps}
-      style={[
-        {
-          color: fonts[color ?? 'dark'].color,
-          fontFamily,
-          ...textStyles,
-          ...textAlignStyle,
-          ...FontWeight,
-        },
-        style,
-      ]}>
-      {children}
-    </Text>
+    <View style={{ position: 'relative' }}>
+      {line && (
+        <View
+          style={{
+            borderBottomColor: '#DEEBED',
+            borderBottomWidth: 1,
+            position: 'absolute',
+            left: 0,
+            zIndex: 0,
+            width: '100%',
+            bottom: line === 'through' ? '50%' : 0,
+          }}
+        />
+      )}
+      <Text
+        {...textProps}
+        style={[
+          {
+            color: fonts[color ?? 'dark'].color,
+            fontFamily,
+            ...textStyles,
+            ...textAlignStyle,
+            ...FontWeight,
+          },
+          style,
+        ]}>
+        <Text
+          style={{
+            backgroundColor: line === 'through' ? 'white' : 'transparent',
+          }}>
+          {children}
+        </Text>
+      </Text>
+    </View>
   );
 }
 
