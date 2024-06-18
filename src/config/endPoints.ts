@@ -234,18 +234,6 @@ export const APIS: any = {
         method: 'POST',
       },
     },
-    CARDS: {
-      LIST: {
-        url: `${API_BASIC_URL.PUBLIC_API}mastercard/get`,
-        method: 'GET',
-        useMock: false,
-        mock: Mock.MockedPaymentCards,
-      },
-      DELETE: {
-        url: `${API_BASIC_URL.PUBLIC_API}mastercard/delete`,
-        method: 'DELETE',
-      },
-    },
   },
   PRIVATE: {
     PAYMENT: {
@@ -383,6 +371,18 @@ export const APIS: any = {
       SAVE_FORM: {
         url: `${API_BASIC_URL.SECURED_API}service-request/save`,
         method: 'POST',
+      },
+    },
+    CARDS: {
+      LIST: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/get`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.MockedPaymentCards,
+      },
+      DELETE: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete`,
+        method: 'DELETE',
       },
     },
   },

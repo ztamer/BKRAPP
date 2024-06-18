@@ -96,7 +96,6 @@ const ListItem = ({
               initialValue={3}
               max={6}
               min={1}
-              displayTracker={false}
               width={moderateScale(330)}
               onChange={newVal => console.log(newVal.value)}
             />

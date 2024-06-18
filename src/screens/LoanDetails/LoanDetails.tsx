@@ -109,7 +109,6 @@ const LoanDetails = ({
                 initialValue={1}
                 max={6}
                 min={1}
-                displayTracker={false}
                 width={moderateScale(330)}
                 onChange={newVal => console.log(newVal.value)}
               />
