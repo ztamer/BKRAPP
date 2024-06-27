@@ -1,22 +1,30 @@
 import React from 'react';
-import { UserLoansScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
 import { View } from 'react-native';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
+import { useSelector } from 'react-redux';
+import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
+import { moderateScale } from '@/helpers/dim';
+import * as env from '../../../../env.json';
 
-const PaymentPage = ({ route }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
-  const { sessionID } = route.params;
+const PaymentPage = () => {
+  const intObjPayment: string = useSelector(getPaymentInitiatorSelector);
 
   return (
     <View
       style={{
-        height: SCREEN_HEIGHT,
+        height: SCREEN_HEIGHT - moderateScale(60),
         width: SCREEN_WIDTH,
       }}>
       <WebView
         source={{
-          uri: `https://qg857.wiremockapi.cloud/mastercard?id=${sessionID}`, // TODO: Update the link later but keep the sessionID
+          uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment}`,
+        }}
+        onError={(e: any) => {
+          console.log(e);
+        }}
+        onHttpError={(e: any) => {
+          console.log('httperror', e?.nativeEvent);
         }}
         javaScriptEnabled
         domStorageEnabled
@@ -25,6 +33,7 @@ const PaymentPage = ({ route }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
         allowFileAccess
         allowFileAccessFromFileURLs
         allowUniversalAccessFromFileURLs
+        originWhitelist={['*']}
         incognito={false}
         mixedContentMode={'always'}
         onMessage={(event: WebViewMessageEvent) => {

@@ -147,8 +147,11 @@
     color: rgba(44, 44, 44, 0.45);
  }
   .col-form-label {
-    font-family: Rubik-medium, serif;
-    font-size: 11px;
+  font-family: Rubik-medium, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #565656;
  }
   .choices[data-type*=select-one]:after {
     border: none;
@@ -427,17 +430,17 @@
       right: 0;
    }
  }
-  .btn {
-    min-width: 100px;
-    border-radius: 7px;
-    font-size: 15px;
-    font-family: "rubik-medium", serif;
- }
-  .btn-primary {
-    background: #4d37d9 !important;
-    border-color: #4d37d9 !important;
-    margin-left: 5px;
- }
+ .btn {
+  min-width: 100px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-family: "IBMPlexSans-Regular", serif;
+}
+.btn-primary {
+  background: #006A73 !important;
+  border-color: #006A73 !important;
+  margin-left: 5px;
+}
  /** Switch -------------------------------------*/
   .switch-bloc {
     margin-top: 1.05rem;
@@ -862,4 +865,47 @@ table th, table td {
     padding: 8px; /* Adjust padding as needed */
     box-sizing: border-box; /* Ensure border-box sizing */
     flex: 1; /* Allow cells to expand within row */
+}
+
+
+/* Add by Rached for testing purposes */
+.surfaceLimeBg {
+  background-color: rgba(249, 251, 234, 0.9) ;
+}
+
+.loanInfoSection {
+  padding: 16px;
+  gap: 24px;
+  background-color: #fff;
+  box-shadow: 0px 12px 32px -12px #003A3F26;
+  border-radius: 20px;
+}
+
+.loanInfoBackgroundImage {
+  justify-content: flex-end;
+}
+
+.finance-amount-container {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif; /* You can adjust the font here */
+}
+
+.finance-amount-container span {
+  font-size: 14px;
+  color: #666;
+  margin-right: 10px;
+}
+
+.finance-amount-input {
+  font-size: 36px;
+  font-weight: bold;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+}
+
+.finance-amount-currency {
+  font-size: 14px;
+  margin-left: 5px;
 }

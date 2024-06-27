@@ -57,7 +57,7 @@ export type UserLoansStackParamList = {
   [Pages.MAKE_PAYMENT]: { paymentDetails: any };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
   [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
-  [Pages.PAYMENT_PAGE]: { sessionID: string };
+  [Pages.PAYMENT_PAGE]: undefined;
   [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
 };
 

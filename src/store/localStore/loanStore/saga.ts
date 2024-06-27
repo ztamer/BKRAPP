@@ -45,7 +45,7 @@ function* initiatePayment(data: AnyAction): Generator<any, any, any> {
       globalApplicationContext as IApplicationContext,
     );
     const currentActiveLoan: Response = yield loanServices.initiateLoanPayment(
-      data,
+      data?.payload,
     );
     yield put(successInitiatePaymentAction(currentActiveLoan));
   } catch (e) {

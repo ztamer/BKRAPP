@@ -62,6 +62,8 @@ module.exports = {
     '@typescript-eslint/no-use-before-define': 'off',
     '@typescript-eslint/no-unsafe-call': 'off',
     '@typescript-eslint/no-unused-expressions': 'off',
+    '@typescript-eslint/no-floating-promises': 'off',
+    'react-hooks/rules-of-hooks': 'error',
     quotes: [
       'error',
       'single',

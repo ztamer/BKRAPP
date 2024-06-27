@@ -54,10 +54,9 @@ export class LoanServices {
         .invoke(
           this.applicationContext.getApiConfig().PRIVATE.PAYMENT
             .INITIATE_PAYMENT,
+          {},
           {
-            ...value,
-          },
-          {
+            queryParams: { ...value },
             headers: {
               Timezone: getTimezone(),
             },

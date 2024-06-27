@@ -104,7 +104,7 @@ const LoanDetails = ({
                 Remaining
               </BaseText>
             </View>
-            <View style={gutters.marginVertical_16}>
+            <View style={(gutters.marginVertical_16, gutters.marginBottom_40)}>
               <Slider
                 initialValue={1}
                 max={6}

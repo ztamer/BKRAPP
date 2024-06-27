@@ -23,6 +23,7 @@ interface TaskProps {
   onCustomEvent?: any;
   ocrUser?: object;
   setWebViewHeight?: any;
+  bgColor?: string;
 }
 export const Task: FunctionComponent<TaskProps> = ({
   task,
@@ -30,6 +31,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   change,
   onProcessEnd,
   processName,
+  bgColor,
   ...props
 }) => {
   const dispatch = useDispatch();
@@ -155,6 +157,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         taskForm={taskForm}
         onCustomEvent={props.onCustomEvent}
         submission={submission}
+        bgColor={bgColor}
         onChange={change}
         onSubmit={(data: any) => {
           if (submit) {

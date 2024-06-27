@@ -119,7 +119,7 @@ export const APIS: any = {
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
         method: 'POST',
-        useMock: false,
+        useMock: true,
         mock: Mock.ValifyMock.userData,
       },
     },
@@ -238,15 +238,19 @@ export const APIS: any = {
   PRIVATE: {
     PAYMENT: {
       INITIATE_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/createsession`,
-        method: 'POST',
+        url: `${API_BASIC_URL.SECURED_API}payment/session`,
+        method: 'GET',
       },
       MAKE_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/pay`,
+        url: `${API_BASIC_URL.SECURED_API}payment/pay`,
         method: 'PUT',
       },
       MAKE_TOKEN_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/paywithtoken`,
+        url: `${API_BASIC_URL.SECURED_API}payment/paywithtoken`,
+        method: 'PUT',
+      },
+      VERIFY: {
+        url: `${API_BASIC_URL.SECURED_API}payment/paywithtoken`,
         method: 'PUT',
       },
     },

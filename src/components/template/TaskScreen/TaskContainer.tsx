@@ -15,6 +15,7 @@ interface DetailsProps {
   additionalData: any;
   ocrUser?: any;
   setWebViewHeight?: any;
+  bgColor?: string;
 }
 const TaskContainer: FunctionComponent<DetailsProps> = ({
   task,
@@ -26,6 +27,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   additionalData,
   ocrUser,
   setWebViewHeight,
+  bgColor,
 }) => {
   const { layout } = useTheme();
   const dispatch = useDispatch();
@@ -139,6 +141,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         submit={setSubmitListener}
         onCustomEvent={onCustomEvent}
         onProcessEnd={onProcessEnd}
+        bgColor={bgColor}
       />
     </View>
   );

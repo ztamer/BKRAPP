@@ -23,7 +23,11 @@ const colorsLight = {
   secondary: '#809ED1',
   secondaryDark: '#49499C',
 
-  // lime colors:
+  // lime Primary colors:
+  primaryLime: '#C3D72D',
+  primaryLimeDark: '#006A73',
+  primaryLimeLight: '#E3DAD6',
+
   surfaceLime: 'rgba(249, 251, 234, 0.9)',
 
   // Alert colors:
