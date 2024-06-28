@@ -16,6 +16,7 @@ body {
     border-top-right-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
     height: 56px;
+    background-color: transparent !important;
 }
 .input-group .input-group-append {
     position: absolute;
@@ -27,10 +28,12 @@ body {
     height: 56px;
     border-radius: 12px;
 }
-.input-bottom-border {
+.input-bottom-border input{
     border: 0;
     border-radius: 0;
     border-bottom: 1px solid #B0D1D4;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
 }
 .btn {
     height: 56px;
@@ -61,4 +64,16 @@ body {
     color: #006A73;
     text-decoration: underline;
     font-family: 'IBMPlexSans-Bold', sans-serif;
+}
+.borderless-input .form-control {
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+.borderless-input .field-label {
+    font-size: 12px;
+}
+.borderless-input .field-content {
+    flex: 14 !important;
 }

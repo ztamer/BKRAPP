@@ -27,6 +27,13 @@ body {
     height: 56px;
     border-radius: 12px;
 }
+.input-bottom-border input{
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #B0D1D4;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
 .btn {
     height: 56px;
     padding: 10px 32px 10px 32px;
@@ -47,8 +54,13 @@ body {
     background-color: transparent;
 }
 .card-widget {
-    background-color: white;
+    background-color: black;
     box-shadow: 0px 12px 32px -12px #003A3F26;
     border-radius: 20px;
     padding: 16px;
+}
+.text-link {
+    color: #006A73;
+    text-decoration: underline;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
 }
