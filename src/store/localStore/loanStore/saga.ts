@@ -59,9 +59,9 @@ function* lancePayment(data: AnyAction): Generator<any, any, any> {
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const currentActiveLoan: Response =
-      yield loanServices.makeLoanPaymentWithCard(data);
-    yield put(successMakeNewCardPaymentAction(currentActiveLoan));
+    const paymentResponse: Response =
+      yield loanServices.makeLoanPaymentWithCard(data?.payload);
+    yield put(successMakeNewCardPaymentAction(paymentResponse));
   } catch (e) {
     yield put(errorMakeNewCardPaymentAction(e));
     LoggerService.error(e);
