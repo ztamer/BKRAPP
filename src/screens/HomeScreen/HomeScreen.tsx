@@ -85,7 +85,6 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               borders.roundedTopEnd_20,
               borders.roundedTopStart_20,
               backgrounds.primaryLight500,
-              { marginVertical: 'auto' },
             ]}>
             <View style={[layout.width60]}>
               <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
