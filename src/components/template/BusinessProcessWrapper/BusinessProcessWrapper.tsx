@@ -37,7 +37,7 @@ function BusinessProcessWrapper({
   const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
   const routeName =
-    navigation.getState().routes[navigation.getState().index].name;
+    navigation?.getState()?.routes[navigation?.getState?.().index]?.name;
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
       {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (

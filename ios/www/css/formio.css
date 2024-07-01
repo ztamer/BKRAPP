@@ -16,6 +16,7 @@ body {
     border-top-right-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
     height: 56px;
+    background-color: transparent !important;
 }
 .input-group .input-group-append {
     position: absolute;
@@ -54,7 +55,7 @@ body {
     background-color: transparent;
 }
 .card-widget {
-    background-color: black;
+    background-color: white;
     box-shadow: 0px 12px 32px -12px #003A3F26;
     border-radius: 20px;
     padding: 16px;
@@ -63,4 +64,16 @@ body {
     color: #006A73;
     text-decoration: underline;
     font-family: 'IBMPlexSans-Bold', sans-serif;
+}
+.borderless-input .form-control {
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+.borderless-input .field-label {
+    font-size: 12px;
+}
+.borderless-input .field-content {
+    flex: 14 !important;
 }
