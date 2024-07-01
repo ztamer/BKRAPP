@@ -91,6 +91,9 @@ function IdentityScanner({
         break;
       case 7004:
         console.error('errorMessage ', errorMessage);
+        break;
+      case 7005:
+        console.error('errorMessage ', errorMessage);
         dispatch(UserIdentityModule.actions.getValifyTokenAction());
         break;
       default:
