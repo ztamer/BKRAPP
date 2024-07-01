@@ -247,7 +247,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
           style={[
             gutters.paddingHorizontal_5,
             borders.rounded_8,
-            borders.w_1,
+            common.borderOne,
             layout.row,
             layout.z10,
             layout.justifyBetween,
@@ -284,7 +284,10 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
                 modalVisible && (layout.rotate90 as StyleProp<ViewStyle>),
                 gutters.padding_5,
               ]}>
-              <ArrowPointIcon width={5} height={9} />
+              <ArrowPointIcon
+                width={moderateScale(18)}
+                height={moderateScale(18)}
+              />
             </View>
           ) : (
             arrowIcon

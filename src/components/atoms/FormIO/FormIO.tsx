@@ -88,10 +88,7 @@ const FormIo: FunctionComponent<Props> = ({
         originWhitelist={['*']}
         javaScriptEnabled
         source={{
-          uri:
-            Platform.OS === 'android'
-              ? 'file:///android_asset/www/index.html'
-              : './www/index.html',
+          uri: 'http://10.0.2.2:3000',
         }}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);

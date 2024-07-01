@@ -32,7 +32,10 @@ const AlphabetButton = ({
           height: HEIGHT,
         },
       ]}>
-      <BaseText weight={TextWeight.Bold} variant={TextVariant.L}>
+      <BaseText
+        color={letter === selectedChar ? 'primary' : 'dark'}
+        weight={TextWeight.Bold}
+        variant={TextVariant.L}>
         {letter}
       </BaseText>
     </TouchableOpacity>

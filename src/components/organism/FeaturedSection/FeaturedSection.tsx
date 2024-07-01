@@ -28,6 +28,7 @@ const FeaturedSection = ({ data, onPress }: FeaturedProps) => {
   };
   const renderFeaturedItem: ListRenderItem<Featured> = ({ item }) => (
     <DescribedIllustration
+      isDashboard
       key={item.id}
       navigateToDetails={() => {
         onPress(toString(item.id));

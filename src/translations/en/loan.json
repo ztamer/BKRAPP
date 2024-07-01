@@ -3,9 +3,9 @@
   "Starting_Price": "Starting Price",
   "Loan_List_Title": "Loan List",
   "Loan_Details": "Loan details",
-  "Apply_btn": "Apply for loan",
+  "Apply_btn": "Apply for a loan",
   "OrganizationDetails": {
-    "Academic_Levels": "Level",
+    "Academic_Levels": "Education Level",
     "School_year": "School year"
   },
   "SimulatorScreen": {

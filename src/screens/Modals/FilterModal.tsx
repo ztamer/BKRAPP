@@ -102,8 +102,11 @@ const FilterModal = () => {
       handleClose={closeBottomSheet}>
       <ScrollView>
         <View style={[gutters.marginVertical_12, layout.flex_1]}>
-          <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
-            Sorting
+          <BaseText
+            variant={TextVariant.H3}
+            weight={TextWeight.Bold}
+            style={[gutters.marginHorizontal_14]}>
+            Sort by
           </BaseText>
           {SortingCriteriaMock &&
             SortingCriteriaMock.map(criteria => (
@@ -115,11 +118,14 @@ const FilterModal = () => {
               />
             ))}
           <BaseText textAlign={'center'} color={'gray100'}>
-            ______________________________________
+            ______________________________
           </BaseText>
         </View>
         <View style={[gutters.marginVertical_12]}>
-          <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
+          <BaseText
+            variant={TextVariant.H3}
+            weight={TextWeight.Bold}
+            style={[gutters.marginHorizontal_14]}>
             City
           </BaseText>
           {citiesInEgypt &&

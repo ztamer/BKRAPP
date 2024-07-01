@@ -8,11 +8,13 @@ interface ClauseProps {
   imageLink?: string;
   descriptiveText?: string;
   navigateToDetails?: () => void;
+  isDashboard?: boolean;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
   imageLink,
   descriptiveText = '',
   navigateToDetails,
+  isDashboard = false,
 }) => {
   const { gutters, fonts, layout, borders, backgrounds } = useTheme();
   return (
@@ -21,7 +23,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
       style={[
         gutters.marginHorizontal_5,
         gutters.padding_5,
-        layout.row,
+        isDashboard ? layout.row : layout.col,
         borders.rounded_16,
         backgrounds.light,
         layout.itemsCenter,
@@ -39,7 +41,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         style={[
           layout.z1,
           layout.flex_1,
-          { width: moderateScale(30), height: moderateScale(50) },
+          { width: moderateScale(70), height: moderateScale(50) },
         ]}
       />
       <Text
@@ -48,7 +50,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           fonts.textLeft,
           fonts.textDark,
           fonts.size_12,
-          { width: moderateScale(180) },
+          isDashboard && { width: moderateScale(180) },
         ]}>
         {descriptiveText}
       </Text>

@@ -61,7 +61,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
               { height: 180, backgroundColor: '#E3DAD6', minWidth: '48%' },
             ]}>
             <View style={[layout.relative, layout.fullHeight]}>
-              <BaseText variant={TextVariant.M}>
+              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
                 {i18next.language === Languages.AR ? item.nameAr : item.nameEn}
               </BaseText>
               <ImageVariant

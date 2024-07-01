@@ -115,6 +115,9 @@ const common = () => {
         borderColor: '#0D4261',
       },
       borderSecondaryReset: {
+        borderColor: '#CCCCCC',
+      },
+      borderGray: {
         borderColor: rgba('#0D4261', 0.2),
       },
       textInputContainer: {
@@ -126,6 +129,11 @@ const common = () => {
       divider: {
         borderBottomWidth: 1,
         borderBottomColor: '#CBD2E0',
+        width: moderateScale(330),
+      },
+      dividerLarge: {
+        borderBottomWidth: 4,
+        borderBottomColor: '#DEEBED',
         width: moderateScale(330),
       },
       bullet: {

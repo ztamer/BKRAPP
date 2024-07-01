@@ -5,6 +5,7 @@ import {
   StyleProp,
   TextStyle,
   TouchableOpacity,
+  View,
   ViewStyle,
 } from 'react-native';
 import { BaseText } from '@/components/atoms';
@@ -19,6 +20,8 @@ interface BaseButtonProps {
   height?: number;
   light?: boolean;
   disabled?: boolean;
+  leftIcon?: React.ReactNode;
+  type?: string | undefined;
 }
 
 const BaseButton: React.FC<BaseButtonProps> = ({
@@ -30,26 +33,41 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   labelStyle,
   light,
   disabled = false,
+  leftIcon = false,
+  type,
 }) => {
-  const { common, layout, backgrounds, borders } = useTheme();
+  const { common, layout, backgrounds, borders, gutters } = useTheme();
+
+  const getBackgroundColor = (ButtonType: string | undefined) => {
+    switch (ButtonType) {
+      case 'primary':
+        return backgrounds.primaryLight600;
+      case 'secondary':
+        return backgrounds.secondary;
+      default:
+        return backgrounds.light;
+    }
+  };
 
   return (
     <TouchableOpacity
       style={[
-        borders.rounded_50,
+        borders.rounded_10,
         common.borderOne,
         borders.w_1,
         borders.primary,
-        light ? backgrounds.primary : backgrounds.light,
+        getBackgroundColor(type),
         disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
+        leftIcon ? layout.row : layout.col,
         {
           width: width ?? moderateScale(100),
           height: height ?? moderateScale(48),
         },
       ]}
       onPress={onPress}>
+      {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
       <BaseText
         variant={TextVariant.H3}
         textAlign={'center'}

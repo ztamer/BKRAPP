@@ -16,6 +16,7 @@ const colorsLight = {
   primaryLight: '#C3D72D',
   primaryLight400: '#ecf3be',
   primaryLight500: '#D1E4E6',
+  primaryLight600: '#E6F0F1',
   dark: '#2C2C2C',
   light: '#FFFFFF',
   base: '#F8FCFC',

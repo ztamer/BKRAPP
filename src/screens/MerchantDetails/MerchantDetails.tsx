@@ -10,9 +10,12 @@ import {
   ListRenderItem,
   ScrollView,
   StyleSheet,
+  TouchableOpacity,
   View,
+  StyleProp,
+  ViewStyle,
 } from 'react-native';
-import { DropDownSelectBox, LabeledIcon } from '@/components/molecules';
+import { DropDownSelectBox } from '@/components/molecules';
 import { toNumber } from 'lodash';
 import {
   MerchantBranchAcademicYearDto,
@@ -26,18 +29,30 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { Workflows } from '@/enums/Workflows';
 import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
-import { LetterIcon, NetworkIcon, PhoneIcon } from '@/components/atoms/Icons';
+import {
+  ArrowPointIcon,
+  LetterIcon,
+  NetworkIcon,
+  PhoneIcon,
+} from '@/components/atoms/Icons';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import LinearGradient from 'react-native-linear-gradient';
 
 function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { fonts, gutters, layout, common, borders } = useTheme();
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleToggle = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const { fonts, gutters, layout, common, borders, backgrounds } = useTheme();
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
@@ -144,51 +159,73 @@ function MerchantDetailsScreen({
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
           />
-          <ImageVariant
-            source={require('@/__mocks__/images/home/BIS.png')}
-            style={[styles.image, borders.rounded_8, gutters.marginTop_32]}
-          />
           <View
             style={[
               layout.row,
               layout.rowHCenter,
-              layout.justifyAround,
-              gutters.columnGap_20,
+              gutters.marginTop_32,
+              layout.justifyBetween,
+              layout.fullWidth,
             ]}>
-            <LabeledIcon
+            <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+              {orgDetails.merchant?.nameEn}
+            </BaseText>
+            <ImageVariant
+              source={require('@/__mocks__/images/home/BIS.png')}
+              style={[styles.image, borders.rounded_8]}
+            />
+          </View>
+
+          <View
+            style={[
+              layout.fullWidth,
+              layout.row,
+              layout.rowHCenter,
+              layout.justifyAround,
+              gutters.columnGap_10,
+              gutters.paddingTop_20,
+            ]}>
+            <BaseButton
+              type={'primary'}
+              label={'Call'}
+              onPress={handleLoanSimulatorRequest}
               leftIcon={
                 <PhoneIcon
                   width={moderateScale(18)}
                   height={moderateScale(18)}
+                  fill={backgrounds.primary.backgroundColor}
                 />
               }
-              label={'Call'}
-              underlineLabel
-              onPress={() => console.log('do smthing')}
+              style={[common.borderNone]}
+              labelStyle={fonts.size_16}
             />
-            <BaseText>|</BaseText>
-            <LabeledIcon
-              leftIcon={
-                <NetworkIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                />
-              }
-              label={'Website'}
-              underlineLabel
-              onPress={() => console.log('do smthing')}
-            />
-            <BaseText>|</BaseText>
-            <LabeledIcon
+            <BaseButton
+              type={'primary'}
+              label={'Mail'}
+              onPress={handleLoanSimulatorRequest}
               leftIcon={
                 <LetterIcon
                   width={moderateScale(18)}
                   height={moderateScale(18)}
+                  fill={backgrounds.primary.backgroundColor}
                 />
               }
-              label={'Email'}
-              underlineLabel
-              onPress={() => console.log('do smthing')}
+              style={[common.borderNone]}
+              labelStyle={fonts.size_16}
+            />
+            <BaseButton
+              type={'primary'}
+              label={'Site'}
+              onPress={handleLoanSimulatorRequest}
+              leftIcon={
+                <NetworkIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                  fill={backgrounds.primary.backgroundColor}
+                />
+              }
+              style={[common.borderNone]}
+              labelStyle={fonts.size_16}
             />
           </View>
           <View
@@ -196,16 +233,59 @@ function MerchantDetailsScreen({
               gutters.rowGap_14,
               gutters.marginVertical_16,
               gutters.paddingBottom_24,
-              common.divider,
+              gutters.paddingTop_24,
+              common.dividerLarge,
             ]}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
               About the school
             </BaseText>
-            <BaseText variant={TextVariant.M}>
-              {i18next.language === Languages.AR
-                ? orgDetails.descriptionAr
-                : orgDetails.descriptionEn}
-            </BaseText>
+            <View style={styles.container}>
+              <BaseText variant={TextVariant.M}>
+                {orgDetails.descriptionEn.substring(0, 200)}{' '}
+                {/* Show first 200 characters */}
+                {isExpanded && orgDetails.descriptionEn.substring(200)}{' '}
+                {/* Show the rest if expanded */}
+              </BaseText>
+              {!isExpanded && orgDetails.descriptionEn.length > 200 && (
+                <LinearGradient
+                  colors={['transparent', '#FAFAFA']}
+                  style={styles.background}
+                />
+              )}
+              {orgDetails.descriptionEn.length > 200 && (
+                <TouchableOpacity
+                  onPress={handleToggle}
+                  style={[
+                    layout.row,
+                    layout.justifyBetween,
+                    layout.itemsCenter,
+                    gutters.paddingTop_16,
+                    common.borderSecondaryReset,
+                    {
+                      width: Dim.getHorizontalDimension(150),
+                    },
+                  ]}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    weight={TextWeight.Bold}
+                    color={'primary'}>
+                    {isExpanded ? 'View Less Details' : 'View More Details'}
+                  </BaseText>
+                  <View>
+                    <ArrowPointIcon
+                      style={[
+                        isExpanded &&
+                          (layout.rotate180 as StyleProp<ViewStyle>),
+                        gutters.padding_5,
+                      ]}
+                      fill={backgrounds.primary.backgroundColor}
+                      width={moderateScale(18)}
+                      height={moderateScale(18)}
+                    />
+                  </View>
+                </TouchableOpacity>
+              )}
+            </View>
           </View>
           <View style={gutters.rowGap_14}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
@@ -228,44 +308,53 @@ function MerchantDetailsScreen({
               </>
             )}
           </View>
-          {selectedAcademicLevel && (
-            <>
-              <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+          <View
+            style={[
+              gutters.marginVertical_12,
+              gutters.padding_16,
+              layout.center,
+              layout.fullWidth,
+              borders.rounded_20,
+            ]}>
+            {selectedAcademicLevel && (
+              <>
+                <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+                <BaseText
+                  weight={TextWeight.SemiBold}
+                  style={[gutters.marginVertical_16]}>
+                  <BaseText weight={TextWeight.Bold}>
+                    {selectedAcademicLevel.tuitionFees.minAmount} EGP
+                  </BaseText>
+                  ~
+                  <BaseText weight={TextWeight.Bold}>
+                    {selectedAcademicLevel.tuitionFees.maxAmount} EGP
+                  </BaseText>
+                </BaseText>
+              </>
+            )}
+            {!currentLoanRequest || !isUserAuthenticated ? (
+              <BaseButton
+                label={t('Apply_btn')}
+                onPress={handleLoanSimulatorRequest}
+                style={[
+                  gutters.marginBottom_40,
+                  layout.center,
+                  backgrounds.primary,
+                ]}
+                labelStyle={[fonts.size_16, { color: '#C3D72D' }]}
+                width={moderateScale(259)}
+                height={moderateScale(39)}
+              />
+            ) : (
               <BaseText
-                weight={TextWeight.SemiBold}
-                style={[gutters.marginVertical_16]}>
-                <BaseText weight={TextWeight.Bold}>
-                  {selectedAcademicLevel.tuitionFees.minAmount} EGP
-                </BaseText>
-                __
-                <BaseText weight={TextWeight.Bold}>
-                  {selectedAcademicLevel.tuitionFees.maxAmount} EGP
-                </BaseText>
+                textAlign={'center'}
+                color={'gray200'}
+                variant={TextVariant.M}>
+                You have a lone request Under process! you are not allowed to
+                proceed for another
               </BaseText>
-            </>
-          )}
-          {!currentLoanRequest || !isUserAuthenticated ? (
-            <BaseButton
-              label={t('Apply_btn')}
-              onPress={handleLoanSimulatorRequest}
-              style={[
-                gutters.marginVertical_16,
-                gutters.marginBottom_40,
-                layout.center,
-              ]}
-              labelStyle={fonts.size_16}
-              width={moderateScale(259)}
-              height={moderateScale(39)}
-            />
-          ) : (
-            <BaseText
-              textAlign={'center'}
-              color={'gray200'}
-              variant={TextVariant.M}>
-              You have a lone request Under process! you are not allowed to
-              proceed for another
-            </BaseText>
-          )}
+            )}
+          </View>
         </View>
       </ScrollView>
     </SafeScreen>
@@ -276,6 +365,20 @@ const styles = StyleSheet.create({
   image: {
     width: Dim.getDimension(85),
     height: Dim.getDimension(81),
+  },
+
+  gradient: {
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+  },
+  background: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: '100%',
   },
 });
 

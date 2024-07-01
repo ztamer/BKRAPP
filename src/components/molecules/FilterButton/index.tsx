@@ -3,7 +3,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { TickIcon } from '@/components/atoms/Icons';
+import { CheckIcon } from '@/components/atoms/Icons';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
 import { moderateScale } from '@/helpers/dim';
 
@@ -19,13 +19,21 @@ const FilterButton: React.FC<FilterButtonProps> = ({
   onSelect,
   type = 'radio',
 }) => {
-  const { colors, layout, gutters } = useTheme();
+  const { colors, layout, gutters, backgrounds } = useTheme();
 
   return (
     <TouchableOpacity
       onPress={onSelect}
-      style={[layout.row, layout.justifyBetween, gutters.marginVertical_10]}>
-      <BaseText variant={TextVariant.M} weight={TextWeight.SemiBold}>
+      style={[
+        layout.row,
+        layout.justifyBetween,
+        gutters.marginVertical_5,
+        gutters.padding_12,
+        { backgroundColor: isSelected ? '#C3D72D' : 'transparent' },
+      ]}>
+      <BaseText
+        variant={TextVariant.M}
+        weight={isSelected ? TextWeight.SemiBold : TextWeight.Regular}>
         {label}
       </BaseText>
       {type === 'radio' ? (
@@ -37,8 +45,10 @@ const FilterButton: React.FC<FilterButtonProps> = ({
               height: moderateScale(20),
               width: moderateScale(20),
               borderRadius: moderateScale(10),
-              borderWidth: moderateScale(2),
-              borderColor: colors.primary,
+              borderWidth: isSelected ? moderateScale(4) : moderateScale(2),
+              borderColor: isSelected
+                ? backgrounds.primary.backgroundColor
+                : colors.gray100,
             },
           ]}>
           {isSelected && (
@@ -47,7 +57,7 @@ const FilterButton: React.FC<FilterButtonProps> = ({
                 height: moderateScale(10),
                 width: moderateScale(10),
                 borderRadius: moderateScale(5),
-                backgroundColor: colors.primary,
+                backgroundColor: colors.primaryLight,
               }}
             />
           )}
@@ -58,17 +68,27 @@ const FilterButton: React.FC<FilterButtonProps> = ({
           style={[
             layout.row,
             layout.center,
-            gutters.marginHorizontal_10,
             layout.justifyCenter,
             {
               height: moderateScale(20),
               width: moderateScale(20),
               borderRadius: moderateScale(5),
               borderWidth: moderateScale(2),
-              borderColor: colors.primary,
+              borderColor: isSelected
+                ? backgrounds.primary.backgroundColor
+                : colors.gray100,
+              backgroundColor: isSelected
+                ? backgrounds.primary.backgroundColor
+                : 'transparent',
             },
           ]}>
-          {isSelected && <TickIcon />}
+          {isSelected && (
+            <CheckIcon
+              fill={'#C3D72D'}
+              width={moderateScale(18)}
+              height={moderateScale(20)}
+            />
+          )}
         </Animated.View>
       )}
     </TouchableOpacity>

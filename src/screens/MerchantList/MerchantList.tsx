@@ -28,7 +28,7 @@ import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import {
   EducationalSystem,
@@ -259,6 +259,7 @@ const MerchantList = ({
                 ]}>
                 <BaseText
                   variant={TextVariant.M}
+                  weight={TextWeight.Bold}
                   color={
                     selectedSystem === item.id ? 'primaryLight' : 'primary'
                   }>
