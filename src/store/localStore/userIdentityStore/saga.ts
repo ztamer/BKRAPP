@@ -48,7 +48,9 @@ function* getIdentityVerificationToken(
     );
     console.warn('data.payload', data.payload);
 
-    const listIssued: any = yield identityServices.fetchOCRToken(data.payload);
+    const listIssued: any = yield identityServices.fetchOCRToken(
+      data.payload as boolean,
+    );
     yield put(successGetValifyTokenAction(listIssued));
   } catch (e) {
     yield put(errorGetValifyTokenAction(e));

@@ -23,15 +23,16 @@ export class UserIdentityServices {
    * @returns {Promise}
    */
 
-  fetchOCRToken(value: any) {
+  fetchOCRToken(value = false) {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.VALIFY.GET_VALIFY_TOKEN,
+          {},
           {
-            ...value,
-          },
-          {
+            queryParams: {
+              refresh: value,
+            },
             headers: {
               Timezone: getTimezone(),
             },
