@@ -27,9 +27,7 @@ export const useValifyOCR = ({
   undefined
 >) => {
   const dispatch = useDispatch();
-  const [authToken, setAuthToken] = useState<string | undefined>(
-    'Tutpm1h41hicebMzjDxDTYLOXr4IgH',
-  );
+  const [authToken, setAuthToken] = useState<string | undefined>();
 
   // Params
   const token = useSelector(getValifyTokenSelector);
@@ -69,7 +67,7 @@ export const useValifyOCR = ({
     if (token) {
       setAuthToken(token as string);
     } else {
-      // dispatch(UserIdentityModule.actions.getValifyTokenAction());
+      dispatch(UserIdentityModule.actions.getValifyTokenAction());
     }
   }, [token]);
 

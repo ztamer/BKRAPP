@@ -54,6 +54,9 @@ const LoanSimulationScreen = ({
     }
   }, [task]);
   useEffect(() => {
+    return () => dispatch(BusinessProcessModule.actions.clearTask());
+  }, []);
+  useEffect(() => {
     if (
       currentOnboardingStep &&
       currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
