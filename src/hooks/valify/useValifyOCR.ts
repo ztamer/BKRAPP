@@ -1,0 +1,217 @@
+import { FACEMATCH_PARAMS, OCR_LAUNCHING_PARAMS } from '@/config/valifyConfig';
+import { Pages } from '@/enums/Pages';
+import { UserIdentityModule } from '@/store/localStore';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import { ErrorMsgTypes } from '@/store/localStore/alertStore/types';
+import {
+  errorGetScanDataAction,
+  successGetScanDataAction,
+} from '@/store/localStore/userIdentityStore/action';
+import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { ApplicationStackParamList } from '@/types/navigation';
+import { LivenessRootResponse } from '@/types/valify/valifyLivenessResponseType';
+import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { startLiveness } from '@valifysolutions/react-native-vidvliveness';
+import { startOCR } from '@valifysolutions/react-native-vidvocr';
+import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
+import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
+import { useDispatch, useSelector } from 'react-redux';
+
+export const useValifyOCR = ({
+  navigate,
+}: StackNavigationProp<
+  ApplicationStackParamList,
+  Pages.SCANNER_SCREEN,
+  undefined
+>) => {
+  const dispatch = useDispatch();
+  const [authToken, setAuthToken] = useState<string | undefined>();
+
+  // Params
+  const token = useSelector(getValifyTokenSelector);
+
+  // Camera Permission
+  const requestCameraPermission = async () => {
+    try {
+      const cameraPermissionStatus = await check(
+        Platform.OS === 'android'
+          ? PERMISSIONS.ANDROID.CAMERA
+          : PERMISSIONS.IOS.CAMERA,
+      );
+      if (cameraPermissionStatus === RESULTS.GRANTED) {
+        console.log('Camera permission already granted');
+      } else if (cameraPermissionStatus === RESULTS.DENIED) {
+        const requestResult = await request(
+          Platform.OS === 'android'
+            ? PERMISSIONS.ANDROID.CAMERA
+            : PERMISSIONS.IOS.CAMERA,
+        );
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Camera permission granted after request');
+        } else {
+          console.log('Camera permission denied after request');
+        }
+      } else {
+        console.log('Camera permission status:', cameraPermissionStatus);
+      }
+    } catch (error) {
+      console.error('Error requesting camera permission:', error);
+    }
+  };
+
+  // Effects
+  useEffect(() => {
+    void requestCameraPermission();
+    if (token) {
+      setAuthToken(token as string);
+    } else {
+      dispatch(UserIdentityModule.actions.getValifyTokenAction());
+    }
+  }, [token]);
+
+  // ERROR handling
+  const handleLivenessErrors = ({
+    errorCode,
+    errorMessage,
+  }: {
+    errorCode: any;
+    errorMessage: any;
+  }) => {
+    switch (errorCode) {
+      case 5002:
+      case 5039:
+        console.error('message ', errorMessage);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction());
+        break;
+      case 7001:
+        console.error('NO INTERNET ', errorMessage);
+        setTimeout(() => {
+          dispatch(UserIdentityModule.actions.getValifyTokenAction());
+        }, 2000);
+        break;
+      case 7004:
+        console.error('errorMessage ', errorMessage);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction());
+
+        break;
+      case 7005:
+        console.error('errorMessage ', errorMessage);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
+        break;
+      case 7201:
+        console.error('Face Does not match', errorMessage);
+        dispatch(
+          showAlertAction({
+            type: ErrorMsgTypes.Error,
+            message: 'Face does not match the NID picture',
+          }),
+        );
+        break;
+
+      default:
+        console.error('UNKOWEN OCR ERROR ', errorMessage);
+        break;
+    }
+  };
+
+  const handleOCRErrors = ({ code, message }: { code: any; message: any }) => {
+    switch (code) {
+      case 5002:
+      case 5039:
+      case 7004:
+        console.error('message ', message);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction());
+        break;
+      case 7001:
+        console.error('NO INTERNET ', message);
+        setTimeout(() => {
+          dispatch(UserIdentityModule.actions.getValifyTokenAction());
+        }, 2000);
+        break;
+
+      case 7005:
+        console.error('message ', message);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
+        break;
+      default:
+        console.error('UNKOWEN OCR ERROR ', message);
+        break;
+    }
+  };
+
+  // Scanning Actions
+
+  const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
+    await startLiveness({
+      ...FACEMATCH_PARAMS,
+      access_token: authToken,
+      facematch_ocr_transactionId:
+        response.nameValuePairs.ocrResult?.ocrResult.transactionIdFront,
+    })
+      .then((faceMatchResponse: string) => {
+        const parsedFaceMatchResponse: LivenessRootResponse =
+          JSON.parse(faceMatchResponse);
+        const faceMatchValidityTest =
+          parsedFaceMatchResponse &&
+          parsedFaceMatchResponse?.nameValuePairs &&
+          parsedFaceMatchResponse?.nameValuePairs?.state === 'SUCCESS';
+        if (faceMatchValidityTest) {
+          dispatch(successGetScanDataAction(response));
+          // Add a loader here
+          navigate(Pages.USER_INFORMATION_SCREEN);
+        }
+        const { errorCode, errorMessage } =
+          parsedFaceMatchResponse.nameValuePairs;
+        void handleLivenessErrors({
+          errorCode,
+          errorMessage,
+        });
+      })
+      .catch(e => {
+        console.log('ERROR LIVENESS', e);
+      });
+  };
+
+  const handleStartOCR = async () => {
+    await startOCR({ ...OCR_LAUNCHING_PARAMS, access_token: authToken })
+      .then(async (ocrResponse: string) => {
+        const response: OCRResponseRoot = JSON.parse(ocrResponse);
+        const valifyValidityTest =
+          response &&
+          response?.nameValuePairs &&
+          response?.nameValuePairs?.state === 'SUCCESS';
+
+        if (valifyValidityTest) {
+          const { nationalIdBack, nationalIdFront } =
+            response.nameValuePairs.ocrResult.captures;
+
+          if (!nationalIdBack || !nationalIdFront) {
+            console.error(
+              'Invalid OCR captures:',
+              response.nameValuePairs.ocrResult.captures,
+            );
+          }
+
+          if (
+            response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
+          ) {
+            await handleFaceMatchingAction(response);
+          }
+        } else {
+          console.error('invalid ocr response ', response);
+          dispatch(errorGetScanDataAction(response));
+          const { code, message } = response.nameValuePairs?.errors?.[0] ?? {};
+          void handleOCRErrors({
+            code,
+            message,
+          });
+        }
+      })
+      .catch(error => console.log('OCR ERROR', error));
+  };
+  return {
+    launchOCR: handleStartOCR,
+  };
+};

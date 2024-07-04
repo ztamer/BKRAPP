@@ -12,63 +12,60 @@ import {
   SuccessIcon,
 } from '@/components/atoms/Icons';
 import { BaseText } from '@/components/atoms';
-import { getNestedObject } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { ErrorMessagePayload } from '@/store/localStore/alertStore/types';
+import { getShowAlertSelector } from '@/store/localStore/alertStore/selectors';
 
 const AppAlert = () => {
   const { t } = useTranslation(['common']);
   const { layout, borders, gutters, backgrounds } = useTheme();
-  const showAlertStatus = useSelector(AlertModule.selectors.getAlertSelector);
+  const alert: ErrorMessagePayload = useSelector(
+    AlertModule.selectors.getAlertSelector,
+  );
+  // const alertCallBackFunction = useSelector(getCallBackFunction);
+  const showAlertSelector = useSelector(getShowAlertSelector);
+
   const dispatch = useDispatch();
-  const alertStatus = getNestedObject(showAlertStatus, ['payload', 'status']);
   const [type, setType] = useState({ title: 'Success', color: 'success' });
 
   // eslint-disable-next-line consistent-return
   const getAlertMsg = useCallback(() => {
-    if (showAlertStatus) {
-      switch (showAlertStatus?.type) {
+    if (alert) {
+      switch (alert?.type) {
         case ErrorMsgTypes.Error: {
-          switch (alertStatus) {
+          switch (alert?.status) {
             case 403:
             case 401:
               return t('SessionExpired');
             case 400:
-              return showAlertStatus?.payload?.data?.message ?? t('BadRequest');
+              return alert.message ?? t('BadRequest');
             default:
-              return (
-                showAlertStatus?.payload?.header?.errorMsg ?? t('CommonError')
-              );
+              return alert?.message ?? t('CommonError');
           }
         }
         case ErrorMsgTypes.Info:
-          return showAlertStatus?.payload?.header?.errorMsg ===
-            'No active task.'
+          return alert?.message === 'No active task.'
             ? t('IN_PROGRESS')
-            : showAlertStatus?.payload?.header?.errorMsg ||
-                showAlertStatus?.payload ||
-                '';
+            : alert?.message || '';
         case ErrorMsgTypes.Process:
-          return showAlertStatus?.payload?.code === 'OPENED'
+          return alert?.message === 'OPENED'
             ? 'You have a loan request associated to the same device! please login to your account. '
-            : showAlertStatus?.payload;
+            : alert?.message;
         default:
-          return showAlertStatus?.payload;
+          return alert?.message;
       }
     }
-  }, [showAlertStatus]);
+  }, [alert]);
 
   const onCancel = () => {
-    if (alertStatus === 403 || alertStatus === 401) {
+    if (alert?.status === 403 || alert?.status === 401) {
       // globalState
       //   .getStore()
       //   .dispatch(AuthModule.actions.authLogoutRequestAction());
       dispatch(AlertModule.actions.hideAlertAction());
-    } else if (
-      alertStatus === 400 &&
-      showAlertStatus?.payload?.data?.businessCode === 'OTP.304'
-    ) {
+    } else if (alert?.status === 400 && alert?.businessCode === 'OTP.304') {
       dispatch(AlertModule.actions.hideAlertAction());
     } else {
       dispatch(AlertModule.actions.hideAlertAction());
@@ -76,10 +73,10 @@ const AppAlert = () => {
   };
 
   useEffect(() => {
-    if (showAlertStatus) {
+    if (alert) {
       // hide loader in case global laoder was on run status
       dispatch(LoaderModule.actions.hideLoaderAction());
-      switch (showAlertStatus?.type) {
+      switch (alert?.type) {
         case ErrorMsgTypes.Error:
           setType({ title: ErrorMsgTypes.Error, color: 'danger' });
           break;
@@ -96,12 +93,12 @@ const AppAlert = () => {
           setType({ title: 'Unhandled type', color: 'success' });
       }
     }
-  }, [showAlertStatus]);
+  }, [alert]);
 
   return (
     <View>
-      {showAlertStatus && (
-        <Modal isVisible={showAlertStatus} onBackdropPress={() => onCancel()}>
+      {alert && (
+        <Modal isVisible={showAlertSelector} onBackdropPress={() => onCancel()}>
           <View
             style={[
               borders.rounded_8,
@@ -128,7 +125,7 @@ const AppAlert = () => {
                 <CloseIcon width={12} height={12} />
               </Pressable>
             </View>
-            {showAlertStatus && (
+            {alert && (
               <>
                 {type.title === ErrorMsgTypes.Error && (
                   <ErrorIcon style={layout.selfCenter} />

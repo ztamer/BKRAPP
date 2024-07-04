@@ -12,6 +12,7 @@ import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/se
 import { AlertModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -40,10 +41,8 @@ const LoanSimulationScreen = ({
       }
       dispatch(
         AlertModule.actions.showAlertAction({
-          type: 'PROCESS',
-          payload: {
-            code: task.status,
-          },
+          type: ErrorMsgTypes.Process,
+          message: task.status ?? '',
         }),
       );
       navigation.dispatch(
@@ -54,6 +53,9 @@ const LoanSimulationScreen = ({
       ); // TODO should navigate on alert hide action
     }
   }, [task]);
+  useEffect(() => {
+    return () => dispatch(BusinessProcessModule.actions.clearTask());
+  }, []);
   useEffect(() => {
     if (
       currentOnboardingStep &&
