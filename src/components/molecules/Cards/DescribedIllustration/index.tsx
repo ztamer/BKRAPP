@@ -27,7 +27,6 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         borders.rounded_16,
         backgrounds.light,
         layout.itemsCenter,
-        layout.halfWidth,
         {
           height: moderateScale(70),
           //  shadowColor: '#006A7326',
