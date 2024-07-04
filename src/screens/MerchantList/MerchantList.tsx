@@ -187,7 +187,7 @@ const MerchantList = ({
     });
   };
   const renderItem: ListRenderItem<MerchantBranchDto> = ({ item }) => (
-    <View style={[layout.halfWidth]}>
+    <View style={[layout.fullWidth]}>
       <DescribedIllustration
         key={item.merchant?.id}
         navigateToDetails={() => {
@@ -324,7 +324,6 @@ const MerchantList = ({
                   style={[layout.fullWidth, layout.relative]}
                   data={groupedUniversities[letter]}
                   renderItem={renderItem}
-                  horizontal
                   keyExtractor={(
                     university: MerchantBranchDto,
                     index: number,
