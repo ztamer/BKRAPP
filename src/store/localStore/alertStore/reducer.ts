@@ -5,6 +5,7 @@ import { SHOW_ALERT, HIDE_ALERT } from './constant';
 const initialState = {
   showAlert: false,
   alert: null,
+  onConfirm: null,
 };
 
 export const AlertReducer = produce(
@@ -14,10 +15,12 @@ export const AlertReducer = produce(
     switch (action.type) {
       case SHOW_ALERT:
         draft.alert = action.payload;
+        draft.onConfirm = action.payload.action;
         draft.showAlert = true;
         break;
       case HIDE_ALERT:
         draft.alert = null;
+        draft.onConfirm = null;
         draft.showAlert = false;
         break;
       default:

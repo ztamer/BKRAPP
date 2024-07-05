@@ -114,7 +114,7 @@ export const APIS: any = {
     VALIFY: {
       GET_VALIFY_TOKEN: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/accessToken`,
-        method: 'POST',
+        method: 'GET',
       },
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,

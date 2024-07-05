@@ -13,13 +13,14 @@ function copyFolderSync(src, dest) {
     const destPath = path.join(dest, entry);
     const stat = fs.lstatSync(srcPath);
 
-    if (stat.isFile()) {
+    if (entry !== 'server' && stat.isFile()) {
       fs.copyFileSync(srcPath, destPath);
-    } else if (stat.isDirectory()) {
+    } else if (stat.isDirectory() && entry !== 'server') {
       copyFolderSync(srcPath, destPath);
     } else if (stat.isSymbolicLink()) {
       fs.symlinkSync(fs.readlinkSync(srcPath), destPath);
     }
+
   });
 }
 
@@ -42,6 +43,5 @@ if (!fs.existsSync('www')) {
 }
 
 if (fs.existsSync('www')) {
-  copyFolderSync('./www/', './ios/www/');
   copyFolderSync('./www/', './android/app/src/main/assets/www/');
 }

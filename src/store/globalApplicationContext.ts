@@ -1,26 +1,28 @@
+import { APIS } from '@/config/endPoints';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
+import * as AppInfoService from '@/services/appInfo';
 import {
   ApplicationContext,
-  LoaderService,
-  handleAppVersionBody,
-  LoggerService,
   IApplicationContext,
+  LoaderService,
+  LoggerService,
+  handleAppVersionBody,
 } from '@platform/rise-frontend-core';
-import { APIS } from '@/config/endPoints';
-import { getI18n } from 'react-i18next';
-import * as AppInfoService from '@/services/appInfo';
-import { Platform } from 'react-native';
 import {
-  SecretQuestionModule,
   CommonModule,
   CustomModule,
   MainModule,
+  SecretQuestionModule,
 } from '@retail/rise-frontend-state-management';
-import { ErrorMsgTypes } from '@/enums/CustomToast';
+import { getI18n } from 'react-i18next';
+import { Platform } from 'react-native';
 
-import _ from 'lodash';
+import { getNestedObject } from '@/helpers/utils';
 import activeModules from '@/store/modules';
-import { showAlertAction } from './localStore/alertStore/action';
+import _ from 'lodash';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
+import { showAlertAction } from './localStore/alertStore/action';
+import { ErrorMessagePayload } from './localStore/alertStore/types';
 
 class GlobalApplicationContext
   extends ApplicationContext
@@ -65,17 +67,25 @@ class GlobalApplicationContext
 
   handleError(response: any): any {
     LoggerService.log('response Error', response);
-    const data = {
+
+    const alertStatus = getNestedObject(response, ['status']);
+    const businessCode = response?.businessCode;
+    const responseMessage = response?.data?.message;
+
+    const data: ErrorMessagePayload = {
+      status: alertStatus,
+      businessCode,
       type: ErrorMsgTypes.Error,
-      payload: response || { msg: ' error network' },
+      message:
+        responseMessage ?? 'Something went wrong, please try again later',
     };
     this.globalState.getStore().dispatch(showAlertAction(data));
   }
 
   handleInfo(response: any): any {
-    const data = {
+    const data: ErrorMessagePayload = {
       type: ErrorMsgTypes.Info,
-      payload: response || { msg: ' error network' },
+      message: response || ' Something went wrong, please try again later',
     };
     this.globalState.getStore().dispatch(showAlertAction(data));
   }
