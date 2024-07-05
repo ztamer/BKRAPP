@@ -19,7 +19,6 @@ interface Props {
   onCustomEvent?: any;
   onChange?: (event: any) => void;
   setWebViewHeight?: (data: any) => void;
-  bgColor?: string;
 }
 
 const FormIo: FunctionComponent<Props> = ({
@@ -29,9 +28,8 @@ const FormIo: FunctionComponent<Props> = ({
   onCustomEvent,
   onChange,
   setWebViewHeight,
-  bgColor = '#fff',
 }) => {
-  const { layout, backgrounds } = useTheme();
+  const { layout } = useTheme();
   const runFirst = `
   window.formIoPluginProperties = ${
     // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/unbound-method
@@ -43,7 +41,6 @@ const FormIo: FunctionComponent<Props> = ({
   window.enParam = ${JSON.stringify(formioEn)}
   window.arParam = ${JSON.stringify(formioAr)}
   window.formioBaseUrl = ${JSON.stringify(env.GATEWAY_URL)};
-  window.bgColor= ${JSON.stringify(bgColor)}
   `;
 
   useEffect(() => {
@@ -145,7 +142,7 @@ const FormIo: FunctionComponent<Props> = ({
               console.log('received msg from formIO webView', eventType);
           }
         }}
-        style={[layout.fullHeight, layout.fullWidth, backgrounds.surfaceLime]}
+        style={[layout.fullHeight, layout.fullWidth]}
         scalesPageToFit
         startInLoadingState
         injectedJavaScriptBeforeContentLoaded={runFirst}
@@ -173,7 +170,7 @@ const styles = StyleSheet.create({
     height: '100%',
     zIndex: 10,
     marginBottom: moderateScale(-100),
-    backgroundColor: 'rgba(249, 251, 234, 1)',
+    backgroundColor: 'rgba(250, 250, 250, 0.9)',
   },
 });
 
