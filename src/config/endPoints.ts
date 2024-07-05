@@ -234,31 +234,23 @@ export const APIS: any = {
         method: 'POST',
       },
     },
-    CARDS: {
-      LIST: {
-        url: `${API_BASIC_URL.PUBLIC_API}mastercard/get`,
-        method: 'GET',
-        useMock: false,
-        mock: Mock.MockedPaymentCards,
-      },
-      DELETE: {
-        url: `${API_BASIC_URL.PUBLIC_API}mastercard/delete`,
-        method: 'DELETE',
-      },
-    },
   },
   PRIVATE: {
     PAYMENT: {
       INITIATE_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/createsession`,
-        method: 'POST',
+        url: `${API_BASIC_URL.SECURED_API}payment/session`,
+        method: 'GET',
       },
       MAKE_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/pay`,
+        url: `${API_BASIC_URL.SECURED_API}payment/pay`,
         method: 'PUT',
       },
       MAKE_TOKEN_PAYMENT: {
-        url: `${API_BASIC_URL.UNSECURED_API}payment/paywithtoken`,
+        url: `${API_BASIC_URL.SECURED_API}payment/paywithtoken`,
+        method: 'PUT',
+      },
+      VERIFY: {
+        url: `${API_BASIC_URL.SECURED_API}payment/paywithtoken`,
         method: 'PUT',
       },
     },
@@ -383,6 +375,18 @@ export const APIS: any = {
       SAVE_FORM: {
         url: `${API_BASIC_URL.SECURED_API}service-request/save`,
         method: 'POST',
+      },
+    },
+    CARDS: {
+      LIST: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/get`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.MockedPaymentCards,
+      },
+      DELETE: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete`,
+        method: 'DELETE',
       },
     },
   },

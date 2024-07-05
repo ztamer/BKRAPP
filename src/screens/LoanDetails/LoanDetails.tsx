@@ -104,12 +104,11 @@ const LoanDetails = ({
                 Remaining
               </BaseText>
             </View>
-            <View style={gutters.marginVertical_16}>
+            <View style={(gutters.marginVertical_16, gutters.marginBottom_40)}>
               <Slider
                 initialValue={1}
                 max={6}
                 min={1}
-                displayTracker={false}
                 width={moderateScale(330)}
                 onChange={newVal => console.log(newVal.value)}
               />

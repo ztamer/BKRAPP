@@ -1,22 +1,32 @@
-import React from 'react';
-import { UserLoansScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
-import { View } from 'react-native';
+import { moderateScale } from '@/helpers/dim';
+import { makeNewCardPaymentAction } from '@/store/localStore/loanStore/action';
+import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@gorhom/bottom-sheet';
+import React from 'react';
+import { View } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
+import { useDispatch, useSelector } from 'react-redux';
+import * as env from '../../../../env.json';
 
-const PaymentPage = ({ route }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
-  const { sessionID } = route.params;
+const PaymentPage = () => {
+  const intObjPayment: string = useSelector(getPaymentInitiatorSelector);
+  const dispatch = useDispatch();
 
   return (
     <View
       style={{
-        height: SCREEN_HEIGHT,
+        height: SCREEN_HEIGHT - moderateScale(60),
         width: SCREEN_WIDTH,
       }}>
       <WebView
         source={{
-          uri: `https://qg857.wiremockapi.cloud/mastercard?id=${sessionID}`, // TODO: Update the link later but keep the sessionID
+          uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment}`,
+        }}
+        onError={(e: any) => {
+          console.log(e);
+        }}
+        onHttpError={(e: any) => {
+          console.log('httperror', e?.nativeEvent);
         }}
         javaScriptEnabled
         domStorageEnabled
@@ -25,6 +35,7 @@ const PaymentPage = ({ route }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
         allowFileAccess
         allowFileAccessFromFileURLs
         allowUniversalAccessFromFileURLs
+        originWhitelist={['*']}
         incognito={false}
         mixedContentMode={'always'}
         onMessage={(event: WebViewMessageEvent) => {
@@ -34,6 +45,12 @@ const PaymentPage = ({ route }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
             console.log('Received error from WebView:', message.data);
           } else if (message.type === 'success') {
             console.log('Received success from WebView:', message.data);
+            const paymentPayload = {
+              successIndicator: message?.data?.resultIndicator,
+              saveCard: false,
+              isDefault: false,
+            };
+            dispatch(makeNewCardPaymentAction(paymentPayload));
           } else if (message.type === 'cancel') {
             console.log('Received cancel from WebView');
           }

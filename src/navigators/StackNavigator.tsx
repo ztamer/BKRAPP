@@ -1,5 +1,8 @@
 import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import {
+  StackNavigationOptions,
+  createStackNavigator,
+} from '@react-navigation/stack';
 import { Modals, Navigator, Pages } from '@/enums/Pages';
 import {
   AdvancePayment,
@@ -54,7 +57,7 @@ import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<ApplicationStackParamList>();
-  const screenOptionStyle = {
+  const screenOptionStyle: StackNavigationOptions = {
     headerShown: false,
   };
   const { variant } = useTheme();

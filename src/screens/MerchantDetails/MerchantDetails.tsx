@@ -150,7 +150,7 @@ function MerchantDetailsScreen({
       }
       displayBackIcon>
       <ScrollView>
-        <View style={layout.center}>
+        <View style={[layout.center, gutters.marginBottom_40]}>
           <FlatList
             data={aboutMerchantImages}
             renderItem={renderMerchantImage}
@@ -287,7 +287,7 @@ function MerchantDetailsScreen({
               )}
             </View>
           </View>
-          <View style={gutters.rowGap_14}>
+          <View style={[gutters.rowGap_14]}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
               Apply for a loan!
             </BaseText>

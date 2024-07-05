@@ -33,9 +33,6 @@ const SelectPaymentCard = ({
     if (intObjPayment) {
       const paymentPayload = {
         apiOperation: 'PAY',
-        authentication: {
-          transactionId: intObjPayment.id,
-        },
         order: {
           amount: '93',
           currency: 'EGP',
@@ -52,8 +49,8 @@ const SelectPaymentCard = ({
     console.log('Card !', item);
   };
   const handlePayWithNewCard = () => {
-    if (intObjPayment && intObjPayment.id) {
-      navigation.navigate(Pages.PAYMENT_PAGE, { sessionID: intObjPayment.id });
+    if (intObjPayment) {
+      navigation.navigate(Pages.PAYMENT_PAGE);
     }
   };
   return (

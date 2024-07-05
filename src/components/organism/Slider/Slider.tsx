@@ -25,7 +25,7 @@ type Amount = {
   unit: Period.YEAR | Period.MONTH;
 };
 
-const BASE_MARKER_SIZE = 10;
+const BASE_MARKER_SIZE = 30; // Increased size for better visibility
 
 export type SliderProps = {
   initialValue: number;
@@ -35,7 +35,7 @@ export type SliderProps = {
   onChange: (value: Amount) => void;
   width?: number;
   pointer?: boolean;
-  displayTracker?: boolean;
+  // displayTracker?: boolean;
   displayInterval?: boolean;
 };
 
@@ -48,9 +48,13 @@ const Slider = ({
   label = '',
   pointer = false,
   displayInterval = false,
-  displayTracker = true,
 }: SliderProps) => {
   const { layout, fonts, gutters, common, borders, backgrounds } = useTheme();
+
+  const SEGMENT_COUNT = useMemo(() => {
+    return Math.abs(max - min) + 1;
+  }, [max, min]);
+
   const translationX = useSharedValue(
     interpolate(
       initialValue,
@@ -132,63 +136,58 @@ const Slider = ({
       transform: [{ translateX: directionFactor * translationX.value }],
     };
   });
-  const animatedBadgeStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {
-          translateX:
-            directionFactor *
-            (translationX.value - (width - BASE_MARKER_SIZE) / 2),
-        },
-      ],
-    };
-  });
-  const trackStyle = useAnimatedStyle(() => {
-    const trackWidth = interpolate(
-      translationX.value,
-      [0, width],
-      [BASE_MARKER_SIZE, width + BASE_MARKER_SIZE / 2],
-      Extrapolate.CLAMP,
-    );
 
-    return {
-      width: trackWidth,
-    };
-  });
   const handleAmountChange = useCallback(() => {
     onChange({ unit: Period.MONTH, value: currentValue });
   }, [currentValue]);
+
+  // Create segments for the slider track
+  const renderSegments = () => {
+    const segments = [];
+    const segmentWidth = width / SEGMENT_COUNT;
+    for (let i = 1; i <= SEGMENT_COUNT; i += 1) {
+      segments.push(
+        <View
+          key={i}
+          style={[
+            styles.segment,
+            backgrounds.dark,
+            {
+              left: segmentWidth * i - BASE_MARKER_SIZE / 2,
+            },
+          ]}
+        />,
+      );
+    }
+    return segments;
+  };
+
   return (
     <View style={{ width }} testID={TestIDs.SLIDER_CONTAINER}>
       {pointer && (
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
           onEnded={handleAmountChange}>
-          <Animated.View style={[layout.center, animatedBadgeStyle]}>
+          <Animated.View style={[layout.center, animatedStyle]}>
             <View
               style={[
                 common.backgroundTertiaryReset10,
                 borders.rounded_24,
                 gutters.marginVertical_5,
-                { width: moderateScale(20), height: moderateScale(20) },
+                { width: BASE_MARKER_SIZE, height: BASE_MARKER_SIZE },
               ]}>
               <Text style={fonts.dark}>{currentValue}</Text>
             </View>
           </Animated.View>
         </PanGestureHandler>
       )}
-      {displayTracker && (
-        <Text
-          testID={TestIDs.SLIDER_TRACKER}
-          style={[
-            fonts.textLeft,
-            fonts.bold,
-            fonts.size_18,
-            gutters.marginVertical_16,
-            fonts.dark,
-          ]}>
-          {`${currentValue} ${Period.MONTH}`}
-        </Text>
+      {currentValue && (
+        <View
+          style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
+          <Text style={[fonts.size_32, fonts.dark, fonts.bold, fonts.textLeft]}>
+            {[currentValue, label].join(' ')}
+          </Text>
+        </View>
       )}
       <View
         style={[
@@ -196,16 +195,11 @@ const Slider = ({
           layout.flow,
           layout.justifyCenter,
           common.backgroundTertiaryReset10,
+          backgrounds.primaryLight,
           { width },
         ]}>
-        <Animated.View
-          style={[
-            layout.absolute,
-            styles.SliderContainer,
-            backgrounds.primary,
-            trackStyle,
-          ]}
-        />
+        <Animated.View style={[layout.absolute, styles.SliderContainer]} />
+        {renderSegments()}
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
           onEnded={handleAmountChange}>
@@ -217,16 +211,21 @@ const Slider = ({
               common.shadowPrimary,
               animatedStyle,
             ]}>
-            <View style={[styles.markerCircle, backgrounds.primary]} />
+            <View style={[styles.markerCircle, backgrounds.primary]}>
+              <View style={styles.pauseIconContainer}>
+                <View style={styles.pauseIcon} />
+                <View style={styles.pauseIcon} />
+              </View>
+            </View>
           </Animated.View>
         </PanGestureHandler>
       </View>
       {displayInterval && (
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
-          <Text style={[fonts.size_10, fonts.textLeft]}>
+          <Text style={[fonts.size_16, fonts.textLeft]}>
             {[min, label].join(' ')}
           </Text>
-          <Text style={[fonts.size_10, fonts.textLeft]}>
+          <Text style={[fonts.size_16, fonts.textLeft]}>
             {[max, label].join(' ')}
           </Text>
         </View>
@@ -249,6 +248,26 @@ const styles = StyleSheet.create({
     height: (BASE_MARKER_SIZE * 4) / 3,
     width: (BASE_MARKER_SIZE * 4) / 3,
     borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pauseIconContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: BASE_MARKER_SIZE / 2,
+  },
+  pauseIcon: {
+    width: BASE_MARKER_SIZE / 8, // Pause icon width
+    height: BASE_MARKER_SIZE / 2.5, // Pause icon height
+    backgroundColor: '#d0e17d', // Pause icon color
+    borderRadius: BASE_MARKER_SIZE / 16, // Rounded corners for pause icon
+  },
+  segment: {
+    position: 'absolute',
+    height: moderateScale(5),
+    width: moderateScale(5),
+    borderRadius: 5,
+    borderWidth: 1,
   },
 });
 

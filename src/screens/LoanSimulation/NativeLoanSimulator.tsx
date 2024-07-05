@@ -25,7 +25,7 @@ const EmptyViewComponent = () => <View />;
 const NativeLoanSimulator = ({
   navigation,
 }: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, colors } = useTheme();
+  const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
   const { t } = useTranslation(['loan']);
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
@@ -63,7 +63,7 @@ const NativeLoanSimulator = ({
     }
   };
   return (
-    <SafeScreen title={'Loan Calculator'}>
+    <SafeScreen style={backgrounds.surfaceLime} title={'Loan Calculator'}>
       <View style={[layout.flex_1, layout.colVCenter]}>
         <View style={gutters.rowGap_24}>
           <View>
@@ -136,6 +136,7 @@ const NativeLoanSimulator = ({
           style={[gutters.marginVertical_40, borders.rounded_18]}
           width={moderateScale(320)}
           height={moderateScale(48)}
+          light
         />
         <Text style={[fonts.size_14, fonts.alignCenter]}>
           {t('SimulatorScreen.description')}

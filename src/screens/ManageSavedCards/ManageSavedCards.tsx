@@ -9,17 +9,14 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
-import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CardObject } from '@/types/schemas/card';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const ManageSavedCards =
   ({}: UserProfileScreenProps<Pages.MANAGE_SAVED_CARDS>) => {
     const { layout, images, gutters } = useTheme();
     const storedCards: CardObject[] = useSelector(getCardsSelector);
-    const currentUser: CurrentUser | undefined = useSelector(
-      AuthModule.selectors.getAuthUserSelector,
-    );
+    const { user: currentUser } = useCurrentUser();
     const dispatch = useDispatch();
     const [cardsList, setCadsList] = useState<CardObject[] | null>(null);
     useEffect(() => {

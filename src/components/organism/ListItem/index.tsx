@@ -1,6 +1,6 @@
 import React from 'react';
 import { Animated, TouchableOpacity, View } from 'react-native';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { Dim } from '@/helpers/dim';
 import { RectButton, Swipeable } from 'react-native-gesture-handler';
 import { isRTL } from '@/helpers/utils';
 import { DeleteBinIcon } from '@/components/atoms/Icons';
@@ -8,7 +8,6 @@ import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { Loan } from '@/types/schemas/loan';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { Slider } from '@/components/organism';
 import moment from 'moment-timezone';
 
 type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
@@ -91,16 +90,15 @@ const ListItem = ({
               Amount to pay
             </BaseText>
           </View>
-          <View style={{ height: moderateScale(10) }}>
+          {/* <View style={[gutters.marginBottom_40,]}>
             <Slider
               initialValue={3}
               max={6}
               min={1}
-              displayTracker={false}
               width={moderateScale(330)}
               onChange={newVal => console.log(newVal.value)}
             />
-          </View>
+          </View> */}
         </View>
         <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
           <BaseText variant={TextVariant.M} textAlign={'left'}>

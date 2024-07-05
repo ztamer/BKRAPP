@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
-import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
 
 import TaskContainer from './TaskContainer';
 
@@ -22,16 +22,17 @@ interface TaskProps {
   setWebViewHeight?: any;
   titleStyle?: StyleProp<TextStyle>;
   subTitleStyle?: StyleProp<TextStyle>;
+  bgColor?: string;
 }
 const TaskScreen = (props: TaskProps) => {
-  const { layout, borders, gutters } = useTheme();
+  const { layout, borders, gutters, backgrounds } = useTheme();
   useEffect(() => {
     console.log('nothing');
     return props?.clear;
   }, []);
 
   return (
-    <>
+    <View style={[backgrounds.surfaceLime]}>
       {props?.title && (
         <View style={[gutters.marginTop_10, layout.center]}>
           <BaseText
@@ -70,10 +71,11 @@ const TaskScreen = (props: TaskProps) => {
             task={props?.task}
             name={props?.taskName}
             setWebViewHeight={props?.setWebViewHeight}
+            bgColor={props?.bgColor}
           />
         )}
       </View>
-    </>
+    </View>
   );
 };
 

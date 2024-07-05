@@ -24,6 +24,13 @@ const colorsLight = {
   secondary: '#809ED1',
   secondaryDark: '#49499C',
 
+  // lime Primary colors:
+  primaryLime: '#C3D72D',
+  primaryLimeDark: '#006A73',
+  primaryLimeLight: '#E3DAD6',
+
+  surfaceLime: 'rgba(249, 251, 234, 0.9)',
+
   // Alert colors:
   error: '#FF3B3B',
   errorLight: '#FEEDF0',
@@ -41,6 +48,7 @@ const colorsLight = {
   grayLight: '#C7C7D2',
   grayUltraLight: '#F9F9FA',
   shadowColor: '#4B7DE1',
+  transaprent: 'transparent',
 } as const;
 
 const colorsDark = {

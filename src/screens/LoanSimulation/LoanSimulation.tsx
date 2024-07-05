@@ -12,6 +12,7 @@ import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/se
 import { AlertModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 const LoanSimulationScreen = ({
@@ -26,6 +27,7 @@ const LoanSimulationScreen = ({
     getSelectedMerchantSelector,
   );
   const dispatch = useDispatch();
+  const { backgrounds, colors } = useTheme();
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
@@ -87,7 +89,10 @@ const LoanSimulationScreen = ({
   };
   const loanRequestAdditionalData = loanRequestMapper();
   return (
-    <SafeScreen title={'Loan calculator'} displayBackIcon>
+    <SafeScreen
+      title={'Loan calculator'}
+      displayBackIcon
+      style={[backgrounds.surfaceLime]}>
       {task &&
         (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
           currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
@@ -101,6 +106,11 @@ const LoanSimulationScreen = ({
             onCustomEvent={startOnboardingProcess}
             additionalData={loanRequestAdditionalData}
             ocrUser={loanRequestAdditionalData}
+            bgColor={
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                ? colors.surfaceLime
+                : undefined
+            }
           />
         )}
     </SafeScreen>

@@ -60,6 +60,7 @@
         Formio.Components.setComponents(bankeriseCustom.default.components);
         Formio.Templates.current = bankeriseCustom.default.templates;
         Formio.setBaseUrl(window.formioBaseUrl);
+        document.body.style.backgroundColor = window.bgColor;
         Formio.createForm(document.getElementById('formio'), window.formioData, {
           language: window.languageParam,
           i18n: {
@@ -111,7 +112,7 @@
     </script>
   </head>
 
-  <body style="background-color: rgba(250, 250, 250, 1); margin: 10; height: 100%">
+  <body style="margin: 10; height: 100%">
     <div class="formio" id="formio"></div>
   </body>
 </html>

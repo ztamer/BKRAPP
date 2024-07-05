@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { SafeAreaView, View, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
 
 import type { PropsWithChildren } from 'react';
@@ -18,6 +18,7 @@ export type PropsType = {
   centerChildren?: boolean;
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
+  style?: ViewStyle;
 } & PropsWithChildren;
 export const EmptyViewComponent = () => <View />;
 
@@ -27,12 +28,13 @@ function SafeScreen({
   displayBackIcon = false,
   displayFilterIcon = false,
   children,
+  style,
 }: PropsType) {
   const { layout, common, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
   const filterModalRef = useRef<BottomSheetModal>(null);
   return (
-    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
+    <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
       {title && (
         <View
           style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
