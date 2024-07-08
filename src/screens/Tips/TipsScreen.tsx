@@ -162,7 +162,7 @@ function TipsScreen() {
           ref={carouselRef}
           loop={false}
           width={Dim.getHorizontalDimension(375)}
-          height={580}
+          height={600}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
@@ -200,7 +200,10 @@ function TipsScreen() {
         <View
           style={[
             layout.fullWidth,
+            layout.fullHeight,
             layout.row,
+            layout.itemsEnd,
+            gutters.paddingBottom_80,
             gutters.paddingHorizontal_16,
             { gap: 10 },
           ]}>
