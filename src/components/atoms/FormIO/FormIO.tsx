@@ -4,7 +4,6 @@ import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 
-import { moderateScale } from '@/helpers/dim';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { formio as formioAr } from '@/translations/ar';
 import { formio as formioEn } from '@/translations/en';
@@ -172,7 +171,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     zIndex: 10,
-    marginBottom: moderateScale(-100),
     backgroundColor: 'rgba(249, 251, 234, 1)',
   },
 });

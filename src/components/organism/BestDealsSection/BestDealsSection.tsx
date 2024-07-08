@@ -114,7 +114,7 @@ const BestDealsSection = ({
     );
   };
   return (
-    <>
+    <View style={{ height: '20%' }}>
       <Carousel
         testID={TestIDs.CAROUSEL}
         ref={carouselRef}
@@ -148,7 +148,7 @@ const BestDealsSection = ({
           <Pagination progressIndex={progressIndex} />
         </View>
       )}
-    </>
+    </View>
   );
 };
 export default BestDealsSection;

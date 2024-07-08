@@ -1,46 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import { useTheme } from '@/theme';
-import { Pages } from '@/enums/Pages';
-import { ApplicationScreenProps } from '@/types/navigation';
-import { SafeScreen } from '@/components/template';
-import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
-import {
-  FlatList,
-  ListRenderItem,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  StyleProp,
-  ViewStyle,
-} from 'react-native';
-import { DropDownSelectBox } from '@/components/molecules';
-import { toNumber } from 'lodash';
-import {
-  MerchantBranchAcademicYearDto,
-  MerchantBranchDto,
-} from '@/types/schemas/merchant';
-import { useTranslation } from 'react-i18next';
-import {
-  AuthModule,
-  BusinessProcessModule,
-} from '@retail/rise-frontend-state-management';
-import { useDispatch, useSelector } from 'react-redux';
-import { Workflows } from '@/enums/Workflows';
-import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   ArrowPointIcon,
   LetterIcon,
   NetworkIcon,
   PhoneIcon,
 } from '@/components/atoms/Icons';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import i18next from 'i18next/index';
+import { DropDownSelectBox } from '@/components/molecules';
+import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
-import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
+import { Pages } from '@/enums/Pages';
+import { Workflows } from '@/enums/Workflows';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
+import { useTheme } from '@/theme';
+import { ApplicationScreenProps } from '@/types/navigation';
+import {
+  MerchantBranchAcademicYearDto,
+  MerchantBranchDto,
+} from '@/types/schemas/merchant';
+import {
+  AuthModule,
+  BusinessProcessModule,
+} from '@retail/rise-frontend-state-management';
+import i18next from 'i18next/index';
+import { toNumber } from 'lodash';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  FlatList,
+  ListRenderItem,
+  ScrollView,
+  StyleProp,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
+import { useDispatch, useSelector } from 'react-redux';
 
 function MerchantDetailsScreen({
   navigation,

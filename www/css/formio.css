@@ -34,6 +34,8 @@ body {
     border-bottom: 1px solid #B0D1D4;
     border-top-right-radius: 0px !important;
     border-bottom-right-radius: 0px !important;
+    font-size: 32px;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
 }
 .btn {
     height: 56px;
@@ -45,6 +47,7 @@ body {
     box-shadow: 0px 28px 20px -20px #006A7340;
     background: #006A73;
     color: #C3D72D;
+    border-color: transparent !important;
 }
 .btn.btn-secondary {
     background: #D1E4E6;
@@ -53,27 +56,70 @@ body {
 .btn.btn-link {
     border: 0;
     background-color: transparent;
+    box-shadow: none;
+    text-align: start;
 }
-.card-widget {
-    background-color: white;
-    box-shadow: 0px 12px 32px -12px #003A3F26;
-    border-radius: 20px;
-    padding: 16px;
-}
+
 .text-link {
-    color: #006A73;
+    color: #006A73 !important;
     text-decoration: underline;
     font-family: 'IBMPlexSans-Bold', sans-serif;
+    padding: 0 !important;
 }
 .borderless-input .form-control {
     background: transparent;
     border: none;
     font-size: 12px;
     font-weight: 700;
+    text-align: end;
 }
 .borderless-input .field-label {
     font-size: 12px;
 }
 .borderless-input .field-content {
     flex: 14 !important;
+}
+
+
+/* Setting the formio background to transparent  */
+.formio div:not(.formio-component-fabMobileSlider div){
+    background: transparent;
+}
+
+/* Removing the border */
+.card.border {
+    border: 0px !important;
+}
+
+/* Styling the card widget */
+.card-widget {
+    background-color: white !important;
+    box-shadow: 0px 12px 32px -12px #003A3F26;
+    border-radius: 20px;
+    padding: 16px;
+    margin-top: 32px;
+}
+
+/* Styling the total value font size : by Dhia */
+.total-section-value .form-control{
+    font-size: 44px;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
+    font-weight: 700;
+    text-align: start;
+}
+
+
+/* Slider styles */
+
+.chakra-slider {
+    width: 90% !important;
+    left: 5%;
+}
+.chakra-slider__track {
+    width: calc(100% + 30px) !important;
+    left: -14px !important;
+}
+
+.formio-component-fabMobileSlider{
+    margin-top: 20px;
 }

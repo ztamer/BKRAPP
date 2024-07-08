@@ -61,6 +61,9 @@
         Formio.Templates.current = bankeriseCustom.default.templates;
         Formio.setBaseUrl(window.formioBaseUrl);
         document.body.style.backgroundColor = window.bgColor;
+        document.getElementById('formio').style.backgroundColor = window.bgColor;
+       
+      
         Formio.createForm(document.getElementById('formio'), window.formioData, {
           language: window.languageParam,
           i18n: {

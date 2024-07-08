@@ -306,7 +306,12 @@ const MerchantList = ({
         <ScrollView
           nestedScrollEnabled
           ref={verticalRef}
-          style={[layout.fullWidth, layout.relative, layout.shrink]}>
+          style={[
+            layout.fullWidth,
+            layout.relative,
+            layout.shrink,
+            gutters.marginBottom_40,
+          ]}>
           {startingLetters &&
             groupedUniversities &&
             startingLetters.map(letter => (
