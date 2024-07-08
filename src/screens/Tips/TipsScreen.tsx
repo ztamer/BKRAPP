@@ -162,7 +162,7 @@ function TipsScreen() {
           ref={carouselRef}
           loop={false}
           width={Dim.getHorizontalDimension(375)}
-          height={600}
+          height={moderateScale(600)}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
