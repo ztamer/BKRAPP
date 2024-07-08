@@ -52,7 +52,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   return (
     <TouchableOpacity
       style={[
-        borders.rounded_10,
+        borders.rounded_24,
         common.borderOne,
         borders.w_1,
         borders.primary,

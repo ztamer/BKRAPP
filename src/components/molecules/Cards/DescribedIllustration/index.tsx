@@ -60,8 +60,8 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
 const styles = StyleSheet.create({
   container: {
     margin: 10,
-    backgroundColor: '#fff', // Ajoutez une couleur de fond si nécessaire
-    shadowColor: '#003A3F', // Couleur de l'ombre
+    backgroundColor: '#fff',
+    shadowColor: '#003A3F',
     shadowOffset: { width: 0, height: 12 }, // Décalage horizontal et vertical de l'ombre
     shadowOpacity: 0.26, // Opacité de l'ombre
     shadowRadius: 32, // Rayon de l'ombre

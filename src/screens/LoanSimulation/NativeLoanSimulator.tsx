@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { BaseText, TextInputField } from '@/components/atoms';
+import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
@@ -19,7 +19,6 @@ import {
   SafeScreen,
 } from '@/components/template';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const EmptyViewComponent = () => <View />;
 const NativeLoanSimulator = ({
@@ -31,6 +30,7 @@ const NativeLoanSimulator = ({
     toNumber('100.000'),
   );
   const infoModalRef = useRef<BottomSheetModal>(null);
+  const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const [monthlyRate, setMonthlyRate] = useState<number>(0);
   const [tenur, setTenur] = useState<number>(3);
   const [interestRate] = useState<number>(12);
@@ -62,15 +62,20 @@ const NativeLoanSimulator = ({
       infoModalRef.current.close();
     }
   };
+  const closeTotalAmountBottomSheet = () => {
+    if (TotalAmountModalRef.current) {
+      TotalAmountModalRef.current.close();
+    }
+  };
   return (
-    <SafeScreen style={backgrounds.surfaceLime} title={'Loan Calculator'}>
+    <SafeScreen title={'Loan Calculator'}>
       <View style={[layout.flex_1, layout.colVCenter]}>
         <View style={gutters.rowGap_24}>
           <View>
             <Text
               style={[
                 fonts.dark,
-                fonts.size_18,
+                fonts.size_16,
                 fonts.textLeft,
                 gutters.marginVertical_10,
               ]}>
@@ -83,12 +88,11 @@ const NativeLoanSimulator = ({
               value={`${requestedAmount.toString()} ${CURRENCY.EGP}`}
             />
           </View>
-
           <View>
             <Text
               style={[
                 fonts.dark,
-                fonts.size_18,
+                fonts.size_16,
                 fonts.textLeft,
                 gutters.marginVertical_10,
               ]}>
@@ -105,42 +109,86 @@ const NativeLoanSimulator = ({
             />
           </View>
         </View>
-
         <View
-          style={[layout.row, gutters.columnGap_80, gutters.marginVertical_40]}>
+          style={[
+            backgrounds.light,
+            gutters.marginTop_24,
+            gutters.paddingBottom_16,
+            borders.rounded_20,
+            styles.container,
+            layout.fullWidth,
+          ]}>
           <View
-            style={[layout.row, gutters.marginRight_40, gutters.columnGap_5]}>
-            <Text style={[fonts.size_14, fonts.textLeft]}>
-              {t('SimulatorScreen.Indicative_Interest_Rate')}
+            style={[
+              layout.row,
+              gutters.columnGap_80,
+              gutters.marginVertical_40,
+            ]}>
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_5,
+                gutters.marginHorizontal_16,
+              ]}>
+              <Text style={[fonts.size_14, fonts.textLeft]}>
+                {t('SimulatorScreen.Indicative_Interest_Rate')}
+              </Text>
+              <InfoIcon
+                fill={colors.primaryLimeDark}
+                onPress={() => infoModalRef?.current?.present()}
+              />
+            </View>
+            <Text
+              style={[
+                fonts.size_16,
+                fonts.textDark,
+                fonts.bold,
+                gutters.marginLeft_40,
+              ]}>
+              {interestRate}%
             </Text>
-            <InfoIcon
-              fill={colors.gray200}
-              onPress={() => infoModalRef?.current?.present()}
+          </View>
+          <View style={[gutters.rowGap_18, gutters.marginLeft_16, layout.row]}>
+            <View>
+              <Text style={[fonts.size_16, fonts.textLeft]}>
+                {t('SimulatorScreen.Monthly_Rate')}
+              </Text>
+              <Text
+                style={[fonts.dark, fonts.size_24, fonts.bold, fonts.textLeft]}>
+                {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
+              </Text>
+            </View>
+            <ImageVariant
+              source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
+              resizeMode={'contain'}
+              style={[{ width: moderateScale(142) }]}
             />
           </View>
-          <Text style={[fonts.size_16, fonts.textDark, gutters.marginLeft_40]}>
-            {interestRate}%
+          <BaseButton
+            onPress={backToHome}
+            label={t('SimulatorScreen.Apply_BTN')}
+            style={[
+              gutters.marginTop_24,
+              gutters.marginBottom_16,
+              gutters.marginHorizontal_16,
+              backgrounds.primary,
+            ]}
+            width={moderateScale(320)}
+            height={moderateScale(48)}
+            labelStyle={[{ color: '#C3D72D' }]}
+          />
+          <Text
+            style={[
+              fonts.size_14,
+              fonts.textUnderLine,
+              fonts.primary,
+              fonts.bold,
+              gutters.marginHorizontal_16,
+            ]}
+            onPress={() => TotalAmountModalRef?.current?.present()}>
+            {t('SimulatorScreen.description')}
           </Text>
         </View>
-        <View style={[layout.center, gutters.rowGap_24]}>
-          <Text style={[fonts.dark, fonts.size_18, fonts.textLeft]}>
-            {t('SimulatorScreen.Monthly_Rate')}
-          </Text>
-          <Text style={[fonts.dark, fonts.size_24, fonts.bold, fonts.textLeft]}>
-            {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
-          </Text>
-        </View>
-        <BaseButton
-          onPress={backToHome}
-          label={t('SimulatorScreen.Apply_BTN')}
-          style={[gutters.marginVertical_40, borders.rounded_18]}
-          width={moderateScale(320)}
-          height={moderateScale(48)}
-          light
-        />
-        <Text style={[fonts.size_14, fonts.alignCenter]}>
-          {t('SimulatorScreen.description')}
-        </Text>
       </View>
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
@@ -150,11 +198,11 @@ const NativeLoanSimulator = ({
         onDismiss={() => console.log('setInitialRoute(undefined)')}
         snapPoints={['35%']}>
         <CombinedHeaderLayout
-          actionText={''}
+          actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
           handleClose={closeBottomSheet}>
           <View style={gutters.margin_16}>
-            <BaseText variant={TextVariant.H3} textAlign={'left'}>
+            <BaseText style={[fonts.size_16]} textAlign={'left'}>
               This is an indicative reducing balance interest rate and it is not
               confirmed that this is the rate that will be applied to your loan.
               Interest rates are determined at the time of loan booking
@@ -163,7 +211,39 @@ const NativeLoanSimulator = ({
           </View>
         </CombinedHeaderLayout>
       </BottomSheetContainer>
+      <BottomSheetContainer
+        name={Modals.INFORMATION_MODAL}
+        ref={TotalAmountModalRef}
+        handleComponent={EmptyViewComponent}
+        enableDismissOnClose
+        snapPoints={['35%']}>
+        <CombinedHeaderLayout
+          actionText={t('SimulatorScreen.Total_Amount')}
+          isLoading={false}
+          handleClose={closeTotalAmountBottomSheet}>
+          <View style={gutters.margin_16}>
+            <BaseText style={[fonts.size_16]} textAlign={'left'}>
+              This is the amount adjusted to cover both your desired disbursed
+              amount and the 2.5% admin fee. For example, if you need EGP 10,000
+              disbursed to you, your total loan amount is adjusted to
+              approximately EGP 10,256.41. After the 2.5% fee (EGP 256.41) is
+              deducted, you will receive a disbursed amount of EGP 10,000.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
     </SafeScreen>
   );
 };
+const styles = StyleSheet.create({
+  container: {
+    margin: 10,
+    backgroundColor: '#fff',
+    shadowColor: '#003A3F',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.15,
+    shadowRadius: 32,
+    elevation: 5,
+  },
+});
 export default NativeLoanSimulator;
