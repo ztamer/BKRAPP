@@ -29,7 +29,6 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         layout.itemsCenter,
         {
           height: moderateScale(70),
-          //  shadowColor: '#006A7326',
         },
         styles.container,
       ]}>
@@ -68,4 +67,5 @@ const styles = StyleSheet.create({
     elevation: 5, // Élévation (pour Android)
   },
 });
+
 export default DescribedIllustration;

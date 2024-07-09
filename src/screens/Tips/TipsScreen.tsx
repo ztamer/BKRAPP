@@ -192,7 +192,7 @@ function TipsScreen() {
               layout.row,
               layout.center,
               layout.absolute,
-              { gap: 10, top: 450 },
+              { gap: 10, top: 400 },
             ]}>
             <Pagination progressIndex={progressIndex} />
           </View>
@@ -203,7 +203,7 @@ function TipsScreen() {
             layout.fullHeight,
             layout.row,
             layout.itemsEnd,
-            gutters.paddingBottom_80,
+            gutters.paddingBottom_60,
             gutters.paddingHorizontal_16,
             { gap: 10 },
           ]}>

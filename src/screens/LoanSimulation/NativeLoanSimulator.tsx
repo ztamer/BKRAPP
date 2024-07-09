@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -67,129 +67,132 @@ const NativeLoanSimulator = ({
       TotalAmountModalRef.current.close();
     }
   };
+
   return (
     <SafeScreen title={'Loan Calculator'}>
-      <View style={[layout.flex_1, layout.colVCenter]}>
-        <View style={gutters.rowGap_24}>
-          <View>
-            <Text
-              style={[
-                fonts.dark,
-                fonts.size_16,
-                fonts.textLeft,
-                gutters.marginVertical_10,
-              ]}>
-              {t('SimulatorScreen.Loan_Amount')}
-            </Text>
-            <TextInputField
-              keyboardType={'numeric'}
-              onChangeText={handleUpdateAmount}
-              placeholder={'Requested Amount'}
-              value={`${requestedAmount.toString()} ${CURRENCY.EGP}`}
-            />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={[layout.colVCenter, gutters.marginBottom_80]}>
+          <View style={gutters.rowGap_24}>
+            <View>
+              <Text
+                style={[
+                  fonts.dark,
+                  fonts.size_16,
+                  fonts.textLeft,
+                  gutters.marginVertical_10,
+                ]}>
+                {t('SimulatorScreen.Loan_Amount')}
+              </Text>
+              <TextInputField
+                keyboardType={'numeric'}
+                onChangeText={handleUpdateAmount}
+                placeholder={'Requested Amount'}
+                value={`${requestedAmount.toString()} ${CURRENCY.EGP}`}
+              />
+            </View>
+            <View>
+              <Text
+                style={[
+                  fonts.dark,
+                  fonts.size_16,
+                  fonts.textLeft,
+                  gutters.marginVertical_10,
+                ]}>
+                {t('SimulatorScreen.Tenure_Label')}
+              </Text>
+              <Slider
+                initialValue={tenur}
+                max={12}
+                min={3}
+                width={moderateScale(330)}
+                label={Period.MONTH}
+                displayInterval
+                onChange={newVal => setTenur(newVal.value)}
+              />
+            </View>
           </View>
-          <View>
-            <Text
-              style={[
-                fonts.dark,
-                fonts.size_16,
-                fonts.textLeft,
-                gutters.marginVertical_10,
-              ]}>
-              {t('SimulatorScreen.Tenure_Label')}
-            </Text>
-            <Slider
-              initialValue={tenur}
-              max={12}
-              min={3}
-              width={moderateScale(330)}
-              label={Period.MONTH}
-              displayInterval
-              onChange={newVal => setTenur(newVal.value)}
-            />
-          </View>
-        </View>
-        <View
-          style={[
-            backgrounds.light,
-            gutters.marginTop_24,
-            gutters.paddingBottom_16,
-            borders.rounded_20,
-            styles.container,
-            layout.fullWidth,
-          ]}>
           <View
             style={[
-              layout.row,
-              gutters.columnGap_80,
-              gutters.marginVertical_40,
+              backgrounds.light,
+              gutters.marginTop_24,
+              gutters.paddingBottom_16,
+              borders.rounded_20,
+              styles.container,
+              layout.fullWidth,
             ]}>
             <View
               style={[
                 layout.row,
-                gutters.columnGap_5,
-                gutters.marginHorizontal_16,
+                gutters.columnGap_80,
+                gutters.marginVertical_40,
               ]}>
-              <Text style={[fonts.size_14, fonts.textLeft]}>
-                {t('SimulatorScreen.Indicative_Interest_Rate')}
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_5,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text style={[fonts.size_14, fonts.textLeft]}>
+                  {t('SimulatorScreen.Indicative_Interest_Rate')}
+                </Text>
+                <InfoIcon
+                  fill={colors.primaryLimeDark}
+                  onPress={() => infoModalRef?.current?.present()}
+                />
+              </View>
+              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                {interestRate}%
               </Text>
-              <InfoIcon
-                fill={colors.primaryLimeDark}
-                onPress={() => infoModalRef?.current?.present()}
+            </View>
+            <View
+              style={[gutters.rowGap_18, gutters.marginLeft_16, layout.row]}>
+              <View>
+                <Text style={[fonts.size_16, fonts.textLeft]}>
+                  {t('SimulatorScreen.Monthly_Rate')}
+                </Text>
+                <Text
+                  style={[
+                    fonts.dark,
+                    fonts.size_24,
+                    fonts.bold,
+                    fonts.textLeft,
+                  ]}>
+                  {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
+                </Text>
+              </View>
+              <ImageVariant
+                source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
+                resizeMode={'contain'}
+                style={[{ width: moderateScale(100) }]}
               />
             </View>
+            <BaseButton
+              onPress={backToHome}
+              label={t('SimulatorScreen.Apply_BTN')}
+              style={[
+                gutters.marginTop_24,
+                gutters.marginBottom_16,
+                gutters.marginHorizontal_16,
+                backgrounds.primary,
+              ]}
+              width={moderateScale(320)}
+              height={moderateScale(48)}
+              labelStyle={[{ color: '#C3D72D' }]}
+            />
             <Text
               style={[
-                fonts.size_16,
-                fonts.textDark,
+                fonts.size_14,
+                fonts.textUnderLine,
+                fonts.primary,
                 fonts.bold,
-                gutters.marginLeft_40,
-              ]}>
-              {interestRate}%
+                gutters.marginHorizontal_16,
+              ]}
+              onPress={() => TotalAmountModalRef?.current?.present()}>
+              {t('SimulatorScreen.description')}
             </Text>
           </View>
-          <View style={[gutters.rowGap_18, gutters.marginLeft_16, layout.row]}>
-            <View>
-              <Text style={[fonts.size_16, fonts.textLeft]}>
-                {t('SimulatorScreen.Monthly_Rate')}
-              </Text>
-              <Text
-                style={[fonts.dark, fonts.size_24, fonts.bold, fonts.textLeft]}>
-                {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
-              </Text>
-            </View>
-            <ImageVariant
-              source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
-              resizeMode={'contain'}
-              style={[{ width: moderateScale(142) }]}
-            />
-          </View>
-          <BaseButton
-            onPress={backToHome}
-            label={t('SimulatorScreen.Apply_BTN')}
-            style={[
-              gutters.marginTop_24,
-              gutters.marginBottom_16,
-              gutters.marginHorizontal_16,
-              backgrounds.primary,
-            ]}
-            width={moderateScale(320)}
-            height={moderateScale(48)}
-            labelStyle={[{ color: '#C3D72D' }]}
-          />
-          <Text
-            style={[
-              fonts.size_14,
-              fonts.textUnderLine,
-              fonts.primary,
-              fonts.bold,
-              gutters.marginHorizontal_16,
-            ]}
-            onPress={() => TotalAmountModalRef?.current?.present()}>
-            {t('SimulatorScreen.description')}
-          </Text>
         </View>
-      </View>
+      </ScrollView>
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
@@ -216,7 +219,7 @@ const NativeLoanSimulator = ({
         ref={TotalAmountModalRef}
         handleComponent={EmptyViewComponent}
         enableDismissOnClose
-        snapPoints={['35%']}>
+        snapPoints={['40%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Total_Amount')}
           isLoading={false}
@@ -244,6 +247,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 32,
     elevation: 5,
+  },
+  background: {
+    height: '100%',
+    width: '100%',
   },
 });
 export default NativeLoanSimulator;
