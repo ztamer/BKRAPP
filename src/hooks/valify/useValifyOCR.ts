@@ -132,6 +132,7 @@ export const useValifyOCR = ({
         break;
 
       case 7005:
+      case 5027:
         console.error('message ', message);
         dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
         break;

@@ -123,3 +123,10 @@ body {
 .formio-component-fabMobileSlider{
     margin-top: 20px;
 }
+
+
+/* Checkbox styles */
+.formio-component-checkbox {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}

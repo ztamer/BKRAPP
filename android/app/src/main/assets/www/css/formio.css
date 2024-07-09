@@ -108,11 +108,16 @@ body {
     text-align: start;
 }
 
+
 /* Slider styles */
 
 .chakra-slider {
-    width: 90%;
+    width: 90% !important;
     left: 5%;
+}
+.chakra-slider__track {
+    width: calc(100% + 30px) !important;
+    left: -14px !important;
 }
 
 .formio-component-fabMobileSlider{
