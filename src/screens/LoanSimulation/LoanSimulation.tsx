@@ -95,25 +95,27 @@ const LoanSimulationScreen = ({
           ? backgrounds.surfaceLime
           : undefined
       }>
-      {task && (
-        <TaskScreen
-          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-          task={task}
-          clear={() => {
-            console.log('clear action');
-            dispatch(BusinessProcessModule.actions.clearTask());
-          }}
-          isLoading={isTaskLoading}
-          onCustomEvent={startOnboardingProcess}
-          additionalData={loanRequestAdditionalData}
-          ocrUser={loanRequestAdditionalData}
-          bgColor={
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? colors.surfaceLime
-              : undefined
-          }
-        />
-      )}
+      {task &&
+        (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
+          <TaskScreen
+            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+            task={task}
+            clear={() => {
+              console.log('clear action');
+              dispatch(BusinessProcessModule.actions.clearTask());
+            }}
+            isLoading={isTaskLoading}
+            onCustomEvent={startOnboardingProcess}
+            additionalData={loanRequestAdditionalData}
+            ocrUser={loanRequestAdditionalData}
+            bgColor={
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                ? colors.surfaceLime
+                : undefined
+            }
+          />
+        )}
     </SafeScreen>
   );
 };
