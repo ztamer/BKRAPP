@@ -21,5 +21,12 @@
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
     "Total_Amount": "Total loan amount"
+  },
+  "LocatorScreen": {
+    "Help": "Need help?",
+    "CallUs": "Call Us",
+    "ViewBranches": "View only those branches which are open in weekends.",
+    "City": "City",
+    "Area": "Area"
   }
 }

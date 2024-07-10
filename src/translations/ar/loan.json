@@ -19,5 +19,8 @@
     "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
     "Monthly_Rate": "مبلغ القسط شهريا"
+  },
+  "LocatorScreen": {
+    "Help": "تحتاج مساعدة"
   }
 }

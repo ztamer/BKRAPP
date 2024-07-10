@@ -42,6 +42,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
     switch (ButtonType) {
       case 'primary':
         return backgrounds.primaryLight600;
+      case 'darkPrimary':
+        return backgrounds.primary;
       case 'secondary':
         return backgrounds.secondary;
       default:

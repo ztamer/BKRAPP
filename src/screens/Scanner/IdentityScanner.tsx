@@ -12,7 +12,7 @@ import { useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { LightIcon } from '@/components/atoms/Icons';
+import { LightIcon, ScanIcon } from '@/components/atoms/Icons';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
@@ -21,7 +21,7 @@ import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/sel
 function IdentityScanner({
   navigation,
 }: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
-  const { gutters, layout, colors, borders } = useTheme();
+  const { gutters, layout, colors, borders, backgrounds } = useTheme();
   const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const token = useSelector(getValifyTokenSelector);
@@ -52,19 +52,23 @@ function IdentityScanner({
           <View style={[gutters.marginVertical_20, gutters.rowGap_18]}>
             <BaseText
               variant={TextVariant.H2}
-              color={'primary'}
               weight={TextWeight.Bold}
               textAlign={'left'}>
               {t('scanner:subtitle')}
+            </BaseText>
+            <BaseText
+              variant={TextVariant.M}
+              color={'gray200'}
+              textAlign={'left'}>
+              {t('scanner:description')}
             </BaseText>
             <View
               style={[
                 layout.row,
                 layout.justifyStart,
-                gutters.columnGap_20,
-                borders.rounded_4,
+                borders.rounded_12,
                 gutters.paddingVertical_12,
-                { backgroundColor: colors.warning },
+                { backgroundColor: colors.primaryLight100 },
               ]}>
               <LightIcon style={gutters.marginHorizontal_12} />
               <BaseText variant={TextVariant.M}>
@@ -72,11 +76,20 @@ function IdentityScanner({
               </BaseText>
             </View>
             <BaseButton
-              style={[borders.rounded_24, gutters.marginHorizontal_20]}
+              type={'darkPrimary'}
+              style={[borders.rounded_24, gutters.marginHorizontal_10]}
               onPress={onScanHandle}
-              label={t('scanner:subtitle')}
+              label={t('scanner:scanBtn')}
               width={moderateScale(320)}
               height={moderateScale(55)}
+              labelStyle={[{ color: '#C3D72D' }]}
+              leftIcon={
+                <ScanIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                  fill={backgrounds.primaryLight.backgroundColor}
+                />
+              }
             />
           </View>
         </>

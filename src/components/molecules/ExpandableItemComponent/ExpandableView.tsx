@@ -64,13 +64,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
 
   return (
     <View
-      style={[
-        gutters.margin_10,
-        borders.rounded_8,
-        borders.w_1,
-        layout.crop,
-        backgrounds.light,
-      ]}>
+      style={[gutters.margin_10, borders.w_1, layout.crop, backgrounds.light]}>
       <Pressable
         onPress={toggleExpand}
         style={[
@@ -97,7 +91,11 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
         )}
       </Pressable>
       {expanded && (
-        <View style={gutters.padding_10}>
+        <View
+          style={[
+            gutters.padding_10,
+            { borderBottomWidth: 1, borderBottomColor: '#006A73' },
+          ]}>
           <BaseText
             variant={TextVariant.S}
             textAlign={'left'}

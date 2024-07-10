@@ -14,6 +14,7 @@ const colorsLight = {
   // Primary colors:
   primary: '#006A73',
   primaryLight: '#C3D72D',
+  primaryLight100: '#DEEBED',
   primaryLight400: '#ecf3be',
   primaryLight500: '#D1E4E6',
   primaryLight600: '#E6F0F1',
@@ -41,6 +42,7 @@ const colorsLight = {
   accent: '#FFB500',
   warning: '#FFF1CE',
   accentDark: '#FF9C48',
+  alertingOrange: '#CC7E22',
 
   // Grayscale colors:
   grayDark: '#C7C7D2',
@@ -75,7 +77,7 @@ export const config = {
   backgrounds: colorsLight,
   borders: {
     widths: [1, 2],
-    radius: [4, 8, 10, 16, 18, 20, 24, 36, 50],
+    radius: [4, 8, 10, 12, 16, 18, 20, 24, 36, 50],
     colors: colorsLight,
   },
   navigationColors: {
