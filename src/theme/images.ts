@@ -65,6 +65,11 @@ const images = () => {
       maadi: require('./assets/images/branches/maadi.png'),
       new_cairo: require('./assets/images/branches/new-cairo.png'),
     },
+    paymentMethodsScreen: {
+      banner: require('./assets/images/paymentMethods/banner.png'),
+      instapay: require('./assets/images/paymentMethods/instapay.png'),
+      fawry: require('./assets/images/paymentMethods/fawry.png'),
+    },
   };
 };
 export default images;

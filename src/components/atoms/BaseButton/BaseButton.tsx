@@ -3,6 +3,7 @@ import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import {
   StyleProp,
+  StyleSheet,
   TextStyle,
   TouchableOpacity,
   View,
@@ -20,6 +21,7 @@ interface BaseButtonProps {
   height?: number;
   light?: boolean;
   disabled?: boolean;
+  withShadow?: boolean;
   leftIcon?: React.ReactNode;
   type?: string | undefined;
 }
@@ -34,6 +36,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   light,
   disabled = false,
   leftIcon = false,
+  withShadow = false,
   type,
 }) => {
   const { common, layout, backgrounds, borders, gutters } = useTheme();
@@ -67,6 +70,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
           width: width ?? moderateScale(100),
           height: height ?? moderateScale(48),
         },
+        withShadow ? styles.container : {},
       ]}
       onPress={onPress}>
       {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
@@ -80,4 +84,14 @@ const BaseButton: React.FC<BaseButtonProps> = ({
     </TouchableOpacity>
   );
 };
+const styles = StyleSheet.create({
+  container: {
+    margin: 10,
+    shadowColor: '#006A73',
+    shadowOffset: { width: 0, height: 28 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 5,
+  },
+});
 export default BaseButton;

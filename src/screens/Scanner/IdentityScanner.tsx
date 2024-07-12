@@ -38,7 +38,7 @@ function IdentityScanner({
   const steps: StepsProp = [
     { label: 'National ID', status: 'current' },
     { label: 'Personal info', status: 'future' },
-    { label: 'Children details', status: 'future' },
+    { label: 'Student info', status: 'future' },
   ];
   return (
     <SafeScreen title={'Loan request'} displayBackIcon>

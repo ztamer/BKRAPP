@@ -4,10 +4,9 @@ import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { TickIcon } from '@/components/atoms/Icons';
 
 interface Step {
-  label: string;
+  label?: string;
   status: 'done' | 'current' | 'future';
 }
 
@@ -15,71 +14,94 @@ export type StepsProp = Step[];
 
 interface StepperProps {
   steps: StepsProp;
+  width?: number;
 }
 
-const Stepper: React.FC<StepperProps> = ({ steps }) => {
-  const { gutters, layout } = useTheme();
+const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
+  const { gutters, layout, borders } = useTheme();
 
   return (
-    <View style={[layout.row, layout.rowHCenter, gutters.columnGap_40]}>
+    <View style={[layout.row, layout.rowHCenter, gutters.columnGap_14]}>
       {steps.map((step, index) => (
-        <View
-          key={index}
-          style={[
-            layout.row,
-            gutters.columnGap_5,
-            gutters.paddingHorizontal_10,
-            { width: moderateScale(85) },
-          ]}>
-          {step.status === 'done' ? (
-            <View
-              style={[
-                gutters.marginVertical_5,
-                styles.stepIndicator,
-                styles[step.status],
-              ]}>
-              <TickIcon
-                style={[gutters.margin_5, gutters.marginBottom_10]}
-                stroke={'white'}
-              />
-            </View>
-          ) : (
-            <View
-              style={[
-                gutters.marginVertical_5,
-                styles.stepIndicator,
-                styles[step.status],
-              ]}
-            />
+        <View key={index} style={[layout.col, layout.itemsCenter]}>
+          <View style={borders.rounded_12}>
+            {step.status === 'done' ? <View style={[styles.done]} /> : <View />}
+            {index < steps.length && (
+              <View style={styles.lineContainer}>
+                <View
+                  style={[
+                    styles.line,
+                    step.status === 'done' || step.status === 'current'
+                      ? styles.activeLine
+                      : styles.inactiveLine,
+                    { width: width ? moderateScale(width) : moderateScale(56) },
+                  ]}
+                />
+                <View
+                  style={[
+                    styles.line,
+                    step.status === 'done'
+                      ? styles.passedStep
+                      : styles.inactiveLine,
+                  ]}
+                />
+              </View>
+            )}
+          </View>
+          {step.label && (
+            <BaseText
+              color={step.status === 'future' ? 'gray200' : 'primary'}
+              variant={TextVariant.M}
+              style={[gutters.marginTop_5]}
+              textAlign={'center'}
+              weight={
+                step.status === 'future'
+                  ? TextWeight.Regular
+                  : TextWeight.SemiBold
+              }>
+              {step.label}
+            </BaseText>
           )}
-          <BaseText
-            color={step.status === 'future' ? 'gray200' : 'primary'}
-            variant={TextVariant.M}
-            weight={TextWeight.SemiBold}>
-            {step.label}
-          </BaseText>
         </View>
       ))}
     </View>
   );
 };
+
 const styles = StyleSheet.create({
-  stepIndicator: {
-    width: moderateScale(18),
-    height: moderateScale(18),
-    borderRadius: moderateScale(10),
-  },
   done: {
     backgroundColor: '#2D3648',
   },
-  current: {
-    backgroundColor: '#2D3648',
-    borderWidth: 0,
+  lineContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 0,
   },
-  future: {
-    backgroundColor: 'transparent',
-    borderWidth: moderateScale(3),
-    borderColor: '#A1A1A1',
+  line: {
+    height: 8,
+    borderTopLeftRadius: moderateScale(10),
+    borderBottomLeftRadius: moderateScale(10),
+  },
+  activeLine: {
+    backgroundColor: '#C3D72D',
+    borderRadius: moderateScale(10),
+    marginRight: moderateScale(-2),
+    zIndex: 9,
+  },
+  passedStep: {
+    backgroundColor: '#C3D72D',
+    borderRadius: moderateScale(10),
+    borderTopLeftRadius: moderateScale(0),
+    borderBottomLeftRadius: moderateScale(0),
+    zIndex: 10,
+  },
+  inactiveLine: {
+    backgroundColor: '#DEEBED',
+    borderTopRightRadius: moderateScale(10),
+    borderBottomRightRadius: moderateScale(10),
+    zIndex: 0,
+    marginLeft: moderateScale(-6),
   },
 });
+
 export default Stepper;

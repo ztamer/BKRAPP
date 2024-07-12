@@ -28,5 +28,11 @@
     "ViewBranches": "View only those branches which are open in weekends.",
     "City": "City",
     "Area": "Area"
+  },
+  "PaymentMethodScreen": {
+    "Method": "Pay with bank card",
+    "Method_Descrip": "Easily connect your card and establish automatic payments on Lime without the need for third-party involvement!",
+    "Btn_Label": "Set up a Bank Card",
+    "Alternative_Method": "Alternative payment methods"
   }
 }

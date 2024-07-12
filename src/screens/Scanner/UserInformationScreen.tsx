@@ -113,9 +113,8 @@ const UserInformationScreen = ({
       default:
         setStepper([
           { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'done' },
-          { label: 'Applicant details', status: 'done' },
-          { label: 'Documents', status: 'current' },
+          { label: 'Personal info', status: 'current' },
+          { label: 'Student info', status: 'future' },
         ]);
         break;
     }

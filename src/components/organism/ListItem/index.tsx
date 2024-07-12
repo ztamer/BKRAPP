@@ -1,14 +1,21 @@
 import React from 'react';
-import { Animated, TouchableOpacity, View } from 'react-native';
-import { Dim } from '@/helpers/dim';
+import {
+  Animated,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { RectButton, Swipeable } from 'react-native-gesture-handler';
 import { isRTL } from '@/helpers/utils';
-import { DeleteBinIcon } from '@/components/atoms/Icons';
+import { ArrowLineIcon, DeleteBinIcon } from '@/components/atoms/Icons';
 import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { Loan } from '@/types/schemas/loan';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import moment from 'moment-timezone';
+import Stepper from '@/components/molecules/Stepper';
 
 type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 
@@ -18,8 +25,9 @@ type ListItemProps = {
   deleteItem?: () => void;
   showDetails?: () => void;
   disableDetails?: boolean;
+  stepper?: any;
 };
-export const LIST_ITEM_HEIGHT = Dim.getDimension(175);
+export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
 const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
 const ListItem = ({
   deleteItem,
@@ -27,8 +35,9 @@ const ListItem = ({
   disableSwipe,
   disableDetails,
   showDetails,
+  stepper,
 }: ListItemProps) => {
-  const { layout, fonts, backgrounds, gutters, borders } = useTheme();
+  const { layout, fonts, backgrounds, gutters, borders, common } = useTheme();
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
       inputRange: [0, 1],
@@ -61,35 +70,43 @@ const ListItem = ({
           : { renderRightActions }))}>
       <View
         style={[
-          borders.rounded_8,
+          borders.rounded_20,
           backgrounds.light,
+          styles.container,
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_10,
           layout.crop,
         ]}>
-        <View style={[layout.shrink, gutters.rowGap_10]}>
-          <BaseText variant={TextVariant.S} color={'gray200'}>
-            Loan #{item.id}
-          </BaseText>
+        <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M}>
-              {moment(item.bookingDate).format('DD MMM YYYY')}
-            </BaseText>
-            <BaseText variant={TextVariant.M}>
-              EGP{item.approvedAmount}
+            <BaseText variant={TextVariant.M}>Loan #{item.id}</BaseText>
+            <BaseText variant={TextVariant.M} style={[fonts.bold]}>
+              Due in 8d
             </BaseText>
           </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Upcoming due date
-            </BaseText>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Amount to pay
-            </BaseText>
+          <View style={[layout.col, layout.justifyBetween]}>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.H3}>
+                EGP{item.approvedAmount}
+              </BaseText>
+              <BaseText variant={TextVariant.H3}>
+                {moment(item.bookingDate).format('DD MMM YYYY')}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Due amount
+              </BaseText>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Due date
+              </BaseText>
+            </View>
           </View>
+
           {/* <View style={[gutters.marginBottom_40,]}>
             <Slider
               initialValue={3}
@@ -100,23 +117,49 @@ const ListItem = ({
             />
           </View> */}
         </View>
-        <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
-          <BaseText variant={TextVariant.M} textAlign={'left'}>
-            3 of 6 installments paid
-          </BaseText>
-          {!disableDetails && (
-            <TouchableOpacity onPress={showDetails}>
-              <BaseText
-                variant={TextVariant.M}
-                textAlign={'right'}
-                style={fonts.textUnderLine}>
-                View details
-              </BaseText>
-            </TouchableOpacity>
-          )}
+        <View style={gutters.paddingVertical_14}>
+          <Stepper steps={stepper} width={44} />
+          <Text
+            style={[
+              gutters.paddingTop_5,
+              { textAlign: 'left', color: '#565656' },
+            ]}>
+            <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>3 of 6</Text>{' '}
+            installments paid (16,800 EGP/mo.)
+          </Text>
         </View>
+
+        {!disableDetails && (
+          <TouchableOpacity
+            onPress={showDetails}
+            style={[layout.row, gutters.columnGap_5]}>
+            <BaseText
+              variant={TextVariant.M}
+              style={[fonts.bold, { color: fonts.textPrimary.color }]}>
+              Loan Details
+            </BaseText>
+            <ArrowLineIcon
+              width={moderateScale(22)}
+              height={moderateScale(22)}
+              fill={fonts.textPrimary.color}
+            />
+          </TouchableOpacity>
+        )}
+        {/* <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
+        </View> */}
       </View>
+      <View style={[common.dividerLarge, gutters.marginTop_20]} />
     </Swipeable>
   );
 };
+const styles = StyleSheet.create({
+  container: {
+    margin: 3,
+    shadowColor: '#006A73',
+    shadowOffset: { width: 0, height: 28 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 5,
+  },
+});
 export default ListItem;

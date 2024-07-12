@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
@@ -10,7 +10,7 @@ import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 
 const GreetingSection = () => {
-  const { fonts, layout, gutters, backgrounds, images } = useTheme();
+  const { fonts, layout, images } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -21,46 +21,53 @@ const GreetingSection = () => {
   );
   if (!isUserAuthenticated) {
     return (
-      <View
-        style={[
-          layout.relative,
-          backgrounds.primaryLight,
-          gutters.paddingHorizontal_14,
-          gutters.paddingBottom_60,
-          gutters.paddingTop_60,
-        ]}>
+      <View style={styles.header}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
             {t('Greeting')}
           </Text>
           <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
         </View>
-        <ImageVariant
-          source={images.welcome.headerBg}
-          style={{
-            width: 86,
-            height: 80,
-            objectFit: 'contain',
-            position: 'absolute',
-            right: 0,
-            bottom: '50%',
-          }}
-        />
+        <ImageVariant source={images.welcome.headerBg} style={styles.img} />
       </View>
     );
   }
   return (
-    <Text style={[fonts.textDark, gutters.margin_14]}>
-      {currentUser &&
-        currentUser.userApp &&
-        currentUser.userApp.user &&
-        currentUser.userApp.user.firstNameAr && (
-          <BaseText weight={TextWeight.Bold}>
-            Hello, {currentUser.userApp.user.firstNameAr}
-          </BaseText>
-        )}
-    </Text>
+    <View style={styles.header}>
+      <View>
+        <Text>
+          {currentUser &&
+            currentUser.userApp &&
+            currentUser.userApp.user &&
+            currentUser.userApp.user.firstNameAr && (
+              <BaseText weight={TextWeight.Bold}>
+                Hello, {currentUser.userApp.user.firstNameAr}
+              </BaseText>
+            )}
+        </Text>
+        <Text style={[fonts.textDark, fonts.size_16]}>{t('HomeDescrip')}</Text>
+      </View>
+      <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+    </View>
   );
 };
+const styles = StyleSheet.create({
+  header: {
+    position: 'relative',
+    backgroundColor: '#C3D72D',
+    paddingRight: 14,
+    paddingLeft: 14,
+    paddingBottom: 60,
+    paddingTop: 60,
+  },
+  img: {
+    width: 86,
+    height: 80,
+    objectFit: 'contain',
+    position: 'absolute',
+    right: 0,
+    bottom: '50%',
+  },
+});
 
 export default GreetingSection;

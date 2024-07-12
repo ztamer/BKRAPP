@@ -10,9 +10,15 @@ interface IllustratedCardItemProps {
   description: string;
   showNumbering?: boolean;
   withIllustration?: boolean;
+  withBadge?: boolean;
   illustrationPath?: ImageSourcePropType;
   index?: number;
   viewContainerStyle?: StyleProp<ViewStyle>;
+  badgeText?: string;
+  isHorizontal?: boolean;
+  imgHeight?: number;
+  imgWidth?: number;
+  textVariant?: TextVariant;
 }
 
 const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
@@ -20,11 +26,17 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   description,
   showNumbering = false,
   withIllustration = false,
+  withBadge = false,
   illustrationPath = null,
+  isHorizontal = false,
   index = 0,
   viewContainerStyle,
+  badgeText,
+  imgHeight,
+  imgWidth,
+  textVariant = TextVariant.H3,
 }) => {
-  const { images, layout, gutters, borders } = useTheme();
+  const { images, layout, gutters, borders, backgrounds } = useTheme();
 
   return (
     <View
@@ -33,23 +45,59 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         gutters.rowGap_5,
         borders.rounded_8,
         viewContainerStyle,
+        isHorizontal ? layout.row : layout.col,
+        isHorizontal ? gutters.columnGap_10 : layout.col,
+        layout.itemsCenter,
       ]}>
-      {withIllustration && (
-        <ImageVariant
-          source={illustrationPath ?? images.defaultImage}
-          resizeMode={'cover'}
+      <View>
+        {withIllustration && (
+          <ImageVariant
+            source={illustrationPath ?? images.defaultImage}
+            resizeMode={'cover'}
+            style={[
+              layout.itemsCenter,
+              borders.rounded_20,
+              gutters.marginVertical_20,
+              {
+                height: moderateScale(imgHeight || 110),
+                width: moderateScale(imgWidth || 350),
+              },
+            ]}
+          />
+        )}
+      </View>
+      <View
+        style={[
+          layout.fullWidth,
+          isHorizontal ? layout.width70 : layout.fullWidth,
+        ]}>
+        <View
           style={[
+            withBadge ? layout.row : layout.col,
+            withBadge ? gutters.columnGap_5 : gutters.columnGap_0,
+            layout.wrap,
             layout.itemsCenter,
-            borders.rounded_20,
-            gutters.marginVertical_20,
-            { height: moderateScale(110), width: moderateScale(300) },
-          ]}
-        />
-      )}
-      <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-        {showNumbering ? `${index + 1}. ` : ''} {title}
-      </BaseText>
-      <BaseText variant={TextVariant.M}>{description}</BaseText>
+          ]}>
+          <BaseText variant={textVariant} weight={TextWeight.Bold}>
+            {showNumbering ? `${index + 1}. ` : ''} {title}
+          </BaseText>
+          {withBadge && (
+            <View
+              style={[
+                borders.rounded_20,
+                backgrounds.primary,
+                gutters.paddingHorizontal_12,
+                gutters.paddingVertical_5,
+                gutters.marginTop_10,
+              ]}>
+              <BaseText variant={TextVariant.M} color={'primaryLime'}>
+                {badgeText}
+              </BaseText>
+            </View>
+          )}
+        </View>
+        <BaseText variant={TextVariant.M}>{description}</BaseText>
+      </View>
     </View>
   );
 };
