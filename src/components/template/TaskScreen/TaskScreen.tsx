@@ -25,14 +25,14 @@ interface TaskProps {
   bgColor?: string;
 }
 const TaskScreen = (props: TaskProps) => {
-  const { layout, borders, gutters, backgrounds } = useTheme();
+  const { layout, borders, gutters } = useTheme();
   useEffect(() => {
     console.log('nothing');
     return props?.clear;
   }, []);
 
   return (
-    <View style={[backgrounds.surfaceLime]}>
+    <View style={{ backgroundColor: props?.bgColor }}>
       {props?.title && (
         <View style={[gutters.marginTop_10, layout.center]}>
           <BaseText
