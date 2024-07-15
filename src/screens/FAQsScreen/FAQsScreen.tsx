@@ -15,6 +15,7 @@ import { useTheme } from '@/theme';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 type Topic = {
+  id: string;
   ar: string;
   en: string;
 };
@@ -88,16 +89,17 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
               onPress={() => handleTopicPress(topic)}
               style={[
                 layout.center,
-                gutters.padding_10,
+                gutters.paddingVertical_10,
+                gutters.paddingHorizontal_16,
                 gutters.marginHorizontal_5,
-                borders.rounded_8,
+                borders.rounded_50,
                 selectedTopic === topic
                   ? backgrounds.primary
-                  : backgrounds.light,
+                  : backgrounds.primaryLight500,
               ]}>
               <BaseText
                 variant={TextVariant.M}
-                color={selectedTopic === topic ? 'light' : 'dark'}>
+                color={selectedTopic === topic ? 'primaryLight' : 'primary'}>
                 {i18next.language === Languages.AR ? topic.ar : topic.en}
               </BaseText>
             </TouchableOpacity>

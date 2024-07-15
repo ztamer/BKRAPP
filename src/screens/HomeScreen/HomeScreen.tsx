@@ -97,7 +97,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             <BaseButton
               onPress={() => handleLoginPress()}
               label={t('login:LoginScreen.Login_btn')}
-              light
+              type={'darkPrimary'}
+              labelStyle={[{ color: '#C3D72D' }]}
             />
           </View>
         )}

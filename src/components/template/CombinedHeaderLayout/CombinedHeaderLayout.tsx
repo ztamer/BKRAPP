@@ -29,7 +29,7 @@ const CombinedHeaderLayout = ({
           <BaseText
             variant={TextVariant.L}
             weight={TextWeight.Bold}
-            textAlign={'center'}
+            textAlign={'left'}
             style={[headerTextStyle, isLoading ? layout.hide : null]}>
             {actionText}
           </BaseText>

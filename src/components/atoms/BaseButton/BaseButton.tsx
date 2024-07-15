@@ -42,6 +42,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
     switch (ButtonType) {
       case 'primary':
         return backgrounds.primaryLight600;
+      case 'darkPrimary':
+        return backgrounds.primary;
       case 'secondary':
         return backgrounds.secondary;
       default:
@@ -52,7 +54,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   return (
     <TouchableOpacity
       style={[
-        borders.rounded_10,
+        borders.rounded_24,
         common.borderOne,
         borders.w_1,
         borders.primary,

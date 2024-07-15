@@ -80,3 +80,5 @@ export { default as UpArrowSquareIcon } from './UpArrowSquareIcon.svg';
 export { default as UploadIcon } from './UploadIcon.svg';
 export { default as WalletIcon } from './WalletIcon.svg';
 export { default as WindowIcon } from './WindowIcon.svg';
+export { default as SendIcon } from './Send.svg';
+export { default as ScanIcon } from './Scan.svg';

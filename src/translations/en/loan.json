@@ -10,15 +10,23 @@
   },
   "SimulatorScreen": {
     "Title": "Loan Calculator",
-    "Loan_Amount": "Loan Amount",
+    "Loan_Amount": "I need a finance amount of",
     "Subtitle": "Set the perfect loan conditions for you",
-    "description": "Loan is provided to use based on their profile and uploaded documents",
+    "description": "Fees, Interest & Charges.",
     "Apply_BTN": "Go to Homepage",
     "Cost_Label": "Cost for ",
-    "Tenure_Label": "Installment Duration",
+    "Tenure_Label": "I want pay back over",
     "Interest_Rate": "Interest Rate:",
     "Indicative_Interest_Rate": "Indicative Interest Rate",
     "Annual_Tuition": "Annual Tuition:",
-    "Monthly_Rate": "Installment amount per month"
+    "Monthly_Rate": "You’ll pay a monthly amount of",
+    "Total_Amount": "Total loan amount"
+  },
+  "LocatorScreen": {
+    "Help": "Need help?",
+    "CallUs": "Call Us",
+    "ViewBranches": "View only those branches which are open in weekends.",
+    "City": "City",
+    "Area": "Area"
   }
 }

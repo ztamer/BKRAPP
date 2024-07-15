@@ -162,7 +162,7 @@ function TipsScreen() {
           ref={carouselRef}
           loop={false}
           width={Dim.getHorizontalDimension(375)}
-          height={580}
+          height={moderateScale(600)}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
@@ -192,7 +192,7 @@ function TipsScreen() {
               layout.row,
               layout.center,
               layout.absolute,
-              { gap: 10, top: 450 },
+              { gap: 10, top: 400 },
             ]}>
             <Pagination progressIndex={progressIndex} />
           </View>
@@ -200,7 +200,10 @@ function TipsScreen() {
         <View
           style={[
             layout.fullWidth,
+            layout.fullHeight,
             layout.row,
+            layout.itemsEnd,
+            gutters.paddingBottom_60,
             gutters.paddingHorizontal_16,
             { gap: 10 },
           ]}>

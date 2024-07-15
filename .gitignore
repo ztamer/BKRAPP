@@ -73,6 +73,4 @@ yarn-error.log
 dist/
 web-build/
 
-
-# formio server
 www/server/

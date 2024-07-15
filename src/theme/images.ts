@@ -59,6 +59,12 @@ const images = () => {
       universitiesIllustration: require('./assets/images/universities.png'),
       nurseriesIllustration: require('./assets/images/nurseries.png'),
     },
+    branches: {
+      orouba: require('./assets/images/branches/orouba.png'),
+      marghany: require('./assets/images/branches/marghany.png'),
+      maadi: require('./assets/images/branches/maadi.png'),
+      new_cairo: require('./assets/images/branches/new-cairo.png'),
+    },
   };
 };
 export default images;
