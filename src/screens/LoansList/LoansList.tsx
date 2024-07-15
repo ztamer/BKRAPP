@@ -11,8 +11,18 @@ import ListItem from '@/components/organism/ListItem';
 import { Loans } from '@/__mocks__/loans';
 import { Loan } from '@/types/schemas/loan';
 import { NoDataFound } from '@/components/molecules';
+import { StepsProp } from '@/components/molecules/Stepper';
 
 const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
+  const loansSteps: StepsProp = [
+    { status: 'current' },
+    { status: 'future' },
+    { status: 'future' },
+    { status: 'future' },
+    { status: 'future' },
+    { status: 'future' },
+    { status: 'future' },
+  ];
   const { layout, gutters, colors } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
   const [refreshing, setRefreshing] = useState(false);
@@ -24,6 +34,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
       showDetails={() =>
         navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.id })
       }
+      stepper={loansSteps}
     />
   );
 
