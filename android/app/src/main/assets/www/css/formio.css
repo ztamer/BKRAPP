@@ -10,13 +10,16 @@ body {
 .formio {
     padding-bottom: 100px;
 }
-.input-group input {
+.input-group input,.form-group .form-control {
     border: 1px solid #8ABABF;
     border-radius: 12px;
     border-top-right-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
     height: 56px;
     background-color: transparent !important;
+}
+.details-section .form-group .form-control {
+    height: auto;
 }
 .input-group .input-group-append {
     position: absolute;
@@ -27,11 +30,14 @@ body {
     border: none;
     height: 56px;
     border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
 }
-.input-bottom-border input{
-    border: 0;
-    border-radius: 0;
-    border-bottom: 1px solid #B0D1D4;
+.input-bottom-border input.form-control{
+    border: 0 !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid #B0D1D4 !important;
     border-top-right-radius: 0px !important;
     border-bottom-right-radius: 0px !important;
     font-size: 32px;
@@ -100,12 +106,28 @@ body {
     margin-top: 32px;
 }
 
+.total-section-value {
+    margin-bottom: 30px;
+    background-image: url("../images/Illustrations-Corner.svg") !important;
+    background-position: right !important;
+    background-size: 30% !important;
+    background-repeat: no-repeat !important;
+    align-items: baseline;
+}
+
 /* Styling the total value font size : by Dhia */
+
 .total-section-value .form-control{
     font-size: 44px;
     font-family: 'IBMPlexSans-Bold', sans-serif;
     font-weight: 700;
     text-align: start;
+    width: unset !important;
+    flex: unset !important;
+}
+.total-section-value .input-group-append{
+    position: relative !important;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
 }
 
 
@@ -122,6 +144,50 @@ body {
 
 .formio-component-fabMobileSlider{
     margin-top: 20px;
+}
+
+/*  password rules checkbox  */
+
+.password-validation input {
+    opacity: 0;
+}
+
+.password-validation label {
+    position: relative;
+}
+
+.password-validation label:before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    border: 1px solid #BEBEBE;
+    border-radius: 50%;
+    background-color: transparent;
+}
+.password-validation label:after {
+    content: '✔';
+    position: absolute;
+    color: #C3D72D;
+    left: -17px;
+    top: calc(50% - 8px);
+    font-size: 10px;
+    opacity: 0;
+}
+
+.password-validation input:checked + label:before {
+    background-color: #006A73;
+}
+.password-validation input:checked + label:after {
+    opacity: 1;
+}
+
+/* Checkbox styles */
+.formio-component-checkbox {
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 

@@ -14,7 +14,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { StyleSheet, Text, View } from 'react-native';
-import { TestIDs } from '@/enums/TestIDs';
 import { clamp, isRTL } from '@/helpers/utils';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -163,7 +162,7 @@ const Slider = ({
   };
 
   return (
-    <View style={{ width }} testID={TestIDs.SLIDER_CONTAINER}>
+    <View style={{ width }}>
       {pointer && (
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
