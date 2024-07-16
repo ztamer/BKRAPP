@@ -95,27 +95,31 @@ const LoanSimulationScreen = ({
           ? backgrounds.surfaceLime
           : undefined
       }>
-      {task &&
-        (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
-          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            clear={() => {
-              console.log('clear action');
-              dispatch(BusinessProcessModule.actions.clearTask());
-            }}
-            isLoading={isTaskLoading}
-            onCustomEvent={startOnboardingProcess}
-            additionalData={loanRequestAdditionalData}
-            ocrUser={loanRequestAdditionalData}
-            bgColor={
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-                ? colors.surfaceLime
-                : undefined
-            }
-          />
-        )}
+      {task && (
+        // (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+        //   currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) &&
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          clear={() => {
+            console.log('clear action');
+            dispatch(BusinessProcessModule.actions.clearTask());
+          }}
+          isLoading={isTaskLoading}
+          onCustomEvent={startOnboardingProcess}
+          additionalData={loanRequestAdditionalData}
+          ocrUser={loanRequestAdditionalData}
+          bgColor={
+            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              ? colors.surfaceLime
+              : undefined
+          }
+          submissionData={{
+            processInstanceId: '7fd9b2b3-42b2-11ef-a2ae-8a4c9b687bd4',
+            requestAmount: 50000,
+          }}
+        />
+      )}
     </SafeScreen>
   );
 };
