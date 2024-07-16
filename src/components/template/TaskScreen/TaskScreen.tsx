@@ -23,6 +23,7 @@ interface TaskProps {
   titleStyle?: StyleProp<TextStyle>;
   subTitleStyle?: StyleProp<TextStyle>;
   bgColor?: string;
+  submissionData?: any;
 }
 const TaskScreen = (props: TaskProps) => {
   const { layout, borders, gutters } = useTheme();
@@ -71,6 +72,7 @@ const TaskScreen = (props: TaskProps) => {
             task={props?.task}
             name={props?.taskName}
             setWebViewHeight={props?.setWebViewHeight}
+            submissionData={props?.submissionData}
             bgColor={props?.bgColor}
           />
         )}
