@@ -11,7 +11,7 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { AlertModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 
@@ -85,8 +85,46 @@ const LoanSimulationScreen = ({
       merchant_branch_id: levelDetails.merchantBranchId,
     };
   };
+  const congratulationScreenStyle: any = {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: '100%',
+    height: '100%',
+  };
   const loanRequestAdditionalData = loanRequestMapper();
-  return (
+  const children = task &&
+    (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+      currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
+      <View
+        style={
+          currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+            ? congratulationScreenStyle
+            : { position: 'relative' }
+        }>
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          clear={() => {
+            console.log('clear action');
+            dispatch(BusinessProcessModule.actions.clearTask());
+          }}
+          isLoading={isTaskLoading}
+          onCustomEvent={startOnboardingProcess}
+          additionalData={loanRequestAdditionalData}
+          ocrUser={loanRequestAdditionalData}
+          bgColor={
+            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              ? colors.surfaceLime
+              : undefined
+          }
+        />
+      </View>
+    );
+  return currentOnboardingStep ===
+    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
+    <View style={{ flex: 1 }}>{children}</View>
+  ) : (
     <SafeScreen
       title={'Loan calculator'}
       displayBackIcon
@@ -95,27 +133,7 @@ const LoanSimulationScreen = ({
           ? backgrounds.surfaceLime
           : undefined
       }>
-      {task &&
-        (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
-          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            clear={() => {
-              console.log('clear action');
-              dispatch(BusinessProcessModule.actions.clearTask());
-            }}
-            isLoading={isTaskLoading}
-            onCustomEvent={startOnboardingProcess}
-            additionalData={loanRequestAdditionalData}
-            ocrUser={loanRequestAdditionalData}
-            bgColor={
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-                ? colors.surfaceLime
-                : undefined
-            }
-          />
-        )}
+      {children}
     </SafeScreen>
   );
 };
