@@ -196,12 +196,13 @@ body {
     height: 100vh;
     top: 0;
     left: 0;
-    background: #E3DAD6 !important;
+    background-color: #E3DAD6 !important;
+    background-image: url("");
 }
 .congratulation-children {
     position: fixed;
     bottom: 0;
-    height: 80vh;
+    height: 60vh;
     width: 100vw;
     background: white !important;
     left: 0;
