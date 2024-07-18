@@ -53,7 +53,7 @@ const UserInformationScreen = ({
     setUserData(userOCRData);
   }, [OCRData]);
   useEffect(() => {
-    if (currentOnboardingStep && task.form) {
+    if (currentOnboardingStep && task?.form) {
       const formObj =
         typeof task.form === 'string'
           ? JSON.parse(task.form as string)
@@ -194,9 +194,6 @@ const UserInformationScreen = ({
             }}
             additionalData={userData}
             ocrUser={userData}
-            clear={() => {
-              console.log('Clear action inside userInfo');
-            }}
           />
         )}
       </View>
