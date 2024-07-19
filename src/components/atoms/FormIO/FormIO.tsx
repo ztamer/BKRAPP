@@ -4,7 +4,6 @@ import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 
-import { moderateScale } from '@/helpers/dim';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { formio as formioAr } from '@/translations/ar';
 import { formio as formioEn } from '@/translations/en';
@@ -31,7 +30,7 @@ const FormIo: FunctionComponent<Props> = ({
   setWebViewHeight,
   bgColor = '#fff',
 }) => {
-  const { layout, backgrounds } = useTheme();
+  const { layout } = useTheme();
   const runFirst = `
   window.formIoPluginProperties = ${
     // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/unbound-method
@@ -145,7 +144,11 @@ const FormIo: FunctionComponent<Props> = ({
               console.log('received msg from formIO webView', eventType);
           }
         }}
-        style={[layout.fullHeight, layout.fullWidth, backgrounds.surfaceLime]}
+        style={[
+          layout.fullHeight,
+          layout.fullWidth,
+          { backgroundColor: bgColor },
+        ]}
         scalesPageToFit
         startInLoadingState
         injectedJavaScriptBeforeContentLoaded={runFirst}
@@ -158,7 +161,7 @@ const FormIo: FunctionComponent<Props> = ({
         mediaPlaybackRequiresUserAction
         mixedContentMode={'always'}
         onError={er => {
-          console.log('error ', er);
+          console.log('🚀 ~ er:', er);
         }}
         onFileDownload={({ nativeEvent: { downloadUrl } }) => {
           void downloadPdf(downloadUrl);
@@ -172,7 +175,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     zIndex: 10,
-    marginBottom: moderateScale(-100),
     backgroundColor: 'rgba(249, 251, 234, 1)',
   },
 });

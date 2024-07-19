@@ -55,9 +55,7 @@ const LoanSimulationScreen = ({
       ); // TODO should navigate on alert hide action
     }
   }, [task]);
-  useEffect(() => {
-    return () => dispatch(BusinessProcessModule.actions.clearTask());
-  }, []);
+
   useEffect(() => {
     if (
       currentOnboardingStep &&
@@ -92,7 +90,11 @@ const LoanSimulationScreen = ({
     <SafeScreen
       title={'Loan calculator'}
       displayBackIcon
-      style={[backgrounds.surfaceLime]}>
+      style={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? backgrounds.surfaceLime
+          : undefined
+      }>
       {task &&
         (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
           currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
@@ -101,6 +103,7 @@ const LoanSimulationScreen = ({
             task={task}
             clear={() => {
               console.log('clear action');
+              dispatch(BusinessProcessModule.actions.clearTask());
             }}
             isLoading={isTaskLoading}
             onCustomEvent={startOnboardingProcess}

@@ -15,7 +15,7 @@ import { useTheme } from '@/theme';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 type Topic = {
-  id: string;
+  id?: string;
   ar: string;
   en: string;
 };
