@@ -6,6 +6,7 @@ import { Installment } from '@/types/schemas/loan';
 import { useTheme } from '@/theme';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText, ImageVariant } from '@/components/atoms';
+import { CheckIcon } from '@/components/atoms/Icons';
 
 type InstallmentItemProps = {
   index: number;
@@ -27,9 +28,9 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
   const getInstallmentBorderColor = (status: string): string => {
     switch (status) {
       case 'UNPAID':
-        return index === 0 ? '#9FC1F0' : '#FFC252';
+        return index === 0 ? '#CC7E22' : '#DEEBED';
       default:
-        return '#ACE5A1';
+        return '#C3D72D';
     }
   };
   return (
@@ -37,36 +38,62 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
       <View
         style={[
           backgrounds.light,
-          borders.rounded_20,
+          styles.boxShadow,
+          borders.rounded_12,
           layout.row,
           layout.justifyBetween,
           layout.itemsCenter,
           gutters.paddingHorizontal_14,
-          { height: moderateScale(80), width: moderateScale(334) },
+          { height: moderateScale(80), width: moderateScale(320) },
         ]}>
         <View
           style={[gutters.marginHorizontal_5, { width: moderateScale(180) }]}>
-          <BaseText variant={TextVariant.M} textAlign={'left'}>
-            {item.status === 'UNPAID' ? 'Due date' : 'Paid on'}{' '}
-            {moment(item.paymentDate).format('DD MMM YYYY')}
-          </BaseText>
           <BaseText
             variant={TextVariant.M}
             textAlign={'left'}
-            color={'gray200'}>
-            Amount due EGP
-            {item.paymentAmount}
+            weight={TextWeight.Bold}>
+            {item.status === 'UNPAID' ? 'Due date' : ''}{' '}
+            {moment(item.paymentDate).format('DD MMM YYYY')}
           </BaseText>
+          {item.status === 'UNPAID' ? (
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'left'}
+              color={'gray200'}>
+              EGP {item.paymentMethod} due
+            </BaseText>
+          ) : (
+            <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
+              <CheckIcon fill={'#C3D72D'} width={moderateScale(16)} />
+              <BaseText
+                variant={TextVariant.M}
+                textAlign={'left'}
+                color={'gray200'}>
+                Paied with {item.paymentMethod}
+              </BaseText>
+            </View>
+          )}
         </View>
         <View style={[layout.justifyStart]}>
           {item.paymentMethod ? (
-            <ImageVariant
-              source={
-                item.paymentMethod === 'PAYPAL'
-                  ? images.paymentMethods.masterCard
-                  : images.paymentMethods.fawri
-              }
-            />
+            <View
+              style={[
+                layout.row,
+                layout.width60,
+                gutters.columnGap_10,
+                layout.itemsCenter,
+              ]}>
+              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                {item.paymentAmount} EGP
+              </BaseText>
+              <ImageVariant
+                source={
+                  item.paymentMethod === 'PAYPAL'
+                    ? images.paymentMethods.masterCard
+                    : images.paymentMethods.fawri
+                }
+              />
+            </View>
           ) : (
             <BaseText
               variant={TextVariant.M}
@@ -93,11 +120,18 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
 };
 const styles = StyleSheet.create({
   installmentIndicator: {
-    width: moderateScale(50),
+    width: moderateScale(35),
     top: moderateScale(35),
     borderTopWidth: moderateScale(6),
     transform: [{ rotate: '-90deg' }],
-    left: -12,
+    left: -3,
+  },
+  boxShadow: {
+    shadowColor: '#003A3F',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.15,
+    shadowRadius: 20,
+    elevation: 5,
   },
 });
 export default InstallmentItem;

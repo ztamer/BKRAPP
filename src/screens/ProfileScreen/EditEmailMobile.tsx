@@ -19,7 +19,7 @@ const EditEmailMobile = ({
   route,
   navigation,
 }: UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
-  const { gutters, borders, layout, fonts, images, common } = useTheme();
+  const { gutters, layout, images, common } = useTheme();
   const { isMobileEdit } = route.params;
   const [mobileNumber, setMobileNumber] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -52,88 +52,94 @@ const EditEmailMobile = ({
     <SafeScreen
       title={isMobileEdit ? 'Edit mobile number' : 'Edit email address'}
       displayBackIcon>
-      <View
-        style={[
-          gutters.marginVertical_16,
-          common.width90,
-          layout.justifyBetween,
-          gutters.rowGap_14,
-        ]}>
-        <BaseText variant={TextVariant.M} textAlign={'left'}>
-          {isMobileEdit ? 'Enter new mobile number' : 'Enter new email address'}
-        </BaseText>
-        <View style={[layout.row, gutters.columnGap_14]}>
-          {isMobileEdit ? (
-            <>
-              <View
-                style={[
-                  common.textInputContainer,
-                  layout.rowHCenter,
-                  common.roundedInputContainer,
-                  gutters.paddingHorizontal_5,
-                  { width: moderateScale(60) },
-                ]}>
-                <ImageVariant
-                  source={images.flag}
-                  resizeMode={'contain'}
-                  style={[layout.z1, layout.flex_1, layout.itemsCenter]}
-                />
-                <BaseText variant={TextVariant.M}>+20</BaseText>
-              </View>
-              <TextInputField
-                key={'new-mobile'}
-                keyboardType={'phone-pad'}
-                placeholder={'000 000 0000'}
-                onChangeText={(newMob: string) => {
-                  setMobileNumber(newMob);
-                }}
-                value={mobileNumber}
-              />
-            </>
-          ) : (
-            <View style={gutters.rowGap_12}>
-              <TextInputField
-                customStyle={{
-                  container: {
-                    width: moderateScale(330),
-                  },
-                }}
-                key={'new-email'}
-                keyboardType={'email-address'}
-                placeholder={'test.test@test.com'}
-                onChangeText={(e: string) => {
-                  setEmail(e);
-                }}
-                value={email}
-              />
-              <BaseText
-                style={{
-                  width: moderateScale(330),
-                }}
-                variant={TextVariant.M}
-                color={'gray200'}
-                textAlign={'left'}>
-                You’ll receive an OTP on entered email to verify your new email
-                address
-              </BaseText>
+      <View style={[layout.col, layout.justifyBetween, layout.height90]}>
+        <View>
+          <View
+            style={[
+              gutters.marginVertical_16,
+              common.width90,
+              layout.justifyBetween,
+              gutters.rowGap_14,
+            ]}>
+            <BaseText variant={TextVariant.M} textAlign={'left'}>
+              {isMobileEdit ? 'Change phone number' : 'Enter new email address'}
+            </BaseText>
+            <View style={[layout.row, gutters.columnGap_14]}>
+              {isMobileEdit ? (
+                <>
+                  <View
+                    style={[
+                      common.textInputContainer,
+                      layout.rowHCenter,
+                      common.roundedInputContainer,
+                      gutters.paddingHorizontal_5,
+                      { width: moderateScale(60) },
+                    ]}>
+                    <ImageVariant
+                      source={images.flag}
+                      resizeMode={'contain'}
+                      style={[layout.z1, layout.flex_1, layout.itemsCenter]}
+                    />
+                    <BaseText variant={TextVariant.M}>+20</BaseText>
+                  </View>
+                  <TextInputField
+                    key={'new-mobile'}
+                    keyboardType={'phone-pad'}
+                    placeholder={'000 000 0000'}
+                    onChangeText={(newMob: string) => {
+                      setMobileNumber(newMob);
+                    }}
+                    value={mobileNumber}
+                  />
+                </>
+              ) : (
+                <View style={gutters.rowGap_12}>
+                  <TextInputField
+                    customStyle={{
+                      container: {
+                        width: moderateScale(330),
+                      },
+                    }}
+                    key={'new-email'}
+                    keyboardType={'email-address'}
+                    placeholder={'test.test@test.com'}
+                    onChangeText={(e: string) => {
+                      setEmail(e);
+                    }}
+                    value={email}
+                  />
+                  <BaseText
+                    style={{
+                      width: moderateScale(330),
+                    }}
+                    variant={TextVariant.M}
+                    color={'gray200'}
+                    textAlign={'left'}>
+                    You’ll receive an OTP on entered email to verify your new
+                    email address
+                  </BaseText>
+                </View>
+              )}
             </View>
-          )}
+          </View>
+          <BaseText variant={TextVariant.M}>
+            {isMobileEdit
+              ? 'Enter the correct mobile number to receive an OTP.'
+              : 'Enter the correct email address to receive an OTP.'}
+          </BaseText>
         </View>
-      </View>
-      <View style={layout.center}>
-        <BaseButton
-          label={'Verify with OTP'}
-          onPress={handleOTPVerification}
-          style={[
-            borders.rounded_16,
-            gutters.marginVertical_16,
-            gutters.marginBottom_40,
-          ]}
-          disabled={!isValidInput()}
-          labelStyle={fonts.size_14}
-          width={moderateScale(330)}
-          height={moderateScale(50)}
-        />
+        <View style={(layout.center, layout.fullWidth)}>
+          <BaseButton
+            onPress={handleOTPVerification}
+            width={layout.fullWidth}
+            label={'Verify with OTP'}
+            type={'darkPrimary'}
+            labelStyle={[{ color: '#C3D72D' }]}
+            withShadow
+            disabled={!isValidInput()}
+            style={[gutters.marginBottom_24]}
+          />
+        </View>
       </View>
     </SafeScreen>
   );

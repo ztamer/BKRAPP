@@ -5,7 +5,17 @@ import { BusinessProcessWrapper } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
-import { CloseIcon, LogoutIcon } from '@/components/atoms/Icons';
+import {
+  CloseIcon,
+  LogoutIcon,
+  SupportIcon,
+  WorksIcon,
+  BranchIcon,
+  TermsIcon,
+  BankIcon,
+  FAQIcon,
+  PersonIcon,
+} from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
@@ -21,12 +31,13 @@ type ProfileSettingsItem = {
   nameEn: string;
   nameAR: string;
   display?: boolean;
+  icon?: React.ReactNode;
 };
 
 const ProfileScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout, gutters, fonts, borders, backgrounds } = useTheme();
+  const { layout, gutters, borders, backgrounds } = useTheme();
   const { t } = useTranslation(['login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -36,28 +47,57 @@ const ProfileScreen = ({
   const handleLoginPress = () => {
     void openLink();
   };
+  const WIDTH_ICON = moderateScale(20);
+
   const ProfileSettingsList: ProfileSettingsItem[] = [
     {
       id: 1,
       nameEn: 'Personal info',
       nameAR: 'المعلومات الشخصية',
       display: isUserAuthenticated,
+      icon: <PersonIcon width={moderateScale(18)} />,
     },
     {
       id: 2,
       nameEn: 'Support / Contact us',
       nameAR: 'الدعم / اتصل بنا',
       display: true,
+      icon: <SupportIcon width={moderateScale(18)} />,
     },
-    { id: 3, nameEn: 'FAQs', nameAR: 'الأسئلة الشائعة', display: true },
-    { id: 4, nameEn: 'How it works', nameAR: 'كيف يعمل', display: true },
-    { id: 5, nameEn: 'Branch locator', nameAR: 'محدد الفروع', display: true },
-    { id: 6, nameEn: 'Payment methods', nameAR: 'طرق الدفع', display: true },
+    {
+      id: 3,
+      nameEn: 'FAQs',
+      nameAR: 'الأسئلة الشائعة',
+      display: true,
+      icon: <FAQIcon width={WIDTH_ICON} />,
+    },
+    {
+      id: 4,
+      nameEn: 'How it works',
+      nameAR: 'كيف يعمل',
+      display: true,
+      icon: <WorksIcon width={WIDTH_ICON} />,
+    },
+    {
+      id: 5,
+      nameEn: 'Branch locator',
+      nameAR: 'محدد الفروع',
+      display: true,
+      icon: <BranchIcon width={WIDTH_ICON} />,
+    },
+    {
+      id: 6,
+      nameEn: 'Payment methods',
+      nameAR: 'طرق الدفع',
+      display: true,
+      icon: <BankIcon width={WIDTH_ICON} />,
+    },
     {
       id: 7,
       nameEn: 'Terms & conditions',
       nameAR: 'البنود والشروط',
       display: true,
+      icon: <TermsIcon width={WIDTH_ICON} />,
     },
   ];
   const dispatch = useDispatch();
@@ -115,6 +155,7 @@ const ProfileScreen = ({
           <NavigationItem
             key={item.id}
             label={item.nameEn}
+            icon={item.icon}
             onPress={() => handleNavigateToItem(item.id)}
           />
         ))}
@@ -124,15 +165,11 @@ const ProfileScreen = ({
           style={[
             gutters.marginVertical_20,
             layout.itemsStart,
-            gutters.marginHorizontal_12,
+            gutters.marginHorizontal_30,
           ]}>
           <LabeledIcon
             leftIcon={
-              <LogoutIcon
-                fill={fonts.red500.color}
-                width={moderateScale(18)}
-                height={moderateScale(18)}
-              />
+              <LogoutIcon width={WIDTH_ICON} height={moderateScale(18)} />
             }
             label={'logout'}
             color={'red500'}

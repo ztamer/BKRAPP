@@ -60,7 +60,6 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         borders.rounded_24,
         common.borderOne,
         borders.w_1,
-        borders.primary,
         getBackgroundColor(type),
         disabled && common.backgroundDisabledBlue,
         layout.center,
