@@ -93,7 +93,7 @@ const FormIo: FunctionComponent<Props> = ({
           uri:
             Platform.OS === 'android'
               ? 'file:///android_asset/www/index.html'
-              : './www/index.html',
+              : 'Web.bundle/www/index.html',
         }}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);

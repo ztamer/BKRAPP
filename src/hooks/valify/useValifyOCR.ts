@@ -137,6 +137,7 @@ export const useValifyOCR = ({
         dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
         break;
       default:
+        dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
         console.error('UNKOWEN OCR ERROR ', message);
         break;
     }

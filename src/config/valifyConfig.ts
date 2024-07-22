@@ -6,7 +6,7 @@ export const OCR_LAUNCHING_PARAMS = {
   access_token: null,
   base_url: VALIFY_BASE_URL,
   bundle_key: BUNDLE_KEY,
-  language: i18next.language,
+  language: i18next.language ?? 'en',
   data_validation: true,
   return_data_validation_error: true,
   review_data: true,

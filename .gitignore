@@ -74,3 +74,6 @@ dist/
 web-build/
 
 www/server/
+
+
+.xcode.env.local
