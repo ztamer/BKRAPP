@@ -3,6 +3,7 @@ import { DarkTheme } from '@react-navigation/native';
 import type { ThemeConfiguration } from '@/types/theme/config';
 
 const colorsLight = {
+  red400: '#F1E0DA',
   red500: '#C13333',
   gray800: '#303030',
   gray400: '#4D4D4D',

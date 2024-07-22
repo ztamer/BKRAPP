@@ -70,6 +70,10 @@ const images = () => {
       instapay: require('./assets/images/paymentMethods/instapay.png'),
       fawry: require('./assets/images/paymentMethods/fawry.png'),
     },
+    ProfileScreen: {
+      profileInfo: require('./assets/images/profile/profile-info.png'),
+      paymentCard: require('./assets/images/profile/payment-card.png'),
+    },
   };
 };
 export default images;
