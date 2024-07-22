@@ -216,8 +216,8 @@ ios_build_dev:
     SCHEME: 'FabMisr'
     # this variable is used to disable flipper in release mode
     NO_FLIPPER: 1
-    # this variable is used to enable Fabric arch
-    RCT_NEW_ARCH_ENABLED: 1
+    # this variable is used to enable/disable Fabric arch
+    RCT_NEW_ARCH_ENABLED: 0
     # this selects the xcode version to use
     XCODE_VERSION: "15_4"
   needs:
