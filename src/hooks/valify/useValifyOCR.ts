@@ -176,9 +176,9 @@ export const useValifyOCR = ({
       });
   };
 
-  const handleStartOCR = async () => {
-    await startOCR({ ...OCR_LAUNCHING_PARAMS, access_token: authToken })
-      .then(async (ocrResponse: string) => {
+  const handleStartOCR = () => {
+    startOCR({ ...OCR_LAUNCHING_PARAMS, access_token: authToken })
+      .then((ocrResponse: string) => {
         const response: OCRResponseRoot = JSON.parse(ocrResponse);
         const valifyValidityTest =
           response &&
@@ -199,7 +199,11 @@ export const useValifyOCR = ({
           if (
             response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
           ) {
-            await handleFaceMatchingAction(response);
+            const delay = Platform.OS === 'ios' ? 400 : 0;
+
+            setTimeout(() => {
+              handleFaceMatchingAction(response);
+            }, delay);
           }
         } else {
           console.error('invalid ocr response ', response);

@@ -57,18 +57,19 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
-    if (
-      currentOnboardingStep &&
-      currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
-    ) {
-      if (
-        currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS
-      ) {
-        navigation.navigate(Pages.SCANNER_SCREEN);
-      }
-    }
+    // if (
+    //   currentOnboardingStep &&
+    //   currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
+    //   currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+    // ) {
+    //   if (
+    //     currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
+    //     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS
+    //   ) {
+    //     navigation.navigate(Pages.SCANNER_SCREEN);
+    //   }
+    // }
+    navigation.navigate(Pages.SCANNER_SCREEN);
   }, [currentOnboardingStep]);
   const startOnboardingProcess = () => {
     dispatch(
