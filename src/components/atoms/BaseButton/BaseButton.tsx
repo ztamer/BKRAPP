@@ -17,7 +17,7 @@ interface BaseButtonProps {
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
-  width?: number;
+  width?: any;
   height?: number;
   light?: boolean;
   disabled?: boolean;

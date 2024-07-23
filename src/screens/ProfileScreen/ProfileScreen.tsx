@@ -40,7 +40,7 @@ type BlocsItem = {
   descriptionEn: string;
   descriptionAr: string;
   icon: React.ReactNode;
-  imgSource: string;
+  imgSource: any;
   bgColor?: any;
   onPress?: () => void;
 };
