@@ -93,34 +93,38 @@ const LoanSimulationScreen = ({
     height: '100%',
   };
   const loanRequestAdditionalData = loanRequestMapper();
-  const children = task &&
-    (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
-      currentOnboardingStep === OnboardingForms.REGISTRATION_FORM) && (
-      <View
-        style={
-          currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-            ? congratulationScreenStyle
-            : { position: 'relative' }
-        }>
-        <TaskScreen
-          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-          task={task}
-          clear={() => {
-            console.log('clear action');
-            dispatch(BusinessProcessModule.actions.clearTask());
-          }}
-          isLoading={isTaskLoading}
-          onCustomEvent={startOnboardingProcess}
-          additionalData={loanRequestAdditionalData}
-          ocrUser={loanRequestAdditionalData}
-          bgColor={
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? colors.surfaceLime
-              : undefined
-          }
-        />
-      </View>
-    );
+  const children = task && (
+    <View
+      style={
+        currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+          ? congratulationScreenStyle
+          : { position: 'relative' }
+      }>
+      <TaskScreen
+        taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+        task={task}
+        clear={() => {
+          console.log('clear action');
+          dispatch(BusinessProcessModule.actions.clearTask());
+        }}
+        isLoading={isTaskLoading}
+        onCustomEvent={startOnboardingProcess}
+        additionalData={loanRequestAdditionalData}
+        ocrUser={loanRequestAdditionalData}
+        bgColor={
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? colors.surfaceLime
+            : undefined
+        }
+        submissionData={{
+          selectPayload: {
+            processInstanceId: '7fd9b2b3-42b2-11ef-a2ae-8a4c9b687bd4',
+            requestAmount: 50000,
+          },
+        }}
+      />
+    </View>
+  );
   return currentOnboardingStep ===
     OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
     <View style={{ flex: 1 }}>{children}</View>
