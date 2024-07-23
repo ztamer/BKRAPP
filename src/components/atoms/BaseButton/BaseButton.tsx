@@ -41,8 +41,6 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 }) => {
   const { common, layout, backgrounds, borders, gutters } = useTheme();
 
-  console.log('disabled', disabled);
-
   const getBackgroundColor = (ButtonType: string | undefined) => {
     switch (ButtonType) {
       case 'primary':
