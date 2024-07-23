@@ -146,8 +146,6 @@ export const useValifyOCR = ({
   // Scanning Actions
 
   const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
-    console.log('RESPONSE: ', response);
-
     await startLiveness({
       ...FACEMATCH_PARAMS,
       access_token: authToken,
