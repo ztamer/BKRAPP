@@ -48,11 +48,17 @@ function MerchantDetailsScreen({
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const [initialValue, setInitialValue] = useState<{
+    key: number;
+    value: string;
+  } | null>(null);
+
   const handleToggle = () => {
     setIsExpanded(!isExpanded);
   };
 
-  const { fonts, gutters, layout, common, borders, backgrounds } = useTheme();
+  const { fonts, gutters, layout, common, borders, backgrounds, colors } =
+    useTheme();
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
@@ -103,6 +109,13 @@ function MerchantDetailsScreen({
       );
     }
   }, [academicYearList]);
+
+  useEffect(() => {
+    if (organizationList) {
+      setInitialValue(organizationList[0]);
+    }
+  }, [organizationList]);
+
   const dispatch = useDispatch();
   const getSimulatorForm = () => {
     dispatch(
@@ -300,9 +313,17 @@ function MerchantDetailsScreen({
                   setSelected={(val: any) => handleSelectLevel(toNumber(val))}
                   data={organizationList}
                   save={'key'}
+                  inputStyles={{
+                    color: colors.gray800,
+                  }}
                   placeholder={'form_fields.category'}
                   defaultOption={organizationList[0]}
                   search={false}
+                  dropdownSelectedItemStyles={[
+                    backgrounds.primary,
+                    { color: colors.gray800 },
+                  ]}
+                  dropdownTextStyles={{ color: colors.gray800 }}
                   maxWidth={moderateScale(335)}
                 />
               </>
@@ -335,6 +356,7 @@ function MerchantDetailsScreen({
             {!currentLoanRequest || !isUserAuthenticated ? (
               <BaseButton
                 label={t('Apply_btn')}
+                disabled={Boolean(initialValue)}
                 onPress={handleLoanSimulatorRequest}
                 style={[
                   gutters.marginBottom_40,

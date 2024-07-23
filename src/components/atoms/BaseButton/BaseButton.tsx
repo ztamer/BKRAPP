@@ -41,6 +41,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 }) => {
   const { common, layout, backgrounds, borders, gutters } = useTheme();
 
+  console.log('disabled', disabled);
+
   const getBackgroundColor = (ButtonType: string | undefined) => {
     switch (ButtonType) {
       case 'primary':
@@ -56,12 +58,12 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 
   return (
     <TouchableOpacity
+      disabled={disabled}
       style={[
         borders.rounded_24,
         common.borderOne,
         borders.w_1,
         getBackgroundColor(type),
-        disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
         leftIcon ? layout.row : layout.col,
@@ -70,6 +72,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
           height: height ?? moderateScale(48),
         },
         withShadow ? styles.container : {},
+        disabled && common.backgroundDisabledBlue,
       ]}
       onPress={onPress}>
       {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
