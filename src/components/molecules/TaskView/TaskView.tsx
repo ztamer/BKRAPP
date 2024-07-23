@@ -24,6 +24,7 @@ interface TaskProps {
   ocrUser?: object;
   setWebViewHeight?: any;
   bgColor?: string;
+  submissionData?: any;
 }
 export const Task: FunctionComponent<TaskProps> = ({
   task,
@@ -32,6 +33,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   onProcessEnd,
   processName,
   bgColor,
+  submissionData = {},
   ...props
 }) => {
   const dispatch = useDispatch();
@@ -113,6 +115,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
       }
     }
+
     switch (status) {
       case 'WAITING':
         task !== null && waitingTask(task);
@@ -133,17 +136,14 @@ export const Task: FunctionComponent<TaskProps> = ({
   };
 
   useEffect(() => {
-    if (!task) {
-      return;
+    if (task && task.form) {
+      prepareTask();
     }
-    prepareTask();
-    props.ocrUser && setSubmission({ data: props.ocrUser });
+  }, [task]);
 
-    if (task.form && typeof task.form === 'string') {
-      const taskObject = JSON.parse(task.form as string);
-      console.log('task form String ----> ', taskObject);
-    }
-  }, [task, props.ocrUser]);
+  useEffect(() => {
+    setSubmission({ data: { ...submission?.data, ...submissionData } });
+  }, [submissionData]);
 
   return taskForm?.components?.length > 0 ? (
     <>
