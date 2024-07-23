@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { SafeScreen, TaskScreen } from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
@@ -11,7 +11,13 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { AlertModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
-import { Platform, View } from 'react-native';
+import {
+  Dimensions,
+  Platform,
+  StatusBar,
+  View,
+  StyleSheet,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 
@@ -70,6 +76,23 @@ const LoanSimulationScreen = ({
       }
     }
   }, [currentOnboardingStep]);
+
+  useEffect(() => {
+    if (
+      currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          display: 'none',
+        },
+      });
+    }
+    return () =>
+      navigation.getParent()?.setOptions({
+        tabBarStyle: undefined,
+      });
+  }, [navigation]);
+
   const startOnboardingProcess = () => {
     dispatch(
       BusinessProcessModule.actions.startProcessAction({
@@ -85,28 +108,19 @@ const LoanSimulationScreen = ({
       merchant_branch_id: levelDetails.merchantBranchId,
     };
   };
-  const congratulationScreenStyle: any = {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    width: '100%',
-    height: '100%',
-  };
+
   const loanRequestAdditionalData = loanRequestMapper();
-  const children = task && (
+
+  const children = task ? (
     <View
       style={
         currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-          ? congratulationScreenStyle
-          : { position: 'relative' }
+          ? styles.congratulationScreenStyle
+          : undefined
       }>
       <TaskScreen
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
-        clear={() => {
-          console.log('clear action');
-          dispatch(BusinessProcessModule.actions.clearTask());
-        }}
         isLoading={isTaskLoading}
         onCustomEvent={startOnboardingProcess}
         additionalData={loanRequestAdditionalData}
@@ -116,18 +130,13 @@ const LoanSimulationScreen = ({
             ? colors.surfaceLime
             : undefined
         }
-        submissionData={{
-          selectPayload: {
-            processInstanceId: '7fd9b2b3-42b2-11ef-a2ae-8a4c9b687bd4',
-            requestAmount: 50000,
-          },
-        }}
       />
     </View>
-  );
+  ) : null;
+
   return currentOnboardingStep ===
     OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
-    <View style={{ flex: 1 }}>{children}</View>
+    children
   ) : (
     <SafeScreen
       title={'Loan calculator'}
@@ -141,4 +150,16 @@ const LoanSimulationScreen = ({
     </SafeScreen>
   );
 };
+
+const styles = StyleSheet.create({
+  congratulationScreenStyle: {
+    position: 'absolute',
+    left: 0,
+    top: -(StatusBar.currentHeight || 0),
+    width: Dimensions.get('screen').width,
+    height:
+      Dimensions.get('screen').height + (StatusBar.currentHeight || 0) + 20,
+  },
+});
+
 export default LoanSimulationScreen;
