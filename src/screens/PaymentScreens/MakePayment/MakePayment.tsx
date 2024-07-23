@@ -35,15 +35,15 @@ const MakePayment = ({
   return (
     <SafeScreen title={'Make a payment'} displayBackIcon>
       <View style={layout.flex_1}>
-        <View style={[gutters.rowGap_10, gutters.marginBottom_18]}>
-          <BaseText variant={TextVariant.M} textAlign={'left'}>
-            Pay upcoming installment
-          </BaseText>
+        <View style={[gutters.marginBottom_18]}>
           <BaseText
             variant={TextVariant.M}
             textAlign={'left'}
             color={'gray200'}>
             Loan #{loanId}
+          </BaseText>
+          <BaseText variant={TextVariant.H3} textAlign={'left'}>
+            Pay upcoming installment
           </BaseText>
         </View>
         {updateAmount ? (
@@ -92,7 +92,7 @@ const MakePayment = ({
 
         <View style={[gutters.rowGap_14, gutters.marginBottom_24]}>
           <BaseText
-            variant={TextVariant.M}
+            variant={TextVariant.H3}
             weight={TextWeight.Bold}
             textAlign={'left'}>
             Payment summary
@@ -108,22 +108,25 @@ const MakePayment = ({
               variant={TextVariant.M}
               weight={TextWeight.Bold}
               textAlign={'right'}>
-              EGP 15,000
+              15,000 EGP
             </BaseText>
           </View>
         </View>
         <BaseButton
-          style={[borders.rounded_24, gutters.marginHorizontal_20]}
           onPress={handlePayBtn}
-          label={'Pay with card'}
           width={moderateScale(320)}
           height={moderateScale(55)}
+          label={'Make a payment'}
+          type={'darkPrimary'}
+          labelStyle={[{ color: '#C3D72D' }]}
+          withShadow
         />
         <View
           style={[
             layout.row,
             layout.justifyBetween,
-            gutters.marginVertical_24,
+            gutters.marginVertical_18,
+            layout.itemsCenter,
           ]}>
           <View style={[common.divider, { width: moderateScale(150) }]} />
           <BaseText variant={TextVariant.M}>Or</BaseText>
@@ -131,18 +134,18 @@ const MakePayment = ({
         </View>
         <View style={gutters.rowGap_10}>
           <BaseText variant={TextVariant.M} textAlign={'center'}>
-            Pay with one of our partners
+            Pay with one of our partners&#39; services
           </BaseText>
           <View
             style={[layout.row, layout.justifyCenter, gutters.columnGap_14]}>
-            <ImageVariant source={images.paymentMethods.fawriLogo} />
             <ImageVariant source={images.paymentMethods.instaPayLogo} />
+            <ImageVariant source={images.paymentMethods.fawriLogo} />
           </View>
           <BaseText
             variant={TextVariant.M}
             textAlign={'center'}
-            style={fonts.textUnderLine}>
-            Know more about partners
+            style={[fonts.textUnderLine, fonts.primary, fonts.bold]}>
+            learn More About Our Partners
           </BaseText>
         </View>
       </View>

@@ -1,15 +1,21 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { ArrowLineIcon } from '@/components/atoms/Icons';
+import { StyleProp, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
+import { moderateScale } from '@/helpers/dim';
 
 type NavigationItemProps = {
   label: string;
   onPress?: (item: any) => void;
+  icon?: React.ReactNode;
 };
-const NavigationItem: React.FC<NavigationItemProps> = ({ label, onPress }) => {
+const NavigationItem: React.FC<NavigationItemProps> = ({
+  label,
+  onPress,
+  icon,
+}) => {
   const { layout, gutters, common } = useTheme();
 
   return (
@@ -19,13 +25,21 @@ const NavigationItem: React.FC<NavigationItemProps> = ({ label, onPress }) => {
           layout.row,
           layout.justifyBetween,
           gutters.paddingVertical_16,
-          gutters.marginHorizontal_20,
           common.divider,
         ]}>
-        <BaseText variant={TextVariant.M} textAlign={'left'}>
-          {label}
-        </BaseText>
-        <ArrowLineIcon />
+        <View style={[layout.row, layout.itemsCenter, gutters.columnGap_10]}>
+          {icon}
+          <BaseText
+            variant={TextVariant.M}
+            textAlign={'left'}
+            weight={TextWeight.Bold}>
+            {label}
+          </BaseText>
+        </View>
+        <ArrowPointIcon
+          width={moderateScale(25)}
+          style={[layout.rotate90Inverse as StyleProp<ViewStyle>]}
+        />
       </View>
     </TouchableOpacity>
   );

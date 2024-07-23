@@ -69,7 +69,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           backgrounds.base,
           gutters.paddingHorizontal_14,
           borders.rounded_24,
-          { height: Dim.getDimension(1150) },
+          { height: Dim.getDimension(1000) },
         ]}>
         {!isUserAuthenticated && (
           <View

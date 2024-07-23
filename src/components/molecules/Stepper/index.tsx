@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: moderateScale(10),
     borderBottomRightRadius: moderateScale(10),
     zIndex: 0,
-    marginLeft: moderateScale(-6),
+    marginLeft: moderateScale(-4),
   },
 });
 
