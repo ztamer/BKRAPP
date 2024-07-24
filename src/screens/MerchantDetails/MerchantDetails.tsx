@@ -356,7 +356,7 @@ function MerchantDetailsScreen({
             {!currentLoanRequest || !isUserAuthenticated ? (
               <BaseButton
                 label={t('Apply_btn')}
-                disabled={Boolean(initialValue)}
+                disabled={!initialValue}
                 onPress={handleLoanSimulatorRequest}
                 style={[
                   gutters.marginBottom_40,
