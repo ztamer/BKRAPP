@@ -41,6 +41,8 @@ const UserInformationScreen = ({
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const dispatch = useDispatch();
 
+  console.log('userData ', userData);
+
   useEffect(() => {
     let userOCRData;
     if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
@@ -154,6 +156,9 @@ const UserInformationScreen = ({
     }
     return userDataObj;
   };
+
+  console.log('USER_DATA', userData);
+
   return (
     <SafeScreen title={'Loan request'} displayBackIcon>
       {stepper && <Stepper steps={stepper} />}
@@ -189,11 +194,12 @@ const UserInformationScreen = ({
                 setUserData(null);
               }
             }}
-            onCustomEvent={() => {
-              console.log('onCustomEvent');
+            onCustomEvent={event => {
+              console.log('DATA SETTINGS', event);
             }}
             additionalData={userData}
             ocrUser={userData}
+            submissionData={userData}
           />
         )}
       </View>

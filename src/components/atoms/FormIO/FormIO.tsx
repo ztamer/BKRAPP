@@ -137,7 +137,13 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              console.log('custom ---', receivedData.data.data);
+              console.log('custom ---', receivedData?.data?.type);
+              // onCustomEvent(receivedData?.data?.type);
+              break;
+
+            case 'editMaritalStatus':
+              console.log('custom ---', receivedData?.data?.type);
+              onCustomEvent(receivedData);
               break;
 
             default:

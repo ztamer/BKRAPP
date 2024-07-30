@@ -93,13 +93,13 @@ const LoanSimulationScreen = ({
       });
   }, [navigation]);
 
-  const startOnboardingProcess = () => {
-    dispatch(
-      BusinessProcessModule.actions.startProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-      }),
-    );
-  };
+  // const startOnboardingProcess = () => {
+  //   dispatch(
+  //     BusinessProcessModule.actions.startProcessAction({
+  //       processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+  //     }),
+  //   );
+  // };
   const loanRequestMapper = () => {
     return {
       os_version: Platform.Version,
@@ -122,7 +122,6 @@ const LoanSimulationScreen = ({
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
         isLoading={isTaskLoading}
-        onCustomEvent={startOnboardingProcess}
         additionalData={loanRequestAdditionalData}
         ocrUser={loanRequestAdditionalData}
         bgColor={
