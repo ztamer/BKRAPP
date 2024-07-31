@@ -59,8 +59,6 @@ const BaseButton: React.FC<BaseButtonProps> = ({
       disabled={disabled}
       style={[
         borders.rounded_24,
-        common.borderOne,
-        borders.w_1,
         getBackgroundColor(type),
         layout.center,
         style,

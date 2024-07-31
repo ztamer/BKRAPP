@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View, Text } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
@@ -15,6 +15,7 @@ import {
   BankIcon,
   FAQIcon,
   PersonIcon,
+  UserIcon,
 } from '@/components/atoms/Icons';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useDispatch, useSelector } from 'react-redux';
@@ -48,8 +49,8 @@ type BlocsItem = {
 const ProfileScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout, gutters, borders, backgrounds, images } = useTheme();
-  const { t } = useTranslation(['login']);
+  const { layout, gutters, borders, backgrounds, images, fonts } = useTheme();
+  const { t } = useTranslation(['login', 'common', 'loan']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -90,7 +91,6 @@ const ProfileScreen = ({
       ),
       imgSource: images.ProfileScreen.paymentCard,
       bgColor: '#49499C',
-      onPress: () => navigation.navigate(Pages.USER_PROFILE_DETAILS_SCREEN),
     },
   ];
   const ProfileSettingsList: ProfileSettingsItem[] = [
@@ -184,13 +184,35 @@ const ProfileScreen = ({
         showsVerticalScrollIndicator={false}>
         <View style={[layout.colVCenter]}>
           {!isUserAuthenticated && (
-            <BaseButton
-              onPress={() => handleLoginPress()}
-              label={t('login:LoginScreen.Login_btn')}
-              style={[borders.rounded_18, gutters.marginVertical_16]}
-              width={moderateScale(170)}
-              height={moderateScale(45)}
-            />
+            <View
+              style={[
+                borders.rounded_20,
+                layout.row,
+                layout.justifyBetween,
+                layout.center,
+                layout.fullWidth,
+                gutters.columnGap_10,
+                gutters.paddingHorizontal_20,
+                gutters.paddingLeft_30,
+                backgrounds.primaryLight500,
+              ]}>
+              <UserIcon width={22} />
+              <View style={[layout.width60]}>
+                <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+                  {t('common:already_registered')}
+                </Text>
+                <Text style={[fonts.textDark, fonts.textLeft]}>
+                  {t('common:login_description')}
+                </Text>
+              </View>
+              <BaseButton
+                onPress={() => handleLoginPress()}
+                label={t('login:LoginScreen.Login_btn')}
+                type={'darkPrimary'}
+                labelStyle={[{ color: '#C3D72D' }]}
+                withShadow
+              />
+            </View>
           )}
           {isUserAuthenticated && (
             <View style={[layout.row, gutters.columnGap_10]}>

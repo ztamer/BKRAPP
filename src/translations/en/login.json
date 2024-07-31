@@ -50,7 +50,7 @@
   },
   "LoginScreen": {
     "Login_title": "Login To continue",
-    "Login_btn": "Login",
+    "Login_btn": "Log In",
     "Login_sub_title": "Welcome back",
     "Login_UserName_Input": "Username",
     "Login_Password_Input": "Password",

@@ -246,12 +246,9 @@ function MerchantDetailsScreen({
               gutters.rowGap_14,
               gutters.marginVertical_16,
               gutters.paddingBottom_24,
-              gutters.paddingTop_24,
+              gutters.paddingTop_15,
               common.dividerLarge,
             ]}>
-            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              About the school
-            </BaseText>
             <View style={styles.container}>
               <BaseText variant={TextVariant.M}>
                 {orgDetails.descriptionEn.substring(0, 200)}{' '}
@@ -302,7 +299,7 @@ function MerchantDetailsScreen({
           </View>
           <View style={[gutters.rowGap_14]}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              Apply for a loan!
+              Tuition fees
             </BaseText>
             {organizationList && (
               <>

@@ -16,7 +16,7 @@ interface LoanCardProps {
 const CARD_WIDTH = moderateScale(300);
 const CARD_HEIGHT = moderateScale(175);
 const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
-  const { gutters, borders, fonts, backgrounds, layout } = useTheme();
+  const { gutters, borders, backgrounds, layout } = useTheme();
 
   return (
     <TouchableOpacity
@@ -32,12 +32,14 @@ const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
         style={[
           borders.rounded_24,
           gutters.padding_14,
-          backgrounds.light,
+          backgrounds.primaryLight400,
           gutters.rowGap_12,
-          { width: moderateScale(300), height: moderateScale(160) },
+          { width: moderateScale(320), height: moderateScale(170) },
         ]}>
         <BaseText variant={TextVariant.H2} weight={TextWeight.Bold}>
-          {loan.status === 'PRE_APPROVED' ? 'Pending approval' : 'Congrats!'}
+          {loan.status === 'PRE_APPROVED'
+            ? 'Pending approval'
+            : 'Your loan is approved!'}
         </BaseText>
         {loan.status === 'PRE_APPROVED' ? (
           <BaseText variant={TextVariant.M}>
@@ -59,8 +61,9 @@ const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
           style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
           onPress={handleDetails}>
           <BaseText
-            variant={TextVariant.M}
-            style={fonts.textUnderLine}
+            variant={TextVariant.H2}
+            color={'primary'}
+            weight={TextWeight.Bold}
             textAlign={'left'}>
             {loan.status === 'PRE_APPROVED'
               ? 'Loan request details'

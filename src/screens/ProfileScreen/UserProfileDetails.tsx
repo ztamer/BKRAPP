@@ -7,11 +7,9 @@ import { CurrentUser } from '@/types/schemas/types';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { ArrowLineIcon, EditIcon } from '@/components/atoms/Icons';
 import ToggleSwitch from 'toggle-switch-react-native';
-import i18next from 'i18next/index';
-import { Languages } from '@/enums/Languages';
 import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
 import ReactNativeBiometrics from 'react-native-biometrics';
@@ -100,13 +98,13 @@ const UserProfileDetails = ({
         },
         {
           key: 'EMAIL',
-          label: 'Email',
+          label: 'Email address',
           value: currentUser?.userApp?.user?.email,
         },
         { key: 'PASSWORD', label: 'Password', value: '**********' },
         {
           key: 'EMPLOYMENT',
-          label: 'Employment type',
+          label: 'Work info',
           value: currentUser?.userApp?.user?.employedType,
         },
         {
@@ -150,25 +148,28 @@ const UserProfileDetails = ({
                       navigation.navigate(Pages.EDIT_PASSWORD);
                     }
                   }}
-                  style={[layout.row, layout.center]}>
-                  <EditIcon />
-                  <BaseText variant={TextVariant.M} style={fonts.textUnderLine}>
+                  style={[layout.row, layout.center, gutters.columnGap_5]}>
+                  <BaseText
+                    style={[fonts.primary]}
+                    weight={TextWeight.Bold}
+                    variant={TextVariant.M}>
                     Edit
                   </BaseText>
+                  <EditIcon width={20} />
                 </TouchableOpacity>
               </View>
-              <View
-                style={[
-                  common.divider,
-                  layout.center,
-                  layout.itemsCenter,
-                  layout.fullWidth,
-                ]}
-              />
             </View>
           ))}
         <View>
           <View
+            style={[
+              common.dividerLarge,
+              layout.center,
+              layout.itemsCenter,
+              layout.fullWidth,
+            ]}
+          />
+          {/* <View
             style={[
               layout.row,
               layout.justifyBetween,
@@ -195,32 +196,7 @@ const UserProfileDetails = ({
               layout.itemsCenter,
               layout.fullWidth,
             ]}
-          />
-        </View>
-        <View>
-          <View
-            style={[
-              layout.row,
-              layout.justifyBetween,
-              gutters.marginVertical_16,
-            ]}>
-            <BaseText variant={TextVariant.M}>Uploaded documents</BaseText>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate(Pages.UPLOADED_DOCUMENTS);
-              }}
-              style={[layout.row, layout.center]}>
-              <ArrowLineIcon />
-            </TouchableOpacity>
-          </View>
-          <View
-            style={[
-              common.divider,
-              layout.center,
-              layout.itemsCenter,
-              layout.fullWidth,
-            ]}
-          />
+          /> */}
         </View>
         <View>
           <View
@@ -257,6 +233,23 @@ const UserProfileDetails = ({
               layout.justifyBetween,
               gutters.marginVertical_16,
             ]}>
+            <BaseText variant={TextVariant.M}>Uploaded documents</BaseText>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate(Pages.UPLOADED_DOCUMENTS);
+              }}
+              style={[layout.row, layout.center]}>
+              <ArrowLineIcon />
+            </TouchableOpacity>
+          </View>
+        </View>
+        {/* <View>
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              gutters.marginVertical_16,
+            ]}>
             <BaseText variant={TextVariant.M}>Change language</BaseText>
             <TouchableOpacity
               onPress={() => console.log('updateLanguage')}
@@ -266,7 +259,7 @@ const UserProfileDetails = ({
               </BaseText>
             </TouchableOpacity>
           </View>
-        </View>
+        </View> */}
       </ScrollView>
     </SafeScreen>
   );

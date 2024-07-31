@@ -69,7 +69,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           backgrounds.base,
           gutters.paddingHorizontal_14,
           borders.rounded_24,
-          { height: Dim.getDimension(1000) },
+          gutters.marginBottom_24,
+          { height: Dim.getDimension(1100) },
         ]}>
         {!isUserAuthenticated && (
           <View
@@ -103,7 +104,12 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           </View>
         )}
         {isUserAuthenticated && loanRequest && (
-          <View style={[gutters.marginVertical_16, layout.fullWidth]}>
+          <View
+            style={[
+              gutters.marginTop_16,
+              gutters.marginBottom_30,
+              layout.fullWidth,
+            ]}>
             <LoanCard
               cardHeight={moderateScale(145)}
               key={loanRequest.id}
