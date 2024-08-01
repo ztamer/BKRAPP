@@ -148,11 +148,10 @@ function MerchantDetailsScreen({
     />
   );
   const aboutMerchantImages: string[] = [
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
   ];
   return (
     <SafeScreen
@@ -176,11 +175,12 @@ function MerchantDetailsScreen({
             style={[
               layout.row,
               layout.rowHCenter,
-              gutters.marginTop_32,
+              gutters.marginTop_24,
+              gutters.columnGap_20,
               layout.justifyBetween,
-              layout.fullWidth,
+              layout.width90,
             ]}>
-            <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
               {orgDetails.merchant?.nameEn}
             </BaseText>
             <ImageVariant
@@ -188,7 +188,6 @@ function MerchantDetailsScreen({
               style={[styles.image, borders.rounded_8]}
             />
           </View>
-
           <View
             style={[
               layout.fullWidth,
@@ -201,7 +200,7 @@ function MerchantDetailsScreen({
             <BaseButton
               type={'primary'}
               label={'Call'}
-              onPress={handleLoanSimulatorRequest}
+              onPress={() => console.info('clicked')}
               leftIcon={
                 <PhoneIcon
                   width={moderateScale(18)}
@@ -215,7 +214,7 @@ function MerchantDetailsScreen({
             <BaseButton
               type={'primary'}
               label={'Mail'}
-              onPress={handleLoanSimulatorRequest}
+              onPress={() => console.info('clicked')}
               leftIcon={
                 <LetterIcon
                   width={moderateScale(18)}
@@ -382,8 +381,9 @@ function MerchantDetailsScreen({
 
 const styles = StyleSheet.create({
   image: {
-    width: Dim.getDimension(85),
-    height: Dim.getDimension(81),
+    width: Dim.getDimension(50),
+    height: Dim.getDimension(60),
+    // marginRight: 40,
   },
 
   gradient: {

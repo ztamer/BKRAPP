@@ -9,7 +9,10 @@ import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 
-const GreetingSection = () => {
+interface GreetingProps {
+  isHomeScreen?: boolean;
+}
+const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
   const { fonts, layout, images } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
@@ -21,14 +24,20 @@ const GreetingSection = () => {
   );
   if (!isUserAuthenticated) {
     return (
-      <View style={styles.header}>
+      <View
+        style={[
+          styles.header,
+          { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
+        ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
             {t('Greeting')}
           </Text>
           <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
         </View>
-        <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+        {isHomeScreen && (
+          <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+        )}
       </View>
     );
   }
@@ -47,14 +56,15 @@ const GreetingSection = () => {
         </Text>
         <Text style={[fonts.textDark, fonts.size_16]}>{t('HomeDescrip')}</Text>
       </View>
-      <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+      {isHomeScreen && (
+        <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+      )}
     </View>
   );
 };
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
-    backgroundColor: '#C3D72D',
     paddingRight: 14,
     paddingLeft: 14,
     paddingBottom: 60,

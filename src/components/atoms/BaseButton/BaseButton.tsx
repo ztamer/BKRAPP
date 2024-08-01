@@ -23,6 +23,7 @@ interface BaseButtonProps {
   disabled?: boolean;
   withShadow?: boolean;
   leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
   type?: string | undefined;
 }
 
@@ -36,6 +37,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   light,
   disabled = false,
   leftIcon = false,
+  rightIcon = false,
   withShadow = false,
   type,
 }) => {
@@ -49,6 +51,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         return backgrounds.primary;
       case 'secondary':
         return backgrounds.secondary;
+      case 'primaryLight':
+        return backgrounds.primaryLight600;
       default:
         return backgrounds.light;
     }
@@ -62,7 +66,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         getBackgroundColor(type),
         layout.center,
         style,
-        leftIcon ? layout.row : layout.col,
+        leftIcon || rightIcon ? layout.row : layout.col,
         {
           width: width ?? moderateScale(100),
           height: height ?? moderateScale(48),
@@ -71,7 +75,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         disabled && common.backgroundDisabledBlue,
       ]}
       onPress={onPress}>
-      {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
+      {leftIcon && <View style={[gutters.marginRight_10]}>{leftIcon}</View>}
       <BaseText
         variant={TextVariant.H3}
         textAlign={'center'}
@@ -79,6 +83,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         style={labelStyle}>
         {label}
       </BaseText>
+      {rightIcon && <View style={[gutters.marginLeft_10]}>{rightIcon}</View>}
     </TouchableOpacity>
   );
 };

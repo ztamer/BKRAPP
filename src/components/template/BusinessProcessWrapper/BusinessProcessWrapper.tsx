@@ -39,9 +39,9 @@ function BusinessProcessWrapper({
   const routeName =
     navigation?.getState?.()?.routes?.[navigation?.getState?.()?.index ?? 0]
       ?.name ?? '';
-  return (
-    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
-      {routeName === Pages.HOME_SCREEN || routeName === Pages.PROFILE_SCREEN ? (
+  const renderHeader = () => {
+    if (routeName === Pages.HOME_SCREEN) {
+      return (
         <>
           <HomeHeader
             onNotificationPress={onNotificationPress}
@@ -51,13 +51,32 @@ function BusinessProcessWrapper({
           />
           <GreetingSection />
         </>
-      ) : (
-        <BaseHeader
-          showLanguageButton={showLanguageButton}
-          showLogo={showLogo}
-          showBackButton={showBackButton}
-        />
-      )}
+      );
+    }
+    if (routeName === Pages.PROFILE_SCREEN) {
+      return (
+        <>
+          <HomeHeader
+            onNotificationPress={onNotificationPress}
+            onSearchPress={onSearchPress}
+            showSearchBtn={showSearchBtn}
+            scroll={translationY}
+          />
+          <GreetingSection isHomeScreen={false} />
+        </>
+      );
+    }
+    return (
+      <BaseHeader
+        showLanguageButton={showLanguageButton}
+        showLogo={showLogo}
+        showBackButton={showBackButton}
+      />
+    );
+  };
+  return (
+    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
+      {renderHeader()}
       <Animated.ScrollView
         onScroll={scrollHandler}
         style={[
