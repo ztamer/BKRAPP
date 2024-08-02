@@ -19,6 +19,7 @@ export type PropsType = {
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
   style?: ViewStyle;
+  isDisplayingBottomSheet?: boolean;
 } & PropsWithChildren;
 export const EmptyViewComponent = () => <View />;
 
@@ -29,6 +30,7 @@ function SafeScreen({
   displayFilterIcon = false,
   children,
   style,
+  isDisplayingBottomSheet = true,
 }: PropsType) {
   const { layout, common, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
@@ -74,19 +76,22 @@ function SafeScreen({
         ]}>
         {children}
       </View>
-      <BottomSheetContainer
-        name={Modals.FILTER_MODAL}
-        ref={filterModalRef}
-        handleComponent={EmptyViewComponent}
-        enableDismissOnClose
-        onDismiss={() =>
-          filterModalRef &&
-          filterModalRef.current &&
-          filterModalRef.current.close()
-        }
-        snapPoints={['90%', '95%']}>
-        <FilterModal />
-      </BottomSheetContainer>
+
+      {isDisplayingBottomSheet && (
+        <BottomSheetContainer
+          name={Modals.FILTER_MODAL}
+          ref={filterModalRef}
+          handleComponent={EmptyViewComponent}
+          enableDismissOnClose
+          onDismiss={() =>
+            filterModalRef &&
+            filterModalRef.current &&
+            filterModalRef.current.close()
+          }
+          snapPoints={['90%', '95%']}>
+          <FilterModal />
+        </BottomSheetContainer>
+      )}
     </SafeAreaView>
   );
 }

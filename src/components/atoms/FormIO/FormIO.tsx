@@ -83,6 +83,9 @@ const FormIo: FunctionComponent<Props> = ({
     }
   };
   const webViewRef = useRef<WebView>(null);
+
+  console.log('Subbmission', submission);
+
   return (
     <View style={styles.containerForm}>
       <WebView
@@ -138,12 +141,7 @@ const FormIo: FunctionComponent<Props> = ({
 
             case 'customEvent':
               console.log('custom ---', receivedData?.data?.type);
-              // onCustomEvent(receivedData?.data?.type);
-              break;
-
-            case 'editMaritalStatus':
-              console.log('custom ---', receivedData?.data?.type);
-              onCustomEvent(receivedData);
+              onCustomEvent(receivedData?.data?.type);
               break;
 
             default:

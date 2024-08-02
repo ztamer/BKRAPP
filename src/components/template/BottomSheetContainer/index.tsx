@@ -89,6 +89,8 @@ const BottomSheetContainer = React.forwardRef<
   // variables
   const snapPoints = useMemo(() => props.snapPoints, [props.snapPoints]);
 
+  console.log('props', props);
+
   // callbacks
   const handleSheetChanges = useCallback(
     (index: number) => {

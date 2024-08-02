@@ -44,6 +44,8 @@ export enum Modals {
   FILTER_MODAL = 'FilterModal',
   INFORMATION_MODAL = 'InformationModal',
   ENHANCE_LOAN_MODAL = 'EnhanceLoanModal',
+  EDIT_MARTIAL_STATUS = 'EditMartialStatus',
+  EDIT_ADDRESS = 'EditAddress',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

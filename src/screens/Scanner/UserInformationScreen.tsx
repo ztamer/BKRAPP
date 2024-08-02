@@ -41,8 +41,6 @@ const UserInformationScreen = ({
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const dispatch = useDispatch();
 
-  console.log('userData ', userData);
-
   useEffect(() => {
     let userOCRData;
     if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
@@ -52,7 +50,7 @@ const UserInformationScreen = ({
         ValifyMock.userData.nameValuePairs.ekycResult.vidvocrResult.ocrResult,
       );
     }
-    setUserData(userOCRData);
+    setUserData({ ...userOCRData, form_marital_status: 'S' });
   }, [OCRData]);
   useEffect(() => {
     if (currentOnboardingStep && task?.form) {
@@ -78,6 +76,7 @@ const UserInformationScreen = ({
       });
     }
   }, [task]);
+
   const setStepperObj = (taskName: string) => {
     switch (taskName) {
       case OnboardingForms.VALIFY_FORM:
@@ -121,6 +120,7 @@ const UserInformationScreen = ({
         break;
     }
   };
+
   const dataValifyMapper = (ocrResponse: OcrResult) => {
     let userDataObj = {};
     if (!isUserAuthenticated) {
@@ -157,13 +157,11 @@ const UserInformationScreen = ({
     return userDataObj;
   };
 
-  console.log('USER_DATA', userData);
-
   return (
     <SafeScreen title={'Loan request'} displayBackIcon>
       {stepper && <Stepper steps={stepper} />}
       <View>
-        {task && (
+        {task ? (
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
@@ -194,14 +192,20 @@ const UserInformationScreen = ({
                 setUserData(null);
               }
             }}
-            onCustomEvent={event => {
-              console.log('DATA SETTINGS', event);
+            onCustomEvent={() => {
+              console.log('TASK_SCREEN');
             }}
-            additionalData={userData}
-            ocrUser={userData}
-            submissionData={userData}
+            additionalData={{
+              ...userData,
+              form_updated_marital_status_test: 'S',
+            }}
+            ocrUser={{ ...userData, form_updated_marital_status_test: 'S' }}
+            submissionData={{
+              ...userData,
+              form_updated_marital_status_test: 'S',
+            }}
           />
-        )}
+        ) : null}
       </View>
     </SafeScreen>
   );
