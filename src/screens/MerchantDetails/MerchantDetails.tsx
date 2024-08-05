@@ -48,11 +48,17 @@ function MerchantDetailsScreen({
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const [initialValue, setInitialValue] = useState<{
+    key: number;
+    value: string;
+  } | null>(null);
+
   const handleToggle = () => {
     setIsExpanded(!isExpanded);
   };
 
-  const { fonts, gutters, layout, common, borders, backgrounds } = useTheme();
+  const { fonts, gutters, layout, common, borders, backgrounds, colors } =
+    useTheme();
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
@@ -103,6 +109,13 @@ function MerchantDetailsScreen({
       );
     }
   }, [academicYearList]);
+
+  useEffect(() => {
+    if (organizationList) {
+      setInitialValue(organizationList[0]);
+    }
+  }, [organizationList]);
+
   const dispatch = useDispatch();
   const getSimulatorForm = () => {
     dispatch(
@@ -135,11 +148,10 @@ function MerchantDetailsScreen({
     />
   );
   const aboutMerchantImages: string[] = [
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
-    require('@/theme/assets/images/illustration/board.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
+    require('@/theme/assets/images/illustration/board_1.png'),
   ];
   return (
     <SafeScreen
@@ -163,11 +175,12 @@ function MerchantDetailsScreen({
             style={[
               layout.row,
               layout.rowHCenter,
-              gutters.marginTop_32,
+              gutters.marginTop_24,
+              gutters.columnGap_20,
               layout.justifyBetween,
-              layout.fullWidth,
+              layout.width90,
             ]}>
-            <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
               {orgDetails.merchant?.nameEn}
             </BaseText>
             <ImageVariant
@@ -175,7 +188,6 @@ function MerchantDetailsScreen({
               style={[styles.image, borders.rounded_8]}
             />
           </View>
-
           <View
             style={[
               layout.fullWidth,
@@ -188,7 +200,7 @@ function MerchantDetailsScreen({
             <BaseButton
               type={'primary'}
               label={'Call'}
-              onPress={handleLoanSimulatorRequest}
+              onPress={() => console.info('clicked')}
               leftIcon={
                 <PhoneIcon
                   width={moderateScale(18)}
@@ -202,7 +214,7 @@ function MerchantDetailsScreen({
             <BaseButton
               type={'primary'}
               label={'Mail'}
-              onPress={handleLoanSimulatorRequest}
+              onPress={() => console.info('clicked')}
               leftIcon={
                 <LetterIcon
                   width={moderateScale(18)}
@@ -233,12 +245,9 @@ function MerchantDetailsScreen({
               gutters.rowGap_14,
               gutters.marginVertical_16,
               gutters.paddingBottom_24,
-              gutters.paddingTop_24,
+              gutters.paddingTop_15,
               common.dividerLarge,
             ]}>
-            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              About the school
-            </BaseText>
             <View style={styles.container}>
               <BaseText variant={TextVariant.M}>
                 {orgDetails.descriptionEn.substring(0, 200)}{' '}
@@ -289,7 +298,7 @@ function MerchantDetailsScreen({
           </View>
           <View style={[gutters.rowGap_14]}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              Apply for a loan!
+              Tuition fees
             </BaseText>
             {organizationList && (
               <>
@@ -300,9 +309,17 @@ function MerchantDetailsScreen({
                   setSelected={(val: any) => handleSelectLevel(toNumber(val))}
                   data={organizationList}
                   save={'key'}
+                  inputStyles={{
+                    color: colors.gray800,
+                  }}
                   placeholder={'form_fields.category'}
                   defaultOption={organizationList[0]}
                   search={false}
+                  dropdownSelectedItemStyles={[
+                    backgrounds.primary,
+                    { color: colors.gray800 },
+                  ]}
+                  dropdownTextStyles={{ color: colors.gray800 }}
                   maxWidth={moderateScale(335)}
                 />
               </>
@@ -335,6 +352,7 @@ function MerchantDetailsScreen({
             {!currentLoanRequest || !isUserAuthenticated ? (
               <BaseButton
                 label={t('Apply_btn')}
+                disabled={!initialValue}
                 onPress={handleLoanSimulatorRequest}
                 style={[
                   gutters.marginBottom_40,
@@ -363,8 +381,9 @@ function MerchantDetailsScreen({
 
 const styles = StyleSheet.create({
   image: {
-    width: Dim.getDimension(85),
-    height: Dim.getDimension(81),
+    width: Dim.getDimension(50),
+    height: Dim.getDimension(60),
+    // marginRight: 40,
   },
 
   gradient: {

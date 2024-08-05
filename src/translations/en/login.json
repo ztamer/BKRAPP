@@ -50,7 +50,7 @@
   },
   "LoginScreen": {
     "Login_title": "Login To continue",
-    "Login_btn": "Login",
+    "Login_btn": "Log In",
     "Login_sub_title": "Welcome back",
     "Login_UserName_Input": "Username",
     "Login_Password_Input": "Password",
@@ -63,7 +63,8 @@
     "pass_code_title": "Add passcode",
     "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next times.",
     "otp_description": "We Will send you a one time password on this Mobile Number",
-    "SendOTP": "Resend OTP",
-    "DontHaveOTP": "Don't have OTP ?"
+    "SendOTP": "Resend Code",
+    "DontHaveOTP": "Didn't receive an OTP ?",
+    "CheckSMS": "Check your SMS"
   }
 }

@@ -21,6 +21,7 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
 import { BaseHeader } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
+import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 
 type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -60,9 +61,9 @@ function TipsScreen() {
       titleAR: 'استكشاف بلا حدود',
       descriptionAR:
         'انغمس في مجموعتنا الواسعة من معاملات المنتجات مع الآخرين.',
-      title: 'Explore without limits',
+      title: 'Live your life, a slice at a time',
       description:
-        'Dive into our vast collection of products transactions with others.',
+        "Invest in your children's future now with our convenient loan options.",
     },
     {
       id: 2,
@@ -71,9 +72,9 @@ function TipsScreen() {
       titleAR: 'خطط سداد مرنة',
       descriptionAR:
         'قم بتخصيص مدفوعاتك لتناسب ميزانيتك. سواء كان ذلك أسبوعيًا، أو نصف أسبوعي، أو شهريًا - فأنت المسيطر.',
-      title: 'Flexible payment plans',
+      title: 'Flexible payment plans for you.',
       description:
-        "Tailor your payments to fit your budget. Whether it's weekly, bi-weekly, or monthly – you're in control.",
+        'Our flexible payment plans make education financing hassle-free.',
     },
     {
       id: 3,
@@ -82,9 +83,9 @@ function TipsScreen() {
       titleAR: 'التحقق السريع',
       descriptionAR:
         'احصل على التحقق بسرعة مع بنك أبوظبي الأول. ابدأ الدراسة عاجلاً، لا داعي للانتظار',
-      title: 'Fast Verification',
+      title: 'Track installments with ease.',
       description:
-        'Get verified fast with FAB. Start studying sooner, no waiting around',
+        'Keep track of your loan information from any location, at any time.',
     },
   ];
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
@@ -155,7 +156,12 @@ function TipsScreen() {
   return (
     <>
       <View style={[backgrounds.light]}>
-        <BaseHeader showLogo showLanguageButton showBackButton={false} />
+        <BaseHeader
+          showSkipIntro
+          showLogo
+          showLanguageButton
+          showBackButton={false}
+        />
       </View>
       <View style={[layout.center, layout.fullWidth, backgrounds.light]}>
         <Carousel
@@ -205,28 +211,36 @@ function TipsScreen() {
             layout.itemsEnd,
             gutters.paddingBottom_60,
             gutters.paddingHorizontal_16,
-            { gap: 10 },
           ]}>
           {progressIndex !== 0 && (
             <BaseButton
               label={t('Back')}
               onPress={handleButtonBackPress}
-              style={[gutters.marginVertical_40]}
-              width={106}
+              style={[gutters.marginVertical_40, { flex: 1 }]}
               height={moderateScale(48)}
+              type={'primaryLight'}
+              leftIcon={
+                <BackArrowIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              }
             />
           )}
           <BaseButton
-            label={t('Continue')}
+            label={t('Next')}
             onPress={handleButtonPress}
-            style={[gutters.marginVertical_40]}
-            width={
-              progressIndex === 0
-                ? Dim.getFullWidth() - 26
-                : Dim.getFullWidth() - 142
-            }
+            style={[gutters.marginVertical_40, { flex: 2 }]}
             height={moderateScale(48)}
-            light
+            type={'darkPrimary'}
+            labelStyle={[{ color: '#C3D72D' }]}
+            withShadow
+            rightIcon={
+              <NextArrowIcon
+                width={moderateScale(16)}
+                height={moderateScale(16)}
+              />
+            }
           />
         </View>
       </View>

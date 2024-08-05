@@ -1,7 +1,12 @@
-import { useEffect } from 'react';
-import { SafeScreen, TaskScreen } from '@/components/template';
+import { useEffect, useRef } from 'react';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+  TaskScreen,
+} from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
@@ -20,10 +25,22 @@ import {
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
+import {
+  BottomSheetModal,
+  BottomSheetView,
+  useBottomSheetModal,
+} from '@gorhom/bottom-sheet';
+import EditMartialStatus from './EditMartialStatus';
+import EditAddress from './EditAddress';
 
 const LoanSimulationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
+  const { layout, common } = useTheme();
+  const { dismissAll } = useBottomSheetModal();
+
+  const editMartialStatusRef = useRef<BottomSheetModal>(null);
+  const editAddressRef = useRef<BottomSheetModal>(null);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
@@ -93,13 +110,13 @@ const LoanSimulationScreen = ({
       });
   }, [navigation]);
 
-  const startOnboardingProcess = () => {
-    dispatch(
-      BusinessProcessModule.actions.startProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-      }),
-    );
-  };
+  // const startOnboardingProcess = () => {
+  //   dispatch(
+  //     BusinessProcessModule.actions.startProcessAction({
+  //       processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+  //     }),
+  //   );
+  // };
   const loanRequestMapper = () => {
     return {
       os_version: Platform.Version,
@@ -122,14 +139,25 @@ const LoanSimulationScreen = ({
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
         isLoading={isTaskLoading}
-        onCustomEvent={startOnboardingProcess}
-        additionalData={loanRequestAdditionalData}
+        additionalData={{
+          ...loanRequestAdditionalData,
+        }}
         ocrUser={loanRequestAdditionalData}
+        onCustomEvent={(type: string) => {
+          if (type === 'editMaritalStatus') {
+            editMartialStatusRef?.current?.present();
+          } else if (type === 'editAddress') {
+            editAddressRef?.current?.present();
+          }
+        }}
         bgColor={
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
             ? colors.surfaceLime
             : undefined
         }
+        submissionData={{
+          ...loanRequestAdditionalData,
+        }}
       />
     </View>
   ) : null;
@@ -138,16 +166,63 @@ const LoanSimulationScreen = ({
     OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
     children
   ) : (
-    <SafeScreen
-      title={'Loan calculator'}
-      displayBackIcon
-      style={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? backgrounds.surfaceLime
-          : undefined
-      }>
-      {children}
-    </SafeScreen>
+    <>
+      <SafeScreen
+        title={'Loan calculator'}
+        displayBackIcon
+        isDisplayingBottomSheet
+        style={
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? backgrounds.surfaceLime
+            : undefined
+        }>
+        {children}
+      </SafeScreen>
+
+      <BottomSheetContainer
+        name={Modals.EDIT_MARTIAL_STATUS}
+        ref={editMartialStatusRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          editMartialStatusRef &&
+          editMartialStatusRef.current &&
+          editMartialStatusRef.current.close()
+        }
+        snapPoints={['50%', '100%']}>
+        <BottomSheetView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={dismissAll}
+            actionText={'Edit marital status'}>
+            <EditMartialStatus />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.EDIT_ADDRESS}
+        ref={editAddressRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          editAddressRef &&
+          editAddressRef.current &&
+          editAddressRef.current.close()
+        }
+        snapPoints={['50%', '100%']}>
+        <BottomSheetView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={dismissAll}
+            actionText={'Edit Address'}>
+            <EditAddress />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+    </>
   );
 };
 

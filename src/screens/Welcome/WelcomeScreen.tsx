@@ -27,7 +27,7 @@ const WelcomeScreen: React.FC = () => {
       style={[
         layout.flex_1,
         layout.center,
-        gutters.marginHorizontal_10,
+        layout.fullWidth,
         backgrounds.primary,
       ]}>
       <Image source={images.completeLogoLight} />

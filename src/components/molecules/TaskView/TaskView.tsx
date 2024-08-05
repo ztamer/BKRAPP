@@ -41,6 +41,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   const [submission, setSubmission] = useState<any>(undefined);
   const [error, setError] = useState<any>(undefined);
   const { gutters } = useTheme();
+
   const waitingTask = (form: any) => {
     if (form?.formMetaData) {
       setTaskForm(JSON.parse(form?.formMetaData as string));

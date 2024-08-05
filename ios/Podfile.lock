@@ -116,9 +116,9 @@ PODS:
   - libwebp/sharpyuv (1.3.2)
   - libwebp/webp (1.3.2):
     - libwebp/sharpyuv
-  - MMKV (1.3.7):
-    - MMKVCore (~> 1.3.7)
-  - MMKVCore (1.3.7)
+  - MMKV (1.3.5):
+    - MMKVCore (~> 1.3.5)
+  - MMKVCore (1.3.5)
   - OpenSSL-Universal (1.1.1100)
   - RCT-Folly (2021.07.22.00):
     - boost
@@ -897,8 +897,8 @@ SPEC CHECKSUMS:
   InstanaAgent: c295dde8ff8e43cfd459c83eaa8ffaceefa0fc9f
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
-  MMKV: 36a22a9ec84c9bb960613a089ddf6f48be9312b0
-  MMKVCore: 158e61c8516401a9fac730288acb29e6fc19bbf9
+  MMKV: 506311d0494023c2f7e0b62cc1f31b7370fa3cfb
+  MMKVCore: 9e2e5fd529b64a9fe15f1a7afb3d73b2e27b4db9
   OpenSSL-Universal: ebc357f1e6bc71fa463ccb2fe676756aff50e88c
   RCT-Folly: 424b8c9a7a0b9ab2886ffe9c3b041ef628fd4fb1
   RCTRequired: fb207f74935626041e7308c9e88dcdda680f1073
@@ -948,7 +948,7 @@ SPEC CHECKSUMS:
   RNDeviceInfo: 59344c19152c4b2b32283005f9737c5c64b42fba
   RNFastImage: 5c9c9fed9c076e521b3f509fe79e790418a544e8
   RNGestureHandler: 53f1b8fcdf62b349da820ef4616abeed04cde85c
-  RNPermissions: 294531ede5a64d1528463e88fffef05675842042
+  RNPermissions: 9d875f96151032f78bcff7860825e4bd6329241b
   RNReanimated: f9d406228327def600da7c60c1d4db94429586c4
   RNScreens: ad1c105ac9107cf1a613bf80889485458eb20bd7
   RNSVG: af3907ac5d4fa26a862b75a16d8f15bc74f2ceda
@@ -961,6 +961,6 @@ SPEC CHECKSUMS:
   Yoga: 6f5ab94cd8b1ecd04b6e973d0bc583ede2a598cc
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: e5d784dff91f7503e79c09a4a2fa6b243e7c051d
+PODFILE CHECKSUM: 1779e75c711d08a4ab052621d0d8aafbc82de514
 
 COCOAPODS: 1.15.2

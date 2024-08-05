@@ -59,9 +59,13 @@ const PinCodeInput = ({
     const getStyle = (): ViewStyle => {
       return {
         width: moderateScale(66),
-        height: moderateScale(75),
-        backgroundColor: digit !== emptyInputChar ? '#DFE5F1' : '#F4F4F4',
-        borderColor: timer > 0 || code || !showTimer ? '#DFE5F1' : 'red',
+        height: moderateScale(70),
+        backgroundColor: 'transparent',
+        borderColor: timer > 0 || code || !showTimer ? '#B0D1D4' : 'red',
+        borderTopWidth: 0,
+        borderRightWidth: 0,
+        borderLeftWidth: 0,
+        borderRadius: 0,
       };
     };
     const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);
@@ -149,18 +153,25 @@ const PinCodeInput = ({
 
       {showTimer && (
         <>
-          <Text style={gutters.marginVertical_5}>
-            00 : {timer !== 0 ? timer : '00'}
+          <Text style={[gutters.marginBottom_5, gutters.marginTop_24]}>
+            Resend code in
+          </Text>
+          <Text style={[gutters.marginVertical_5, fonts.primary, fonts.bold]}>
+            {timer !== 0 ? timer : '00'}
           </Text>
           <View
             style={[
-              layout.row,
-              gutters.columnGap_10,
-              gutters.marginVertical_16,
+              layout.col,
+              layout.itemsCenter,
+              gutters.rowGap_5,
+              gutters.marginVertical_10,
+              { display: timer > 0 ? 'none' : 'flex' },
             ]}>
             <Text>{t('OTPScreen.DontHaveOTP')}</Text>
             <TouchableOpacity onPress={() => setTimer(timeToReach ?? 30)}>
-              <Text style={fonts.bold}>{t('OTPScreen.SendOTP')}</Text>
+              <Text style={[fonts.bold, fonts.textUnderLine, fonts.primary]}>
+                {t('OTPScreen.SendOTP')}
+              </Text>
             </TouchableOpacity>
           </View>
         </>

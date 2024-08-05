@@ -17,12 +17,13 @@ interface BaseButtonProps {
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
-  width?: number;
+  width?: any;
   height?: number;
   light?: boolean;
   disabled?: boolean;
   withShadow?: boolean;
   leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
   type?: string | undefined;
 }
 
@@ -36,6 +37,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   light,
   disabled = false,
   leftIcon = false,
+  rightIcon = false,
   withShadow = false,
   type,
 }) => {
@@ -49,6 +51,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         return backgrounds.primary;
       case 'secondary':
         return backgrounds.secondary;
+      case 'primaryLight':
+        return backgrounds.primaryLight600;
       default:
         return backgrounds.light;
     }
@@ -56,24 +60,22 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 
   return (
     <TouchableOpacity
+      disabled={disabled}
       style={[
         borders.rounded_24,
-        common.borderOne,
-        borders.w_1,
-        borders.primary,
         getBackgroundColor(type),
-        disabled && common.backgroundDisabledBlue,
         layout.center,
         style,
-        leftIcon ? layout.row : layout.col,
+        leftIcon || rightIcon ? layout.row : layout.col,
         {
           width: width ?? moderateScale(100),
           height: height ?? moderateScale(48),
         },
         withShadow ? styles.container : {},
+        disabled && common.backgroundDisabledBlue,
       ]}
       onPress={onPress}>
-      {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
+      {leftIcon && <View style={[gutters.marginRight_10]}>{leftIcon}</View>}
       <BaseText
         variant={TextVariant.H3}
         textAlign={'center'}
@@ -81,6 +83,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         style={labelStyle}>
         {label}
       </BaseText>
+      {rightIcon && <View style={[gutters.marginLeft_10]}>{rightIcon}</View>}
     </TouchableOpacity>
   );
 };

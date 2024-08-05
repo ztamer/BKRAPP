@@ -36,6 +36,7 @@ type SelectListProps = {
   dropdownStyles?: any;
   dropdownItemStyles?: any;
   dropdownTextStyles?: any;
+  dropdownSelectedTextStyles?: any;
   maxHeight?: number;
   maxWidth?: number;
   data: DataType[];
@@ -87,6 +88,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
     fontFamily,
     itemHeight = 55,
     visibleItemCount = 2,
+    dropdownSelectedTextStyles,
   } = props;
   const oldOption = React.useRef<T>(undefined);
   const { layout, common, gutters, borders, backgrounds } = useTheme();
@@ -367,7 +369,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
                           style={[
                             { fontFamily },
                             gutters.paddingVertical_10,
-                            dropdownTextStyles,
+                            dropdownSelectedTextStyles,
                           ]}>
                           {String(value)}
                         </Text>

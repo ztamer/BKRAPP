@@ -107,6 +107,9 @@ export default {
   width40: {
     width: '40%',
   },
+  width45: {
+    width: '45%',
+  },
   height40: {
     height: '40%',
   },

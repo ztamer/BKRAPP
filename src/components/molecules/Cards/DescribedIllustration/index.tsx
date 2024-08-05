@@ -22,15 +22,14 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
       onPress={navigateToDetails}
       style={[
         gutters.marginHorizontal_5,
-        gutters.padding_5,
+        isDashboard ? gutters.padding_5 : gutters.padding_14,
         isDashboard ? layout.row : layout.col,
         borders.rounded_16,
         backgrounds.light,
         layout.itemsCenter,
-        {
-          height: moderateScale(70),
-        },
         styles.container,
+        gutters.gap_20,
+        gutters.rowGap_5,
       ]}>
       <ImageVariant
         source={
@@ -39,7 +38,6 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         resizeMode={'contain'}
         style={[
           layout.z1,
-          layout.flex_1,
           { width: moderateScale(70), height: moderateScale(50) },
         ]}
       />
@@ -49,10 +47,18 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           fonts.textLeft,
           fonts.textDark,
           fonts.size_12,
+          fonts.bold,
           isDashboard && { width: moderateScale(180) },
         ]}>
         {descriptiveText}
       </Text>
+      {!isDashboard && (
+        <Text
+          numberOfLines={3}
+          style={[fonts.alignCenter, fonts.gray200, fonts.size_12]}>
+          American International School in Egypt
+        </Text>
+      )}
     </TouchableOpacity>
   );
 };

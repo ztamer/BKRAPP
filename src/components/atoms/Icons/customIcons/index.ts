@@ -16,3 +16,5 @@ export { default as InfoIcon } from './info-icon.svg';
 export { default as LightIcon } from './light.svg';
 export { default as CalculatorFilledIcon } from './navMenu/calc-active.svg';
 export { default as CardIcon } from './card-icon.svg';
+export { default as NextArrowIcon } from './next-arrow-icon.svg';
+export { default as BackArrowIcon } from './back-arrow-icon.svg';

@@ -117,8 +117,8 @@ const ListItem = ({
             />
           </View> */}
         </View>
-        <View style={gutters.paddingVertical_14}>
-          <Stepper steps={stepper} width={44} />
+        <View>
+          <Stepper steps={stepper} width={48} />
           <Text
             style={[
               gutters.paddingTop_5,
@@ -148,7 +148,9 @@ const ListItem = ({
         {/* <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
         </View> */}
       </View>
-      <View style={[common.dividerLarge, gutters.marginTop_20]} />
+      <View
+        style={[common.dividerLarge, gutters.marginTop_20, layout.fullWidth]}
+      />
     </Swipeable>
   );
 };

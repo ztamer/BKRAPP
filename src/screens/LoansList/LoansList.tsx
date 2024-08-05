@@ -21,7 +21,6 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     { status: 'future' },
     { status: 'future' },
     { status: 'future' },
-    { status: 'future' },
   ];
   const { layout, gutters, colors } = useTheme();
   const { t } = useTranslation(['loan', 'common']);

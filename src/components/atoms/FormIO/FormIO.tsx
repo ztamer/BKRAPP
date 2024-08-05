@@ -83,6 +83,9 @@ const FormIo: FunctionComponent<Props> = ({
     }
   };
   const webViewRef = useRef<WebView>(null);
+
+  console.log('Subbmission', submission);
+
   return (
     <View style={styles.containerForm}>
       <WebView
@@ -93,7 +96,7 @@ const FormIo: FunctionComponent<Props> = ({
           uri:
             Platform.OS === 'android'
               ? 'file:///android_asset/www/index.html'
-              : './www/index.html',
+              : 'Web.bundle/www/index.html',
         }}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
@@ -137,7 +140,8 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              console.log('custom ---', receivedData.data.data);
+              console.log('custom ---', receivedData?.data?.type);
+              onCustomEvent(receivedData?.data?.type);
               break;
 
             default:

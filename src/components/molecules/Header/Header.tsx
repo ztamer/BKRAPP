@@ -17,9 +17,12 @@ import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { goBack } from '@/navigators/utils';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
+  showSkipIntro?: boolean;
   showLogo?: boolean;
   showBackButton?: boolean;
 }
@@ -27,8 +30,9 @@ const Header: React.FC<HeaderProps> = ({
   showLanguageButton = true,
   showLogo = true,
   showBackButton = true,
+  showSkipIntro = false,
 }) => {
-  const { images, layout, gutters } = useTheme();
+  const { images, layout, gutters, fonts } = useTheme();
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
@@ -80,24 +84,49 @@ const Header: React.FC<HeaderProps> = ({
               style={[styles.topImage, gutters.marginHorizontal_10]}
             />
           )}
-          {showLanguageButton && (
-            <TouchableOpacity
-              onPress={event =>
-                handleLanguageUpdate(
-                  i18next.language === Languages.AR
-                    ? Languages.EN
-                    : Languages.AR,
-                  event,
-                )
-              }
-              style={gutters.padding_10}>
-              <ImageVariant
-                source={images.translate}
-                width={moderateScale(15)}
-                height={moderateScale(10)}
-              />
-            </TouchableOpacity>
-          )}
+          <View style={[layout.row, layout.center, gutters.columnGap_5]}>
+            {showLanguageButton && (
+              <TouchableOpacity
+                onPress={event =>
+                  handleLanguageUpdate(
+                    i18next.language === Languages.AR
+                      ? Languages.EN
+                      : Languages.AR,
+                    event,
+                  )
+                }
+                style={[
+                  gutters.padding_10,
+                  layout.row,
+                  gutters.columnGap_10,
+                  layout.itemsCenter,
+                ]}>
+                <BaseText
+                  variant={TextVariant.M}
+                  color={'primary'}
+                  style={[fonts.bold]}>
+                  {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
+                </BaseText>
+                <ImageVariant
+                  source={images.translate}
+                  width={moderateScale(15)}
+                  height={moderateScale(10)}
+                />
+              </TouchableOpacity>
+            )}
+            {showSkipIntro && (
+              <TouchableOpacity
+                onPress={() => console.log('redirect to')}
+                style={[layout.itemsCenter]}>
+                <BaseText
+                  variant={TextVariant.M}
+                  color={'primary'}
+                  style={[fonts.bold]}>
+                  Skip Intro
+                </BaseText>
+              </TouchableOpacity>
+            )}
+          </View>
         </>
       )}
     </View>
