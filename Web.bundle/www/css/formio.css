@@ -310,7 +310,7 @@ button.recalculate-button {
 .input-details label {
     padding: 0;
 }
-.national-id-details-row > div {
+.national-id-details-row > div > div {
     display: flex;
     justify-content: space-between;
 }
@@ -323,4 +323,8 @@ button.recalculate-button {
     padding: 0;
     text-decoration: none;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    box-shadow: none !important;
+}
+.add-student-container {
+    padding: 0 10px;
 }
