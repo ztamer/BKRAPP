@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
@@ -32,15 +32,19 @@ import {
 } from '@gorhom/bottom-sheet';
 import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
+import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 
 const LoanSimulationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const { layout, common } = useTheme();
   const { dismissAll } = useBottomSheetModal();
+  const dispatch = useDispatch();
+  const { backgrounds, colors } = useTheme();
 
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
+
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
@@ -49,8 +53,11 @@ const LoanSimulationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
-  const dispatch = useDispatch();
-  const { backgrounds, colors } = useTheme();
+
+  const [maritalStatus, setMaritalStatus] = useState(
+    task.data.form_marital_status as MARITAL_STATUSES | undefined,
+  );
+
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
@@ -123,6 +130,9 @@ const LoanSimulationScreen = ({
       os_type: Platform.OS,
       academic_year_id: levelDetails.academicYear?.id,
       merchant_branch_id: levelDetails.merchantBranchId,
+      ...(maritalStatus !== task.data.form_marital_status
+        ? { form_updated_marital_status: maritalStatus }
+        : {}),
     };
   };
 
@@ -189,14 +199,22 @@ const LoanSimulationScreen = ({
           editMartialStatusRef.current &&
           editMartialStatusRef.current.close()
         }
-        snapPoints={['50%', '100%']}>
+        snapPoints={['50%', '50%']}>
         <BottomSheetView
           style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
           <CombinedHeaderLayout
             isLoading={false}
-            handleClose={dismissAll}
+            handleClose={() => {
+              editMartialStatusRef.current?.close();
+            }}
             actionText={'Edit marital status'}>
-            <EditMartialStatus />
+            <EditMartialStatus
+              defaultValue={maritalStatus}
+              onChange={newMaritalStatus => {
+                setMaritalStatus(newMaritalStatus);
+                editMartialStatusRef.current?.close();
+              }}
+            />
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>

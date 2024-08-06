@@ -60,5 +60,12 @@
   "already_registered": "Already a member?",
   "login_description": "Log into your account.",
   "CommonError": "Something Went Wrong please check your internet Connexion",
-  "HomeDescrip": "Remember to live it a slice at a time."
+  "HomeDescrip": "Remember to live it a slice at a time.",
+  "UPDATE": "Update",
+  "marital": {
+    "SINGLE": "I am single",
+    "MARRIED": "I am married",
+    "DIVORCED": "I am divorced",
+    "WIDOWED": "I am widowed"
+  }
 }

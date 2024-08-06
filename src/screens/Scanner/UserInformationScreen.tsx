@@ -1,8 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { SafeScreen, TaskScreen } from '@/components/template';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+  TaskScreen,
+} from '@/components/template';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -21,11 +26,22 @@ import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { CurrentUser } from '@/types/schemas/types';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { useTheme } from '@/theme';
+import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
+import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 
 const UserInformationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
+  const { layout, common } = useTheme();
+  const dispatch = useDispatch();
+
+  const editMartialStatusRef = useRef<BottomSheetModal>(null);
+
   const [userData, setUserData] = useState<any>(null);
+  const [stepper, setStepper] = useState<StepsProp | null>(null);
+
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
@@ -38,8 +54,10 @@ const UserInformationScreen = ({
     AuthModule.selectors.getAuthUserSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const [stepper, setStepper] = useState<StepsProp | null>(null);
-  const dispatch = useDispatch();
+
+  const [maritalStatus, setMaritalStatus] = useState(
+    task.data.form_marital_status as MARITAL_STATUSES | undefined,
+  );
 
   useEffect(() => {
     let userOCRData;
@@ -152,62 +170,101 @@ const UserInformationScreen = ({
         transactionIdFront: ocrResponse.transactionIdFront || '',
         transactionIdBack: ocrResponse.transactionIdBack || '',
         nbr_dependents: 1,
+        ...(maritalStatus !== task.data.form_marital_status
+          ? { form_updated_marital_status: maritalStatus }
+          : {}),
       };
     }
     return userDataObj;
   };
 
   return (
-    <SafeScreen title={'Loan request'} displayBackIcon>
-      {stepper && <Stepper steps={stepper} />}
-      <View>
-        {task ? (
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            isLoading={isTaskLoading}
-            onProcessEnd={() => {
-              navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
-                requestedAmount: '500.000',
-              });
-            }}
-            change={event => {
-              console.log(
-                'Event on change 1',
-                event?.data?.data.propertyContract?.form_property_info,
-              );
-              console.log(
-                'Event on change 2',
-                event?.data?.data.propertyContract?.form_documentation_number,
-              );
-              if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
-                dispatch(
-                  uploadDocumentAction({
-                    file: event?.data?.data.propertyContract
-                      .form_documentation_number,
-                  }),
+    <>
+      <SafeScreen title={'Loan request'} displayBackIcon>
+        {stepper && <Stepper steps={stepper} />}
+        <View>
+          {task ? (
+            <TaskScreen
+              taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+              task={task}
+              isLoading={isTaskLoading}
+              onProcessEnd={() => {
+                navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
+                  requestedAmount: '500.000',
+                });
+              }}
+              change={event => {
+                console.log(
+                  'Event on change 1',
+                  event?.data?.data.propertyContract?.form_property_info,
                 );
-              }
-              if (task.name === OnboardingForms.APPLICANT_DETAILS) {
-                setUserData(null);
-              }
+                console.log(
+                  'Event on change 2',
+                  event?.data?.data.propertyContract?.form_documentation_number,
+                );
+                if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
+                  dispatch(
+                    uploadDocumentAction({
+                      file: event?.data?.data.propertyContract
+                        .form_documentation_number,
+                    }),
+                  );
+                }
+                if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+                  setUserData(null);
+                }
+              }}
+              onCustomEvent={(type: string) => {
+                if (type === 'editMaritalStatus') {
+                  editMartialStatusRef?.current?.present();
+                } else if (type === 'editAddress') {
+                  // editAddressRef?.current?.present();
+                }
+              }}
+              additionalData={{
+                ...userData,
+                form_updated_marital_status_test: 'S',
+              }}
+              ocrUser={{ ...userData, form_updated_marital_status_test: 'S' }}
+              submissionData={{
+                ...userData,
+                form_updated_marital_status_test: 'S',
+              }}
+            />
+          ) : null}
+        </View>
+      </SafeScreen>
+
+      <BottomSheetContainer
+        name={Modals.EDIT_MARTIAL_STATUS}
+        ref={editMartialStatusRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          editMartialStatusRef &&
+          editMartialStatusRef.current &&
+          editMartialStatusRef.current.close()
+        }
+        snapPoints={['50%', '50%']}>
+        <BottomSheetView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              editMartialStatusRef.current?.close();
             }}
-            onCustomEvent={() => {
-              console.log('TASK_SCREEN');
-            }}
-            additionalData={{
-              ...userData,
-              form_updated_marital_status_test: 'S',
-            }}
-            ocrUser={{ ...userData, form_updated_marital_status_test: 'S' }}
-            submissionData={{
-              ...userData,
-              form_updated_marital_status_test: 'S',
-            }}
-          />
-        ) : null}
-      </View>
-    </SafeScreen>
+            actionText={'Edit marital status'}>
+            <EditMartialStatus
+              defaultValue={maritalStatus}
+              onChange={newMaritalStatus => {
+                setMaritalStatus(newMaritalStatus);
+                editMartialStatusRef.current?.close();
+              }}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+    </>
   );
 };
 export default UserInformationScreen;

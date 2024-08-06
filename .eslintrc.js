@@ -63,6 +63,8 @@ module.exports = {
     '@typescript-eslint/no-unsafe-call': 'off',
     '@typescript-eslint/no-unused-expressions': 'off',
     '@typescript-eslint/no-floating-promises': 'off',
+    '@typescript-eslint/naming-convention': 'off',
+    '@typescript-eslint/ban-ts-comment': 'off',
     'react-hooks/rules-of-hooks': 'error',
     quotes: [
       'error',
@@ -89,6 +91,8 @@ module.exports = {
     'import/no-extraneous-dependencies': 'off',
     'react/function-component-definition': 'off',
     'react/display-name': 'off',
+    'spaced-comment': 'off',
+    'import/order': 'off',
     'prettier/prettier': [
       'error',
       {

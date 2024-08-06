@@ -1,0 +1,118 @@
+import { FC, useEffect, useState } from 'react';
+import { View, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+} from 'react-native-reanimated';
+import FontFamilyType from '@/enums/FontFamily';
+import { useTheme } from '@/theme';
+import { Fonts } from '@/types/theme/fonts';
+import { Colors } from '@/types/theme/colors';
+import RadioCircle from '@/components/atoms/RadioCircle';
+
+interface IOptionProps {
+  label: string;
+  isSelected: boolean;
+  onSelect: () => void;
+}
+
+const Option: FC<IOptionProps> = ({ label, isSelected, onSelect }) => {
+  const { fonts, colors } = useTheme();
+  const styles = useStyles(fonts, colors);
+
+  const opacity = useSharedValue(0);
+  const translateX = useSharedValue(-100);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      opacity: withTiming(opacity.value, { duration: 500 }),
+      transform: [
+        { translateX: withTiming(translateX.value, { duration: 500 }) },
+      ],
+    };
+  });
+
+  useEffect(() => {
+    opacity.value = !isSelected ? 0 : 1;
+    translateX.value = !isSelected ? -100 : 0;
+  }, [isSelected]);
+
+  return (
+    <View>
+      <Animated.View
+        style={[
+          isSelected ? styles.rowChecked : styles.rowUnchecked,
+          animatedStyle,
+        ]}
+      />
+      <TouchableWithoutFeedback onPress={onSelect}>
+        <View style={styles.row}>
+          <Text style={styles.option}>{label}</Text>
+          <RadioCircle checked={isSelected} />
+        </View>
+      </TouchableWithoutFeedback>
+    </View>
+  );
+};
+
+interface IAnimatedSelectProps<R extends string> {
+  options: Array<{ label: string; value: R }>;
+  onChange: (value: R) => void;
+  defaultValue?: R;
+}
+
+const AnimatedSelect = <R extends string>({
+  options,
+  onChange,
+  defaultValue,
+}: IAnimatedSelectProps<R>) => {
+  const [selectedOption, setSelectedOption] = useState<R | null>(null);
+
+  return options.map(option => (
+    <Option
+      key={option.value}
+      label={option.label}
+      isSelected={
+        selectedOption
+          ? selectedOption === option.value
+          : defaultValue === option.value
+      }
+      onSelect={() => {
+        setSelectedOption(option.value);
+        onChange(option.value);
+      }}
+    />
+  ));
+};
+
+const useStyles = (fonts: Fonts, colors: Colors) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingVertcal: 10,
+      paddingHorizontal: 20,
+      height: 48,
+      width: '100%',
+      position: 'absolute',
+      backgroundColor: 'transparent',
+    },
+    rowChecked: {
+      height: 48,
+      width: '100%',
+      backgroundColor: colors.primaryLime,
+    },
+    rowUnchecked: {
+      height: 48,
+      width: '100%',
+    },
+    option: {
+      fontFamily: FontFamilyType.primaryExtraBold,
+      fontSize: fonts.size_18.fontSize,
+      fontWeight: '700',
+    },
+  });
+
+export default AnimatedSelect;
