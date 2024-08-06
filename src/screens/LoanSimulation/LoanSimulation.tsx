@@ -55,7 +55,7 @@ const LoanSimulationScreen = ({
   );
 
   const [maritalStatus, setMaritalStatus] = useState(
-    task.data.form_marital_status as MARITAL_STATUSES | undefined,
+    task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
   );
 
   useEffect(() => {

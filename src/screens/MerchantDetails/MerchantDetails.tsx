@@ -340,11 +340,11 @@ function MerchantDetailsScreen({
                   weight={TextWeight.SemiBold}
                   style={[gutters.marginVertical_16]}>
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.tuitionFees.minAmount} EGP
+                    {selectedAcademicLevel.tuitionFees?.minAmount || 0} EGP
                   </BaseText>
                   ~
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.tuitionFees.maxAmount} EGP
+                    {selectedAcademicLevel.tuitionFees?.maxAmount || 0} EGP
                   </BaseText>
                 </BaseText>
               </>

@@ -56,7 +56,7 @@ const UserInformationScreen = ({
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
   const [maritalStatus, setMaritalStatus] = useState(
-    task.data.form_marital_status as MARITAL_STATUSES | undefined,
+    task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
   );
 
   useEffect(() => {
@@ -177,7 +177,6 @@ const UserInformationScreen = ({
     }
     return userDataObj;
   };
-
   return (
     <>
       <SafeScreen title={'Loan request'} displayBackIcon>
