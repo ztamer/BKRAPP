@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BaseButton, BaseText } from '@/components/atoms';
 import DropDownSelectBox from '@/components/molecules/DropDownSelectBox';
 import { useTheme } from '@/theme';
@@ -7,12 +7,12 @@ import { moderateScale } from '@/helpers/dim';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
 
-const citiesList = [
-  { value: 'city1', key: 'City 1' },
-  { value: 'city2', key: 'City 2' },
-];
-
-const EditAddress = () => {
+const EditAddress = ({
+  governorateList = [],
+  defaultAddress,
+  defaultGov,
+  updateAddressData,
+}: any) => {
   const {
     layout,
     gutters,
@@ -21,9 +21,36 @@ const EditAddress = () => {
     colors,
   } = useTheme();
   const [fullAddress, setFullAddress] = useState('');
+  const [policeStation, setPoliceStation] = useState('');
+  const [governorate, setGovernorate] = useState('');
 
-  const handleSelectLevel = (val: string) => {
-    console.log('val', val);
+  useEffect(() => {
+    if (defaultAddress) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      setFullAddress(defaultAddress);
+    }
+  }, [defaultAddress]);
+
+  const citiesList = governorateList?.values?.map((gov: any) => {
+    return {
+      key: gov?.key,
+      value: gov?.value,
+    };
+  });
+
+  const defaultGovValue = citiesList?.find(
+    (gov: any) => gov?.value === defaultGov,
+  );
+
+  const handleSelectLevel = () => {
+    const dataToSend = {
+      form_governorate: governorate,
+      form_address_on_id: fullAddress,
+      form_updated_street: fullAddress,
+      form_updated_police_station: policeStation,
+      form_updated_governorate: governorate,
+    };
+    updateAddressData(dataToSend);
   };
   return (
     <View style={[{ width: '100%', padding: 15 }]}>
@@ -34,11 +61,11 @@ const EditAddress = () => {
             width: '100%',
           }}
           // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          setSelected={(val: any) => handleSelectLevel(val)}
+          setSelected={(val: any) => setGovernorate(val)}
           data={citiesList}
           save={'key'}
           placeholder={'Select...'}
-          defaultOption={citiesList[0]}
+          defaultOption={defaultGovValue}
           search={false}
           dropdownSelectedItemStyles={[
             backgrounds.primary,
@@ -53,7 +80,7 @@ const EditAddress = () => {
         <BaseText variant={TextVariant.M}>Area</BaseText>
         <DropDownSelectBox
           // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          setSelected={(val: any) => handleSelectLevel(val)}
+          setSelected={(val: any) => setPoliceStation(val)}
           data={citiesList}
           save={'key'}
           boxStyles={{
@@ -92,7 +119,7 @@ const EditAddress = () => {
           labelStyle={{
             color: colors.primaryLime,
           }}
-          onPress={() => {}}
+          onPress={handleSelectLevel}
         />
       </View>
     </View>

@@ -4,7 +4,6 @@ import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import { LookupModule } from '@/store/localStore';
 
 import i18next from 'i18next/index';
 import { IMerchantType } from '@/types/schemas/merchant';
@@ -35,10 +34,6 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   const handleSelectCategory = (id: IMerchantType) => {
     onPress(id);
   };
-
-  useEffect(() => {
-    dispatch(LookupModule.actions.getGovernorateAction({}));
-  }, []);
 
   return (
     <View style={[gutters.paddingBottom_40]}>

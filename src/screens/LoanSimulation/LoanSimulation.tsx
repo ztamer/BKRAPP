@@ -44,6 +44,9 @@ const LoanSimulationScreen = ({
 
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
+  const governorateList = useSelector(
+    LookupModule.selectors.governorateListSelector,
+  );
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
@@ -58,6 +61,7 @@ const LoanSimulationScreen = ({
     task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
   );
 
+  const [addressData, setAddressData] = useState(null);
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
@@ -87,9 +91,16 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
-    dispatch(LookupModule.actions.getGovernorateAction({}));
+    dispatch(
+      LookupModule.actions.getGovernorateAction({
+        category: 'governorate_list',
+        name: 'governorates',
+        depth: 0,
+      }),
+    );
   }, []);
 
+  console.log('task', task?.data);
   useEffect(() => {
     if (
       currentOnboardingStep &&
@@ -128,6 +139,12 @@ const LoanSimulationScreen = ({
   //     }),
   //   );
   // };
+
+  const updateAddressData = (values: any) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    setAddressData(values);
+    editAddressRef?.current?.close();
+  };
   const loanRequestMapper = () => {
     return {
       os_version: Platform.Version,
@@ -137,6 +154,7 @@ const LoanSimulationScreen = ({
       ...(maritalStatus !== task?.data.form_marital_status
         ? { form_updated_marital_status: maritalStatus }
         : {}),
+      ...(addressData || {}),
     };
   };
 
@@ -155,6 +173,7 @@ const LoanSimulationScreen = ({
         isLoading={isTaskLoading}
         additionalData={{
           ...loanRequestAdditionalData,
+          ...(addressData || {}),
         }}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string) => {
@@ -172,6 +191,7 @@ const LoanSimulationScreen = ({
         }
         submissionData={{
           ...loanRequestAdditionalData,
+          ...(addressData || {}),
         }}
       />
       <BottomSheetContainer
@@ -220,7 +240,12 @@ const LoanSimulationScreen = ({
             isLoading={false}
             handleClose={dismissAll}
             actionText={'Edit Address'}>
-            <EditAddress />
+            <EditAddress
+              defaultGov={task?.data?.form_governorate}
+              governorateList={governorateList}
+              defaultAddress={task?.data?.form_address_on_id}
+              updateAddressData={updateAddressData}
+            />
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>

@@ -11,8 +11,7 @@ export class LookupServices {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
-          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
-            .GET_UNIVERSITIES,
+          this.applicationContext.getApiConfig().PUBLIC.LOOKUPS,
           {},
           {
             queryParams: { ...value },
