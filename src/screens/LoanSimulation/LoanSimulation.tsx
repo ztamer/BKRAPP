@@ -71,12 +71,14 @@ const LoanSimulationScreen = ({
         navigation.navigate(Pages.USER_INFORMATION_SCREEN);
         return;
       }
-      dispatch(
-        AlertModule.actions.showAlertAction({
-          type: ErrorMsgTypes.Process,
-          message: task.status ?? '',
-        }),
-      );
+      if (task.status !== 'OPENED') {
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Process,
+            message: task.status ?? '',
+          }),
+        );
+      }
       navigation.dispatch(
         CommonActions.reset({
           index: 0,
@@ -115,7 +117,7 @@ const LoanSimulationScreen = ({
       navigation.getParent()?.setOptions({
         tabBarStyle: undefined,
       });
-  }, [navigation]);
+  }, [navigation, currentOnboardingStep]);
 
   // const startOnboardingProcess = () => {
   //   dispatch(
@@ -130,9 +132,17 @@ const LoanSimulationScreen = ({
       os_type: Platform.OS,
       academic_year_id: levelDetails.academicYear?.id,
       merchant_branch_id: levelDetails.merchantBranchId,
-      ...(maritalStatus !== task?.data.form_marital_status
+      ...(maritalStatus !== task?.data?.form_marital_status
         ? { form_updated_marital_status: maritalStatus }
         : {}),
+      form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
+      form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
+      form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
+      form_email: task?.data?.form_email || '',
+      form_employment_type: task?.data?.form_employment_type || 'S',
+      form_first_name: task?.data?.form_first_name || '',
+      approved_amount: task?.data?.approved_amount || '',
+      plan: task?.data?.plan || false,
     };
   };
 

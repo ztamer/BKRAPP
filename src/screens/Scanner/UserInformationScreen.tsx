@@ -30,6 +30,8 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 
 const UserInformationScreen = ({
   navigation,
@@ -54,6 +56,9 @@ const UserInformationScreen = ({
     AuthModule.selectors.getAuthUserSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
+    getSelectedMerchantSelector,
+  );
 
   const [maritalStatus, setMaritalStatus] = useState(
     task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
@@ -153,6 +158,7 @@ const UserInformationScreen = ({
         form_street: ocrResponse.street || '',
         showAddressBlock: true,
         form_police_station: ocrResponse.policeStation || '',
+        form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
         form_governorate: ocrResponse.governorate || '',
         form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
         form_gender: ocrResponse.gender || '',
@@ -169,14 +175,23 @@ const UserInformationScreen = ({
         form_religion: ocrResponse.religion || '',
         transactionIdFront: ocrResponse.transactionIdFront || '',
         transactionIdBack: ocrResponse.transactionIdBack || '',
-        nbr_dependents: 1,
-        ...(maritalStatus !== task?.data.form_marital_status
+        nbr_dependents: task?.data?.nbr_dependents || 0,
+        ...(maritalStatus !== task?.data?.form_marital_status
           ? { form_updated_marital_status: maritalStatus }
           : {}),
+        form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
+        form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
+        form_email: task?.data?.form_email || '',
+        form_employment_type: task?.data?.form_employment_type || 'S',
+        approved_amount: task?.data?.approved_amount || '',
+        plan: task?.data?.plan || false,
+        academic_year_id: levelDetails.academicYear?.id,
       };
     }
+
     return userDataObj;
   };
+
   return (
     <>
       <SafeScreen title={'Loan request'} displayBackIcon>
@@ -222,12 +237,10 @@ const UserInformationScreen = ({
               }}
               additionalData={{
                 ...userData,
-                form_updated_marital_status_test: 'S',
               }}
-              ocrUser={{ ...userData, form_updated_marital_status_test: 'S' }}
+              ocrUser={{ ...userData }}
               submissionData={{
                 ...userData,
-                form_updated_marital_status_test: 'S',
               }}
             />
           ) : null}
