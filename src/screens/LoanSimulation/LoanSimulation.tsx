@@ -14,7 +14,7 @@ import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/sel
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
-import { AlertModule } from '@/store/localStore';
+import { AlertModule, LookupModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
 import {
   Dimensions,
@@ -87,6 +87,10 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
+    dispatch(LookupModule.actions.getGovernorateAction({}));
+  }, []);
+
+  useEffect(() => {
     if (
       currentOnboardingStep &&
       currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
@@ -154,6 +158,7 @@ const LoanSimulationScreen = ({
         }}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string) => {
+          console.log('type', type);
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
@@ -169,26 +174,6 @@ const LoanSimulationScreen = ({
           ...loanRequestAdditionalData,
         }}
       />
-    </View>
-  ) : null;
-
-  return currentOnboardingStep ===
-    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
-    children
-  ) : (
-    <>
-      <SafeScreen
-        title={'Loan calculator'}
-        displayBackIcon
-        isDisplayingBottomSheet
-        style={
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? backgrounds.surfaceLime
-            : undefined
-        }>
-        {children}
-      </SafeScreen>
-
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -211,6 +196,7 @@ const LoanSimulationScreen = ({
             <EditMartialStatus
               defaultValue={maritalStatus}
               onChange={newMaritalStatus => {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 setMaritalStatus(newMaritalStatus);
                 editMartialStatusRef.current?.close();
               }}
@@ -222,16 +208,14 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() =>
           editAddressRef &&
           editAddressRef.current &&
           editAddressRef.current.close()
         }
-        snapPoints={['50%', '100%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+        snapPoints={['60%', '100%']}>
+        <BottomSheetView>
           <CombinedHeaderLayout
             isLoading={false}
             handleClose={dismissAll}
@@ -240,7 +224,24 @@ const LoanSimulationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-    </>
+    </View>
+  ) : null;
+
+  return currentOnboardingStep ===
+    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
+    children
+  ) : (
+    <SafeScreen
+      title={'Loan calculator'}
+      displayBackIcon
+      isDisplayingBottomSheet
+      style={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? backgrounds.surfaceLime
+          : undefined
+      }>
+      {children}
+    </SafeScreen>
   );
 };
 

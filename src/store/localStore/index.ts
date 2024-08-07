@@ -4,6 +4,7 @@ import * as LoaderModule from './globalLoader';
 import * as UserIdentityModule from './userIdentityStore';
 import * as MerchantModule from './merchantStore';
 import * as LoanModule from './loanStore';
+import * as LookupModule from './lookups';
 
 export {
   ChallengeModule,
@@ -12,4 +13,5 @@ export {
   UserIdentityModule,
   MerchantModule,
   LoanModule,
+  LookupModule,
 };

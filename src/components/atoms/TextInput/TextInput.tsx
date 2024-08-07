@@ -112,6 +112,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             isFocused && common.borderSecondary,
             props.isError && common.borderError,
             props.editable === false && [backgrounds.light, common.borderNone],
+            { backgroundColor: 'white' },
           ]}>
           {props.leftAccessory && props.leftAccessory(20)}
           <CustomTextInput

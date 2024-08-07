@@ -26,10 +26,11 @@ import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { CurrentUser } from '@/types/schemas/types';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
-import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 
 const UserInformationScreen = ({
   navigation,
@@ -256,6 +257,7 @@ const UserInformationScreen = ({
             <EditMartialStatus
               defaultValue={maritalStatus}
               onChange={newMaritalStatus => {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 setMaritalStatus(newMaritalStatus);
                 editMartialStatusRef.current?.close();
               }}
