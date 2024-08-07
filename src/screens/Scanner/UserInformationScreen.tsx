@@ -170,7 +170,7 @@ const UserInformationScreen = ({
         transactionIdFront: ocrResponse.transactionIdFront || '',
         transactionIdBack: ocrResponse.transactionIdBack || '',
         nbr_dependents: 1,
-        ...(maritalStatus !== task.data.form_marital_status
+        ...(maritalStatus !== task?.data.form_marital_status
           ? { form_updated_marital_status: maritalStatus }
           : {}),
       };

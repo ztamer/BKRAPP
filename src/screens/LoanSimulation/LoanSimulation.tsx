@@ -130,7 +130,7 @@ const LoanSimulationScreen = ({
       os_type: Platform.OS,
       academic_year_id: levelDetails.academicYear?.id,
       merchant_branch_id: levelDetails.merchantBranchId,
-      ...(maritalStatus !== task.data.form_marital_status
+      ...(maritalStatus !== task?.data.form_marital_status
         ? { form_updated_marital_status: maritalStatus }
         : {}),
     };
