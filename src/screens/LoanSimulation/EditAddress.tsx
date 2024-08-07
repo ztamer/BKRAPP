@@ -1,13 +1,136 @@
-import { View } from 'react-native';
-import React from 'react';
-import { BaseText } from '@/components/atoms';
+import { View, StyleSheet } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { BaseButton, BaseText } from '@/components/atoms';
+import DropDownSelectBox from '@/components/molecules/DropDownSelectBox';
+import { useTheme } from '@/theme';
+import { moderateScale } from '@/helpers/dim';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import TextInput from '@/components/atoms/TextInput/TextInput';
 
-const EditAddress = () => {
+const EditAddress = ({
+  governorateList = [],
+  defaultAddress,
+  defaultGov,
+  updateAddressData,
+}: any) => {
+  const {
+    layout,
+    gutters,
+    backgrounds,
+
+    colors,
+  } = useTheme();
+  const [fullAddress, setFullAddress] = useState('');
+  const [policeStation, setPoliceStation] = useState('');
+  const [governorate, setGovernorate] = useState('');
+
+  useEffect(() => {
+    if (defaultAddress) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      setFullAddress(defaultAddress);
+    }
+  }, [defaultAddress]);
+
+  const citiesList = governorateList?.values?.map((gov: any) => {
+    return {
+      key: gov?.key,
+      value: gov?.value,
+    };
+  });
+
+  const defaultGovValue = citiesList?.find(
+    (gov: any) => gov?.value === defaultGov,
+  );
+
+  const handleSelectLevel = () => {
+    const dataToSend = {
+      form_governorate: governorate,
+      form_address_on_id: fullAddress,
+      form_updated_street: fullAddress,
+      form_updated_police_station: policeStation,
+      form_updated_governorate: governorate,
+    };
+    updateAddressData(dataToSend);
+  };
   return (
-    <View>
-      <BaseText>Under construction...</BaseText>
+    <View style={[{ width: '100%', padding: 15 }]}>
+      <View style={[layout.col, gutters.rowGap_5]}>
+        <BaseText variant={TextVariant.M}>Governorate</BaseText>
+        <DropDownSelectBox
+          boxStyles={{
+            width: '100%',
+          }}
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          setSelected={(val: any) => setGovernorate(val)}
+          data={citiesList}
+          save={'key'}
+          placeholder={'Select...'}
+          defaultOption={defaultGovValue}
+          search={false}
+          dropdownSelectedItemStyles={[
+            backgrounds.primary,
+            { color: colors.gray800 },
+          ]}
+          inputStyles={[styles.textStyle]}
+          dropdownTextStyles={{ color: colors.gray800 }}
+          maxWidth={moderateScale(168)}
+        />
+      </View>
+      <View style={[layout.col, gutters.rowGap_5]}>
+        <BaseText variant={TextVariant.M}>Area</BaseText>
+        <DropDownSelectBox
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          setSelected={(val: any) => setPoliceStation(val)}
+          data={citiesList}
+          save={'key'}
+          boxStyles={{
+            width: '100%',
+          }}
+          inputStyles={[styles.textStyle]}
+          placeholder={'Select...'}
+          defaultOption={citiesList[0]}
+          search={false}
+          maxWidth={moderateScale(168)}
+          dropdownSelectedItemStyles={[
+            backgrounds.primary,
+            { color: colors.gray800 },
+          ]}
+          dropdownTextStyles={{ color: colors.gray800 }}
+        />
+        <BaseText variant={TextVariant.M}>Full address</BaseText>
+
+        <TextInput
+          value={fullAddress}
+          isBottomSheet
+          style={{
+            backgroundColor: 'red',
+            color: 'red',
+          }}
+          onChange={event => {
+            const { text } = event.nativeEvent;
+            console.log('TEXT_EVENT', text);
+            setFullAddress(text);
+          }}
+        />
+        <BaseButton
+          label={'Update'}
+          type={'darkPrimary'}
+          width={'100%'}
+          labelStyle={{
+            color: colors.primaryLime,
+          }}
+          onPress={handleSelectLevel}
+        />
+      </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  textStyle: {
+    fontWeight: '500',
+    color: '#2C2C2C',
+  },
+});
 
 export default EditAddress;

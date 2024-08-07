@@ -108,7 +108,7 @@ export const APIS: any = {
   },
   PUBLIC: {
     LOOKUPS: {
-      url: `${API_BASIC_URL.PUBLIC_API}lookups`,
+      url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
     VALIFY: {

@@ -14,7 +14,7 @@ import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/sel
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
-import { AlertModule } from '@/store/localStore';
+import { AlertModule, LookupModule } from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
 import {
   Dimensions,
@@ -44,6 +44,9 @@ const LoanSimulationScreen = ({
 
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
+  const governorateList = useSelector(
+    LookupModule.selectors.governorateListSelector,
+  );
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const isTaskLoading = useSelector(
@@ -58,6 +61,7 @@ const LoanSimulationScreen = ({
     task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
   );
 
+  const [addressData, setAddressData] = useState(null);
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
@@ -88,6 +92,17 @@ const LoanSimulationScreen = ({
     }
   }, [task]);
 
+  useEffect(() => {
+    dispatch(
+      LookupModule.actions.getGovernorateAction({
+        category: 'governorate_list',
+        name: 'governorates',
+        depth: 0,
+      }),
+    );
+  }, []);
+
+  console.log('task', task?.data);
   useEffect(() => {
     if (
       currentOnboardingStep &&
@@ -126,6 +141,12 @@ const LoanSimulationScreen = ({
   //     }),
   //   );
   // };
+
+  const updateAddressData = (values: any) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    setAddressData(values);
+    editAddressRef?.current?.close();
+  };
   const loanRequestMapper = () => {
     return {
       os_version: Platform.Version,
@@ -143,6 +164,7 @@ const LoanSimulationScreen = ({
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount || '',
       plan: task?.data?.plan || false,
+      ...(addressData || {}),
     };
   };
 
@@ -161,9 +183,11 @@ const LoanSimulationScreen = ({
         isLoading={isTaskLoading}
         additionalData={{
           ...loanRequestAdditionalData,
+          ...(addressData || {}),
         }}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string) => {
+          console.log('type', type);
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
@@ -177,28 +201,9 @@ const LoanSimulationScreen = ({
         }
         submissionData={{
           ...loanRequestAdditionalData,
+          ...(addressData || {}),
         }}
       />
-    </View>
-  ) : null;
-
-  return currentOnboardingStep ===
-    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
-    children
-  ) : (
-    <>
-      <SafeScreen
-        title={'Loan calculator'}
-        displayBackIcon
-        isDisplayingBottomSheet
-        style={
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? backgrounds.surfaceLime
-            : undefined
-        }>
-        {children}
-      </SafeScreen>
-
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -221,6 +226,7 @@ const LoanSimulationScreen = ({
             <EditMartialStatus
               defaultValue={maritalStatus}
               onChange={newMaritalStatus => {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 setMaritalStatus(newMaritalStatus);
                 editMartialStatusRef.current?.close();
               }}
@@ -232,25 +238,45 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() =>
           editAddressRef &&
           editAddressRef.current &&
           editAddressRef.current.close()
         }
-        snapPoints={['50%', '100%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+        snapPoints={['60%', '100%']}>
+        <BottomSheetView>
           <CombinedHeaderLayout
             isLoading={false}
             handleClose={dismissAll}
             actionText={'Edit Address'}>
-            <EditAddress />
+            <EditAddress
+              defaultGov={task?.data?.form_governorate}
+              governorateList={governorateList}
+              defaultAddress={task?.data?.form_address_on_id}
+              updateAddressData={updateAddressData}
+            />
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-    </>
+    </View>
+  ) : null;
+
+  return currentOnboardingStep ===
+    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
+    children
+  ) : (
+    <SafeScreen
+      title={'Loan calculator'}
+      displayBackIcon
+      isDisplayingBottomSheet
+      style={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? backgrounds.surfaceLime
+          : undefined
+      }>
+      {children}
+    </SafeScreen>
   );
 };
 

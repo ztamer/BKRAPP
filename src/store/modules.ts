@@ -16,6 +16,7 @@ import {
   LoanModule,
   MerchantModule,
   UserIdentityModule,
+  LookupModule,
 } from './localStore';
 
 /**
@@ -37,6 +38,7 @@ const activeModules = [
   CustomModule.moduleInstance,
   OcrModule.moduleInstance,
   OffersModule.moduleInstance,
+  LookupModule.LookupModuleInstance,
 ];
 
 export default activeModules;
