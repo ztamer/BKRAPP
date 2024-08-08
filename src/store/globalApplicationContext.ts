@@ -110,11 +110,11 @@ class GlobalApplicationContext
 
   getAppVersion() {
     // DEV;
-    // return 'oSfSrzuiq9pK';
+    return 'oSfSrzuiq9pK';
     // QA
     //return 'VNYnMlvjxJNY';
-    //UAT
-    return 'sEVzZeh8YZfG';
+    // SIT
+    // return 'sEVzZeh8YZfG';
   }
 
   getCurrentLanguage(): string {
@@ -145,7 +145,7 @@ class GlobalApplicationContext
    */
   getBodyLogin(currentUrl: string) {
     const forgot = currentUrl.includes('forgot');
-    const log = () => console.log('===currentUrl==>', currentUrl);
+    const log = () => LoggerService.log('===currentUrl==>', currentUrl);
     const code = this.getUrlParameter(currentUrl, 'code');
     const state = this.getUrlParameter(currentUrl, 'state');
     const redirectPath = this.getUrlParameter(currentUrl, 'redirectPath');
