@@ -15,7 +15,6 @@ interface TaskProps {
   onCustomEvent?: any;
   onProcessEnd?: () => void;
   change?: (event: any) => void;
-  additionalData?: any;
   ocrUser?: any;
   setWebViewHeight?: any;
   titleStyle?: StyleProp<TextStyle>;
@@ -62,7 +61,6 @@ const TaskScreen = (props: TaskProps) => {
             onCustomEvent={props?.onCustomEvent}
             onChange={props?.change}
             onProcessEnd={props?.onProcessEnd}
-            additionalData={props?.additionalData}
             task={props?.task}
             name={props?.taskName}
             setWebViewHeight={props?.setWebViewHeight}

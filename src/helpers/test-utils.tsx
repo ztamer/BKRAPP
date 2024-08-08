@@ -11,7 +11,6 @@ const Providers = ({ children }: { children: ReactNode }) => {
   const storage = new MMKV();
   const store = reduxStore.getStore();
   return (
-    // eslint-disable-next-line react-native/no-inline-styles
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider storage={storage}>
         <Provider store={store}>{children}</Provider>

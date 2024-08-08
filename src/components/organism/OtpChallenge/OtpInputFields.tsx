@@ -51,7 +51,6 @@ export function OTPInput(props: IOTPInputProps) {
         <TextInput
           style={[
             styles.otpInput,
-            // eslint-disable-next-line react-native/no-inline-styles
             {
               backgroundColor: 'white',
               paddingLeft: isIOS ? 0 : undefined,

@@ -1,4 +1,8 @@
-import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import {
+  ApiService,
+  IApplicationContext,
+  LoggerService,
+} from '@platform/rise-frontend-core';
 import { getTimezone } from '@/helpers/utils';
 import { Document, ErrorResponse } from '@/types/schemas/types';
 import { CardObject } from '@/types/schemas/card';
@@ -187,7 +191,7 @@ export class UserIdentityServices {
           },
         )
         .then((data: any) => {
-          console.log('response updatePassword --', data);
+          LoggerService.log('response updatePassword --', data);
           resolve(data);
         })
         .catch((error: any) => {
@@ -216,7 +220,7 @@ export class UserIdentityServices {
           },
         )
         .then((data: any) => {
-          console.log('response updateProfileDetails --', data);
+          LoggerService.log('response updateProfileDetails --', data);
           resolve(data);
         })
         .catch((error: any) => {
@@ -246,7 +250,7 @@ export class UserIdentityServices {
           },
         )
         .then((data: CardObject[]) => {
-          console.log('response getSavedCards --', data);
+          LoggerService.log('response getSavedCards --', data);
           resolve(data);
         })
         .catch((error: ErrorResponse) => {

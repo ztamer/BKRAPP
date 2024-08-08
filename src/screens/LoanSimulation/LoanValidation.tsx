@@ -120,7 +120,7 @@ const LoanValidationScreen = ({
         ref={enhanceLoanModalRef}
         handleComponent={EmptyViewComponent}
         enableDismissOnClose
-        onDismiss={() => console.log('setInitialRoute(undefined)')}
+        onDismiss={() => {}}
         snapPoints={['50%']}>
         <EnhanceLoanModal />
       </BottomSheetContainer>

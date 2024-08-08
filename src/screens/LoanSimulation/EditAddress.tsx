@@ -108,7 +108,6 @@ const EditAddress = ({
           }}
           onChange={event => {
             const { text } = event.nativeEvent;
-            console.log('TEXT_EVENT', text);
             setFullAddress(text);
           }}
         />

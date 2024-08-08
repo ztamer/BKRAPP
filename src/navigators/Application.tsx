@@ -21,7 +21,7 @@ function ApplicationNavigator() {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
   };
 
-  // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [onBoarding, _setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   return (
     <NavigationContainer

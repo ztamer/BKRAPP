@@ -11,6 +11,7 @@ import { BaseButton } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import { BottomSheetContainer } from '@/components/template';
 import { PINCodeInput } from '@/components/organism';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -38,7 +39,7 @@ const OTPModal = () => {
     }
   }, [modalRef]);
   const handleFulfill = (code: string) => {
-    console.log('pin code ===', code);
+    LoggerService.log('pin code ===', code);
   };
   return (
     <BottomSheetContainer

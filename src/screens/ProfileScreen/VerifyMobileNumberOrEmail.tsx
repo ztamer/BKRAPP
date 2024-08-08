@@ -24,7 +24,7 @@ const VerifyMobileNumberOrEmail = ({
     }
   }, [otpModalRef]);
   const handleFulfill = (code: string) => {
-    console.log('pin code ===', code);
+    LoggerService.log('pin code ===', code);
   };
   return (
     <SafeScreen

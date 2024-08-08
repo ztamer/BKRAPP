@@ -175,7 +175,7 @@ const LoanRequestDetails = ({
             gutters.marginBottom_80,
           ]}>
           <BaseButton
-            onPress={() => console.log('navigate to branch locator')}
+            onPress={() => {}}
             label={'Find your nearest branch'}
             style={[borders.rounded_18]}
             light

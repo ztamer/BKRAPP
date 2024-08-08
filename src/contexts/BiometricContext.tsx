@@ -29,7 +29,6 @@ export function BiometricProvider({ children }: { children: React.ReactNode }) {
 
         await rnBiometrics.createKeys().then(resultObject => {
           const { publicKey } = resultObject;
-          console.log('publicKey ------', publicKey);
           if (publicKey) {
             setBiometricSecret(publicKey);
           } else {

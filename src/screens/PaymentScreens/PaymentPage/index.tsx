@@ -23,10 +23,10 @@ const PaymentPage = () => {
           uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment}`,
         }}
         onError={(e: any) => {
-          console.log(e);
+          console.eror(e);
         }}
         onHttpError={(e: any) => {
-          console.log('httperror', e?.nativeEvent);
+          console.error('httperror', e?.nativeEvent);
         }}
         javaScriptEnabled
         domStorageEnabled
@@ -40,11 +40,11 @@ const PaymentPage = () => {
         mixedContentMode={'always'}
         onMessage={(event: WebViewMessageEvent) => {
           const message = JSON.parse(event.nativeEvent.data);
-          console.log('🚀 ~ PaymentPage ~ message:', message);
+          LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
           if (message.type === 'error') {
-            console.log('Received error from WebView:', message.data);
+            console.error('Received error from WebView:', message.data);
           } else if (message.type === 'success') {
-            console.log('Received success from WebView:', message.data);
+            LoggerService.log('Received success from WebView:', message.data);
             const paymentPayload = {
               successIndicator: message?.data?.resultIndicator,
               saveCard: false,
@@ -52,7 +52,7 @@ const PaymentPage = () => {
             };
             dispatch(makeNewCardPaymentAction(paymentPayload));
           } else if (message.type === 'cancel') {
-            console.log('Received cancel from WebView');
+            LoggerService.log('Received cancel from WebView');
           }
         }}
       />

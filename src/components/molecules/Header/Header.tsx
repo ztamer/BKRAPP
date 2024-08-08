@@ -115,9 +115,7 @@ const Header: React.FC<HeaderProps> = ({
               </TouchableOpacity>
             )}
             {showSkipIntro && (
-              <TouchableOpacity
-                onPress={() => console.log('redirect to')}
-                style={[layout.itemsCenter]}>
+              <TouchableOpacity onPress={() => {}} style={[layout.itemsCenter]}>
                 <BaseText
                   variant={TextVariant.M}
                   color={'primary'}

@@ -7,7 +7,8 @@ import { Pages } from '@/enums/Pages';
 import { DropDownSelectBox } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import { PhoneIcon, SendIcon } from '@/components/atoms/Icons';
-import BaseText, {
+import {
+  BaseText,
   TextVariant,
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
@@ -33,9 +34,7 @@ const citiesList: City[] = [
   { key: 'city2', label: 'City 2' },
 ];
 
-const handleSelectLevel = (val: any) => {
-  console.log('Selected value:', val);
-};
+const handleSelectLevel = () => {};
 
 const BranchLocatorScreen =
   ({}: UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>) => {
@@ -107,7 +106,7 @@ const BranchLocatorScreen =
                   {t('LocatorScreen.City')}
                 </BaseText>
                 <DropDownSelectBox
-                  setSelected={(val: any) => handleSelectLevel(val)}
+                  setSelected={() => handleSelectLevel()}
                   data={citiesList}
                   save={'key'}
                   placeholder={'Select...'}
@@ -121,7 +120,7 @@ const BranchLocatorScreen =
                   {t('LocatorScreen.Area')}
                 </BaseText>
                 <DropDownSelectBox
-                  setSelected={(val: any) => handleSelectLevel(val)}
+                  setSelected={() => handleSelectLevel()}
                   data={citiesList}
                   save={'key'}
                   placeholder={'Select...'}
@@ -226,9 +225,7 @@ const BranchLocatorScreen =
                     </View>
                   </View>
                   <TouchableOpacity
-                    onPress={() => {
-                      console.log('pressed');
-                    }}
+                    onPress={() => {}}
                     style={[layout.row, layout.center, gutters.columnGap_5]}>
                     <BaseText
                       variant={TextVariant.M}

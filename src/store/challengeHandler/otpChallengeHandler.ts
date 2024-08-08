@@ -40,7 +40,6 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
       })
       .then(
         (challengeResponse: any) => {
-          console.log('challengeResponse ----', challengeResponse);
           this.globalState
             .getStore()
             .dispatch(CommonModule.actions.commonStopOtpChallengeAction());

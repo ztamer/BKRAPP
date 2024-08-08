@@ -76,9 +76,7 @@
           globalForm = form;
           form.submission = window.submission;
           form.nosubmit = true;
-          window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'height',height:Math.max(document.body.offsetHeight, document.body.scrollHeight) }));
 
-          // Triggered when they click the submit button.
           form.on('submit', function (submission) {
             window.ReactNativeWebView &&
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'submit', submission }));

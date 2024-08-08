@@ -11,6 +11,7 @@ import { FilterButton } from '@/components/molecules';
 import { useDispatch, useSelector } from 'react-redux';
 import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 export interface ICard {
   cardNumber: string;
@@ -29,7 +30,6 @@ const SelectPaymentCard = ({
   const dispatch = useDispatch();
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const handlePayBtn = () => {
-    console.log('pay !');
     if (intObjPayment) {
       const paymentPayload = {
         apiOperation: 'PAY',
@@ -46,7 +46,7 @@ const SelectPaymentCard = ({
     }
   };
   const handleSelectCard = (item: ICard) => {
-    console.log('Card !', item);
+    LoggerService.log('Card !', item);
   };
   const handlePayWithNewCard = () => {
     if (intObjPayment) {

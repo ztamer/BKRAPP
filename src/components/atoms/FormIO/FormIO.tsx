@@ -10,6 +10,7 @@ import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
 import { useTheme } from '@/theme';
 import * as env from '../../../../env.json';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 interface Props {
   taskForm?: any;
@@ -84,8 +85,6 @@ const FormIo: FunctionComponent<Props> = ({
   };
   const webViewRef = useRef<WebView>(null);
 
-  console.log('Subbmission', submission);
-
   return (
     <View style={styles.containerForm}>
       <WebView
@@ -101,7 +100,6 @@ const FormIo: FunctionComponent<Props> = ({
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
           const { eventType } = receivedData;
-          console.log('eventType ---', eventType);
           switch (eventType) {
             case 'submit':
               onSubmit(receivedData.submission.data);
@@ -140,12 +138,11 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              console.log('custom ---', receivedData?.data?.type);
               onCustomEvent(receivedData?.data?.type);
               break;
 
             default:
-              console.log('received msg from formIO webView', eventType);
+              LoggerService.log('received msg from formIO webView', eventType);
           }
         }}
         style={[
@@ -165,7 +162,7 @@ const FormIo: FunctionComponent<Props> = ({
         mediaPlaybackRequiresUserAction
         mixedContentMode={'always'}
         onError={er => {
-          console.log('🚀 ~ er:', er);
+          console.error('🚀 ~ er:', er);
         }}
         onFileDownload={({ nativeEvent: { downloadUrl } }) => {
           void downloadPdf(downloadUrl);

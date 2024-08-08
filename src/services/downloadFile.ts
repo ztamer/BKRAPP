@@ -103,6 +103,6 @@ export const downloadPdf = async <T>(
         }
       });
   } catch (error) {
-    __DEV__ && console.log('Error downloading PDF:', error);
+    __DEV__ && console.error('Error downloading PDF:', error);
   }
 };

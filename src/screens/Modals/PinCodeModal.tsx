@@ -40,7 +40,7 @@ const PinCodeModal = () => {
     }
   }, []);
   const handleFulfill = (code: string) => {
-    console.log('pin code ===', code);
+    LoggerService.log('pin code ===', code);
   };
   return (
     <BusinessProcessWrapper showLanguageButton={false}>

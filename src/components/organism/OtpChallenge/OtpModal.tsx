@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import { useEffect, useState } from 'react';
 import {
   Button,
@@ -36,7 +35,7 @@ const OtpModal = (): JSX.Element => {
         otp?.submitChallengeAnswer(otpString);
         setOtpString('');
       } catch (error) {
-        console.log('error', error);
+        console.error('error', error);
         // TODO: handle error
       }
     }

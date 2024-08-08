@@ -11,6 +11,7 @@ import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/sel
 import { ApplicationStackParamList } from '@/types/navigation';
 import { LivenessRootResponse } from '@/types/valify/valifyLivenessResponseType';
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
+import { LoggerService } from '@platform/rise-frontend-core';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { startLiveness } from '@valifysolutions/react-native-vidvliveness';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
@@ -41,7 +42,7 @@ export const useValifyOCR = ({
           : PERMISSIONS.IOS.CAMERA,
       );
       if (cameraPermissionStatus === RESULTS.GRANTED) {
-        console.log('Camera permission already granted');
+        LoggerService.log('Camera permission already granted');
       } else if (cameraPermissionStatus === RESULTS.DENIED) {
         const requestResult = await request(
           Platform.OS === 'android'
@@ -49,12 +50,12 @@ export const useValifyOCR = ({
             : PERMISSIONS.IOS.CAMERA,
         );
         if (requestResult === RESULTS.GRANTED) {
-          console.log('Camera permission granted after request');
+          LoggerService.log('Camera permission granted after request');
         } else {
-          console.log('Camera permission denied after request');
+          LoggerService.log('Camera permission denied after request');
         }
       } else {
-        console.log('Camera permission status:', cameraPermissionStatus);
+        LoggerService.log('Camera permission status:', cameraPermissionStatus);
       }
     } catch (error) {
       console.error('Error requesting camera permission:', error);
@@ -172,7 +173,7 @@ export const useValifyOCR = ({
         });
       })
       .catch(e => {
-        console.log('ERROR LIVENESS', e);
+        console.error('ERROR LIVENESS', e);
       });
   };
 
@@ -215,7 +216,7 @@ export const useValifyOCR = ({
           });
         }
       })
-      .catch(error => console.log('OCR ERROR', error));
+      .catch(error => console.error('OCR ERROR', error));
   };
   return {
     launchOCR: handleStartOCR,

@@ -19,7 +19,7 @@ const PaymentConfirmation = ({
     navigation.navigate(Pages.LOAN_DETAILS, { itemId: loanId });
   };
   const handleDownloadReceipt = () => {
-    console.log('handleDownloadReceipt ----->');
+    LoggerService.log('handleDownloadReceipt ----->');
   };
   return (
     <BusinessProcessWrapper showLanguageButton={false} showBackButton={false}>

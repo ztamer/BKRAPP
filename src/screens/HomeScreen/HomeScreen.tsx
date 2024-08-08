@@ -125,13 +125,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             />
           </View>
         )}
-        <BestDealsSection showPagination onPress={() => console.log('press')} />
-        <FeaturedSection
-          data={FEATURED}
-          onPress={id => {
-            console.log('selected featured --', id);
-          }}
-        />
+        <BestDealsSection showPagination onPress={() => {}} />
+        <FeaturedSection data={FEATURED} onPress={() => {}} />
         <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
       </View>
     </BusinessProcessWrapper>

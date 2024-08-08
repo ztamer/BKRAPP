@@ -57,7 +57,6 @@ function* startBiometricProcess(data: AnyAction): Generator<any, any, any> {
     );
     const biometrics = yield challengeServices.biometricEnrollStart();
     yield put(successBiometricEnrollStartAction(biometrics));
-    console.log('biometrics ---- ', biometrics);
     yield put(
       biometricEnrollValidationAction({
         requestId: biometrics.requestId,

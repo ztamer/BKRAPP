@@ -29,7 +29,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     <ListItem
       key={item.id}
       item={item}
-      deleteItem={() => console.log('delete this item ---', item)}
+      deleteItem={() => LoggerService.log('delete this item ---', item)}
       showDetails={() =>
         navigation.navigate(Pages.LOAN_DETAILS, { itemId: item.id })
       }

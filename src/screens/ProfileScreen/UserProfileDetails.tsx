@@ -44,16 +44,14 @@ const UserProfileDetails = ({
     await TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
         // Success code
-        console.log('biometryType ----.', biometryType);
         if (biometryType) {
-          console.log('Biometric is supported.');
           dispatch(biometricEnrollStartAction({}));
           authenticate();
         }
       })
       .catch(error => {
         // Failure code
-        console.log(error);
+        console.error(error);
       });
   };
   const authenticate = () => {
@@ -69,12 +67,10 @@ const UserProfileDetails = ({
       passcodeFallback: true, // iOS: allows the device to fall back to using the passcode if faceid or touch is not available. This does not mean that if touchid or faceid fails the first few times, it will revert to a passcode; rather, if the former are not enrolled, then it will use the passcode.
     };
     TouchID.authenticate('Scan your fingerprint please', optionalConfigObject)
-      .then((success: any) => {
+      .then(() => {
         // Authentication was successful
-        console.log('Authentication successful', success);
         void rnBiometrics.createKeys().then(resultObject => {
           const { publicKey } = resultObject;
-          console.log('publicKey ------', publicKey);
           if (publicKey) {
             // setBiometricSecret(publicKey);
           } else {
@@ -84,7 +80,7 @@ const UserProfileDetails = ({
       })
       .catch((e: any) => {
         // Authentication failed
-        console.log('Authentication failed', e);
+        console.error('Authentication failed', e);
         // Handle the error, e.g., show an error message to the user
       });
   };

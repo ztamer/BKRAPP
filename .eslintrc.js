@@ -65,6 +65,7 @@ module.exports = {
     '@typescript-eslint/no-floating-promises': 'off',
     '@typescript-eslint/naming-convention': 'off',
     '@typescript-eslint/ban-ts-comment': 'off',
+    '@typescript-eslint/dot-notation': 'off',
     'react-hooks/rules-of-hooks': 'error',
     quotes: [
       'error',
@@ -74,6 +75,15 @@ module.exports = {
         allowTemplateLiterals: true,
       },
     ],
+    'no-restricted-syntax': [
+      'warn',
+      {
+        selector:
+          "CallExpression[callee.object.name='console'][callee.property.name='log']",
+        message:
+          'Other devs on your team may become overwhelmed with excessive logs. \nPlease cosider removing unnecessary logs before commiting',
+      },
+    ],
     'object-curly-spacing': ['error', 'always'],
     'array-bracket-spacing': ['error', 'never'],
     'react/require-default-props': 'off',
@@ -81,6 +91,7 @@ module.exports = {
     'react/sort-prop-types': ['error'],
     'react/jsx-curly-brace-presence': ['error', { props: 'always' }],
     'react/no-array-index-key': 'off',
+    'react-native/no-inline-styles': 'off',
     'no-tabs': 'off',
     'no-void': 'off',
     'no-console': 'off',
@@ -104,6 +115,7 @@ module.exports = {
         tabWidth: 2,
         trailingComma: 'all',
         endOfLine: 'auto',
+        'no-inline-styles': false,
       },
     ],
   },

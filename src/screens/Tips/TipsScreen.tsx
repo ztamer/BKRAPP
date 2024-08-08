@@ -31,7 +31,7 @@ type TipsScreenNavigationProp = StackNavigationProp<
 function TipsScreen() {
   const { layout, gutters, fonts, images, backgrounds } = useTheme();
   const navigation = useNavigation<TipsScreenNavigationProp>();
-  // eslint-disable-next-line @typescript-eslint/naming-convention,@typescript-eslint/no-unused-vars
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {

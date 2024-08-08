@@ -30,7 +30,7 @@ export const call = async (number: number | string) => {
     try {
       await Linking.openURL(phoneNumber);
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
 };
 export const formatDate = (inputDate: string) => {

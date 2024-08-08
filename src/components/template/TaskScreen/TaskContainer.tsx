@@ -12,7 +12,6 @@ interface DetailsProps {
   onCustomEvent: any;
   onProcessEnd?: () => void;
   onChange?: (event: any) => void;
-  additionalData: any;
   ocrUser?: any;
   setWebViewHeight?: any;
   submissionData?: any;
@@ -25,7 +24,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   onProcessEnd,
   onChange,
   complete,
-  additionalData,
   ocrUser,
   setWebViewHeight,
   bgColor,
@@ -45,6 +43,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   const getProcessTaskSelector: any = useSelector(
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
+  //TODO: remove this
   useEffect(() => {
     if (submitListener) {
       setSubmitListener(false);
@@ -65,25 +64,14 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
 
   const submit = (data: any) => {
     if (complete) {
-      if (additionalData) {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: name,
-            request: { additionalData: { ...data, ...additionalData } },
-            queryParams: { processKey: name, taskId: task && task?.taskId },
-            id: task && task?.taskId,
-          }),
-        );
-      } else {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: name,
-            request: { additionalData: { ...data } },
-            queryParams: { processKey: name, taskId: task && task?.taskId },
-            id: task && task?.taskId,
-          }),
-        );
-      }
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: name,
+          request: { additionalData: { ...data } },
+          queryParams: { processKey: name, taskId: task && task?.taskId },
+          id: task && task?.taskId,
+        }),
+      );
     } else if (!startProcess && !getProcessTaskSelector) {
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
@@ -93,12 +81,10 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
               name === 'process'
                 ? {
                     ...data,
-                    ...additionalData,
                     initiator: data.nid,
                   }
                 : {
                     ...data,
-                    ...additionalData,
                   },
           },
           // id: task.processInstanceId,
@@ -112,7 +98,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           request: {
             additionalData: {
               ...data,
-              ...additionalData,
             },
           },
         }),
@@ -124,7 +109,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: name,
-          request: { additionalData: { ...data, ...additionalData } },
+          request: { additionalData: { ...data } },
           queryParams: { processKey: name, taskId: task && task?.taskId },
           id: task && task?.taskId,
         }),

@@ -1,4 +1,8 @@
-import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import {
+  ApiService,
+  IApplicationContext,
+  LoggerService,
+} from '@platform/rise-frontend-core';
 import { getTimezone } from '@/helpers/utils';
 import { ErrorResponse } from '@/types/schemas/types';
 
@@ -34,7 +38,7 @@ export class ChallengeServices {
           },
         )
         .then((data: any) => {
-          console.log('response biometricValidation --', data);
+          LoggerService.log('response biometricValidation --', data);
           resolve(data);
         })
         .catch((error: ErrorResponse) => {
@@ -61,7 +65,7 @@ export class ChallengeServices {
           },
         )
         .then((data: any) => {
-          console.log('response biometricValidation --', data);
+          LoggerService.log('response biometricValidation --', data);
           resolve(data);
         })
         .catch((error: ErrorResponse) => {
@@ -91,7 +95,7 @@ export class ChallengeServices {
           },
         )
         .then((data: any) => {
-          console.log('response biometricValidation --', data);
+          LoggerService.log('response biometricValidation --', data);
           resolve(data);
         })
         .catch((error: ErrorResponse) => {

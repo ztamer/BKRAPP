@@ -198,7 +198,7 @@ const NativeLoanSimulator = ({
         ref={infoModalRef}
         handleComponent={EmptyViewComponent}
         enableDismissOnClose
-        onDismiss={() => console.log('setInitialRoute(undefined)')}
+        onDismiss={() => {}}
         snapPoints={['35%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}

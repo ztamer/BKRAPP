@@ -64,7 +64,7 @@ const PaymentMethodsScreen =
                   gutters.marginHorizontal_10,
                   gutters.marginTop_20,
                 ]}
-                onPress={() => console.log('pressed')}
+                onPress={() => {}}
                 label={t('PaymentMethodScreen.Btn_Label')}
                 width={moderateScale(320)}
                 height={moderateScale(55)}

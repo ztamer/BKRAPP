@@ -68,7 +68,6 @@ const LoanDetails = ({
     );
   }
   const handlePayBtn = () => {
-    console.log('PAY');
     navigation.navigate(Pages.MAKE_PAYMENT, {
       paymentDetails: 30000,
     });
