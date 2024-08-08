@@ -61,9 +61,7 @@ const UserInformationScreen = ({
     getSelectedMerchantSelector,
   );
 
-  const [maritalStatus, setMaritalStatus] = useState(
-    task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
-  );
+  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
 
   useEffect(() => {
     let userOCRData;
@@ -74,7 +72,7 @@ const UserInformationScreen = ({
         ValifyMock.userData.nameValuePairs.ekycResult.vidvocrResult.ocrResult,
       );
     }
-    setUserData({ ...userOCRData, form_marital_status: 'S' });
+    setUserData({ ...userOCRData });
   }, [OCRData]);
   useEffect(() => {
     if (currentOnboardingStep && task?.form) {
@@ -100,6 +98,12 @@ const UserInformationScreen = ({
       });
     }
   }, [task]);
+
+  useEffect(() => {
+    if (maritalStatus === task?.data?.form_marital_status) {
+      setUserData({ ...userData, form_updated_marital_status: undefined });
+    }
+  }, [maritalStatus]);
 
   const setStepperObj = (taskName: string) => {
     switch (taskName) {
@@ -167,7 +171,6 @@ const UserInformationScreen = ({
         form_national_id: generateRandomString(12) || '',
         form_id_number: generateRandomString(12) || '',
         form_expiration_date: formatDate(ocrResponse.expiryDate) || new Date(),
-        form_marital_status: ocrResponse.maritalStatus,
         form_profession: ocrResponse.profession || '',
         form_nationality: 'EGP',
         form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
@@ -177,9 +180,8 @@ const UserInformationScreen = ({
         transactionIdFront: ocrResponse.transactionIdFront || '',
         transactionIdBack: ocrResponse.transactionIdBack || '',
         nbr_dependents: task?.data?.nbr_dependents || 0,
-        ...(maritalStatus !== task?.data?.form_marital_status
-          ? { form_updated_marital_status: maritalStatus }
-          : {}),
+        form_marital_status: ocrResponse.maritalStatus || '',
+        form_updated_marital_status: maritalStatus,
         form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
         form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
         form_email: task?.data?.form_email || '',
@@ -209,14 +211,6 @@ const UserInformationScreen = ({
                 });
               }}
               change={event => {
-                console.log(
-                  'Event on change 1',
-                  event?.data?.data.propertyContract?.form_property_info,
-                );
-                console.log(
-                  'Event on change 2',
-                  event?.data?.data.propertyContract?.form_documentation_number,
-                );
                 if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
                   dispatch(
                     uploadDocumentAction({
@@ -235,9 +229,6 @@ const UserInformationScreen = ({
                 } else if (type === 'editAddress') {
                   // editAddressRef?.current?.present();
                 }
-              }}
-              additionalData={{
-                ...userData,
               }}
               ocrUser={{ ...userData }}
               submissionData={{
@@ -268,9 +259,8 @@ const UserInformationScreen = ({
             }}
             actionText={'Edit marital status'}>
             <EditMartialStatus
-              defaultValue={maritalStatus}
+              defaultValue={maritalStatus ?? userData?.form_marital_status}
               onChange={newMaritalStatus => {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 setMaritalStatus(newMaritalStatus);
                 editMartialStatusRef.current?.close();
               }}

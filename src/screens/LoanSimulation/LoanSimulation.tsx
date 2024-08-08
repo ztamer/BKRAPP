@@ -57,11 +57,9 @@ const LoanSimulationScreen = ({
     getSelectedMerchantSelector,
   );
 
-  const [maritalStatus, setMaritalStatus] = useState(
-    task?.data?.form_marital_status as MARITAL_STATUSES | undefined,
-  );
-
+  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
+
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
@@ -102,7 +100,6 @@ const LoanSimulationScreen = ({
     );
   }, []);
 
-  console.log('task', task?.data);
   useEffect(() => {
     if (
       currentOnboardingStep &&
@@ -153,9 +150,8 @@ const LoanSimulationScreen = ({
       os_type: Platform.OS,
       academic_year_id: levelDetails.academicYear?.id,
       merchant_branch_id: levelDetails.merchantBranchId,
-      ...(maritalStatus !== task?.data?.form_marital_status
-        ? { form_updated_marital_status: maritalStatus }
-        : {}),
+      form_marital_status: task?.data?.form_marital_status || '',
+      form_updated_marital_status: maritalStatus,
       form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
       form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
       form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
@@ -170,6 +166,12 @@ const LoanSimulationScreen = ({
 
   const loanRequestAdditionalData = loanRequestMapper();
 
+  useEffect(() => {
+    if (maritalStatus === task?.data?.form_marital_status) {
+      delete loanRequestAdditionalData['form_updated_marital_status'];
+    }
+  }, [maritalStatus]);
+
   const children = task ? (
     <View
       style={
@@ -181,13 +183,8 @@ const LoanSimulationScreen = ({
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
         isLoading={isTaskLoading}
-        additionalData={{
-          ...loanRequestAdditionalData,
-          ...(addressData || {}),
-        }}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string) => {
-          console.log('type', type);
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
@@ -224,9 +221,8 @@ const LoanSimulationScreen = ({
             }}
             actionText={'Edit marital status'}>
             <EditMartialStatus
-              defaultValue={maritalStatus}
+              defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={newMaritalStatus => {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 setMaritalStatus(newMaritalStatus);
                 editMartialStatusRef.current?.close();
               }}
