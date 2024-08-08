@@ -1,6 +1,6 @@
 #import "SplashViewController.h"
 #import <AVFoundation/AVFoundation.h>
-
+#import "AppDelegate.h"
 @interface SplashViewController ()
 
 @property (strong, nonatomic) AVPlayer *player;
@@ -15,6 +15,8 @@
     NSURL *videoURL = [[NSBundle mainBundle] URLForResource:@"ios-video-splash" withExtension:@"mp4"];
     self.player = [AVPlayer playerWithURL:videoURL];
     AVPlayerLayer *playerLayer = [AVPlayerLayer playerLayerWithPlayer:self.player];
+  playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill; // Adjust video gravity if needed
+
     playerLayer.frame = self.view.bounds;
     [self.view.layer addSublayer:playerLayer];
     
@@ -31,9 +33,13 @@
 }
 
 - (void)transitionToMainViewController {
-    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UIViewController *mainViewController = [storyboard instantiateInitialViewController];
-    UIApplication.sharedApplication.delegate.window.rootViewController = mainViewController;
-}
+    // Instantiate your main view controller programmatically
+    // Replace `MainViewController` with the actual view controller class name
+    // Transition to the main view controller
+  AppDelegate *appDelegate = (AppDelegate *)[UIApplication sharedApplication].delegate;
+  [appDelegate showReactNativeApp];
 
+  
+}
 @end
+

@@ -3,5 +3,6 @@
 #import <UIKit/UIKit.h>
  
 @interface AppDelegate : EXAppDelegateWrapper
- 
+- (void)showReactNativeApp;
+
 @end
