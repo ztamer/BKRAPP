@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import { Animated, Easing } from 'react-native';
 
 import {
   LoaderModule,
@@ -25,17 +26,51 @@ export const GlobalLoader = () => {
     UserIdentityModule.selectors.getLoaderSelector,
   );
   const showLoader = globalLoader || loanLoader || merchantLoader || userLoader;
+
+  const spinValue = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const spin = Animated.loop(
+      Animated.timing(spinValue, {
+        toValue: 1,
+        duration: 700,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
+
+    if (showLoader) {
+      spin.start();
+    } else {
+      spin.stop();
+      spinValue.setValue(0);
+    }
+
+    return () => spin.stop();
+  }, [showLoader]);
+
+  const spin = spinValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '360deg'],
+  });
+
   return (
     <Modal isVisible={showLoader} backdropOpacity={0.4}>
-      <ImageVariant
-        source={images.loader}
+      <Animated.View
         style={[
           layout.selfCenter,
           { height: moderateScale(100), width: moderateScale(100) },
-        ]}
-        resizeMode={'contain'}
-      />
+          { transform: [{ rotate: spin }] },
+        ]}>
+        <ImageVariant
+          source={images.launcher}
+          // eslint-disable-next-line react-native/no-inline-styles
+          style={{ height: '100%', width: '100%' }}
+          resizeMode={'contain'}
+        />
+      </Animated.View>
     </Modal>
   );
 };
+
 export default GlobalLoader;
