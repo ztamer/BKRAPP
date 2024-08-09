@@ -13,7 +13,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TextStyle, View } from 'react-native';
 import { clamp, isRTL } from '@/helpers/utils';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -29,6 +29,7 @@ const BASE_MARKER_SIZE = 30; // Increased size for better visibility
 export type SliderProps = {
   initialValue: number;
   label?: string;
+  labelStyle?: TextStyle;
   max: number;
   min: number;
   onChange: (value: Amount) => void;
@@ -47,6 +48,7 @@ const Slider = ({
   label = '',
   pointer = false,
   displayInterval = false,
+  labelStyle,
 }: SliderProps) => {
   const { layout, fonts, gutters, common, borders, backgrounds } = useTheme();
 
@@ -221,10 +223,10 @@ const Slider = ({
       </View>
       {displayInterval && (
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
-          <Text style={[fonts.size_16, fonts.textLeft]}>
+          <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
             {[min, label].join(' ')}
           </Text>
-          <Text style={[fonts.size_16, fonts.textLeft]}>
+          <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
             {[max, label].join(' ')}
           </Text>
         </View>
