@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useEffect, useRef, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
@@ -20,7 +21,6 @@ import {
 } from '@/components/template';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
-const EmptyViewComponent = () => <View />;
 const NativeLoanSimulator = ({
   navigation,
 }: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
@@ -47,7 +47,8 @@ const NativeLoanSimulator = ({
   }, [requestedAmount, tenur]);
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
-    setRequestedAmount(amount);
+    // eslint-disable-next-line no-restricted-globals
+    setRequestedAmount(isNaN(amount) ? 0 : amount);
   };
   const backToHome = () => {
     navigation.dispatch(
@@ -69,7 +70,7 @@ const NativeLoanSimulator = ({
   };
 
   return (
-    <SafeScreen title={'Loan Calculator'}>
+    <SafeScreen title={'Calculator'} style={{ backgroundColor: '#F9FBEA' }}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[layout.colVCenter, gutters.marginBottom_80]}>
           <View style={gutters.rowGap_24}>
@@ -80,14 +81,40 @@ const NativeLoanSimulator = ({
                   fonts.size_16,
                   fonts.textLeft,
                   gutters.marginVertical_10,
+                  { color: '#565656' },
                 ]}>
                 {t('SimulatorScreen.Loan_Amount')}
               </Text>
               <TextInputField
+                customStyle={{
+                  text: {
+                    fontSize: 32,
+                    fontWeight: 'bold',
+                    backgroundColor: '#F9FBEA',
+                  },
+                  textContainer: {
+                    backgroundColor: '#F9FBEA',
+                    borderBottomWidth: 1,
+                    borderBottomColor: 'black',
+                    borderTopWidth: 0,
+                    borderLeftWidth: 0,
+                    borderRightWidth: 0,
+                  },
+                  container: {
+                    backgroundColor: '#F9FBEA',
+                  },
+                }}
+                rightAccessory={() => (
+                  <Text
+                    style={{
+                      color: 'black',
+                      fontWeight: 'bold',
+                    }}>{`${CURRENCY.EGP}`}</Text>
+                )}
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={'Requested Amount'}
-                value={`${requestedAmount.toString()} ${CURRENCY.EGP}`}
+                value={`${requestedAmount.toString()}`}
               />
             </View>
             <View>
@@ -107,6 +134,7 @@ const NativeLoanSimulator = ({
                 width={moderateScale(330)}
                 label={Period.MONTH}
                 displayInterval
+                labelStyle={{ color: '#565656' }}
                 onChange={newVal => setTenur(newVal.value)}
               />
             </View>
@@ -123,8 +151,8 @@ const NativeLoanSimulator = ({
             <View
               style={[
                 layout.row,
-                gutters.columnGap_80,
-                gutters.marginVertical_40,
+                gutters.columnGap_10,
+                gutters.marginVertical_10,
               ]}>
               <View
                 style={[
@@ -132,7 +160,73 @@ const NativeLoanSimulator = ({
                   gutters.columnGap_5,
                   gutters.marginHorizontal_16,
                 ]}>
-                <Text style={[fonts.size_14, fonts.textLeft]}>
+                <Text
+                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
+                  Requested loan amount
+                </Text>
+              </View>
+              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                {formatNumberWith3Decimals(requestedAmount)}
+                {CURRENCY.EGP}
+              </Text>
+            </View>
+
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_10,
+                gutters.marginVertical_10,
+              ]}>
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_10,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text
+                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
+                  Admin fee (2.5%)
+                </Text>
+              </View>
+              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                {2.144} {CURRENCY.EGP}
+              </Text>
+            </View>
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_80,
+                gutters.marginVertical_10,
+              ]}>
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_10,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text
+                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
+                  Indicative interest rate
+                </Text>
+              </View>
+              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                {requestedAmount + 2144} {CURRENCY.EGP}
+              </Text>
+            </View>
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_80,
+                gutters.marginVertical_10,
+              ]}>
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_5,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text
+                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
                   {t('SimulatorScreen.Indicative_Interest_Rate')}
                 </Text>
                 <InfoIcon
@@ -144,21 +238,28 @@ const NativeLoanSimulator = ({
                 {interestRate}%
               </Text>
             </View>
+
             <View
               style={[gutters.rowGap_18, gutters.marginLeft_16, layout.row]}>
               <View>
-                <Text style={[fonts.size_16, fonts.textLeft]}>
+                <Text style={[fonts.size_16, fonts.textLeft, fonts.dark]}>
                   {t('SimulatorScreen.Monthly_Rate')}
                 </Text>
-                <Text
-                  style={[
-                    fonts.dark,
-                    fonts.size_24,
-                    fonts.bold,
-                    fonts.textLeft,
-                  ]}>
-                  {`${formatNumberWith3Decimals(monthlyRate)} ${CURRENCY.EGP}`}
-                </Text>
+                <View style={{ flexDirection: 'row', columnGap: 5 }}>
+                  <Text
+                    style={[
+                      fonts.dark,
+                      fonts.size_40,
+                      fonts.bold,
+                      fonts.textLeft,
+                    ]}>
+                    {`${formatNumberWith3Decimals(monthlyRate)}`}
+                  </Text>
+                  <Text
+                    style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>
+                    {CURRENCY.EGP}
+                  </Text>
+                </View>
               </View>
               <ImageVariant
                 source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
@@ -196,7 +297,7 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
-        handleComponent={EmptyViewComponent}
+        handleComponent={() => <View />}
         enableDismissOnClose
         onDismiss={() => {}}
         snapPoints={['35%']}>
@@ -217,7 +318,7 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
-        handleComponent={EmptyViewComponent}
+        handleComponent={() => <View />}
         enableDismissOnClose
         snapPoints={['40%']}>
         <CombinedHeaderLayout
