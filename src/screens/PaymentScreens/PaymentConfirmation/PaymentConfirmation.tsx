@@ -18,9 +18,8 @@ const PaymentConfirmation = ({
   const handleBackToInstallments = () => {
     navigation.navigate(Pages.LOAN_DETAILS, { itemId: loanId });
   };
-  const handleDownloadReceipt = () => {
-    LoggerService.log('handleDownloadReceipt ----->');
-  };
+  const handleDownloadReceipt = () => {};
+
   return (
     <BusinessProcessWrapper showLanguageButton={false} showBackButton={false}>
       <View style={[layout.colVCenter, layout.fullWidth]}>

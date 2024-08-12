@@ -152,15 +152,16 @@ const LoanSimulationScreen = ({
       merchant_branch_id: levelDetails.merchantBranchId,
       form_marital_status: task?.data?.form_marital_status || '',
       form_updated_marital_status: maritalStatus,
-      form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
-      form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
-      form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
       form_email: task?.data?.form_email || '',
       form_employment_type: task?.data?.form_employment_type || 'S',
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount || '',
       plan: task?.data?.plan || false,
       ...(addressData || {}),
+      selectPayload: {
+        processInstanceId: task?.processInstanceId || '',
+        requestAmount: 0,
+      },
     };
   };
 
