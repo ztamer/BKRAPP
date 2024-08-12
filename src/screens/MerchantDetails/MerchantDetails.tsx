@@ -28,7 +28,6 @@ import { toNumber } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Alert,
   FlatList,
   ListRenderItem,
   ScrollView,
@@ -98,18 +97,6 @@ function MerchantDetailsScreen({
     if (selectedAcademicLevel) {
       getSimulatorForm();
       //TODO: fix this
-      if (!merchantBranchs?.id) {
-        Alert.alert('merchantBranchId missing in /merchant-branch response');
-      }
-      if (!orgDetails.id) {
-        Alert.alert('merchant id missing in /merchant response');
-      }
-      if (!selectedAcademicLevel.id) {
-        Alert.alert('academicYear id missing in /merchant-branch response');
-      }
-      if (!selectedAcademicLevel.tuitionFees) {
-        Alert.alert('tuitionFees missing in /merchant-branch response');
-      }
 
       dispatch(
         setSelectedMerchantAction({

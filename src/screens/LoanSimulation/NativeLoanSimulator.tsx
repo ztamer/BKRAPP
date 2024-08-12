@@ -102,6 +102,7 @@ const NativeLoanSimulator = ({
                     backgroundColor: '#F9FBEA',
                   },
                 }}
+                // eslint-disable-next-line react/no-unstable-nested-components
                 rightAccessory={() => (
                   <Text
                     style={{
@@ -166,7 +167,7 @@ const NativeLoanSimulator = ({
                 ]}>
                 <Text
                   numberOfLines={1}
-                  ellipsizeMode="tail"
+                  ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {formatNumberWith3Decimals(requestedAmount)}
                 </Text>
@@ -202,7 +203,7 @@ const NativeLoanSimulator = ({
                 ]}>
                 <Text
                   numberOfLines={1}
-                  ellipsizeMode="tail"
+                  ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   2,144
                 </Text>
@@ -238,7 +239,7 @@ const NativeLoanSimulator = ({
                 ]}>
                 <Text
                   numberOfLines={1}
-                  ellipsizeMode="tail"
+                  ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {formatNumberWith3Decimals(requestedAmount + 2144)}
                 </Text>
@@ -331,6 +332,7 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
+        // eslint-disable-next-line react/no-unstable-nested-components
         handleComponent={() => <View />}
         enableDismissOnClose
         onDismiss={() => {}}
@@ -352,6 +354,7 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
+        // eslint-disable-next-line react/no-unstable-nested-components
         handleComponent={() => <View />}
         enableDismissOnClose
         snapPoints={['40%']}>
