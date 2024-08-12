@@ -45,9 +45,6 @@ const MerchantList = ({
   const [refreshing, setRefreshing] = useState(false);
   const merchantCategory: IMerchantType | undefined =
     route.params?.merchantCategory;
-  const [universities, setUniversities] = useState<
-    MerchantBranchDto[] | null
-  >();
   const [title, setTitle] = useState<string>('');
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
@@ -100,12 +97,9 @@ const MerchantList = ({
   };
 
   useEffect(() => {
-    if (!universitiesList) {
-      handleQuery();
-    } else {
-      setUniversities(universitiesList);
-    }
-  }, [universitiesList]);
+    handleQuery();
+  }, []);
+
   useEffect(() => {
     if (!curriculumList) {
       dispatch(getMerchantCurriculumAction());
@@ -125,7 +119,7 @@ const MerchantList = ({
   const updateGroupedUniversities = () => {
     const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
       {};
-    universities?.forEach(university => {
+    universitiesList?.forEach(university => {
       let firstLetter = '';
       if (i18next.language === Languages.AR && university.descriptionAr) {
         firstLetter = university.descriptionAr?.charAt(0);
@@ -145,12 +139,12 @@ const MerchantList = ({
     setGroupedUniversities(updatedGroupedUniversities);
   };
   useEffect(() => {
-    if (universities && universities.length) {
+    if (universitiesList && universitiesList.length) {
       if (i18next.language === Languages.AR) {
         setStartingLetters(
           [
             ...new Set(
-              universities?.map(university =>
+              universitiesList?.map(university =>
                 university.descriptionAr?.charAt(0).toUpperCase(),
               ),
             ),
@@ -160,7 +154,7 @@ const MerchantList = ({
         setStartingLetters(
           [
             ...new Set(
-              universities?.map(university =>
+              universitiesList?.map(university =>
                 university.descriptionEn?.charAt(0).toUpperCase(),
               ),
             ),
@@ -169,14 +163,14 @@ const MerchantList = ({
       }
       updateGroupedUniversities();
     }
-  }, [universities]);
+  }, [universitiesList]);
   useEffect(() => {
     if (startingLetters && startingLetters?.length > 0) {
       setSelectedLetter(startingLetters[0]);
     }
   }, [startingLetters]);
   const handleEndReached = () => {
-    if (universitiesList && universities && !isLastPage) {
+    if (universitiesList && universitiesList && !isLastPage) {
       dispatch(getMerchantCurrentPageAction(currentMerchantPage + 1));
       handleQuery();
     }
@@ -300,7 +294,7 @@ const MerchantList = ({
             variant={TextVariant.S}
             color={'gray200'}
             textAlign={'left'}>
-            Number of {title} ({universities?.length ?? 0})
+            Number of {title} ({universitiesList?.length ?? 0})
           </BaseText>
         </View>
         <ScrollView

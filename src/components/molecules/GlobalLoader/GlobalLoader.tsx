@@ -64,7 +64,6 @@ export const GlobalLoader = () => {
         ]}>
         <ImageVariant
           source={images.launcher}
-          // eslint-disable-next-line react-native/no-inline-styles
           style={{ height: '100%', width: '100%' }}
           resizeMode={'contain'}
         />

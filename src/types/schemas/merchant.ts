@@ -155,3 +155,14 @@ export interface Response {
   first: boolean;
   empty: boolean;
 }
+
+export interface NewCurriculumDTO {
+  nameEn: string;
+  nameAr: string;
+  academicYears: AcademicYearDto[];
+}
+export interface MerchantBranchsDTO {
+  descriptionEn: string;
+  descriptionAr: string;
+  curriculums: NewCurriculumDTO[];
+}

@@ -12,14 +12,13 @@ import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { MerchantModule } from '@/store/localStore';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
+import { getMerchantBranchs } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
-import {
-  MerchantBranchAcademicYearDto,
-  MerchantBranchDto,
-} from '@/types/schemas/merchant';
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 import {
   AuthModule,
   BusinessProcessModule,
@@ -29,6 +28,7 @@ import { toNumber } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Alert,
   FlatList,
   ListRenderItem,
   ScrollView,
@@ -46,77 +46,46 @@ function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const { t } = useTranslation(['loan']);
+  const dispatch = useDispatch();
+  const { fonts, gutters, layout, common, borders, backgrounds, colors } =
+    useTheme();
 
-  const [initialValue, setInitialValue] = useState<{
-    key: number;
-    value: string;
-  } | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
+
+  const isUserAuthenticated = useSelector(
+    AuthModule.selectors.getIsLoggedInSelector,
+  );
+  const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const merchantBranchs = useSelector(getMerchantBranchs);
+
+  const orgDetails: MerchantBranchDto = route.params?.orgDetails;
+  const curriculums = merchantBranchs?.curriculums?.map(curriculum => ({
+    key: curriculum.nameEn,
+    value: curriculum.nameEn,
+  }));
+  const academicYears = merchantBranchs?.curriculums
+    ?.find(curriculum => curriculum.nameEn === selectedCurriculum)
+    ?.academicYears?.map(academicYear => ({
+      key: academicYear.nameEn,
+      value: academicYear.id,
+    }));
+  const selectedAcademicLevel = merchantBranchs?.curriculums
+    ?.find(curriculum => curriculum.nameEn === selectedCurriculum)
+    ?.academicYears?.find(
+      academicYear => academicYear.id === selectedAcademicYear,
+    );
+
+  useEffect(() => {
+    dispatch(MerchantModule.actions.getMerchantBranchs({ id: orgDetails.id }));
+  }, []);
 
   const handleToggle = () => {
     setIsExpanded(!isExpanded);
   };
 
-  const { fonts, gutters, layout, common, borders, backgrounds, colors } =
-    useTheme();
-
-  const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-
-  const { t } = useTranslation(['loan']);
-
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
-  const [selectedAcademicLevel, setSelectedAcademicLevel] =
-    useState<MerchantBranchAcademicYearDto>();
-
-  const [academicYearList, setAcademicYearList] = useState<
-    MerchantBranchAcademicYearDto[] | null
-  >(null);
-
-  const [organizationList, setOrganizationList] = useState<
-    { key: number; value: string }[] | null
-  >();
-  const currentLoanRequest = useSelector(getLoanRequestSelector);
-
-  const handleSelectLevel = (levelId: number) => {
-    const selectedLevel = academicYearList?.find(
-      (item: MerchantBranchAcademicYearDto) => item.id === levelId,
-    );
-    if (selectedLevel) {
-      setSelectedAcademicLevel({
-        ...selectedLevel,
-        merchantBranchId: orgDetails.id,
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (orgDetails) {
-      setAcademicYearList(orgDetails?.merchantBranchAcademicYears);
-    }
-  }, [orgDetails]);
-  useEffect(() => {
-    if (academicYearList) {
-      setOrganizationList(
-        academicYearList.map(item => ({
-          key: item.id,
-          value:
-            i18next.language === Languages.AR
-              ? item.academicYear.nameAr
-              : item.academicYear.nameEn,
-        })),
-      );
-    }
-  }, [academicYearList]);
-
-  useEffect(() => {
-    if (organizationList) {
-      setInitialValue(organizationList[0]);
-    }
-  }, [organizationList]);
-
-  const dispatch = useDispatch();
   const getSimulatorForm = () => {
     dispatch(
       BusinessProcessModule.actions.getProcessFormAction({
@@ -124,10 +93,32 @@ function MerchantDetailsScreen({
       }),
     );
   };
+
   const handleLoanSimulatorRequest = () => {
     if (selectedAcademicLevel) {
-      void getSimulatorForm();
-      dispatch(setSelectedMerchantAction(selectedAcademicLevel));
+      getSimulatorForm();
+      //TODO: fix this
+      if (!merchantBranchs?.id) {
+        Alert.alert('merchantBranchId missing in /merchant-branch response');
+      }
+      if (!orgDetails.id) {
+        Alert.alert('merchant id missing in /merchant response');
+      }
+      if (!selectedAcademicLevel.id) {
+        Alert.alert('academicYear id missing in /merchant-branch response');
+      }
+      if (!selectedAcademicLevel.tuitionFees) {
+        Alert.alert('tuitionFees missing in /merchant-branch response');
+      }
+
+      dispatch(
+        setSelectedMerchantAction({
+          merchantBranchId: merchantBranchs?.id,
+          id: orgDetails.id,
+          academicYear: selectedAcademicLevel,
+          tuitionFees: selectedAcademicLevel.tuitionFees,
+        }),
+      );
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {
       console.error('Invalid selectedAcademicLevel:');
@@ -147,12 +138,14 @@ function MerchantDetailsScreen({
       ]}
     />
   );
+
   const aboutMerchantImages: string[] = [
     require('@/theme/assets/images/illustration/board_1.png'),
     require('@/theme/assets/images/illustration/board_1.png'),
     require('@/theme/assets/images/illustration/board_1.png'),
     require('@/theme/assets/images/illustration/board_1.png'),
   ];
+
   return (
     <SafeScreen
       title={
@@ -296,34 +289,70 @@ function MerchantDetailsScreen({
               )}
             </View>
           </View>
-          <View style={[gutters.rowGap_14]}>
+          <View
+            style={[
+              gutters.rowGap_14,
+              layout.fullWidth,
+              gutters.paddingHorizontal_10,
+            ]}>
             <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
               Tuition fees
             </BaseText>
-            {organizationList && (
-              <>
-                <BaseText variant={TextVariant.M}>
-                  {t('OrganizationDetails.Academic_Levels')}
-                </BaseText>
-                <DropDownSelectBox
-                  setSelected={(val: any) => handleSelectLevel(toNumber(val))}
-                  data={organizationList}
-                  save={'key'}
-                  inputStyles={{
-                    color: colors.gray800,
-                  }}
-                  placeholder={'form_fields.category'}
-                  defaultOption={organizationList[0]}
-                  search={false}
-                  dropdownSelectedItemStyles={[
-                    backgrounds.primary,
-                    { color: colors.gray800 },
-                  ]}
-                  dropdownTextStyles={{ color: colors.gray800 }}
-                  maxWidth={moderateScale(335)}
-                />
-              </>
-            )}
+
+            <View style={[layout.row, layout.fullWidth, layout.justifyBetween]}>
+              {curriculums && (
+                <View style={[layout.col]}>
+                  <BaseText variant={TextVariant.M}>
+                    {t('OrganizationDetails.Academic_Levels')}
+                  </BaseText>
+                  <DropDownSelectBox
+                    setSelected={val => {
+                      setSelectedCurriculum(val as string);
+                    }}
+                    data={curriculums}
+                    save={'key'}
+                    inputStyles={{
+                      color: colors.gray800,
+                    }}
+                    placeholder={t('OrganizationDetails.Academic_Levels')}
+                    defaultOption={curriculums[0]}
+                    search={false}
+                    dropdownSelectedItemStyles={[
+                      backgrounds.primary,
+                      { color: colors.gray800 },
+                    ]}
+                    dropdownTextStyles={{ color: colors.gray800 }}
+                    maxWidth={moderateScale(180)}
+                  />
+                </View>
+              )}
+              {academicYears && (
+                <View style={[layout.col]}>
+                  <BaseText variant={TextVariant.M}>
+                    {t('OrganizationDetails.School_year')}
+                  </BaseText>
+                  <DropDownSelectBox
+                    setSelected={val => {
+                      setSelectedAcademicYear(toNumber(val));
+                    }}
+                    data={academicYears}
+                    save={'key'}
+                    inputStyles={{
+                      color: colors.gray800,
+                    }}
+                    placeholder={t('OrganizationDetails.School_year')}
+                    defaultOption={academicYears[0]}
+                    search={false}
+                    dropdownSelectedItemStyles={[
+                      backgrounds.primary,
+                      { color: colors.gray800 },
+                    ]}
+                    dropdownTextStyles={{ color: colors.gray800 }}
+                    maxWidth={moderateScale(150)}
+                  />
+                </View>
+              )}
+            </View>
           </View>
           <View
             style={[
@@ -352,7 +381,7 @@ function MerchantDetailsScreen({
             {!currentLoanRequest || !isUserAuthenticated ? (
               <BaseButton
                 label={t('Apply_btn')}
-                disabled={!initialValue}
+                disabled={!selectedAcademicYear}
                 onPress={handleLoanSimulatorRequest}
                 style={[
                   gutters.marginBottom_40,

@@ -1,5 +1,9 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
-import { EducationalSystem, IMerchantType } from '@/types/schemas/merchant';
+import {
+  EducationalSystem,
+  IMerchantType,
+  MerchantBranchsDTO,
+} from '@/types/schemas/merchant';
 import { getTimezone } from '@/helpers/utils';
 
 /**
@@ -22,18 +26,21 @@ export class MerchantServices {
    * @returns {Promise}
    */
 
-  fetchMerchantList(value: any) {
+  fetchMerchantList() {
+    // prop value: any
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
             .GET_UNIVERSITIES,
-          {
-            ...value,
-          },
+          {},
           {
             headers: {
               Timezone: getTimezone(),
+            },
+            queryParams: {
+              merchantCat: '1', //TODO: get from UI
+              pageable: '20', //TODO: get from UI
             },
           },
         )
@@ -101,5 +108,23 @@ export class MerchantServices {
           reject(error);
         });
     });
+  }
+
+  /**
+   * Get all merchant Curriculum -> school year -> min max tuition fees
+   * @param id merchant id
+   * @returns {Promise}
+   */
+
+  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchsDTO> {
+    const endpoint =
+      this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.BRANCH;
+    return this.apiService.invoke(
+      {
+        ...endpoint,
+        url: endpoint.url.replace('{id}', id),
+      },
+      {},
+    );
   }
 }

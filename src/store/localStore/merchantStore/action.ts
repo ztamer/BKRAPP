@@ -2,6 +2,7 @@ import {
   IMerchantType,
   MerchantBranchAcademicYearDto,
   MerchantBranchDto,
+  MerchantBranchsDTO,
 } from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
@@ -17,6 +18,9 @@ import {
   GET_MERCHANT_CURRICULUM,
   GET_MERCHANT_CURRICULUM_SUCCESS,
   GET_MERCHANT_CURRICULUM_ERROR,
+  GET_MERCHANT_BRANCHS,
+  GET_MERCHANT_BRANCHS_ERROR,
+  GET_MERCHANT_BRANCHS_SUCCESS,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
@@ -75,5 +79,20 @@ export const successGetUniversitiesAction = (
 
 export const errorGetUniversitiesAction = (error: any) => ({
   type: GET_UNIVERSITIES_ERROR,
+  payload: error,
+});
+
+export const getMerchantBranchs = (payload: { id: number }) => ({
+  type: GET_MERCHANT_BRANCHS,
+  payload,
+});
+export const getMerchantBranchsSuccessAction = (
+  branchs: MerchantBranchsDTO,
+) => ({
+  type: GET_MERCHANT_BRANCHS_SUCCESS,
+  payload: branchs,
+});
+export const getMerchantBranchsFailAction = (error: Error) => ({
+  type: GET_MERCHANT_BRANCHS_ERROR,
   payload: error,
 });

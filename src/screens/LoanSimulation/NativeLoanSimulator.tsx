@@ -1,4 +1,3 @@
-/* eslint-disable */
 import React, { useEffect, useRef, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
@@ -47,8 +46,7 @@ const NativeLoanSimulator = ({
   }, [requestedAmount, tenur]);
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
-    // eslint-disable-next-line no-restricted-globals
-    setRequestedAmount(isNaN(amount) ? 0 : amount);
+    setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
   };
   const backToHome = () => {
     navigation.dispatch(
