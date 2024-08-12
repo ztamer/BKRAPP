@@ -95,7 +95,7 @@ const LoanSimulationScreen = ({
       LookupModule.actions.getGovernorateAction({
         category: 'governorate_list',
         name: 'governorates',
-        depth: 0,
+        depth: 1,
       }),
     );
   }, []);

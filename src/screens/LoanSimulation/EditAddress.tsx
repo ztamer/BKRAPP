@@ -35,12 +35,28 @@ const EditAddress = ({
     return {
       key: gov?.key,
       value: gov?.value,
+      areas: gov?.children?.content?.map((area: any) => {
+        return {
+          key: area?.key,
+          value: area?.value,
+        };
+      }),
     };
   });
 
   const defaultGovValue = citiesList?.find(
     (gov: any) => gov?.value === defaultGov,
   );
+
+  const selectedArea = citiesList?.find((city: any) => {
+    if (governorate) {
+      return city?.value === governorate;
+    }
+    if (defaultGov) {
+      return city?.value === defaultGov;
+    }
+    return false;
+  })?.areas;
 
   const handleSelectLevel = () => {
     const dataToSend = {
@@ -81,14 +97,13 @@ const EditAddress = ({
         <DropDownSelectBox
           // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
           setSelected={(val: any) => setPoliceStation(val)}
-          data={citiesList}
+          data={selectedArea ?? []}
           save={'key'}
           boxStyles={{
             width: '100%',
           }}
           inputStyles={[styles.textStyle]}
           placeholder={'Select...'}
-          defaultOption={citiesList[0]}
           search={false}
           maxWidth={moderateScale(168)}
           dropdownSelectedItemStyles={[

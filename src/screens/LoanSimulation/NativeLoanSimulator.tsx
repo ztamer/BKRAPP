@@ -148,12 +148,18 @@ const NativeLoanSimulator = ({
               styles.container,
               layout.fullWidth,
             ]}>
-            <View
-              style={[
-                layout.row,
-                gutters.columnGap_10,
-                gutters.marginVertical_10,
-              ]}>
+            <View style={[layout.row, gutters.marginVertical_10]}>
+              <View
+                style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
+                <Text
+                  style={[
+                    fonts.size_14,
+                    fonts.textLeft,
+                    { color: '#565656', flex: 1 },
+                  ]}>
+                  Requested loan amount
+                </Text>
+              </View>
               <View
                 style={[
                   layout.row,
@@ -161,57 +167,87 @@ const NativeLoanSimulator = ({
                   gutters.marginHorizontal_16,
                 ]}>
                 <Text
-                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
-                  Requested loan amount
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {formatNumberWith3Decimals(requestedAmount)}
+                </Text>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {CURRENCY.EGP}
                 </Text>
               </View>
-              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                {formatNumberWith3Decimals(requestedAmount)}
-                {CURRENCY.EGP}
-              </Text>
             </View>
 
             <View
               style={[
                 layout.row,
-                gutters.columnGap_10,
+                gutters.columnGap_80,
                 gutters.marginVertical_10,
+                { flex: 1 },
               ]}>
               <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_10,
-                  gutters.marginHorizontal_16,
-                ]}>
+                style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
                 <Text
-                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
+                  style={[
+                    fonts.size_14,
+                    fonts.textLeft,
+                    { color: '#565656', flex: 1 },
+                  ]}>
                   Admin fee (2.5%)
                 </Text>
               </View>
-              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                {2.144} {CURRENCY.EGP}
-              </Text>
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_5,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  2,144
+                </Text>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {CURRENCY.EGP}
+                </Text>
+              </View>
             </View>
-            <View
-              style={[
-                layout.row,
-                gutters.columnGap_80,
-                gutters.marginVertical_10,
-              ]}>
+
+            <View style={[layout.row, gutters.marginVertical_10]}>
               <View
                 style={[
                   layout.row,
                   gutters.columnGap_10,
                   gutters.marginHorizontal_16,
+                  { flex: 1 },
                 ]}>
                 <Text
                   style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
-                  Indicative interest rate
+                  Total loan amount
+                </Text>
+                <InfoIcon
+                  fill={colors.primaryLimeDark}
+                  onPress={() => TotalAmountModalRef?.current?.present()}
+                />
+              </View>
+
+              <View
+                style={[
+                  layout.row,
+                  gutters.columnGap_5,
+                  gutters.marginHorizontal_16,
+                ]}>
+                <Text
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {formatNumberWith3Decimals(requestedAmount + 2144)}
+                </Text>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {CURRENCY.EGP}
                 </Text>
               </View>
-              <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                {requestedAmount + 2144} {CURRENCY.EGP}
-              </Text>
             </View>
             <View
               style={[
@@ -325,13 +361,26 @@ const NativeLoanSimulator = ({
           actionText={t('SimulatorScreen.Total_Amount')}
           isLoading={false}
           handleClose={closeTotalAmountBottomSheet}>
-          <View style={gutters.margin_16}>
-            <BaseText style={[fonts.size_16]} textAlign={'left'}>
+          <View>
+            <Text
+              numberOfLines={2}
+              style={[
+                fonts.size_15,
+                gutters.marginVertical_10,
+                { color: '#565656' },
+              ]}
+              textAlign={'justify'}>
               This is the amount adjusted to cover both your desired disbursed
-              amount and the 2.5% admin fee. For example, if you need EGP 10,000
-              disbursed to you, your total loan amount is adjusted to
-              approximately EGP 10,256.41. After the 2.5% fee (EGP 256.41) is
-              deducted, you will receive a disbursed amount of EGP 10,000.
+              amount and the{' '}
+              <Text style={[fonts.size_15, fonts.bold]}>2.5%</Text>
+              <Text style={[fonts.size_15]}> admin fee.</Text>
+            </Text>
+
+            <BaseText style={[fonts.size_15]} textAlign={'justify'}>
+              For example, if you need EGP 10,000 disbursed to you, your total
+              loan amount is adjusted to approximately EGP 10,256.41. After the
+              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
+              amount of EGP 10,000.
             </BaseText>
           </View>
         </CombinedHeaderLayout>
