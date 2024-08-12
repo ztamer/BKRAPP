@@ -92,6 +92,7 @@ module.exports = {
     'react/jsx-curly-brace-presence': ['error', { props: 'always' }],
     'react/no-array-index-key': 'off',
     'react-native/no-inline-styles': 'off',
+    'react/no-unstable-nested-components': 'off',
     'no-tabs': 'off',
     'no-void': 'off',
     'no-console': 'off',
