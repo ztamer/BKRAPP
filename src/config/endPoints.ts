@@ -119,7 +119,7 @@ export const APIS: any = {
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
         method: 'POST',
-        useMock: true,
+        useMock: false,
         mock: Mock.ValifyMock.userData,
       },
     },
