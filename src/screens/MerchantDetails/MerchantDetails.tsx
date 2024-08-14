@@ -18,7 +18,10 @@ import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/acti
 import { getMerchantBranchs } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
-import { MerchantBranchDto } from '@/types/schemas/merchant';
+import {
+  MerchantBranchAcademicYearDto,
+  MerchantBranchDto,
+} from '@/types/schemas/merchant';
 import {
   AuthModule,
   BusinessProcessModule,
@@ -51,7 +54,7 @@ function MerchantDetailsScreen({
     useTheme();
 
   const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
+  const [selectedCurriculum, setSelectedCurriculum] = useState<number>();
   const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
 
   const isUserAuthenticated = useSelector(
@@ -61,20 +64,25 @@ function MerchantDetailsScreen({
   const merchantBranchs = useSelector(getMerchantBranchs);
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-  const curriculums = merchantBranchs?.curriculums?.map(curriculum => ({
-    key: curriculum.nameEn,
+  const curriculums = merchantBranchs?.map(curriculum => ({
+    key: curriculum.id,
     value: curriculum.nameEn,
   }));
-  const academicYears = merchantBranchs?.curriculums
-    ?.find(curriculum => curriculum.nameEn === selectedCurriculum)
-    ?.academicYears?.map(academicYear => ({
-      key: academicYear.nameEn,
-      value: academicYear.id,
+  const academicYears = merchantBranchs
+    ?.find(
+      curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
+    )
+    ?.merchantConfig?.map(academicYear => ({
+      key: academicYear.id,
+      value: academicYear.academicYear.nameEn,
     }));
-  const selectedAcademicLevel = merchantBranchs?.curriculums
-    ?.find(curriculum => curriculum.nameEn === selectedCurriculum)
-    ?.academicYears?.find(
-      academicYear => academicYear.id === selectedAcademicYear,
+  const selectedAcademicLevel = merchantBranchs
+    ?.find(
+      curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
+    )
+    ?.merchantConfig?.find(
+      academicYear =>
+        selectedAcademicYear && academicYear.id === selectedAcademicYear,
     );
 
   useEffect(() => {
@@ -96,16 +104,21 @@ function MerchantDetailsScreen({
   const handleLoanSimulatorRequest = () => {
     if (selectedAcademicLevel) {
       getSimulatorForm();
-      //TODO: fix this
+      const selectedMerchantAction: MerchantBranchAcademicYearDto = {
+        id: orgDetails.id,
+        merchantBranchId: merchantBranchs?.find(
+          curriculum =>
+            selectedCurriculum && curriculum.id === selectedCurriculum,
+        )?.id,
+        academicYear: selectedAcademicLevel.academicYear,
+        tuitionFees: {
+          id: selectedAcademicLevel.id,
+          minAmount: selectedAcademicLevel.minTuition,
+          maxAmount: selectedAcademicLevel.maxTuition,
+        },
+      };
 
-      dispatch(
-        setSelectedMerchantAction({
-          merchantBranchId: merchantBranchs?.id,
-          id: orgDetails.id,
-          academicYear: selectedAcademicLevel,
-          tuitionFees: selectedAcademicLevel.tuitionFees,
-        }),
-      );
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {
       console.error('Invalid selectedAcademicLevel:');
@@ -294,7 +307,7 @@ function MerchantDetailsScreen({
                   </BaseText>
                   <DropDownSelectBox
                     setSelected={val => {
-                      setSelectedCurriculum(val as string);
+                      setSelectedCurriculum(toNumber(val));
                     }}
                     data={curriculums}
                     save={'key'}
@@ -356,11 +369,11 @@ function MerchantDetailsScreen({
                   weight={TextWeight.SemiBold}
                   style={[gutters.marginVertical_16]}>
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.tuitionFees?.minAmount || 0} EGP
+                    {selectedAcademicLevel.minTuition || 0} EGP
                   </BaseText>
                   ~
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.tuitionFees?.maxAmount || 0} EGP
+                    {selectedAcademicLevel.maxTuition || 0} EGP
                   </BaseText>
                 </BaseText>
               </>

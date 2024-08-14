@@ -148,7 +148,7 @@ const LoanSimulationScreen = ({
     return {
       os_version: Platform.Version,
       os_type: Platform.OS,
-      academic_year_id: levelDetails.academicYear?.id,
+      academic_year_id: levelDetails.tuitionFees.id,
       merchant_branch_id: levelDetails.merchantBranchId,
       form_marital_status: task?.data?.form_marital_status || '',
       form_updated_marital_status: maritalStatus,

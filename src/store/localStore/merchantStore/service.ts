@@ -5,6 +5,7 @@ import {
   MerchantBranchsDTO,
 } from '@/types/schemas/merchant';
 import { getTimezone } from '@/helpers/utils';
+import { SearchCriteria } from '@/types/schemas/filter';
 
 /**
  * Effects core service business
@@ -26,8 +27,11 @@ export class MerchantServices {
    * @returns {Promise}
    */
 
-  fetchMerchantList() {
-    // prop value: any
+  fetchMerchantList(value: {
+    filters: SearchCriteria[];
+    page: number;
+    size: number;
+  }) {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
@@ -39,8 +43,11 @@ export class MerchantServices {
               Timezone: getTimezone(),
             },
             queryParams: {
-              merchantCat: '1', //TODO: get from UI
-              pageable: '20', //TODO: get from UI
+              merchantCat: value.filters.find(
+                filter => filter.key === 'branchType',
+              )?.value,
+              page: value.page,
+              size: value.size,
             },
           },
         )

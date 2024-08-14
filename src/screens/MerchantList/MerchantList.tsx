@@ -36,27 +36,26 @@ import {
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import SafeScreen from '@/components/template/SafeScreen/SafeScreen';
+import { SEARCH_OPERATOR_ENUM } from '@/types/schemas/filter';
 
 const MerchantList = ({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
-  const { t } = useTranslation(['common']);
-  const [refreshing, setRefreshing] = useState(false);
-  const merchantCategory: IMerchantType | undefined =
-    route.params?.merchantCategory;
-  const [title, setTitle] = useState<string>('');
-  const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
-  const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
-  const currentMerchantPage = useSelector(selectMerchantPage);
-  const curriculumList = useSelector(selectMerchantCurriculumList);
-  const isLastPage = useSelector(selectMerchantIsLastPage);
-  const { layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
+  const { t } = useTranslation(['common']);
+  const { layout, gutters, borders, backgrounds } = useTheme();
+
+  const merchantsFetched = useRef(false);
   const verticalRef = useRef<ScrollView>(null);
   const flatListRefs = useRef<{
     [key: string]: FlatList<MerchantBranchDto> | null;
   }>({});
+
+  const [refreshing, setRefreshing] = useState(false);
+  const merchantCategory: IMerchantType | undefined =
+    route.params?.merchantCategory;
+  const [title, setTitle] = useState<string>('');
   const [groupedUniversities, setGroupedUniversities] = useState<{
     [key: string]: MerchantBranchDto[] | null;
   }>({});
@@ -67,6 +66,13 @@ const MerchantList = ({
   const [educationalSystem, setEducationalSystem] = useState<
     EducationalSystem[] | null
   >(null);
+
+  const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
+  const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
+  const currentMerchantPage = useSelector(selectMerchantPage);
+  const curriculumList = useSelector(selectMerchantCurriculumList);
+  const isLastPage = useSelector(selectMerchantIsLastPage);
+
   useEffect(() => {
     if (merchantCategory) {
       setTitle(
@@ -80,24 +86,32 @@ const MerchantList = ({
       }
     }
   }, [merchantCategory, previousSelectedMerchantType]);
+
   const handleQuery = () => {
     dispatch(
       getUniversitiesAction({
         filters: [
           {
             key: 'branchType',
-            operator: 'EQUAL',
+            operator: SEARCH_OPERATOR_ENUM.EQUAL,
             value: merchantCategory?.key,
           },
         ],
         page: currentMerchantPage,
-        size: 10,
+        size: 20,
       }),
     );
   };
 
   useEffect(() => {
-    handleQuery();
+    if (!merchantsFetched.current) {
+      dispatch(getMerchantCurrentPageAction(1));
+      handleQuery();
+      merchantsFetched.current = true;
+    }
+    return () => {
+      merchantsFetched.current = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -116,6 +130,7 @@ const MerchantList = ({
       ]);
     }
   }, [curriculumList]);
+
   const updateGroupedUniversities = () => {
     const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
       {};
@@ -138,6 +153,7 @@ const MerchantList = ({
     });
     setGroupedUniversities(updatedGroupedUniversities);
   };
+
   useEffect(() => {
     if (universitiesList && universitiesList.length) {
       if (i18next.language === Languages.AR) {
@@ -164,22 +180,26 @@ const MerchantList = ({
       updateGroupedUniversities();
     }
   }, [universitiesList]);
+
   useEffect(() => {
     if (startingLetters && startingLetters?.length > 0) {
       setSelectedLetter(startingLetters[0]);
     }
   }, [startingLetters]);
+
   const handleEndReached = () => {
     if (universitiesList && universitiesList && !isLastPage) {
       dispatch(getMerchantCurrentPageAction(currentMerchantPage + 1));
       handleQuery();
     }
   };
+
   const handleApplyLoanBtn = (item: MerchantBranchDto) => {
     navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
       orgDetails: item,
     });
   };
+
   const renderItem: ListRenderItem<MerchantBranchDto> = ({ item }) => (
     <View style={[layout.halfWidth]}>
       <DescribedIllustration
@@ -195,15 +215,18 @@ const MerchantList = ({
       />
     </View>
   );
+
   const handleRefresh = () => {
     setRefreshing(true);
     handleQuery();
     setRefreshing(false);
   };
+
   const scrollToLetter = (letter: string, index: number) => {
     setScrollIndex(index);
     setSelectedLetter(letter);
   };
+
   useEffect(() => {
     if (
       startingLetters &&
@@ -348,4 +371,5 @@ const MerchantList = ({
     </SafeScreen>
   );
 };
+
 export default MerchantList;

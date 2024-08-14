@@ -67,12 +67,6 @@ export interface MerchantBranchAcademicYearDto {
   tuitionFees: TuitionFeesDto;
 }
 
-export interface MerchantBranchCurriculumDto {
-  id: number;
-  curriculum: CurriculumDto;
-  merchantBranch: MerchantBranchDto;
-}
-
 export interface MerchantBranchDto {
   id: number;
   name: string;
@@ -96,16 +90,6 @@ export interface MerchantBranchDto {
   username: string;
 }
 
-export interface CurriculumDto {
-  id: number;
-  nameEn: string;
-  nameAr: string;
-  descriptionEn: string;
-  descriptionAr: string;
-  academicLevel: AcademicLevelDto;
-  merchantBranchCurriculums: MerchantBranchCurriculumDto[];
-}
-
 export interface BankDetailsDto {
   id: number;
   bankName: string;
@@ -121,21 +105,8 @@ export interface BankDetailsDto {
 }
 
 export interface AcademicYearDto {
-  id: number;
   nameEn: string;
   nameAr: string;
-  descriptionEn: string;
-  descriptionAr: string;
-}
-
-export interface AcademicLevelDto {
-  id: number | null;
-  nameEn: string;
-  nameAr: string;
-  descriptionEn: string;
-  descriptionAr: string;
-  curriculums: CurriculumDto[];
-  academicYears: AcademicYearDto[];
 }
 
 export interface Response {
@@ -156,13 +127,18 @@ export interface Response {
   empty: boolean;
 }
 
-export interface NewCurriculumDTO {
+type MerchantConfig = {
+  id: number;
+  academicYear: AcademicYearDto;
+  minTuition: number;
+  maxTuition: number;
+};
+
+export type CurriculumDTO = {
+  id: number;
   nameEn: string;
   nameAr: string;
-  academicYears: AcademicYearDto[];
-}
-export interface MerchantBranchsDTO {
-  descriptionEn: string;
-  descriptionAr: string;
-  curriculums: NewCurriculumDTO[];
-}
+  merchantConfig: Array<MerchantConfig>;
+};
+
+export type MerchantBranchsDTO = CurriculumDTO[];
