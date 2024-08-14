@@ -291,6 +291,9 @@ button.recalculate-button {
     width: 75%;
     padding: 0;
     height: 48px;
+    outline: none;
+    box-shadow: none;
+    margin: 10px 0;
 }
 .payment-section .col-xs-12 {
     padding: 0;
