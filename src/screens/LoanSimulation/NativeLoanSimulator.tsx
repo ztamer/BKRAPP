@@ -102,7 +102,6 @@ const NativeLoanSimulator = ({
                     backgroundColor: '#F9FBEA',
                   },
                 }}
-                // eslint-disable-next-line react/no-unstable-nested-components
                 rightAccessory={() => (
                   <Text
                     style={{
@@ -332,7 +331,6 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
-        // eslint-disable-next-line react/no-unstable-nested-components
         handleComponent={() => <View />}
         enableDismissOnClose
         onDismiss={() => {}}
@@ -354,7 +352,6 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
-        // eslint-disable-next-line react/no-unstable-nested-components
         handleComponent={() => <View />}
         enableDismissOnClose
         snapPoints={['40%']}>
@@ -369,8 +366,7 @@ const NativeLoanSimulator = ({
                 fonts.size_15,
                 gutters.marginVertical_10,
                 { color: '#565656' },
-              ]}
-              textAlign={'justify'}>
+              ]}>
               This is the amount adjusted to cover both your desired disbursed
               amount and the{' '}
               <Text style={[fonts.size_15, fonts.bold]}>2.5%</Text>

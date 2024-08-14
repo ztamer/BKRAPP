@@ -28,6 +28,7 @@ import {
   GET_MERCHANT_CURRICULUM,
   GET_UNIVERSITIES,
 } from '@/store/localStore/merchantStore/constant';
+import { SearchCriteria } from '@/types/schemas/filter';
 
 function* fetchMerchants(data: AnyAction): Generator<any, any, any> {
   try {
@@ -36,7 +37,11 @@ function* fetchMerchants(data: AnyAction): Generator<any, any, any> {
       globalApplicationContext as IApplicationContext,
     );
     const merchantList: Response = yield merchantServices.fetchMerchantList(
-      data.payload,
+      data.payload as {
+        filters: SearchCriteria[];
+        page: number;
+        size: number;
+      },
     );
     yield put(successGetUniversitiesAction(merchantList.content));
     yield put(setLastPageAction(merchantList.last));
