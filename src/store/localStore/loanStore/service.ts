@@ -16,6 +16,28 @@ export class LoanServices {
     this.apiService = new ApiService(this.applicationContext);
   }
 
+  fetchCalculatorConfig({ name }: { name: string }) {
+    const endpoint =
+      this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.GET_LOAN_CONFIG;
+
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          {
+            ...endpoint,
+            url: endpoint.url.replace('{name}', name),
+          },
+          {},
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+
   /**
    * Get all issued Effects
    * @returns {Promise}

@@ -224,10 +224,10 @@ const Slider = ({
       {displayInterval && (
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
           <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
-            {[min, label].join(' ')}
+            {[min ?? '', label].join(' ')}
           </Text>
           <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
-            {[max, label].join(' ')}
+            {[max ?? '', label].join(' ')}
           </Text>
         </View>
       )}

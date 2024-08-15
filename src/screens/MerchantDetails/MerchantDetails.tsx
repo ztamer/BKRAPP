@@ -243,18 +243,18 @@ function MerchantDetailsScreen({
             ]}>
             <View style={styles.container}>
               <BaseText variant={TextVariant.M}>
-                {orgDetails.descriptionEn.substring(0, 200)}{' '}
+                {orgDetails.descriptionEn?.substring(0, 200)}{' '}
                 {/* Show first 200 characters */}
-                {isExpanded && orgDetails.descriptionEn.substring(200)}{' '}
+                {isExpanded && orgDetails?.descriptionEn?.substring(200)}{' '}
                 {/* Show the rest if expanded */}
               </BaseText>
-              {!isExpanded && orgDetails.descriptionEn.length > 200 && (
+              {!isExpanded && orgDetails?.descriptionEn?.length > 200 && (
                 <LinearGradient
                   colors={['transparent', '#FAFAFA']}
                   style={styles.background}
                 />
               )}
-              {orgDetails.descriptionEn.length > 200 && (
+              {orgDetails.descriptionEn?.length > 200 && (
                 <TouchableOpacity
                   onPress={handleToggle}
                   style={[

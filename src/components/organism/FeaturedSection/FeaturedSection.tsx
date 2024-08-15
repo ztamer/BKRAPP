@@ -1,23 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ListRenderItem, FlatList, RefreshControl, View } from 'react-native';
 import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
-import { FEATURED, Featured } from '@/__mocks__/home';
 import { DescribedIllustration } from '@/components/molecules';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
-import { toString } from 'lodash';
+import { useDispatch, useSelector } from 'react-redux';
+import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
+import { getFeaturedSelector } from '@/store/localStore/merchantStore/selectors';
 
 type FeaturedProps = {
-  data: Featured[];
-  onPress: (id: string) => void;
+  onPress: (item: any) => void;
 };
-const FeaturedSection = ({ data, onPress }: FeaturedProps) => {
+const FeaturedSection = ({ onPress }: FeaturedProps) => {
   const { t } = useTranslation('common');
   const [refreshing, setRefreshing] = useState(false);
   const { gutters } = useTheme();
+  const dispatch = useDispatch();
+  const features: any = useSelector(getFeaturedSelector);
+
+  useEffect(() => {
+    dispatch(getFeaturedAction({ pageable: false }));
+  }, []);
 
   const handleEndReached = () => {
     // TO do fetch featured next
@@ -26,17 +32,17 @@ const FeaturedSection = ({ data, onPress }: FeaturedProps) => {
     setRefreshing(true);
     setRefreshing(false);
   };
-  const renderFeaturedItem: ListRenderItem<Featured> = ({ item }) => (
+  const renderFeaturedItem: ListRenderItem<any> = ({ item }) => (
     <DescribedIllustration
       isDashboard
       key={item.id}
       navigateToDetails={() => {
-        onPress(toString(item.id));
+        onPress(item);
       }}
       descriptiveText={
         i18next.language === Languages.AR
-          ? item.descriptionAR
-          : item.descriptionEN
+          ? item.branchNameAr
+          : item.branchNameEn
       }
     />
   );
@@ -50,10 +56,11 @@ const FeaturedSection = ({ data, onPress }: FeaturedProps) => {
         {t('Featured')}
       </BaseText>
       <FlatList
-        data={data ?? FEATURED}
+        data={features?.content ?? []}
         renderItem={renderFeaturedItem}
         horizontal
-        keyExtractor={item => `featured-${item.id}`}
+        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+        keyExtractor={(item: any) => `featured-${item.id}`}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

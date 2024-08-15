@@ -16,6 +16,9 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
+  GET_CALCULATOR_CONFIG_REQUEST,
+  GET_CALCULATOR_CONFIG_ERROR,
+  GET_CALCULATOR_CONFIG_SUCCESS,
 } from './constant';
 
 const initialState = {
@@ -24,6 +27,7 @@ const initialState = {
   error: null,
   activeLoanRequest: null,
   initiatePaymentObj: null,
+  calculatorConfig: null,
 };
 
 export const loanReducer = produce(
@@ -42,6 +46,20 @@ export const loanReducer = produce(
         draft.loading = false;
         draft.activeLoanRequest = action.payload;
         break;
+
+      case GET_CALCULATOR_CONFIG_REQUEST:
+        draft.loading = true;
+        break;
+      case GET_CALCULATOR_CONFIG_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_CALCULATOR_CONFIG_SUCCESS:
+        console.log('GET_CALCULATOR_CONFIG_SUCCESS', action.payload, action);
+        draft.loading = false;
+        draft.calculatorConfig = action.payload;
+        break;
+
       case CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS:
         draft.activeLoanRequest = null;
         break;

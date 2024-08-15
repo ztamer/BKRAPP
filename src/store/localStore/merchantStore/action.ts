@@ -21,7 +21,26 @@ import {
   GET_MERCHANT_BRANCHS,
   GET_MERCHANT_BRANCHS_ERROR,
   GET_MERCHANT_BRANCHS_SUCCESS,
+  GET_FEATURED,
+  GET_FEATURED_SUCCESS,
+  GET_FEATURED_ERROR,
 } from './constant';
+
+// Featured actions
+export const getFeaturedAction = (req?: any) => ({
+  type: GET_FEATURED,
+  payload: req,
+});
+
+export const getFeaturedSuccessAction = (response: any) => ({
+  type: GET_FEATURED_SUCCESS,
+  payload: response,
+});
+
+export const getFeaturedErrorAction = (error: any) => ({
+  type: GET_FEATURED_ERROR,
+  payload: error,
+});
 
 export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
@@ -37,6 +56,7 @@ export const setSelectedMerchantAction = (
   type: SET_SELECTED_MERCHANT,
   payload: merchant,
 });
+
 export const getMerchantCurrentPageAction = (page: number) => ({
   type: GET_CURRENT_MERCHANT_PAGE,
   payload: page,

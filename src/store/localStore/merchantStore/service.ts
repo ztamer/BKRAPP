@@ -22,6 +22,28 @@ export class MerchantServices {
     this.apiService = new ApiService(this.applicationContext);
   }
 
+  fetchFeaturedList(values: any) {
+    // prop value: any
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.FEATURED,
+          {},
+          {
+            queryParams: {
+              ...values,
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+
   /**
    * Get all merchants
    * @returns {Promise}

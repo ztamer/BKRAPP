@@ -124,6 +124,10 @@ export const APIS: any = {
       },
     },
     MERCHANTS: {
+      FEATURED: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/featured`,
+        method: 'GET',
+      },
       GET_UNIVERSITIES: {
         url: `${API_BASIC_URL.PUBLIC_API}merchant`,
         method: 'GET',
@@ -144,6 +148,10 @@ export const APIS: any = {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/{id}`,
         method: 'GET',
         useMock: false,
+      },
+      GET_LOAN_CONFIG: {
+        url: `${API_BASIC_URL.PUBLIC_API}api/simulator/simulator/{name}`,
+        method: 'GET',
       },
     },
     FAQS: {

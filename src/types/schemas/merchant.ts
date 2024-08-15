@@ -142,3 +142,90 @@ export type CurriculumDTO = {
 };
 
 export type MerchantBranchsDTO = CurriculumDTO[];
+
+export interface Curriculum {
+  id?: number;
+  nameEn?: string;
+  nameAr?: string;
+}
+
+interface AcademicYear {
+  id?: number;
+  nameEn?: string;
+  nameAr?: string;
+  descriptionEn?: string;
+  descriptionAr?: string;
+  curriculum?: Curriculum;
+}
+
+export interface MerchantBranchAcademicYear {
+  id?: number;
+  academicYear?: AcademicYear;
+}
+
+interface ReferencePerson {
+  id?: number;
+  firstName?: string;
+  lastName?: string;
+  position?: string;
+  mobile?: string;
+  landLineNumber?: string;
+  email?: string;
+}
+
+interface BankDetail {
+  id?: number;
+  bankName?: string;
+  accountNumber?: string;
+  iban?: string;
+  accountName?: string;
+  swiftCode?: string;
+  defaultBank?: boolean;
+  country?: string;
+  city?: string;
+  accountTitle?: string;
+}
+
+interface AdmissionDetail {
+  id?: number;
+  fullName?: string;
+  contactNumber?: string;
+  admissionEmail?: string;
+}
+
+export interface Merchant {
+  id?: number;
+  nameAr?: string;
+  nameEn?: string;
+  status?: string;
+  agreementType?: boolean;
+  merchantCategory?: string;
+  merchantType?: string;
+}
+
+export interface MerchantBranch {
+  id?: number;
+  keycloakId?: string;
+  name?: string;
+  phoneNumber?: string;
+  email?: string;
+  audience?: string;
+  governorate?: string;
+  area?: string;
+  branchType?: string;
+  contactNumber?: string;
+  contactNumber2?: string;
+  contactNumber3?: string;
+  branchNameEn?: string;
+  branchNameAr?: string;
+  website?: string;
+  merchantBranchType?: string;
+  order?: number;
+  featured?: boolean;
+  merchant?: Merchant;
+  merchantBranchAcademicYears?: MerchantBranchAcademicYear[];
+  referencePersons?: ReferencePerson[];
+  bankDetails?: BankDetail[];
+  admissionDetails?: AdmissionDetail[];
+  username?: string;
+}

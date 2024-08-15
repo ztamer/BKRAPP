@@ -18,6 +18,9 @@ import {
   GET_UNIVERSITIES_SUCCESS,
   SET_SELECTED_MERCHANT,
   SET_SELECTED_MERCHANT_TYPE,
+  GET_FEATURED,
+  GET_FEATURED_SUCCESS,
+  GET_FEATURED_ERROR,
 } from './constant';
 
 const initialState = {
@@ -31,6 +34,7 @@ const initialState = {
   branchs: null,
   loading: false,
   error: null,
+  features: null,
 };
 
 export const merchantReducer = produce(
@@ -59,6 +63,18 @@ export const merchantReducer = produce(
         draft.universitiesList = action.payload;
         break;
       case GET_UNIVERSITIES_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
+      case GET_FEATURED:
+        draft.loading = true;
+        break;
+      case GET_FEATURED_SUCCESS:
+        draft.loading = false;
+        draft.features = action.payload;
+        break;
+      case GET_FEATURED_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

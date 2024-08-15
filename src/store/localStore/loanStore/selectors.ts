@@ -15,3 +15,6 @@ export const getLoaderSelector = (state: any) => {
 export const getErrorSelector = (state: any) => {
   state[LOAN_KEY_IN_STORE]?.error;
 };
+export const getCalculatorSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.calculatorConfig;
+};
