@@ -111,6 +111,11 @@ const NativeLoanSimulator = ({
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const minVal = parseInt(extractFactor('LT')?.startValue, 10);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
+
   function calculateDynamicFormula(formula: string, params: any) {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const keys = Object.keys(params);
@@ -190,10 +195,10 @@ const NativeLoanSimulator = ({
               </Text>
               <Slider
                 initialValue={tenur}
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                max={parseInt(extractFactor('LT')?.endValue, 10) ?? 0}
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                min={parseInt(extractFactor('LT')?.startValue, 10) ?? 0}
+                // eslint-disable-next-line no-restricted-globals
+                max={!isNaN(maxVal) ? maxVal : 0}
+                // eslint-disable-next-line no-restricted-globals
+                min={!isNaN(minVal) ? minVal : 0}
                 width={moderateScale(330)}
                 label={Period.MONTH}
                 displayInterval
