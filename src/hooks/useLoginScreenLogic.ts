@@ -55,8 +55,6 @@ export function useLoginScreenLogic() {
 
   const openLink = async () => {
     try {
-      dispatch(AuthModule.actions.startKeycloakLogin());
-
       if (!isUserAuthenticated && path && path.redirectUrl) {
         return await WebBrowser.openAuthSessionAsync(
           path.redirectUrl as string,

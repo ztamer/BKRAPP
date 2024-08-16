@@ -43,23 +43,22 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
       // }
 
       if (!url.toString().includes('logout')) {
-        //   globalApplicationContext.getBodyLogin(url.toString());
-        // globalApplicationContext.setHandoverTokenValue(handoverToken);
-        const queryParams = globalApplicationContext.parseUrlQueryParams(url);
-        if (
-          queryParams &&
-          queryParams.code &&
-          queryParams.iss &&
-          queryParams.session_state &&
-          queryParams.state
-        ) {
-          dispatch(
-            AuthModule.actions.authLoginRequestAction({
-              queryParams,
-            }),
-          );
-        } else {
-          dispatch(AuthModule.actions.whoAmiAction());
+        // const queryParams = globalApplicationContext.parseUrlQueryParams(url);
+        // if (
+        //   queryParams &&
+        //   queryParams.code &&
+        //   queryParams.iss &&
+        //   queryParams.session_state &&
+        //   queryParams.state
+        // ) {
+        //   dispatch(AuthModule.actions.authLoginRequestAction(queryParams));
+        // } else {
+        //   dispatch(AuthModule.actions.whoAmiAction());
+        // }
+
+        if (url.includes('code') && url.includes('state')) {
+          const queryParams = globalApplicationContext.parseUrlQueryParams(url);
+          dispatch(AuthModule.actions.authLoginRequestAction(queryParams));
         }
       }
 
