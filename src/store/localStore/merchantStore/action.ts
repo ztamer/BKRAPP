@@ -21,11 +21,15 @@ import {
   GET_MERCHANT_BRANCHS,
   GET_MERCHANT_BRANCHS_ERROR,
   GET_MERCHANT_BRANCHS_SUCCESS,
+  RESET_UNIVERSITIES,
 } from './constant';
 
 export const getUniversitiesAction = (req?: any) => ({
   type: GET_UNIVERSITIES,
   payload: req,
+});
+export const resetUniversitiesAction = () => ({
+  type: RESET_UNIVERSITIES,
 });
 export const setSelectedMerchantTypeAction = (merchant: IMerchantType) => ({
   type: SET_SELECTED_MERCHANT_TYPE,

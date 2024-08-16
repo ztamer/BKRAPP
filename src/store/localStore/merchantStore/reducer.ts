@@ -16,16 +16,17 @@ import {
   GET_UNIVERSITIES,
   GET_UNIVERSITIES_ERROR,
   GET_UNIVERSITIES_SUCCESS,
+  RESET_UNIVERSITIES,
   SET_SELECTED_MERCHANT,
   SET_SELECTED_MERCHANT_TYPE,
 } from './constant';
 
 const initialState = {
-  universitiesList: null,
+  universitiesList: [],
   selectedMerchant: null,
   merchantCategories: null,
   merchantCurriculum: null,
-  currentMerchantPage: 0,
+  currentMerchantPage: 1,
   merchantSelectedType: null,
   isMerchantLastPage: false,
   branchs: null,
@@ -56,11 +57,14 @@ export const merchantReducer = produce(
         break;
       case GET_UNIVERSITIES_SUCCESS:
         draft.loading = false;
-        draft.universitiesList = action.payload;
+        draft.universitiesList = [...draft.universitiesList, ...action.payload];
         break;
       case GET_UNIVERSITIES_ERROR:
         draft.loading = false;
         draft.error = action.payload;
+        break;
+      case RESET_UNIVERSITIES:
+        draft.universitiesList = [];
         break;
 
       case GET_MERCHANT_CATEGORIES:
