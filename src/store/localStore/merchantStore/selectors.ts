@@ -35,3 +35,7 @@ export const getMerchantErrorSelector = (state: any) => {
 export const getMerchantBranchs = (state: any): MerchantBranchsDTO | null => {
   return state[MERCHANT_KEY_IN_STORE]?.branchs;
 };
+
+export const getFeaturedSelector = (state: any): MerchantBranchsDTO | null => {
+  return state[MERCHANT_KEY_IN_STORE]?.features;
+};

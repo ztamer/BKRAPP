@@ -40,8 +40,8 @@ export type SliderProps = {
 };
 
 const Slider = ({
-  min,
-  max,
+  min = 0,
+  max = 0,
   initialValue = min,
   onChange,
   width = 300,
@@ -177,12 +177,13 @@ const Slider = ({
                 gutters.marginVertical_5,
                 { width: BASE_MARKER_SIZE, height: BASE_MARKER_SIZE },
               ]}>
-              <Text style={fonts.dark}>{currentValue}</Text>
+              <Text style={fonts.dark}>{currentValue ?? ''}</Text>
             </View>
           </Animated.View>
         </PanGestureHandler>
       )}
-      {currentValue && (
+
+      {!Number.isNaN(currentValue) && (
         <View
           style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
           <Text style={[fonts.size_32, fonts.dark, fonts.bold, fonts.textLeft]}>
@@ -209,7 +210,7 @@ const Slider = ({
               styles.Marker,
               backgrounds.light,
               layout.center,
-              common.shadowPrimary,
+              // common.shadowPrimary,
               animatedStyle,
             ]}>
             <View style={[styles.markerCircle, backgrounds.primary]}>
@@ -224,10 +225,10 @@ const Slider = ({
       {displayInterval && (
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
           <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
-            {[min, label].join(' ')}
+            {[min ?? '', label].join(' ')}
           </Text>
           <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
-            {[max, label].join(' ')}
+            {[max ?? '', label].join(' ')}
           </Text>
         </View>
       )}

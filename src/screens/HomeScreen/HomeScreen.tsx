@@ -12,7 +12,6 @@ import {
 } from '@/components/organism';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
@@ -126,7 +125,13 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           </View>
         )}
         <BestDealsSection showPagination onPress={() => {}} />
-        <FeaturedSection data={FEATURED} onPress={() => {}} />
+        <FeaturedSection
+          onPress={(item: any) => {
+            navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
+              orgDetails: item,
+            });
+          }}
+        />
         <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
       </View>
     </BusinessProcessWrapper>

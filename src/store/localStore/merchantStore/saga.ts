@@ -6,6 +6,8 @@ import {
 } from '@platform/rise-frontend-core';
 import {
   errorGetUniversitiesAction,
+  getFeaturedErrorAction,
+  getFeaturedSuccessAction,
   getMerchantBranchsFailAction,
   getMerchantBranchsSuccessAction,
   getMerchantCategoriesFailAction,
@@ -18,11 +20,13 @@ import {
 } from '@/store/localStore/merchantStore/action';
 import {
   IMerchantType,
+  MerchantBranch,
   MerchantBranchsDTO,
   Response,
 } from '@/types/schemas/merchant';
 import { MerchantServices } from '@/store/localStore/merchantStore/service';
 import {
+  GET_FEATURED,
   GET_MERCHANT_BRANCHS,
   GET_MERCHANT_CATEGORIES,
   GET_MERCHANT_CURRICULUM,
@@ -51,6 +55,23 @@ function* fetchMerchants(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
+
+function* fetchFeatured(data: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const merchantServices = new MerchantServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const featuredList: MerchantBranch[] =
+      yield merchantServices.fetchFeaturedList(data.payload);
+
+    yield put(getFeaturedSuccessAction(featuredList));
+  } catch (e) {
+    yield put(getFeaturedErrorAction(e));
+    LoggerService.error(e);
+  }
+}
+
 function* fetchCategories(data: AnyAction): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
@@ -105,4 +126,5 @@ export function* MerchantSagas() {
   yield takeEvery(GET_MERCHANT_CATEGORIES, fetchCategories);
   yield takeEvery(GET_MERCHANT_CURRICULUM, fetchCurriculums);
   yield takeEvery(GET_MERCHANT_BRANCHS, fetchBranchs);
+  yield takeEvery(GET_FEATURED, fetchFeatured);
 }

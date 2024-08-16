@@ -7,6 +7,7 @@ import {
 import { Response } from '@/types/schemas/merchant';
 import {
   GET_ACTIVE_LOAN_REQUEST,
+  GET_CALCULATOR_CONFIG_REQUEST,
   INITIATE_LOAN_PAYMENT,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD,
@@ -21,7 +22,29 @@ import {
   successInitiatePaymentAction,
   successMakeNewCardPaymentAction,
   successMakeOldCardPaymentAction,
+  successGetCalculatorConfigAction,
+  errorGetCalculatorConfigAction,
 } from '@/store/localStore/loanStore/action';
+
+function* fetchCalculatorConfigSaga(
+  action: AnyAction,
+): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const loanServices = new LoanServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response = yield loanServices.fetchCalculatorConfig(
+      action?.payload as { name: string },
+    );
+    console.log('response', response);
+
+    yield put(successGetCalculatorConfigAction(response));
+  } catch (e) {
+    yield put(errorGetCalculatorConfigAction(e));
+    LoggerService.error(e);
+  }
+}
 
 function* fetchLoanRequest(data: AnyAction): Generator<any, any, any> {
   try {
@@ -86,4 +109,5 @@ export function* LoanSagas() {
   yield takeEvery(INITIATE_LOAN_PAYMENT, initiatePayment);
   yield takeEvery(MAKE_LOAN_PAYMENT_NEW_CARD, lancePayment);
   yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, lanceSavedCardPayment);
+  yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
 }

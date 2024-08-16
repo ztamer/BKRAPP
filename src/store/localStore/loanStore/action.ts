@@ -13,7 +13,25 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
+  GET_CALCULATOR_CONFIG_REQUEST,
+  GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_CALCULATOR_CONFIG_ERROR,
 } from './constant';
+
+export const getCalculatorConfigAction = (name?: any) => ({
+  type: GET_CALCULATOR_CONFIG_REQUEST,
+  payload: name,
+});
+
+export const successGetCalculatorConfigAction = (response?: any) => ({
+  type: GET_CALCULATOR_CONFIG_SUCCESS,
+  payload: response,
+});
+
+export const errorGetCalculatorConfigAction = (error: any) => ({
+  type: GET_CALCULATOR_CONFIG_ERROR,
+  payload: error,
+});
 
 export const getLoanRequestsListAction = (nId?: any) => ({
   type: GET_ACTIVE_LOAN_REQUEST,
