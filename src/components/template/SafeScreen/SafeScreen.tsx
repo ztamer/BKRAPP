@@ -21,6 +21,7 @@ export type PropsType = {
   style?: ViewStyle;
   isDisplayingBottomSheet?: boolean;
 } & PropsWithChildren;
+
 export const EmptyViewComponent = () => <View />;
 
 function SafeScreen({
@@ -34,7 +35,9 @@ function SafeScreen({
 }: PropsType) {
   const { layout, common, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
+
   const filterModalRef = useRef<BottomSheetModal>(null);
+
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
       {title && (
@@ -68,12 +71,7 @@ function SafeScreen({
           )}
         </View>
       )}
-      <View
-        style={[
-          gutters.marginHorizontal_12,
-          layout.flex_1,
-          centerChildren && layout.center,
-        ]}>
+      <View style={[layout.flex_1, centerChildren && layout.center]}>
         {children}
       </View>
 
