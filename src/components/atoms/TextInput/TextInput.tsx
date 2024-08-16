@@ -46,6 +46,7 @@ type TextProps = TextInputProps & {
   onFocus?: () => void;
   errorMessage?: string;
   isError?: boolean;
+  displayError?: boolean;
   errorTextStyle?: StyleProp<TextStyle>;
   labelStyle?: StyleProp<TextStyle>;
   isBottomSheet?: boolean;
@@ -158,7 +159,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
 
           {props.rightAccessory && props.rightAccessory(20)}
         </View>
-        {props.isError && (
+        {(props.isError || props.displayError) && (
           <Text
             style={[
               fonts.size_10,

@@ -83,8 +83,12 @@ const MerchantList = ({
       if (previousSelectedMerchantType !== merchantCategory) {
         dispatch(setSelectedMerchantTypeAction(merchantCategory));
         handleQuery();
+        merchantsFetched.current = true;
       }
     }
+    return () => {
+      merchantsFetched.current = false;
+    };
   }, [merchantCategory, previousSelectedMerchantType]);
 
   const handleQuery = () => {
@@ -102,17 +106,6 @@ const MerchantList = ({
       }),
     );
   };
-
-  useEffect(() => {
-    if (!merchantsFetched.current) {
-      dispatch(getMerchantCurrentPageAction(1));
-      handleQuery();
-      merchantsFetched.current = true;
-    }
-    return () => {
-      merchantsFetched.current = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (!curriculumList) {

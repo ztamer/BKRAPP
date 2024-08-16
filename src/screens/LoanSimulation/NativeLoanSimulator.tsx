@@ -26,12 +26,11 @@ import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 const NativeLoanSimulator = ({
   navigation,
 }: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
+  const { images, fonts, layout, gutters, borders, colors, backgrounds } =
+    useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const calculatorConfig = useSelector(getCalculatorSelector);
-
-  console.log('calculatorConfig', calculatorConfig);
 
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
@@ -44,7 +43,7 @@ const NativeLoanSimulator = ({
   const [interestRate] = useState<number>(12);
   const formatNumberWith3Decimals = (amount: number) => {
     const formattedNumber = amount.toFixed(3);
-    return formattedNumber.replace(/\.?0+$/, ''); // Remove trailing zeros
+    return formattedNumber?.toString()?.replace('.', ','); // Remove trailing zeros
   };
 
   useEffect(() => {
@@ -72,14 +71,21 @@ const NativeLoanSimulator = ({
     return factor?.value;
   };
 
+  const defaultValue = { startValue: 0, endValue: 0 };
+
+  const { startValue = 0, endValue = 0 }: any =
+    extractFactor('LA') ?? defaultValue;
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const minValue = parseFloat(startValue);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const maxValue = parseFloat(endValue);
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const minVal = parseInt(extractFactor('LT')?.startValue, 10);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
+
   const handleUpdateAmount = (val: string) => {
-    const { startValue, endValue }: any = extractFactor('LA');
-
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const minValue = parseFloat(startValue);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const maxValue = parseFloat(endValue);
-
     const amount = parseFloat(val);
 
     if (amount < minValue) {
@@ -111,11 +117,6 @@ const NativeLoanSimulator = ({
     }
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const minVal = parseInt(extractFactor('LT')?.startValue, 10);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
-
   function calculateDynamicFormula(formula: string, params: any) {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const keys = Object.keys(params);
@@ -135,7 +136,25 @@ const NativeLoanSimulator = ({
     LT: tenur,
   };
   return (
-    <SafeScreen title={'Calculator'} style={{ backgroundColor: '#F9FBEA' }}>
+    <SafeScreen
+      title={'Calculator'}
+      style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
+      <View
+        testID={'brand-img-wrapper'}
+        style={{
+          height: 25,
+          width: 100,
+          position: 'absolute',
+          left: -5,
+          top: -45,
+        }}>
+        <ImageVariant
+          testID={'brand-img'}
+          style={[layout.fullHeight, layout.fullWidth]}
+          source={images.completeLogo}
+          sourceDark={images.completeLogo}
+        />
+      </View>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[layout.colVCenter, gutters.marginBottom_80]}>
           <View style={gutters.rowGap_24}>
@@ -151,7 +170,12 @@ const NativeLoanSimulator = ({
                 {t('SimulatorScreen.Loan_Amount')}
               </Text>
               <TextInputField
-                isError={isError}
+                displayError={isError}
+                errorMessage={`amount must be between ${
+                  // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                  !Number.isNaN(minValue) && minValue
+                  // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                } - ${!Number.isNaN(maxValue) && maxValue}`}
                 customStyle={{
                   text: {
                     fontSize: 32,
@@ -180,7 +204,7 @@ const NativeLoanSimulator = ({
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={'Requested Amount'}
-                value={`${requestedAmount.toString()}`}
+                value={`${formatNumberWith3Decimals(requestedAmount)}`}
               />
             </View>
             <View>
@@ -194,7 +218,8 @@ const NativeLoanSimulator = ({
                 {t('SimulatorScreen.Tenure_Label')}
               </Text>
               <Slider
-                initialValue={tenur}
+                // eslint-disable-next-line no-restricted-globals
+                initialValue={isNaN(tenur) ? 0 : tenur}
                 // eslint-disable-next-line no-restricted-globals
                 max={!isNaN(maxVal) ? maxVal : 0}
                 // eslint-disable-next-line no-restricted-globals
@@ -357,7 +382,12 @@ const NativeLoanSimulator = ({
             </View>
 
             <View
-              style={[gutters.rowGap_18, gutters.marginLeft_16, layout.row]}>
+              style={[
+                gutters.rowGap_18,
+                gutters.marginLeft_16,
+                layout.row,
+                { marginTop: 15 },
+              ]}>
               <View>
                 <Text style={[fonts.size_16, fonts.textLeft, fonts.dark]}>
                   {t('SimulatorScreen.Monthly_Rate')}

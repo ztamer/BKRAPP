@@ -182,14 +182,15 @@ const Slider = ({
           </Animated.View>
         </PanGestureHandler>
       )}
-      {/* {currentValue && (
+
+      {!Number.isNaN(currentValue) && (
         <View
           style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
           <Text style={[fonts.size_32, fonts.dark, fonts.bold, fonts.textLeft]}>
             {[currentValue, label].join(' ')}
           </Text>
         </View>
-      )} */}
+      )}
       <View
         style={[
           styles.SliderContainer,
