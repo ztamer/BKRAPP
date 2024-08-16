@@ -69,7 +69,6 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             }
             showsVerticalScrollIndicator={false}
             onEndReached={handleEndReached}
-            /* eslint-disable-next-line react/no-unstable-nested-components */
             ListEmptyComponent={() => (
               <NoDataFound message={t('common:NO_DATA_FOUND')} />
             )}
