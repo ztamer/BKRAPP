@@ -166,20 +166,24 @@ function MerchantDetailsScreen({
           />
           <View
             style={[
-              layout.row,
               layout.rowHCenter,
               gutters.marginTop_24,
-              gutters.columnGap_20,
               layout.justifyBetween,
-              layout.width90,
+              layout.fullWidth,
+              gutters.paddingHorizontal_10,
             ]}>
-            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              {orgDetails.merchant?.nameEn}
-            </BaseText>
-            <ImageVariant
-              source={require('@/__mocks__/images/home/BIS.png')}
-              style={[styles.image, borders.rounded_8]}
-            />
+            <View style={[layout.width80]}>
+              <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                {orgDetails.merchant?.nameEn}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
+              <ImageVariant
+                source={require('@/__mocks__/images/home/BIS.png')}
+                style={[styles.image, borders.rounded_8]}
+              />
+            </View>
           </View>
           <View
             style={[
@@ -243,18 +247,18 @@ function MerchantDetailsScreen({
             ]}>
             <View style={styles.container}>
               <BaseText variant={TextVariant.M}>
-                {orgDetails.descriptionEn.substring(0, 200)}{' '}
+                {orgDetails.descriptionEn?.substring(0, 200)}{' '}
                 {/* Show first 200 characters */}
-                {isExpanded && orgDetails.descriptionEn.substring(200)}{' '}
+                {isExpanded && orgDetails.descriptionEn?.substring(200)}{' '}
                 {/* Show the rest if expanded */}
               </BaseText>
-              {!isExpanded && orgDetails.descriptionEn.length > 200 && (
+              {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
                 <LinearGradient
                   colors={['transparent', '#FAFAFA']}
                   style={styles.background}
                 />
               )}
-              {orgDetails.descriptionEn.length > 200 && (
+              {orgDetails.descriptionEn?.length > 200 && (
                 <TouchableOpacity
                   onPress={handleToggle}
                   style={[
