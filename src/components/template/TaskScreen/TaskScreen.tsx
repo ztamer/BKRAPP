@@ -23,7 +23,7 @@ interface TaskProps {
   submissionData?: any;
 }
 const TaskScreen = (props: TaskProps) => {
-  const { layout, borders, gutters } = useTheme();
+  const { layout, gutters } = useTheme();
 
   return (
     <View style={{ backgroundColor: props?.bgColor }}>
@@ -49,7 +49,7 @@ const TaskScreen = (props: TaskProps) => {
           {props?.subTitle}
         </BaseText>
       )}
-      <View style={[borders.rounded_24, gutters.marginBottom_80]}>
+      <View>
         {props?.isLoading ? (
           <View style={[layout.flex_1, layout.justifyCenter]}>
             <ActivityIndicator size={'large'} />

@@ -1,119 +1,125 @@
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <link rel="stylesheet" href="./css/font-awesome.min.css" />
-    <link rel="stylesheet" href="./css/bootstrap.css" />
-    <link rel="stylesheet" href="./css/formio.full.css" />
-    <link rel="stylesheet" href="./css/formio.css" />
-    <title>Bankerise Form</title>
-    <script src="./bankeriseCustom.js"></script>
-    <script type="text/javascript">
-      var globalForm;
 
-      function getName(components, list) {
-        if (components) {
-          let result = '';
-          components.forEach((item) => {
-            if (item.type == 'file') {
-              const c = list.find((cl) => {
-                return cl.indexOf(item.key) >= 0;
-              });
-              if (c) {
-                const index = c.indexOf(item.key);
-                if (c.substring(0, index) == 'formio-component-' && c.substring(index, c.length) == item.key) {
-                  result = c.substring(index, c.length);
-                }
-              }
-            } else {
-              if (item.components && !result.length) {
-                result = getName(item.components, list);
-              } else if (item.columns && !result.length) {
-                result = getName(item.columns, list);
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="./css/font-awesome.min.css" />
+  <link rel="stylesheet" href="./css/bootstrap.css" />
+  <link rel="stylesheet" href="./css/formio.full.css" />
+  <link rel="stylesheet" href="./css/formio.css" />
+  <title>Bankerise Form</title>
+  <script src="./bankeriseCustom.js"></script>
+  <script type="text/javascript">
+    var globalForm;
+
+    function getName(components, list) {
+      if (components) {
+        let result = '';
+        components.forEach((item) => {
+          if (item.type == 'file') {
+            const c = list.find((cl) => {
+              return cl.indexOf(item.key) >= 0;
+            });
+            if (c) {
+              const index = c.indexOf(item.key);
+              if (c.substring(0, index) == 'formio-component-' && c.substring(index, c.length) == item.key) {
+                result = c.substring(index, c.length);
               }
             }
-          });
-          return result;
-        }
-      }
-
-      function handleFile() {
-        const list = document.querySelectorAll("[ref='fileBrowse']");
-        list.forEach((element) => {
-          const classList = element.parentElement.parentElement.className.split(' ');
-          const name = getName(window.formioData.components, classList);
-          const clone = element.cloneNode(true);
-          element.replaceWith(clone);
-          clone.addEventListener('click', function (event) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'file', event: { name } }));
-          });
+          } else {
+            if (item.components && !result.length) {
+              result = getName(item.components, list);
+            } else if (item.columns && !result.length) {
+              result = getName(item.columns, list);
+            }
+          }
         });
+        return result;
       }
+    }
 
-      function setFile(fileEvent, file) {
-        globalForm.getComponent(fileEvent.name).setValue([file]);
-      }
-
-      window.onload = function () {
-        Formio.registerPlugin(window.formIoPluginProperties, 'customPlugin');
-        Formio.Components.setComponents(bankeriseCustom.default.components);
-        Formio.Templates.current = bankeriseCustom.default.templates;
-        Formio.setBaseUrl(window.formioBaseUrl);
-        document.body.style.backgroundColor = window.bgColor;
-        document.getElementById('formio').style.backgroundColor = window.bgColor;
-       
-      
-        Formio.createForm(document.getElementById('formio'), window.formioData, {
-          language: window.languageParam,
-          i18n: {
-            fr: window.frParam,
-            en: window.enParam,
-            ar: window.arParam,
-          },
-        }).then((form) => {
-          form.triggerRedraw();
-          globalForm = form;
-          form.submission = window.submission;
-          form.nosubmit = true;
-
-          form.on('submit', function (submission) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'submit', submission }));
-          });
-          form.on('resumeLoanProcess', function (handleResumeProcesses) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'resumeLoanProcess' }));
-          });
-          form.on('upload_documents', function (submission) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ submission, eventType: 'upload_documents' }));
-          });
-          form.on('upload_contract', function (submission) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ submission, eventType: 'upload_contract' }));
-          });
-          form.on('download_file_1', function (data) {
-            const stringData = JSON.stringify(data);
-            window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ form }));
-          });
-          form.on('customEvent', function (data) {
-            window.ReactNativeWebView &&
-              window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
-          });
-          form.on('change', function (data) {
-            window.ReactNativeWebView &&
-            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));});
-          // handleFile();
+    function handleFile() {
+      const list = document.querySelectorAll("[ref='fileBrowse']");
+      list.forEach((element) => {
+        const classList = element.parentElement.parentElement.className.split(' ');
+        const name = getName(window.formioData.components, classList);
+        const clone = element.cloneNode(true);
+        element.replaceWith(clone);
+        clone.addEventListener('click', function (event) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'file', event: { name } }));
         });
-      };
-      //     window.addEventListener('load', (event) => {
-      //     window.onload();
-      // });
-    </script>
-  </head>
+      });
+    }
 
-  <body style="margin: 10; height: 100%">
-    <div class="formio" id="formio"></div>
-  </body>
+    function setFile(fileEvent, file) {
+      globalForm.getComponent(fileEvent.name).setValue([file]);
+    }
+
+    window.onload = function () {
+      Formio.registerPlugin(window.formIoPluginProperties, 'customPlugin');
+      Formio.Components.setComponents(bankeriseCustom.default.components);
+      Formio.Templates.current = bankeriseCustom.default.templates;
+      Formio.setBaseUrl(window.formioBaseUrl);
+      document.body.style.backgroundColor = window.bgColor;
+      document.getElementById('formio').style.backgroundColor = window.bgColor;
+
+
+      Formio.createForm(document.getElementById('formio'), window.formioData, {
+        language: window.languageParam,
+        i18n: {
+          fr: window.frParam,
+          en: window.enParam,
+          ar: window.arParam,
+        },
+      }).then((form) => {
+        form.triggerRedraw();
+        globalForm = form;
+        form.submission = window.submission;
+        form.nosubmit = true;
+
+        form.on('submit', function (submission) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'submit', submission }));
+        });
+        form.on('resumeLoanProcess', function (handleResumeProcesses) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'resumeLoanProcess' }));
+        });
+        form.on('upload_documents', function (submission) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ submission, eventType: 'upload_documents' }));
+        });
+        form.on('upload_contract', function (submission) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ submission, eventType: 'upload_contract' }));
+        });
+        form.on('download_file_1', function (data) {
+          const stringData = JSON.stringify(data);
+          window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ form }));
+        });
+        form.on('customEvent', function (data) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
+        });
+        form.on('change', function (data) {
+          try {
+            window.ReactNativeWebView &&
+              window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));
+          } catch (error) {
+            console.error("error onchange: ", error)
+          }
+        });
+      });
+    };
+    //     window.addEventListener('load', (event) => {
+    //     window.onload();
+    // });
+  </script>
+</head>
+
+<body style="margin: 10; height: 100%">
+  <div class="formio" id="formio"></div>
+</body>
+
 </html>
