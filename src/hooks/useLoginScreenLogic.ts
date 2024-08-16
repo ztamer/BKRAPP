@@ -10,21 +10,22 @@ import { useNavigation } from '@react-navigation/native';
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
   const navigation = useNavigation();
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const keycloakStart = useSelector(
-    AuthModule.selectors.getKeycloakProcessSelector,
-  );
+  const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
   const logoutUrl = useSelector(AuthModule.selectors.getLogoutUrl);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
   useEffect(() => {
     if (logoutUrl?.redirectUrl) {
       void WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
     }
   }, [logoutUrl]);
+
   useEffect(() => {
     dispatch(LoaderModule.actions.hideLoaderAction());
     if (!isUserAuthenticated && !currentUser) {
@@ -54,12 +55,29 @@ export function useLoginScreenLogic() {
 
   const openLink = async () => {
     try {
-      const url = keycloakStart.redirectUrl as string;
-      return await WebBrowser.openAuthSessionAsync(url);
+      dispatch(AuthModule.actions.startKeycloakLogin());
+
+      if (!isUserAuthenticated && path && path.redirectUrl) {
+        return await WebBrowser.openAuthSessionAsync(
+          path.redirectUrl as string,
+          'mob://',
+          {
+            enableBarCollapsing: true,
+            showInRecents: false,
+            showTitle: false,
+            windowName: 'signup/login',
+            presentationStyle:
+              WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+          },
+        );
+        // return await WebBrowser.openAuthSessionAsync(path.redirectUrl);
+      }
+      return null;
     } catch (error: any) {
       console.error('LOGIN ERROR --', error.message);
       return undefined;
     }
   };
+
   return { openLink };
 }

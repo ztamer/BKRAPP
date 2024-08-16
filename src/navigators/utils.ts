@@ -3,6 +3,71 @@ import {
   CommonActions,
   NavigationContainerRef,
 } from '@react-navigation/native';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { Linking } from 'react-native';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
+import globalState from '@/store';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import globalApplicationContext from '@/store/globalApplicationContext';
+
+const dispatch = globalState.getDispatch();
+
+/**
+ * handle deeplinks login error & success
+ * @param callback to be called by navigation when provided as linking
+ * @returns undefined or throws
+ */
+export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
+  Linking.addEventListener('url', ({ url }) => {
+    try {
+      if (url.includes('login_error') || url.includes('invalid_request')) {
+        const data = {
+          type: ErrorMsgTypes.Error,
+          payload: { status: 555 },
+        };
+        dispatch(showAlertAction(data));
+        return;
+      }
+
+      // const { requestId, handoverToken } =
+      //   globalApplicationContext.getBodyLogin(url.toString());
+      // if (requestId) {
+      //   dispatch(
+      //     AuthModule.actions.getChallengeInfoAction({
+      //       pathVariable: { requestId },
+      //       queryParams: { 'handover-token': handoverToken },
+      //     }),
+      //   );
+      // } else if (handoverToken) {
+      //   dispatch(AuthModule.actions.whoAmiAction({ handoverToken }));
+      // }
+
+      if (!url.toString().includes('logout')) {
+        //   globalApplicationContext.getBodyLogin(url.toString());
+        // globalApplicationContext.setHandoverTokenValue(handoverToken);
+        const queryParams = globalApplicationContext.parseUrlQueryParams(url);
+        if (
+          queryParams &&
+          queryParams.code &&
+          queryParams.iss &&
+          queryParams.session_state &&
+          queryParams.state
+        ) {
+          dispatch(
+            AuthModule.actions.authLoginRequestAction({
+              queryParams,
+            }),
+          );
+        } else {
+          dispatch(AuthModule.actions.whoAmiAction());
+        }
+      }
+
+      callback(url);
+    } catch {
+      throw new Error('App Navigator failed to handle deeplink');
+    }
+  });
 
 /**
  * Used to navigating without the navigation prop
