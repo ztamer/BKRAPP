@@ -37,7 +37,6 @@ function* fetchCalculatorConfigSaga(
     const response = yield loanServices.fetchCalculatorConfig(
       action?.payload as { name: string },
     );
-    console.log('response', response);
 
     yield put(successGetCalculatorConfigAction(response));
   } catch (e) {

@@ -55,7 +55,6 @@ export const loanReducer = produce(
         draft.error = action.payload;
         break;
       case GET_CALCULATOR_CONFIG_SUCCESS:
-        console.log('GET_CALCULATOR_CONFIG_SUCCESS', action.payload, action);
         draft.loading = false;
         draft.calculatorConfig = action.payload;
         break;
