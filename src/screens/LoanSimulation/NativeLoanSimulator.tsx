@@ -31,7 +31,7 @@ const NativeLoanSimulator = ({
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const calculatorConfig = useSelector(getCalculatorSelector);
-
+  const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
   );
@@ -42,7 +42,7 @@ const NativeLoanSimulator = ({
   const [isError, setIsError] = useState(false);
   const [interestRate] = useState<number>(12);
   const formatNumberWith3Decimals = (amount: number) => {
-    const formattedNumber = amount.toFixed(3);
+    const formattedNumber = amount.toFixed(2);
     return formattedNumber?.toString()?.replace('.', ','); // Remove trailing zeros
   };
 
@@ -95,6 +95,7 @@ const NativeLoanSimulator = ({
     } else {
       setIsError(false);
     }
+    setDisplayedAmount(Number.isNaN(amount) ? 0 : amount);
 
     setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
   };
@@ -144,6 +145,7 @@ const NativeLoanSimulator = ({
       params,
     ) + 2.144,
   ).toFixed(2);
+
   return (
     <SafeScreen
       title={'Calculator'}
@@ -213,7 +215,7 @@ const NativeLoanSimulator = ({
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={'Requested Amount'}
-                value={`${formatNumberWith3Decimals(requestedAmount)}`}
+                value={displayedAmount.toString()}
               />
             </View>
             <View>
@@ -344,7 +346,7 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {Number.isNaN(totalLoanAmount) ? 0 : totalLoanAmount}
+                  {!Number.isNaN(totalLoanAmount) ? 0 : totalLoanAmount}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -372,15 +374,26 @@ const NativeLoanSimulator = ({
                   onPress={() => infoModalRef?.current?.present()}
                 />
               </View>
-              <Text
-                style={[
-                  fonts.size_16,
-                  fonts.textDark,
-                  fonts.bold,
-                  { flex: 1 },
-                ]}>
-                {extractFactor('TI') ?? 0}%
-              </Text>
+              <View style={[layout.row, { flex: 1 }]}>
+                <Text
+                  style={[
+                    fonts.size_16,
+                    fonts.textDark,
+                    fonts.bold,
+                    { flex: 1 },
+                  ]}>
+                  {extractFactor('TI') ?? 55}
+                </Text>
+                <Text
+                  style={[
+                    fonts.size_16,
+                    fonts.textDark,
+                    fonts.bold,
+                    { flex: 1 },
+                  ]}>
+                  %
+                </Text>
+              </View>
             </View>
 
             <View
