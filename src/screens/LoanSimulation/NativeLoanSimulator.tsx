@@ -154,7 +154,7 @@ const NativeLoanSimulator = ({
           height: 25,
           width: 100,
           position: 'absolute',
-          left: -5,
+          left: 5,
           top: -45,
         }}>
         <ImageVariant
@@ -379,7 +379,7 @@ const NativeLoanSimulator = ({
                   fonts.bold,
                   { flex: 1 },
                 ]}>
-                {extractFactor('TI')}%
+                {extractFactor('TI') ?? 0}%
               </Text>
             </View>
 
