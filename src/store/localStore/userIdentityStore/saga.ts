@@ -19,6 +19,7 @@ import {
   successGetFAQsAction,
   successGetSavedCardsAction,
   successGetTermsAndConditionsAction,
+  successGetValifyConfigAction,
   successGetValifyTokenAction,
   successUpdatePasswordAction,
   successUpdateProfileAction,
@@ -31,12 +32,14 @@ import {
   GET_SAVED_CARDS,
   GET_TERMS_CONDITIONS,
   GET_TOKEN,
+  GET_VALIFY_CONFIG,
   UPDATE_PASSWORD,
   UPDATE_PROFILE,
   UPLOAD_DOCUMENT,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
 import { CardObject } from '@/types/schemas/card';
+import { ValifyConfigResponse } from './types';
 
 function* getIdentityVerificationToken(
   data: AnyAction,
@@ -177,6 +180,22 @@ function* fetchFAQsList(): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
+
+function* fetchValifyConfig(): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const identityServices = new UserIdentityServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const valifyConfig: ValifyConfigResponse =
+      yield identityServices.fetchValifyConfig();
+    yield put(successGetValifyConfigAction(valifyConfig));
+  } catch (e) {
+    yield put(errorGetValifyTokenAction(e));
+    LoggerService.error(e);
+  }
+}
+
 export function* UserIdentitySagas() {
   yield takeEvery(GET_TOKEN, getIdentityVerificationToken);
   yield takeEvery(GET_FAQS, fetchFAQsList);
@@ -187,4 +206,5 @@ export function* UserIdentitySagas() {
   yield takeEvery(UPDATE_PROFILE, updateProfile);
   yield takeEvery(FETCH_DOCUMENT, fetchDocuments);
   yield takeEvery(GET_DOCUMENT_BY_ID, fetchDocumentContent);
+  yield takeEvery(GET_VALIFY_CONFIG, fetchValifyConfig);
 }

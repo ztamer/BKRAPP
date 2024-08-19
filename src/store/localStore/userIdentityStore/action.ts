@@ -17,6 +17,9 @@ import {
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
+  GET_VALIFY_CONFIG,
+  GET_VALIFY_CONFIG_ERROR,
+  GET_VALIFY_CONFIG_SUCCESS,
   PROCESS_STEP,
   SCAN,
   SCAN_ERROR,
@@ -31,6 +34,7 @@ import {
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
+import { ValifyConfigResponse } from './types';
 
 export const updateOnboardingProcessStepAction = (step: string) => ({
   type: PROCESS_STEP,
@@ -50,6 +54,24 @@ export const errorGetValifyTokenAction = (error: any) => ({
   type: GET_TOKEN_ERROR,
   payload: error,
 });
+
+export const getValifyConfigAction = (req?: any) => ({
+  type: GET_VALIFY_CONFIG,
+  payload: req,
+});
+
+export const successGetValifyConfigAction = (
+  response: ValifyConfigResponse,
+) => ({
+  type: GET_VALIFY_CONFIG_SUCCESS,
+  payload: response,
+});
+
+export const errorGetValifyConfigAction = (error: any) => ({
+  type: GET_VALIFY_CONFIG_ERROR,
+  payload: error,
+});
+
 export const updatePasswordAction = (req?: any) => ({
   type: UPDATE_PASSWORD,
   payload: req,

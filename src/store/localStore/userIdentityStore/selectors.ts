@@ -27,3 +27,7 @@ export const getLoaderSelector = (state: any) => {
 export const getErrorSelector = (state: any) => {
   state[VALIFY_KEY_IN_STORE]?.error;
 };
+
+export const getValifyConfigSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.valifyConfig;
+};

@@ -20,6 +20,9 @@ import {
   GET_TOKEN,
   GET_TOKEN_ERROR,
   GET_TOKEN_SUCCESS,
+  GET_VALIFY_CONFIG,
+  GET_VALIFY_CONFIG_ERROR,
+  GET_VALIFY_CONFIG_SUCCESS,
   PROCESS_STEP,
   SCAN,
   SCAN_ERROR,
@@ -44,6 +47,7 @@ const initialState = {
   biometricDetails: null,
   biometricSecret: null,
   faqList: null,
+  valifyConfig: null,
 };
 
 export const UserIdentityReducer = produce(
@@ -51,6 +55,9 @@ export const UserIdentityReducer = produce(
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;
     switch (action.type) {
+      case GET_VALIFY_CONFIG:
+        draft.loading = true;
+        break;
       case PROCESS_STEP:
         draft.currentStep = action.payload;
         break;
@@ -147,6 +154,14 @@ export const UserIdentityReducer = produce(
         draft.faqList = action.payload;
         break;
       case GET_FAQS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_VALIFY_CONFIG_SUCCESS:
+        draft.loading = false;
+        draft.valifyConfig = action.payload;
+        break;
+      case GET_VALIFY_CONFIG_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

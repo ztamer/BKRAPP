@@ -50,6 +50,35 @@ export class UserIdentityServices {
         });
     });
   }
+
+  /**
+   * Get Valify Config
+   * returns the bundle key and the valify link
+   * @returns {Promise}
+   */
+
+  fetchValifyConfig() {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.VALIFY
+            .GET_VALIFY_CONFIG,
+          {},
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+
   /**
    * Get terms & conditions
    * @returns {Promise}
