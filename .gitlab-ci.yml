@@ -121,7 +121,6 @@ build:android:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
-    - job: code_review
   artifacts:
     when: always
     expose_as: 'Android'
@@ -143,7 +142,6 @@ build:android-qa:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
-    - job: code_review
   artifacts:
     when: always
     expose_as: 'Android'
@@ -165,7 +163,6 @@ build:android-sit:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
-    - job: code_review
   artifacts:
     when: always
     expose_as: 'Android'
@@ -265,7 +262,6 @@ ios_build_dev:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
-    - job: code_review
   before_script:
     - export PROJECT_DIR=${CI_PROJECT_DIR}
     #- echo "changing versionName from the gitlab Tag "
