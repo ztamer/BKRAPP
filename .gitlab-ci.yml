@@ -117,7 +117,6 @@ build:android:
     - docker
   only:
     - develop
-    - /^release\/.+$/
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
@@ -159,7 +158,7 @@ build:android-sit:
   tags:
     - docker
   only:
-    - release/qa
+    - release/sit
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
