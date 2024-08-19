@@ -135,6 +135,15 @@ const NativeLoanSimulator = ({
     TI: parseFloat(extractFactor('TI')),
     LT: tenur,
   };
+
+  const totalLoanAmount = parseFloat(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/restrict-plus-operands
+    calculateDynamicFormula(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      calculatorConfig?.formulas[0]?.value,
+      params,
+    ) + 2.144,
+  ).toFixed(2);
   return (
     <SafeScreen
       title={'Calculator'}
@@ -239,7 +248,7 @@ const NativeLoanSimulator = ({
               gutters.paddingBottom_16,
               borders.rounded_20,
               styles.container,
-              layout.fullWidth,
+              { flex: 1 },
             ]}>
             <View style={[layout.row, gutters.marginVertical_10]}>
               <View
@@ -335,14 +344,7 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {parseFloat(
-                    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/restrict-plus-operands
-                    calculateDynamicFormula(
-                      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                      calculatorConfig?.formulas[0]?.value,
-                      params,
-                    ) + 2.144,
-                  ).toFixed(2)}
+                  {Number.isNaN(totalLoanAmount) ? 0 : totalLoanAmount}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -359,7 +361,7 @@ const NativeLoanSimulator = ({
                 style={[
                   layout.row,
                   gutters.columnGap_5,
-                  gutters.marginHorizontal_16,
+                  gutters.marginHorizontal_20,
                 ]}>
                 <Text
                   style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>

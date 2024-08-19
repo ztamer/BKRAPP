@@ -87,7 +87,7 @@ const MerchantList = ({
         previousSelectedMerchantType.id !== merchantCategory.id
       ) {
         dispatch(setSelectedMerchantTypeAction(merchantCategory));
-        handleQuery();
+        handleQuery(0);
       }
     }
   }, [merchantCategory, previousSelectedMerchantType?.id]);
@@ -109,7 +109,7 @@ const MerchantList = ({
   };
 
   useEffect(() => {
-    handleQuery();
+    handleQuery(0);
     return () => {
       dispatch(getMerchantCurrentPageAction(1));
       dispatch(resetUniversitiesAction());
