@@ -105,10 +105,11 @@ code_review:
     - master
   allow_failure: true
 
-.build_android_template: &build_android
+build:android:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   script:
+    - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
 
@@ -116,10 +117,51 @@ code_review:
     - docker
   only:
     - develop
-    - master
+    - /^release\/.+$/
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+    - job: code_review
+  artifacts:
+    when: always
+    expose_as: 'Android'
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+    expire_in: '3600'
 
-build:android:
-  <<: *build_android
+build:android-qa:
+  stage: build
+  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  script:
+    - mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  tags:
+    - docker
+  only:
+    - release/qa
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+    - job: code_review
+  artifacts:
+    when: always
+    expose_as: 'Android'
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+    expire_in: '3600'
+
+build:android-sit:
+  stage: build
+  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  script:
+    - mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  tags:
+    - docker
+  only:
+    - release/qa
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
@@ -232,9 +274,17 @@ ios_build_dev:
     # updating the info.plist for stg
     #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/FabMisr copy-Info.plist"
     #- echo $newVersionName
+    - |-
+      if [[ $CI_COMMIT_BRANCH == "develop" ]]; then
+        mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
+      elif [[ $CI_COMMIT_BRANCH == "release/qa" ]]; then
+        mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
+      elif [[ $CI_COMMIT_BRANCH == "release/sit" ]]; then
+        mv $CI_PROJECT_DIR/env.sit.json $CI_PROJECT_DIR/env.json
+      fi
   only:
     - develop
-    - master
+    - /^release\/.+$/
 
 .deliver_android: &deliver_android
   stage: deliver
@@ -258,7 +308,40 @@ deliver_android:firebase:
     - firebase appdistribution:distribute
       android/app/build/outputs/apk/release/app-release.apk --app
       $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "DEV release - ${CI_COMMIT_MESSAGE}"
+  only:
+    - develop
+    - master
   when: manual
+
+deliver_android-qa:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-qa
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "QA release - ${CI_COMMIT_MESSAGE}"
+  only:
+    - release/qa
+  when: manual
+
+deliver_android-sit:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-sit
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "SIT release - ${CI_COMMIT_MESSAGE}"
+  only:
+    - release/sit
+  when: manual
+
 # deliver_huawei:firebase:
 #   <<: *deliver_android
 #   needs:
@@ -286,5 +369,5 @@ deliver_ios:firebase:
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
   only:
     - develop
-    - master
+    - /^release\/.+$/
   when: manual

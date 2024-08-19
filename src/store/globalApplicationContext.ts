@@ -17,12 +17,13 @@ import {
 import { getI18n } from 'react-i18next';
 import { Platform } from 'react-native';
 
-import { getNestedObject } from '@/helpers/utils';
+import { getNestedObject, isIOS } from '@/helpers/utils';
 import activeModules from '@/store/modules';
 import _ from 'lodash';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 import { showAlertAction } from './localStore/alertStore/action';
 import { ErrorMessagePayload } from './localStore/alertStore/types';
+import * as env from '../../env.json';
 
 class GlobalApplicationContext
   extends ApplicationContext
@@ -109,12 +110,7 @@ class GlobalApplicationContext
   }
 
   getAppVersion() {
-    // DEV;
-    // return 'oSfSrzuiq9pK';
-    // QA
-    //return 'VNYnMlvjxJNY';
-    // SIT
-    return 'sEVzZeh8YZfG';
+    return isIOS ? env.IOS_KEY : env.ANDROID_KEY;
   }
 
   getCurrentLanguage(): string {
