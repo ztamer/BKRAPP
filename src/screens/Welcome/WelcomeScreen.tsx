@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, SafeAreaView } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -23,11 +23,11 @@ const WelcomeScreen: React.FC = () => {
   };
 
   return (
-    <View
+    <SafeAreaView
       style={[
-        layout.flex_1,
         layout.center,
         layout.fullWidth,
+        layout.fullHeight,
         backgrounds.primary,
       ]}>
       <Image source={images.completeLogoLight} />
@@ -38,7 +38,7 @@ const WelcomeScreen: React.FC = () => {
         width={moderateScale(250)}
         height={moderateScale(48)}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

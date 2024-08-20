@@ -31,6 +31,7 @@ import {
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Route {
   name: string;
@@ -114,83 +115,85 @@ function BottomTabNavigator() {
       onReady={onNavigationContainerReady}
       onStateChange={onStateChange}
       independent>
-      <Animated.View
-        entering={FadeIn}
-        layout={AnimatedLayout.springify()}
-        style={[layout.fullHeight, backgrounds.base]}>
-        <Tab.Navigator
-          screenOptions={{
-            tabBarStyle: {
-              position: 'absolute',
-              borderTopLeftRadius: 20,
-              borderTopRightRadius: 20,
-              backgroundColor: 'white',
-              borderColor: '#F8F8F8',
-              height: 60,
-              paddingBottom: 5,
-            },
-          }}
-          initialRouteName={Pages.HOME_SCREEN}>
-          <Tab.Screen
-            name={'Home'}
-            component={MainStackNavigator}
-            options={tabScreenOptionStyle}
-            listeners={({ navigation }) => ({
-              tabPress: e => {
-                e.preventDefault();
-                navigation.reset({
-                  index: 0,
-                  routes: [{ name: 'Home' }],
-                });
+      <SafeAreaView>
+        <Animated.View
+          entering={FadeIn}
+          layout={AnimatedLayout.springify()}
+          style={[layout.fullHeight, backgrounds.base]}>
+          <Tab.Navigator
+            screenOptions={{
+              tabBarStyle: {
+                position: 'absolute',
+                borderTopLeftRadius: 20,
+                borderTopRightRadius: 20,
+                backgroundColor: 'white',
+                borderColor: '#F8F8F8',
+                height: 60,
+                paddingBottom: 5,
               },
-            })}
-          />
-          <Tab.Screen
-            name={'Calculator'}
-            component={SimulatorStackNavigator}
-            options={tabScreenOptionStyle}
-            listeners={({ navigation }) => ({
-              tabPress: e => {
-                e.preventDefault();
-                navigation.reset({
-                  index: 0,
-                  routes: [{ name: 'Calculator' }],
-                });
-              },
-            })}
-          />
-          <Tab.Screen
-            name={'My Loans'}
-            component={
-              isUserAuthenticated ? LoanStackNavigator : UnderConstruction
-            }
-            options={tabScreenOptionStyle}
-            listeners={({ navigation }) => ({
-              tabPress: e => {
-                e.preventDefault();
-                navigation.reset({
-                  index: 0,
-                  routes: [{ name: 'My Loans' }],
-                });
-              },
-            })}
-          />
-          <Tab.Screen
-            name={'Profile'}
-            component={ProfileStackNavigator}
-            options={tabScreenOptionStyle}
-            listeners={({ navigation }) => ({
-              tabPress: e => {
-                e.preventDefault();
-                navigation.reset({
-                  index: 0,
-                  routes: [{ name: 'Profile' }],
-                });
-              },
-            })}
-          />
-        </Tab.Navigator>
-      </Animated.View>
+            }}
+            initialRouteName={Pages.HOME_SCREEN}>
+            <Tab.Screen
+              name={'Home'}
+              component={MainStackNavigator}
+              options={tabScreenOptionStyle}
+              listeners={({ navigation }) => ({
+                tabPress: e => {
+                  e.preventDefault();
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Home' }],
+                  });
+                },
+              })}
+            />
+            <Tab.Screen
+              name={'Calculator'}
+              component={SimulatorStackNavigator}
+              options={tabScreenOptionStyle}
+              listeners={({ navigation }) => ({
+                tabPress: e => {
+                  e.preventDefault();
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Calculator' }],
+                  });
+                },
+              })}
+            />
+            <Tab.Screen
+              name={'My Loans'}
+              component={
+                isUserAuthenticated ? LoanStackNavigator : UnderConstruction
+              }
+              options={tabScreenOptionStyle}
+              listeners={({ navigation }) => ({
+                tabPress: e => {
+                  e.preventDefault();
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'My Loans' }],
+                  });
+                },
+              })}
+            />
+            <Tab.Screen
+              name={'Profile'}
+              component={ProfileStackNavigator}
+              options={tabScreenOptionStyle}
+              listeners={({ navigation }) => ({
+                tabPress: e => {
+                  e.preventDefault();
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Profile' }],
+                  });
+                },
+              })}
+            />
+          </Tab.Navigator>
+        </Animated.View>
+      </SafeAreaView>
     </NavigationContainer>
   );
 }

@@ -22,6 +22,7 @@ import { Languages } from '@/enums/Languages';
 import { BaseHeader } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -154,7 +155,7 @@ function TipsScreen() {
     );
   };
   return (
-    <>
+    <SafeAreaView style={[layout.fullHeight]}>
       <View style={[backgrounds.light]}>
         <BaseHeader
           showSkipIntro
@@ -244,7 +245,7 @@ function TipsScreen() {
           />
         </View>
       </View>
-    </>
+    </SafeAreaView>
   );
 }
 

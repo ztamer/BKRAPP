@@ -47,9 +47,7 @@ function App() {
             <BottomSheetModalProvider>
               <Provider store={store}>
                 <QueryClientProvider client={queryClient}>
-                  <SafeAreaView>
-                    <ApplicationNavigator />
-                  </SafeAreaView>
+                  <ApplicationNavigator />
                 </QueryClientProvider>
                 <GlobalLoader />
                 <OtpModal />
