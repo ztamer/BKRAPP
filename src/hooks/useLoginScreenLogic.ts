@@ -60,7 +60,7 @@ export function useLoginScreenLogic() {
     try {
       dispatch(LoaderModule.actions.hideLoaderAction());
       if (!isUserAuthenticated && path && path.redirectUrl) {
-        return await WebBrowser.openAuthSessionAsync(
+        const result = await WebBrowser.openAuthSessionAsync(
           path.redirectUrl as string,
           'mob://',
           {
@@ -68,10 +68,19 @@ export function useLoginScreenLogic() {
             showInRecents: false,
             showTitle: false,
             windowName: 'signup/login',
+
             presentationStyle:
               WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
           },
         );
+        if (
+          result.type === WebBrowser.WebBrowserResultType.CANCEL ||
+          WebBrowser.WebBrowserResultType.DISMISS
+        ) {
+          dispatch(AuthModule.actions.clearKeycloakLogin());
+        }
+        return result;
+
         // return await WebBrowser.openAuthSessionAsync(path.redirectUrl);
       }
       return null;
