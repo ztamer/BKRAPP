@@ -35,8 +35,6 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
     onPress(id);
   };
 
-  console.log('i18next.language: ', i18next.language);
-
   return (
     <View style={[gutters.paddingBottom_40]}>
       <BaseText
