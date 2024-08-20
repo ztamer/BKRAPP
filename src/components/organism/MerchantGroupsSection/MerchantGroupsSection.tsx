@@ -35,6 +35,8 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
     onPress(id);
   };
 
+  console.log('i18next.language: ', i18next.language);
+
   return (
     <View style={[gutters.paddingBottom_40]}>
       <BaseText
@@ -62,7 +64,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
             ]}>
             <View style={[layout.relative, layout.fullHeight]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {i18next.language === Languages.AR ? item.nameAr : item.nameEn}
+                {item?.title?.[i18next.language] ?? item?.title?.[Languages.AR]}
               </BaseText>
               <ImageVariant
                 source={images.common.schoolsIllustration}
