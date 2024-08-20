@@ -36,7 +36,6 @@ import {
   UserInformationScreen,
   UserProfileDetails,
   VerifyMobileNumberOrEmail,
-  WelcomeScreen,
   FAQsScreen,
   LoanRequestDetails,
   UploadedDocuments,
@@ -168,8 +167,7 @@ function OnboardingStackNavigator() {
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.WELCOME_SCREEN}>
-      <Stack.Screen name={Pages.WELCOME_SCREEN} component={WelcomeScreen} />
+      initialRouteName={Pages.TIPS_SCREEN}>
       <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
     </Stack.Navigator>
   );
