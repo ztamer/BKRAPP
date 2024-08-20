@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     paddingRight: 14,
     paddingLeft: 14,
-    paddingBottom: 60,
+    paddingBottom: 80,
     paddingTop: 60,
   },
   img: {

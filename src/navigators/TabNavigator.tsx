@@ -117,7 +117,7 @@ function BottomTabNavigator() {
       <Animated.View
         entering={FadeIn}
         layout={AnimatedLayout.springify()}
-        style={[layout.flex_1, backgrounds.base]}>
+        style={[layout.fullHeight, backgrounds.base]}>
         <Tab.Navigator
           screenOptions={{
             tabBarStyle: {

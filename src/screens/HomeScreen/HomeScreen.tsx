@@ -12,6 +12,7 @@ import {
 } from '@/components/organism';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
@@ -20,6 +21,7 @@ import { CurrentUser } from '@/types/schemas/types';
 import { BaseButton } from '@/components/atoms';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { useTranslation } from 'react-i18next';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { layout, gutters, borders, backgrounds, fonts } = useTheme();
@@ -63,77 +65,73 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
       onNotificationPress={() =>
         navigation.navigate(Pages.NOTIFICATION_SCREEN)
       }>
-      <View
-        style={[
-          backgrounds.base,
-          gutters.paddingHorizontal_14,
-          borders.rounded_24,
-          gutters.marginBottom_24,
-          { height: Dim.getDimension(1100) },
-        ]}>
-        {!isUserAuthenticated && (
-          <View
-            style={[
-              borders.rounded_20,
-              layout.row,
-              layout.justifyBetween,
-              layout.center,
-              layout.fullWidth,
-              gutters.columnGap_10,
-              gutters.padding_10,
-              gutters.marginVertical_16,
-              borders.roundedTopEnd_20,
-              borders.roundedTopStart_20,
-              backgrounds.primaryLight500,
-            ]}>
-            <View style={[layout.width60]}>
-              <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
-                {t('already_registered')}
-              </Text>
-              <Text style={[fonts.textDark, fonts.textLeft]}>
-                {t('login_description')}
-              </Text>
+      <SafeAreaView>
+        <View
+          style={[
+            backgrounds.base,
+            gutters.paddingHorizontal_14,
+            borders.rounded_24,
+            gutters.marginBottom_24,
+            { height: Dim.getDimension(1100) },
+          ]}>
+          {!isUserAuthenticated && (
+            <View
+              style={[
+                borders.rounded_20,
+                layout.row,
+                layout.justifyBetween,
+                layout.center,
+                layout.fullWidth,
+                gutters.columnGap_10,
+                gutters.padding_10,
+                gutters.marginVertical_16,
+                borders.roundedTopEnd_20,
+                borders.roundedTopStart_20,
+                backgrounds.primaryLight500,
+              ]}>
+              <View style={[layout.width60]}>
+                <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+                  {t('already_registered')}
+                </Text>
+                <Text style={[fonts.textDark, fonts.textLeft]}>
+                  {t('login_description')}
+                </Text>
+              </View>
+              <BaseButton
+                onPress={() => handleLoginPress()}
+                label={t('login:LoginScreen.Login_btn')}
+                type={'darkPrimary'}
+                labelStyle={[{ color: '#C3D72D' }]}
+              />
             </View>
-            <BaseButton
-              onPress={() => handleLoginPress()}
-              label={t('login:LoginScreen.Login_btn')}
-              type={'darkPrimary'}
-              labelStyle={[{ color: '#C3D72D' }]}
-            />
-          </View>
-        )}
-        {isUserAuthenticated && loanRequest && (
-          <View
-            style={[
-              gutters.marginTop_16,
-              gutters.marginBottom_30,
-              layout.fullWidth,
-            ]}>
-            <LoanCard
-              cardHeight={moderateScale(145)}
-              key={loanRequest.id}
-              loan={loanRequest}
-              handleDetails={() => {
-                navigation.navigate(Navigator.LOANS, {
-                  screen: Pages.LOAN_REQUEST_DETAILS,
-                  params: {
-                    item: loanRequest,
-                  },
-                });
-              }}
-            />
-          </View>
-        )}
-        <BestDealsSection showPagination onPress={() => {}} />
-        <FeaturedSection
-          onPress={(item: any) => {
-            navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
-              orgDetails: item,
-            });
-          }}
-        />
-        <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
-      </View>
+          )}
+          {isUserAuthenticated && loanRequest && (
+            <View
+              style={[
+                gutters.marginTop_16,
+                gutters.marginBottom_30,
+                layout.fullWidth,
+              ]}>
+              <LoanCard
+                cardHeight={moderateScale(145)}
+                key={loanRequest.id}
+                loan={loanRequest}
+                handleDetails={() => {
+                  navigation.navigate(Navigator.LOANS, {
+                    screen: Pages.LOAN_REQUEST_DETAILS,
+                    params: {
+                      item: loanRequest,
+                    },
+                  });
+                }}
+              />
+            </View>
+          )}
+          <BestDealsSection showPagination onPress={() => {}} />
+          <FeaturedSection data={FEATURED} onPress={() => {}} />
+          <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
+        </View>
+      </SafeAreaView>
     </BusinessProcessWrapper>
   );
 }

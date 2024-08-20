@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
@@ -75,7 +75,7 @@ function BusinessProcessWrapper({
     );
   };
   return (
-    <SafeAreaView style={[layout.flex_1, backgrounds.base]}>
+    <View style={[layout.flex_1, backgrounds.base]}>
       {renderHeader()}
       <Animated.ScrollView
         onScroll={scrollHandler}
@@ -87,11 +87,11 @@ function BusinessProcessWrapper({
           layout.left0,
           gutters.paddingTop_180,
           gutters.paddingBottom_40,
-          gutters.negative_marginTop_24,
+          gutters.negative_marginTop_20,
         ]}>
         <View>{children}</View>
       </Animated.ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 export default BusinessProcessWrapper;

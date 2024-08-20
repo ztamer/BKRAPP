@@ -12,7 +12,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		4ACC81BEA37D40B036704DE9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 55B15018E8907F5F27CA13BF /* PrivacyInfo.xcprivacy */; };
-		8097CDB196F62828AA2CC20B /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		839F7D002C64D3AA00DC5B1A /* ios-video-splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */; };
 		83CEA1D82C63E24100E2DBC7 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */; };
@@ -75,7 +75,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8097CDB196F62828AA2CC20B /* (null) in Frameworks */,
+				8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */,
 				AD6A27061059865969A9E78D /* libPods-FabMisr.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -707,7 +707,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CFLAGS = "$(inherited)  ";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -777,7 +780,10 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_CFLAGS = "$(inherited)  ";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
