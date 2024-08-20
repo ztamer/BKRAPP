@@ -53,10 +53,10 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
-  const { openLink } = useLoginScreenLogic();
+  const { startKeyClockLogin } = useLoginScreenLogic();
 
   const handleLoginPress = () => {
-    void openLink();
+    void startKeyClockLogin();
   };
   return (
     <BusinessProcessWrapper

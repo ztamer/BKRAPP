@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 const PaymentPage = () => {
   const intObjPayment: string = useSelector(getPaymentInitiatorSelector);
@@ -23,7 +24,7 @@ const PaymentPage = () => {
           uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment}`,
         }}
         onError={(e: any) => {
-          console.eror(e);
+          console.error(e);
         }}
         onHttpError={(e: any) => {
           console.error('httperror', e?.nativeEvent);

@@ -47,7 +47,7 @@ function IdentityScanner({
           <ActivityIndicator size={'large'} />
         </View>
       ) : (
-        <>
+        <View style={gutters.marginHorizontal_10}>
           <Stepper steps={steps} />
           <View style={[gutters.marginVertical_20, gutters.rowGap_18]}>
             <BaseText
@@ -92,7 +92,7 @@ function IdentityScanner({
               }
             />
           </View>
-        </>
+        </View>
       )}
     </SafeScreen>
   );

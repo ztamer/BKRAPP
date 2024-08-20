@@ -17,7 +17,7 @@ export const APIS: any = {
   AUTH: {
     LOGIN: {
       url: `${API_BASIC_URL.UNSECURED_API}login/oauth2/code/fabmisr-front-client`,
-      method: 'POST',
+      method: 'GET',
       useMock: USE_MOCK,
       mock: Mock.AuthenticationMock.Login,
     },
@@ -112,6 +112,10 @@ export const APIS: any = {
       method: 'GET',
     },
     VALIFY: {
+      GET_VALIFY_CONFIG: {
+        url: `${API_BASIC_URL.PUBLIC_API}valify/config`,
+        method: 'GET',
+      },
       GET_VALIFY_TOKEN: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/accessToken`,
         method: 'GET',
@@ -127,6 +131,7 @@ export const APIS: any = {
       FEATURED: {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/featured`,
         method: 'GET',
+        useMock: false,
       },
       GET_UNIVERSITIES: {
         url: `${API_BASIC_URL.PUBLIC_API}merchant`,

@@ -1,11 +1,9 @@
 import i18next from 'i18next/index';
 
-export const VALIFY_BASE_URL = 'https://www.valifystage.com/';
-export const BUNDLE_KEY = '98b65e1fc6fd47f49f746c84408f98f7';
 export const OCR_LAUNCHING_PARAMS = {
   access_token: null,
-  base_url: VALIFY_BASE_URL,
-  bundle_key: BUNDLE_KEY,
+  base_url: null,
+  bundle_key: null,
   language: i18next.language ?? 'en',
   data_validation: true,
   return_data_validation_error: true,
@@ -19,8 +17,8 @@ export const OCR_LAUNCHING_PARAMS = {
 
 export const FACEMATCH_PARAMS = {
   access_token: null,
-  base_url: VALIFY_BASE_URL,
-  bundle_key: BUNDLE_KEY,
+  base_url: null,
+  bundle_key: null,
   language: i18next.language ?? 'en',
   enable_smile: true,
   enable_look_left: true,

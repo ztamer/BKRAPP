@@ -15,6 +15,7 @@ import { BaseButton, Illustration } from '@/components/atoms';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
 import { useTranslation } from 'react-i18next';
 import { PINCodeInput } from '@/components/organism';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 type PINModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,

@@ -103,12 +103,12 @@ const RegistrationScreen = ({
       </View>
     </TouchableWithoutFeedback>
   );
-  const { openLink } = useLoginScreenLogic();
+  const { startKeyClockLogin } = useLoginScreenLogic();
   const handleAcceptTerms = () => {
     setAcceptTerms(prev => !prev);
   };
   const handleAlreadyRegistered = () => {
-    void openLink();
+    void startKeyClockLogin();
   };
   const handlePassword = (val: string) => {
     setPassword(val);

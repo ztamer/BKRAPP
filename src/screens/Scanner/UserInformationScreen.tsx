@@ -28,8 +28,6 @@ import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { CurrentUser } from '@/types/schemas/types';
 import { useTheme } from '@/theme';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
-import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
@@ -57,9 +55,6 @@ const UserInformationScreen = ({
     AuthModule.selectors.getAuthUserSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
-    getSelectedMerchantSelector,
-  );
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
 
@@ -149,6 +144,7 @@ const UserInformationScreen = ({
     }
   };
 
+  // NO IDEA WHY THIS IS HERE AND IF IT'S EVEN NEEDED
   const dataValifyMapper = (ocrResponse: OcrResult) => {
     let userDataObj = {};
     if (!isUserAuthenticated) {
@@ -188,7 +184,7 @@ const UserInformationScreen = ({
         form_employment_type: task?.data?.form_employment_type || 'S',
         approved_amount: task?.data?.approved_amount || '',
         plan: task?.data?.plan || false,
-        academic_year_id: levelDetails.academicYear?.id,
+        // academic_year_id: levelDetails.academicYear?.id,
       };
     }
 

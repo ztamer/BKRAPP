@@ -58,7 +58,12 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
 
         if (url.includes('code') && url.includes('state')) {
           const queryParams = globalApplicationContext.parseUrlQueryParams(url);
-          dispatch(AuthModule.actions.authLoginRequestAction(queryParams));
+
+          dispatch(
+            AuthModule.actions.authLoginRequestAction({
+              queryParams,
+            }),
+          );
         }
       }
 

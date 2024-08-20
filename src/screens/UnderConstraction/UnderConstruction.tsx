@@ -11,7 +11,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 const UnderConstruction = () => {
   const { t } = useTranslation('common');
   const { gutters, layout, images } = useTheme();
-  const { openLink } = useLoginScreenLogic();
+  const { startKeyClockLogin } = useLoginScreenLogic();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -43,7 +43,7 @@ const UnderConstruction = () => {
               />
               <TouchableOpacity
                 onPress={() => {
-                  void openLink();
+                  void startKeyClockLogin();
                 }}
                 style={gutters.padding_20}>
                 <BaseText

@@ -4,6 +4,7 @@ import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 
 interface Step {
   label?: string;
@@ -21,7 +22,13 @@ const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
   const { gutters, layout, borders } = useTheme();
 
   return (
-    <View style={[layout.row, layout.rowHCenter, gutters.columnGap_14]}>
+    <View
+      style={[
+        layout.row,
+        layout.rowHCenter,
+        gutters.columnGap_14,
+        { justifyContent: 'space-evenly' },
+      ]}>
       {steps.map((step, index) => (
         <View key={index} style={[layout.col, layout.itemsCenter]}>
           <View style={borders.rounded_12}>
@@ -34,7 +41,11 @@ const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
                     step.status === 'done' || step.status === 'current'
                       ? styles.activeLine
                       : styles.inactiveLine,
-                    { width: width ? moderateScale(width) : moderateScale(56) },
+                    {
+                      width: width
+                        ? moderateScale(width)
+                        : moderateScale(SCREEN_WIDTH * (index / steps.length)),
+                    },
                   ]}
                 />
                 <View

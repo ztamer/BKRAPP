@@ -7,7 +7,11 @@ import {
   errorGetScanDataAction,
   successGetScanDataAction,
 } from '@/store/localStore/userIdentityStore/action';
-import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  getValifyConfigSelector,
+  getValifyTokenSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
+import { ValifyConfigResponse } from '@/store/localStore/userIdentityStore/types';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { LivenessRootResponse } from '@/types/valify/valifyLivenessResponseType';
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
@@ -32,6 +36,9 @@ export const useValifyOCR = ({
 
   // Params
   const token = useSelector(getValifyTokenSelector);
+  const valifyConfig: ValifyConfigResponse = useSelector(
+    getValifyConfigSelector,
+  );
 
   // Camera Permission
   const requestCameraPermission = async () => {
@@ -64,6 +71,7 @@ export const useValifyOCR = ({
 
   // Effects
   useEffect(() => {
+    dispatch(UserIdentityModule.actions.getValifyConfigAction());
     void requestCameraPermission();
     if (token) {
       setAuthToken(token as string);
@@ -147,76 +155,88 @@ export const useValifyOCR = ({
   // Scanning Actions
 
   const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
-    await startLiveness({
-      ...FACEMATCH_PARAMS,
-      access_token: authToken,
-      facematch_ocr_transactionId:
-        response.nameValuePairs.ocrResult?.ocrResult.transactionIdFront,
-    })
-      .then((faceMatchResponse: string) => {
-        const parsedFaceMatchResponse: LivenessRootResponse =
-          JSON.parse(faceMatchResponse);
-        const faceMatchValidityTest =
-          parsedFaceMatchResponse &&
-          parsedFaceMatchResponse?.nameValuePairs &&
-          parsedFaceMatchResponse?.nameValuePairs?.state === 'SUCCESS';
-        if (faceMatchValidityTest) {
-          dispatch(successGetScanDataAction(response));
-          // Add a loader here
-          navigate(Pages.USER_INFORMATION_SCREEN);
-        }
-        const { errorCode, errorMessage } =
-          parsedFaceMatchResponse.nameValuePairs;
-        void handleLivenessErrors({
-          errorCode,
-          errorMessage,
-        });
+    if (valifyConfig) {
+      await startLiveness({
+        ...FACEMATCH_PARAMS,
+        base_url: valifyConfig.baseUrl,
+        bundle_key: valifyConfig.bundleKey,
+        access_token: authToken,
+        facematch_ocr_transactionId:
+          response.nameValuePairs.ocrResult?.ocrResult.transactionIdFront,
       })
-      .catch(e => {
-        console.error('ERROR LIVENESS', e);
-      });
+        .then((faceMatchResponse: string) => {
+          const parsedFaceMatchResponse: LivenessRootResponse =
+            JSON.parse(faceMatchResponse);
+          const faceMatchValidityTest =
+            parsedFaceMatchResponse &&
+            parsedFaceMatchResponse?.nameValuePairs &&
+            parsedFaceMatchResponse?.nameValuePairs?.state === 'SUCCESS';
+          if (faceMatchValidityTest) {
+            dispatch(successGetScanDataAction(response));
+            // Add a loader here
+            navigate(Pages.USER_INFORMATION_SCREEN);
+          }
+          const { errorCode, errorMessage } =
+            parsedFaceMatchResponse.nameValuePairs;
+          void handleLivenessErrors({
+            errorCode,
+            errorMessage,
+          });
+        })
+        .catch(e => {
+          console.error('ERROR LIVENESS', e);
+        });
+    }
   };
 
   const handleStartOCR = () => {
-    startOCR({ ...OCR_LAUNCHING_PARAMS, access_token: authToken })
-      .then((ocrResponse: string) => {
-        const response: OCRResponseRoot = JSON.parse(ocrResponse);
-        const valifyValidityTest =
-          response &&
-          response?.nameValuePairs &&
-          response?.nameValuePairs?.state === 'SUCCESS';
-
-        if (valifyValidityTest) {
-          const { nationalIdBack, nationalIdFront } =
-            response.nameValuePairs.ocrResult.captures;
-
-          if (!nationalIdBack || !nationalIdFront) {
-            console.error(
-              'Invalid OCR captures:',
-              response.nameValuePairs.ocrResult.captures,
-            );
-          }
-
-          if (
-            response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
-          ) {
-            const delay = Platform.OS === 'ios' ? 400 : 0;
-
-            setTimeout(() => {
-              handleFaceMatchingAction(response);
-            }, delay);
-          }
-        } else {
-          console.error('invalid ocr response ', response);
-          dispatch(errorGetScanDataAction(response));
-          const { code, message } = response.nameValuePairs?.errors?.[0] ?? {};
-          void handleOCRErrors({
-            code,
-            message,
-          });
-        }
+    if (valifyConfig) {
+      startOCR({
+        ...OCR_LAUNCHING_PARAMS,
+        base_url: valifyConfig.baseUrl,
+        bundle_key: valifyConfig.bundleKey,
+        access_token: authToken,
       })
-      .catch(error => console.error('OCR ERROR', error));
+        .then((ocrResponse: string) => {
+          const response: OCRResponseRoot = JSON.parse(ocrResponse);
+          const valifyValidityTest =
+            response &&
+            response?.nameValuePairs &&
+            response?.nameValuePairs?.state === 'SUCCESS';
+
+          if (valifyValidityTest) {
+            const { nationalIdBack, nationalIdFront } =
+              response.nameValuePairs.ocrResult.captures;
+
+            if (!nationalIdBack || !nationalIdFront) {
+              console.error(
+                'Invalid OCR captures:',
+                response.nameValuePairs.ocrResult.captures,
+              );
+            }
+
+            if (
+              response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
+            ) {
+              const delay = Platform.OS === 'ios' ? 400 : 0;
+
+              setTimeout(() => {
+                handleFaceMatchingAction(response);
+              }, delay);
+            }
+          } else {
+            console.error('invalid ocr response ', response);
+            dispatch(errorGetScanDataAction(response));
+            const { code, message } =
+              response.nameValuePairs?.errors?.[0] ?? {};
+            void handleOCRErrors({
+              code,
+              message,
+            });
+          }
+        })
+        .catch(error => console.error('OCR ERROR', error));
+    }
   };
   return {
     launchOCR: handleStartOCR,

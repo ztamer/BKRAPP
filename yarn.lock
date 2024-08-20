@@ -2389,31 +2389,22 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@redux-saga/types/-/types-1.2.1.tgz#9403f51c17cae37edf870c6bc0c81c1ece5ccef8"
   integrity sha512-1dgmkh+3so0+LlBWRhGA33ua4MYr7tUOj+a9Si28vUi0IUFNbff1T3sgpeDJI/LaC75bBYnQ0A3wXjn0OrRNBA==
 
-"@retail/rise-frontend-business@1.1.3-alpha.0":
-  version "1.1.3-alpha.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.3-alpha.0.tgz#1c4582788c33302b06ed0b6d8867c40df6d001b9"
-  integrity sha512-8nfiA/5ucgfPFpMxOdKJeKDY978dvKL2iRb9qKugG4Vw3pn1a3mPwi8L7W17uqO2cBkGuVY4bTU+0HMAEoQ/7w==
+"@retail/rise-frontend-business@1.1.4", "@retail/rise-frontend-business@^1.1.4":
+  version "1.1.4"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.4.tgz#f0b681a6deebc6e27eb667de292788241182a4b1"
+  integrity sha512-rTnNxowk/513qFdMzn0XdRaYOiq83jEQsqLBvg/MCGPvK7Z+3oaM4Yrp6M9HjWc9wxxJzhMbaTY4V3QTdzYXOw==
   dependencies:
     "@platform/rise-frontend-core" "^4.2.0"
     ramda "^0.27.1"
     typedoc "^0.22.9"
 
-"@retail/rise-frontend-business@^1.1.3-alpha.0":
-  version "1.1.3"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-business/-/rise-frontend-business-1.1.3.tgz#734e87d42d443c6ebe3626236d70f39c0dee3011"
-  integrity sha512-RLcpL6oU1440QXTzcu8kD44lpj/9GTh22ou3hoNiEhG++QrWFMMbIHpEprvAatOcsz6VdVSpALUuoz+zc0kfXA==
+"@retail/rise-frontend-state-management@1.1.4":
+  version "1.1.4"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.4.tgz#0d6aeec4b04a966cf36ae7b70e1a1c4a6832c7ce"
+  integrity sha512-zZVX0HwZowpDpnlltqCsLCmEEXyaJoJBtfq9tCW20/TpSPGNUDuFxfRGfIpRKUXxMETRMdpF2Wo+pHPY1/JC6A==
   dependencies:
     "@platform/rise-frontend-core" "^4.2.0"
-    ramda "^0.27.1"
-    typedoc "^0.22.9"
-
-"@retail/rise-frontend-state-management@1.1.3-alpha.0":
-  version "1.1.3-alpha.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@retail/rise-frontend-state-management/-/rise-frontend-state-management-1.1.3-alpha.0.tgz#527599c696d1e70f73fb5109a20719050cc1f04c"
-  integrity sha512-sVRdDcXqPjRzt+j7LOtz1SZw+mkGhSS+rsM2ZqjDsmj4DKQGVq+4By4w+wM7UAZ3tdJbOODM92at4ty0X+tAZw==
-  dependencies:
-    "@platform/rise-frontend-core" "^4.2.0"
-    "@retail/rise-frontend-business" "^1.1.3-alpha.0"
+    "@retail/rise-frontend-business" "^1.1.4"
     immer "^8.0.0"
     loglevel "^1.7.1"
     ramda "^0.27.1"

@@ -54,10 +54,10 @@ const ProfileScreen = ({
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const { openLink } = useLoginScreenLogic();
+  const { startKeyClockLogin } = useLoginScreenLogic();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const handleLoginPress = () => {
-    void openLink();
+    void startKeyClockLogin();
   };
   const WIDTH_ICON = moderateScale(20);
   const TopBlocs: BlocsItem[] = [

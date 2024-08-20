@@ -29,7 +29,7 @@ const LoanValidationScreen = ({
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('300.000'),
   );
-  const { openLink } = useLoginScreenLogic();
+  const { startKeyClockLogin } = useLoginScreenLogic();
   const enhanceLoanModalRef = useRef<BottomSheetModal>(null);
 
   const handleButtonPress = () => {
@@ -42,7 +42,7 @@ const LoanValidationScreen = ({
     if (isUserAuthenticated) {
       navigation.navigate(Pages.HOME_SCREEN);
     } else {
-      void openLink();
+      void startKeyClockLogin();
     }
   };
   const handleEnhanceLoanBtn = () => {

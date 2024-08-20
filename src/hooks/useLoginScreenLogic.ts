@@ -27,11 +27,8 @@ export function useLoginScreenLogic() {
   }, [logoutUrl]);
 
   useEffect(() => {
-    dispatch(LoaderModule.actions.hideLoaderAction());
-    if (!isUserAuthenticated && !currentUser) {
-      dispatch(AuthModule.actions.startKeycloakLogin());
-    }
-  }, [isUserAuthenticated, currentUser, navigation, dispatch]);
+    openLink();
+  }, [isUserAuthenticated, path, path?.redirectUrl, dispatch]);
 
   const handleBackButtonPress = () => {
     navigation.goBack();
@@ -53,8 +50,15 @@ export function useLoginScreenLogic() {
     };
   }, [navigation]);
 
+  const startKeyClockLogin = () => {
+    if (!isUserAuthenticated && !currentUser) {
+      dispatch(AuthModule.actions.startKeycloakLogin());
+    }
+  };
+
   const openLink = async () => {
     try {
+      dispatch(LoaderModule.actions.hideLoaderAction());
       if (!isUserAuthenticated && path && path.redirectUrl) {
         return await WebBrowser.openAuthSessionAsync(
           path.redirectUrl as string,
@@ -77,5 +81,5 @@ export function useLoginScreenLogic() {
     }
   };
 
-  return { openLink };
+  return { startKeyClockLogin };
 }

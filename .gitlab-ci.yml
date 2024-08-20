@@ -275,7 +275,7 @@ ios_build_dev:
       elif [[ $CI_COMMIT_BRANCH == "release/qa" ]]; then
         mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
       elif [[ $CI_COMMIT_BRANCH == "release/sit" ]]; then
-        mv $CI_PROJECT_DIR/env.sit.json $CI_PROJECT_DIR/env.json
+        mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
       fi
   only:
     - develop
