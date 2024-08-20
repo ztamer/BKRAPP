@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { SetStateAction, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   ListRenderItem,
@@ -59,10 +59,15 @@ const MerchantList = ({
   const [title, setTitle] = useState<string>('');
   const [groupedUniversities, setGroupedUniversities] = useState<{
     [key: string]: MerchantBranchDto[] | null;
-  }>({});
+  } | null>({});
+
+  const [selectedUniversities, setSelectedUniversities] = useState<{
+    [key: string]: MerchantBranchDto[] | null;
+  } | null>(null);
+
   const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
-  const [scrollIndex, setScrollIndex] = useState<number>(0);
+  const [, setScrollIndex] = useState<number>(0);
   const [selectedSystem, setSelectedSystem] = useState<number>(0);
   const [educationalSystem, setEducationalSystem] = useState<
     EducationalSystem[] | null
@@ -107,6 +112,20 @@ const MerchantList = ({
       }),
     );
   };
+
+  useEffect(() => {
+    if (
+      selectedLetter !== '#' &&
+      selectedLetter != null &&
+      groupedUniversities != null
+    ) {
+      setSelectedUniversities(
+        groupedUniversities[selectedLetter] as SetStateAction<
+          MerchantBranchDto[] | null
+        >,
+      );
+    }
+  }, [selectedLetter, groupedUniversities]);
 
   useEffect(() => {
     handleQuery(0);
@@ -183,7 +202,7 @@ const MerchantList = ({
 
   useEffect(() => {
     if (startingLetters && startingLetters?.length > 0) {
-      setSelectedLetter(startingLetters[0]);
+      setSelectedLetter('#');
     }
   }, [startingLetters]);
 
@@ -228,16 +247,16 @@ const MerchantList = ({
     setSelectedLetter(letter);
   };
 
-  useEffect(() => {
-    if (
-      startingLetters &&
-      selectedLetter &&
-      verticalRef &&
-      verticalRef.current
-    ) {
-      verticalRef.current.scrollToOffset({ animated: true, offset: 0 });
-    }
-  }, [selectedLetter, startingLetters?.length, scrollIndex, verticalRef]);
+  // useEffect(() => {
+  //   if (
+  //     startingLetters &&
+  //     selectedLetter &&
+  //     verticalRef &&
+  //     verticalRef.current
+  //   ) {
+  //     verticalRef.current.scrollToOffset({ animated: true, offset: 0 });
+  //   }
+  // }, [selectedLetter, startingLetters?.length, scrollIndex, verticalRef]);
 
   const assignRef = (ref: FlatList<any>, letter: string) => {
     if (ref) {
@@ -255,7 +274,28 @@ const MerchantList = ({
           if (ref) assignRef(ref, letter);
         }}
         style={[layout.fullWidth, layout.relative]}
-        data={groupedUniversities[letter]}
+        data={groupedUniversities?.[letter]}
+        horizontal={false}
+        numColumns={2}
+        renderItem={renderItem}
+        keyExtractor={(university, index) =>
+          `merchant-${university?.merchant?.id ?? ''}-${index}`
+        }
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+        ListEmptyComponent={EmptyViewComponent}
+      />
+    </View>
+  );
+
+  const renderSelectedUniversities = ({ item: letter }: { item: string }) => (
+    <View key={letter} style={[layout.fullWidth, layout.relative]}>
+      <FlatList
+        ref={ref => {
+          if (ref) assignRef(ref, letter);
+        }}
+        style={[layout.fullWidth, layout.relative]}
+        data={selectedUniversities ?? []}
         horizontal={false}
         numColumns={2}
         renderItem={renderItem}
@@ -346,32 +386,68 @@ const MerchantList = ({
         </View>
 
         {/**vertical merchants list */}
-        <FlatList
-          data={startingLetters}
-          keyExtractor={item => item}
-          nestedScrollEnabled
-          ref={verticalRef}
-          style={[
-            layout.fullWidth,
-            layout.fullHeight,
-            layout.relative,
-            layout.shrink,
-            gutters.marginBottom_40,
-          ]}
-          contentContainerStyle={[gutters.paddingBottom_100]}
-          onEndReached={handleEndReached}
-          renderItem={renderHorizontalFlatList}
-          onEndReachedThreshold={0.1}
-          ListEmptyComponent={EmptyViewComponent}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              colors={['#0034AF']}
-              tintColor={'#0034AF'}
+        {selectedLetter !== '#' ? (
+          <>
+            <BaseText
+              variant={TextVariant.H3}
+              textAlign={'center'}
+              line={'through'}>
+              {selectedLetter}
+            </BaseText>
+            <FlatList
+              data={startingLetters}
+              keyExtractor={item => item}
+              nestedScrollEnabled
+              ref={verticalRef}
+              style={[
+                layout.fullWidth,
+                layout.fullHeight,
+                layout.relative,
+                layout.shrink,
+                gutters.marginBottom_40,
+              ]}
+              contentContainerStyle={[gutters.paddingBottom_100]}
+              // onEndReached={handleEndReached}
+              renderItem={renderSelectedUniversities}
+              onEndReachedThreshold={0.1}
+              ListEmptyComponent={EmptyViewComponent}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  colors={['#0034AF']}
+                  tintColor={'#0034AF'}
+                />
+              }
             />
-          }
-        />
+          </>
+        ) : (
+          <FlatList
+            data={startingLetters}
+            keyExtractor={item => item}
+            nestedScrollEnabled
+            ref={verticalRef}
+            style={[
+              layout.fullWidth,
+              layout.fullHeight,
+              layout.relative,
+              layout.shrink,
+              gutters.marginBottom_40,
+            ]}
+            contentContainerStyle={[gutters.paddingBottom_100]}
+            onEndReached={handleEndReached}
+            renderItem={renderHorizontalFlatList}
+            onEndReachedThreshold={0.1}
+            ListEmptyComponent={EmptyViewComponent}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={handleRefresh}
+                colors={['#0034AF']}
+                tintColor={'#0034AF'}
+              />
+            }
+          />
+        )}
       </View>
     </SafeScreen>
   );

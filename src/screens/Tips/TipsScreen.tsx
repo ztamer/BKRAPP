@@ -23,7 +23,7 @@ import { BaseHeader } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 
-type TipsScreenNavigationProp = StackNavigationProp<
+export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
   Pages.TIPS_SCREEN
 >;

@@ -19,6 +19,10 @@ import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { goBack } from '@/navigators/utils';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { TipsScreenNavigationProp } from '@/screens/Tips/TipsScreen';
+import { StorageKeys } from '@/enums/StorageKeys';
+import { useMMKVBoolean } from 'react-native-mmkv';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -32,14 +36,28 @@ const Header: React.FC<HeaderProps> = ({
   showBackButton = true,
   showSkipIntro = false,
 }) => {
+  const navigation = useNavigation<TipsScreenNavigationProp>();
   const { images, layout, gutters, fonts } = useTheme();
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
+
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const handleLanguageUpdate = (val: string, event: any) => {
     event.persist();
     setLanguage(val as Languages);
+  };
+
+  const skipIntro = () => {
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
+        routes: [{ name: 'Home' }], // Specify the route name for the Home screen
+      }),
+    );
+    setOnBoarding(true);
   };
   const updateLanguage = async () => {
     if (language !== i18next.language) {
@@ -51,6 +69,7 @@ const Header: React.FC<HeaderProps> = ({
       sharedLocalStorage.set(SharedStorageKeys.Lang, language);
     }
   };
+
   useEffect(() => {
     void updateLanguage();
   }, [language]);
@@ -115,7 +134,9 @@ const Header: React.FC<HeaderProps> = ({
               </TouchableOpacity>
             )}
             {showSkipIntro && (
-              <TouchableOpacity onPress={() => {}} style={[layout.itemsCenter]}>
+              <TouchableOpacity
+                onPress={skipIntro}
+                style={[layout.itemsCenter]}>
                 <BaseText
                   variant={TextVariant.M}
                   color={'primary'}
