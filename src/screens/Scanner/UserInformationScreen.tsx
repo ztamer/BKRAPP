@@ -35,7 +35,7 @@ import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 const UserInformationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
-  const { layout, common } = useTheme();
+  const { layout, common, gutters } = useTheme();
   const dispatch = useDispatch();
 
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -106,32 +106,28 @@ const UserInformationScreen = ({
         setStepper([
           { label: 'National ID', status: 'current' },
           { label: 'Personal info', status: 'future' },
-          { label: 'Applicant details', status: 'future' },
-          { label: 'Documents', status: 'future' },
+          { label: 'Student info', status: 'future' },
         ]);
         break;
       case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
         setStepper([
           { label: 'National ID', status: 'done' },
           { label: 'Personal info', status: 'current' },
-          { label: 'Applicant details', status: 'future' },
-          { label: 'Documents', status: 'future' },
+          { label: 'Student info', status: 'future' },
         ]);
         break;
       case OnboardingForms.APPLICANT_DETAILS:
         setStepper([
           { label: 'National ID', status: 'done' },
           { label: 'Personal info', status: 'done' },
-          { label: 'Applicant details', status: 'current' },
-          { label: 'Documents', status: 'future' },
+          { label: 'Student info', status: 'current' },
         ]);
         break;
       case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
         setStepper([
           { label: 'National ID', status: 'done' },
           { label: 'Personal info', status: 'done' },
-          { label: 'Applicant details', status: 'done' },
-          { label: 'Documents', status: 'current' },
+          { label: 'Student info', status: 'done' },
         ]);
         break;
       default:
@@ -194,8 +190,8 @@ const UserInformationScreen = ({
   return (
     <>
       <SafeScreen title={'Loan request'} displayBackIcon>
-        {stepper && <Stepper steps={stepper} />}
-        <View>
+        <View style={gutters.paddingHorizontal_15}>
+          {stepper && <Stepper steps={stepper} />}
           {task ? (
             <TaskScreen
               taskName={Workflows.FAB_ONBOARDING_WORKFLOW}

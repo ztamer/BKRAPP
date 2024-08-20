@@ -20,6 +20,7 @@ interface StepperProps {
 
 const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
   const { gutters, layout, borders } = useTheme();
+  const initalWidth = (SCREEN_WIDTH / steps.length) * 0.9;
 
   return (
     <View
@@ -44,7 +45,7 @@ const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
                     {
                       width: width
                         ? moderateScale(width)
-                        : moderateScale(SCREEN_WIDTH * (index / steps.length)),
+                        : moderateScale(initalWidth),
                     },
                   ]}
                 />
@@ -96,7 +97,6 @@ const styles = StyleSheet.create({
   activeLine: {
     backgroundColor: '#C3D72D',
     borderRadius: moderateScale(10),
-    marginRight: moderateScale(-2),
     zIndex: 9,
   },
   passedStep: {

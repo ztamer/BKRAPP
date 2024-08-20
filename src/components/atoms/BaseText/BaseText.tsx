@@ -191,15 +191,11 @@ export function BaseText({
             ...textStyles,
             ...textAlignStyle,
             ...FontWeight,
+            backgroundColor: line === 'through' ? 'white' : 'transparent',
           },
           style,
         ]}>
-        <Text
-          style={{
-            backgroundColor: line === 'through' ? 'white' : 'transparent',
-          }}>
-          {children}
-        </Text>
+        {children}
       </Text>
     </View>
   );

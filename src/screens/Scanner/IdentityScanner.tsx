@@ -43,11 +43,11 @@ function IdentityScanner({
   return (
     <SafeScreen title={'Loan request'} displayBackIcon>
       {isLoading ? (
-        <View style={[layout.flex_1, layout.justifyCenter]}>
+        <View style={[layout.flex_1, layout.center]}>
           <ActivityIndicator size={'large'} />
         </View>
       ) : (
-        <View style={gutters.marginHorizontal_10}>
+        <View style={gutters.paddingHorizontal_15}>
           <Stepper steps={steps} />
           <View style={[gutters.marginVertical_20, gutters.rowGap_18]}>
             <BaseText
