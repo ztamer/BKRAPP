@@ -23,6 +23,7 @@ import { BaseHeader } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -97,7 +98,7 @@ function TipsScreen() {
           layout.itemsCenter,
           gutters.marginTop_12,
           layout.fullWidth,
-          { height: 200 },
+          { height: 300 },
         ]}>
         {TIPS_DATA && TIPS_DATA[item] && (
           <>
@@ -107,7 +108,7 @@ function TipsScreen() {
                 styles.image,
                 { marginTop: TIPS_DATA[item].id === 2 ? 6 : 0 },
               ]}
-              resizeMode={'contain'}
+              resizeMode={'stretch'}
             />
             <Animated.View
               key={`onboarding-img-${progressIndex}`}
@@ -124,31 +125,46 @@ function TipsScreen() {
                 resizeMode={'contain'}
               />
             </Animated.View>
-            <Text
-              key={`tip-title-${item}`}
+            <View
               style={[
-                fonts.bold,
-                fonts.size_24,
-                fonts.textDark,
-                fonts.alignCenter,
-                gutters.marginTop_80,
+                layout.fullWidth,
+                layout.center,
+                gutters.paddingHorizontal_20,
+                { width: Dim.getHorizontalDimension(374) },
               ]}>
-              {i18next.language === Languages.AR
-                ? TIPS_DATA[item].titleAR
-                : TIPS_DATA[item].title}
-            </Text>
-            <Text
-              key={`tip-text-${item}`}
-              style={[
-                fonts.gray200,
-                fonts.alignCenter,
-                gutters.marginVertical_12,
-                { height: moderateScale(200) },
-              ]}>
-              {i18next.language === Languages.AR
-                ? TIPS_DATA[item].descriptionAR
-                : TIPS_DATA[item].description}
-            </Text>
+              <Text
+                key={`tip-title-${item}`}
+                style={[
+                  fonts.bold,
+                  fonts.textDark,
+                  fonts.alignCenter,
+                  gutters.marginTop_60,
+                  gutters.paddingHorizontal_20,
+
+                  {
+                    fontSize: moderateScale(30),
+                  },
+                ]}>
+                {i18next.language === Languages.AR
+                  ? TIPS_DATA[item].titleAR
+                  : TIPS_DATA[item].title}
+              </Text>
+              <Text
+                key={`tip-text-${item}`}
+                style={[
+                  fonts.gray200,
+                  fonts.alignCenter,
+                  gutters.marginBottom_60,
+                  gutters.marginTop_20,
+                  gutters.paddingHorizontal_20,
+
+                  { height: moderateScale(200) },
+                ]}>
+                {i18next.language === Languages.AR
+                  ? TIPS_DATA[item].descriptionAR
+                  : TIPS_DATA[item].description}
+              </Text>
+            </View>
           </>
         )}
       </View>
@@ -168,8 +184,8 @@ function TipsScreen() {
         <Carousel
           ref={carouselRef}
           loop={false}
-          width={Dim.getHorizontalDimension(375)}
-          height={moderateScale(600)}
+          width={SCREEN_WIDTH}
+          height={SCREEN_HEIGHT * 0.8}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
@@ -199,7 +215,7 @@ function TipsScreen() {
               layout.row,
               layout.center,
               layout.absolute,
-              { gap: 10, top: 400 },
+              { gap: 10, top: Dim.getFullHeight() * 0.46 },
             ]}>
             <Pagination progressIndex={progressIndex} />
           </View>
@@ -252,11 +268,11 @@ function TipsScreen() {
 const styles = StyleSheet.create({
   image: {
     width: Dim.getHorizontalDimension(374),
-    height: Dim.getDimension(420),
+    height: Dim.getFullHeight() * 0.46,
   },
   imageContent: {
     width: Dim.getHorizontalDimension(374),
-    height: Dim.getDimension(420),
+    height: Dim.getFullHeight() * 0.46,
   },
 });
 export default TipsScreen;

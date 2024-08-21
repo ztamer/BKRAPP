@@ -16,6 +16,7 @@ import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 import { BaseButton } from '@/components/atoms';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { Spacer } from '@/components/molecules';
 
 const CARD_WIDTH = moderateScale(350);
 const CARD_HEIGHT = moderateScale(180);
@@ -114,7 +115,7 @@ const BestDealsSection = ({
     );
   };
   return (
-    <View style={{ height: '20%' }}>
+    <View style={[gutters.marginBottom_20]}>
       <Carousel
         testID={TestIDs.CAROUSEL}
         ref={carouselRef}
@@ -143,6 +144,7 @@ const BestDealsSection = ({
           progressValue.value = absoluteProgress;
         }}
       />
+      <Spacer height={CARD_HEIGHT + moderateScale(10)} />
       {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center, { gap: 10 }]}>
           <Pagination progressIndex={progressIndex} />

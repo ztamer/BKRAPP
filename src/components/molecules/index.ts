@@ -13,3 +13,4 @@ export { default as FilterButton } from './FilterButton';
 export { default as Stepper } from './Stepper';
 export { default as GlobalLoader } from './GlobalLoader/GlobalLoader';
 export { default as ExpandableView } from './ExpandableItemComponent/ExpandableView';
+export { default as Spacer } from './Spacer';

@@ -282,8 +282,7 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
               testID={TestIDs.ARROW_POINT_ICON}
               style={[
                 layout.center,
-                layout.rotate90Inverse as StyleProp<ViewStyle>,
-                modalVisible && (layout.rotate90 as StyleProp<ViewStyle>),
+                // modalVisible && (layout.rotate90 as StyleProp<ViewStyle>),
                 gutters.padding_5,
               ]}>
               <ArrowPointIcon

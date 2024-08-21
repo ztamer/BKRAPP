@@ -10,8 +10,9 @@ import { useNavigation } from '@react-navigation/native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Modals } from '@/enums/Pages';
 import { BottomSheetContainer } from '@/components/template';
-import { moderateScale } from '@/helpers/dim';
+import { Dim } from '@/helpers/dim';
 import FilterModal from '../../../screens/Modals/FilterModal';
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
 export type PropsType = {
   title?: string;
@@ -33,7 +34,7 @@ function SafeScreen({
   style,
   isDisplayingBottomSheet = true,
 }: PropsType) {
-  const { layout, common, gutters, backgrounds } = useTheme();
+  const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
 
   const filterModalRef = useRef<BottomSheetModal>(null);
@@ -42,32 +43,38 @@ function SafeScreen({
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
       {title && (
         <View
-          style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            gutters.marginVertical_20,
+          ]}>
           {displayBackIcon && (
-            <BackIcon
-              style={[
-                gutters.marginTop_5,
-                layout.absolute,
-                { left: moderateScale(15) },
-              ]}
-              onPress={() => {
-                navigation.goBack();
-              }}
-            />
+            <TouchableWithoutFeedback
+              style={[gutters.marginTop_5, gutters.marginLeft_20]}
+              onPress={() => navigation.goBack()}>
+              <BackIcon />
+            </TouchableWithoutFeedback>
           )}
-          <View style={common.width90}>
+          <View style={{}}>
             <BaseText
               variant={TextVariant.L}
               weight={TextWeight.Bold}
-              textAlign={'center'}>
+              style={{
+                maxWidth: Dim.getFullWidth() * 0.75,
+              }}
+              textAlign={'center'}
+              ellipsizeMode={'tail'}
+              numberOfLines={1}>
               {title}
             </BaseText>
           </View>
-          {displayFilterIcon && (
+          {displayFilterIcon ? (
             <FilterIcon
-              style={[layout.absolute, { right: moderateScale(15) }]}
+              style={[gutters.marginRight_15]}
               onPress={() => filterModalRef?.current?.present()}
             />
+          ) : (
+            <View style={{ marginRight: 44 }} />
           )}
         </View>
       )}
