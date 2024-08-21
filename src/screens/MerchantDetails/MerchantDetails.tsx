@@ -192,7 +192,6 @@ function MerchantDetailsScreen({
               layout.row,
               layout.rowHCenter,
               layout.justifyAround,
-              gutters.columnGap_10,
               gutters.paddingTop_20,
             ]}>
             <BaseButton
@@ -201,9 +200,8 @@ function MerchantDetailsScreen({
               onPress={() => console.info('clicked')}
               leftIcon={
                 <PhoneIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                  fill={backgrounds.primary.backgroundColor}
+                  width={moderateScale(20)}
+                  height={moderateScale(20)}
                 />
               }
               style={[common.borderNone]}
@@ -215,9 +213,8 @@ function MerchantDetailsScreen({
               onPress={() => console.info('clicked')}
               leftIcon={
                 <LetterIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                  fill={backgrounds.primary.backgroundColor}
+                  width={moderateScale(20)}
+                  height={moderateScale(20)}
                 />
               }
               style={[common.borderNone]}
@@ -225,13 +222,12 @@ function MerchantDetailsScreen({
             />
             <BaseButton
               type={'primary'}
-              label={'Site'}
-              onPress={handleLoanSimulatorRequest}
+              label={'Web'}
+              onPress={() => console.info('clicked')}
               leftIcon={
                 <NetworkIcon
                   width={moderateScale(18)}
                   height={moderateScale(18)}
-                  fill={backgrounds.primary.backgroundColor}
                 />
               }
               style={[common.borderNone]}

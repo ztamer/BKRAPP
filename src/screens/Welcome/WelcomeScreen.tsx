@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image, SafeAreaView } from 'react-native';
+import { Image, SafeAreaView } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';

@@ -76,6 +76,7 @@ const ListItem = ({
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_10,
+          gutters.marginHorizontal_15,
           layout.crop,
         ]}>
         <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>

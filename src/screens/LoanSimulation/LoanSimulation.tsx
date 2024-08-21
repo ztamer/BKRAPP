@@ -34,7 +34,6 @@ import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 
 const LoanSimulationScreen = ({
   navigation,

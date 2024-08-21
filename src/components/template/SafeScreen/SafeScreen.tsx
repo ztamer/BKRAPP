@@ -5,7 +5,7 @@ import type { PropsWithChildren } from 'react';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import React, { useRef } from 'react';
-import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
+import { ArrowLineIcon, FilterIcon } from '@/components/atoms/Icons';
 import { useNavigation } from '@react-navigation/native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Modals } from '@/enums/Pages';
@@ -44,11 +44,11 @@ function SafeScreen({
         <View
           style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
           {displayBackIcon && (
-            <BackIcon
+            <ArrowLineIcon
               style={[
                 gutters.marginTop_5,
                 layout.absolute,
-                { left: moderateScale(15) },
+                { left: moderateScale(15), transform: [{ rotate: '180deg' }] },
               ]}
               onPress={() => {
                 navigation.goBack();
