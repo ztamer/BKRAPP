@@ -33,6 +33,8 @@ import {
 import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -98,6 +100,7 @@ const LoanSimulationScreen = ({
         depth: 1,
       }),
     );
+    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
   }, []);
 
   useEffect(() => {
@@ -148,6 +151,8 @@ const LoanSimulationScreen = ({
     return {
       os_version: Platform.Version,
       os_type: Platform.OS,
+      form_school_name: levelDetails?.merchantName,
+      form_school_year: levelDetails?.academicYear?.nameEn,
       academic_year_id: levelDetails.tuitionFees.id,
       merchant_branch_id: levelDetails.merchantBranchId,
       form_marital_status: task?.data?.form_marital_status || '',
@@ -185,6 +190,7 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
+        change={console.log}
         onCustomEvent={(type: string) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
