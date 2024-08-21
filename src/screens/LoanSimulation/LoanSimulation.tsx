@@ -190,7 +190,6 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
-        change={console.log}
         onCustomEvent={(type: string) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
