@@ -102,8 +102,9 @@
           window.ReactNativeWebView &&
             window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'customEvent', data }));
         });
-        form.on('change', function (data) {
+        form.on('change', function (args) {
           try {
+            const {changed, data} = args;
             window.ReactNativeWebView &&
               window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'onChange', data }));
           } catch (error) {

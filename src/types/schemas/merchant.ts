@@ -62,6 +62,7 @@ export interface MerchantDto {
 
 export interface MerchantBranchAcademicYearDto {
   merchantBranchId?: number;
+  merchantName?: string;
   id: number;
   academicYear: AcademicYearDto;
   tuitionFees: TuitionFeesDto;
