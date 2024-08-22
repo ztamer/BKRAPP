@@ -9,6 +9,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { PINCodeInput } from '@/components/organism';
 import { useTranslation } from 'react-i18next';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 const VerifyMobileNumberOrEmail = ({
   route,

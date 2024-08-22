@@ -1,16 +1,17 @@
-import { SafeAreaView, View, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
+import { SafeAreaView, View, ViewStyle } from 'react-native';
 
-import type { PropsWithChildren } from 'react';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import React, { useRef } from 'react';
-import { ArrowLineIcon, FilterIcon } from '@/components/atoms/Icons';
-import { useNavigation } from '@react-navigation/native';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { Modals } from '@/enums/Pages';
+import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
 import { BottomSheetContainer } from '@/components/template';
-import { moderateScale } from '@/helpers/dim';
+import { Modals } from '@/enums/Pages';
+import { Dim } from '@/helpers/dim';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useNavigation } from '@react-navigation/native';
+import type { PropsWithChildren } from 'react';
+import React, { useRef } from 'react';
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
 
 export type PropsType = {
@@ -33,7 +34,7 @@ function SafeScreen({
   style,
   isDisplayingBottomSheet = true,
 }: PropsType) {
-  const { layout, common, gutters, backgrounds } = useTheme();
+  const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
 
   const filterModalRef = useRef<BottomSheetModal>(null);
@@ -42,32 +43,38 @@ function SafeScreen({
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
       {title && (
         <View
-          style={[layout.row, layout.justifyAround, gutters.marginVertical_20]}>
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            gutters.marginVertical_20,
+          ]}>
           {displayBackIcon && (
-            <ArrowLineIcon
-              style={[
-                gutters.marginTop_5,
-                layout.absolute,
-                { left: moderateScale(15), transform: [{ rotate: '180deg' }] },
-              ]}
-              onPress={() => {
-                navigation.goBack();
-              }}
-            />
+            <TouchableWithoutFeedback
+              style={[gutters.marginTop_5, gutters.marginLeft_20]}
+              onPress={() => navigation.goBack()}>
+              <BackIcon />
+            </TouchableWithoutFeedback>
           )}
-          <View style={common.width90}>
+          <View style={{}}>
             <BaseText
               variant={TextVariant.L}
               weight={TextWeight.Bold}
-              textAlign={'center'}>
+              style={{
+                maxWidth: Dim.getFullWidth() * 0.75,
+              }}
+              textAlign={'center'}
+              ellipsizeMode={'tail'}
+              numberOfLines={1}>
               {title}
             </BaseText>
           </View>
-          {displayFilterIcon && (
+          {displayFilterIcon ? (
             <FilterIcon
-              style={[layout.absolute, { right: moderateScale(15) }]}
+              style={[gutters.marginRight_15]}
               onPress={() => filterModalRef?.current?.present()}
             />
+          ) : (
+            <View style={{ marginRight: 44 }} />
           )}
         </View>
       )}

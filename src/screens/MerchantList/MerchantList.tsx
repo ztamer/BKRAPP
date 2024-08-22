@@ -376,14 +376,16 @@ const MerchantList = ({
         )}
       </View>
       <View style={[layout.flex_1, gutters.paddingHorizontal_10]}>
-        <View style={gutters.paddingBottom_5}>
-          <BaseText
-            variant={TextVariant.S}
-            color={'gray200'}
-            textAlign={'left'}>
-            Showing {universitiesList?.length ?? 0} {t(title)}
-          </BaseText>
-        </View>
+        {universitiesList && universitiesList?.length > 0 ? (
+          <View style={gutters.paddingBottom_5}>
+            <BaseText
+              variant={TextVariant.S}
+              color={'gray200'}
+              textAlign={'left'}>
+              Showing {universitiesList?.length ?? 0} {t(title)}
+            </BaseText>
+          </View>
+        ) : null}
 
         {/**vertical merchants list */}
         {selectedLetter !== '#' ? (

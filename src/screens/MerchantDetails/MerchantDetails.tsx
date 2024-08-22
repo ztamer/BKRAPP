@@ -6,7 +6,7 @@ import {
   NetworkIcon,
   PhoneIcon,
 } from '@/components/atoms/Icons';
-import { DropDownSelectBox } from '@/components/molecules';
+import { DropDownSelectBox, Spacer } from '@/components/molecules';
 import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
@@ -156,252 +156,285 @@ function MerchantDetailsScreen({
       }
       displayBackIcon>
       <ScrollView>
-        <View style={[layout.center, gutters.marginBottom_40]}>
-          <FlatList
-            data={aboutMerchantImages}
-            renderItem={renderMerchantImage}
-            horizontal
-            keyExtractor={(item, index) => `img-${item}-${index}`}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-          />
+        <View>
           <View
             style={[
-              layout.rowHCenter,
-              gutters.marginTop_24,
-              layout.justifyBetween,
-              layout.fullWidth,
-              gutters.paddingHorizontal_10,
+              gutters.paddingHorizontal_20,
+              layout.center,
+              gutters.marginBottom_40,
             ]}>
-            <View style={[layout.width80]}>
-              <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                {orgDetails.merchant?.nameEn}
-              </BaseText>
+            <FlatList
+              data={aboutMerchantImages}
+              renderItem={renderMerchantImage}
+              horizontal
+              keyExtractor={(item, index) => `img-${item}-${index}`}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+            />
+            <View
+              style={[
+                layout.rowHCenter,
+                gutters.marginTop_24,
+                layout.justifyBetween,
+                layout.fullWidth,
+                gutters.paddingHorizontal_10,
+              ]}>
+              <View style={[layout.width80]}>
+                <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                  {orgDetails.merchant?.nameEn}
+                </BaseText>
+              </View>
+              <View
+                style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
+                <ImageVariant
+                  source={require('@/__mocks__/images/home/BIS.png')}
+                  style={[styles.image, borders.rounded_8]}
+                />
+              </View>
             </View>
             <View
-              style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-              <ImageVariant
-                source={require('@/__mocks__/images/home/BIS.png')}
-                style={[styles.image, borders.rounded_8]}
+              style={[
+                layout.fullWidth,
+                layout.row,
+                layout.rowHCenter,
+                layout.justifyAround,
+                gutters.columnGap_10,
+                gutters.paddingTop_20,
+              ]}>
+              <BaseButton
+                type={'primary'}
+                label={'Call'}
+                onPress={() => console.info('clicked')}
+                leftIcon={
+                  <PhoneIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                    fill={backgrounds.primary.backgroundColor}
+                  />
+                }
+                style={[common.borderNone]}
+                labelStyle={fonts.size_16}
+              />
+              <BaseButton
+                type={'primary'}
+                label={'Mail'}
+                onPress={() => console.info('clicked')}
+                leftIcon={
+                  <LetterIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                    fill={backgrounds.primary.backgroundColor}
+                  />
+                }
+                style={[common.borderNone]}
+                labelStyle={fonts.size_16}
+              />
+              <BaseButton
+                type={'primary'}
+                label={'Site'}
+                onPress={handleLoanSimulatorRequest}
+                leftIcon={
+                  <NetworkIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                    fill={backgrounds.primary.backgroundColor}
+                  />
+                }
+                style={[common.borderNone]}
+                labelStyle={fonts.size_16}
               />
             </View>
-          </View>
-          <View
-            style={[
-              layout.fullWidth,
-              layout.row,
-              layout.rowHCenter,
-              layout.justifyAround,
-              gutters.paddingTop_20,
-            ]}>
-            <BaseButton
-              type={'primary'}
-              label={'Call'}
-              onPress={() => console.info('clicked')}
-              leftIcon={
-                <PhoneIcon
-                  width={moderateScale(20)}
-                  height={moderateScale(20)}
-                />
-              }
-              style={[common.borderNone]}
-              labelStyle={fonts.size_16}
-            />
-            <BaseButton
-              type={'primary'}
-              label={'Mail'}
-              onPress={() => console.info('clicked')}
-              leftIcon={
-                <LetterIcon
-                  width={moderateScale(20)}
-                  height={moderateScale(20)}
-                />
-              }
-              style={[common.borderNone]}
-              labelStyle={fonts.size_16}
-            />
-            <BaseButton
-              type={'primary'}
-              label={'Web'}
-              onPress={() => console.info('clicked')}
-              leftIcon={
-                <NetworkIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                />
-              }
-              style={[common.borderNone]}
-              labelStyle={fonts.size_16}
-            />
-          </View>
-          <View
-            style={[
-              gutters.rowGap_14,
-              gutters.marginVertical_16,
-              gutters.paddingBottom_24,
-              gutters.paddingTop_15,
-              common.dividerLarge,
-            ]}>
-            <View style={styles.container}>
-              <BaseText variant={TextVariant.M}>
-                {orgDetails.descriptionEn?.substring(0, 200)}{' '}
-                {/* Show first 200 characters */}
-                {isExpanded && orgDetails.descriptionEn?.substring(200)}{' '}
-                {/* Show the rest if expanded */}
+            <View
+              style={[
+                gutters.rowGap_14,
+                gutters.marginVertical_16,
+                gutters.paddingBottom_24,
+                gutters.paddingTop_15,
+                common.dividerLarge,
+              ]}>
+              <View style={styles.container}>
+                <BaseText variant={TextVariant.M}>
+                  {orgDetails.descriptionEn?.substring(0, 200)}
+                  {/* Show first 200 characters */}
+                  {isExpanded && orgDetails.descriptionEn?.substring(200)}
+                  {/* Show the rest if expanded */}
+                </BaseText>
+                {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
+                  <LinearGradient
+                    colors={['transparent', '#FAFAFA']}
+                    style={styles.background}
+                  />
+                )}
+                {orgDetails.descriptionEn?.length > 200 && (
+                  <TouchableOpacity
+                    onPress={handleToggle}
+                    style={[
+                      layout.row,
+                      layout.justifyBetween,
+                      layout.itemsCenter,
+                      gutters.paddingTop_16,
+                      common.borderSecondaryReset,
+                      {
+                        width: Dim.getHorizontalDimension(150),
+                      },
+                    ]}>
+                    <BaseText
+                      variant={TextVariant.M}
+                      weight={TextWeight.Bold}
+                      color={'primary'}>
+                      {isExpanded ? 'View Less Details' : 'View More Details'}
+                    </BaseText>
+                    <View>
+                      <ArrowPointIcon
+                        style={[
+                          isExpanded &&
+                            (layout.rotate180 as StyleProp<ViewStyle>),
+                          gutters.padding_5,
+                        ]}
+                        fill={backgrounds.primary.backgroundColor}
+                        width={moderateScale(18)}
+                        height={moderateScale(18)}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+            <View
+              style={[
+                gutters.rowGap_14,
+                layout.fullWidth,
+                gutters.paddingHorizontal_10,
+              ]}>
+              <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                Tuition fees
               </BaseText>
-              {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
-                <LinearGradient
-                  colors={['transparent', '#FAFAFA']}
-                  style={styles.background}
-                />
-              )}
-              {orgDetails.descriptionEn?.length > 200 && (
-                <TouchableOpacity
-                  onPress={handleToggle}
-                  style={[
-                    layout.row,
-                    layout.justifyBetween,
-                    layout.itemsCenter,
-                    gutters.paddingTop_16,
-                    common.borderSecondaryReset,
-                    {
-                      width: Dim.getHorizontalDimension(150),
-                    },
-                  ]}>
-                  <BaseText
-                    variant={TextVariant.M}
-                    weight={TextWeight.Bold}
-                    color={'primary'}>
-                    {isExpanded ? 'View Less Details' : 'View More Details'}
-                  </BaseText>
-                  <View>
-                    <ArrowPointIcon
-                      style={[
-                        isExpanded &&
-                          (layout.rotate180 as StyleProp<ViewStyle>),
-                        gutters.padding_5,
+
+              <View style={[layout.row, layout.justifyBetween]}>
+                {curriculums && (
+                  <View style={[layout.col]}>
+                    <BaseText variant={TextVariant.M}>
+                      {t('OrganizationDetails.Academic_Levels')}
+                    </BaseText>
+                    <Spacer height={moderateScale(10)} />
+
+                    <DropDownSelectBox
+                      setSelected={val => {
+                        setSelectedCurriculum(toNumber(val));
+                      }}
+                      data={curriculums}
+                      save={'key'}
+                      inputStyles={{
+                        color: colors.gray800,
+                      }}
+                      placeholder={t('OrganizationDetails.Academic_Levels')}
+                      defaultOption={curriculums[0]}
+                      search={false}
+                      dropdownSelectedItemStyles={[
+                        backgrounds.primary,
+                        { color: colors.gray800 },
                       ]}
-                      fill={backgrounds.primary.backgroundColor}
-                      width={moderateScale(18)}
-                      height={moderateScale(18)}
+                      dropdownTextStyles={{ color: colors.gray800 }}
+                      maxWidth={Dim.getFullWidth() * 0.4}
                     />
                   </View>
-                </TouchableOpacity>
-              )}
+                )}
+                {academicYears && (
+                  <View style={[layout.col]}>
+                    <BaseText variant={TextVariant.M}>
+                      {t('OrganizationDetails.School_year')}
+                    </BaseText>
+                    <Spacer height={moderateScale(10)} />
+                    <DropDownSelectBox
+                      setSelected={val => {
+                        setSelectedAcademicYear(toNumber(val));
+                      }}
+                      data={academicYears}
+                      save={'key'}
+                      inputStyles={{
+                        color: colors.gray800,
+                      }}
+                      placeholder={t('OrganizationDetails.School_year')}
+                      defaultOption={academicYears[0]}
+                      search={false}
+                      dropdownSelectedItemStyles={[
+                        backgrounds.primary,
+                        { color: colors.gray800 },
+                      ]}
+                      dropdownTextStyles={{ color: colors.gray800 }}
+                      maxWidth={Dim.getFullWidth() * 0.4}
+                    />
+                  </View>
+                )}
+              </View>
             </View>
           </View>
-          <View
-            style={[
-              gutters.rowGap_14,
-              layout.fullWidth,
-              gutters.paddingHorizontal_10,
-            ]}>
-            <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-              Tuition fees
-            </BaseText>
+          <View style={[layout.row, layout.flex_1, gutters.marginBottom_60]}>
+            <LinearGradient
+              colors={[
+                'rgba(0, 106, 115, 0)',
 
-            <View style={[layout.row, layout.fullWidth, layout.justifyBetween]}>
-              {curriculums && (
-                <View style={[layout.col]}>
-                  <BaseText variant={TextVariant.M}>
-                    {t('OrganizationDetails.Academic_Levels')}
+                'rgba(195, 215, 45, 0)',
+                'rgba(0, 106, 115, 0.25)',
+
+                'rgba(195, 215, 45, 0.25)',
+              ]}
+              // start={{ x: 0, y: 0 }}
+              // end={{ x: 1, y: 1 }}
+              style={[layout.flex_1]}>
+              <Spacer height={moderateScale(200)} />
+            </LinearGradient>
+
+            <View
+              style={[
+                gutters.marginVertical_12,
+                gutters.padding_16,
+                layout.center,
+                layout.fullWidth,
+                borders.rounded_20,
+                layout.absolute,
+                { top: 0 },
+              ]}>
+              {selectedAcademicLevel && (
+                <>
+                  <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+                  <BaseText
+                    weight={TextWeight.SemiBold}
+                    style={[gutters.marginVertical_16]}>
+                    <BaseText weight={TextWeight.Bold}>
+                      {selectedAcademicLevel.minTuition || 0} EGP
+                    </BaseText>
+                    ~
+                    <BaseText weight={TextWeight.Bold}>
+                      {selectedAcademicLevel.maxTuition || 0} EGP
+                    </BaseText>
                   </BaseText>
-                  <DropDownSelectBox
-                    setSelected={val => {
-                      setSelectedCurriculum(toNumber(val));
-                    }}
-                    data={curriculums}
-                    save={'key'}
-                    inputStyles={{
-                      color: colors.gray800,
-                    }}
-                    placeholder={t('OrganizationDetails.Academic_Levels')}
-                    defaultOption={curriculums[0]}
-                    search={false}
-                    dropdownSelectedItemStyles={[
-                      backgrounds.primary,
-                      { color: colors.gray800 },
-                    ]}
-                    dropdownTextStyles={{ color: colors.gray800 }}
-                    maxWidth={moderateScale(180)}
-                  />
-                </View>
+                </>
               )}
-              {academicYears && (
-                <View style={[layout.col]}>
-                  <BaseText variant={TextVariant.M}>
-                    {t('OrganizationDetails.School_year')}
-                  </BaseText>
-                  <DropDownSelectBox
-                    setSelected={val => {
-                      setSelectedAcademicYear(toNumber(val));
-                    }}
-                    data={academicYears}
-                    save={'key'}
-                    inputStyles={{
-                      color: colors.gray800,
-                    }}
-                    placeholder={t('OrganizationDetails.School_year')}
-                    defaultOption={academicYears[0]}
-                    search={false}
-                    dropdownSelectedItemStyles={[
-                      backgrounds.primary,
-                      { color: colors.gray800 },
-                    ]}
-                    dropdownTextStyles={{ color: colors.gray800 }}
-                    maxWidth={moderateScale(150)}
-                  />
-                </View>
+              {!currentLoanRequest || !isUserAuthenticated ? (
+                <BaseButton
+                  label={t('Apply_btn')}
+                  disabled={!selectedAcademicYear}
+                  onPress={handleLoanSimulatorRequest}
+                  style={[
+                    gutters.marginBottom_40,
+                    layout.center,
+                    backgrounds.primary,
+                  ]}
+                  labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
+                  width={Dim.getFullWidth() * 0.8}
+                  height={moderateScale(56)}
+                />
+              ) : (
+                <BaseText
+                  textAlign={'center'}
+                  color={'gray200'}
+                  variant={TextVariant.M}>
+                  You have a lone request Under process! you are not allowed to
+                  proceed for another
+                </BaseText>
               )}
             </View>
-          </View>
-          <View
-            style={[
-              gutters.marginVertical_12,
-              gutters.padding_16,
-              layout.center,
-              layout.fullWidth,
-              borders.rounded_20,
-            ]}>
-            {selectedAcademicLevel && (
-              <>
-                <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
-                <BaseText
-                  weight={TextWeight.SemiBold}
-                  style={[gutters.marginVertical_16]}>
-                  <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.minTuition || 0} EGP
-                  </BaseText>
-                  ~
-                  <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.maxTuition || 0} EGP
-                  </BaseText>
-                </BaseText>
-              </>
-            )}
-            {!currentLoanRequest || !isUserAuthenticated ? (
-              <BaseButton
-                label={t('Apply_btn')}
-                disabled={!selectedAcademicYear}
-                onPress={handleLoanSimulatorRequest}
-                style={[
-                  gutters.marginBottom_40,
-                  layout.center,
-                  backgrounds.primary,
-                ]}
-                labelStyle={[fonts.size_16, { color: '#C3D72D' }]}
-                width={moderateScale(259)}
-                height={moderateScale(39)}
-              />
-            ) : (
-              <BaseText
-                textAlign={'center'}
-                color={'gray200'}
-                variant={TextVariant.M}>
-                You have a lone request Under process! you are not allowed to
-                proceed for another
-              </BaseText>
-            )}
           </View>
         </View>
       </ScrollView>

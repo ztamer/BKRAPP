@@ -73,7 +73,7 @@ yarn-error.log
 dist/
 web-build/
 
-www/server/
+Web.bundle/www/server/
 
 
 .xcode.env.local
