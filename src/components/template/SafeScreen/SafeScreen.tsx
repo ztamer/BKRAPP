@@ -55,7 +55,7 @@ function SafeScreen({
               <BackIcon />
             </TouchableWithoutFeedback>
           )}
-          <View style={{}}>
+          <View style={[layout.center, layout.fullWidth]}>
             <BaseText
               variant={TextVariant.L}
               weight={TextWeight.Bold}
