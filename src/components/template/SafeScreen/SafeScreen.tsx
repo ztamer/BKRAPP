@@ -48,14 +48,16 @@ function SafeScreen({
             layout.justifyBetween,
             gutters.marginVertical_20,
           ]}>
-          {displayBackIcon && (
+          {displayBackIcon ? (
             <TouchableWithoutFeedback
               style={[gutters.marginTop_5, gutters.marginLeft_20]}
               onPress={() => navigation.goBack()}>
               <BackIcon />
             </TouchableWithoutFeedback>
+          ) : (
+            <View style={{ width: '10%' }} />
           )}
-          <View style={[layout.center, layout.fullWidth]}>
+          <View style={[layout.center]}>
             <BaseText
               variant={TextVariant.L}
               weight={TextWeight.Bold}
@@ -74,7 +76,7 @@ function SafeScreen({
               onPress={() => filterModalRef?.current?.present()}
             />
           ) : (
-            <View style={{ marginRight: 44 }} />
+            <View style={{ width: '10%' }} />
           )}
         </View>
       )}
