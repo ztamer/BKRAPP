@@ -38,6 +38,8 @@ const NativeLoanSimulator = ({
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
   );
+
+  console.log('resultSet', resultSet);
   const infoModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const [tenur, setTenur] = useState<number>(3);
@@ -519,13 +521,7 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {`${
-                      Number(
-                        formatNumberWith3Decimals(
-                          Number(resultSet?.['Education Simulator']) || 0,
-                        ),
-                      ) || 0
-                    }`}
+                    {resultSet?.['Education Simulator']}
                   </Text>
                   <Text
                     style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>
