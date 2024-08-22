@@ -521,7 +521,9 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {resultSet?.['Education Simulator']}
+                    {formatNumberWith3Decimals(
+                      toNumber(resultSet?.['Education Simulator'] ?? 0),
+                    )}
                   </Text>
                   <Text
                     style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>
