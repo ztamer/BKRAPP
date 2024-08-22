@@ -46,6 +46,7 @@ export enum Modals {
   ENHANCE_LOAN_MODAL = 'EnhanceLoanModal',
   EDIT_MARTIAL_STATUS = 'EditMartialStatus',
   EDIT_ADDRESS = 'EditAddress',
+  TRIGGER_INTEREST_RATE = 'triggerInterestRate',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

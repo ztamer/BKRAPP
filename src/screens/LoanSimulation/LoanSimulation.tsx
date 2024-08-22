@@ -22,6 +22,7 @@ import {
   StatusBar,
   View,
   StyleSheet,
+  Text,
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
@@ -34,17 +35,21 @@ import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
+import { Spacer } from '@/components/molecules';
+import { moderateScale } from '@/helpers/dim';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const LoanSimulationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
-  const { layout, common } = useTheme();
+  const { layout, common, gutters, fonts } = useTheme();
   const { dismissAll } = useBottomSheetModal();
   const dispatch = useDispatch();
   const { backgrounds, colors } = useTheme();
 
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
+  const triggerInterestRate = useRef<BottomSheetModal>(null);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
@@ -169,6 +174,20 @@ const LoanSimulationScreen = ({
     };
   };
 
+  const data = [
+    {
+      label: 'Interest rate',
+      value: '30% - 40% per annum',
+      subtext:
+        'Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.',
+    },
+    { label: 'Admin fee', value: '2.5% of loan amount' },
+    { label: 'Late payment fee', value: 'EGP 250 / late installment' },
+    { label: 'Early settlement fee', value: '6% of outstanding principal' },
+    { label: 'Clearance letter', value: 'EGP 100' },
+    { label: 'Liability letter', value: 'EGP 100' },
+  ];
+
   const loanRequestAdditionalData = loanRequestMapper();
 
   useEffect(() => {
@@ -189,11 +208,15 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
-        onCustomEvent={(type: string) => {
+        onCustomEvent={(type: string, receivedData: any) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
             editAddressRef?.current?.present();
+          } else if (type === 'triggerInterestRateEvent') {
+            triggerInterestRate?.current?.present();
+            // eslint-disable-next-line no-restricted-syntax
+            console.log('🚀 ~ receivedData:', receivedData);
           }
         }}
         bgColor={
@@ -236,6 +259,91 @@ const LoanSimulationScreen = ({
         </BottomSheetView>
       </BottomSheetContainer>
 
+      <BottomSheetContainer
+        name={Modals.TRIGGER_INTEREST_RATE}
+        ref={triggerInterestRate}
+        handleComponent={() => null}
+        enableDismissOnClose={false}
+        onDismiss={() =>
+          triggerInterestRate &&
+          triggerInterestRate.current &&
+          triggerInterestRate.current.close()
+        }
+        snapPoints={['80%']}>
+        <BottomSheetView
+          style={[
+            layout.crop,
+            layout.flex_1,
+            {
+              borderTopLeftRadius: 40,
+              borderTopRightRadius: 40,
+            },
+          ]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              triggerInterestRate.current?.close();
+            }}
+            actionText={'Fees, interest & charges'}>
+            <ScrollView
+              style={[
+                layout.fullWidth,
+                layout.fullHeight,
+                gutters.paddingHorizontal_15,
+              ]}>
+              <View
+                style={[
+                  layout.col,
+                  layout.fullWidth,
+                  layout.fullHeight,
+                  gutters.marginTop_20,
+                ]}>
+                {data.map((item, index) => (
+                  <View
+                    key={index}
+                    style={[layout.flex_1, gutters.paddingHorizontal_5]}>
+                    <View style={[layout.row, layout.justifyBetween]}>
+                      <Text
+                        style={[
+                          fonts.base,
+                          fonts.size_16,
+                          { color: '#2C2C2C' },
+                        ]}>
+                        {item.label}
+                      </Text>
+                      <Text
+                        style={[
+                          fonts.bold,
+                          fonts.size_16,
+                          {
+                            textAlign: 'right',
+                            color: '#2C2C2C',
+                            width: '40%',
+                          },
+                        ]}>
+                        {item.value}
+                      </Text>
+                    </View>
+                    {item.subtext && (
+                      <Text style={[fonts.size_14, gutters.marginTop_5]}>
+                        {item.subtext}
+                      </Text>
+                    )}
+                    <Spacer
+                      height={1}
+                      style={{
+                        borderWidth: moderateScale(1),
+                        borderColor: '#DEEBED',
+                        marginVertical: 20,
+                      }}
+                    />
+                  </View>
+                ))}
+              </View>
+            </ScrollView>
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}

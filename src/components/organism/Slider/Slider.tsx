@@ -73,7 +73,6 @@ const Slider = ({
     if (!Number.isNaN(min)) setCurrentValue(min);
   }, [min]);
 
-  console.log('currentValue', currentValue);
   const handleChange = () => {
     'worklet';
 
