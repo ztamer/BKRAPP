@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { useEffect, useRef, useState } from 'react';
 import {
   BottomSheetContainer,
@@ -38,6 +39,8 @@ import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { Spacer } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import { ScrollView } from 'react-native-gesture-handler';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { parseInt } from 'lodash';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -174,18 +177,42 @@ const LoanSimulationScreen = ({
     };
   };
 
+  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+
+  const factorMapper = calculatorConfigSelecor?.factors?.reduce?.(
+    (map: any, factor: any) => {
+      return {
+        ...map,
+        [factor.name]: factor.value,
+      };
+    },
+    {},
+  );
+
   const data = [
     {
       label: 'Interest rate',
-      value: '30% - 40% per annum',
+      value: factorMapper?.Ir ?? '',
       subtext:
         'Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.',
     },
-    { label: 'Admin fee', value: '2.5% of loan amount' },
-    { label: 'Late payment fee', value: 'EGP 250 / late installment' },
-    { label: 'Early settlement fee', value: '6% of outstanding principal' },
-    { label: 'Clearance letter', value: 'EGP 100' },
-    { label: 'Liability letter', value: 'EGP 100' },
+    {
+      label: 'Admin fee',
+      value: `${(factorMapper?.FEES_PERCENTAGE ?? 0) * 100}% of loan amount`,
+    },
+    {
+      label: 'Late payment fee',
+      value: `EGP ${factorMapper?.LPF ?? '0'} / late installment`,
+    },
+    {
+      label: 'Early settlement fee',
+      value: factorMapper?.ESF
+        ? // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          `${parseInt(factorMapper?.ESF)}% of outstanding principal `
+        : 0,
+    },
+    { label: 'Clearance letter', value: `EGP ${factorMapper?.CL ?? 0}` },
+    { label: 'Liability letter', value: `EGP  ${factorMapper?.LL ?? 0}` },
   ];
 
   const loanRequestAdditionalData = loanRequestMapper();
@@ -302,23 +329,24 @@ const LoanSimulationScreen = ({
                   <View
                     key={index}
                     style={[layout.flex_1, gutters.paddingHorizontal_5]}>
-                    <View style={[layout.row, layout.justifyBetween]}>
+                    <View style={[layout.row]}>
                       <Text
                         style={[
                           fonts.base,
                           fonts.size_16,
-                          { color: '#2C2C2C' },
+                          { color: '#2C2C2C', width: '40%' },
                         ]}>
                         {item.label}
                       </Text>
+                      <Spacer width={'10%'} />
                       <Text
                         style={[
                           fonts.bold,
                           fonts.size_16,
                           {
-                            textAlign: 'right',
+                            textAlign: 'left',
                             color: '#2C2C2C',
-                            width: '40%',
+                            width: '50%',
                           },
                         ]}>
                         {item.value}
