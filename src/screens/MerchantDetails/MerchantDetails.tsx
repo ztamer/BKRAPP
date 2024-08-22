@@ -1,10 +1,9 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { DropDownSelectBox, Spacer } from '@/components/molecules';
-import { ArrowPointIcon } from '@/components/atoms/Icons';
+import { BackIcon, NetworkIcon } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
-import { StyledNetworkIcon } from '@/components/atoms/Icons/styled-icons/StyledNetworkIcon';
 import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
@@ -144,7 +143,15 @@ function MerchantDetailsScreen({
     require('@/theme/assets/images/illustration/board_1.png'),
     require('@/theme/assets/images/illustration/board_1.png'),
   ];
-
+  const merchantDetailsTab = [
+    { label: 'Address', description: 'Da’ery road, Maadi' },
+    { label: 'Curriculum', description: 'IGCSE, American' },
+    { label: 'Grades', description: 'Nursery to Sixth Form' },
+    { label: 'Gender', description: 'Mixed (Co-education)' },
+    { label: 'Number of students', description: '1,000+' },
+    { label: 'Annual fees', description: 'EGP 90,000 to EGP 140,000' },
+    { label: 'Admission start date', description: 'February 2024' },
+  ];
   return (
     <SafeScreen
       title={
@@ -219,7 +226,12 @@ function MerchantDetailsScreen({
                 type={'primary'}
                 label={'Site'}
                 onPress={handleLoanSimulatorRequest}
-                leftIcon={<StyledNetworkIcon size={20} />}
+                leftIcon={
+                  <NetworkIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                  />
+                }
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
@@ -239,6 +251,29 @@ function MerchantDetailsScreen({
                   {isExpanded && orgDetails.descriptionEn?.substring(200)}
                   {/* Show the rest if expanded */}
                 </BaseText>
+                {merchantDetailsTab.map((tab, index) => (
+                  <View
+                    key={index}
+                    style={[
+                      gutters.marginTop_14,
+                      {
+                        display: isExpanded ? 'flex' : 'none',
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                      },
+                    ]}>
+                    <View>
+                      <BaseText variant={TextVariant.M}>{tab.label}</BaseText>
+                    </View>
+                    <View>
+                      <BaseText
+                        variant={TextVariant.M}
+                        weight={TextWeight.Bold}>
+                        {tab.description}
+                      </BaseText>
+                    </View>
+                  </View>
+                ))}
                 {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
                   <LinearGradient
                     colors={['transparent', '#FAFAFA']}
@@ -255,25 +290,26 @@ function MerchantDetailsScreen({
                       gutters.paddingTop_16,
                       common.borderSecondaryReset,
                       {
-                        width: Dim.getHorizontalDimension(150),
+                        width: Dim.getHorizontalDimension(90),
                       },
                     ]}>
                     <BaseText
                       variant={TextVariant.M}
                       weight={TextWeight.Bold}
                       color={'primary'}>
-                      {isExpanded ? 'View Less Details' : 'View More Details'}
+                      {isExpanded ? 'View Less' : 'View More'}
                     </BaseText>
                     <View>
-                      <ArrowPointIcon
+                      <BackIcon
                         style={[
-                          isExpanded &&
-                            (layout.rotate180 as StyleProp<ViewStyle>),
+                          isExpanded
+                            ? (layout.rotate90 as StyleProp<ViewStyle>)
+                            : (layout.rotate90Inverse as StyleProp<ViewStyle>),
                           gutters.padding_5,
                         ]}
                         fill={backgrounds.primary.backgroundColor}
-                        width={moderateScale(18)}
-                        height={moderateScale(18)}
+                        width={moderateScale(16)}
+                        height={moderateScale(13)}
                       />
                     </View>
                   </TouchableOpacity>

@@ -331,3 +331,22 @@ button.recalculate-button {
 .add-student-container {
     padding: 0 10px;
 }
+.view_fees .card {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+.view_fees .card > div:first-child {
+    display: flex !important;
+    width: 100% !important;
+    margin: 0 !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+}
+.national-id-details-row .card{
+    border: none !important;
+}
+.text-muted{
+    text-align: center;
+}
