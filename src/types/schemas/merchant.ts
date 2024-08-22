@@ -22,6 +22,11 @@ export interface IMerchantType {
   key: MerchantType;
   nameAr: string;
   nameEn: string;
+  title: {
+    ar?: string;
+    fr?: string;
+    en?: string;
+  };
 }
 export enum MerchantBranchType {
   MAIN_BRANCH,
