@@ -12,7 +12,6 @@ import {
 } from '@/components/organism';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { FEATURED } from '@/__mocks__/home';
 import { BusinessProcessWrapper } from '@/components/template';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
@@ -21,6 +20,7 @@ import { CurrentUser } from '@/types/schemas/types';
 import { BaseButton } from '@/components/atoms';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { useTranslation } from 'react-i18next';
+import { UserStyledIcon } from '@/components/atoms/Icons/styled-icons/UserIcon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
@@ -82,21 +82,25 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
                 layout.justifyBetween,
                 layout.center,
                 layout.fullWidth,
-                gutters.columnGap_10,
+                gutters.columnGap_20,
                 gutters.padding_10,
                 gutters.marginVertical_16,
                 borders.roundedTopEnd_20,
                 borders.roundedTopStart_20,
                 backgrounds.primaryLight500,
               ]}>
-              <View style={[layout.width60]}>
-                <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
-                  {t('already_registered')}
-                </Text>
-                <Text style={[fonts.textDark, fonts.textLeft]}>
-                  {t('login_description')}
-                </Text>
+              <View style={[layout.row, gutters.columnGap_20, layout.center]}>
+                <UserStyledIcon color={undefined} size={20} />
+                <View style={[{ alignSelf: 'flex-end' }]}>
+                  <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+                    {t('already_registered')}
+                  </Text>
+                  <Text style={[fonts.textDark, fonts.textLeft]}>
+                    {t('login_description')}
+                  </Text>
+                </View>
               </View>
+
               <BaseButton
                 onPress={() => handleLoginPress()}
                 label={t('login:LoginScreen.Login_btn')}
@@ -128,7 +132,13 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             </View>
           )}
           <BestDealsSection showPagination onPress={() => {}} />
-          <FeaturedSection data={FEATURED} onPress={() => {}} />
+          <FeaturedSection
+            onPress={(item: any) => {
+              navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
+                orgDetails: item,
+              });
+            }}
+          />
           <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
         </View>
       </SafeAreaView>

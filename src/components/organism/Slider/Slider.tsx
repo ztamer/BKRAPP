@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   PanGestureHandler,
   PanGestureHandlerGestureEvent,
@@ -68,6 +68,12 @@ const Slider = ({
   const [currentValue, setCurrentValue] = useState(
     clamp(initialValue, min, max),
   );
+
+  useEffect(() => {
+    if (!Number.isNaN(min)) setCurrentValue(min);
+  }, [min]);
+
+  console.log('currentValue', currentValue);
   const handleChange = () => {
     'worklet';
 

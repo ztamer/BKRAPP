@@ -1,3 +1,4 @@
+/* eslint-disable no-use-before-define */
 import React, { useEffect, useRef, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
@@ -22,6 +23,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { Parser } from 'expr-eval';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -30,6 +32,7 @@ const NativeLoanSimulator = ({
     useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
+  const [resultSet, setResultSet] = useState<any>(null);
   const calculatorConfig = useSelector(getCalculatorSelector);
   const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
   const [requestedAmount, setRequestedAmount] = useState<number>(
@@ -37,26 +40,18 @@ const NativeLoanSimulator = ({
   );
   const infoModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
-  const [monthlyRate, setMonthlyRate] = useState<number>(0);
   const [tenur, setTenur] = useState<number>(3);
   const [isError, setIsError] = useState(false);
-  const [interestRate] = useState<number>(12);
   const formatNumberWith3Decimals = (amount: number) => {
-    const formattedNumber = amount.toFixed(2);
+    const formattedNumber = amount?.toFixed(2);
     return formattedNumber?.toString()?.replace('.', ','); // Remove trailing zeros
   };
+
+  const [factors, setFactors] = useState(null);
 
   useEffect(() => {
     dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
   }, []);
-
-  useEffect(() => {
-    if (requestedAmount && tenur) {
-      const paidAmount =
-        requestedAmount + (requestedAmount * interestRate) / 100;
-      setMonthlyRate(paidAmount / tenur);
-    }
-  }, [requestedAmount, tenur]);
 
   const extractFactor = (factorName: string) => {
     const factor: any = calculatorConfig?.factors?.find(
@@ -84,6 +79,9 @@ const NativeLoanSimulator = ({
   const minVal = parseInt(extractFactor('LT')?.startValue, 10);
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const interestRateValue = parseInt(extractFactor('TI'), 10);
 
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
@@ -118,33 +116,141 @@ const NativeLoanSimulator = ({
     }
   };
 
-  function calculateDynamicFormula(formula: string, params: any) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const keys = Object.keys(params);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const values = Object.values(params);
+  const initFactors = () => {
+    // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
+    const finalRequestedAmount = requestedAmount + extractFormula();
 
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    const dynamicFunc = new Function(...keys, `return ${formula};`);
+    let items: any = {};
+    if (calculatorConfig?.factors?.length) {
+      calculatorConfig?.factors.forEach((item: any) => {
+        let value = '1';
+        if (item && item.value) {
+          value = item.value;
+        } else if (item.startValue) {
+          value = item.startValue;
+        } else if (item.values?.length) {
+          [value] = item.values;
+        }
 
-    return dynamicFunc(...values);
-  }
+        if (item.name === 'LA') {
+          value = finalRequestedAmount.toString();
+        }
+        if (item.name === 'LT') {
+          value = tenur?.toString();
+        }
+        if (item.name === 'FEES_PERCENTAGE' || item.name === 'TI') {
+          value = item.value;
+        }
 
-  const params = {
-    LA: requestedAmount,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    TI: parseFloat(extractFactor('TI')),
-    LT: tenur,
+        items[item.name] = value;
+      });
+      items = {
+        ...items,
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        PRINCIPAL: requestedAmount.toString(),
+      };
+      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+      setFactors(items);
+    }
+    return items;
   };
 
-  const totalLoanAmount = parseFloat(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/restrict-plus-operands
-    calculateDynamicFormula(
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      calculatorConfig?.formulas[0]?.value,
-      params,
-    ) + 2.144,
-  ).toFixed(2);
+  function extractFormula() {
+    const formulaFeesAmt = calculatorConfig?.formulas?.find((obj: any) => {
+      return obj.name.trim() === 'FEES_AMT';
+    });
+
+    const value = calculatorConfig?.factors?.find((factor: any) => {
+      return factor?.name === 'FEES_PERCENTAGE';
+    });
+
+    const items = {
+      PRINCIPAL: requestedAmount.toString(),
+      FEES_PERCENTAGE: value?.value,
+    };
+    const result = calculateFormula([formulaFeesAmt], ['FEES_AMT'], items);
+    return result?.['FEES_AMT'];
+  }
+
+  const getSimulatorResult = () => {
+    const formulaNames = calculatorConfig?.formulas?.map((obj: any) => {
+      return obj.name.trim();
+    });
+    // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+    const initialResultSet = calculateFormula(
+      calculatorConfig?.formulas,
+      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+      formulaNames,
+      factors,
+    );
+    setResultSet({ ...resultSet, ...initialResultSet });
+  };
+
+  useEffect(() => {
+    if (!Number.isNaN(minVal)) {
+      setTenur(toNumber(minVal));
+    }
+  }, [minVal]);
+
+  useEffect(() => {
+    extractFormula();
+  }, [calculatorConfig]);
+
+  useEffect(() => {
+    initFactors();
+  }, [requestedAmount, tenur]);
+
+  useEffect(() => {
+    if (factors) getSimulatorResult();
+  }, [requestedAmount, factors]);
+
+  const calculateFormula = (
+    formulasList: any,
+    formulaNames: string[],
+    initialFactors: any,
+  ) => {
+    // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+    let initialResultSet: any = null;
+    formulasList.forEach((itemFormula: any) => {
+      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+      const element = Parser.parse(itemFormula.value).variables();
+      if (
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        !element.every(factor => Object.keys(initialFactors).includes(factor))
+      ) {
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        const commonElements = formulasList.filter((item: any) =>
+          // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+          element.includes(item.name.trim()),
+        );
+        const result = calculateFormula(
+          commonElements,
+          formulaNames,
+          initialFactors,
+        );
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        initialResultSet = { ...initialResultSet, ...result };
+        // eslint-disable-next-line no-param-reassign
+        initialFactors = { ...initialFactors, ...result };
+      } else {
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        const item: any = {};
+        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+        item[itemFormula.name.trim()] = Math.abs(
+          // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+          // eslint-disable-next-line no-param-reassign
+          // eslint-disable-next-line
+          Number(Parser?.evaluate(itemFormula.value, initialFactors)),
+        );
+        // eslint-disable-next-line
+        initialFactors = { ...initialFactors, ...item };
+        // eslint-disable-next-line no-param-reassign
+        initialResultSet = { ...initialResultSet, ...item };
+      }
+    });
+
+    return initialResultSet;
+  };
 
   return (
     <SafeScreen
@@ -297,7 +403,7 @@ const NativeLoanSimulator = ({
                     fonts.textLeft,
                     { color: '#565656', flex: 1 },
                   ]}>
-                  Admin fee (2.5%)
+                  Admin fee ({resultSet?.['FEES_AMT']}%)
                 </Text>
               </View>
               <View
@@ -310,7 +416,7 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  2,144
+                  {resultSet?.['FEES_AMT']}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -346,7 +452,11 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {!Number.isNaN(totalLoanAmount) ? 0 : totalLoanAmount}
+                  {Number.isNaN(
+                    requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
+                  )
+                    ? 0
+                    : requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0)}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -375,14 +485,8 @@ const NativeLoanSimulator = ({
                 />
               </View>
               <View style={[layout.row, { flex: 1 }]}>
-                <Text
-                  style={[
-                    fonts.size_16,
-                    fonts.textDark,
-                    fonts.bold,
-                    { flex: 1 },
-                  ]}>
-                  {extractFactor('TI') ?? 55}
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {Number.isNaN(interestRateValue) ? 0 : interestRateValue}
                 </Text>
                 <Text
                   style={[
@@ -415,7 +519,13 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {`${formatNumberWith3Decimals(monthlyRate)}`}
+                    {`${
+                      Number(
+                        formatNumberWith3Decimals(
+                          Number(resultSet?.['Education Simulator']) || 0,
+                        ),
+                      ) || 0
+                    }`}
                   </Text>
                   <Text
                     style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>

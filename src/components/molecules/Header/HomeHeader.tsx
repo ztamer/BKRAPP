@@ -4,7 +4,7 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
-import { NotificationIcon, SearchIcon } from '@/components/atoms/Icons';
+import { NotificationIcon } from '@/components/atoms/Icons';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import Animated, {
@@ -12,18 +12,16 @@ import Animated, {
   SharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
+import { NotificationStyledIcon } from '@/components/atoms/Icons/styled-icons/NotificationIcon';
+import { SearchStyledIcon } from '@/components/atoms/Icons/styled-icons/SearchIcon';
 
 interface HomeHeaderProps {
-  showSearchBtn: boolean;
-  showNotificationBtn?: boolean;
   onSearchPress?: () => void;
   onNotificationPress?: () => void;
   scroll?: SharedValue<number>;
 }
 const HomeHeader: React.FC<HomeHeaderProps> = ({
   onSearchPress,
-  showSearchBtn = false,
-  showNotificationBtn = true,
   onNotificationPress,
   scroll,
 }) => {
@@ -35,7 +33,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       {}
     );
   });
-  const { images, layout, gutters, backgrounds } = useTheme();
+  const { images, layout, gutters, backgrounds, colors } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -66,12 +64,21 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         resizeMode={'contain'}
         style={[styles.topImage, gutters.marginHorizontal_10]}
       />
+
       <View style={layout.row}>
-        {showSearchBtn && showNotificationBtn && (
-          <TouchableOpacity onPress={onSearchPress} style={gutters.padding_20}>
-            <SearchIcon height={moderateScale(20)} width={moderateScale(20)} />
+        <View style={[layout.row]}>
+          <TouchableOpacity
+            onPress={onSearchPress}
+            style={{ marginHorizontal: moderateScale(-30) }}>
+            <SearchStyledIcon color={colors.light} size={moderateScale(88)} />
           </TouchableOpacity>
-        )}
+          <TouchableOpacity>
+            <NotificationStyledIcon
+              color={colors.light}
+              size={moderateScale(88)}
+            />
+          </TouchableOpacity>
+        </View>
         {isUserAuthenticated && (
           <TouchableOpacity
             onPress={onNotificationPress}

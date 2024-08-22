@@ -1,12 +1,10 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import {
-  ArrowPointIcon,
-  LetterIcon,
-  NetworkIcon,
-  PhoneIcon,
-} from '@/components/atoms/Icons';
 import { DropDownSelectBox, Spacer } from '@/components/molecules';
+import { ArrowPointIcon } from '@/components/atoms/Icons';
+import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
+import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
+import { StyledNetworkIcon } from '@/components/atoms/Icons/styled-icons/StyledNetworkIcon';
 import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
@@ -205,13 +203,7 @@ function MerchantDetailsScreen({
                 type={'primary'}
                 label={'Call'}
                 onPress={() => console.info('clicked')}
-                leftIcon={
-                  <PhoneIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                    fill={backgrounds.primary.backgroundColor}
-                  />
-                }
+                leftIcon={<PhoneStyledIcon size={moderateScale(20)} />}
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
@@ -219,13 +211,7 @@ function MerchantDetailsScreen({
                 type={'primary'}
                 label={'Mail'}
                 onPress={() => console.info('clicked')}
-                leftIcon={
-                  <LetterIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                    fill={backgrounds.primary.backgroundColor}
-                  />
-                }
+                leftIcon={<MailStyledIcon size={20} />}
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
@@ -233,13 +219,7 @@ function MerchantDetailsScreen({
                 type={'primary'}
                 label={'Site'}
                 onPress={handleLoanSimulatorRequest}
-                leftIcon={
-                  <NetworkIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                    fill={backgrounds.primary.backgroundColor}
-                  />
-                }
+                leftIcon={<StyledNetworkIcon size={20} />}
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
