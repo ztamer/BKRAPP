@@ -83,7 +83,13 @@ const NativeLoanSimulator = ({
   const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const interestRateValue = parseInt(extractFactor('TI'), 10);
+  const factorValue = extractFactor('TI');
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const interestRateValue = Number.isNaN(factorValue)
+    ? '0'
+    : // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      (parseFloat(factorValue) * 100).toFixed(0);
 
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
@@ -486,17 +492,16 @@ const NativeLoanSimulator = ({
                   onPress={() => infoModalRef?.current?.present()}
                 />
               </View>
-              <View style={[layout.row, { flex: 1 }]}>
+              <View
+                style={[
+                  layout.row,
+                  { flex: 1, justifyContent: 'flex-end' },
+                  gutters.marginHorizontal_20,
+                ]}>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {Number.isNaN(interestRateValue) ? 0 : interestRateValue}
                 </Text>
-                <Text
-                  style={[
-                    fonts.size_16,
-                    fonts.textDark,
-                    fonts.bold,
-                    { flex: 1 },
-                  ]}>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   %
                 </Text>
               </View>
