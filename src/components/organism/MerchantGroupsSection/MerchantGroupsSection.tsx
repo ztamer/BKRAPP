@@ -12,6 +12,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getMerchantCategoriesAction } from '@/store/localStore/merchantStore/action';
 import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/selectors';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { ArrowLineRight } from '@/components/atoms/Icons';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -35,8 +37,24 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
     onPress(id);
   };
 
+  const getMerchantImage = (type: string) => {
+    switch (type) {
+      case 'SCHOOL':
+        return images.common.schoolsIllustration;
+        break;
+      case 'UNIVERSITY':
+        return images.common.universitiesIllustration;
+        break;
+      case 'NURSERY':
+        return images.common.nurseriesIllustration;
+        break;
+      default:
+        return images.common.schoolsIllustration;
+    }
+  };
+
   return (
-    <View style={[gutters.paddingBottom_40]}>
+    <View style={[layout.flex_1]}>
       <BaseText
         variant={TextVariant.H2}
         weight={TextWeight.Bold}
@@ -58,20 +76,38 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
             style={[
               borders.rounded_20,
               gutters.padding_10,
-              { height: 180, backgroundColor: '#E3DAD6', minWidth: '48%' },
+              {
+                width: Dim.getFullWidth() / 2 - 20,
+                height: Dim.getFullWidth() / 2 - 20,
+                backgroundColor: '#E3DAD6',
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+              },
             ]}>
-            <View style={[layout.relative, layout.fullHeight]}>
-              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {item?.title?.[i18next.language] ?? item?.title?.[Languages.AR]}
-              </BaseText>
+            <View style={[layout.fullHeight]}>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  gutters.paddingRight_10,
+                ]}>
+                <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                  {item?.title?.[i18next.language] ??
+                    item?.title?.[Languages.AR]}
+                </BaseText>
+                <ArrowLineRight />
+              </View>
               <ImageVariant
-                source={images.common.schoolsIllustration}
+                source={getMerchantImage(item.key)}
                 style={{
-                  height: 150,
-                  objectFit: 'contain',
-                  position: 'absolute',
-                  right: -10,
-                  bottom: -20,
+                  objectFit: 'fill',
+                  width: Dim.getFullWidth() / 2 - moderateScale(30),
+                  justifyContent: 'space-between',
+                  paddingHorizontal: 15,
+                  position: 'relative',
+                  bottom: moderateScale(-17),
+                  borderBottomRightRadius: 20,
                 }}
               />
             </View>

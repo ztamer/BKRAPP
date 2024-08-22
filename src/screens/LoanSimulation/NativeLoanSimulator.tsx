@@ -38,6 +38,8 @@ const NativeLoanSimulator = ({
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
   );
+
+  console.log('resultSet', resultSet);
   const infoModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const [tenur, setTenur] = useState<number>(3);
@@ -81,7 +83,13 @@ const NativeLoanSimulator = ({
   const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const interestRateValue = parseInt(extractFactor('TI'), 10);
+  const factorValue = extractFactor('TI');
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const interestRateValue = Number.isNaN(factorValue)
+    ? '0'
+    : // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      (parseFloat(factorValue) * 100).toFixed(0);
 
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
@@ -126,9 +134,9 @@ const NativeLoanSimulator = ({
         let value = '1';
         if (item && item.value) {
           value = item.value;
-        } else if (item.startValue) {
+        } else if (item && item.startValue) {
           value = item.startValue;
-        } else if (item.values?.length) {
+        } else if (item && item.values?.length) {
           [value] = item.values;
         }
 
@@ -166,7 +174,7 @@ const NativeLoanSimulator = ({
 
     const items = {
       PRINCIPAL: requestedAmount.toString(),
-      FEES_PERCENTAGE: value?.value,
+      FEES_PERCENTAGE: value?.value ?? 0,
     };
     const result = calculateFormula([formulaFeesAmt], ['FEES_AMT'], items);
     return result?.['FEES_AMT'];
@@ -193,12 +201,12 @@ const NativeLoanSimulator = ({
   }, [minVal]);
 
   useEffect(() => {
-    extractFormula();
+    if (calculatorConfig) extractFormula();
   }, [calculatorConfig]);
 
   useEffect(() => {
-    initFactors();
-  }, [requestedAmount, tenur]);
+    if (calculatorConfig) initFactors();
+  }, [requestedAmount, tenur, calculatorConfig]);
 
   useEffect(() => {
     if (factors) getSimulatorResult();
@@ -213,7 +221,7 @@ const NativeLoanSimulator = ({
     let initialResultSet: any = null;
     formulasList.forEach((itemFormula: any) => {
       // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-      const element = Parser.parse(itemFormula.value).variables();
+      const element = Parser.parse(itemFormula?.value).variables();
       if (
         // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
         !element.every(factor => Object.keys(initialFactors).includes(factor))
@@ -240,7 +248,7 @@ const NativeLoanSimulator = ({
           // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
           // eslint-disable-next-line no-param-reassign
           // eslint-disable-next-line
-          Number(Parser?.evaluate(itemFormula.value, initialFactors)),
+          Number(Parser?.evaluate(itemFormula?.value, initialFactors)),
         );
         // eslint-disable-next-line
         initialFactors = { ...initialFactors, ...item };
@@ -484,17 +492,16 @@ const NativeLoanSimulator = ({
                   onPress={() => infoModalRef?.current?.present()}
                 />
               </View>
-              <View style={[layout.row, { flex: 1 }]}>
+              <View
+                style={[
+                  layout.row,
+                  { flex: 1, justifyContent: 'flex-end' },
+                  gutters.marginHorizontal_20,
+                ]}>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {Number.isNaN(interestRateValue) ? 0 : interestRateValue}
                 </Text>
-                <Text
-                  style={[
-                    fonts.size_16,
-                    fonts.textDark,
-                    fonts.bold,
-                    { flex: 1 },
-                  ]}>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   %
                 </Text>
               </View>
@@ -519,13 +526,9 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {`${
-                      Number(
-                        formatNumberWith3Decimals(
-                          Number(resultSet?.['Education Simulator']) || 0,
-                        ),
-                      ) || 0
-                    }`}
+                    {formatNumberWith3Decimals(
+                      toNumber(resultSet?.['Education Simulator'] ?? 0),
+                    )}
                   </Text>
                   <Text
                     style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>

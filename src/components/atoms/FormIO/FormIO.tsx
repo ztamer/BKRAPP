@@ -138,7 +138,7 @@ const FormIo: FunctionComponent<Props> = ({
               break;
 
             case 'customEvent':
-              onCustomEvent(receivedData?.data?.type);
+              onCustomEvent(receivedData?.data?.type, receivedData?.data);
               break;
 
             default:
