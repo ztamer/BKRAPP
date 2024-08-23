@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
@@ -268,7 +268,7 @@ const NativeLoanSimulator = ({
         />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter, gutters.marginBottom_80]}>
+        <View style={[layout.colVCenter, gutters.marginBottom_100]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -277,36 +277,40 @@ const NativeLoanSimulator = ({
                   fonts.size_16,
                   fonts.textLeft,
                   gutters.marginVertical_5,
-                  { color: '#050404' },
+                  { color: '#565656' },
                 ]}>
                 {t('SimulatorScreen.Loan_Amount')}
               </Text>
               <TextInputField
                 customStyle={{
                   text: {
-                    fontSize: 32,
-                    fontWeight: 'bold',
+                    fontSize: Dim.getHorizontalDimension(32),
                     backgroundColor: '#F9FBEA',
                     padding: 0,
                   },
                   textContainer: {
                     backgroundColor: '#F9FBEA',
                     borderBottomWidth: 1,
-                    borderBottomColor: 'black',
+                    borderBottomColor: '#B0D1D4',
                     borderTopWidth: 0,
                     borderLeftWidth: 0,
                     borderRightWidth: 0,
                   },
                   container: {
                     backgroundColor: '#F9FBEA',
+                    padding: 0,
                   },
                 }}
                 rightAccessory={() => (
                   <Text
-                    style={{
-                      color: 'black',
-                      fontWeight: 'bold',
-                    }}>{`${CURRENCY.EGP}`}</Text>
+                    style={[
+                      {
+                        color: 'black',
+                        fontWeight: 'bold',
+                        marginTop: 15,
+                      },
+                      gutters.marginHorizontal_10,
+                    ]}>{`${CURRENCY.EGP}`}</Text>
                 )}
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
@@ -320,7 +324,7 @@ const NativeLoanSimulator = ({
                   fonts.dark,
                   fonts.size_16,
                   fonts.textLeft,
-                  gutters.marginVertical_10,
+                  { color: '#565656' },
                 ]}>
                 {t('SimulatorScreen.Tenure_Label')}
               </Text>
@@ -339,226 +343,256 @@ const NativeLoanSimulator = ({
               />
             </View>
           </View>
-          <View
-            style={[
-              backgrounds.light,
-              gutters.marginTop_24,
-              gutters.paddingBottom_16,
-              borders.rounded_20,
-              styles.container,
-              { flex: 1 },
-            ]}>
-            <View
-              style={[layout.row, gutters.marginVertical_5, { marginTop: 20 }]}>
-              <View
-                style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
-                <Text
-                  style={[
-                    fonts.size_14,
-                    fonts.textLeft,
-                    { color: '#565656', flex: 1 },
-                  ]}>
-                  Requested loan amount
-                </Text>
-              </View>
-              <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_5,
-                  gutters.marginHorizontal_16,
-                ]}>
-                <Text
-                  numberOfLines={1}
-                  ellipsizeMode={'tail'}
-                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {formatAmount(Math.round(requestedAmount.toFixed(2)))}
-                </Text>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {CURRENCY.EGP}
-                </Text>
-              </View>
-            </View>
-
-            <View style={[layout.row, gutters.columnGap_80, { flex: 1 }]}>
-              <View
-                style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
-                <Text
-                  style={[
-                    fonts.size_14,
-                    fonts.textLeft,
-                    { color: '#565656', flex: 1 },
-                  ]}>
-                  Admin fee ({feesPercentage * 100}%)
-                </Text>
-              </View>
-              <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_5,
-                  gutters.marginHorizontal_16,
-                ]}>
-                <Text
-                  numberOfLines={1}
-                  ellipsizeMode={'tail'}
-                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {formatAmount(
-                    Math.round(toNumber(resultSet?.['FEES_AMT'])).toFixed(2),
-                  )}
-                </Text>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {CURRENCY.EGP}
-                </Text>
-              </View>
-            </View>
-
-            <View style={[layout.row, gutters.marginVertical_5]}>
-              <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_10,
-                  gutters.marginHorizontal_16,
-                  { flex: 1 },
-                ]}>
-                <Text
-                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
-                  Total loan amount
-                </Text>
-                <InfoIcon
-                  fill={colors.primaryLimeDark}
-                  onPress={() => TotalAmountModalRef?.current?.present()}
-                />
-              </View>
-
-              <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_5,
-                  gutters.marginHorizontal_16,
-                ]}>
-                <Text
-                  numberOfLines={1}
-                  ellipsizeMode={'tail'}
-                  style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {Number.isNaN(
-                    requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
-                  )
-                    ? 0
-                    : formatAmount(
-                        Math.round(
-                          toNumber(
-                            requestedAmount + Number(resultSet?.['FEES_AMT']),
-                          ),
-                        ) || 0,
-                      )}
-                </Text>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {CURRENCY.EGP}
-                </Text>
-              </View>
-            </View>
-            <View style={[layout.row, gutters.columnGap_60]}>
-              <View
-                style={[
-                  layout.row,
-                  gutters.columnGap_5,
-                  gutters.marginHorizontal_20,
-                ]}>
-                <Text
-                  style={[fonts.size_14, fonts.textLeft, { color: '#565656' }]}>
-                  {t('SimulatorScreen.Indicative_Interest_Rate')}
-                </Text>
-                <InfoIcon
-                  fill={colors.primaryLimeDark}
-                  onPress={() => infoModalRef?.current?.present()}
-                />
-              </View>
-              <View
-                style={[
-                  layout.row,
-                  { flex: 1, justifyContent: 'flex-end' },
-                  gutters.marginHorizontal_20,
-                ]}>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {Number.isNaN(interestRateValue) ? 0 : interestRateValue}
-                </Text>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  %
-                </Text>
-              </View>
-            </View>
-
+          <View style={[{ flex: 1, maxWidth: moderateScale(345) }]}>
             <View
               style={[
-                gutters.rowGap_18,
-                gutters.marginLeft_16,
-                layout.row,
-                { marginTop: 30 },
+                backgrounds.light,
+                gutters.marginTop_24,
+                gutters.paddingBottom_16,
+                borders.rounded_20,
+                styles.container,
               ]}>
-              <View>
-                <Text style={[fonts.size_16, fonts.textLeft, fonts.dark]}>
-                  {t('SimulatorScreen.Monthly_Rate')}
-                </Text>
+              <View
+                style={[
+                  layout.row,
+                  gutters.marginVertical_5,
+                  { marginTop: 20 },
+                ]}>
                 <View
-                  style={{
-                    flexDirection: 'row',
-                    columnGap: 5,
-                    alignItems: 'center',
-                  }}>
+                  style={[
+                    layout.row,
+                    gutters.marginHorizontal_16,
+                    { flex: 1 },
+                  ]}>
                   <Text
                     style={[
-                      fonts.dark,
-                      fonts.size_40,
-                      fonts.bold,
+                      fonts.size_16,
                       fonts.textLeft,
+                      fonts.regular,
+                      { color: '#565656', flex: 1 },
                     ]}>
-                    {formatAmount(
-                      Math.round(
-                        toNumber(resultSet?.['Education Simulator']) ?? 0,
-                      ),
-                    )}
+                    Requested loan amount
                   </Text>
+                </View>
+                <View
+                  style={[
+                    layout.row,
+                    gutters.columnGap_5,
+                    gutters.marginHorizontal_16,
+                  ]}>
                   <Text
-                    style={[fonts.bold, fonts.dark, { alignSelf: 'center' }]}>
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}
+                    style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {formatAmount(Math.round(requestedAmount.toFixed(2)))}
+                  </Text>
+                  <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
                   </Text>
                 </View>
               </View>
-              <ImageVariant
-                source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
-                resizeMode={'contain'}
-                style={[{ width: moderateScale(100) }]}
-              />
-            </View>
-            <BaseButton
-              onPress={backToHome}
-              label={t('SimulatorScreen.Apply_BTN')}
-              style={[
-                gutters.marginTop_24,
-                gutters.marginBottom_16,
-                gutters.marginHorizontal_16,
-                backgrounds.primary,
-              ]}
-              width={moderateScale(320)}
-              height={moderateScale(48)}
-              labelStyle={[{ color: '#C3D72D' }]}
-            />
-            <View
-              style={[
-                layout.row,
-                gutters.marginHorizontal_16,
-                gutters.columnGap_5,
-              ]}>
-              <Text>View</Text>
-              <Text
+
+              <View style={[layout.row, gutters.columnGap_80, { flex: 1 }]}>
+                <View
+                  style={[
+                    layout.row,
+                    gutters.marginHorizontal_16,
+                    { flex: 1 },
+                  ]}>
+                  <Text
+                    style={[
+                      fonts.size_16,
+                      fonts.textLeft,
+                      fonts.regular,
+                      { color: '#565656', flex: 1 },
+                    ]}>
+                    Admin fee ({feesPercentage * 100}%)
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    layout.row,
+                    gutters.columnGap_5,
+                    gutters.marginHorizontal_16,
+                  ]}>
+                  <Text
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}
+                    style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {formatAmount(
+                      Math.round(toNumber(resultSet?.['FEES_AMT'])).toFixed(2),
+                    )}
+                  </Text>
+                  <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {CURRENCY.EGP}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={[layout.row, gutters.marginVertical_5]}>
+                <View
+                  style={[
+                    layout.row,
+                    gutters.columnGap_10,
+                    gutters.marginHorizontal_16,
+                    { flex: 1 },
+                  ]}>
+                  <Text
+                    style={[
+                      fonts.size_16,
+                      fonts.textLeft,
+                      fonts.regular,
+                      { color: '#565656' },
+                    ]}>
+                    Total loan amount
+                  </Text>
+                  <InfoIcon
+                    fill={colors.primaryLimeDark}
+                    onPress={() => TotalAmountModalRef?.current?.present()}
+                  />
+                </View>
+
+                <View
+                  style={[
+                    layout.row,
+                    gutters.columnGap_5,
+                    gutters.marginHorizontal_16,
+                  ]}>
+                  <Text
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}
+                    style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {Number.isNaN(
+                      requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
+                    )
+                      ? 0
+                      : formatAmount(
+                          Math.round(
+                            toNumber(
+                              requestedAmount + Number(resultSet?.['FEES_AMT']),
+                            ),
+                          ) || 0,
+                        )}
+                  </Text>
+                  <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {CURRENCY.EGP}
+                  </Text>
+                </View>
+              </View>
+              <View style={[layout.row, layout.justifyBetween]}>
+                <View
+                  style={[
+                    layout.row,
+                    gutters.columnGap_5,
+                    gutters.marginHorizontal_16,
+                  ]}>
+                  <Text
+                    style={[
+                      fonts.size_16,
+                      fonts.textLeft,
+                      fonts.regular,
+                      { color: '#565656' },
+                    ]}>
+                    {t('SimulatorScreen.Indicative_Interest_Rate')}
+                  </Text>
+                  <InfoIcon
+                    fill={colors.primaryLimeDark}
+                    onPress={() => infoModalRef?.current?.present()}
+                  />
+                </View>
+                <View style={[layout.row, gutters.marginRight_16]}>
+                  <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    {Number.isNaN(interestRateValue) ? 0 : interestRateValue}%
+                  </Text>
+                </View>
+              </View>
+
+              <View
                 style={[
-                  fonts.size_14,
-                  fonts.textUnderLine,
-                  fonts.primary,
-                  fonts.bold,
+                  gutters.rowGap_18,
+                  gutters.marginLeft_16,
+                  layout.row,
+                  { marginTop: 30 },
+                ]}>
+                <View>
+                  <Text
+                    style={[
+                      fonts.size_16,
+                      fonts.textLeft,
+                      fonts.dark,
+                      fonts.regular,
+                      { color: '#565656' },
+                    ]}>
+                    {t('SimulatorScreen.Monthly_Rate')}
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      columnGap: 5,
+                      alignItems: 'center',
+                    }}>
+                    <Text
+                      style={[
+                        fonts.dark,
+                        fonts.size_40,
+                        fonts.bold,
+                        fonts.textLeft,
+                      ]}>
+                      {formatAmount(
+                        Math.round(
+                          toNumber(resultSet?.['Education Simulator']) ?? 0,
+                        ),
+                      )}
+                    </Text>
+                    <Text
+                      style={[
+                        fonts.bold,
+                        fonts.dark,
+                        { alignSelf: 'flex-end', marginBottom: 7 },
+                      ]}>
+                      {CURRENCY.EGP}
+                    </Text>
+                  </View>
+                </View>
+                <ImageVariant
+                  source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
+                  resizeMode={'contain'}
+                  style={[{ width: moderateScale(92) }]}
+                />
+              </View>
+              <BaseButton
+                onPress={backToHome}
+                label={t('SimulatorScreen.Apply_BTN')}
+                style={[
+                  gutters.marginTop_24,
+                  gutters.marginBottom_16,
+                  gutters.marginHorizontal_16,
+                  backgrounds.primary,
+                  layout.center,
                 ]}
-                onPress={() => TotalAmountModalRef?.current?.present()}>
-                {t('SimulatorScreen.description')}
-              </Text>
+                width={moderateScale(305)}
+                height={moderateScale(48)}
+                labelStyle={[{ color: '#C3D72D', fontSize: 17 }]}
+              />
+              <View
+                style={[
+                  layout.row,
+                  gutters.marginHorizontal_16,
+                  gutters.columnGap_5,
+                  { alignItems: 'center' },
+                ]}>
+                <Text style={[fonts.size_16]}>View</Text>
+                <Text
+                  style={[
+                    fonts.size_16,
+                    fonts.textUnderLine,
+                    fonts.primary,
+                    fonts.bold,
+                  ]}
+                  onPress={() => TotalAmountModalRef?.current?.present()}>
+                  {t('SimulatorScreen.description')}
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -622,7 +656,7 @@ const NativeLoanSimulator = ({
 };
 const styles = StyleSheet.create({
   container: {
-    margin: 10,
+    margin: 5,
     backgroundColor: '#fff',
     shadowColor: '#003A3F',
     shadowOffset: { width: 0, height: 12 },
