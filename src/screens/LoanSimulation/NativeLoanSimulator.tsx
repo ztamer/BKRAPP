@@ -23,6 +23,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Parser } from 'expr-eval';
+// import LinearGradient from 'react-native-linear-gradient';
+// import { Spacer } from '@/components/molecules';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -273,9 +275,9 @@ const NativeLoanSimulator = ({
             <View>
               <Text
                 style={[
-                  fonts.dark,
                   fonts.size_16,
                   fonts.textLeft,
+                  fonts.regular,
                   gutters.marginVertical_5,
                   { color: '#565656' },
                 ]}>
@@ -323,6 +325,7 @@ const NativeLoanSimulator = ({
                 style={[
                   fonts.dark,
                   fonts.size_16,
+                  fonts.regular,
                   fonts.textLeft,
                   { color: '#565656' },
                 ]}>
@@ -343,6 +346,7 @@ const NativeLoanSimulator = ({
               />
             </View>
           </View>
+
           <View style={[{ flex: 1, maxWidth: moderateScale(345) }]}>
             <View
               style={[
@@ -560,6 +564,7 @@ const NativeLoanSimulator = ({
                   style={[{ width: moderateScale(92) }]}
                 />
               </View>
+
               <BaseButton
                 onPress={backToHome}
                 label={t('SimulatorScreen.Apply_BTN')}
@@ -569,6 +574,16 @@ const NativeLoanSimulator = ({
                   gutters.marginHorizontal_16,
                   backgrounds.primary,
                   layout.center,
+                  {
+                    shadowColor: '#006A73',
+                    shadowOffset: {
+                      width: 15,
+                      height: 4,
+                    },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 20,
+                    elevation: 15,
+                  },
                 ]}
                 width={moderateScale(305)}
                 height={moderateScale(48)}
@@ -595,6 +610,16 @@ const NativeLoanSimulator = ({
               </View>
             </View>
           </View>
+          {/* <LinearGradient
+            colors={['#4c669f', '#3b5998', '#192f6a']}
+            style={[{
+              flex: 1,
+              paddingLeft: 15,
+              paddingRight: 15,
+              borderRadius: 5,
+            }, layout.fullWidth]}>
+            <Spacer height={moderateScale(70)} />
+          </LinearGradient> */}
         </View>
       </ScrollView>
       <BottomSheetContainer
