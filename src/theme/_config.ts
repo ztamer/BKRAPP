@@ -70,11 +70,30 @@ const sizes = [
   180, 200,
 ] as const;
 
+const fontFamilies = {
+  bold: 'IBMPlexSans-Bold',
+  italicBold: 'IBMPlexSans-BoldItalic',
+  extraLight: 'IBMPlexSans-ExtraLight',
+  italicExtraLight: 'IBMPlexSans-ExtraLightItalic',
+  italic: 'IBMPlexSans-Italic',
+  regular: 'IBMPlexSans-Regular',
+  medium: 'IBMPlexSans-Medium',
+  light: 'IBMPlexSans-Light',
+  thin: 'IBMPlexSans-Thin',
+  italicThin: 'IBMPlexSans-ThinItalic',
+  semiBold: 'IBMPlexSans-SemiBold',
+  semiBoldItalic: 'IBMPlexSans-SemiBoldItalic',
+  italicMedium: 'IBMPlexSans-MediumItalic',
+  italicLight: 'IBMPlexSans-LightItalic',
+} as const;
+
 export const config = {
   fonts: {
     sizes,
     colors: colorsLight,
+    families: fontFamilies,
   },
+
   gutters: sizes,
   backgrounds: colorsLight,
   borders: {
