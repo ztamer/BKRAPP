@@ -26,6 +26,7 @@ import {
   GET_FEATURED_SUCCESS,
   GET_FEATURED_ERROR,
 } from './constant';
+import { GetMerchantListActionPayload } from './types';
 
 // Featured actions
 export const getFeaturedAction = (req?: any) => ({
@@ -43,7 +44,7 @@ export const getFeaturedErrorAction = (error: any) => ({
   payload: error,
 });
 
-export const getUniversitiesAction = (req?: any) => ({
+export const getUniversitiesAction = (req: GetMerchantListActionPayload) => ({
   type: GET_UNIVERSITIES,
   payload: req,
 });
