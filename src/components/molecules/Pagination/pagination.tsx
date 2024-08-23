@@ -3,6 +3,7 @@ import React from 'react';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { View } from 'react-native';
 import { ImageVariant } from '@/components/atoms';
+import { moderateScale } from '@/helpers/dim';
 
 interface PaginationProps {
   progressIndex: number;
@@ -12,14 +13,16 @@ const Pagination: React.FC<PaginationProps> = ({ progressIndex }) => {
   const { layout, images } = useTheme();
 
   return (
-    <>
+    <View style={[layout.row, layout.center, { gap: 10 }]}>
       {arrayOfNumbers(3).map(value => (
-        <View style={[layout.relative, { width: 32 }]} key={value}>
+        <View
+          style={[layout.relative, { width: moderateScale(32) }]}
+          key={value}>
           <ImageVariant
             source={images.common.slider_dot_active}
             style={{
-              width: 32,
-              height: 18,
+              width: moderateScale(32),
+              height: moderateScale(18),
               position: 'absolute',
               top: 7,
               left: 0,
@@ -33,7 +36,7 @@ const Pagination: React.FC<PaginationProps> = ({ progressIndex }) => {
           />
         </View>
       ))}
-    </>
+    </View>
   );
 };
 export default Pagination;

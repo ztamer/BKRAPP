@@ -30,7 +30,7 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
         ]}>
         <View style={[layout.width70]}>
-          <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+          <Text style={[fonts.textDark, fonts.size_24, fonts.bold]}>
             {t('Greeting')}
           </Text>
           <Text style={[fonts.textDark]}>{t('App_Description')}</Text>

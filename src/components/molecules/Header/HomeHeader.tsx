@@ -4,9 +4,6 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
-import { NotificationIcon } from '@/components/atoms/Icons';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import Animated, {
   clamp,
   SharedValue,
@@ -19,11 +16,13 @@ interface HomeHeaderProps {
   onSearchPress?: () => void;
   onNotificationPress?: () => void;
   scroll?: SharedValue<number>;
+  showSearchBtn?: boolean;
 }
 const HomeHeader: React.FC<HomeHeaderProps> = ({
   onSearchPress,
   onNotificationPress,
   scroll,
+  showSearchBtn = true,
 }) => {
   const stylez = useAnimatedStyle(() => {
     return (
@@ -34,9 +33,6 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     );
   });
   const { images, layout, gutters, backgrounds, colors } = useTheme();
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
   return (
     <View
       style={[
@@ -67,28 +63,20 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
 
       <View style={layout.row}>
         <View style={[layout.row]}>
-          <TouchableOpacity
-            onPress={onSearchPress}
-            style={{ marginHorizontal: moderateScale(-30) }}>
-            <SearchStyledIcon color={colors.light} size={moderateScale(88)} />
-          </TouchableOpacity>
-          <TouchableOpacity>
+          {showSearchBtn && (
+            <TouchableOpacity
+              onPress={onSearchPress}
+              style={{ marginHorizontal: moderateScale(-30) }}>
+              <SearchStyledIcon color={colors.light} size={moderateScale(88)} />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={onNotificationPress}>
             <NotificationStyledIcon
               color={colors.light}
               size={moderateScale(88)}
             />
           </TouchableOpacity>
         </View>
-        {isUserAuthenticated && (
-          <TouchableOpacity
-            onPress={onNotificationPress}
-            style={[gutters.padding_20]}>
-            <NotificationIcon
-              height={moderateScale(20)}
-              width={moderateScale(20)}
-            />
-          </TouchableOpacity>
-        )}
       </View>
     </View>
   );
