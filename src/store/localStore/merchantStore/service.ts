@@ -151,4 +151,26 @@ export class MerchantServices {
       {},
     );
   }
+
+  fetchImage(id: string) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.FILE.DOWNLOAD,
+          {},
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            pathVariable: { id },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
 }

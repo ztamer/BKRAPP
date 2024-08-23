@@ -40,15 +40,6 @@ export const BEST_DEALS: EducationalOffer[] = [
     category: 'B',
   },
   {
-    id: 3,
-    titleEN: 'Kindergarten Enrollment Promotion',
-    titleAR: 'عرض تسجيل رياض الأطفال',
-    descriptionEN:
-      'Register your child now and receive a free month of tuition.',
-    descriptionAR: 'سجل طفلك الآن واحصل على شهر دراسي مجاني.',
-    category: 'C',
-  },
-  {
     id: 4,
     titleEN: 'Nursery Open House Discount',
     titleAR: 'خصم في يوم مفتوح للحضانة',

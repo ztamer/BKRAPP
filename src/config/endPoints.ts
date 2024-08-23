@@ -252,6 +252,12 @@ export const APIS: any = {
         method: 'POST',
       },
     },
+    FILE: {
+      DOWNLOAD: {
+        url: `${API_BASIC_URL.UNSECURED_API}/public/file`,
+        method: 'GET',
+      },
+    },
   },
   PRIVATE: {
     PAYMENT: {

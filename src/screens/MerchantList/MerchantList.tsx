@@ -38,7 +38,7 @@ import {
 import SafeScreen, {
   EmptyViewComponent,
 } from '@/components/template/SafeScreen/SafeScreen';
-import { SEARCH_OPERATOR_ENUM } from '@/types/schemas/filter';
+import { AccountStatus } from '@/store/localStore/merchantStore/types';
 
 const MerchantList = ({
   navigation,
@@ -100,15 +100,14 @@ const MerchantList = ({
   const handleQuery = (page?: number) => {
     dispatch(
       getUniversitiesAction({
-        filters: [
-          {
-            key: 'branchType',
-            operator: SEARCH_OPERATOR_ENUM.EQUAL,
-            value: merchantCategory?.key,
-          },
-        ],
-        page: page ?? currentMerchantPage,
-        size: 10,
+        body: {
+          merchantType: merchantCategory?.key,
+          statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
+        },
+        queryParams: {
+          page: page ?? currentMerchantPage,
+          size: 10,
+        },
       }),
     );
   };
@@ -119,11 +118,7 @@ const MerchantList = ({
       selectedLetter != null &&
       groupedUniversities != null
     ) {
-      setSelectedUniversities(
-        groupedUniversities[selectedLetter] as SetStateAction<
-          MerchantBranchDto[] | null
-        >,
-      );
+      setSelectedUniversities(groupedUniversities[selectedLetter]);
     }
   }, [selectedLetter, groupedUniversities]);
 
@@ -175,27 +170,17 @@ const MerchantList = ({
 
   useEffect(() => {
     if (universitiesList && universitiesList.length) {
-      if (i18next.language === Languages.AR) {
-        setStartingLetters(
-          [
-            ...new Set(
-              universitiesList?.map(university =>
-                university.branchNameAr?.trim()?.charAt(0).toUpperCase(),
-              ),
-            ),
-          ].sort((a, b) => a.localeCompare(b)),
-        );
-      } else {
-        setStartingLetters(
-          [
-            ...new Set(
-              universitiesList?.map(university =>
-                university.branchNameEn?.trim()?.charAt(0).toUpperCase(),
-              ),
-            ),
-          ].sort((a, b) => a.localeCompare(b)),
-        );
-      }
+      const startingLetters = [
+        ...new Set(
+          universitiesList?.map(university =>
+            i18next.language === Languages.AR
+              ? university.branchNameAr?.trim()?.charAt(0).toUpperCase()
+              : university.branchNameEn?.trim()?.charAt(0).toUpperCase(),
+          ),
+        ),
+      ].sort((a, b) => a.localeCompare(b));
+
+      setStartingLetters(startingLetters);
       updateGroupedUniversities();
     }
   }, [universitiesList]);
@@ -382,7 +367,7 @@ const MerchantList = ({
               variant={TextVariant.S}
               color={'gray200'}
               textAlign={'left'}>
-              Showing {universitiesList?.length ?? 0} {t(title)}
+              Showing {universitiesList?.length ?? 0} {title ? t(title) : ''}
             </BaseText>
           </View>
         ) : null}
