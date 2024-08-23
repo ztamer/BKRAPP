@@ -192,7 +192,7 @@ const Slider = ({
         <View
           style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
           <Text style={[fonts.size_32, fonts.dark, fonts.bold, fonts.textLeft]}>
-            {[currentValue, label].join(' ')}
+            {[currentValue, 'Months'].join(' ')}
           </Text>
         </View>
       )}
@@ -261,11 +261,11 @@ const styles = StyleSheet.create({
   pauseIconContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: BASE_MARKER_SIZE / 2,
+    width: BASE_MARKER_SIZE / 2.1,
   },
   pauseIcon: {
     width: BASE_MARKER_SIZE / 8, // Pause icon width
-    height: BASE_MARKER_SIZE / 2.5, // Pause icon height
+    height: 20, // Pause icon height
     backgroundColor: '#d0e17d', // Pause icon color
     borderRadius: BASE_MARKER_SIZE / 16, // Rounded corners for pause icon
   },

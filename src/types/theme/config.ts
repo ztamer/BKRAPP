@@ -14,6 +14,7 @@ export type FulfilledThemeConfiguration = {
   fonts: {
     sizes: readonly number[];
     readonly colors: Record<string, string>;
+    readonly families: Record<string, string>;
   };
   gutters: readonly number[];
   readonly backgrounds: Record<string, string>;
@@ -28,6 +29,7 @@ export type FulfilledThemeConfiguration = {
 export type VariantThemeConfiguration = {
   fonts: {
     readonly colors: FulfilledThemeConfiguration['fonts']['colors'];
+    readonly families: FulfilledThemeConfiguration['fonts']['families'];
   };
   readonly backgrounds: FulfilledThemeConfiguration['backgrounds'];
   borders: {

@@ -25,7 +25,7 @@ export const getImageAutoHeightDimensions = (
 };
 
 export type StyledIconProps = {
-  color?: string | undefined;
-  size?: number;
+  color?: string;
+  size: number;
 };
 export type StyledIconComponent = FC<StyledIconProps>;

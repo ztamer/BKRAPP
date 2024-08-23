@@ -13,6 +13,7 @@ export type FontSizes = {
 };
 
 type FontColorsKeys = `${keyof UnionConfiguration['fonts']['colors']}`;
+type FontFamiliesKeys = `${keyof UnionConfiguration['fonts']['families']}`;
 
 export type FontColors = {
   [key in FontColorsKeys]: RemoveBeforeSeparator<key> extends keyof UnionConfiguration['fonts']['colors']
@@ -22,4 +23,15 @@ export type FontColors = {
     : never;
 };
 
-export type Fonts = FontSizes & FontColors & typeof staticFontStyles;
+export type FontFamilies = {
+  [key in FontFamiliesKeys]: RemoveBeforeSeparator<key> extends keyof UnionConfiguration['fonts']['families']
+    ? {
+        fontFamily: UnionConfiguration['fonts']['families'][RemoveBeforeSeparator<key>];
+      }
+    : never;
+};
+
+export type Fonts = FontSizes &
+  FontColors &
+  FontFamilies &
+  typeof staticFontStyles;

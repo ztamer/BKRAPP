@@ -11,6 +11,7 @@ import {
   generateFontSizes,
   generateFontColors,
   staticFontStyles,
+  generateFontFamilies,
 } from '@/theme/fonts';
 import {
   generateBorderColors,
@@ -72,6 +73,7 @@ function ThemeProvider({ children, storage }: Props) {
     return {
       ...generateFontSizes(),
       ...generateFontColors(fullConfig),
+      ...generateFontFamilies(),
       ...staticFontStyles,
     };
   }, [fullConfig]);

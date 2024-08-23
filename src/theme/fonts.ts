@@ -1,5 +1,5 @@
 import { TextStyle } from 'react-native';
-import type { FontColors, FontSizes } from '@/types/theme/fonts';
+import type { FontColors, FontFamilies, FontSizes } from '@/types/theme/fonts';
 import type { UnionConfiguration } from '@/types/theme/config';
 import { config } from '@/theme/_config';
 import { rgba } from 'polished';
@@ -17,6 +17,19 @@ export const generateFontColors = (configuration: UnionConfiguration) => {
   );
 };
 
+export const generateFontFamilies = () => {
+  return Object.entries(config.fonts.families ?? {}).reduce(
+    (acc, [key, value]) => {
+      return Object.assign(acc, {
+        [`${key}`]: {
+          fontFamily: value,
+        },
+      });
+    },
+    {} as FontFamilies,
+  );
+};
+
 export const generateFontSizes = () => {
   return config.fonts.sizes.reduce((acc, size) => {
     return Object.assign(acc, {
@@ -28,9 +41,6 @@ export const generateFontSizes = () => {
 };
 
 export const staticFontStyles = {
-  bold: {
-    fontWeight: 'bold',
-  },
   uppercase: {
     textTransform: 'uppercase',
   },

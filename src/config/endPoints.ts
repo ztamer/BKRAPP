@@ -134,8 +134,8 @@ export const APIS: any = {
         useMock: false,
       },
       GET_UNIVERSITIES: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant`,
-        method: 'GET',
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/filter`,
+        method: 'POST',
         useMock: false,
         mock: Mock.MerchantMock.MERCHANT_LIST,
       },

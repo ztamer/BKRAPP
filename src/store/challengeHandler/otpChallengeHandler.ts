@@ -46,15 +46,11 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
           this.initialResolve(challengeResponse);
         },
         (err: { response: { data: { businessCode: string } } }) => {
-          if (err?.response?.data.businessCode !== 'OTP.302') {
+          if (
+            err?.response?.data?.businessCode === 'OTP.304' ||
+            err?.response?.data?.businessCode === 'OTP.302'
+          ) {
             this.initialReject(err);
-          }
-          if (err?.response?.data.businessCode === 'OTP.304') {
-            this.globalState
-              .getStore()
-              .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
-          }
-          if (err?.response?.data.businessCode === 'OTP.305') {
             this.globalState
               .getStore()
               .dispatch(CommonModule.actions.commonStopOtpChallengeAction());

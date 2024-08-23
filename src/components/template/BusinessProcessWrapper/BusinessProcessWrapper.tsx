@@ -46,7 +46,6 @@ function BusinessProcessWrapper({
           <HomeHeader
             onNotificationPress={onNotificationPress}
             onSearchPress={onSearchPress}
-            showSearchBtn={showSearchBtn}
             scroll={translationY}
           />
           <GreetingSection />

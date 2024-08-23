@@ -5,7 +5,7 @@ import {
   MerchantBranchsDTO,
 } from '@/types/schemas/merchant';
 import { getTimezone } from '@/helpers/utils';
-import { SearchCriteria } from '@/types/schemas/filter';
+import { MerchantListPayload, MerchantListQueryParams } from './types';
 
 /**
  * Effects core service business
@@ -49,27 +49,22 @@ export class MerchantServices {
    * @returns {Promise}
    */
 
-  fetchMerchantList(value: {
-    filters: SearchCriteria[];
-    page: number;
-    size: number;
-  }) {
+  fetchMerchantList(
+    body: MerchantListPayload,
+    queryParams: MerchantListQueryParams,
+  ) {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
             .GET_UNIVERSITIES,
-          {},
+          { ...body },
           {
             headers: {
               Timezone: getTimezone(),
             },
             queryParams: {
-              merchantCat: value.filters.find(
-                filter => filter.key === 'branchType',
-              )?.value,
-              page: value.page,
-              size: value.size,
+              ...queryParams,
             },
           },
         )

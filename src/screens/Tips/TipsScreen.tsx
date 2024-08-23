@@ -19,11 +19,11 @@ import i18next from 'i18next/index';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
-import { BaseHeader } from '@/components/molecules';
+import { BaseHeader, Spacer } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@gorhom/bottom-sheet';
+import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -53,6 +53,7 @@ function TipsScreen() {
     carouselRef.current?.scrollTo({ index: progressIndex - 1 });
   };
   const carouselRef = useRef<ICarouselInstance | null>(null);
+  const textCarouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
   const [progressIndex, setProgressIndex] = useState(0);
   const TIPS_DATA = [
@@ -90,23 +91,64 @@ function TipsScreen() {
         'Keep track of your loan information from any location, at any time.',
     },
   ];
+
+  const renderText: TCarouselProps<number>['renderItem'] = ({ item }) => {
+    return (
+      <View
+        style={[
+          layout.fullWidth,
+          layout.center,
+          gutters.paddingHorizontal_20,
+          { width: Dim.getHorizontalDimension(374) },
+        ]}>
+        <Text
+          key={`tip-title-${item}`}
+          style={[
+            fonts.bold,
+            fonts.textDark,
+            fonts.alignCenter,
+            gutters.paddingHorizontal_20,
+            gutters.marginTop_20,
+
+            {
+              fontSize: Dim.getDimension(30),
+            },
+          ]}>
+          {i18next.language === Languages.AR
+            ? TIPS_DATA[item].titleAR
+            : TIPS_DATA[item].title}
+        </Text>
+        <Text
+          key={`tip-text-${item}`}
+          style={[
+            fonts.gray200,
+            fonts.alignCenter,
+            gutters.marginTop_20,
+            gutters.paddingHorizontal_20,
+            {
+              fontSize: Dim.getDimension(16),
+            },
+          ]}>
+          {i18next.language === Languages.AR
+            ? TIPS_DATA[item].descriptionAR
+            : TIPS_DATA[item].description}
+        </Text>
+      </View>
+    );
+  };
+
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
         key={`onboarding-pagination-event-${item}`}
-        style={[
-          layout.itemsCenter,
-          gutters.marginTop_12,
-          layout.fullWidth,
-          { height: 300 },
-        ]}>
+        style={[layout.flex_1, gutters.marginTop_12]}>
         {TIPS_DATA && TIPS_DATA[item] && (
-          <>
+          <View>
             <ImageVariant
               source={TIPS_DATA[item].imagePath}
               style={[
                 styles.image,
-                { marginTop: TIPS_DATA[item].id === 2 ? 6 : 0 },
+                { marginTop: TIPS_DATA[item].id === 2 ? moderateScale(-4) : 0 },
               ]}
               resizeMode={'stretch'}
             />
@@ -125,53 +167,13 @@ function TipsScreen() {
                 resizeMode={'contain'}
               />
             </Animated.View>
-            <View
-              style={[
-                layout.fullWidth,
-                layout.center,
-                gutters.paddingHorizontal_20,
-                { width: Dim.getHorizontalDimension(374) },
-              ]}>
-              <Text
-                key={`tip-title-${item}`}
-                style={[
-                  fonts.bold,
-                  fonts.textDark,
-                  fonts.alignCenter,
-                  gutters.marginTop_60,
-                  gutters.paddingHorizontal_20,
-
-                  {
-                    fontSize: moderateScale(30),
-                  },
-                ]}>
-                {i18next.language === Languages.AR
-                  ? TIPS_DATA[item].titleAR
-                  : TIPS_DATA[item].title}
-              </Text>
-              <Text
-                key={`tip-text-${item}`}
-                style={[
-                  fonts.gray200,
-                  fonts.alignCenter,
-                  gutters.marginBottom_60,
-                  gutters.marginTop_20,
-                  gutters.paddingHorizontal_20,
-
-                  { height: moderateScale(200) },
-                ]}>
-                {i18next.language === Languages.AR
-                  ? TIPS_DATA[item].descriptionAR
-                  : TIPS_DATA[item].description}
-              </Text>
-            </View>
-          </>
+          </View>
         )}
       </View>
     );
   };
   return (
-    <SafeAreaView style={[layout.fullHeight]}>
+    <SafeAreaView style={[layout.flex_1]}>
       <View style={[backgrounds.light]}>
         <BaseHeader
           showSkipIntro
@@ -180,60 +182,71 @@ function TipsScreen() {
           showBackButton={false}
         />
       </View>
-      <View style={[layout.center, layout.fullWidth, backgrounds.light]}>
-        <Carousel
-          ref={carouselRef}
-          loop={false}
-          width={SCREEN_WIDTH}
-          height={SCREEN_HEIGHT * 0.8}
-          defaultIndex={0}
-          autoPlay={false}
-          data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
-          scrollAnimationDuration={300}
-          renderItem={renderItem}
-          snapEnabled
-          mode={'parallax'}
-          modeConfig={{
-            parallaxScrollingScale: 1,
-            parallaxScrollingOffset: 1,
-          }}
-          onProgressChange={(_, absoluteProgress) => {
-            progressValue.value = withTiming(absoluteProgress, {
-              duration: 400,
-            });
-            const currentIndex = carouselRef.current?.getCurrentIndex();
-            if (currentIndex === TIPS_DATA.length - 1) {
-              setProgressIndex(2);
-            } else {
-              setProgressIndex(currentIndex === 0 ? 0 : 1);
-            }
-          }}
-        />
-        {!!progressValue && (
-          <View
-            style={[
-              layout.row,
-              layout.center,
-              layout.absolute,
-              { gap: 10, top: Dim.getFullHeight() * 0.46 },
-            ]}>
-            <Pagination progressIndex={progressIndex} />
-          </View>
-        )}
+      <View style={[layout.center, layout.flex_1, backgrounds.light]}>
+        <View style={[layout.flex_1, gutters.paddingBottom_20]}>
+          <Carousel
+            ref={carouselRef}
+            loop={false}
+            width={SCREEN_WIDTH}
+            height={Dim.getDimension(414)}
+            defaultIndex={0}
+            autoPlay={false}
+            data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
+            scrollAnimationDuration={300}
+            renderItem={renderItem}
+            snapEnabled
+            mode={'parallax'}
+            modeConfig={{
+              parallaxScrollingScale: 1,
+              parallaxScrollingOffset: 1,
+            }}
+            onProgressChange={(_, absoluteProgress) => {
+              progressValue.value = withTiming(absoluteProgress, {
+                duration: 200,
+              });
+              const currentIndex = carouselRef.current?.getCurrentIndex();
+              if (currentIndex === TIPS_DATA.length - 1) {
+                setProgressIndex(2);
+              } else {
+                setProgressIndex(currentIndex === 0 ? 0 : 1);
+              }
+              textCarouselRef?.current?.scrollTo({ index: currentIndex });
+            }}
+          />
+          <Spacer style={{ marginTop: Dim.getDimension(250) }} />
+          {!!progressValue && <Pagination progressIndex={progressIndex} />}
+          <Carousel
+            ref={textCarouselRef}
+            loop={false}
+            width={SCREEN_WIDTH}
+            height={Dim.getDimension(200)}
+            defaultIndex={0}
+            autoPlay={false}
+            data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
+            scrollAnimationDuration={300}
+            renderItem={renderText}
+            snapEnabled
+            enabled={false}
+            mode={'parallax'}
+            modeConfig={{
+              parallaxScrollingScale: 1,
+              parallaxScrollingOffset: 1,
+            }}
+          />
+        </View>
+
         <View
           style={[
-            layout.fullWidth,
-            layout.fullHeight,
             layout.row,
             layout.itemsEnd,
-            gutters.paddingBottom_60,
             gutters.paddingHorizontal_16,
+            gutters.marginTop_20,
           ]}>
           {progressIndex !== 0 && (
             <BaseButton
               label={t('Back')}
               onPress={handleButtonBackPress}
-              style={[gutters.marginVertical_40, { flex: 1 }]}
+              style={[gutters.marginVertical_20, { flex: 1 }]}
               height={moderateScale(48)}
               type={'primaryLight'}
               leftIcon={
@@ -247,7 +260,7 @@ function TipsScreen() {
           <BaseButton
             label={t('Next')}
             onPress={handleButtonPress}
-            style={[gutters.marginVertical_40, { flex: 2 }]}
+            style={[gutters.marginVertical_20, { flex: 2 }]}
             height={moderateScale(48)}
             type={'darkPrimary'}
             labelStyle={[{ color: '#C3D72D' }]}

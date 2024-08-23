@@ -39,11 +39,19 @@ export default (variant: Variant) => {
     ...navigationColors,
   };
 
+  const fontFamilies = {
+    ...defaultConfig.fonts.families,
+    ...(variantConfig && hasProperty(variantConfig, 'fonts.families')
+      ? variantConfig.fonts.families
+      : {}),
+  };
+
   return {
     colors,
     fonts: {
       sizes: defaultConfig.fonts.sizes,
       colors: fontColors,
+      families: fontFamilies,
     },
     gutters: defaultConfig.gutters,
     backgrounds: backgroundColors,

@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getMerchantCategoriesAction } from '@/store/localStore/merchantStore/action';
 import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/selectors';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { Dim } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
 
 type MerchantGroupsProps = {
@@ -75,7 +75,6 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
             onPress={() => handleSelectCategory(item)}
             style={[
               borders.rounded_20,
-              gutters.padding_10,
               {
                 width: Dim.getFullWidth() / 2 - 20,
                 height: Dim.getFullWidth() / 2 - 20,
@@ -85,13 +84,9 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
                 justifyContent: 'space-between',
               },
             ]}>
-            <View style={[layout.fullHeight]}>
+            <View style={[layout.flex_1, layout.justifyBetween]}>
               <View
-                style={[
-                  layout.row,
-                  layout.justifyBetween,
-                  gutters.paddingRight_10,
-                ]}>
+                style={[layout.row, layout.justifyBetween, gutters.padding_10]}>
                 <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language] ??
                     item?.title?.[Languages.AR]}
@@ -102,11 +97,8 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
                 source={getMerchantImage(item.key)}
                 style={{
                   objectFit: 'fill',
-                  width: Dim.getFullWidth() / 2 - moderateScale(30),
-                  justifyContent: 'space-between',
-                  paddingHorizontal: 15,
-                  position: 'relative',
-                  bottom: moderateScale(-17),
+                  width: '90%',
+                  alignSelf: 'flex-end',
                   borderBottomRightRadius: 20,
                 }}
               />

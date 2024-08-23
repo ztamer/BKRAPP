@@ -82,7 +82,7 @@ function BottomTabNavigator() {
             <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
           );
           break;
-        case 'My Loans':
+        case 'Loans':
           icon = focused ? (
             <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
           ) : (
@@ -162,7 +162,7 @@ function BottomTabNavigator() {
               })}
             />
             <Tab.Screen
-              name={'My Loans'}
+              name={'Loans'}
               component={
                 isUserAuthenticated ? LoanStackNavigator : UnderConstruction
               }
@@ -172,7 +172,7 @@ function BottomTabNavigator() {
                   e.preventDefault();
                   navigation.reset({
                     index: 0,
-                    routes: [{ name: 'My Loans' }],
+                    routes: [{ name: 'Loans' }],
                   });
                 },
               })}
