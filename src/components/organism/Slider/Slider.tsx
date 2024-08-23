@@ -15,7 +15,7 @@ import Animated, {
 
 import { StyleSheet, Text, TextStyle, View } from 'react-native';
 import { clamp, isRTL } from '@/helpers/utils';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { Period } from '@/enums/TimeZoneUnit';
 
@@ -191,7 +191,13 @@ const Slider = ({
       {!Number.isNaN(currentValue) && (
         <View
           style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
-          <Text style={[fonts.size_32, fonts.dark, fonts.bold, fonts.textLeft]}>
+          <Text
+            style={[
+              { fontSize: Dim.getHorizontalDimension(32) },
+              fonts.dark,
+              fonts.bold,
+              fonts.textLeft,
+            ]}>
             {[currentValue, 'Months'].join(' ')}
           </Text>
         </View>
