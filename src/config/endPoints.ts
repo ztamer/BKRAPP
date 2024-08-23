@@ -150,7 +150,7 @@ export const APIS: any = {
         useMock: false,
       },
       BRANCH: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/{id}`,
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/summary/{id}`,
         method: 'GET',
         useMock: false,
       },

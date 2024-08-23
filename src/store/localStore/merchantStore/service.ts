@@ -2,7 +2,7 @@ import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
   EducationalSystem,
   IMerchantType,
-  MerchantBranchsDTO,
+  MerchantBranchDetails,
 } from '@/types/schemas/merchant';
 import { getTimezone } from '@/helpers/utils';
 import { MerchantListPayload, MerchantListQueryParams } from './types';
@@ -140,7 +140,7 @@ export class MerchantServices {
    * @returns {Promise}
    */
 
-  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchsDTO> {
+  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchDetails> {
     const endpoint =
       this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.BRANCH;
     return this.apiService.invoke(

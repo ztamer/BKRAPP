@@ -17,6 +17,7 @@ import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
   MerchantBranchAcademicYearDto,
+  MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import {
@@ -58,14 +59,15 @@ function MerchantDetailsScreen({
     AuthModule.selectors.getIsLoggedInSelector,
   );
   const currentLoanRequest = useSelector(getLoanRequestSelector);
-  const merchantBranchs = useSelector(getMerchantBranchs);
+  const merchantBranchs: MerchantBranchDetails =
+    useSelector(getMerchantBranchs);
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-  const curriculums = merchantBranchs?.map(curriculum => ({
+  const curriculums = merchantBranchs?.curriculumConfig?.map?.(curriculum => ({
     key: curriculum.id,
     value: curriculum.nameEn,
   }));
-  const academicYears = merchantBranchs
+  const academicYears = merchantBranchs?.curriculumConfig
     ?.find(
       curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
     )
@@ -73,7 +75,7 @@ function MerchantDetailsScreen({
       key: academicYear.id,
       value: academicYear.academicYear.nameEn,
     }));
-  const selectedAcademicLevel = merchantBranchs
+  const selectedAcademicLevel = merchantBranchs?.curriculumConfig
     ?.find(
       curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
     )
@@ -104,7 +106,7 @@ function MerchantDetailsScreen({
       const selectedMerchantAction: MerchantBranchAcademicYearDto = {
         id: orgDetails.id,
         merchantName: orgDetails.merchant?.nameEn,
-        merchantBranchId: merchantBranchs?.find(
+        merchantBranchId: merchantBranchs?.curriculumConfig?.find(
           curriculum =>
             selectedCurriculum && curriculum.id === selectedCurriculum,
         )?.id,
