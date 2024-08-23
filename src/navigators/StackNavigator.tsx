@@ -115,6 +115,10 @@ function MainStackNavigator() {
         name={Navigator.SIMULATOR}
         component={SimulatorStackNavigator}
       />
+      <Stack.Screen
+        name={Pages.VERIFY_MOBILE_OR_EMAIL}
+        component={VerifyMobileNumberOrEmail}
+      />
       <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
@@ -232,10 +236,6 @@ function ProfileStackNavigator() {
         component={EditEmailMobile}
       />
       <Stack.Screen name={Pages.EDIT_PASSWORD} component={EditPassword} />
-      <Stack.Screen
-        name={Pages.VERIFY_MOBILE_OR_EMAIL}
-        component={VerifyMobileNumberOrEmail}
-      />
     </Stack.Navigator>
   );
 }

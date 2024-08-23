@@ -333,6 +333,7 @@ const LoanSimulationScreen = ({
                       <Text
                         style={[
                           fonts.base,
+                          fonts.bold,
                           fonts.size_16,
                           { color: '#2C2C2C', width: '40%' },
                         ]}>

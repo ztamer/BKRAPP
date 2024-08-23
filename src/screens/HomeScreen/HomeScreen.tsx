@@ -35,6 +35,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     AuthModule.selectors.getAuthUserSelector,
   );
   const dispatch = useDispatch();
+
   useEffect(() => {
     if (
       isUserAuthenticated &&
@@ -83,13 +84,21 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
                 layout.center,
                 layout.fullWidth,
                 gutters.columnGap_20,
-                gutters.padding_10,
+                gutters.paddingVertical_10,
+                gutters.paddingHorizontal_20,
+                gutters.paddingLeft_0,
                 gutters.marginVertical_16,
                 borders.roundedTopEnd_20,
                 borders.roundedTopStart_20,
                 backgrounds.primaryLight500,
               ]}>
-              <View style={[layout.row, gutters.columnGap_20, layout.center]}>
+              <View
+                style={[
+                  layout.row,
+                  layout.flex_1,
+                  gutters.columnGap_20,
+                  layout.center,
+                ]}>
                 <UserStyledIcon color={undefined} size={20} />
                 <View style={[{ alignSelf: 'flex-end' }]}>
                   <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>

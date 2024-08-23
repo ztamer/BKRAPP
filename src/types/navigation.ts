@@ -25,6 +25,11 @@ export type ApplicationStackParamList = {
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
   [Pages.NOTIFICATION_SCREEN]: undefined;
+  [Pages.VERIFY_MOBILE_OR_EMAIL]: {
+    mobileNumber?: string;
+    email?: string;
+    isMobileEdit: boolean;
+  };
 };
 export type OnboardingStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;
@@ -42,11 +47,6 @@ export type UserProfileStackParamList = {
   [Pages.EDIT_PASSWORD]: undefined;
   [Pages.FAQ_SCREEN]: undefined;
   [Pages.EDIT_MOBILE_OR_EMAIL]: {
-    isMobileEdit: boolean;
-  };
-  [Pages.VERIFY_MOBILE_OR_EMAIL]: {
-    mobileNumber?: string;
-    email?: string;
     isMobileEdit: boolean;
   };
 };
