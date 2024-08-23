@@ -71,5 +71,9 @@
     "DIVORCED": "I am divorced",
     "WIDOWED": "I am widowed"
   },
-  "REGISTRATION_FORM": "Create an account"
+  "REGISTRATION_FORM": "Create an account",
+  "APPLICANT_DETAILS": "Loan request",
+  "LOAN_ENHANCEMENT_DOCUMENTS": "Loan request",
+  "CUSTOMER_ADDITIONAL_DETAILS_FORM": "Loan request",
+  "CONGRATULATION_SCREEN_MOBILE": "Congratulations"
 }
