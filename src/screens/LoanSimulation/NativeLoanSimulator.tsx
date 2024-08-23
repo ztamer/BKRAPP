@@ -12,7 +12,6 @@ import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
 import { LoanSimulatorScreenProps } from '@/types/navigation';
 import { CommonActions } from '@react-navigation/native';
-import { Period } from '@/enums/TimeZoneUnit';
 import { InfoIcon } from '@/components/atoms/Icons';
 import {
   BottomSheetContainer,
@@ -39,15 +38,16 @@ const NativeLoanSimulator = ({
     toNumber('100.000'),
   );
 
-  console.log('resultSet', resultSet);
+  const formatAmount = (amount: string | number | bigint) => {
+    const formatter = new Intl.NumberFormat('EGP');
+
+    const value = formatter.format(amount).replaceAll(' ', ',');
+    return value;
+  };
+
   const infoModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const [tenur, setTenur] = useState<number>(3);
-  const [isError, setIsError] = useState(false);
-  const formatNumberWith3Decimals = (amount: number) => {
-    const formattedNumber = amount?.toFixed(2);
-    return formattedNumber?.toString()?.replace('.', ','); // Remove trailing zeros
-  };
 
   const [factors, setFactors] = useState(null);
 
@@ -67,16 +67,6 @@ const NativeLoanSimulator = ({
 
     return factor?.value;
   };
-
-  const defaultValue = { startValue: 0, endValue: 0 };
-
-  const { startValue = 0, endValue = 0 }: any =
-    extractFactor('LA') ?? defaultValue;
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const minValue = parseFloat(startValue);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const maxValue = parseFloat(endValue);
-
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   const minVal = parseInt(extractFactor('LT')?.startValue, 10);
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
@@ -91,16 +81,11 @@ const NativeLoanSimulator = ({
     : // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       (parseFloat(factorValue) * 100).toFixed(0);
 
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
+
   const handleUpdateAmount = (val: string) => {
     const amount = parseFloat(val);
 
-    if (amount < minValue) {
-      setIsError(true);
-    } else if (amount > maxValue) {
-      setIsError(true);
-    } else {
-      setIsError(false);
-    }
     setDisplayedAmount(Number.isNaN(amount) ? 0 : amount);
 
     setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
@@ -176,6 +161,7 @@ const NativeLoanSimulator = ({
       PRINCIPAL: requestedAmount.toString(),
       FEES_PERCENTAGE: value?.value ?? 0,
     };
+
     const result = calculateFormula([formulaFeesAmt], ['FEES_AMT'], items);
     return result?.['FEES_AMT'];
   }
@@ -184,6 +170,7 @@ const NativeLoanSimulator = ({
     const formulaNames = calculatorConfig?.formulas?.map((obj: any) => {
       return obj.name.trim();
     });
+
     // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
     const initialResultSet = calculateFormula(
       calculatorConfig?.formulas,
@@ -289,23 +276,18 @@ const NativeLoanSimulator = ({
                   fonts.dark,
                   fonts.size_16,
                   fonts.textLeft,
-                  gutters.marginVertical_10,
-                  { color: '#565656' },
+                  gutters.marginVertical_5,
+                  { color: '#050404' },
                 ]}>
                 {t('SimulatorScreen.Loan_Amount')}
               </Text>
               <TextInputField
-                displayError={isError}
-                errorMessage={`amount must be between ${
-                  // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-                  !Number.isNaN(minValue) && minValue
-                  // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-                } - ${!Number.isNaN(maxValue) && maxValue}`}
                 customStyle={{
                   text: {
                     fontSize: 32,
                     fontWeight: 'bold',
                     backgroundColor: '#F9FBEA',
+                    padding: 0,
                   },
                   textContainer: {
                     backgroundColor: '#F9FBEA',
@@ -328,8 +310,8 @@ const NativeLoanSimulator = ({
                 )}
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
-                placeholder={'Requested Amount'}
-                value={displayedAmount.toString()}
+                placeholder={''}
+                value={formatAmount(displayedAmount.toString())}
               />
             </View>
             <View>
@@ -350,7 +332,7 @@ const NativeLoanSimulator = ({
                 // eslint-disable-next-line no-restricted-globals
                 min={!isNaN(minVal) ? minVal : 0}
                 width={moderateScale(330)}
-                label={Period.MONTH}
+                label={'months'}
                 displayInterval
                 labelStyle={{ color: '#565656' }}
                 onChange={newVal => setTenur(newVal.value)}
@@ -366,7 +348,8 @@ const NativeLoanSimulator = ({
               styles.container,
               { flex: 1 },
             ]}>
-            <View style={[layout.row, gutters.marginVertical_10]}>
+            <View
+              style={[layout.row, gutters.marginVertical_5, { marginTop: 20 }]}>
               <View
                 style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
                 <Text
@@ -388,7 +371,7 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {formatNumberWith3Decimals(requestedAmount)}
+                  {formatAmount(Math.round(requestedAmount.toFixed(2)))}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -396,13 +379,7 @@ const NativeLoanSimulator = ({
               </View>
             </View>
 
-            <View
-              style={[
-                layout.row,
-                gutters.columnGap_80,
-                gutters.marginVertical_10,
-                { flex: 1 },
-              ]}>
+            <View style={[layout.row, gutters.columnGap_80, { flex: 1 }]}>
               <View
                 style={[layout.row, gutters.marginHorizontal_16, { flex: 1 }]}>
                 <Text
@@ -411,7 +388,7 @@ const NativeLoanSimulator = ({
                     fonts.textLeft,
                     { color: '#565656', flex: 1 },
                   ]}>
-                  Admin fee ({resultSet?.['FEES_AMT']}%)
+                  Admin fee ({feesPercentage * 100}%)
                 </Text>
               </View>
               <View
@@ -424,7 +401,9 @@ const NativeLoanSimulator = ({
                   numberOfLines={1}
                   ellipsizeMode={'tail'}
                   style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {resultSet?.['FEES_AMT']}
+                  {formatAmount(
+                    Math.round(toNumber(resultSet?.['FEES_AMT'])).toFixed(2),
+                  )}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
@@ -432,7 +411,7 @@ const NativeLoanSimulator = ({
               </View>
             </View>
 
-            <View style={[layout.row, gutters.marginVertical_10]}>
+            <View style={[layout.row, gutters.marginVertical_5]}>
               <View
                 style={[
                   layout.row,
@@ -464,19 +443,20 @@ const NativeLoanSimulator = ({
                     requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
                   )
                     ? 0
-                    : requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0)}
+                    : formatAmount(
+                        Math.round(
+                          toNumber(
+                            requestedAmount + Number(resultSet?.['FEES_AMT']),
+                          ),
+                        ) || 0,
+                      )}
                 </Text>
                 <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                   {CURRENCY.EGP}
                 </Text>
               </View>
             </View>
-            <View
-              style={[
-                layout.row,
-                gutters.columnGap_60,
-                gutters.marginVertical_10,
-              ]}>
+            <View style={[layout.row, gutters.columnGap_60]}>
               <View
                 style={[
                   layout.row,
@@ -512,13 +492,18 @@ const NativeLoanSimulator = ({
                 gutters.rowGap_18,
                 gutters.marginLeft_16,
                 layout.row,
-                { marginTop: 15 },
+                { marginTop: 30 },
               ]}>
               <View>
                 <Text style={[fonts.size_16, fonts.textLeft, fonts.dark]}>
                   {t('SimulatorScreen.Monthly_Rate')}
                 </Text>
-                <View style={{ flexDirection: 'row', columnGap: 5 }}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    columnGap: 5,
+                    alignItems: 'center',
+                  }}>
                   <Text
                     style={[
                       fonts.dark,
@@ -526,12 +511,14 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {formatNumberWith3Decimals(
-                      toNumber(resultSet?.['Education Simulator'] ?? 0),
+                    {formatAmount(
+                      Math.round(
+                        toNumber(resultSet?.['Education Simulator']) ?? 0,
+                      ),
                     )}
                   </Text>
                   <Text
-                    style={[fonts.bold, fonts.dark, { alignSelf: 'flex-end' }]}>
+                    style={[fonts.bold, fonts.dark, { alignSelf: 'center' }]}>
                     {CURRENCY.EGP}
                   </Text>
                 </View>
@@ -555,17 +542,24 @@ const NativeLoanSimulator = ({
               height={moderateScale(48)}
               labelStyle={[{ color: '#C3D72D' }]}
             />
-            <Text
+            <View
               style={[
-                fonts.size_14,
-                fonts.textUnderLine,
-                fonts.primary,
-                fonts.bold,
+                layout.row,
                 gutters.marginHorizontal_16,
-              ]}
-              onPress={() => TotalAmountModalRef?.current?.present()}>
-              {t('SimulatorScreen.description')}
-            </Text>
+                gutters.columnGap_5,
+              ]}>
+              <Text>View</Text>
+              <Text
+                style={[
+                  fonts.size_14,
+                  fonts.textUnderLine,
+                  fonts.primary,
+                  fonts.bold,
+                ]}
+                onPress={() => TotalAmountModalRef?.current?.present()}>
+                {t('SimulatorScreen.description')}
+              </Text>
+            </View>
           </View>
         </View>
       </ScrollView>
