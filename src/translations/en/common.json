@@ -70,5 +70,6 @@
     "MARRIED": "I am married",
     "DIVORCED": "I am divorced",
     "WIDOWED": "I am widowed"
-  }
+  },
+  "REGISTRATION_FORM": "Create an account"
 }

@@ -31,9 +31,15 @@ const SearchMerchant = ({
       <BaseButton
         onPress={backToHome}
         label={t('SimulatorScreen.Apply_BTN')}
-        style={[gutters.marginVertical_40, borders.rounded_18]}
+        style={[
+          gutters.marginVertical_40,
+          borders.rounded_18,
+          gutters.marginHorizontal_18,
+        ]}
         width={moderateScale(320)}
         height={moderateScale(48)}
+        type={'darkPrimary'}
+        labelStyle={[{ color: '#C3D72D' }]}
       />
     </SafeScreen>
   );

@@ -114,7 +114,12 @@ const UserProfileDetails = ({
   }, [currentUser]);
   return (
     <SafeScreen title={'Personal info'} displayBackIcon>
-      <ScrollView style={[layout.fullHeight, gutters.marginBottom_40]}>
+      <ScrollView
+        style={[
+          layout.fullHeight,
+          gutters.marginBottom_40,
+          gutters.marginHorizontal_14,
+        ]}>
         {userPersonalData &&
           userPersonalData.map(item => (
             <View key={item.key}>

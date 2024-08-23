@@ -99,7 +99,12 @@ const BranchLocatorScreen =
     return (
       <SafeScreen title={'Branch locator'} displayBackIcon>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <View style={[layout.colVCenter, gutters.marginBottom_80]}>
+          <View
+            style={[
+              layout.colVCenter,
+              gutters.marginBottom_80,
+              gutters.paddingHorizontal_14,
+            ]}>
             <View style={[layout.row, gutters.columnGap_5]}>
               <View style={[layout.col, gutters.rowGap_5]}>
                 <BaseText variant={TextVariant.M}>

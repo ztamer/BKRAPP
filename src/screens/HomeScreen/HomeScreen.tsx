@@ -62,9 +62,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   };
   return (
     <BusinessProcessWrapper
-      onNotificationPress={() =>
-        navigation.navigate(Pages.NOTIFICATION_SCREEN)
-      }>
+      onNotificationPress={() => navigation.navigate(Pages.NOTIFICATION_SCREEN)}
+      onSearchPress={() => navigation.navigate(Pages.SEARCH_SCREEN)}>
       <SafeAreaView>
         <View
           style={[

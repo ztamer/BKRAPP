@@ -8,12 +8,13 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { moderateScale } from '@/helpers/dim';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
 }
 const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
-  const { fonts, layout, images } = useTheme();
+  const { fonts, layout, images, gutters } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -29,54 +30,68 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
         ]}>
-        <View style={[layout.width70]}>
-          <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
-            {t('Greeting')}
-          </Text>
-          <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
+        <View style={[layout.justifyBetween]}>
+          <View style={[layout.width70]}>
+            <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+              {t('Greeting')}
+            </Text>
+            <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
+          </View>
+          <View>
+            {isHomeScreen && (
+              <ImageVariant
+                source={images.welcome.headerBg}
+                style={styles.img}
+              />
+            )}
+          </View>
         </View>
-        {isHomeScreen && (
-          <ImageVariant source={images.welcome.headerBg} style={styles.img} />
-        )}
       </View>
     );
   }
   return (
-    <View style={styles.header}>
-      <View>
-        <Text>
-          {currentUser &&
-            currentUser.userApp &&
-            currentUser.userApp.user &&
-            currentUser.userApp.user.firstNameAr && (
-              <BaseText weight={TextWeight.Bold}>
-                Hello, {currentUser.userApp.user.firstNameAr}
-              </BaseText>
-            )}
-        </Text>
-        <Text style={[fonts.textDark, fonts.size_16]}>{t('HomeDescrip')}</Text>
+    <View
+      style={[
+        styles.header,
+        { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
+      ]}>
+      <View style={[layout.justifyBetween, gutters.paddingTop_14]}>
+        <View>
+          <Text>
+            {currentUser &&
+              currentUser.userApp &&
+              currentUser.userApp.user &&
+              currentUser.userApp.user.firstNameAr && (
+                <BaseText weight={TextWeight.Bold}>
+                  Hello, {currentUser.userApp.user.firstNameAr}
+                </BaseText>
+              )}
+          </Text>
+          <Text style={[fonts.textDark]}>{t('HomeDescrip')}</Text>
+        </View>
+        <View>
+          {isHomeScreen && (
+            <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+          )}
+        </View>
       </View>
-      {isHomeScreen && (
-        <ImageVariant source={images.welcome.headerBg} style={styles.img} />
-      )}
     </View>
   );
 };
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
-    paddingRight: 14,
     paddingLeft: 14,
     paddingBottom: 80,
-    paddingTop: 60,
+    paddingTop: 70,
   },
   img: {
-    width: 86,
-    height: 80,
+    width: 90,
+    height: 100,
     objectFit: 'contain',
     position: 'absolute',
     right: 0,
-    bottom: '50%',
+    bottom: moderateScale(-25),
   },
 });
 
