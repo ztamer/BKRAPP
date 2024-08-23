@@ -140,14 +140,28 @@ type MerchantConfig = {
   maxTuition: number;
 };
 
-export type CurriculumDTO = {
+export interface MerchantBranchDetails {
+  nameEn: string;
+  nameAr: string;
+  displayNameEn: string;
+  displayNameAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  curriculums?: string[] | null;
+  grades?: string[] | null;
+  studentNumber: string;
+  minimumFees: number;
+  maximumFees: number;
+  logo: string;
+  images?: string[] | null;
+  curriculumConfig?: CurriculumConfigEntity[] | null;
+}
+export interface CurriculumConfigEntity {
   id: number;
   nameEn: string;
   nameAr: string;
   merchantConfig: Array<MerchantConfig>;
-};
-
-export type MerchantBranchsDTO = CurriculumDTO[];
+}
 
 export interface Curriculum {
   id?: number;

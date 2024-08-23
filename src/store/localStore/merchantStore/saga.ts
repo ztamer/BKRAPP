@@ -21,7 +21,7 @@ import {
 import {
   IMerchantType,
   MerchantBranch,
-  MerchantBranchsDTO,
+  MerchantBranchDetails,
   Response,
 } from '@/types/schemas/merchant';
 import { MerchantServices } from '@/store/localStore/merchantStore/service';
@@ -106,7 +106,7 @@ function* fetchBranchs(action: AnyAction): Generator<any, any, any> {
     const merchantServices = new MerchantServices(
       globalApplicationContext as IApplicationContext,
     );
-    const branchs: MerchantBranchsDTO =
+    const branchs: MerchantBranchDetails =
       yield merchantServices.fetchMerchantBranchs(
         action.payload as { id: number },
       );
