@@ -150,7 +150,7 @@ export const APIS: any = {
         useMock: false,
       },
       BRANCH: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/{id}`,
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/summary/{id}`,
         method: 'GET',
         useMock: false,
       },
@@ -250,6 +250,12 @@ export const APIS: any = {
       GET_ATM_DETAIL: {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/atm`,
         method: 'POST',
+      },
+    },
+    FILE: {
+      DOWNLOAD: {
+        url: `${API_BASIC_URL.UNSECURED_API}/public/file`,
+        method: 'GET',
       },
     },
   },

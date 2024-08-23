@@ -2,7 +2,7 @@ import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
   EducationalSystem,
   IMerchantType,
-  MerchantBranchsDTO,
+  MerchantBranchDetails,
 } from '@/types/schemas/merchant';
 import { getTimezone } from '@/helpers/utils';
 import { MerchantListPayload, MerchantListQueryParams } from './types';
@@ -140,7 +140,7 @@ export class MerchantServices {
    * @returns {Promise}
    */
 
-  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchsDTO> {
+  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchDetails> {
     const endpoint =
       this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.BRANCH;
     return this.apiService.invoke(
@@ -150,5 +150,27 @@ export class MerchantServices {
       },
       {},
     );
+  }
+
+  fetchImage(id: string) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.FILE.DOWNLOAD,
+          {},
+          {
+            headers: {
+              Timezone: getTimezone(),
+            },
+            pathVariable: { id },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
   }
 }
