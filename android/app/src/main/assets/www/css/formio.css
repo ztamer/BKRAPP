@@ -12,7 +12,7 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 .formio {
-    padding-bottom: 100px;
+    padding: 10px 10px 100px 10px;  
 }
 .input-group input,.form-group .form-control {
     border: 1px solid #8ABABF;
@@ -328,9 +328,6 @@ button.recalculate-button {
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     box-shadow: none !important;
 }
-.add-student-container {
-    padding: 0 10px;
-}
 .view_fees .card {
     border: 0 !important;
     background: transparent !important;
@@ -348,5 +345,12 @@ button.recalculate-button {
     border: none !important;
 }
 .text-muted{
-    text-align: center;
+    text-align: center !important;
+    font-size: 0.7rem !important;
+}
+.national-id-details-row .bg-light{
+    background-color: transparent !important;
+}
+.national-id-details-row .card.card-body{
+    padding: 0.2rem 0 !important;
 }
