@@ -4,17 +4,13 @@ import {
   StyledIconComponent,
 } from './icon-utils';
 
-export const UserStyledIcon: StyledIconComponent = ({ color, size = 0 }) => {
-  const { width, height } = getImageAutoHeightDimensions(35, 35, size);
+export const UserStyledIcon: StyledIconComponent = ({ size }) => {
+  const { width, height } = getImageAutoHeightDimensions(20, 22, size);
 
   return SvgXml({
-    xml: `<svg width=${width} height=${height} viewBox="0 0 24 24" fill=${
-      color ?? 'none'
-    } xmlns="
-http://www.w3.org/2000/svg">
-<path d="M17.062 7.5C17.062 10.3995 14.7115 12.75 11.812 12.75C8.91251 12.75 6.56201 10.3995 6.56201 7.5C6.56201 4.60051 8.91251 2.25 11.812 2.25C14.7115 2.25 17.062 4.60051 17.062 7.5Z" stroke="#006A73" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M20.8761 20.2563C21.0126 21.0734 20.3279 21.75 19.4995 21.75H4.49951C3.67108 21.75 2.98641 21.0734 3.12289 20.2563C3.83442 15.9966 7.53782 12.75 11.9995 12.75C16.4612 12.75 20.1646 15.9966 20.8761 20.2563Z" stroke="#006A73" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
- `,
+    xml: `<svg width="${width}" height="${height}" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.062 6.5C15.062 9.39949 12.7115 11.75 9.81201 11.75C6.91251 11.75 4.56201 9.39949 4.56201 6.5C4.56201 3.60051 6.91251 1.25 9.81201 1.25C12.7115 1.25 15.062 3.60051 15.062 6.5Z" stroke="#006A73" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.8761 19.2563C19.0126 20.0734 18.3279 20.75 17.4995 20.75H2.49951C1.67108 20.75 0.986405 20.0734 1.12289 19.2563C1.83442 14.9966 5.53782 11.75 9.99951 11.75C14.4612 11.75 18.1646 14.9966 18.8761 19.2563Z" stroke="#006A73" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
   });
 };
