@@ -109,7 +109,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             common.textInputContainer,
             layout.rowHCenter,
             common.roundedInputContainer,
-            gutters.paddingHorizontal_12,
             isFocused && common.borderSecondary,
             props.isError && common.borderError,
             props.editable === false && [backgrounds.light, common.borderNone],
@@ -137,6 +136,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
                   { height: props.height },
                   gutters.paddingVertical_10,
                 ],
+              fonts.bold,
             ]}
             value={props.value}
             placeholder={props.placeholder ?? ''}

@@ -344,7 +344,6 @@ function MerchantDetailsScreen({
                         color: colors.gray800,
                       }}
                       placeholder={t('OrganizationDetails.Academic_Levels')}
-                      defaultOption={curriculums[0]}
                       search={false}
                       dropdownSelectedItemStyles={[
                         backgrounds.primary,
@@ -371,7 +370,6 @@ function MerchantDetailsScreen({
                         color: colors.gray800,
                       }}
                       placeholder={t('OrganizationDetails.School_year')}
-                      defaultOption={academicYears[0]}
                       search={false}
                       dropdownSelectedItemStyles={[
                         backgrounds.primary,
