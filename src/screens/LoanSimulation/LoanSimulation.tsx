@@ -405,7 +405,7 @@ const LoanSimulationScreen = ({
     children
   ) : (
     <SafeScreen
-      title={currentOnboardingStep ?? 'Loan calculator'}
+      title={'Loan calculator'}
       displayBackIcon
       isDisplayingBottomSheet
       style={
