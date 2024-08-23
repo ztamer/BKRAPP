@@ -135,7 +135,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               !props.multiline &&
                 !!props.height && [
                   { height: props.height },
-                  gutters.paddingVertical_16,
+                  gutters.paddingVertical_10,
                 ],
             ]}
             value={props.value}
