@@ -176,7 +176,7 @@ const LoanSimulationScreen = ({
       school_fees: task?.data?.requested_amount || '',
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
-        requestAmount: task?.data?.requested_amount || '',
+        requestAmount: 200000,
       },
     };
   };
