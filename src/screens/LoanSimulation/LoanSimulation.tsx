@@ -161,18 +161,22 @@ const LoanSimulationScreen = ({
       form_school_name: levelDetails?.merchantName,
       form_school_year: levelDetails?.academicYear?.nameEn,
       academic_year_id: levelDetails.tuitionFees.id,
-      merchant_branch_id: levelDetails.merchantBranchId,
+      merchant_branch_id: levelDetails.id,
       form_marital_status: task?.data?.form_marital_status || '',
       form_updated_marital_status: maritalStatus,
       form_email: task?.data?.form_email || '',
+      form_age: task?.data?.form_age?.toString() || '',
+      form_updated_police_station:
+        task?.data?.form_updated_police_station?.toString() || '',
       form_employment_type: task?.data?.form_employment_type || 'S',
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount || '',
       plan: task?.data?.plan || false,
       ...(addressData || {}),
+      school_fees: task?.data?.requested_amount || '',
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
-        requestAmount: 0,
+        requestAmount: task?.data?.requested_amount || '',
       },
     };
   };
@@ -252,8 +256,8 @@ const LoanSimulationScreen = ({
             : undefined
         }
         submissionData={{
-          ...loanRequestAdditionalData,
           ...(addressData || {}),
+          ...loanRequestAdditionalData,
         }}
       />
       <BottomSheetContainer
