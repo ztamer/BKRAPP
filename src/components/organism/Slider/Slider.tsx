@@ -159,7 +159,7 @@ const Slider = ({
             styles.segment,
             backgrounds.dark,
             {
-              left: segmentWidth * i - BASE_MARKER_SIZE / 2,
+              left: segmentWidth * i - BASE_MARKER_SIZE,
             },
           ]}
         />,
@@ -211,7 +211,9 @@ const Slider = ({
           backgrounds.primaryLight,
           { width },
         ]}>
-        <Animated.View style={[layout.absolute, styles.SliderContainer]} />
+        <Animated.View
+          style={[layout.absolute, styles.SliderContainer, layout.center]}
+        />
         {renderSegments()}
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
@@ -263,6 +265,14 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#006A73',
+    shadowOffset: {
+      width: 20,
+      height: 4,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 50,
   },
   pauseIconContainer: {
     flexDirection: 'row',
@@ -277,8 +287,8 @@ const styles = StyleSheet.create({
   },
   segment: {
     position: 'absolute',
-    height: moderateScale(5),
-    width: moderateScale(5),
+    height: moderateScale(7),
+    width: moderateScale(7),
     borderRadius: 5,
     borderWidth: 1,
   },

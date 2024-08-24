@@ -1,8 +1,4 @@
-import {
-  IMerchantType,
-  MerchantBranchDto,
-  MerchantBranchsDTO,
-} from '@/types/schemas/merchant';
+import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { MERCHANT_KEY_IN_STORE } from './constant';
 
 export const selectMerchantList = (state: any) => {
@@ -32,10 +28,10 @@ export const getSelectedMerchantSelector = (state: any) => {
 export const getMerchantErrorSelector = (state: any) => {
   return state[MERCHANT_KEY_IN_STORE]?.error;
 };
-export const getMerchantBranchs = (state: any): MerchantBranchsDTO | null => {
+export const getMerchantBranchs = (state: any): MerchantBranchDto[] | null => {
   return state[MERCHANT_KEY_IN_STORE]?.branchs;
 };
 
-export const getFeaturedSelector = (state: any): MerchantBranchsDTO | null => {
+export const getFeaturedSelector = (state: any): MerchantBranchDto[] | null => {
   return state[MERCHANT_KEY_IN_STORE]?.features;
 };

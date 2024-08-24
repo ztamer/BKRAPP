@@ -61,7 +61,7 @@ export const merchantReducer = produce(
         break;
       case GET_UNIVERSITIES_SUCCESS:
         draft.loading = false;
-        draft.universitiesList = [...draft.universitiesList, ...action.payload];
+        draft.universitiesList = action.payload;
         break;
       case GET_UNIVERSITIES_ERROR:
         draft.loading = false;

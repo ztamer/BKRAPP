@@ -1,4 +1,4 @@
-import React, { SetStateAction, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   ListRenderItem,
@@ -64,6 +64,7 @@ const MerchantList = ({
   const [selectedUniversities, setSelectedUniversities] = useState<{
     [key: string]: MerchantBranchDto[] | null;
   } | null>(null);
+  const [curuclim, setCurculm] = useState<string | undefined>(undefined);
 
   const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
@@ -103,6 +104,7 @@ const MerchantList = ({
         body: {
           merchantType: merchantCategory?.key,
           statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
+          curriculum: curuclim,
         },
         queryParams: {
           page: page ?? currentMerchantPage,
@@ -111,6 +113,24 @@ const MerchantList = ({
       }),
     );
   };
+
+  useEffect(() => {
+    if (curuclim) {
+      dispatch(
+        getUniversitiesAction({
+          body: {
+            merchantType: merchantCategory?.key,
+            statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
+            curriculum: curuclim,
+          },
+          queryParams: {
+            page: currentMerchantPage,
+            size: 10,
+          },
+        }),
+      );
+    }
+  }, [curuclim, currentMerchantPage]);
 
   useEffect(() => {
     if (
@@ -170,7 +190,7 @@ const MerchantList = ({
 
   useEffect(() => {
     if (universitiesList && universitiesList.length) {
-      const startingLetters = [
+      const startingLetterList = [
         ...new Set(
           universitiesList?.map(university =>
             i18next.language === Languages.AR
@@ -180,7 +200,7 @@ const MerchantList = ({
         ),
       ].sort((a, b) => a.localeCompare(b));
 
-      setStartingLetters(startingLetters);
+      setStartingLetters(startingLetterList);
       updateGroupedUniversities();
     }
   }, [universitiesList]);
@@ -310,6 +330,7 @@ const MerchantList = ({
               <TouchableOpacity
                 onPress={() => {
                   setSelectedSystem(item.id);
+                  setCurculm(item?.nameEn);
                 }}
                 style={[
                   layout.center,
@@ -382,7 +403,7 @@ const MerchantList = ({
               {selectedLetter}
             </BaseText>
             <FlatList
-              data={startingLetters}
+              data={universitiesList}
               keyExtractor={item => item}
               nestedScrollEnabled
               ref={verticalRef}
