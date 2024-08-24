@@ -108,13 +108,7 @@ code_review:
 build:android:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
-  before_script:
-      - cd ./android
-      - |
-        sed -i -e 's/versionCode "MANAGED_BY_CI"/versionCode '$(date +%Y%m%d%H%M)'/' ./app/build.gradle
-      - |
-        sed -i -e 's/versionName "DONT_CHANGE_IT"/versionName "'$CI_COMMIT_BRANCH-$(date +%Y%m%d%H%M)'"/' ./app/build.gradle
-
+  script:
     - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
