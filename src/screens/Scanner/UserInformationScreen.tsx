@@ -31,6 +31,8 @@ import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
+import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 
 const UserInformationScreen = ({
   navigation,
@@ -42,6 +44,9 @@ const UserInformationScreen = ({
 
   const [userData, setUserData] = useState<any>(null);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
+  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
+    getSelectedMerchantSelector,
+  );
 
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -76,21 +81,6 @@ const UserInformationScreen = ({
           ? JSON.parse(task.form as string)
           : task.form;
       setStepperObj(formObj.name as string);
-    } else {
-      if (
-        isUserAuthenticated &&
-        currentUser &&
-        currentUser.userApp?.user?.identityNumber
-      ) {
-        dispatch(
-          getLoanRequestsListAction({
-            nid: currentUser.userApp.user.identityNumber,
-          }),
-        );
-      }
-      navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
-        requestedAmount: '500.000',
-      });
     }
   }, [task]);
 
@@ -159,7 +149,7 @@ const UserInformationScreen = ({
         form_governorate: ocrResponse.governorate || '',
         form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
         form_gender: ocrResponse.gender || '',
-        form_age: ocrResponse.age || '',
+        form_age: ocrResponse.age?.toString() || '',
         form_national_id: generateRandomString(12) || '',
         form_id_number: generateRandomString(12) || '',
         form_expiration_date: formatDate(ocrResponse.expiryDate) || new Date(),
@@ -181,6 +171,12 @@ const UserInformationScreen = ({
         approved_amount: task?.data?.approved_amount || '',
         plan: task?.data?.plan || false,
         // academic_year_id: levelDetails.academicYear?.id,
+        school_fees: task?.data?.requested_amount || '',
+        academic_year_id: levelDetails.tuitionFees.id,
+        selectPayload: {
+          processInstanceId: task?.processInstanceId || '',
+          requestAmount: Number(task?.data?.requested_amount),
+        },
       };
     }
 
@@ -197,11 +193,6 @@ const UserInformationScreen = ({
               taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
               task={task}
               isLoading={isTaskLoading}
-              onProcessEnd={() => {
-                navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
-                  requestedAmount: '500.000',
-                });
-              }}
               change={event => {
                 if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
                   dispatch(
