@@ -175,7 +175,7 @@ const UserInformationScreen = ({
         academic_year_id: levelDetails.tuitionFees.id,
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
-          requestAmount: 200000,
+          requestAmount: Number(task?.data?.requested_amount),
         },
       };
     }
