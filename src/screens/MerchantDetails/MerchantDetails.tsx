@@ -225,7 +225,7 @@ function MerchantDetailsScreen({
               />
               <BaseButton
                 type={'primary'}
-                label={'Site'}
+                label={'Web'}
                 onPress={handleLoanSimulatorRequest}
                 leftIcon={
                   <NetworkIcon
@@ -384,25 +384,26 @@ function MerchantDetailsScreen({
               </View>
             </View>
           </View>
-          <View style={[layout.row, layout.flex_1, gutters.marginBottom_60]}>
+          <View style={[layout.row, layout.flex_1]}>
             <LinearGradient
               colors={[
-                'rgba(0, 106, 115, 0)',
-
-                'rgba(195, 215, 45, 0)',
-                'rgba(0, 106, 115, 0.25)',
-
-                'rgba(195, 215, 45, 0.25)',
+                'rgba(0, 106, 115, 0.04)',
+                'rgba(0, 106, 115, 0.2)',
+                'rgba(0, 106, 115, 0.03)',
               ]}
-              // start={{ x: 0, y: 0 }}
-              // end={{ x: 1, y: 1 }}
-              style={[layout.flex_1]}>
-              <Spacer height={moderateScale(200)} />
+              style={[
+                layout.flex_1,
+                gutters.paddingBottom_20,
+                {
+                  opacity: 0.19,
+                },
+              ]}
+              start={{ x: 0.6, y: 1.8 }}
+              end={{ x: 1, y: 0 }}>
+              <Spacer height={Dim.getDimension(200)} />
             </LinearGradient>
-
             <View
               style={[
-                gutters.marginVertical_12,
                 gutters.padding_16,
                 layout.center,
                 layout.fullWidth,
@@ -439,6 +440,7 @@ function MerchantDetailsScreen({
                   labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
                   width={Dim.getFullWidth() * 0.8}
                   height={moderateScale(56)}
+                  withShadow
                 />
               ) : (
                 <BaseText

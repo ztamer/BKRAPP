@@ -2,10 +2,11 @@
   "Dashboard": "Dashboard",
   "Accounts": "Accounts",
   "Featured": "Featured entities",
-  "ExplorePerCategory": "Explore by category",
+  "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
   "DidntSettle": "Didn't settle yet?",
   "App_Description": "Explore our offerings, select your preferred entity, and apply instantly!",
+  "Profile_Description": "You’re not currently signed in.",
   "Transfers": "Transfers",
   "Profile": "Profile",
   "Converter": "Converter",
@@ -13,6 +14,7 @@
   "Agencies": "Branches",
   "Contact": "Contact",
   "Greeting": "Welcome!",
+  "MY_Profile": "My profile",
   "AccountsTransfers": "Accounts & Transfers",
   "Tradingeffects": "Trading effects",
   "NO_DATA_FOUND": "Sorry, no data found",
@@ -75,5 +77,6 @@
   "APPLICANT_DETAILS": "Loan request",
   "LOAN_ENHANCEMENT_DOCUMENTS": "Loan request",
   "CUSTOMER_ADDITIONAL_DETAILS_FORM": "Loan request",
-  "CONGRATULATION_SCREEN_MOBILE": "Congratulations"
+  "CONGRATULATION_SCREEN_MOBILE": "Congratulations",
+  "Change_language": "Change language"
 }

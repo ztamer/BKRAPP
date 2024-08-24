@@ -17,6 +17,7 @@ export { default as CartIcon } from './CartIcon.svg';
 export { default as CheckDisabledIcon } from './CheckDisabledIcon.svg';
 export { default as CheckFileIcon } from './CheckFileIcon.svg';
 export { default as CheckIcon } from './CheckIcon.svg';
+export { default as CheckRoundedIcon } from './CheckRoundedIcon.svg';
 export { default as CheckListIcon } from './CheckListIcon.svg';
 export { default as ClockIcon } from './ClockIcon.svg';
 export { default as CloudDownloadIcon } from './CloudDownloadIcon.svg';

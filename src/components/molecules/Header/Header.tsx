@@ -117,7 +117,7 @@ const Header: React.FC<HeaderProps> = ({
                 style={[
                   gutters.padding_10,
                   layout.row,
-                  gutters.columnGap_10,
+                  gutters.columnGap_5,
                   layout.itemsCenter,
                 ]}>
                 <BaseText

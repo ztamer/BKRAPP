@@ -62,5 +62,6 @@
   "signup_login_btn": "اشتراك/دخول",
   "already_registered": "هل لديك حساب؟",
   "login_description": "تسجيل الدخول إلى حسابك.",
-  "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت"
+  "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت",
+  "Change_language": "تغيير اللغة"
 }

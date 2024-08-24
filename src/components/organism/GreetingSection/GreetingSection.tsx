@@ -9,6 +9,8 @@ import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
+import { Pages } from '@/enums/Pages';
+import { useNavigation } from '@react-navigation/native';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
@@ -23,6 +25,10 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+  const navigation = useNavigation();
+  const routeName =
+    navigation?.getState?.()?.routes?.[navigation?.getState?.()?.index ?? 0]
+      ?.name ?? '';
   if (!isUserAuthenticated) {
     return (
       <View
@@ -31,12 +37,22 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
         ]}>
         <View style={[layout.justifyBetween]}>
-          <View style={[layout.width70]}>
-            <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
-              {t('Greeting')}
-            </Text>
-            <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
-          </View>
+          {routeName === Pages.PROFILE_SCREEN ? (
+            <View style={[layout.width70]}>
+              <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+                {t('MY_Profile')}
+              </Text>
+              <Text style={[fonts.textDark]}>{t('Profile_Description')}</Text>
+            </View>
+          ) : (
+            <View style={[layout.width70]}>
+              <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+                {t('Greeting')}
+              </Text>
+              <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
+            </View>
+          )}
+
           <View>
             {isHomeScreen && (
               <ImageVariant

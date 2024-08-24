@@ -24,6 +24,8 @@ import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { BaseText } from '@/components/atoms';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -64,7 +66,7 @@ function TipsScreen() {
       titleAR: 'استكشاف بلا حدود',
       descriptionAR:
         'انغمس في مجموعتنا الواسعة من معاملات المنتجات مع الآخرين.',
-      title: 'Live your life, a slice at a time',
+      title: 'Live your life,\na slice at a time',
       description:
         "Invest in your children's future now with our convenient loan options.",
     },
@@ -111,17 +113,19 @@ function TipsScreen() {
             gutters.marginTop_20,
 
             {
-              fontSize: Dim.getDimension(30),
+              fontSize: Dim.getDimension(35),
             },
           ]}>
           {i18next.language === Languages.AR
             ? TIPS_DATA[item].titleAR
             : TIPS_DATA[item].title}
         </Text>
-        <Text
+        <BaseText
           key={`tip-text-${item}`}
+          variant={TextVariant.M}
+          weight={TextWeight.Regular}
           style={[
-            fonts.gray200,
+            fonts.gray500,
             fonts.alignCenter,
             gutters.marginTop_20,
             gutters.paddingHorizontal_20,
@@ -132,7 +136,7 @@ function TipsScreen() {
           {i18next.language === Languages.AR
             ? TIPS_DATA[item].descriptionAR
             : TIPS_DATA[item].description}
-        </Text>
+        </BaseText>
       </View>
     );
   };

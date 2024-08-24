@@ -16,6 +16,7 @@ import {
   FAQIcon,
   PersonIcon,
   UserIcon,
+  LanguageIcon,
 } from '@/components/atoms/Icons';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useDispatch, useSelector } from 'react-redux';
@@ -26,6 +27,8 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import Modal from 'react-native-modal';
 import { CommonActions } from '@react-navigation/native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
 
 type ProfileSettingsItem = {
   id: number;
@@ -96,14 +99,14 @@ const ProfileScreen = ({
   const ProfileSettingsList: ProfileSettingsItem[] = [
     {
       id: 1,
-      nameEn: 'Support / Contact us',
+      nameEn: 'Support',
       nameAR: 'الدعم / اتصل بنا',
       display: true,
       icon: <SupportIcon width={moderateScale(18)} />,
     },
     {
       id: 2,
-      nameEn: 'FAQs',
+      nameEn: 'Frequently asked',
       nameAR: 'الأسئلة الشائعة',
       display: true,
       icon: <FAQIcon width={WIDTH_ICON} />,
@@ -188,6 +191,7 @@ const ProfileScreen = ({
               style={[
                 borders.rounded_20,
                 layout.row,
+                i18next.language === Languages.AR && layout.rowReverse,
                 layout.justifyBetween,
                 layout.center,
                 layout.fullWidth,
@@ -198,10 +202,23 @@ const ProfileScreen = ({
               ]}>
               <UserIcon width={22} />
               <View style={[layout.width60]}>
-                <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+                <Text
+                  style={[
+                    fonts.textDark,
+                    fonts.bold,
+                    i18next.language === Languages.AR
+                      ? fonts.textRight
+                      : fonts.textLeft,
+                  ]}>
                   {t('common:already_registered')}
                 </Text>
-                <Text style={[fonts.textDark, fonts.textLeft]}>
+                <Text
+                  style={[
+                    fonts.textDark,
+                    i18next.language === Languages.AR
+                      ? fonts.textRight
+                      : fonts.textLeft,
+                  ]}>
                   {t('common:login_description')}
                 </Text>
               </View>
@@ -251,7 +268,9 @@ const ProfileScreen = ({
           }).map(item => (
             <NavigationItem
               key={item.id}
-              label={item.nameEn}
+              label={
+                i18next.language === Languages.AR ? item.nameAR : item.nameEn
+              }
               icon={item.icon}
               onPress={() => handleNavigateToItem(item.id)}
             />
@@ -276,6 +295,31 @@ const ProfileScreen = ({
             />
           </View>
         )}
+        <View
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            gutters.marginVertical_16,
+            gutters.marginHorizontal_5,
+          ]}>
+          <View style={[layout.row, layout.itemsCenter, gutters.columnGap_10]}>
+            <LanguageIcon width={WIDTH_ICON} />
+            <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
+              {t('common:Change_language')}
+            </BaseText>
+          </View>
+
+          <TouchableOpacity
+            onPress={() => console.log('updateLanguage')}
+            style={[layout.row, layout.center]}>
+            <BaseText
+              weight={TextWeight.Bold}
+              variant={TextVariant.M}
+              color={'primary'}>
+              {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
+            </BaseText>
+          </TouchableOpacity>
+        </View>
         <Modal
           isVisible={isModalVisible}
           onSwipeComplete={() => setIsModalVisible(false)}
