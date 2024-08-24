@@ -143,9 +143,7 @@ function TipsScreen() {
 
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
-      <View
-        key={`onboarding-pagination-event-${item}`}
-        style={[layout.flex_1, gutters.marginTop_12]}>
+      <View key={`onboarding-pagination-event-${item}`} style={[layout.flex_1]}>
         {TIPS_DATA && TIPS_DATA[item] && (
           <View>
             <ImageVariant
