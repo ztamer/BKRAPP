@@ -1,7 +1,7 @@
 export type MerchantListPayload = {
   merchantCategory?: string;
   merchantType?: string;
-  curriculumSubject?: string;
+  curriculum?: string;
   governorate?: string;
   merchantNameAr?: string;
   merchantNameEn?: string;

@@ -2,7 +2,6 @@ import {
   IMerchantType,
   MerchantBranchAcademicYearDto,
   MerchantBranchDto,
-  MerchantBranchsDTO,
 } from '@/types/schemas/merchant';
 import {
   GET_UNIVERSITIES,
@@ -112,7 +111,7 @@ export const getMerchantBranchs = (payload: { id: number }) => ({
   payload,
 });
 export const getMerchantBranchsSuccessAction = (
-  branchs: MerchantBranchsDTO,
+  branchs: MerchantBranchDto[],
 ) => ({
   type: GET_MERCHANT_BRANCHS_SUCCESS,
   payload: branchs,
