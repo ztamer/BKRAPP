@@ -42,146 +42,147 @@ const LoanRequestDetails = ({
 
   return (
     <SafeScreen title={'Loan request details'} displayBackIcon>
-      <ScrollView style={[layout.flex_1]}>
-        <View
-          style={[
-            layout.row,
-            gutters.columnGap_5,
-            gutters.padding_5,
-            borders.rounded_20,
-            layout.justifyBetween,
-            gutters.padding_16,
-            layout.crop,
-            { backgroundColor: colors.warning },
-          ]}>
-          <ClockIcon
-            style={gutters.marginHorizontal_5}
-            width={moderateScale(20)}
-          />
-          <BaseText
-            variant={TextVariant.M}
-            style={[
-              gutters.marginTop_5,
-              gutters.rowGap_12,
-              { width: moderateScale(275) },
-            ]}>
-            Your documents to Enhance loan amount are being reviewed.
-          </BaseText>
-        </View>
-
-        <View
-          style={[
-            borders.rounded_20,
-            backgrounds.light,
-            gutters.padding_16,
-            gutters.marginTop_20,
-            layout.crop,
-          ]}>
+      <ScrollView showsVerticalScrollIndicator={false} style={[layout.flex_1]}>
+        <View style={[gutters.marginHorizontal_14]}>
           <View
             style={[
-              layout.shrink,
-              gutters.rowGap_5,
-              { width: moderateScale(307) },
+              layout.row,
+              gutters.columnGap_5,
+              gutters.padding_5,
+              borders.rounded_20,
+              layout.justifyBetween,
+              gutters.padding_16,
+              layout.crop,
+              { backgroundColor: colors.warning },
             ]}>
-            <BaseText variant={TextVariant.M}>
-              You have been approved for loan amount of{' '}
-              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                EGP {loanDetails.accordedAmount}
-              </BaseText>
-              !
+            <ClockIcon
+              style={gutters.marginHorizontal_5}
+              width={moderateScale(20)}
+            />
+            <BaseText
+              variant={TextVariant.M}
+              style={[
+                gutters.marginTop_5,
+                gutters.rowGap_12,
+                { width: moderateScale(275) },
+              ]}>
+              Your documents to Enhance loan amount are being reviewed.
             </BaseText>
-            <BaseText variant={TextVariant.M}>
-              After approving loan enhancement, visit nearest FAB branch with
-              the following documents:
-            </BaseText>
-            <View style={gutters.marginHorizontal_5}>
-              <BaseText variant={TextVariant.M}>• Valid National ID</BaseText>
+          </View>
+          <View
+            style={[
+              borders.rounded_20,
+              backgrounds.light,
+              gutters.padding_16,
+              gutters.marginTop_20,
+              layout.crop,
+            ]}>
+            <View
+              style={[
+                layout.shrink,
+                gutters.rowGap_5,
+                { width: moderateScale(307) },
+              ]}>
               <BaseText variant={TextVariant.M}>
-                • Student registration document
+                You have been approved for loan amount of{' '}
+                <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                  EGP {loanDetails.accordedAmount}
+                </BaseText>
+                !
+              </BaseText>
+              <BaseText variant={TextVariant.M}>
+                After approving loan enhancement, visit nearest FAB branch with
+                the following documents:
+              </BaseText>
+              <View style={gutters.marginHorizontal_5}>
+                <BaseText variant={TextVariant.M}>• Valid National ID</BaseText>
+                <BaseText variant={TextVariant.M}>
+                  • Student registration document
+                </BaseText>
+              </View>
+            </View>
+          </View>
+          <View style={[layout.justifyStart, gutters.marginVertical_12]}>
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              Loan details
+            </BaseText>
+          </View>
+          <View style={gutters.rowGap_12}>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Application date
+              </BaseText>
+              <BaseText variant={TextVariant.M} textAlign={'right'}>
+                {moment(loanDetails.createdDate).format('DD MMM YYYY')}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Loan required
+              </BaseText>
+              <BaseText variant={TextVariant.M} textAlign={'right'}>
+                {loanDetails.accordedAmount}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Installment duration
+              </BaseText>
+              <BaseText variant={TextVariant.M} textAlign={'right'}>
+                {loanDetails.amountApplied}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Interest rate
+              </BaseText>
+              <BaseText variant={TextVariant.M} textAlign={'right'}>
+                {loanDetails.interestRate}
+              </BaseText>
+            </View>
+            <View
+              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.M} color={'gray200'}>
+                Installment amount
+              </BaseText>
+              <BaseText variant={TextVariant.M} textAlign={'right'}>
+                {loanDetails.amountApplied}
               </BaseText>
             </View>
           </View>
-        </View>
-        <View style={[layout.justifyStart, gutters.marginVertical_12]}>
-          <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-            Loan details
-          </BaseText>
-        </View>
-        <View style={gutters.rowGap_12}>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Application date
-            </BaseText>
-            <BaseText variant={TextVariant.M} textAlign={'right'}>
-              {moment(loanDetails.createdDate).format('DD MMM YYYY')}
-            </BaseText>
-          </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Loan required
-            </BaseText>
-            <BaseText variant={TextVariant.M} textAlign={'right'}>
-              {loanDetails.accordedAmount}
-            </BaseText>
-          </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Installment duration
-            </BaseText>
-            <BaseText variant={TextVariant.M} textAlign={'right'}>
-              {loanDetails.amountApplied}
-            </BaseText>
-          </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Interest rate
-            </BaseText>
-            <BaseText variant={TextVariant.M} textAlign={'right'}>
-              {loanDetails.interestRate}
-            </BaseText>
-          </View>
-          <View
-            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M} color={'gray200'}>
-              Installment amount
-            </BaseText>
-            <BaseText variant={TextVariant.M} textAlign={'right'}>
-              {loanDetails.amountApplied}
-            </BaseText>
-          </View>
-        </View>
-        <View style={[gutters.marginVertical_10, common.divider]} />
-        <ExpandableView
-          key={'request_details'}
-          title={'Request details'}
-          description={'removePTags'}
-          collapsedBoxHeight={moderateScale(70)}
-        />
-        <View style={[gutters.marginVertical_10, common.divider]} />
-        <ExpandableView
-          key={'documents'}
-          title={'Supporting Documents'}
-          description={'empty ...'}
-          collapsedBoxHeight={moderateScale(70)}
-        />
-        <View
-          style={[
-            layout.center,
-            gutters.marginVertical_20,
-            gutters.marginBottom_80,
-          ]}>
-          <BaseButton
-            onPress={() => {}}
-            label={'Find your nearest branch'}
-            style={[borders.rounded_18]}
-            light
-            width={moderateScale(325)}
-            height={moderateScale(45)}
+          <View style={[gutters.marginVertical_10, common.divider]} />
+          <ExpandableView
+            key={'request_details'}
+            title={'Request details'}
+            description={'removePTags'}
+            collapsedBoxHeight={moderateScale(70)}
           />
+          <View style={[gutters.marginVertical_10, common.divider]} />
+          <ExpandableView
+            key={'documents'}
+            title={'Supporting Documents'}
+            description={'empty ...'}
+            collapsedBoxHeight={moderateScale(70)}
+          />
+          <View
+            style={[
+              layout.center,
+              gutters.marginVertical_20,
+              gutters.marginBottom_80,
+            ]}>
+            <BaseButton
+              onPress={() => {}}
+              label={'Find your nearest branch'}
+              style={[borders.rounded_18]}
+              light
+              width={moderateScale(325)}
+              height={moderateScale(45)}
+            />
+          </View>
         </View>
       </ScrollView>
     </SafeScreen>

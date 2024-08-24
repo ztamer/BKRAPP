@@ -66,14 +66,14 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           {showSearchBtn && (
             <TouchableOpacity
               onPress={onSearchPress}
-              style={{ marginHorizontal: moderateScale(-30) }}>
-              <SearchStyledIcon color={colors.light} size={moderateScale(88)} />
+              style={{ marginHorizontal: moderateScale(-22) }}>
+              <SearchStyledIcon color={colors.light} size={moderateScale(65)} />
             </TouchableOpacity>
           )}
           <TouchableOpacity onPress={onNotificationPress}>
             <NotificationStyledIcon
               color={colors.light}
-              size={moderateScale(88)}
+              size={moderateScale(65)}
             />
           </TouchableOpacity>
         </View>

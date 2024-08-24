@@ -1,46 +1,44 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { moderateScale } from '@/helpers/dim';
+import { TouchableOpacity, View } from 'react-native';
+import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 import { TestIDs } from '@/enums/TestIDs';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { ArrowLineIcon } from '@/components/atoms/Icons';
+import { ArrowLineIcon, CheckRoundedIcon } from '@/components/atoms/Icons';
 
 interface LoanCardProps {
   loan: Loan;
   handleDetails: () => void;
   cardHeight?: number;
 }
-const CARD_WIDTH = moderateScale(300);
-const CARD_HEIGHT = moderateScale(175);
+const CARD_HEIGHT = Dim.getDimension(175);
 const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
   const { gutters, borders, backgrounds, layout } = useTheme();
 
   return (
     <TouchableOpacity
       testID={TestIDs.LOAN_CARD}
-      style={[
-        styles.container,
-        layout.itemsStart,
-        gutters.marginHorizontal_20,
-        { height: cardHeight ?? CARD_HEIGHT },
-      ]}
+      style={[layout.fullWidth, { height: cardHeight ?? CARD_HEIGHT }]}
       onPress={handleDetails}>
       <View
         style={[
           borders.rounded_24,
           gutters.padding_14,
           backgrounds.primaryLight400,
-          gutters.rowGap_12,
-          { width: moderateScale(320), height: moderateScale(170) },
+          gutters.rowGap_10,
+          { height: Dim.getDimension(200) },
         ]}>
-        <BaseText variant={TextVariant.H2} weight={TextWeight.Bold}>
-          {loan.status === 'PRE_APPROVED'
-            ? 'Pending approval'
-            : 'Your loan is approved!'}
-        </BaseText>
+        <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+          <CheckRoundedIcon width={Dim.getDimension(20)} />
+          <BaseText variant={TextVariant.H3}>
+            {loan.status === 'PRE_APPROVED'
+              ? 'Pending approval'
+              : 'Your loan is approved!'}
+          </BaseText>
+        </View>
+
         {loan.status === 'PRE_APPROVED' ? (
           <BaseText variant={TextVariant.M}>
             Your documents to enhance your loan amount are well received and
@@ -61,25 +59,21 @@ const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
           style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
           onPress={handleDetails}>
           <BaseText
-            variant={TextVariant.H2}
+            variant={TextVariant.H3}
             color={'primary'}
-            weight={TextWeight.Bold}
             textAlign={'left'}>
             {loan.status === 'PRE_APPROVED'
               ? 'Loan request details'
               : 'View required documents'}
           </BaseText>
-          <ArrowLineIcon width={moderateScale(20)} />
+          <ArrowLineIcon
+            width={Dim.getDimension(20)}
+            fill={backgrounds.primary.backgroundColor}
+          />
         </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    width: CARD_WIDTH,
-  },
-});
 
 export default LoanCard;

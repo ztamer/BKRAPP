@@ -124,9 +124,7 @@ function BottomTabNavigator() {
             screenOptions={{
               tabBarStyle: {
                 position: 'absolute',
-                borderTopLeftRadius: 20,
-                borderTopRightRadius: 20,
-                backgroundColor: 'white',
+                backgroundColor: '#F8FCFC',
                 borderColor: '#F8F8F8',
                 height: 60,
                 paddingBottom: 5,
