@@ -111,6 +111,7 @@ export interface BankDetailsDto {
 }
 
 export interface AcademicYearDto {
+  id: number;
   nameEn: string;
   nameAr: string;
 }

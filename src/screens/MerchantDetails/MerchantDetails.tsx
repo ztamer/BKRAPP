@@ -112,12 +112,11 @@ function MerchantDetailsScreen({
         )?.id,
         academicYear: selectedAcademicLevel.academicYear,
         tuitionFees: {
-          id: selectedAcademicLevel.id,
+          id: selectedAcademicLevel?.academicYear?.id,
           minAmount: selectedAcademicLevel.minTuition,
           maxAmount: selectedAcademicLevel.maxTuition,
         },
       };
-
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {

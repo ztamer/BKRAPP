@@ -12,7 +12,7 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 .formio {
-    padding: 10px 10px 100px 10px;  
+    padding: 10px 10px 100px 10px;
 }
 .input-group input,.form-group .form-control {
     border: 1px solid #8ABABF;
@@ -338,6 +338,7 @@ button.recalculate-button {
     width: 100% !important;
     margin: 0 !important;
     flex-direction: row !important;
+    gap: 10px !important;
     justify-content: space-between !important;
     align-items: flex-end !important;
 }
@@ -355,5 +356,17 @@ button.recalculate-button {
     padding: 0.2rem 0 !important;
 }
 .custom-checkbox .form-check-input:checked{
-    background-color: #006a73;
+    background-color: #006a73 !important;
+    border-color: none !important;
+}
+.custom-checkbox .form-check-input:focus{
+    box-shadow: none !important;
+}
+.custom-checkbox label.field-required.form-check-label {
+    font-size: 13px !important;
+}
+.custom-checkbox input.form-check-input{
+    width: 1.5em !important;
+    height: 1.5em !important;
+    margin-left: -1.7rem !important;
 }
