@@ -56,11 +56,16 @@ const Slider = ({
     return Math.abs(max - min) + 1;
   }, [max, min]);
 
+  const segmentWidth = useMemo(
+    () => width / SEGMENT_COUNT,
+    [width, SEGMENT_COUNT],
+  );
+
   const translationX = useSharedValue(
     interpolate(
       initialValue,
       [min, max],
-      [0, width - BASE_MARKER_SIZE],
+      [0, width - BASE_MARKER_SIZE - segmentWidth],
       Extrapolate.CLAMP,
     ),
   );
@@ -97,18 +102,21 @@ const Slider = ({
         const invertedTranslation = isRTL
           ? -event.translationX
           : event.translationX;
-        translationX.value = interpolate(
+        const newX = interpolate(
           ctx.startX + invertedTranslation,
           [0, width - BASE_MARKER_SIZE],
           [0, width - BASE_MARKER_SIZE],
           Extrapolate.CLAMP,
         );
+        const nearestSegment =
+          Math.round(newX / segmentWidth) * segmentWidth + 7;
+        translationX.value = nearestSegment;
         handleChange();
       },
       onEnd: () => {
         const newValue = interpolate(
           translationX.value,
-          [0, width - BASE_MARKER_SIZE], // subtract marker width
+          [0, width - BASE_MARKER_SIZE],
           [min, max],
           Extrapolate.CLAMP,
         );
@@ -116,10 +124,10 @@ const Slider = ({
           interpolate(
             newValue,
             [min, max],
-            [0, width - BASE_MARKER_SIZE], // subtract marker width
+            [0, width - BASE_MARKER_SIZE],
             Extrapolate.CLAMP,
           ),
-          { overshootClamping: true },
+          { overshootClamping: false },
         );
       },
     }),
@@ -131,6 +139,7 @@ const Slider = ({
       BASE_MARKER_SIZE,
       translationX.value,
       width,
+      segmentWidth,
     ],
   );
   const memoizedGestureHandler = useMemo(
@@ -150,7 +159,6 @@ const Slider = ({
   // Create segments for the slider track
   const renderSegments = () => {
     const segments = [];
-    const segmentWidth = width / SEGMENT_COUNT;
     for (let i = 1; i <= SEGMENT_COUNT; i += 1) {
       segments.push(
         <View
@@ -179,7 +187,6 @@ const Slider = ({
               style={[
                 common.backgroundTertiaryReset10,
                 borders.rounded_24,
-                gutters.marginVertical_5,
                 { width: BASE_MARKER_SIZE, height: BASE_MARKER_SIZE },
               ]}>
               <Text style={fonts.dark}>{currentValue ?? ''}</Text>
