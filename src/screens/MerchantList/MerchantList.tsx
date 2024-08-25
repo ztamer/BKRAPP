@@ -231,11 +231,7 @@ const MerchantList = ({
         navigateToDetails={() => {
           handleApplyLoanBtn(item);
         }}
-        descriptiveText={
-          i18next.language === Languages.AR
-            ? item.merchant?.nameAr
-            : item.merchant?.nameEn
-        }
+        item={item}
       />
     </View>
   );
