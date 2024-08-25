@@ -109,8 +109,10 @@ build:android:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
   before_script:
-    - sed -i "s/versionCode [0-9]\+/versionCode $CI_PIPELINE_IID/" android/app/build.gradle
-    - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/" android/app/build.gradle
+    - sed -i "s/versionCode [0-9]\+/versionCode $CI_PIPELINE_IID/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/"
+      android/app/build.gradle
   script:
     - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -154,14 +156,21 @@ build:android-qa:
 build:android-sit:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  before_script:
+    - echo "Extracting versionCode and versionName from CI_COMMIT_TAG"
+    # Extract versionName (e.g., X.Y.Z) from CI_COMMIT_TAG
+    - export versionName=$(echo "$CI_COMMIT_TAG" | sed -E 's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    # Generate versionCode by removing dots from versionName (e.g., X.Y.Z -> XYZ)
+    - export versionCode=$(echo "$versionName" | sed 's/\.//g')
+    # Update versionCode and versionName in build.gradle
+    - sed -i "s/versionCode [0-9]\+/versionCode $versionCode/" android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$versionName\"/" android/app/build.gradle
   script:
     - mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
   tags:
     - docker
-  only:
-    - release/sit
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
@@ -171,6 +180,8 @@ build:android-sit:
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
     expire_in: '3600'
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
 
 # build:huawei:
 #   <<: *build_android
@@ -270,19 +281,47 @@ ios_build_dev:
     # creating an env variable hundling the new versionName
     #- export newVersionName=$(echo -e $CI_COMMIT_TAG | grep -Eo  '[[:digit:]]{1,2}.[[:digit:]]{1,2}.[[:digit:]]{1,2}')
     # updating the info.plist for stg
-    #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/FabMisr copy-Info.plist"
+    #- plutil -replace CFBundleShortVersionString -string ${newVersionName} "./ios/FabMisr/Info.plist"
     #- echo $newVersionName
     - |-
       if [[ $CI_COMMIT_BRANCH == "develop" ]]; then
         mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
       elif [[ $CI_COMMIT_BRANCH == "release/qa" ]]; then
         mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
-      elif [[ $CI_COMMIT_BRANCH == "release/sit" ]]; then
-        mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
       fi
   only:
     - develop
-    - /^release\/.+$/
+    - release/qa
+
+ios_build_stg:
+  <<: *ios-build
+  variables:
+    # this var wil be one for each flavor dev or whatever the env
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    # this variable is used to disable flipper in release mode
+    NO_FLIPPER: 1
+    # this variable is used to enable/disable Fabric arch
+    RCT_NEW_ARCH_ENABLED: 0
+    # this selects the xcode version to use
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+ before_script:
+  - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+  - echo "Changing versionName from the GitLab Tag"
+  # Extract digits from CI_COMMIT_TAG and create newVersionName
+  - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E 's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+  # Update the Info.plist for staging
+  - plutil -replace CFBundleShortVersionString -string "$newVersionName" "$PROJECT_DIR/FabMisr/Info.plist"
+  - echo "New versionName: $newVersionName"
+  - mv "$CI_PROJECT_DIR/env.stg.json" "$CI_PROJECT_DIR/env.json"
+
+rules:
+  - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
 
 .deliver_android: &deliver_android
   stage: deliver
@@ -356,7 +395,7 @@ deliver_android-sit:firebase:
     - docker
   image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
 
-deliver_ios:firebase:
+deliver_ios_dev:firebase:
   <<: *deliver_ios
   needs:
     - job: ios_build_dev
@@ -368,5 +407,18 @@ deliver_ios:firebase:
       --release-notes "Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}"
   only:
     - develop
-    - /^release\/.+$/
   when: manual
+
+deliver_ios_stg:firebase:
+  <<: *deliver_ios
+  needs:
+    - job: ios_build_stg
+      artifacts: true
+  script:
+    #- cd $CI_PROJECT_DIR/ios
+    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
+      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+      when: manual
