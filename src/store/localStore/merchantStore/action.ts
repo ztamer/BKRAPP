@@ -25,6 +25,7 @@ import {
   GET_MERCHANT_BRANCH_DETAILS,
   GET_MERCHANT_BRANCH_DETAILS_SUCCESS,
   GET_MERCHANT_BRANCH_DETAILS_ERROR,
+  CLEAR_MERCHANT_DETAILS,
 } from './constant';
 import { GetMerchantListActionPayload } from './types';
 
@@ -120,4 +121,8 @@ export const getMerchantBranchDetailsSuccessAction = (
 export const getMerchantBranchDetailsFailAction = (error: Error) => ({
   type: GET_MERCHANT_BRANCH_DETAILS_ERROR,
   payload: error,
+});
+
+export const clearMerchantDetails = () => ({
+  type: CLEAR_MERCHANT_DETAILS,
 });

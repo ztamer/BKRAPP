@@ -22,6 +22,7 @@ import {
   GET_FEATURED,
   GET_FEATURED_SUCCESS,
   GET_FEATURED_ERROR,
+  CLEAR_MERCHANT_DETAILS,
 } from './constant';
 
 const initialState = {
@@ -117,6 +118,9 @@ export const merchantReducer = produce(
       case GET_MERCHANT_BRANCH_DETAILS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
+        break;
+      case CLEAR_MERCHANT_DETAILS:
+        draft.branchs = null;
         break;
       default:
         return safeDraft;

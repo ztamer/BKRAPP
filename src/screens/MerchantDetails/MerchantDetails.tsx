@@ -45,6 +45,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { APIS } from '@/config/endPoints';
+import { isRTL } from '@/helpers/utils';
 
 function MerchantDetailsScreen({
   navigation,
@@ -99,6 +100,9 @@ function MerchantDetailsScreen({
     dispatch(
       MerchantModule.actions.getMerchantBranchDetails({ id: orgDetails.id }),
     );
+    return () => {
+      dispatch(MerchantModule.actions.clearMerchantDetails());
+    };
   }, []);
 
   // TODO (MRM): This should be removed an replaced with the custom hook
@@ -198,20 +202,26 @@ function MerchantDetailsScreen({
     <ImageDisplay fileName={item} />
   );
 
-  const aboutMerchantImages: string[] = [
-    require('@/theme/assets/images/illustration/board_1.png'),
-    require('@/theme/assets/images/illustration/board_1.png'),
-    require('@/theme/assets/images/illustration/board_1.png'),
-    require('@/theme/assets/images/illustration/board_1.png'),
-  ];
+  // const aboutMerchantImages: string[] = [
+  //   require('@/theme/assets/images/illustration/board_1.png'),
+  //   require('@/theme/assets/images/illustration/board_1.png'),
+  //   require('@/theme/assets/images/illustration/board_1.png'),
+  //   require('@/theme/assets/images/illustration/board_1.png'),
+  // ];
   const merchantDetailsTab = [
-    { label: 'Address', description: 'Da’ery road, Maadi' },
-    { label: 'Curriculum', description: 'IGCSE, American' },
-    { label: 'Grades', description: 'Nursery to Sixth Form' },
-    { label: 'Gender', description: 'Mixed (Co-education)' },
-    { label: 'Number of students', description: '1,000+' },
-    { label: 'Annual fees', description: 'EGP 90,000 to EGP 140,000' },
-    { label: 'Admission start date', description: 'February 2024' },
+    {
+      label: 'Curriculum',
+      description: merchantBranchDetails?.curriculums?.join(', '),
+    },
+    { label: 'Grades', description: merchantBranchDetails?.grades?.join(', ') },
+    {
+      label: 'Number of students',
+      description: merchantBranchDetails?.studentNumber,
+    },
+    {
+      label: 'Annual fees',
+      description: `EGP ${merchantBranchDetails?.maximumFees ?? '0'}`,
+    },
   ];
   return (
     <SafeScreen
@@ -230,7 +240,7 @@ function MerchantDetailsScreen({
               gutters.marginBottom_40,
             ]}>
             <FlatList
-              data={merchantBranchDetails?.images ?? aboutMerchantImages}
+              data={merchantBranchDetails?.images ?? []}
               renderItem={renderMerchantImage}
               horizontal
               keyExtractor={(item, index) => `img-${item}-${index}`}
@@ -304,9 +314,17 @@ function MerchantDetailsScreen({
               ]}>
               <View style={styles.container}>
                 <BaseText variant={TextVariant.M}>
-                  {orgDetails.descriptionEn?.substring(0, 200)}
+                  {isRTL
+                    ? merchantBranchDetails?.descriptionAr?.substring?.(0, 200)
+                    : merchantBranchDetails?.descriptionEn?.substring?.(0, 200)}
                   {/* Show first 200 characters */}
-                  {isExpanded && orgDetails.descriptionEn?.substring(200)}
+                  {isExpanded &&
+                    (isRTL
+                      ? merchantBranchDetails?.descriptionAr?.substring?.(
+                          0,
+                          200,
+                        )
+                      : merchantBranchDetails?.descriptionEn?.substring(200))}
                   {/* Show the rest if expanded */}
                 </BaseText>
                 {merchantDetailsTab.map((tab, index) => (
