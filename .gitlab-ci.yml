@@ -1,23 +1,23 @@
 variables:
   # ios runner variables: DO NOT MODIFY
-  CI_KEYCHAIN_NAME: "ci.keychain"
-  CI_KEYCHAIN_PATH: "Library/Keychains/$CI_KEYCHAIN_NAME-db"
+  CI_KEYCHAIN_NAME: 'ci.keychain'
+  CI_KEYCHAIN_PATH: 'Library/Keychains/$CI_KEYCHAIN_NAME-db'
   # ios project variables
-  APP_IDENTIFIER: "com.fabmisr"
-  SCHEME: "FabMisr"
-  PROJECT: "./ios/FabMisr.xcodeproj"
-  WORKSPACE: "./ios/FabMisr.xcworkspace"
-  INFO_PLIST_PATH: "ios/FabMisr/Info.plist"
-  CONFIGURATION: "Release"
-  CODE_SIGNING_IDENTITY: "Apple Distribution"
-  EXPORT_METHOD: "ad-hoc"
-  EXPORT_METHOD_ALIAS: "adhoc"
-  IPA_FILE_NAME: "FabMisr"
+  APP_IDENTIFIER: 'com.fabmisr'
+  SCHEME: 'FabMisr'
+  PROJECT: './ios/FabMisr.xcodeproj'
+  WORKSPACE: './ios/FabMisr.xcworkspace'
+  INFO_PLIST_PATH: 'ios/FabMisr/Info.plist'
+  CONFIGURATION: 'Release'
+  CODE_SIGNING_IDENTITY: 'Apple Distribution'
+  EXPORT_METHOD: 'ad-hoc'
+  EXPORT_METHOD_ALIAS: 'adhoc'
+  IPA_FILE_NAME: 'FabMisr'
   #firebase variables
-  FIREBASE_ANDROID_APP_ID: "1:680434785120:android:3c4f0eef8f4a798a3c1c05"
-  FIREBASE_HUAWEI_APP_ID: "1:1020114086958:android:42739de9ee2264578283bf"
-  FIREBASE_IOS_APP_ID: "1:680434785120:ios:ff69964e219b41c33c1c05"
-  FIREBASE_INTERNAL_TESTERS_GROUP: "proxym-testers"
+  FIREBASE_ANDROID_APP_ID: '1:680434785120:android:3c4f0eef8f4a798a3c1c05'
+  FIREBASE_HUAWEI_APP_ID: '1:1020114086958:android:42739de9ee2264578283bf'
+  FIREBASE_IOS_APP_ID: '1:680434785120:ios:ff69964e219b41c33c1c05'
+  FIREBASE_INTERNAL_TESTERS_GROUP: 'proxym-testers'
 
 stages:
   - prepare_dependencies
@@ -77,14 +77,14 @@ code_review:
   stage: code_review
   variables:
     SONAR_ANALYSIS_MODE: publish
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
   cache:
-    key: "${CI_JOB_NAME}"
+    key: '${CI_JOB_NAME}'
     paths:
       - .sonar/cache
   image:
     name: gitlab-registry.proxym-group.net/docker/sonar-scanner:4.8
-    entrypoint: [""]
+    entrypoint: ['']
   script:
     - git fetch --depth=1000000
     - sonar-scanner -Dsonar.host.url="$SONAR_URL" -Dsonar.login="$SONAR_TOKEN"
@@ -127,10 +127,10 @@ build:android:
       artifacts: true
   artifacts:
     when: always
-    expose_as: "Android"
+    expose_as: 'Android'
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: '3600'
 
 build:android-qa:
   stage: build
@@ -148,10 +148,10 @@ build:android-qa:
       artifacts: true
   artifacts:
     when: always
-    expose_as: "Android"
+    expose_as: 'Android'
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: '3600'
 
 build:android-sit:
   stage: build
@@ -159,12 +159,15 @@ build:android-sit:
   before_script:
     - echo "Extracting versionCode and versionName from CI_COMMIT_TAG"
     # Extract versionName (e.g., X.Y.Z) from CI_COMMIT_TAG
-    - export versionName=$(echo "$CI_COMMIT_TAG" | sed -E 's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - export versionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
     # Generate versionCode by removing dots from versionName (e.g., X.Y.Z -> XYZ)
     - export versionCode=$(echo "$versionName" | sed 's/\.//g')
     # Update versionCode and versionName in build.gradle
-    - sed -i "s/versionCode [0-9]\+/versionCode $versionCode/" android/app/build.gradle
-    - sed -i "s/versionName \".*\"/versionName \"$versionName\"/" android/app/build.gradle
+    - sed -i "s/versionCode [0-9]\+/versionCode $versionCode/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
+      android/app/build.gradle
   script:
     - mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -176,10 +179,10 @@ build:android-sit:
       artifacts: true
   artifacts:
     when: always
-    expose_as: "Android"
+    expose_as: 'Android'
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: '3600'
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
 
@@ -262,16 +265,16 @@ ios_build_dev:
   <<: *ios-build
   variables:
     # this var wil be one for each flavor dev or whatever the env
-    APP_IDENTIFIER: "com.fabmisr"
-    EXPORT_METHOD: "ad-hoc"
-    EXPORT_METHOD_ALIAS: "adhoc"
-    SCHEME: "FabMisr"
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
     # this variable is used to disable flipper in release mode
     NO_FLIPPER: 1
     # this variable is used to enable/disable Fabric arch
     RCT_NEW_ARCH_ENABLED: 0
     # this selects the xcode version to use
-    XCODE_VERSION: "15_4"
+    XCODE_VERSION: '15_4'
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
@@ -297,16 +300,16 @@ ios_build_stg:
   <<: *ios-build
   variables:
     # this var wil be one for each flavor dev or whatever the env
-    APP_IDENTIFIER: "com.fabmisr"
-    EXPORT_METHOD: "ad-hoc"
-    EXPORT_METHOD_ALIAS: "adhoc"
-    SCHEME: "FabMisr"
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
     # this variable is used to disable flipper in release mode
     NO_FLIPPER: 1
     # this variable is used to enable/disable Fabric arch
     RCT_NEW_ARCH_ENABLED: 0
     # this selects the xcode version to use
-    XCODE_VERSION: "15_4"
+    XCODE_VERSION: '15_4'
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
@@ -314,9 +317,11 @@ ios_build_stg:
     - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
     - echo "Changing versionName from the GitLab Tag"
     # Extract digits from CI_COMMIT_TAG and create newVersionName
-    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E 's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-stg-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
     # Update the Info.plist for staging
-    - plutil -replace CFBundleShortVersionString -string "$newVersionName" "$PROJECT_DIR/FabMisr/Info.plist"
+    - plutil -replace CFBundleShortVersionString -string "$newVersionName"
+      "$PROJECT_DIR/FabMisr/Info.plist"
     - mv "$CI_PROJECT_DIR/env.stg.json" "$CI_PROJECT_DIR/env.json"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
@@ -373,9 +378,9 @@ deliver_android-sit:firebase:
       android/app/build/outputs/apk/release/app-release.apk --app
       $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "SIT release - ${CI_COMMIT_MESSAGE}"
-  only:
-    - release/sit
-  when: manual
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+      when: manual
 
 # deliver_huawei:firebase:
 #   <<: *deliver_android
