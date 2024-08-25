@@ -178,6 +178,9 @@ const LoanSimulationScreen = ({
         processInstanceId: task?.processInstanceId || '',
         requestAmount: Number(task?.data?.requested_amount),
       },
+      admin_fees: factorMapper?.FEES_PERCENTAGE,
+      interest_rate: factorMapper?.TI,
+      formula: formulasMapper && formulasMapper['Education Simulator'],
     };
   };
 
@@ -188,6 +191,16 @@ const LoanSimulationScreen = ({
       return {
         ...map,
         [factor.name]: factor.value,
+      };
+    },
+    {},
+  );
+
+  const formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
+    (map: any, formula: any) => {
+      return {
+        ...map,
+        [formula.name]: formula.value,
       };
     },
     {},

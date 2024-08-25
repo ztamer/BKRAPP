@@ -23,12 +23,14 @@ import { formatDate, generateRandomString } from '@/helpers/utils';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 
 const UserInformationScreen = () => {
   const { layout, common, gutters } = useTheme();
@@ -53,6 +55,7 @@ const UserInformationScreen = () => {
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
+  const [paymentPlanPayload, setPaymentPlanPayload] = useState<any>({});
 
   useEffect(() => {
     let userOCRData;
@@ -80,6 +83,10 @@ const UserInformationScreen = () => {
       setUserData({ ...userData, form_updated_marital_status: undefined });
     }
   }, [maritalStatus]);
+
+  useEffect(() => {
+    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
+  }, []);
 
   const setStepperObj = (taskName: string) => {
     switch (taskName) {
@@ -120,6 +127,18 @@ const UserInformationScreen = () => {
         break;
     }
   };
+
+  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+
+  const factorMapper = calculatorConfigSelecor?.factors?.reduce?.(
+    (map: any, factor: any) => {
+      return {
+        ...map,
+        [factor.name]: factor.value,
+      };
+    },
+    {},
+  );
 
   // NO IDEA WHY THIS IS HERE AND IF IT'S EVEN NEEDED
   const dataValifyMapper = (ocrResponse: OcrResult) => {
@@ -164,6 +183,8 @@ const UserInformationScreen = () => {
         // academic_year_id: levelDetails.academicYear?.id,
         school_fees: task?.data?.requested_amount || '',
         academic_year_id: levelDetails.tuitionFees.id,
+        admin_fees: factorMapper?.FEES_PERCENTAGE,
+        interest_rate: factorMapper?.TI,
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
           requestAmount: Number(task?.data?.requested_amount),
@@ -202,11 +223,19 @@ const UserInformationScreen = () => {
                   editMartialStatusRef?.current?.present();
                 } else if (type === 'editAddress') {
                   // editAddressRef?.current?.present();
+                } else if (type === 'recalculatePaymentPlan') {
+                  setPaymentPlanPayload({
+                    selectPayload: {
+                      processInstanceId: task?.processInstanceId || '',
+                      requestAmount: Number(task?.data?.school_fees),
+                    },
+                  });
                 }
               }}
               ocrUser={{ ...userData }}
               submissionData={{
                 ...userData,
+                ...paymentPlanPayload,
               }}
             />
           ) : null}
