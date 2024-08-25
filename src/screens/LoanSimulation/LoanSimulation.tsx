@@ -41,6 +41,7 @@ import { moderateScale } from '@/helpers/dim';
 import { ScrollView } from 'react-native-gesture-handler';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { parseInt } from 'lodash';
+import { FactorType } from '@/store/localStore/loanStore/types';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -79,7 +80,7 @@ const LoanSimulationScreen = ({
       }
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-        navigation.navigate(Pages.USER_INFORMATION_SCREEN);
+        navigation.replace(Pages.USER_INFORMATION_SCREEN);
         return;
       }
       if (task.status !== 'OPENED') {
@@ -120,7 +121,7 @@ const LoanSimulationScreen = ({
         currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS
       ) {
-        navigation.navigate(Pages.SCANNER_SCREEN);
+        navigation.replace(Pages.SCANNER_SCREEN);
       }
     }
   }, [currentOnboardingStep]);
@@ -184,11 +185,14 @@ const LoanSimulationScreen = ({
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
 
   const factorMapper = calculatorConfigSelecor?.factors?.reduce?.(
-    (map: any, factor: any) => {
-      return {
-        ...map,
-        [factor.name]: factor.value,
-      };
+    (map: any, factor) => {
+      if (factor.type === FactorType.UniqueValueFactor) {
+        return {
+          ...map,
+          [factor.name]: factor?.value,
+        };
+      }
+      return map;
     },
     {},
   );

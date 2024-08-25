@@ -1,3 +1,4 @@
+import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import {
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
@@ -172,7 +173,7 @@ export const getScanDataAction = (req?: any) => ({
   payload: req,
 });
 
-export const successGetScanDataAction = (response: any) => ({
+export const successGetScanDataAction = (response: OCRResponseRoot) => ({
   type: SCAN_SUCCESS,
   payload: response,
 });

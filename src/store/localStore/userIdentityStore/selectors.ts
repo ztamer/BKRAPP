@@ -1,3 +1,4 @@
+import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import { VALIFY_KEY_IN_STORE } from './constant';
 
 export const getCurrentStepSelector = (state: any) => {
@@ -15,7 +16,7 @@ export const getValifyTokenSelector = (state: any) => {
 export const getTermsSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.termsAndConditions;
 };
-export const getValifyUserObjectSelector = (state: any) => {
+export const getValifyUserObjectSelector = (state: any): OCRResponseRoot => {
   return state[VALIFY_KEY_IN_STORE]?.userData;
 };
 export const getUserDocumentsSelector = (state: any) => {

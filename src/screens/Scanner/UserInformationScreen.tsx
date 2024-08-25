@@ -18,240 +18,228 @@ import {
   getCurrentStepSelector,
   getValifyUserObjectSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
-import { ValifyMock } from '@/__mocks__/valify';
 import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
-import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
-import { CurrentUser } from '@/types/schemas/types';
 import { useTheme } from '@/theme';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
-import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
-import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
 
-const UserInformationScreen = ({
-  navigation,
-}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
-  const { layout, common, gutters } = useTheme();
-  const dispatch = useDispatch();
+const UserInformationScreen =
+  ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
+    const { layout, common, gutters } = useTheme();
+    const dispatch = useDispatch();
 
-  const editMartialStatusRef = useRef<BottomSheetModal>(null);
+    const editMartialStatusRef = useRef<BottomSheetModal>(null);
 
-  const [userData, setUserData] = useState<any>(null);
-  const [stepper, setStepper] = useState<StepsProp | null>(null);
-  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
-    getSelectedMerchantSelector,
-  );
+    const [userData, setUserData] = useState<any>(null);
+    const [stepper, setStepper] = useState<StepsProp | null>(null);
 
-  const OCRData = useSelector(getValifyUserObjectSelector);
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const isTaskLoading = useSelector(
-    BusinessProcessModule.selectors.continueProcessLoadingSelector,
-  );
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
-  const currentUser: CurrentUser | undefined = useSelector(
-    AuthModule.selectors.getAuthUserSelector,
-  );
-  const currentOnboardingStep = useSelector(getCurrentStepSelector);
+    const OCRData = useSelector(getValifyUserObjectSelector);
+    const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+    const isTaskLoading = useSelector(
+      BusinessProcessModule.selectors.continueProcessLoadingSelector,
+    );
+    const isUserAuthenticated = useSelector(
+      AuthModule.selectors.getIsLoggedInSelector,
+    );
 
-  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
+    const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
-  useEffect(() => {
-    let userOCRData;
-    if (OCRData && OCRData.ocrResult && OCRData.ocrResult.ocrResult) {
-      userOCRData = dataValifyMapper(OCRData.ocrResult.ocrResult as OcrResult);
-    } else {
-      userOCRData = dataValifyMapper(
-        ValifyMock.userData.nameValuePairs.ekycResult.vidvocrResult.ocrResult,
-      );
-    }
-    setUserData({ ...userOCRData });
-  }, [OCRData]);
-  useEffect(() => {
-    if (currentOnboardingStep && task?.form) {
-      const formObj =
-        typeof task.form === 'string'
-          ? JSON.parse(task.form as string)
-          : task.form;
-      setStepperObj(formObj.name as string);
-    }
-  }, [task]);
+    const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
 
-  useEffect(() => {
-    if (maritalStatus === task?.data?.form_marital_status) {
-      setUserData({ ...userData, form_updated_marital_status: undefined });
-    }
-  }, [maritalStatus]);
+    useEffect(() => {
+      let userOCRData;
+      if (
+        OCRData &&
+        OCRData.nameValuePairs.ocrResult &&
+        OCRData.nameValuePairs.ocrResult.ocrResult
+      ) {
+        userOCRData = dataValifyMapper(
+          OCRData?.nameValuePairs?.ocrResult?.ocrResult,
+        );
+      }
+      setUserData({ ...userOCRData });
+    }, [OCRData]);
+    useEffect(() => {
+      if (currentOnboardingStep && task?.form) {
+        const formObj =
+          typeof task.form === 'string'
+            ? JSON.parse(task.form as string)
+            : task.form;
+        setStepperObj(formObj.name as string);
+      }
+    }, [task]);
 
-  const setStepperObj = (taskName: string) => {
-    switch (taskName) {
-      case OnboardingForms.VALIFY_FORM:
-        setStepper([
-          { label: 'National ID', status: 'current' },
-          { label: 'Personal info', status: 'future' },
-          { label: 'Student info', status: 'future' },
-        ]);
-        break;
-      case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'current' },
-          { label: 'Student info', status: 'future' },
-        ]);
-        break;
-      case OnboardingForms.APPLICANT_DETAILS:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'done' },
-          { label: 'Student info', status: 'current' },
-        ]);
-        break;
-      case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'done' },
-          { label: 'Student info', status: 'done' },
-        ]);
-        break;
-      default:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'current' },
-          { label: 'Student info', status: 'future' },
-        ]);
-        break;
-    }
-  };
+    useEffect(() => {
+      if (maritalStatus === task?.data?.form_marital_status) {
+        setUserData({ ...userData, form_updated_marital_status: undefined });
+      }
+    }, [maritalStatus]);
 
-  // NO IDEA WHY THIS IS HERE AND IF IT'S EVEN NEEDED
-  const dataValifyMapper = (ocrResponse: OcrResult) => {
-    let userDataObj = {};
-    if (!isUserAuthenticated) {
-      userDataObj = {
-        form_full_name:
-          `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
-        form_first_name: ocrResponse.firstName || '',
-        form_last_name: ocrResponse.fullName || '',
-        form_address_on_id:
-          `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}` ||
-          '',
-        form_street: ocrResponse.street || '',
-        showAddressBlock: true,
-        form_police_station: ocrResponse.policeStation || '',
-        form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
-        form_governorate: ocrResponse.governorate || '',
-        form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
-        form_gender: ocrResponse.gender || '',
-        form_age: ocrResponse.age?.toString() || '',
-        form_national_id: generateRandomString(12) || '',
-        form_id_number: generateRandomString(12) || '',
-        form_expiration_date: formatDate(ocrResponse.expiryDate) || new Date(),
-        form_profession: ocrResponse.profession || '',
-        form_nationality: 'EGP',
-        form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
-        form_nid_fcn: ocrResponse.serialNumber || '',
-        form_place_of_birth: ocrResponse.birthGovernorate || '',
-        form_religion: ocrResponse.religion || '',
-        transactionIdFront: ocrResponse.transactionIdFront || '',
-        transactionIdBack: ocrResponse.transactionIdBack || '',
-        nbr_dependents: task?.data?.nbr_dependents || 0,
-        form_marital_status: ocrResponse.maritalStatus || '',
-        form_updated_marital_status: maritalStatus,
-        form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
-        form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
-        form_email: task?.data?.form_email || '',
-        form_employment_type: task?.data?.form_employment_type || 'S',
-        approved_amount: task?.data?.approved_amount || '',
-        plan: task?.data?.plan || false,
-        // academic_year_id: levelDetails.academicYear?.id,
-        school_fees: task?.data?.requested_amount || '',
-        academic_year_id: levelDetails.tuitionFees.id,
-        selectPayload: {
-          processInstanceId: task?.processInstanceId || '',
-          requestAmount: Number(task?.data?.requested_amount),
-        },
-      };
-    }
+    const setStepperObj = (taskName: string) => {
+      switch (taskName) {
+        case OnboardingForms.VALIFY_FORM:
+          setStepper([
+            { label: 'National ID', status: 'current' },
+            { label: 'Personal info', status: 'future' },
+            { label: 'Student info', status: 'future' },
+          ]);
+          break;
+        case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
+          setStepper([
+            { label: 'National ID', status: 'done' },
+            { label: 'Personal info', status: 'current' },
+            { label: 'Student info', status: 'future' },
+          ]);
+          break;
+        case OnboardingForms.APPLICANT_DETAILS:
+          setStepper([
+            { label: 'National ID', status: 'done' },
+            { label: 'Personal info', status: 'done' },
+            { label: 'Student info', status: 'current' },
+          ]);
+          break;
+        case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+          setStepper([
+            { label: 'National ID', status: 'done' },
+            { label: 'Personal info', status: 'done' },
+            { label: 'Student info', status: 'done' },
+          ]);
+          break;
+        default:
+          setStepper([
+            { label: 'National ID', status: 'done' },
+            { label: 'Personal info', status: 'current' },
+            { label: 'Student info', status: 'future' },
+          ]);
+          break;
+      }
+    };
 
-    return userDataObj;
-  };
+    const dataValifyMapper = (ocrResponse: ValifyOcrResult) => {
+      let userDataObj = {};
+      if (!isUserAuthenticated) {
+        userDataObj = {
+          form_full_name:
+            `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
+          form_first_name: ocrResponse.firstName || '',
+          form_last_name: ocrResponse.fullName || '',
+          form_address_on_id:
+            `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}` ||
+            '',
+          form_street: ocrResponse.street || '',
+          showAddressBlock: true,
+          form_police_station: ocrResponse.policeStation || '',
+          form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
+          form_governorate: ocrResponse.governorate || '',
+          form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
+          form_gender: ocrResponse.gender || '',
+          form_age: ocrResponse.age || '',
+          form_national_id: generateRandomString(12) || '',
+          form_id_number: generateRandomString(12) || '',
+          form_expiration_date:
+            formatDate(ocrResponse.expiryDate) || new Date(),
+          form_profession: ocrResponse.profession || '',
+          form_nationality: 'EGP',
+          form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
+          form_nid_fcn: ocrResponse.serialNumber || '',
+          form_place_of_birth: ocrResponse.birthGovernorate || '',
+          form_religion: ocrResponse.religion || '',
+          transactionIdFront: ocrResponse.transactionIdFront || '',
+          transactionIdBack: ocrResponse.transactionIdBack || '',
+          nbr_dependents: task?.data?.nbr_dependents || 0,
+          form_marital_status: ocrResponse.maritalStatus || '',
+          form_updated_marital_status: maritalStatus,
+          form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
+          form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
+          form_email: task?.data?.form_email || '',
+          form_employment_type: task?.data?.form_employment_type || 'S',
+          approved_amount: task?.data?.approved_amount || '',
+          plan: task?.data?.plan || false,
+          // academic_year_id: levelDetails.academicYear?.id,
+        };
+      }
 
-  return (
-    <>
-      <SafeScreen title={'Loan request'} displayBackIcon>
-        <View style={gutters.paddingHorizontal_15}>
-          {stepper && <Stepper steps={stepper} />}
-          {task ? (
-            <TaskScreen
-              taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-              task={task}
-              isLoading={isTaskLoading}
-              change={event => {
-                if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
-                  dispatch(
-                    uploadDocumentAction({
-                      file: event?.data?.data.propertyContract
-                        .form_documentation_number,
-                    }),
-                  );
-                }
-                if (task.name === OnboardingForms.APPLICANT_DETAILS) {
-                  setUserData(null);
-                }
-              }}
-              onCustomEvent={(type: string) => {
-                if (type === 'editMaritalStatus') {
-                  editMartialStatusRef?.current?.present();
-                } else if (type === 'editAddress') {
-                  // editAddressRef?.current?.present();
-                }
-              }}
-              ocrUser={{ ...userData }}
-              submissionData={{
-                ...userData,
-              }}
-            />
-          ) : null}
-        </View>
-      </SafeScreen>
+      return userDataObj;
+    };
 
-      <BottomSheetContainer
-        name={Modals.EDIT_MARTIAL_STATUS}
-        ref={editMartialStatusRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() =>
-          editMartialStatusRef &&
-          editMartialStatusRef.current &&
-          editMartialStatusRef.current.close()
-        }
-        snapPoints={['50%', '50%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              editMartialStatusRef.current?.close();
-            }}
-            actionText={'Edit marital status'}>
-            <EditMartialStatus
-              defaultValue={maritalStatus ?? userData?.form_marital_status}
-              onChange={newMaritalStatus => {
-                setMaritalStatus(newMaritalStatus);
+    return (
+      <>
+        <SafeScreen title={'Loan request'} displayBackIcon>
+          <View style={gutters.paddingHorizontal_15}>
+            {stepper && <Stepper steps={stepper} />}
+            {task ? (
+              <TaskScreen
+                taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+                task={task}
+                isLoading={isTaskLoading}
+                change={event => {
+                  if (
+                    task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS
+                  ) {
+                    dispatch(
+                      uploadDocumentAction({
+                        file: event?.data?.data.propertyContract
+                          .form_documentation_number,
+                      }),
+                    );
+                  }
+                  if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+                    setUserData(null);
+                  }
+                }}
+                onCustomEvent={(type: string) => {
+                  if (type === 'editMaritalStatus') {
+                    editMartialStatusRef?.current?.present();
+                  } else if (type === 'editAddress') {
+                    // editAddressRef?.current?.present();
+                  }
+                }}
+                ocrUser={{ ...userData }}
+                submissionData={{
+                  ...userData,
+                }}
+              />
+            ) : null}
+          </View>
+        </SafeScreen>
+
+        <BottomSheetContainer
+          name={Modals.EDIT_MARTIAL_STATUS}
+          ref={editMartialStatusRef}
+          handleComponent={() => null}
+          enableDismissOnClose
+          onDismiss={() =>
+            editMartialStatusRef &&
+            editMartialStatusRef.current &&
+            editMartialStatusRef.current.close()
+          }
+          snapPoints={['50%', '50%']}>
+          <BottomSheetView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
                 editMartialStatusRef.current?.close();
               }}
-            />
-          </CombinedHeaderLayout>
-        </BottomSheetView>
-      </BottomSheetContainer>
-    </>
-  );
-};
+              actionText={'Edit marital status'}>
+              <EditMartialStatus
+                defaultValue={maritalStatus ?? userData?.form_marital_status}
+                onChange={newMaritalStatus => {
+                  setMaritalStatus(newMaritalStatus);
+                  editMartialStatusRef.current?.close();
+                }}
+              />
+            </CombinedHeaderLayout>
+          </BottomSheetView>
+        </BottomSheetContainer>
+      </>
+    );
+  };
 export default UserInformationScreen;
