@@ -10,9 +10,10 @@ import { Languages } from '@/enums/Languages';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { FAQDto } from '@/types/schemas/faq';
-import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import i18next from 'i18next/index';
+import { useTranslation } from 'react-i18next';
 
 type Topic = {
   id?: string;
@@ -28,6 +29,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
   const [faqList, setFaqList] = useState<FAQDto[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [displayedFaqs, setDisplayedFaqs] = useState<FAQDto[]>([]);
+  const { t } = useTranslation(['common']);
 
   useEffect(() => {
     if (!storedFAQs) {
@@ -78,7 +80,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
     return uniqueTopics;
   };
   return (
-    <SafeScreen title={'FAQs'} displayBackIcon>
+    <SafeScreen title={t('FAQ')} displayBackIcon>
       <View>
         <FlatList
           horizontal
@@ -99,6 +101,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
               ]}>
               <BaseText
                 variant={TextVariant.M}
+                weight={TextWeight.Bold}
                 color={selectedTopic === topic ? 'primaryLight' : 'primary'}>
                 {i18next.language === Languages.AR ? topic.ar : topic.en}
               </BaseText>
@@ -109,6 +112,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
       </View>
       {displayedFaqs.map((faq, index) => (
         <ExpandableView
+          descriptionStyle={{ color: '#565656' }}
           key={index}
           title={
             i18next.language === Languages.AR

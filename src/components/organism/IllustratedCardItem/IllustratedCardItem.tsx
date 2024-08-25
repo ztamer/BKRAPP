@@ -36,7 +36,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   imgWidth,
   textVariant = TextVariant.H3,
 }) => {
-  const { images, layout, gutters, borders, backgrounds } = useTheme();
+  const { images, layout, gutters, borders, backgrounds, fonts } = useTheme();
 
   return (
     <View
@@ -78,7 +78,10 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             layout.wrap,
             layout.itemsCenter,
           ]}>
-          <BaseText variant={textVariant} weight={TextWeight.Bold}>
+          <BaseText
+            variant={textVariant}
+            weight={TextWeight.Bold}
+            style={[gutters.marginBottom_10]}>
             {showNumbering ? `${index + 1}. ` : ''} {title}
           </BaseText>
           {withBadge && (
@@ -96,7 +99,9 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             </View>
           )}
         </View>
-        <BaseText variant={TextVariant.M}>{description}</BaseText>
+        <BaseText style={[fonts.size_16, fonts.gray500]}>
+          {description}
+        </BaseText>
       </View>
     </View>
   );

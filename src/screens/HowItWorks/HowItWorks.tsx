@@ -8,14 +8,15 @@ import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
 import { ScrollView } from 'react-native-gesture-handler';
 import { IllustratedCardItem } from '@/components/organism';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
   const { layout, gutters, images } = useTheme();
   const HOW_IT_WORKS_LIST_MOCK = [
     {
       id: 1,
-      illustration: images.defaultImage,
-      titleEn: 'Choose the entity you’d like to apply to ',
+      illustration: images.howItWorksdefaultImage,
+      titleEn: 'Choose your desired entity ',
       titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
       descriptionEn: `Select a wide range of schools and universities with a diverse educational systems`,
       descriptionAr:
@@ -23,7 +24,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 2,
-      illustration: images.defaultImage,
+      illustration: images.howItWorksdefaultImage,
       titleEn: 'Follow the steps',
       titleAr: 'اتبع الخطوات',
       descriptionEn:
@@ -32,7 +33,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 3,
-      illustration: images.defaultImage,
+      illustration: images.howItWorksdefaultImage,
       titleEn: 'Get response through the app',
       titleAr: 'احصل على الرد من خلال التطبيق',
       descriptionEn: 'Receive primary response and view through the app',
@@ -40,7 +41,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 4,
-      illustration: images.defaultImage,
+      illustration: images.howItWorksdefaultImage,
       titleEn: 'Visit branch, start installing',
       titleAr: 'قم بزيارة الفرع وابدأ بالتثبيت',
       descriptionEn:
@@ -50,7 +51,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
     {
       id: 5,
-      illustration: images.defaultImage,
+      illustration: images.howItWorksdefaultImage,
       titleEn: 'Choose the entity you’d like to apply to ',
       titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
       descriptionEn:
@@ -65,6 +66,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
         <View style={[layout.colVCenter, gutters.marginBottom_80]}>
           {HOW_IT_WORKS_LIST_MOCK.map((item, index) => (
             <IllustratedCardItem
+              imgHeight={200}
               key={item.id}
               title={
                 i18next.language === Languages.AR ? item.titleAr : item.titleEn
@@ -78,6 +80,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
               withIllustration
               illustrationPath={item.illustration}
               index={index}
+              textVariant={TextVariant.L}
             />
           ))}
         </View>

@@ -400,7 +400,7 @@ function MerchantDetailsScreen({
               ]}
               start={{ x: 0.6, y: 1.8 }}
               end={{ x: 1, y: 0 }}>
-              <Spacer height={Dim.getDimension(200)} />
+              <Spacer height={Dim.getDimension(250)} />
             </LinearGradient>
             <View
               style={[
@@ -433,7 +433,7 @@ function MerchantDetailsScreen({
                   disabled={!selectedAcademicYear}
                   onPress={handleLoanSimulatorRequest}
                   style={[
-                    gutters.marginBottom_40,
+                    gutters.marginBottom_80,
                     layout.center,
                     backgrounds.primary,
                   ]}

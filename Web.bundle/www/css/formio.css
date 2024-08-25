@@ -115,7 +115,7 @@ body {
     margin-bottom: 30px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
-    background-size: 30% !important;
+    background-size: 40% !important;
     background-repeat: no-repeat !important;
     align-items: baseline;
 }
@@ -284,7 +284,7 @@ body {
     justify-content: space-between;
 }
 .input-tooltip .col-xs-12 > div:first-child {
-    width: 70%;
+    width: 90%;
 }
 button.recalculate-button {
     border: none;
@@ -340,6 +340,7 @@ button.recalculate-button {
     flex-direction: row !important;
     justify-content: space-between !important;
     align-items: flex-end !important;
+    gap: 5px !important;
 }
 .national-id-details-row .card{
     border: none !important;

@@ -6,7 +6,6 @@ import {
   SafeScreen,
   TaskScreen,
 } from '@/components/template';
-import { ApplicationScreenProps } from '@/types/navigation';
 import { Modals, Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,18 +21,16 @@ import { formatDate, generateRandomString } from '@/helpers/utils';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
-import {
-  getCalculatorConfigAction,
-  getLoanRequestsListAction,
-} from '@/store/localStore/loanStore/action';
-import { CurrentUser } from '@/types/schemas/types';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { ApplicationScreenProps } from '@/types/navigation';
+import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 
 const UserInformationScreen =
   ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
@@ -55,6 +52,9 @@ const UserInformationScreen =
     );
 
     const currentOnboardingStep = useSelector(getCurrentStepSelector);
+    const levelDetails: MerchantBranchAcademicYearDto = useSelector(
+      getSelectedMerchantSelector,
+    );
 
     const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
     const [paymentPlanPayload, setPaymentPlanPayload] = useState<any>({});

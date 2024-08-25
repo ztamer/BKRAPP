@@ -276,25 +276,6 @@ const ProfileScreen = ({
             />
           ))}
         </View>
-        {isUserAuthenticated && (
-          <View
-            style={[
-              gutters.marginVertical_20,
-              gutters.marginHorizontal_5,
-              layout.itemsStart,
-            ]}>
-            <LabeledIcon
-              leftIcon={
-                <LogoutIcon width={WIDTH_ICON} height={moderateScale(18)} />
-              }
-              label={'logout'}
-              color={'red500'}
-              onPress={() => {
-                setIsModalVisible(true);
-              }}
-            />
-          </View>
-        )}
         <View
           style={[
             layout.row,
@@ -320,6 +301,25 @@ const ProfileScreen = ({
             </BaseText>
           </TouchableOpacity>
         </View>
+        {isUserAuthenticated && (
+          <View
+            style={[
+              gutters.marginVertical_20,
+              gutters.marginHorizontal_10,
+              layout.itemsStart,
+            ]}>
+            <LabeledIcon
+              leftIcon={
+                <LogoutIcon width={WIDTH_ICON} height={moderateScale(18)} />
+              }
+              label={'logout'}
+              color={'red600'}
+              onPress={() => {
+                setIsModalVisible(true);
+              }}
+            />
+          </View>
+        )}
         <Modal
           isVisible={isModalVisible}
           onSwipeComplete={() => setIsModalVisible(false)}
@@ -329,7 +329,7 @@ const ProfileScreen = ({
               layout.selfCenter,
               backgrounds.light,
               borders.rounded_20,
-              { width: moderateScale(335), height: moderateScale(160) },
+              { width: moderateScale(335), height: moderateScale(170) },
             ]}>
             <View
               style={[
@@ -340,7 +340,7 @@ const ProfileScreen = ({
                 gutters.columnGap_14,
               ]}>
               <BaseText
-                variant={TextVariant.H3}
+                variant={TextVariant.L}
                 weight={TextWeight.Bold}
                 textAlign={'center'}>
                 Log out?
@@ -358,13 +358,17 @@ const ProfileScreen = ({
             <BaseText
               variant={TextVariant.M}
               textAlign={'left'}
-              style={[gutters.marginHorizontal_12, gutters.marginBottom_20]}>
+              style={[
+                gutters.marginHorizontal_12,
+                gutters.marginBottom_20,
+                fonts.gray500,
+              ]}>
               Are you sure you want to log out from Lime?
             </BaseText>
             <View style={[layout.colVCenter, gutters.rowGap_20]}>
               <BaseButton
                 onPress={() => handleLogout()}
-                label={'Log out'}
+                label={'Yes, Log Out'}
                 labelStyle={[{ color: '#9E2E42' }]}
                 style={[borders.rounded_20, backgrounds.red400, borders.red400]}
                 width={moderateScale(295)}

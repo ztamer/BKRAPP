@@ -128,7 +128,7 @@ const common = () => {
       },
       divider: {
         borderBottomWidth: 1,
-        borderBottomColor: '#CBD2E0',
+        borderBottomColor: '#DEEBED',
         width: moderateScale(330),
       },
       dividerLarge: {

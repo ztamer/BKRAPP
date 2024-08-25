@@ -5,6 +5,7 @@ import type { ThemeConfiguration } from '@/types/theme/config';
 const colorsLight = {
   red400: '#F1E0DA',
   red500: '#C13333',
+  red600: '#9E2E42',
   gray800: '#303030',
   gray500: '#565656',
   gray400: '#4D4D4D',

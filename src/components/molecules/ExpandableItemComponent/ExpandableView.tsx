@@ -8,7 +8,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 
@@ -29,7 +28,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   titleStyle,
   icon,
 }) => {
-  const { layout, borders, gutters, backgrounds } = useTheme();
+  const { layout, borders, gutters, backgrounds, fonts } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const rotationValue = useSharedValue(0);
   const heightValue = useSharedValue(collapsedBoxHeight);
@@ -74,10 +73,9 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
           gutters.padding_10,
         ]}>
         <BaseText
-          variant={TextVariant.M}
           weight={TextWeight.Bold}
           textAlign={'left'}
-          style={titleStyle}>
+          style={[fonts.size_16, { ...titleStyle }]}>
           {title}
         </BaseText>
         {icon || (
@@ -97,9 +95,8 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
             { borderBottomWidth: 1, borderBottomColor: '#006A73' },
           ]}>
           <BaseText
-            variant={TextVariant.S}
             textAlign={'left'}
-            style={descriptionStyle}>
+            style={[fonts.size_16, { ...descriptionStyle }]}>
             {description}
           </BaseText>
         </View>
