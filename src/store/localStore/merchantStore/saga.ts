@@ -8,8 +8,8 @@ import {
   errorGetUniversitiesAction,
   getFeaturedErrorAction,
   getFeaturedSuccessAction,
-  getMerchantBranchsFailAction,
-  getMerchantBranchsSuccessAction,
+  getMerchantBranchDetailsFailAction,
+  getMerchantBranchDetailsSuccessAction,
   getMerchantCategoriesFailAction,
   getMerchantCategoriesSuccessAction,
   getMerchantCurrentPageAction,
@@ -27,7 +27,7 @@ import {
 import { MerchantServices } from '@/store/localStore/merchantStore/service';
 import {
   GET_FEATURED,
-  GET_MERCHANT_BRANCHS,
+  GET_MERCHANT_BRANCH_DETAILS,
   GET_MERCHANT_CATEGORIES,
   GET_MERCHANT_CURRICULUM,
   GET_UNIVERSITIES,
@@ -100,28 +100,31 @@ function* fetchCurriculums(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* fetchBranchs(action: AnyAction): Generator<any, any, any> {
+function* fetchMerchantBranchDetails(
+  action: AnyAction,
+): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const merchantServices = new MerchantServices(
       globalApplicationContext as IApplicationContext,
     );
-    const branchs: MerchantBranchDetails =
-      yield merchantServices.fetchMerchantBranchs(
+    const branchDetails: MerchantBranchDetails =
+      yield merchantServices.fetchMerchantBranchDetails(
         action.payload as { id: number },
       );
-    yield put(getMerchantBranchsSuccessAction(branchs));
+    yield put(getMerchantBranchDetailsSuccessAction(branchDetails));
   } catch (error) {
     if (error instanceof Error) {
-      yield put(getMerchantBranchsFailAction(error));
+      yield put(getMerchantBranchDetailsFailAction(error));
     }
     LoggerService.error(error);
   }
 }
+
 export function* MerchantSagas() {
   yield takeEvery(GET_UNIVERSITIES, fetchMerchants);
   yield takeEvery(GET_MERCHANT_CATEGORIES, fetchCategories);
   yield takeEvery(GET_MERCHANT_CURRICULUM, fetchCurriculums);
-  yield takeEvery(GET_MERCHANT_BRANCHS, fetchBranchs);
+  yield takeEvery(GET_MERCHANT_BRANCH_DETAILS, fetchMerchantBranchDetails);
   yield takeEvery(GET_FEATURED, fetchFeatured);
 }

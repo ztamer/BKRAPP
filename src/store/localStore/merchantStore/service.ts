@@ -135,12 +135,16 @@ export class MerchantServices {
   }
 
   /**
-   * Get all merchant Curriculum -> school year -> min max tuition fees
+   * Get Merchant Branch details
    * @param id merchant id
    * @returns {Promise}
    */
 
-  fetchMerchantBranchs({ id }: { id: number }): Promise<MerchantBranchDetails> {
+  fetchMerchantBranchDetails({
+    id,
+  }: {
+    id: number;
+  }): Promise<MerchantBranchDetails> {
     const endpoint =
       this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.BRANCH;
     return this.apiService.invoke(

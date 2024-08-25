@@ -12,10 +12,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { MerchantModule } from '@/store/localStore';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
-import { getMerchantBranchs } from '@/store/localStore/merchantStore/selectors';
+import { getMerchantBranchDetailsSelector } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
+  ImageResult,
   MerchantBranchAcademicYearDto,
   MerchantBranchDetails,
   MerchantBranchDto,
@@ -30,6 +31,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
+  Image,
   ListRenderItem,
   ScrollView,
   StyleProp,
@@ -39,8 +41,10 @@ import {
   ViewStyle,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { ImageSourcePropType } from 'react-native/Libraries/Image/Image';
 import { useDispatch, useSelector } from 'react-redux';
+import { ImageDisplay } from './MerchantImages/ImageDisplay';
+import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
+import { APIS } from '@/config/endPoints';
 
 function MerchantDetailsScreen({
   navigation,
@@ -51,6 +55,10 @@ function MerchantDetailsScreen({
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
 
+  const [logoData, setLogoData] = useState<ImageResult | null>(null);
+  const [loadingLogo, setLoadingLogo] = useState(false);
+  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<number>();
   const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
@@ -59,15 +67,18 @@ function MerchantDetailsScreen({
     AuthModule.selectors.getIsLoggedInSelector,
   );
   const currentLoanRequest = useSelector(getLoanRequestSelector);
-  const merchantBranchs: MerchantBranchDetails =
-    useSelector(getMerchantBranchs);
+  const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
+    getMerchantBranchDetailsSelector,
+  );
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-  const curriculums = merchantBranchs?.curriculumConfig?.map?.(curriculum => ({
-    key: curriculum.id,
-    value: curriculum.nameEn,
-  }));
-  const academicYears = merchantBranchs?.curriculumConfig
+  const curriculums = merchantBranchDetails?.curriculumConfig?.map?.(
+    curriculum => ({
+      key: curriculum.id,
+      value: curriculum.nameEn,
+    }),
+  );
+  const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
     )
@@ -75,7 +86,7 @@ function MerchantDetailsScreen({
       key: academicYear.id,
       value: academicYear.academicYear.nameEn,
     }));
-  const selectedAcademicLevel = merchantBranchs?.curriculumConfig
+  const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
     )
@@ -85,8 +96,67 @@ function MerchantDetailsScreen({
     );
 
   useEffect(() => {
-    dispatch(MerchantModule.actions.getMerchantBranchs({ id: orgDetails.id }));
+    dispatch(
+      MerchantModule.actions.getMerchantBranchDetails({ id: orgDetails.id }),
+    );
   }, []);
+
+  // TODO (MRM): This should be removed an replaced with the custom hook
+  useEffect(() => {
+    if (merchantBranchDetails && merchantBranchDetails?.logo !== null) {
+      const fetchLogo = async () => {
+        try {
+          setLoadingLogo(true);
+          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
+          const response = await fetch(
+            `${endpoint}/${merchantBranchDetails?.logo}`,
+          );
+          if (response.status === 200) {
+            const result: ImageResult = await response.json();
+            setLogoData(result);
+          }
+        } catch (error) {
+          console.error('Error fetching image data:', error);
+        } finally {
+          setLoadingLogo(false);
+        }
+      };
+      fetchLogo();
+    }
+  }, [merchantBranchDetails]);
+
+  const Logo = () => {
+    if (logoData && !errorLoadingLogo) {
+      if (loadingLogo) {
+        return (
+          <SkeltonCard
+            height={moderateScale(60)}
+            width={moderateScale(50)}
+            style={{
+              borderRadius: 8,
+            }}
+          />
+        );
+      }
+      return (
+        <Image
+          source={{ uri: `data:image/png;base64,${logoData.content}` }}
+          style={[styles.image, borders.rounded_8]}
+          onError={e => {
+            console.error('Error loading image:', e);
+            setErrorLoadingLogo(true);
+          }}
+          resizeMode={'contain'}
+        />
+      );
+    }
+    return (
+      <ImageVariant
+        source={require('@/__mocks__/images/home/BIS.png')}
+        style={[styles.image, borders.rounded_8]}
+      />
+    );
+  };
 
   const handleToggle = () => {
     setIsExpanded(!isExpanded);
@@ -106,7 +176,7 @@ function MerchantDetailsScreen({
       const selectedMerchantAction: MerchantBranchAcademicYearDto = {
         id: orgDetails.id,
         merchantName: orgDetails.merchant?.nameEn,
-        merchantBranchId: merchantBranchs?.curriculumConfig?.find(
+        merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
           curriculum =>
             selectedCurriculum && curriculum.id === selectedCurriculum,
         )?.id,
@@ -125,17 +195,7 @@ function MerchantDetailsScreen({
   };
 
   const renderMerchantImage: ListRenderItem<string> = ({ item }) => (
-    <ImageVariant
-      source={item as ImageSourcePropType}
-      style={[
-        borders.rounded_20,
-        gutters.marginHorizontal_10,
-        {
-          width: moderateScale(266),
-          height: moderateScale(200),
-        },
-      ]}
-    />
+    <ImageDisplay fileName={item} />
   );
 
   const aboutMerchantImages: string[] = [
@@ -170,7 +230,7 @@ function MerchantDetailsScreen({
               gutters.marginBottom_40,
             ]}>
             <FlatList
-              data={aboutMerchantImages}
+              data={merchantBranchDetails?.images ?? aboutMerchantImages}
               renderItem={renderMerchantImage}
               horizontal
               keyExtractor={(item, index) => `img-${item}-${index}`}
@@ -192,10 +252,7 @@ function MerchantDetailsScreen({
               </View>
               <View
                 style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                <ImageVariant
-                  source={require('@/__mocks__/images/home/BIS.png')}
-                  style={[styles.image, borders.rounded_8]}
-                />
+                {Logo()}
               </View>
             </View>
             <View

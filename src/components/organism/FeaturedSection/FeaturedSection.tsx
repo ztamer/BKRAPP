@@ -36,6 +36,7 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
     <DescribedIllustration
       isDashboard
       key={item.id}
+      item={item}
       navigateToDetails={() => {
         onPress(item);
       }}

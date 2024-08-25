@@ -250,3 +250,8 @@ export interface MerchantBranch {
   admissionDetails?: AdmissionDetail[];
   username?: string;
 }
+
+export type ImageResult = {
+  name: string;
+  content: string;
+};

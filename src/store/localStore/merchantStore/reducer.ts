@@ -4,9 +4,9 @@ import { AnyAction } from 'redux';
 import {
   GET_CURRENT_MERCHANT_PAGE,
   GET_IS_LAST_PAGE,
-  GET_MERCHANT_BRANCHS,
-  GET_MERCHANT_BRANCHS_ERROR,
-  GET_MERCHANT_BRANCHS_SUCCESS,
+  GET_MERCHANT_BRANCH_DETAILS,
+  GET_MERCHANT_BRANCH_DETAILS_ERROR,
+  GET_MERCHANT_BRANCH_DETAILS_SUCCESS,
   GET_MERCHANT_CATEGORIES,
   GET_MERCHANT_CATEGORIES_ERROR,
   GET_MERCHANT_CATEGORIES_SUCCESS,
@@ -107,14 +107,14 @@ export const merchantReducer = produce(
         draft.error = action.payload;
         break;
 
-      case GET_MERCHANT_BRANCHS:
+      case GET_MERCHANT_BRANCH_DETAILS:
         draft.loading = true;
         break;
-      case GET_MERCHANT_BRANCHS_SUCCESS:
+      case GET_MERCHANT_BRANCH_DETAILS_SUCCESS:
         draft.loading = false;
         draft.branchs = action.payload;
         break;
-      case GET_MERCHANT_BRANCHS_ERROR:
+      case GET_MERCHANT_BRANCH_DETAILS_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

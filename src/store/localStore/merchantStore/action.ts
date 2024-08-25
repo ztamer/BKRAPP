@@ -1,6 +1,7 @@
 import {
   IMerchantType,
   MerchantBranchAcademicYearDto,
+  MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import {
@@ -17,13 +18,13 @@ import {
   GET_MERCHANT_CURRICULUM,
   GET_MERCHANT_CURRICULUM_SUCCESS,
   GET_MERCHANT_CURRICULUM_ERROR,
-  GET_MERCHANT_BRANCHS,
-  GET_MERCHANT_BRANCHS_ERROR,
-  GET_MERCHANT_BRANCHS_SUCCESS,
   RESET_UNIVERSITIES,
   GET_FEATURED,
   GET_FEATURED_SUCCESS,
   GET_FEATURED_ERROR,
+  GET_MERCHANT_BRANCH_DETAILS,
+  GET_MERCHANT_BRANCH_DETAILS_SUCCESS,
+  GET_MERCHANT_BRANCH_DETAILS_ERROR,
 } from './constant';
 import { GetMerchantListActionPayload } from './types';
 
@@ -106,17 +107,17 @@ export const errorGetUniversitiesAction = (error: any) => ({
   payload: error,
 });
 
-export const getMerchantBranchs = (payload: { id: number }) => ({
-  type: GET_MERCHANT_BRANCHS,
+export const getMerchantBranchDetails = (payload: { id: number }) => ({
+  type: GET_MERCHANT_BRANCH_DETAILS,
   payload,
 });
-export const getMerchantBranchsSuccessAction = (
-  branchs: MerchantBranchDto[],
+export const getMerchantBranchDetailsSuccessAction = (
+  branchs: MerchantBranchDetails,
 ) => ({
-  type: GET_MERCHANT_BRANCHS_SUCCESS,
+  type: GET_MERCHANT_BRANCH_DETAILS_SUCCESS,
   payload: branchs,
 });
-export const getMerchantBranchsFailAction = (error: Error) => ({
-  type: GET_MERCHANT_BRANCHS_ERROR,
+export const getMerchantBranchDetailsFailAction = (error: Error) => ({
+  type: GET_MERCHANT_BRANCH_DETAILS_ERROR,
   payload: error,
 });

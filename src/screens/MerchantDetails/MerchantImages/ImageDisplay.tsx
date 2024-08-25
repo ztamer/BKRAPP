@@ -1,0 +1,74 @@
+import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
+import { APIS } from '@/config/endPoints';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import { ImageResult } from '@/types/schemas/merchant';
+import React, { FC, useEffect, useState } from 'react';
+import { View, Image, StyleSheet } from 'react-native';
+
+export type ImageDisplayProps = {
+  fileName: string;
+};
+
+export const ImageDisplay: FC<ImageDisplayProps> = ({ fileName }) => {
+  const [imageData, setImageData] = useState<ImageResult | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const { gutters, borders } = useTheme();
+
+  useEffect(() => {
+    const fetchImage = async () => {
+      try {
+        const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
+        const response = await fetch(`${endpoint}/${fileName}`);
+        if (response.status === 200) {
+          const result: ImageResult = await response.json();
+          setImageData(result);
+        }
+      } catch (error) {
+        console.error('Error fetching image data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchImage();
+  }, [fileName]);
+
+  if (loading) {
+    return (
+      <SkeltonCard
+        width={moderateScale(266)}
+        height={moderateScale(200)}
+        style={[borders.rounded_20, gutters.marginHorizontal_10]}
+      />
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      {imageData && (
+        <Image
+          source={{ uri: `data:image/png;base64,${imageData.content}` }}
+          style={[
+            borders.rounded_20,
+            gutters.marginHorizontal_10,
+            {
+              width: moderateScale(266),
+              height: moderateScale(200),
+            },
+          ]}
+          resizeMode={'contain'}
+        />
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

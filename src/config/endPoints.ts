@@ -254,7 +254,7 @@ export const APIS: any = {
     },
     FILE: {
       DOWNLOAD: {
-        url: `${API_BASIC_URL.UNSECURED_API}/public/file`,
+        url: `${API_BASIC_URL.UNSECURED_API}public/file`,
         method: 'GET',
       },
     },
