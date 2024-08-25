@@ -18,7 +18,6 @@ import {
   getCurrentStepSelector,
   getValifyUserObjectSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
-import { OcrResult } from '@/types/schemas/valify';
 import { formatDate, generateRandomString } from '@/helpers/utils';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';

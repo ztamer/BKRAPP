@@ -103,7 +103,7 @@ const MerchantList = ({
       getUniversitiesAction({
         body: {
           merchantType: merchantCategory?.key,
-          statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
+          statusList: [AccountStatus.PUBLISHED],
           curriculum: curuclim,
         },
         queryParams: {

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
-import { UserProfileScreenProps } from '@/types/navigation';
+import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -13,7 +13,7 @@ import { LoggerService } from '@platform/rise-frontend-core';
 
 const VerifyMobileNumberOrEmail = ({
   route,
-}: UserProfileScreenProps<Pages.VERIFY_MOBILE_OR_EMAIL>) => {
+}: ApplicationScreenProps<Pages.VERIFY_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, fonts, images } = useTheme();
   const { mobileNumber, isMobileEdit, email } = route.params;
   const otpModalRef = useRef<BottomSheetModal>(null);

@@ -1,5 +1,5 @@
-/* eslint-disable no-use-before-define */
-import React, { useEffect, useRef, useState } from 'react';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -23,8 +23,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Parser } from 'expr-eval';
-// import LinearGradient from 'react-native-linear-gradient';
-// import { Spacer } from '@/components/molecules';
+import { FactorType } from '@/store/localStore/loanStore/types';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -40,56 +39,64 @@ const NativeLoanSimulator = ({
     toNumber('100.000'),
   );
 
-  const formatAmount = (amount: string | number | bigint) => {
-    const formatter = new Intl.NumberFormat('EGP');
+  const formatAmount = useMemo(() => {
+    return (amount: number) => {
+      const formatter = new Intl.NumberFormat('EGP');
 
-    const value = formatter.format(amount).replaceAll(' ', ',');
-    return value;
-  };
+      const value = formatter.format(amount).replaceAll(' ', ',');
+      return value;
+    };
+  }, []);
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const [tenur, setTenur] = useState<number>(3);
 
-  const [factors, setFactors] = useState(null);
+  const [factors, setFactors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
     dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
   }, []);
 
-  const extractFactor = (factorName: string) => {
-    const factor: any = calculatorConfig?.factors?.find(
-      // eslint-disable-next-line @typescript-eslint/no-shadow
-      (factor: any) => factor?.name === factorName,
+  const extractFactor = (
+    factorName: string,
+  ): { startValue: string; endValue: string } | string | undefined => {
+    const factor = calculatorConfig?.factors?.find(
+      factorItem => factorItem?.name === factorName,
     );
-    if (factor?.type === 'intervalFactor') {
+
+    if (!factor) {
+      return undefined;
+    }
+    if (factor?.type === FactorType.IntervalFactor) {
       const { startValue, endValue } = factor;
       return { startValue, endValue };
     }
-
-    return factor?.value;
+    if (factor?.type === FactorType.UniqueValueFactor) {
+      return factor?.value;
+    }
+    return undefined;
   };
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const minVal = parseInt(extractFactor('LT')?.startValue, 10);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const maxVal = parseInt(extractFactor('LT')?.endValue, 10);
+  const factorLT: any = extractFactor('LT');
+  const minVal: any = parseInt(factorLT?.startValue, 10);
+  const maxVal: any = parseInt(factorLT?.endValue, 10);
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const factorValue = extractFactor('TI');
+  const factorTI: any = extractFactor('TI') ?? '';
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  const interestRateValue = Number.isNaN(factorValue)
+  const interestRateValue = Number.isNaN(factorTI)
     ? '0'
-    : // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      (parseFloat(factorValue) * 100).toFixed(0);
+    : (parseFloat(factorTI) * 100).toFixed(0);
 
-  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') || 0;
 
   const handleUpdateAmount = (val: string) => {
-    const amount = parseFloat(val);
+    const removeCommas = val.replace(/,/g, '');
+    const amount = parseFloat(removeCommas);
 
+    if (val?.length >= 10) {
+      return;
+    }
     setDisplayedAmount(Number.isNaN(amount) ? 0 : amount);
-
     setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
   };
   const backToHome = () => {
@@ -112,80 +119,104 @@ const NativeLoanSimulator = ({
   };
 
   const initFactors = () => {
-    // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
-    const finalRequestedAmount = requestedAmount + extractFormula();
+    try {
+      const finalRequestedAmount = requestedAmount + extractFormula();
 
-    let items: any = {};
-    if (calculatorConfig?.factors?.length) {
-      calculatorConfig?.factors.forEach((item: any) => {
-        let value = '1';
-        if (item && item.value) {
-          value = item.value;
-        } else if (item && item.startValue) {
-          value = item.startValue;
-        } else if (item && item.values?.length) {
-          [value] = item.values;
-        }
+      let items: { [key: string]: string } = {};
+      if (calculatorConfig?.factors?.length) {
+        calculatorConfig?.factors.forEach(item => {
+          let value = '0';
+          if (
+            item &&
+            item?.type === FactorType.UniqueValueFactor &&
+            item.value
+          ) {
+            value = item.value;
+          } else if (
+            item &&
+            item?.type === FactorType.IntervalFactor &&
+            item.startValue
+          ) {
+            value = item.startValue;
+          }
 
-        if (item.name === 'LA') {
-          value = finalRequestedAmount.toString();
-        }
-        if (item.name === 'LT') {
-          value = tenur?.toString();
-        }
-        if (item.name === 'FEES_PERCENTAGE' || item.name === 'TI') {
-          value = item.value;
-        }
+          if (item.name === 'LA') {
+            value = finalRequestedAmount.toString();
+          }
+          if (item.name === 'LT') {
+            value = tenur?.toString();
+          }
+          if (
+            item?.type === FactorType.UniqueValueFactor &&
+            (item.name === 'FEES_PERCENTAGE' || item.name === 'TI')
+          ) {
+            value = item.value;
+          }
 
-        items[item.name] = value;
-      });
-      items = {
-        ...items,
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-        PRINCIPAL: requestedAmount.toString(),
-      };
-      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-      setFactors(items);
+          items[item.name] = value;
+        });
+        items = {
+          ...items,
+          PRINCIPAL: requestedAmount.toString(),
+        };
+
+        setFactors(items);
+      }
+    } catch (e) {
+      console.log('🚀 ~ initFactors ~ e', e);
     }
-    return items;
   };
 
-  function extractFormula() {
-    const formulaFeesAmt = calculatorConfig?.formulas?.find((obj: any) => {
-      return obj.name.trim() === 'FEES_AMT';
-    });
+  function extractFormula(): number {
+    try {
+      const formulaFeesAmt = calculatorConfig?.formulas?.find((obj: any) => {
+        return obj.name.trim() === 'FEES_AMT';
+      });
 
-    const value = calculatorConfig?.factors?.find((factor: any) => {
-      return factor?.name === 'FEES_PERCENTAGE';
-    });
+      const value = calculatorConfig?.factors?.find((factor: any) => {
+        return factor?.name === 'FEES_PERCENTAGE';
+      });
 
-    const items = {
-      PRINCIPAL: requestedAmount.toString(),
-      FEES_PERCENTAGE: value?.value ?? 0,
-    };
+      const items = {
+        PRINCIPAL: requestedAmount.toString(),
+        FEES_PERCENTAGE:
+          value?.type === FactorType.UniqueValueFactor && value?.value
+            ? value?.value.toString()
+            : '0',
+      };
+      console.log('🚀 ~ extractFormula ~ items:', items);
 
-    const result = calculateFormula([formulaFeesAmt], ['FEES_AMT'], items);
-    return result?.['FEES_AMT'];
+      const result = formulaFeesAmt
+        ? calculateFormula([formulaFeesAmt], ['FEES_AMT'], items)
+        : [];
+      return result?.['FEES_AMT'];
+    } catch (e) {
+      return 0;
+    }
   }
 
   const getSimulatorResult = () => {
-    const formulaNames = calculatorConfig?.formulas?.map((obj: any) => {
-      return obj.name.trim();
-    });
+    try {
+      const formulaNames =
+        calculatorConfig?.formulas?.map?.(obj => {
+          return obj.name.trim();
+        }) ?? [];
 
-    // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-    const initialResultSet = calculateFormula(
-      calculatorConfig?.formulas,
-      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-      formulaNames,
-      factors,
-    );
-    setResultSet({ ...resultSet, ...initialResultSet });
+      const initialResultSet = calculateFormula(
+        calculatorConfig?.formulas || [],
+        formulaNames,
+        factors,
+      );
+
+      setResultSet((prev: any) => ({ ...prev, ...initialResultSet }));
+    } catch (e) {
+      console.log('🚀 ~ getSimulatorResult ~ e', e);
+    }
   };
 
   useEffect(() => {
     if (!Number.isNaN(minVal)) {
-      setTenur(toNumber(minVal));
+      setTenur(minVal);
     }
   }, [minVal]);
 
@@ -317,7 +348,7 @@ const NativeLoanSimulator = ({
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={''}
-                value={formatAmount(displayedAmount.toString())}
+                value={formatAmount(displayedAmount)}
               />
             </View>
             <View>
@@ -332,12 +363,9 @@ const NativeLoanSimulator = ({
                 {t('SimulatorScreen.Tenure_Label')}
               </Text>
               <Slider
-                // eslint-disable-next-line no-restricted-globals
-                initialValue={isNaN(tenur) ? 0 : tenur}
-                // eslint-disable-next-line no-restricted-globals
-                max={!isNaN(maxVal) ? maxVal : 0}
-                // eslint-disable-next-line no-restricted-globals
-                min={!isNaN(minVal) ? minVal : 0}
+                initialValue={Number.isNaN(tenur) ? 0 : tenur}
+                max={!Number.isNaN(maxVal) ? maxVal : 0}
+                min={!Number.isNaN(minVal) ? minVal : 0}
                 width={moderateScale(330)}
                 label={'months'}
                 displayInterval
@@ -388,7 +416,9 @@ const NativeLoanSimulator = ({
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
                     style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {formatAmount(Math.round(requestedAmount.toFixed(2)))}
+                    {formatAmount(
+                      Number(Math.round(displayedAmount ?? 0).toFixed(2)),
+                    )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
@@ -410,7 +440,7 @@ const NativeLoanSimulator = ({
                       fonts.regular,
                       { color: '#565656', flex: 1 },
                     ]}>
-                    Admin fee ({feesPercentage * 100}%)
+                    Admin fee ({Number(feesPercentage) * 100}%)
                   </Text>
                 </View>
                 <View
@@ -424,7 +454,11 @@ const NativeLoanSimulator = ({
                     ellipsizeMode={'tail'}
                     style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {formatAmount(
-                      Math.round(toNumber(resultSet?.['FEES_AMT'])).toFixed(2),
+                      Number(
+                        Math.round(
+                          toNumber(resultSet?.['FEES_AMT']) || 0,
+                        )?.toFixed(2),
+                      ),
                     )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
@@ -475,7 +509,7 @@ const NativeLoanSimulator = ({
                             toNumber(
                               requestedAmount + Number(resultSet?.['FEES_AMT']),
                             ),
-                          ) || 0,
+                          ) ?? 0,
                         )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
