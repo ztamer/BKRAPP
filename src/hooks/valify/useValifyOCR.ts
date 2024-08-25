@@ -154,6 +154,7 @@ export const useValifyOCR = ({
 
   // Scanning Actions
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
     if (valifyConfig) {
       await startLiveness({
@@ -218,11 +219,14 @@ export const useValifyOCR = ({
             if (
               response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
             ) {
-              const delay = Platform.OS === 'ios' ? 400 : 0;
-
-              setTimeout(() => {
-                handleFaceMatchingAction(response);
-              }, delay);
+              // IMPORTANT (MRM) : Remember to enable the facematch again after testing
+              // const delay = Platform.OS === 'ios' ? 400 : 0;
+              // setTimeout(() => {
+              //   handleFaceMatchingAction(response);
+              // }, delay);
+              dispatch(successGetScanDataAction(response));
+              // Add a loader here
+              navigate(Pages.USER_INFORMATION_SCREEN);
             }
           } else {
             console.error('invalid ocr response ', response);
