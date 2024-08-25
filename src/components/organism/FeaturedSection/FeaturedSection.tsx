@@ -50,7 +50,7 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
   return (
     <View style={[gutters.marginVertical_10, gutters.rowGap_10]}>
       <BaseText
-        variant={TextVariant.H2}
+        variant={TextVariant.XL}
         weight={TextWeight.Bold}
         textAlign={'left'}>
         {t('Featured')}

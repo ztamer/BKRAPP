@@ -20,7 +20,7 @@ type MerchantGroupsProps = {
 };
 const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
-  const { images, layout, borders, gutters } = useTheme();
+  const { images, layout, borders, gutters, fonts } = useTheme();
   const merchantCategories = useSelector(selectMerchantCategoriesList);
   const [merchantTypes, setMerchantTypes] = useState<
     IMerchantType[] | undefined
@@ -56,7 +56,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
   return (
     <View style={[layout.flex_1]}>
       <BaseText
-        variant={TextVariant.H2}
+        variant={TextVariant.XL}
         weight={TextWeight.Bold}
         textAlign={'left'}>
         {t('ExplorePerCategory')}
@@ -87,7 +87,7 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
             <View style={[layout.flex_1, layout.justifyBetween]}>
               <View
                 style={[layout.row, layout.justifyBetween, gutters.padding_10]}>
-                <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language] ??
                     item?.title?.[Languages.AR]}
                 </BaseText>

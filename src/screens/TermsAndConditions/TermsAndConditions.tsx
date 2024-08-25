@@ -6,7 +6,7 @@ import { getTermsSelector } from '@/store/localStore/userIdentityStore/selectors
 import { getTermsAndConditionsAction } from '@/store/localStore/userIdentityStore/action';
 import i18next from 'i18next/index';
 import { SafeScreen } from '@/components/template';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Languages } from '@/enums/Languages';
 import { IllustratedCardItem } from '@/components/organism';
 import { useTheme } from '@/theme';
@@ -40,26 +40,29 @@ const TermsAndConditionsScreen =
     }, [terms, dispatch, termsAndConditions]);
     return (
       <SafeScreen title={'Terms & conditions'} displayBackIcon>
-        <ScrollView>
-          {termsAndConditions &&
-            termsAndConditions.map((term, index) => (
-              <IllustratedCardItem
-                key={term.id}
-                title={
-                  i18next.language === Languages.AR
-                    ? term.titles.ar
-                    : term.titles.en
-                }
-                description={
-                  i18next.language === Languages.AR
-                    ? term.description.ar
-                    : term.description.en
-                }
-                showNumbering
-                index={index}
-                viewContainerStyle={gutters.marginBottom_14}
-              />
-            ))}
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View
+            style={[gutters.paddingHorizontal_15, gutters.marginBottom_100]}>
+            {termsAndConditions &&
+              termsAndConditions.map((term, index) => (
+                <IllustratedCardItem
+                  key={term.id}
+                  title={
+                    i18next.language === Languages.AR
+                      ? term.titles.ar
+                      : term.titles.en
+                  }
+                  description={
+                    i18next.language === Languages.AR
+                      ? term.description.ar
+                      : term.description.en
+                  }
+                  showNumbering
+                  index={index}
+                  viewContainerStyle={gutters.marginBottom_14}
+                />
+              ))}
+          </View>
         </ScrollView>
       </SafeScreen>
     );

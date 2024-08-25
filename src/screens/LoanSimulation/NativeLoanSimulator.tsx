@@ -256,10 +256,10 @@ const NativeLoanSimulator = ({
       <View
         testID={'brand-img-wrapper'}
         style={{
-          height: 25,
+          height: 24,
           width: 100,
           position: 'absolute',
-          left: 5,
+          left: 15,
           top: -45,
         }}>
         <ImageVariant
@@ -293,7 +293,7 @@ const NativeLoanSimulator = ({
                   textContainer: {
                     backgroundColor: '#F9FBEA',
                     borderBottomWidth: 1,
-                    borderBottomColor: '#B0D1D4',
+                    borderColor: '#B0D1D4',
                     borderTopWidth: 0,
                     borderLeftWidth: 0,
                     borderRightWidth: 0,

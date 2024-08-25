@@ -14,6 +14,7 @@ const images = () => {
     translate: require('./assets/images/translate.png'),
     defaultIllustration: require('./assets/images/default-illustration.png'),
     defaultImage: require('./assets/images/no-image.png'),
+    howItWorksdefaultImage: require('./assets/images/illustration/how-it-works-default-illustration.png'),
     welcome: {
       illustration: require('./assets/images/welcome/welcome-1.png'),
       headerBg: require('./assets/images/welcome/welcomeHeader.png'),

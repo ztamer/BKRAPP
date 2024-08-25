@@ -38,8 +38,7 @@ const handleSelectLevel = () => {};
 
 const BranchLocatorScreen =
   ({}: UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>) => {
-    const { layout, gutters, backgrounds, fonts, common, images, borders } =
-      useTheme();
+    const { layout, gutters, fonts, common, images, borders } = useTheme();
     const { t } = useTranslation(['loan']);
     const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(true);
     const BranchsDataItem = [
@@ -103,7 +102,7 @@ const BranchLocatorScreen =
             style={[
               layout.colVCenter,
               gutters.marginBottom_80,
-              gutters.paddingHorizontal_14,
+              gutters.paddingHorizontal_16,
             ]}>
             <View style={[layout.row, gutters.columnGap_5]}>
               <View style={[layout.col, gutters.rowGap_5]}>
@@ -118,6 +117,7 @@ const BranchLocatorScreen =
                   defaultOption={citiesList[0]}
                   search={false}
                   maxWidth={moderateScale(168)}
+                  boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}
                 />
               </View>
               <View style={[layout.col, gutters.rowGap_5]}>
@@ -132,6 +132,7 @@ const BranchLocatorScreen =
                   defaultOption={citiesList[0]}
                   search={false}
                   maxWidth={moderateScale(168)}
+                  boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}
                 />
               </View>
             </View>
@@ -164,11 +165,7 @@ const BranchLocatorScreen =
                 layout.itemsCenter,
                 gutters.marginBottom_16,
               ]}>
-              <PhoneIcon
-                width={moderateScale(18)}
-                height={moderateScale(18)}
-                fill={backgrounds.primary.backgroundColor}
-              />
+              <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
               <BaseText
                 variant={TextVariant.M}
                 color={'gray200'}
@@ -180,7 +177,7 @@ const BranchLocatorScreen =
                 textAlign={'left'}
                 color={'primary'}
                 style={[fonts.textUnderLine, fonts.bold]}>
-                {t('LocatorScreen.CallUs')}
+                {t('LocatorScreen.CallUs')} 16555
               </BaseText>
             </View>
             {BranchsDataItem.map(item => (
@@ -204,7 +201,7 @@ const BranchLocatorScreen =
                   ]}>
                   <View>
                     <BaseText variant={TextVariant.H3}>{item.label}</BaseText>
-                    <BaseText variant={TextVariant.M}>
+                    <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
                       {item.openingTime}
                     </BaseText>
                     <View
@@ -215,7 +212,7 @@ const BranchLocatorScreen =
                           alignSelf: 'flex-start',
                         },
                         gutters.paddingHorizontal_12,
-                        gutters.paddingVertical_5,
+                        gutters.paddingBottom_5,
                         gutters.marginTop_10,
                       ]}>
                       <BaseText

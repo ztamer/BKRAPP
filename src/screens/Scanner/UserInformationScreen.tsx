@@ -6,8 +6,7 @@ import {
   SafeScreen,
   TaskScreen,
 } from '@/components/template';
-import { ApplicationScreenProps } from '@/types/navigation';
-import { Modals, Pages } from '@/enums/Pages';
+import { Modals } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -24,19 +23,14 @@ import { formatDate, generateRandomString } from '@/helpers/utils';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
-import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
-import { CurrentUser } from '@/types/schemas/types';
 import { useTheme } from '@/theme';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 
-const UserInformationScreen = ({
-  navigation,
-}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
+const UserInformationScreen = () => {
   const { layout, common, gutters } = useTheme();
   const dispatch = useDispatch();
 
@@ -55,9 +49,6 @@ const UserInformationScreen = ({
   );
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
-  );
-  const currentUser: CurrentUser | undefined = useSelector(
-    AuthModule.selectors.getAuthUserSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
