@@ -20,8 +20,16 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_SUCCESS,
 } from './constant';
+import { LoanConfiguration } from './types';
 
-const initialState = {
+const initialState: {
+  loansList: null | any;
+  loading: boolean;
+  error: null | any;
+  activeLoanRequest: null | any;
+  initiatePaymentObj: null | any;
+  calculatorConfig: LoanConfiguration | null;
+} = {
   loansList: null,
   loading: false,
   error: null,

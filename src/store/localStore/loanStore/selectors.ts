@@ -1,4 +1,5 @@
 import { LOAN_KEY_IN_STORE } from './constant';
+import { LoanConfiguration } from './types';
 
 export const getLoansListSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.loansList;
@@ -15,6 +16,6 @@ export const getLoaderSelector = (state: any) => {
 export const getErrorSelector = (state: any) => {
   state[LOAN_KEY_IN_STORE]?.error;
 };
-export const getCalculatorSelector = (state: any) => {
+export const getCalculatorSelector = (state: any): LoanConfiguration | null => {
   return state[LOAN_KEY_IN_STORE]?.calculatorConfig;
 };
