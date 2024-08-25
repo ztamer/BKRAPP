@@ -108,6 +108,9 @@ code_review:
 build:android:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  before_script:
+    - sed -i "s/versionCode +[0-9]\/versionCode $CI_PIPELINE_IID/" android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/" android/app/build.gradle
   script:
     - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
