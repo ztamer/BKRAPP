@@ -98,6 +98,14 @@ const UserInformationScreen =
             : task.form;
         setStepperObj(formObj.name as string);
       }
+      if (task?.data?.approved_amount > 0) {
+        setUserData((prev: any) => {
+          return {
+            ...userData,
+            approved_amount: task?.data?.approved_amount,
+          }
+        });
+      }
     }, [task]);
 
     useEffect(() => {
@@ -193,7 +201,7 @@ const UserInformationScreen =
           form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
           form_email: task?.data?.form_email || '',
           form_employment_type: task?.data?.form_employment_type || 'S',
-          approved_amount: task?.data?.approved_amount || '',
+          approved_amount: task?.data?.approved_amount,
           plan: task?.data?.plan || false,
           // academic_year_id: levelDetails.academicYear?.id,
           school_fees: task?.data?.requested_amount || '',
