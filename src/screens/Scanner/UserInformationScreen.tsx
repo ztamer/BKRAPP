@@ -196,7 +196,6 @@ const UserInformationScreen =
           },
         };
       }
-
       return userDataObj;
     };
 

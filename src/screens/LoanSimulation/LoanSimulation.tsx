@@ -156,7 +156,7 @@ const LoanSimulationScreen = ({
     editAddressRef?.current?.close();
   };
   const loanRequestMapper = () => {
-    return {
+    const payload = {
       os_version: Platform.Version,
       os_type: Platform.OS,
       form_school_name: levelDetails?.merchantName,
@@ -183,6 +183,8 @@ const LoanSimulationScreen = ({
       interest_rate: factorMapper?.TI,
       formula: formulasMapper && formulasMapper['Education Simulator'],
     };
+
+    return payload;
   };
 
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
