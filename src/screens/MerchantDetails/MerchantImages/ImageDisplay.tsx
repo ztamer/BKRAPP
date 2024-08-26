@@ -32,7 +32,7 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileName }) => {
           setImageData(result);
         }
       } catch (error) {
-        console.error('Error fetching image data:', error);
+        console.error('Error fetching image data  :', error);
         setLoading(false);
       } finally {
         setLoading(false);
