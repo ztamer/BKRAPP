@@ -23,7 +23,7 @@ import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
-import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from '../LoanSimulation/EditMartialStatus';
 import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
@@ -58,6 +58,7 @@ const UserInformationScreen =
 
     const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
     const [paymentPlanPayload, setPaymentPlanPayload] = useState<any>({});
+    const [newRecievedData, setNewReceivedData] = useState<any>();
 
     useEffect(() => {
       let userOCRData;
@@ -66,12 +67,29 @@ const UserInformationScreen =
         OCRData.nameValuePairs.ocrResult &&
         OCRData.nameValuePairs.ocrResult.ocrResult
       ) {
+        setMaritalStatus(
+          mapMaritalStatus(
+            OCRData.nameValuePairs.ocrResult.ocrResult.maritalStatus,
+          ),
+        );
         userOCRData = dataValifyMapper(
           OCRData?.nameValuePairs?.ocrResult?.ocrResult,
         );
       }
       setUserData({ ...userOCRData });
     }, [OCRData]);
+
+    useEffect(() => {
+      setUserData((prev: any) => {
+        return {
+          ...prev,
+          form_marital_status: maritalStatus,
+          form_updated_marital_status: maritalStatus,
+          form_email: newRecievedData?.data?.form_email || '',
+        };
+      });
+    }, [maritalStatus]);
+
     useEffect(() => {
       if (currentOnboardingStep && task?.form) {
         const formObj =
@@ -81,12 +99,6 @@ const UserInformationScreen =
         setStepperObj(formObj.name as string);
       }
     }, [task]);
-
-    useEffect(() => {
-      if (maritalStatus === task?.data?.form_marital_status) {
-        setUserData({ ...userData, form_updated_marital_status: undefined });
-      }
-    }, [maritalStatus]);
 
     useEffect(() => {
       dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
@@ -152,9 +164,7 @@ const UserInformationScreen =
             `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
           form_first_name: ocrResponse.firstName || '',
           form_last_name: ocrResponse.fullName || '',
-          form_address_on_id:
-            `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}` ||
-            '',
+          form_address_on_id: `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
           form_street: ocrResponse.street || '',
           showAddressBlock: true,
           form_police_station: ocrResponse.policeStation || '',
@@ -177,9 +187,9 @@ const UserInformationScreen =
           transactionIdFront: ocrResponse.transactionIdFront || '',
           transactionIdBack: ocrResponse.transactionIdBack || '',
           nbr_dependents: task?.data?.nbr_dependents || 0,
-          form_marital_status: ocrResponse.maritalStatus || '',
-          form_updated_marital_status: maritalStatus,
-          form_updated_street: '١٣ ش محمود صدقى۔سيدى بشر', //TODO: to be updated with address bottom sheet
+          form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
+          form_updated_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
+          form_updated_street: ocrResponse?.street,
           form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
           form_email: task?.data?.form_email || '',
           form_employment_type: task?.data?.form_employment_type || 'S',
@@ -224,7 +234,8 @@ const UserInformationScreen =
                     setUserData(null);
                   }
                 }}
-                onCustomEvent={(type: string) => {
+                onCustomEvent={(type: string, receivedData: any) => {
+                  receivedData && setNewReceivedData(receivedData);
                   if (type === 'editMaritalStatus') {
                     editMartialStatusRef?.current?.present();
                   } else if (type === 'editAddress') {
@@ -268,7 +279,7 @@ const UserInformationScreen =
               }}
               actionText={'Edit marital status'}>
               <EditMartialStatus
-                defaultValue={maritalStatus ?? userData?.form_marital_status}
+                defaultValue={maritalStatus}
                 onChange={newMaritalStatus => {
                   setMaritalStatus(newMaritalStatus);
                   editMartialStatusRef.current?.close();
