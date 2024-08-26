@@ -139,6 +139,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               />
             </View>
           )}
+
           <BestDealsSection showPagination onPress={() => {}} />
           <FeaturedSection
             onPress={(item: any) => {

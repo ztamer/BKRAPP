@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ListRenderItem, FlatList, RefreshControl, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { ListRenderItem, FlatList, View } from 'react-native';
 import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
@@ -16,7 +16,6 @@ type FeaturedProps = {
 };
 const FeaturedSection = ({ onPress }: FeaturedProps) => {
   const { t } = useTranslation('common');
-  const [refreshing, setRefreshing] = useState(false);
   const { gutters } = useTheme();
   const dispatch = useDispatch();
   const features: any = useSelector(getFeaturedSelector);
@@ -25,13 +24,8 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
     dispatch(getFeaturedAction({ pageable: false }));
   }, []);
 
-  const handleEndReached = () => {
-    // TO do fetch featured next
-  };
-  const handleRefresh = () => {
-    setRefreshing(true);
-    setRefreshing(false);
-  };
+  const handleEndReached = () => {};
+
   const renderFeaturedItem: ListRenderItem<any> = ({ item }) => (
     <DescribedIllustration
       isDashboard
@@ -62,14 +56,6 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
         horizontal
         // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         keyExtractor={(item: any) => `featured-${item.id}`}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => handleRefresh()}
-            colors={['#0034AF']}
-            tintColor={'#0034AF'}
-          />
-        }
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         onEndReached={handleEndReached}

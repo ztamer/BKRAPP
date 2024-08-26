@@ -20,6 +20,7 @@ import { Spacer } from '@/components/molecules';
 
 const CARD_WIDTH = moderateScale(350);
 const CARD_HEIGHT = moderateScale(180);
+
 type CheckNowProps = {
   onPress: () => void;
   data?: EducationalOffer[];
@@ -27,6 +28,7 @@ type CheckNowProps = {
   showPagination?: boolean;
   exploreMoreBtn?: boolean;
 };
+
 const BestDealsSection = ({
   onPress,
   data,
@@ -42,28 +44,18 @@ const BestDealsSection = ({
   const progressValue = useSharedValue<number>(0);
   const [progressIndex, setProgressIndex] = useState(0);
   const { t } = useTranslation(['common', 'home']);
-  useEffect(() => {
-    if (data) {
-      setDealsList(data);
-    } else {
-      setDealsList(BEST_DEALS);
-    }
-  }, [data]);
 
   useEffect(() => {
-    if (data) {
-      setDealsList(data);
-    } else {
-      setDealsList(BEST_DEALS);
-    }
+    setDealsList(data ?? BEST_DEALS);
   }, [data]);
+
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
         style={[
           layout.itemsCenter,
-          { width: moderateScale(CARD_WIDTH), height: CARD_HEIGHT },
+          { width: CARD_WIDTH, height: CARD_HEIGHT },
         ]}>
         {dealsList && dealsList[item] && showDetailsSection && (
           <View
@@ -71,11 +63,11 @@ const BestDealsSection = ({
             style={[
               backgrounds.primary,
               gutters.padding_16,
-              layout.absolute,
               layout.fullWidth,
               layout.fullHeight,
               gutters.rowGap_14,
               borders.rounded_16,
+              { height: moderateScale(192) },
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
             <View style={[layout.width70]}>
@@ -98,6 +90,7 @@ const BestDealsSection = ({
                 right: -20,
                 bottom: 0,
                 height: CARD_HEIGHT,
+                width: CARD_WIDTH,
               }}
             />
             {exploreMoreBtn && (
@@ -114,37 +107,40 @@ const BestDealsSection = ({
       </View>
     );
   };
+
   return (
     <View style={[gutters.marginBottom_20]}>
-      <Carousel
-        testID={TestIDs.CAROUSEL}
-        ref={carouselRef}
-        loop={false}
-        width={CARD_WIDTH}
-        height={CARD_HEIGHT + 20}
-        style={[layout.itemsCenter]}
-        defaultIndex={0}
-        autoPlay={false}
-        data={arrayOfNumbers(dealsList?.length ?? 0)}
-        scrollAnimationDuration={50}
-        renderItem={renderItem}
-        mode={'parallax'}
-        modeConfig={{
-          parallaxScrollingScale: 0.9,
-          parallaxScrollingOffset: 1,
-        }}
-        onScrollEnd={index => {
-          if (index === dealsList.length - 1) {
-            setProgressIndex(2);
-          } else {
-            setProgressIndex(index === 0 ? 0 : 1);
-          }
-        }}
-        onProgressChange={(_, absoluteProgress) => {
-          progressValue.value = absoluteProgress;
-        }}
-      />
-      <Spacer height={CARD_HEIGHT + moderateScale(10)} />
+      <View style={{ height: CARD_HEIGHT + 20 }}>
+        <Carousel
+          testID={TestIDs.CAROUSEL}
+          ref={carouselRef}
+          loop={false}
+          width={CARD_WIDTH}
+          height={CARD_HEIGHT + 20}
+          style={[layout.itemsCenter]}
+          defaultIndex={0}
+          autoPlay={false}
+          data={arrayOfNumbers(dealsList?.length ?? 0)}
+          scrollAnimationDuration={50}
+          renderItem={renderItem}
+          mode={'parallax'}
+          modeConfig={{
+            parallaxScrollingScale: 0.9,
+            parallaxScrollingOffset: 1,
+          }}
+          onScrollEnd={index => {
+            if (index === dealsList.length - 1) {
+              setProgressIndex(2);
+            } else {
+              setProgressIndex(index === 0 ? 0 : 1);
+            }
+          }}
+          onProgressChange={(_, absoluteProgress) => {
+            progressValue.value = absoluteProgress;
+          }}
+        />
+      </View>
+      <Spacer height={moderateScale(20)} />
       {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center, { gap: 10 }]}>
           <Pagination progressIndex={progressIndex} />
@@ -153,4 +149,5 @@ const BestDealsSection = ({
     </View>
   );
 };
+
 export default BestDealsSection;
