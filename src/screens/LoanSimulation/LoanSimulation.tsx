@@ -256,15 +256,13 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
-        onCustomEvent={(type: string, receivedData: any) => {
+        onCustomEvent={(type: string) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
             editAddressRef?.current?.present();
           } else if (type === 'triggerInterestRateEvent') {
             triggerInterestRate?.current?.present();
-            // eslint-disable-next-line no-restricted-syntax
-            console.log('🚀 ~ receivedData:', receivedData);
           }
         }}
         bgColor={
@@ -310,8 +308,8 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.TRIGGER_INTEREST_RATE}
         ref={triggerInterestRate}
+        enableDismissOnClose
         handleComponent={() => null}
-        enableDismissOnClose={false}
         onDismiss={() =>
           triggerInterestRate &&
           triggerInterestRate.current &&
