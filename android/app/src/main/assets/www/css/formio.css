@@ -378,3 +378,8 @@ button.recalculate-button {
     height: 1.2em !important;
     margin-left: -1.7rem !important;
 }
+.national-id-details-container{
+    border-bottom: 3px solid #DEEBED;
+    margin-bottom: 25px;
+    padding-bottom: 17px;
+}

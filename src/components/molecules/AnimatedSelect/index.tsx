@@ -48,7 +48,9 @@ const Option: FC<IOptionProps> = ({ label, isSelected, onSelect }) => {
       />
       <TouchableWithoutFeedback onPress={onSelect}>
         <View style={styles.row}>
-          <Text style={styles.option}>{label}</Text>
+          <Text style={isSelected ? styles.optionSelected : styles.option}>
+            {label}
+          </Text>
           <RadioCircle checked={isSelected} />
         </View>
       </TouchableWithoutFeedback>
@@ -109,9 +111,14 @@ const useStyles = (fonts: Fonts, colors: Colors) =>
       width: '100%',
     },
     option: {
-      fontFamily: FontFamilyType.primaryExtraBold,
-      fontSize: fonts.size_18.fontSize,
-      fontWeight: '700',
+      fontFamily: FontFamilyType.primaryLight,
+      fontSize: fonts.size_16.fontSize,
+      color: '#565656',
+    },
+    optionSelected: {
+      fontFamily: FontFamilyType.primaryBold,
+      fontSize: fonts.size_16.fontSize,
+      color: '#2C2C2C',
     },
   });
 

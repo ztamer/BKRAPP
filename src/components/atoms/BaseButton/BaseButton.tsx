@@ -89,12 +89,11 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 };
 const styles = StyleSheet.create({
   container: {
-    margin: 10,
     shadowColor: '#006A73',
     shadowOffset: { width: 0, height: 28 },
     shadowOpacity: 0.25,
     shadowRadius: 20,
-    elevation: 20,
+    elevation: 25,
   },
 });
 export default BaseButton;
