@@ -14,6 +14,7 @@ import { useTheme } from '@/theme';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next/index';
 import { useTranslation } from 'react-i18next';
+import { Dim } from '@/helpers/dim';
 
 type Topic = {
   id?: string;
@@ -44,6 +45,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
       const topics: Topic[] = Array.from(
         new Set(faqList.map(faq => faq.topic)),
       );
+      topics.unshift({ id: 'all', ar: 'الكل', en: 'All' }); // Add 'All' to the beginning of the topics list
       setFaqTopicsList(topics);
       setSelectedTopic(topics[0]);
     }
@@ -51,10 +53,14 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
 
   useEffect(() => {
     if (selectedTopic && faqList.length > 0) {
-      const filteredFaqs = faqList.filter(
-        faq => faq.topic.en === selectedTopic.en,
-      );
-      setDisplayedFaqs(filteredFaqs);
+      if (selectedTopic.id === 'all') {
+        setDisplayedFaqs(faqList);
+      } else {
+        const filteredFaqs = faqList.filter(
+          faq => faq.topic.en === selectedTopic.en,
+        );
+        setDisplayedFaqs(filteredFaqs);
+      }
     }
   }, [selectedTopic, faqList]);
 
@@ -81,7 +87,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
   };
   return (
     <SafeScreen title={t('FAQ')} displayBackIcon>
-      <View>
+      <View style={[gutters.paddingHorizontal_12]}>
         <FlatList
           horizontal
           data={removeDuplicates(faqTopicsList)}
@@ -92,7 +98,6 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
               style={[
                 layout.center,
                 gutters.paddingVertical_10,
-                gutters.paddingHorizontal_16,
                 gutters.marginHorizontal_5,
                 borders.rounded_50,
                 selectedTopic === topic
@@ -102,6 +107,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
               <BaseText
                 variant={TextVariant.M}
                 weight={TextWeight.Bold}
+                style={[gutters.paddingHorizontal_20]}
                 color={selectedTopic === topic ? 'primaryLight' : 'primary'}>
                 {i18next.language === Languages.AR ? topic.ar : topic.en}
               </BaseText>
@@ -110,23 +116,31 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
           keyExtractor={(_, index) => `faq-topic-${index}`}
         />
       </View>
-      {displayedFaqs.map((faq, index) => (
-        <ExpandableView
-          descriptionStyle={{ color: '#565656' }}
-          key={index}
-          title={
-            i18next.language === Languages.AR
-              ? faq.question.ar
-              : faq.question.en
-          }
-          description={removePTags(
-            i18next.language === Languages.AR
-              ? faq.response.ar
-              : faq.response.en,
-          )}
-          collapsedBoxHeight={60}
-        />
-      ))}
+
+      <FlatList
+        data={displayedFaqs}
+        style={[layout.flex_1, { marginBottom: Dim.getFullHeight() * 0.1 }]}
+        renderItem={({ item: faq, index }) => (
+          <ExpandableView
+            descriptionStyle={{
+              color: '#565656',
+            }}
+            key={index}
+            title={
+              i18next.language === Languages.AR
+                ? faq.question.ar
+                : faq.question.en
+            }
+            description={removePTags(
+              i18next.language === Languages.AR
+                ? faq.response.ar
+                : faq.response.en,
+            )}
+            collapsedBoxHeight={60}
+          />
+        )}
+        keyExtractor={(_, index) => `faq-${index}`}
+      />
     </SafeScreen>
   );
 };
