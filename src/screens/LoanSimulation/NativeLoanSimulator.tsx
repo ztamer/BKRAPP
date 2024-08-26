@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -18,12 +19,14 @@ import {
   CombinedHeaderLayout,
   SafeScreen,
 } from '@/components/template';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Parser } from 'expr-eval';
 import { FactorType } from '@/store/localStore/loanStore/types';
+import { Spacer } from '@/components/molecules';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -112,11 +115,6 @@ const NativeLoanSimulator = ({
       infoModalRef.current.close();
     }
   };
-  const closeTotalAmountBottomSheet = () => {
-    if (TotalAmountModalRef.current) {
-      TotalAmountModalRef.current.close();
-    }
-  };
 
   const initFactors = () => {
     try {
@@ -184,7 +182,6 @@ const NativeLoanSimulator = ({
             ? value?.value.toString()
             : '0',
       };
-      console.log('🚀 ~ extractFormula ~ items:', items);
 
       const result = formulaFeesAmt
         ? calculateFormula([formulaFeesAmt], ['FEES_AMT'], items)
@@ -213,6 +210,45 @@ const NativeLoanSimulator = ({
       console.log('🚀 ~ getSimulatorResult ~ e', e);
     }
   };
+
+  const factorMapper = calculatorConfig?.factors?.reduce?.(
+    (map: any, factor) => {
+      if (factor.type === FactorType.UniqueValueFactor) {
+        return {
+          ...map,
+          [factor.name]: factor?.value,
+        };
+      }
+      return map;
+    },
+    {},
+  );
+
+  const data = [
+    {
+      label: 'Interest rate',
+      value: factorMapper?.Ir ?? '',
+      subtext:
+        'Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.',
+    },
+    {
+      label: 'Admin fee',
+      value: `${(factorMapper?.FEES_PERCENTAGE ?? 0) * 100}% of loan amount`,
+    },
+    {
+      label: 'Late payment fee',
+      value: `EGP ${factorMapper?.LPF ?? '0'} / late installment`,
+    },
+    {
+      label: 'Early settlement fee',
+      value: factorMapper?.ESF
+        ? // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          `${parseInt(factorMapper?.ESF, 10)}% of outstanding principal `
+        : 0,
+    },
+    { label: 'Clearance letter', value: `EGP ${factorMapper?.CL ?? 0}` },
+    { label: 'Liability letter', value: `EGP  ${factorMapper?.LL ?? 0}` },
+  ];
 
   useEffect(() => {
     if (!Number.isNaN(minVal)) {
@@ -682,33 +718,82 @@ const NativeLoanSimulator = ({
         ref={TotalAmountModalRef}
         handleComponent={() => <View />}
         enableDismissOnClose
-        snapPoints={['40%']}>
-        <CombinedHeaderLayout
-          actionText={t('SimulatorScreen.Total_Amount')}
-          isLoading={false}
-          handleClose={closeTotalAmountBottomSheet}>
-          <View>
-            <Text
-              numberOfLines={2}
+        snapPoints={['80%']}>
+        <BottomSheetView
+          style={[
+            layout.crop,
+            layout.flex_1,
+            {
+              borderTopLeftRadius: 40,
+              borderTopRightRadius: 40,
+            },
+          ]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              TotalAmountModalRef.current?.close();
+            }}
+            actionText={'Fees, interest & charges'}>
+            <ScrollView
               style={[
-                fonts.size_15,
-                gutters.marginVertical_10,
-                { color: '#565656' },
+                layout.fullWidth,
+                layout.fullHeight,
+                gutters.paddingHorizontal_15,
               ]}>
-              This is the amount adjusted to cover both your desired disbursed
-              amount and the{' '}
-              <Text style={[fonts.size_15, fonts.bold]}>2.5%</Text>
-              <Text style={[fonts.size_15]}> admin fee.</Text>
-            </Text>
-
-            <BaseText style={[fonts.size_15]} textAlign={'justify'}>
-              For example, if you need EGP 10,000 disbursed to you, your total
-              loan amount is adjusted to approximately EGP 10,256.41. After the
-              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
-              amount of EGP 10,000.
-            </BaseText>
-          </View>
-        </CombinedHeaderLayout>
+              <View
+                style={[
+                  layout.col,
+                  layout.fullWidth,
+                  layout.fullHeight,
+                  gutters.marginTop_20,
+                ]}>
+                {data.map((item, index) => (
+                  <View
+                    key={index}
+                    style={[layout.flex_1, gutters.paddingHorizontal_5]}>
+                    <View style={[layout.row]}>
+                      <Text
+                        style={[
+                          fonts.base,
+                          fonts.bold,
+                          fonts.size_16,
+                          { color: '#2C2C2C', width: '40%' },
+                        ]}>
+                        {item.label}
+                      </Text>
+                      <Spacer width={'10%'} />
+                      <Text
+                        style={[
+                          fonts.bold,
+                          fonts.size_16,
+                          {
+                            textAlign: 'left',
+                            color: '#2C2C2C',
+                            width: '50%',
+                          },
+                        ]}>
+                        {item.value}
+                      </Text>
+                    </View>
+                    {item.subtext && (
+                      <Text style={[fonts.size_14, gutters.marginTop_5]}>
+                        {item.subtext}
+                      </Text>
+                    )}
+                    <Spacer
+                      height={1}
+                      style={{
+                        borderWidth: moderateScale(1),
+                        borderColor: '#DEEBED',
+                        marginVertical: 20,
+                      }}
+                    />
+                  </View>
+                ))}
+              </View>
+            </ScrollView>
+          </CombinedHeaderLayout>
+        </BottomSheetView>
       </BottomSheetContainer>
     </SafeScreen>
   );
