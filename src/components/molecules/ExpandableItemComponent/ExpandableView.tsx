@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, TextStyle, View } from 'react-native';
+import { Pressable, TextStyle, View, ViewStyle } from 'react-native';
 import Animated, {
   interpolate,
   useAnimatedStyle,
@@ -10,6 +10,7 @@ import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 
 interface ExpandableViewProps {
   title: string;
@@ -18,6 +19,7 @@ interface ExpandableViewProps {
   descriptionStyle?: TextStyle;
   titleStyle?: TextStyle;
   icon?: React.ReactNode;
+  style?: ViewStyle;
 }
 
 const ExpandableView: React.FC<ExpandableViewProps> = ({
@@ -27,6 +29,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   descriptionStyle,
   titleStyle,
   icon,
+  style,
 }) => {
   const { layout, borders, gutters, backgrounds, fonts } = useTheme();
   const [expanded, setExpanded] = useState(false);
@@ -63,7 +66,13 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
 
   return (
     <View
-      style={[gutters.margin_10, borders.w_1, layout.crop, backgrounds.light]}>
+      style={[
+        gutters.margin_10,
+        borders.w_1,
+        layout.crop,
+        backgrounds.light,
+        style,
+      ]}>
       <Pressable
         onPress={toggleExpand}
         style={[

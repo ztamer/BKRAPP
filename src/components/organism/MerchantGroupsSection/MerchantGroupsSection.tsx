@@ -93,15 +93,21 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
                 </BaseText>
                 <ArrowLineRight />
               </View>
-              <ImageVariant
-                source={getMerchantImage(item.key)}
+              <View
                 style={{
-                  objectFit: 'fill',
-                  width: '90%',
-                  alignSelf: 'flex-end',
-                  borderBottomRightRadius: 20,
-                }}
-              />
+                  flex: 1,
+                  justifyContent: 'flex-end',
+                  alignItems: 'flex-end',
+                }}>
+                <ImageVariant
+                  source={getMerchantImage(item.key)}
+                  style={{
+                    objectFit: 'fill',
+                    width: '90%',
+                    borderBottomRightRadius: 20,
+                  }}
+                />
+              </View>
             </View>
           </TouchableOpacity>
         ))}

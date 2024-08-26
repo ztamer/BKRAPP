@@ -22,6 +22,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { useTranslation } from 'react-i18next';
 import { UserStyledIcon } from '@/components/atoms/Icons/styled-icons/UserIcon';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Spacer } from '@/components/molecules';
 
 function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   const { layout, gutters, borders, backgrounds, fonts } = useTheme();
@@ -64,7 +65,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   return (
     <BusinessProcessWrapper
       onNotificationPress={() => navigation.navigate(Pages.NOTIFICATION_SCREEN)}
-      onSearchPress={() => navigation.navigate(Pages.SEARCH_SCREEN)}>
+      onSearchPress={() => navigation.navigate(Pages.SEARCH_SCREEN)}
+      isHomeScreen>
       <SafeAreaView>
         <View
           style={[
@@ -72,7 +74,13 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             gutters.paddingHorizontal_14,
             borders.rounded_24,
             gutters.marginBottom_24,
-            { height: Dim.getDimension(1200) },
+
+            {
+              height:
+                Dim.getFullHeight() < 700
+                  ? Dim.getDimension(1200)
+                  : Dim.getDimension(1000),
+            },
           ]}>
           {!isUserAuthenticated && (
             <View
@@ -132,6 +140,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               />
             </View>
           )}
+
           <BestDealsSection showPagination onPress={() => {}} />
           <FeaturedSection
             onPress={(item: any) => {
@@ -142,6 +151,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           />
           <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
         </View>
+        <Spacer height={moderateScale(200)} />
       </SafeAreaView>
     </BusinessProcessWrapper>
   );

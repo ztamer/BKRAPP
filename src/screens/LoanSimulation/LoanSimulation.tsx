@@ -156,7 +156,7 @@ const LoanSimulationScreen = ({
     editAddressRef?.current?.close();
   };
   const loanRequestMapper = () => {
-    return {
+    const payload = {
       os_version: Platform.Version,
       os_type: Platform.OS,
       form_school_name: levelDetails?.merchantName,
@@ -183,6 +183,8 @@ const LoanSimulationScreen = ({
       interest_rate: factorMapper?.TI,
       formula: formulasMapper && formulasMapper['Education Simulator'],
     };
+
+    return payload;
   };
 
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
@@ -256,15 +258,13 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
-        onCustomEvent={(type: string, receivedData: any) => {
+        onCustomEvent={(type: string) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
             editAddressRef?.current?.present();
           } else if (type === 'triggerInterestRateEvent') {
             triggerInterestRate?.current?.present();
-            // eslint-disable-next-line no-restricted-syntax
-            console.log('🚀 ~ receivedData:', receivedData);
           }
         }}
         bgColor={
@@ -310,8 +310,8 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.TRIGGER_INTEREST_RATE}
         ref={triggerInterestRate}
+        enableDismissOnClose
         handleComponent={() => null}
-        enableDismissOnClose={false}
         onDismiss={() =>
           triggerInterestRate &&
           triggerInterestRate.current &&
