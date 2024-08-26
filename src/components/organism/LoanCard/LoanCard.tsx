@@ -7,6 +7,7 @@ import { TestIDs } from '@/enums/TestIDs';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { ArrowLineIcon, CheckRoundedIcon } from '@/components/atoms/Icons';
+import { isIOS } from '@/helpers/utils';
 
 interface LoanCardProps {
   loan: Loan;
@@ -20,13 +21,19 @@ const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
   return (
     <TouchableOpacity
       testID={TestIDs.LOAN_CARD}
-      style={[layout.fullWidth, { height: cardHeight ?? CARD_HEIGHT }]}
+      style={[
+        layout.fullWidth,
+        isIOS && gutters.marginBottom_80,
+
+        { height: cardHeight ?? CARD_HEIGHT },
+      ]}
       onPress={handleDetails}>
       <View
         style={[
           borders.rounded_24,
           gutters.padding_14,
           backgrounds.primaryLight400,
+
           gutters.rowGap_10,
           { height: Dim.getDimension(200) },
         ]}>
