@@ -11,39 +11,39 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1507B401BEFF4F85AAE77C2F /* IBMPlexSansArabic-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */; };
+		257A81B9995147A686BAE6BE /* IBMPlexSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */; };
+		260A51BA8FC0472D8756FF62 /* IBMPlexSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */; };
+		34B57FFC77D34AA1BCE6FD73 /* IBMPlexSans-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */; };
+		4523DBCB9AA34665AB1D6E76 /* IBMPlexSans-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4C1AED452F8A466189447DF6 /* IBMPlexSans-ThinItalic.ttf */; };
 		4ACC81BEA37D40B036704DE9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 55B15018E8907F5F27CA13BF /* PrivacyInfo.xcprivacy */; };
+		5997407A0AB540DC9275841D /* IBMPlexSans-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E17B3E1B35FE46D3AEAF1F64 /* IBMPlexSans-ExtraLight.ttf */; };
+		5B8F29F37A2B4FB5BDB5ECB6 /* IBMPlexSans-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6B89B8F24C004C02BC24B8D2 /* IBMPlexSans-ExtraLightItalic.ttf */; };
+		5E182227EEFD4AEBAD345F08 /* IBMPlexSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6213A0EA8EC84B55BD01B067 /* IBMPlexSans-Bold.ttf */; };
+		6405BF96B5BF4E759FC05F95 /* IBMPlexSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAB28ED6A7EA4FF79F616179 /* IBMPlexSans-SemiBold.ttf */; };
+		66AFB74B0C5D4337B043EF67 /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3DD0D8CF322437CA45379E2 /* IBMPlexSansArabic-SemiBold.ttf */; };
+		67BA8271638A415286F030B4 /* IBMPlexSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */; };
+		801DC7F32C3346A3A0E6F092 /* IBMPlexSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */; };
 		8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		839F7D002C64D3AA00DC5B1A /* ios-video-splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */; };
 		83CEA1D82C63E24100E2DBC7 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */; };
 		83CEA1DB2C63E37900E2DBC7 /* SplashViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 83CEA1DA2C63E37900E2DBC7 /* SplashViewController.m */; };
 		83E8DB362C4E65DC000A8F41 /* Web.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 83E8DB352C4E65DC000A8F41 /* Web.bundle */; };
+		886792A83A1142A8BF3A9CA4 /* IBMPlexSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA94B9BA78E9416EBD23D238 /* IBMPlexSans-LightItalic.ttf */; };
 		A30C091E3C7DE22D5B1C8185 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C9B1DD5F9B6B3BAD102337 /* ExpoModulesProvider.swift */; };
 		AD6A27061059865969A9E78D /* libPods-FabMisr.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BFF1D89A59275E8D58EB1AE0 /* libPods-FabMisr.a */; };
-		DECB189092E9683FD9D9C706 /* libPods-FabMisr-FabMisrTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0593D618E5065386F580AB38 /* libPods-FabMisr-FabMisrTests.a */; };
-		F0AA1245CB2504811545EFCE /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DC439FFE3E0292350435A7 /* ExpoModulesProvider.swift */; };
-		5E182227EEFD4AEBAD345F08 /* IBMPlexSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6213A0EA8EC84B55BD01B067 /* IBMPlexSans-Bold.ttf */; };
-		260A51BA8FC0472D8756FF62 /* IBMPlexSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */; };
-		5997407A0AB540DC9275841D /* IBMPlexSans-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E17B3E1B35FE46D3AEAF1F64 /* IBMPlexSans-ExtraLight.ttf */; };
-		5B8F29F37A2B4FB5BDB5ECB6 /* IBMPlexSans-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6B89B8F24C004C02BC24B8D2 /* IBMPlexSans-ExtraLightItalic.ttf */; };
-		801DC7F32C3346A3A0E6F092 /* IBMPlexSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */; };
-		B6FFDB62515C4657BC4FA7C3 /* IBMPlexSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */; };
-		886792A83A1142A8BF3A9CA4 /* IBMPlexSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA94B9BA78E9416EBD23D238 /* IBMPlexSans-LightItalic.ttf */; };
-		257A81B9995147A686BAE6BE /* IBMPlexSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */; };
-		D711BBA425A447358711838F /* IBMPlexSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 545699D3666C497B922DE6B7 /* IBMPlexSans-MediumItalic.ttf */; };
-		F4CC5C223B554502A873B637 /* IBMPlexSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */; };
-		6405BF96B5BF4E759FC05F95 /* IBMPlexSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAB28ED6A7EA4FF79F616179 /* IBMPlexSans-SemiBold.ttf */; };
-		67BA8271638A415286F030B4 /* IBMPlexSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */; };
-		34B57FFC77D34AA1BCE6FD73 /* IBMPlexSans-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */; };
-		4523DBCB9AA34665AB1D6E76 /* IBMPlexSans-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4C1AED452F8A466189447DF6 /* IBMPlexSans-ThinItalic.ttf */; };
-		F9C955245F38416B815296FD /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8A67B4144EE4ACCB0C81D47 /* IBMPlexSansArabic-Bold.ttf */; };
-		1507B401BEFF4F85AAE77C2F /* IBMPlexSansArabic-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */; };
-		E9F7FCD274D34F87BEE2B3F7 /* IBMPlexSansArabic-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E8DAD3D24E03AC46DC6A /* IBMPlexSansArabic-Light.ttf */; };
-		D59A1E50985148828217051B /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */; };
-		DF75DDCE0E2D45609B4A618E /* IBMPlexSansArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */; };
-		66AFB74B0C5D4337B043EF67 /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3DD0D8CF322437CA45379E2 /* IBMPlexSansArabic-SemiBold.ttf */; };
-		F2DDC39BDD5649C4A9738733 /* IBMPlexSansArabic-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */; };
 		AF268A038DBB4C749787A463 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 04DA75162F5B433FB7C66789 /* OFL.txt */; };
+		B6FFDB62515C4657BC4FA7C3 /* IBMPlexSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */; };
+		D59A1E50985148828217051B /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */; };
+		D711BBA425A447358711838F /* IBMPlexSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 545699D3666C497B922DE6B7 /* IBMPlexSans-MediumItalic.ttf */; };
+		DECB189092E9683FD9D9C706 /* libPods-FabMisr-FabMisrTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0593D618E5065386F580AB38 /* libPods-FabMisr-FabMisrTests.a */; };
+		DF75DDCE0E2D45609B4A618E /* IBMPlexSansArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */; };
+		E9F7FCD274D34F87BEE2B3F7 /* IBMPlexSansArabic-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E8DAD3D24E03AC46DC6A /* IBMPlexSansArabic-Light.ttf */; };
+		F0AA1245CB2504811545EFCE /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DC439FFE3E0292350435A7 /* ExpoModulesProvider.swift */; };
+		F2DDC39BDD5649C4A9738733 /* IBMPlexSansArabic-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */; };
+		F4CC5C223B554502A873B637 /* IBMPlexSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */; };
+		F9C955245F38416B815296FD /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8A67B4144EE4ACCB0C81D47 /* IBMPlexSansArabic-Bold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,6 +61,7 @@
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* FabMisrTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FabMisrTests.m; sourceTree = "<group>"; };
 		027DFBE1F4A1659A670EB61E /* Pods-FabMisr-FabMisrTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr-FabMisrTests.debug.xcconfig"; path = "Target Support Files/Pods-FabMisr-FabMisrTests/Pods-FabMisr-FabMisrTests.debug.xcconfig"; sourceTree = "<group>"; };
+		04DA75162F5B433FB7C66789 /* OFL.txt */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = OFL.txt; path = ../src/theme/assets/fonts/OFL.txt; sourceTree = "<group>"; };
 		0593D618E5065386F580AB38 /* libPods-FabMisr-FabMisrTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FabMisr-FabMisrTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		08C9B1DD5F9B6B3BAD102337 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-FabMisr-FabMisrTests/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* FabMisr.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FabMisr.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -69,41 +70,40 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = FabMisr/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = FabMisr/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = FabMisr/main.m; sourceTree = "<group>"; };
+		1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
+		199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Medium.ttf"; sourceTree = "<group>"; };
+		1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-SemiBoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; };
+		3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Thin.ttf"; sourceTree = "<group>"; };
+		40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Italic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Italic.ttf"; sourceTree = "<group>"; };
+		43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Light.ttf"; sourceTree = "<group>"; };
+		4C1AED452F8A466189447DF6 /* IBMPlexSans-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-ThinItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ThinItalic.ttf"; sourceTree = "<group>"; };
 		4EEAC041666E6A923D733827 /* Pods-FabMisr.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr.debug.xcconfig"; path = "Target Support Files/Pods-FabMisr/Pods-FabMisr.debug.xcconfig"; sourceTree = "<group>"; };
+		545699D3666C497B922DE6B7 /* IBMPlexSans-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-MediumItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-MediumItalic.ttf"; sourceTree = "<group>"; };
 		55B15018E8907F5F27CA13BF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = FabMisr/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6213A0EA8EC84B55BD01B067 /* IBMPlexSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Bold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Bold.ttf"; sourceTree = "<group>"; };
+		6B89B8F24C004C02BC24B8D2 /* IBMPlexSans-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-ExtraLightItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FabMisr/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ios-video-splash.mp4"; sourceTree = "<group>"; };
 		83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
 		83CEA1D92C63E37900E2DBC7 /* SplashViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SplashViewController.h; sourceTree = "<group>"; };
 		83CEA1DA2C63E37900E2DBC7 /* SplashViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SplashViewController.m; sourceTree = "<group>"; };
 		83E8DB352C4E65DC000A8F41 /* Web.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = Web.bundle; path = ../Web.bundle; sourceTree = "<group>"; };
+		87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Regular.ttf"; sourceTree = "<group>"; };
+		ABC5E8DAD3D24E03AC46DC6A /* IBMPlexSansArabic-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Light.ttf"; sourceTree = "<group>"; };
+		AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-BoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-BoldItalic.ttf"; sourceTree = "<group>"; };
 		AFE5298E78416862EE79868B /* Pods-FabMisr-FabMisrTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr-FabMisrTests.release.xcconfig"; path = "Target Support Files/Pods-FabMisr-FabMisrTests/Pods-FabMisr-FabMisrTests.release.xcconfig"; sourceTree = "<group>"; };
+		B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-ExtraLight.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-ExtraLight.ttf"; sourceTree = "<group>"; };
 		BFF1D89A59275E8D58EB1AE0 /* libPods-FabMisr.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FabMisr.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D8A67B4144EE4ACCB0C81D47 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Bold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
+		D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Thin.ttf"; sourceTree = "<group>"; };
+		DA94B9BA78E9416EBD23D238 /* IBMPlexSans-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-LightItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-LightItalic.ttf"; sourceTree = "<group>"; };
+		E17B3E1B35FE46D3AEAF1F64 /* IBMPlexSans-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-ExtraLight.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ExtraLight.ttf"; sourceTree = "<group>"; };
 		E9DC439FFE3E0292350435A7 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-FabMisr/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		EF37284559DFAF6DBF77EC29 /* Pods-FabMisr.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr.release.xcconfig"; path = "Target Support Files/Pods-FabMisr/Pods-FabMisr.release.xcconfig"; sourceTree = "<group>"; };
-		6213A0EA8EC84B55BD01B067 /* IBMPlexSans-Bold.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Bold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-BoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E17B3E1B35FE46D3AEAF1F64 /* IBMPlexSans-ExtraLight.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-ExtraLight.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		6B89B8F24C004C02BC24B8D2 /* IBMPlexSans-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-ExtraLightItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Italic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		DA94B9BA78E9416EBD23D238 /* IBMPlexSans-LightItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-LightItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		545699D3666C497B922DE6B7 /* IBMPlexSans-MediumItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-MediumItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		FAB28ED6A7EA4FF79F616179 /* IBMPlexSans-SemiBold.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-SemiBold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-SemiBoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4C1AED452F8A466189447DF6 /* IBMPlexSans-ThinItalic.ttf */ = {isa = PBXFileReference; name = "IBMPlexSans-ThinItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D8A67B4144EE4ACCB0C81D47 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-Bold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-ExtraLight.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		ABC5E8DAD3D24E03AC46DC6A /* IBMPlexSansArabic-Light.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F3DD0D8CF322437CA45379E2 /* IBMPlexSansArabic-SemiBold.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-SemiBold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */ = {isa = PBXFileReference; name = "IBMPlexSansArabic-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		04DA75162F5B433FB7C66789 /* OFL.txt */ = {isa = PBXFileReference; name = "OFL.txt"; path = "../src/theme/assets/fonts/OFL.txt"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F3DD0D8CF322437CA45379E2 /* IBMPlexSansArabic-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-SemiBold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-SemiBold.ttf"; sourceTree = "<group>"; };
+		FAB28ED6A7EA4FF79F616179 /* IBMPlexSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-SemiBold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-SemiBold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -243,7 +243,7 @@
 			sourceTree = "<group>";
 		};
 		CE1A21CB03DA4A75B6D6CE37 /* Resources */ = {
-			isa = "PBXGroup";
+			isa = PBXGroup;
 			children = (
 				6213A0EA8EC84B55BD01B067 /* IBMPlexSans-Bold.ttf */,
 				AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */,
@@ -269,8 +269,8 @@
 				04DA75162F5B433FB7C66789 /* OFL.txt */,
 			);
 			name = Resources;
-			sourceTree = "<group>";
 			path = "";
+			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 

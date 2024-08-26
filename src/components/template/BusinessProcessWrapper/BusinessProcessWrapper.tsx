@@ -10,6 +10,7 @@ import Animated, {
   useAnimatedScrollHandler,
   useSharedValue,
 } from 'react-native-reanimated';
+import { isIOS } from '@/helpers/utils';
 
 interface BusinessProcessWrapperProps {
   children: ReactNode;
@@ -19,6 +20,7 @@ interface BusinessProcessWrapperProps {
   showBackButton?: boolean;
   onSearchPress?: () => void;
   onNotificationPress?: () => void;
+  isHomeScreen?: boolean;
 }
 function BusinessProcessWrapper({
   children,
@@ -28,6 +30,7 @@ function BusinessProcessWrapper({
   showBackButton,
   onSearchPress,
   onNotificationPress,
+  isHomeScreen = false,
 }: BusinessProcessWrapperProps) {
   const translationY = useSharedValue(0);
 
@@ -86,7 +89,9 @@ function BusinessProcessWrapper({
           layout.left0,
           gutters.paddingTop_180,
           gutters.paddingBottom_40,
-          gutters.negative_marginTop_20,
+          isHomeScreen && isIOS
+            ? gutters.negative_marginTop_80
+            : gutters.negative_marginTop_20,
         ]}>
         <View>{children}</View>
       </Animated.ScrollView>

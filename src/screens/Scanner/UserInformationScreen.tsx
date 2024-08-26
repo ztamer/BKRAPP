@@ -163,6 +163,7 @@ const UserInformationScreen =
           form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
           form_gender: ocrResponse.gender || '',
           form_age: ocrResponse.age || '',
+          // TODO (MRM) : Remove the random generater in SIT env
           form_national_id: generateRandomString(12) || '',
           form_id_number: generateRandomString(12) || '',
           form_expiration_date:

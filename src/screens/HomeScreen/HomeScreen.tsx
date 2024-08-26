@@ -65,7 +65,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
   return (
     <BusinessProcessWrapper
       onNotificationPress={() => navigation.navigate(Pages.NOTIFICATION_SCREEN)}
-      onSearchPress={() => navigation.navigate(Pages.SEARCH_SCREEN)}>
+      onSearchPress={() => navigation.navigate(Pages.SEARCH_SCREEN)}
+      isHomeScreen>
       <SafeAreaView>
         <View
           style={[
@@ -139,6 +140,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
               />
             </View>
           )}
+
           <BestDealsSection showPagination onPress={() => {}} />
           <FeaturedSection
             onPress={(item: any) => {
