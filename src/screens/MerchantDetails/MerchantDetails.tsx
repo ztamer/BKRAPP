@@ -45,7 +45,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { APIS } from '@/config/endPoints';
-import { isRTL } from '@/helpers/utils';
+import { isIOS, isRTL } from '@/helpers/utils';
 
 function MerchantDetailsScreen({
   navigation,
@@ -223,6 +223,10 @@ function MerchantDetailsScreen({
       description: `EGP ${merchantBranchDetails?.maximumFees ?? '0'}`,
     },
   ];
+
+  const gradientsColor = isIOS
+    ? ['rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.2)']
+    : ['transparent', '#FAFAFA'];
   return (
     <SafeScreen
       title={
@@ -352,7 +356,7 @@ function MerchantDetailsScreen({
                 ))}
                 {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
                   <LinearGradient
-                    colors={['transparent', '#FAFAFA']}
+                    colors={gradientsColor}
                     style={styles.background}
                   />
                 )}
