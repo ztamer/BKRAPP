@@ -87,7 +87,7 @@ const BestDealsSection = ({
               style={{
                 objectFit: 'contain',
                 position: 'absolute',
-                right: -20,
+                right: -moderateScale(80),
                 bottom: 0,
                 height: CARD_HEIGHT,
                 width: CARD_WIDTH,
@@ -140,7 +140,7 @@ const BestDealsSection = ({
           }}
         />
       </View>
-      <Spacer height={moderateScale(20)} />
+      <Spacer height={moderateScale(0)} />
       {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center, { gap: 10 }]}>
           <Pagination progressIndex={progressIndex} />
