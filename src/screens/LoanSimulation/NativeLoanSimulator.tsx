@@ -19,14 +19,14 @@ import {
   CombinedHeaderLayout,
   SafeScreen,
 } from '@/components/template';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Parser } from 'expr-eval';
 import { FactorType } from '@/store/localStore/loanStore/types';
-import { Spacer } from '@/components/molecules';
 import { ScrollView } from 'react-native-gesture-handler';
+import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -210,45 +210,6 @@ const NativeLoanSimulator = ({
       console.log('🚀 ~ getSimulatorResult ~ e', e);
     }
   };
-
-  const factorMapper = calculatorConfig?.factors?.reduce?.(
-    (map: any, factor) => {
-      if (factor.type === FactorType.UniqueValueFactor) {
-        return {
-          ...map,
-          [factor.name]: factor?.value,
-        };
-      }
-      return map;
-    },
-    {},
-  );
-
-  const data = [
-    {
-      label: 'Interest rate',
-      value: factorMapper?.Ir ?? '',
-      subtext:
-        'Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.',
-    },
-    {
-      label: 'Admin fee',
-      value: `${(factorMapper?.FEES_PERCENTAGE ?? 0) * 100}% of loan amount`,
-    },
-    {
-      label: 'Late payment fee',
-      value: `EGP ${factorMapper?.LPF ?? '0'} / late installment`,
-    },
-    {
-      label: 'Early settlement fee',
-      value: factorMapper?.ESF
-        ? // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          `${parseInt(factorMapper?.ESF, 10)}% of outstanding principal `
-        : 0,
-    },
-    { label: 'Clearance letter', value: `EGP ${factorMapper?.CL ?? 0}` },
-    { label: 'Liability letter', value: `EGP  ${factorMapper?.LL ?? 0}` },
-  ];
 
   useEffect(() => {
     if (!Number.isNaN(minVal)) {
@@ -719,81 +680,9 @@ const NativeLoanSimulator = ({
         handleComponent={() => <View />}
         enableDismissOnClose
         snapPoints={['80%']}>
-        <BottomSheetView
-          style={[
-            layout.crop,
-            layout.flex_1,
-            {
-              borderTopLeftRadius: 40,
-              borderTopRightRadius: 40,
-            },
-          ]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              TotalAmountModalRef.current?.close();
-            }}
-            actionText={'Fees, interest & charges'}>
-            <ScrollView
-              style={[
-                layout.fullWidth,
-                layout.fullHeight,
-                gutters.paddingHorizontal_15,
-              ]}>
-              <View
-                style={[
-                  layout.col,
-                  layout.fullWidth,
-                  layout.fullHeight,
-                  gutters.marginTop_20,
-                ]}>
-                {data.map((item, index) => (
-                  <View
-                    key={index}
-                    style={[layout.flex_1, gutters.paddingHorizontal_5]}>
-                    <View style={[layout.row]}>
-                      <Text
-                        style={[
-                          fonts.base,
-                          fonts.bold,
-                          fonts.size_16,
-                          { color: '#2C2C2C', width: '40%' },
-                        ]}>
-                        {item.label}
-                      </Text>
-                      <Spacer width={'10%'} />
-                      <Text
-                        style={[
-                          fonts.bold,
-                          fonts.size_16,
-                          {
-                            textAlign: 'left',
-                            color: '#2C2C2C',
-                            width: '50%',
-                          },
-                        ]}>
-                        {item.value}
-                      </Text>
-                    </View>
-                    {item.subtext && (
-                      <Text style={[fonts.size_14, gutters.marginTop_5]}>
-                        {item.subtext}
-                      </Text>
-                    )}
-                    <Spacer
-                      height={1}
-                      style={{
-                        borderWidth: moderateScale(1),
-                        borderColor: '#DEEBED',
-                        marginVertical: 20,
-                      }}
-                    />
-                  </View>
-                ))}
-              </View>
-            </ScrollView>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
+        <IntrestRateContent
+          handleClose={() => TotalAmountModalRef?.current?.close()}
+        />
       </BottomSheetContainer>
     </SafeScreen>
   );

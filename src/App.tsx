@@ -10,7 +10,6 @@ import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
 import React, { useEffect } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
-import { StyleSheet } from 'react-native';
 import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
@@ -42,7 +41,7 @@ function App() {
   return (
     <BiometricProvider>
       <SafeAreaProvider>
-        <GestureHandlerRootView style={styles.flex1}>
+        <GestureHandlerRootView style={[{ flex: 1 }]}>
           <ThemeProvider storage={storage}>
             <BottomSheetModalProvider>
               <Provider store={store}>
@@ -59,11 +58,5 @@ function App() {
     </BiometricProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  flex1: {
-    flex: 1,
-  },
-});
 
 export default App;

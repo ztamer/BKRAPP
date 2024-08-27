@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { BackHandler, Platform } from 'react-native';
+import { BackHandler, Linking, Platform } from 'react-native';
 import { LoaderModule } from '@/store/localStore';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import { useNavigation } from '@react-navigation/native';
+import { isIOS } from '@/helpers/utils';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
@@ -78,6 +79,9 @@ export function useLoginScreenLogic() {
           WebBrowser.WebBrowserResultType.DISMISS
         ) {
           dispatch(AuthModule.actions.clearKeycloakLogin());
+        }
+        if (isIOS && result) {
+          return await Linking.openURL(result?.url as string);
         }
         return result;
 

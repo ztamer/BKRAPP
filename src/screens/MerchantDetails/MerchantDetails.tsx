@@ -12,7 +12,10 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { MerchantModule } from '@/store/localStore';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
-import { getMerchantBranchDetailsSelector } from '@/store/localStore/merchantStore/selectors';
+import {
+  getMerchantBranchDetailsSelector,
+  getMerchantLoaderSelector,
+} from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
@@ -32,6 +35,7 @@ import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   Image,
+  Linking,
   ListRenderItem,
   ScrollView,
   StyleProp,
@@ -45,7 +49,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { APIS } from '@/config/endPoints';
-import { isRTL } from '@/helpers/utils';
+import { isIOS, isRTL } from '@/helpers/utils';
 
 function MerchantDetailsScreen({
   navigation,
@@ -71,6 +75,9 @@ function MerchantDetailsScreen({
   const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
     getMerchantBranchDetailsSelector,
   );
+
+  // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
+  const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
   const curriculums = merchantBranchDetails?.curriculumConfig?.map?.(
@@ -202,6 +209,17 @@ function MerchantDetailsScreen({
     <ImageDisplay fileName={item} />
   );
 
+  const handleOpenMethods = async (url: string) => {
+    try {
+      const canOpen = await Linking.canOpenURL(url);
+      if (canOpen) {
+        Linking.openURL(url);
+      }
+    } catch (e) {
+      console.error('Error opening methods:', e);
+    }
+  };
+
   // const aboutMerchantImages: string[] = [
   //   require('@/theme/assets/images/illustration/board_1.png'),
   //   require('@/theme/assets/images/illustration/board_1.png'),
@@ -213,7 +231,7 @@ function MerchantDetailsScreen({
       label: 'Curriculum',
       description: merchantBranchDetails?.curriculums?.join(', '),
     },
-    { label: 'Grades', description: merchantBranchDetails?.grades?.join(', ') },
+    { label: 'Grades', description: merchantBranchDetails?.strGrades },
     {
       label: 'Number of students',
       description: merchantBranchDetails?.studentNumber,
@@ -223,13 +241,18 @@ function MerchantDetailsScreen({
       description: `EGP ${merchantBranchDetails?.maximumFees ?? '0'}`,
     },
   ];
+
+  const gradientsColor = isIOS
+    ? ['rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.2)']
+    : ['transparent', '#FAFAFA'];
   return (
     <SafeScreen
       title={
         i18next.language === Languages.AR
-          ? orgDetails.merchant?.nameAr
-          : orgDetails.merchant?.nameEn
+          ? merchantBranchDetails?.displayNameAr
+          : merchantBranchDetails?.displayNameEn
       }
+      loading={merchantDetailsLoading}
       displayBackIcon>
       <ScrollView>
         <View>
@@ -239,14 +262,25 @@ function MerchantDetailsScreen({
               layout.center,
               gutters.marginBottom_40,
             ]}>
-            <FlatList
-              data={merchantBranchDetails?.images ?? []}
-              renderItem={renderMerchantImage}
-              horizontal
-              keyExtractor={(item, index) => `img-${item}-${index}`}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-            />
+            {merchantDetailsLoading ? (
+              <SkeltonCard
+                width={moderateScale(266)}
+                height={moderateScale(200)}
+                style={{
+                  borderRadius: 20,
+                  marginHorizontal: moderateScale(10),
+                }}
+              />
+            ) : (
+              <FlatList
+                data={merchantBranchDetails?.images ?? []}
+                renderItem={renderMerchantImage}
+                horizontal
+                keyExtractor={(item, index) => `img-${item}-${index}`}
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+              />
+            )}
             <View
               style={[
                 layout.rowHCenter,
@@ -257,7 +291,9 @@ function MerchantDetailsScreen({
               ]}>
               <View style={[layout.width80]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                  {orgDetails.merchant?.nameEn}
+                  {isRTL
+                    ? merchantBranchDetails?.nameAr
+                    : merchantBranchDetails?.nameEn}
                 </BaseText>
               </View>
               <View
@@ -276,24 +312,35 @@ function MerchantDetailsScreen({
               ]}>
               <BaseButton
                 type={'primary'}
-                label={'Call'}
-                onPress={() => console.info('clicked')}
+                label={t('Buttons.Call')}
+                onPress={() => {
+                  if (merchantBranchDetails)
+                    handleOpenMethods(
+                      `tel:${merchantBranchDetails?.phoneNumber}`,
+                    );
+                }}
                 leftIcon={<PhoneStyledIcon size={moderateScale(20)} />}
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
                 type={'primary'}
-                label={'Mail'}
-                onPress={() => console.info('clicked')}
+                label={t('Buttons.Mail')}
+                onPress={() => {
+                  if (merchantBranchDetails)
+                    handleOpenMethods(`mailto:${merchantBranchDetails?.email}`);
+                }}
                 leftIcon={<MailStyledIcon size={20} />}
                 style={[common.borderNone]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
                 type={'primary'}
-                label={'Web'}
-                onPress={handleLoanSimulatorRequest}
+                label={t('Buttons.Web')}
+                onPress={() => {
+                  if (merchantBranchDetails)
+                    handleOpenMethods(merchantBranchDetails?.website);
+                }}
                 leftIcon={
                   <NetworkIcon
                     width={moderateScale(18)}
@@ -312,85 +359,129 @@ function MerchantDetailsScreen({
                 gutters.paddingTop_15,
                 common.dividerLarge,
               ]}>
-              <View style={styles.container}>
-                <BaseText variant={TextVariant.M}>
-                  {isRTL
-                    ? merchantBranchDetails?.descriptionAr?.substring?.(0, 200)
-                    : merchantBranchDetails?.descriptionEn?.substring?.(0, 200)}
-                  {/* Show first 200 characters */}
-                  {isExpanded &&
-                    (isRTL
+              {merchantDetailsLoading ? (
+                <>
+                  <SkeltonCard
+                    height={moderateScale(15)}
+                    style={{
+                      borderRadius: 20,
+                      marginHorizontal: moderateScale(10),
+                    }}
+                  />
+                  <SkeltonCard
+                    height={moderateScale(10)}
+                    style={{
+                      borderRadius: 20,
+                      marginHorizontal: moderateScale(10),
+                    }}
+                  />
+                  <SkeltonCard
+                    height={moderateScale(10)}
+                    style={{
+                      borderRadius: 20,
+                      marginHorizontal: moderateScale(10),
+                    }}
+                  />
+                  <SkeltonCard
+                    height={moderateScale(10)}
+                    style={{
+                      borderRadius: 20,
+                      marginHorizontal: moderateScale(10),
+                    }}
+                  />
+                </>
+              ) : (
+                <View style={styles.container}>
+                  <BaseText variant={TextVariant.M}>
+                    {isRTL
                       ? merchantBranchDetails?.descriptionAr?.substring?.(
                           0,
                           200,
                         )
-                      : merchantBranchDetails?.descriptionEn?.substring(200))}
-                  {/* Show the rest if expanded */}
-                </BaseText>
-                {merchantDetailsTab.map((tab, index) => (
-                  <View
-                    key={index}
-                    style={[
-                      gutters.marginTop_14,
-                      {
-                        display: isExpanded ? 'flex' : 'none',
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
-                      },
-                    ]}>
-                    <View>
-                      <BaseText variant={TextVariant.M}>{tab.label}</BaseText>
+                      : merchantBranchDetails?.descriptionEn?.substring?.(
+                          0,
+                          200,
+                        )}
+                    {/* Show first 200 characters */}
+                    {isExpanded &&
+                      (isRTL
+                        ? merchantBranchDetails?.descriptionAr?.substring?.(
+                            0,
+                            200,
+                          )
+                        : merchantBranchDetails?.descriptionEn?.substring(200))}
+                    {/* Show the rest if expanded */}
+                  </BaseText>
+                  {merchantDetailsTab.map((tab, index) => (
+                    <View
+                      key={index}
+                      style={[
+                        gutters.marginTop_14,
+                        {
+                          display: isExpanded ? 'flex' : 'none',
+                          flexDirection: 'row',
+                          justifyContent: 'space-between',
+                        },
+                      ]}>
+                      <View>
+                        <BaseText variant={TextVariant.M}>{tab.label}</BaseText>
+                      </View>
+                      <View>
+                        <BaseText
+                          variant={TextVariant.M}
+                          weight={TextWeight.Bold}>
+                          {tab.description}
+                        </BaseText>
+                      </View>
                     </View>
-                    <View>
-                      <BaseText
-                        variant={TextVariant.M}
-                        weight={TextWeight.Bold}>
-                        {tab.description}
-                      </BaseText>
-                    </View>
-                  </View>
-                ))}
-                {!isExpanded && orgDetails.descriptionEn?.length > 200 && (
-                  <LinearGradient
-                    colors={['transparent', '#FAFAFA']}
-                    style={styles.background}
-                  />
-                )}
-                {orgDetails.descriptionEn?.length > 200 && (
-                  <TouchableOpacity
-                    onPress={handleToggle}
-                    style={[
-                      layout.row,
-                      layout.justifyBetween,
-                      layout.itemsCenter,
-                      gutters.paddingTop_16,
-                      common.borderSecondaryReset,
-                      {
-                        width: Dim.getHorizontalDimension(90),
-                      },
-                    ]}>
-                    <BaseText
-                      variant={TextVariant.M}
-                      weight={TextWeight.Bold}
-                      color={'primary'}>
-                      {isExpanded ? 'View Less' : 'View More'}
-                    </BaseText>
-                    <View>
-                      <BackIcon
-                        style={[
-                          isExpanded
-                            ? (layout.rotate90 as StyleProp<ViewStyle>)
-                            : (layout.rotate90Inverse as StyleProp<ViewStyle>),
-                          gutters.padding_5,
-                        ]}
-                        fill={backgrounds.primary.backgroundColor}
-                        width={moderateScale(16)}
-                        height={moderateScale(13)}
+                  ))}
+                  {!isExpanded &&
+                    merchantBranchDetails &&
+                    merchantBranchDetails.descriptionEn &&
+                    merchantBranchDetails?.descriptionEn?.length > 200 && (
+                      <LinearGradient
+                        colors={gradientsColor}
+                        style={styles.background}
                       />
-                    </View>
-                  </TouchableOpacity>
-                )}
-              </View>
+                    )}
+                  {merchantBranchDetails &&
+                    merchantBranchDetails.descriptionEn &&
+                    merchantBranchDetails?.descriptionEn?.length > 200 && (
+                      <TouchableOpacity
+                        onPress={handleToggle}
+                        style={[
+                          layout.row,
+                          layout.justifyBetween,
+                          layout.itemsCenter,
+                          gutters.paddingTop_16,
+                          common.borderSecondaryReset,
+                          {
+                            width: Dim.getHorizontalDimension(90),
+                          },
+                        ]}>
+                        <BaseText
+                          variant={TextVariant.M}
+                          weight={TextWeight.Bold}
+                          color={'primary'}>
+                          {isExpanded ? 'View Less' : 'View More'}
+                        </BaseText>
+                        <View>
+                          <BackIcon
+                            style={[
+                              isExpanded
+                                ? (layout.rotate90 as StyleProp<ViewStyle>)
+                                : (layout.rotate90Inverse as StyleProp<ViewStyle>),
+                              gutters.padding_5,
+                            ]}
+                            fill={backgrounds.primary.backgroundColor}
+                            width={moderateScale(16)}
+                            height={moderateScale(13)}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    )}
+                </View>
+              )}
             </View>
             <View
               style={[
@@ -459,75 +550,67 @@ function MerchantDetailsScreen({
               </View>
             </View>
           </View>
-          <View style={[layout.row, layout.flex_1]}>
-            <LinearGradient
-              colors={[
-                'rgba(0, 106, 115, 0.04)',
-                'rgba(0, 106, 115, 0.2)',
-                'rgba(0, 106, 115, 0.03)',
-              ]}
-              style={[
-                layout.flex_1,
-                gutters.paddingBottom_20,
-                {
-                  opacity: 0.19,
-                },
-              ]}
-              start={{ x: 0.6, y: 1.8 }}
-              end={{ x: 1, y: 0 }}>
-              <Spacer height={Dim.getDimension(250)} />
-            </LinearGradient>
-            <View
-              style={[
-                gutters.padding_16,
-                layout.center,
-                layout.fullWidth,
-                borders.rounded_20,
-                layout.absolute,
-                { top: 0 },
-              ]}>
-              {selectedAcademicLevel && (
-                <>
-                  <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
-                  <BaseText
-                    weight={TextWeight.SemiBold}
-                    style={[gutters.marginVertical_16]}>
-                    <BaseText weight={TextWeight.Bold}>
-                      {selectedAcademicLevel.minTuition || 0} EGP
-                    </BaseText>
-                    ~
-                    <BaseText weight={TextWeight.Bold}>
-                      {selectedAcademicLevel.maxTuition || 0} EGP
-                    </BaseText>
-                  </BaseText>
-                </>
-              )}
-              {!currentLoanRequest || !isUserAuthenticated ? (
-                <BaseButton
-                  label={t('Apply_btn')}
-                  disabled={!selectedAcademicYear}
-                  onPress={handleLoanSimulatorRequest}
+        </View>
+        <View key={'tuition-fees'} style={[layout.row, layout.flex_1]}>
+          <View
+            style={[
+              gutters.padding_16,
+              layout.center,
+              layout.fullWidth,
+              borders.rounded_20,
+            ]}>
+            {selectedAcademicLevel && (
+              <>
+                <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+                <View
                   style={[
-                    gutters.marginBottom_80,
-                    layout.center,
-                    backgrounds.primary,
-                  ]}
-                  labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
-                  width={Dim.getFullWidth() * 0.8}
-                  height={moderateScale(56)}
-                  withShadow
-                />
-              ) : (
-                <BaseText
-                  textAlign={'center'}
-                  color={'gray200'}
-                  variant={TextVariant.M}>
-                  You have a lone request Under process! you are not allowed to
-                  proceed for another
-                </BaseText>
-              )}
-            </View>
+                    layout.row,
+                    gutters.marginBottom_16,
+                    gutters.marginTop_12,
+                  ]}>
+                  <BaseText weight={TextWeight.Bold}>
+                    {selectedAcademicLevel.minTuition || 0} EGP
+                  </BaseText>
+                  <BaseText> ~ </BaseText>
+                  <BaseText weight={TextWeight.Bold}>
+                    {selectedAcademicLevel.maxTuition || 0} EGP
+                  </BaseText>
+                </View>
+              </>
+            )}
           </View>
+        </View>
+        <View
+          key={'apply-btn'}
+          style={{
+            flex: 1,
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+          }}>
+          {!currentLoanRequest || !isUserAuthenticated ? (
+            <BaseButton
+              label={t('Apply_btn')}
+              disabled={!selectedAcademicYear}
+              onPress={handleLoanSimulatorRequest}
+              style={[
+                gutters.marginBottom_80,
+                layout.center,
+                backgrounds.primary,
+              ]}
+              labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
+              width={Dim.getFullWidth() * 0.8}
+              height={moderateScale(56)}
+              withShadow
+            />
+          ) : (
+            <BaseText
+              textAlign={'center'}
+              color={'gray200'}
+              variant={TextVariant.M}>
+              You have a lone request Under process! you are not allowed to
+              proceed for another
+            </BaseText>
+          )}
         </View>
       </ScrollView>
     </SafeScreen>

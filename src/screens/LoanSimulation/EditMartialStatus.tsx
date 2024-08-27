@@ -51,6 +51,7 @@ const EditMartialStatus: FC<IEditMartialStatusProps> = ({
           onPress={() => {
             onChange(maritalStatus);
           }}
+          withShadow
         />
       </View>
     </View>

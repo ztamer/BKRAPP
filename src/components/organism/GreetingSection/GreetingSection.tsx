@@ -8,15 +8,12 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { moderateScale } from '@/helpers/dim';
-import { Pages } from '@/enums/Pages';
-import { useNavigation } from '@react-navigation/native';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
 }
 const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
-  const { fonts, layout, images, gutters } = useTheme();
+  const { fonts, layout, images } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -25,10 +22,6 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const navigation = useNavigation();
-  const routeName =
-    navigation?.getState?.()?.routes?.[navigation?.getState?.()?.index ?? 0]
-      ?.name ?? '';
   if (!isUserAuthenticated) {
     return (
       <View
@@ -36,78 +29,54 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
         ]}>
-        <View style={[layout.justifyBetween]}>
-          {routeName === Pages.PROFILE_SCREEN ? (
-            <View style={[layout.width70]}>
-              <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
-                {t('MY_Profile')}
-              </Text>
-              <Text style={[fonts.textDark]}>{t('Profile_Description')}</Text>
-            </View>
-          ) : (
-            <View style={[layout.width70]}>
-              <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
-                {t('Greeting')}
-              </Text>
-              <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
-            </View>
-          )}
-
-          <View>
-            {isHomeScreen && (
-              <ImageVariant
-                source={images.welcome.headerBg}
-                style={styles.img}
-              />
-            )}
-          </View>
+        <View style={[layout.width70]}>
+          <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+            {t('Greeting')}
+          </Text>
+          <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
         </View>
+        {isHomeScreen && (
+          <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+        )}
       </View>
     );
   }
   return (
-    <View
-      style={[
-        styles.header,
-        { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
-      ]}>
-      <View style={[layout.justifyBetween, gutters.paddingTop_14]}>
-        <View>
-          <Text>
-            {currentUser &&
-              currentUser.userApp &&
-              currentUser.userApp.user &&
-              currentUser.userApp.user.firstNameAr && (
-                <BaseText weight={TextWeight.Bold}>
-                  Hello, {currentUser.userApp.user.firstNameAr}
-                </BaseText>
-              )}
-          </Text>
-          <Text style={[fonts.textDark]}>{t('HomeDescrip')}</Text>
-        </View>
-        <View>
-          {isHomeScreen && (
-            <ImageVariant source={images.welcome.headerBg} style={styles.img} />
-          )}
-        </View>
+    <View style={styles.header}>
+      <View>
+        <Text>
+          {currentUser &&
+            currentUser.userApp &&
+            currentUser.userApp.user &&
+            currentUser.userApp.user.firstNameAr && (
+              <BaseText weight={TextWeight.Bold}>
+                Hello, {currentUser.userApp.user.firstNameAr}
+              </BaseText>
+            )}
+        </Text>
+        <Text style={[fonts.textDark, fonts.size_16]}>{t('HomeDescrip')}</Text>
       </View>
+      {isHomeScreen && (
+        <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+      )}
     </View>
   );
 };
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
+    paddingRight: 14,
     paddingLeft: 14,
-    paddingBottom: 80,
-    paddingTop: 70,
+    paddingBottom: 60,
+    paddingTop: 60,
   },
   img: {
-    width: 90,
-    height: 100,
+    width: 86,
+    height: 80,
     objectFit: 'contain',
     position: 'absolute',
     right: 0,
-    bottom: moderateScale(-25),
+    bottom: '50%',
   },
 });
 
