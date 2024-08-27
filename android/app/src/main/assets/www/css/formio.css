@@ -25,6 +25,11 @@ body {
 }
 .details-section .form-group .form-control {
     height: auto;
+    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif !important;
+    color: black !important;
+    font-size: 16px !important;
+    padding-top: 0px !important;
+
 }
 .input-group .input-group-append {
     position: absolute;
@@ -84,14 +89,26 @@ body {
     font-weight: 700;
     text-align: end;
 }
+.simulator-school-name .form-control {
+    text-overflow: ellipsis;
+    width: 180px;
+}
 .borderless-input .field-label {
     font-size: 16px;
     color: #565656 !important;
+    flex: none !important;
+}
+.simulator-school-name .field-content {
+    flex: none !important;
 }
 .borderless-input .field-content {
-    flex: 14 !important;
+    flex: 14px !important;
 }
 
+.simulator-school-name .field-content > div:first-child {
+    display: flex;
+    justify-content: end;
+}
 
 /* Setting the formio background to transparent  */
 .formio div:not(.formio-component-fabMobileSlider div){
@@ -116,9 +133,10 @@ body {
     margin-bottom: 30px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
-    background-size: 40% !important;
+    background-size: 35% !important;
     background-repeat: no-repeat !important;
     align-items: baseline;
+    margin-top: -11px !important
 }
 .total-section p.field-label{
     margin-bottom: 0 !important;
@@ -172,7 +190,7 @@ body {
     top: calc(50% - 8px);
     width: 16px;
     height: 16px;
-    border: 1px solid #BEBEBE;
+    border: 1px solid transparent;
     border-radius: 50%;
     background-color: transparent;
 }
@@ -288,8 +306,11 @@ body {
     justify-content: space-between;
 }
 .input-tooltip .col-xs-12 > div:first-child {
-    width: 90%;
+    width: 100%;
 }
+/*.formio-component-form_interest_rate{
+    width: 20%;
+}*/
 button.recalculate-button {
     border: none;
     width: 75%;
@@ -382,4 +403,10 @@ button.recalculate-button {
     border-bottom: 3px solid #DEEBED;
     margin-bottom: 25px;
     padding-bottom: 17px;
+}
+.borderless-input .field-wrapper label.col-form-label{
+ padding: 0;   
+}
+.formio-component-REGISTRATION_FORM .col-form-label{
+    color: #565656 !important;
 }
