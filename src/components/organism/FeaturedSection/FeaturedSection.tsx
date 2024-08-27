@@ -1,24 +1,29 @@
 import React, { useEffect } from 'react';
-import { ListRenderItem, FlatList, View } from 'react-native';
-import { Languages } from '@/enums/Languages';
+import { ListRenderItem, FlatList, View, StyleSheet } from 'react-native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { DescribedIllustration } from '@/components/molecules';
 import { useTranslation } from 'react-i18next';
-import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
 import { useDispatch, useSelector } from 'react-redux';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
-import { getFeaturedSelector } from '@/store/localStore/merchantStore/selectors';
+import {
+  getFeaturedSelector,
+  getMerchantLoaderSelector,
+} from '@/store/localStore/merchantStore/selectors';
+import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
+import { moderateScale } from '@/helpers/dim';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
 };
 const FeaturedSection = ({ onPress }: FeaturedProps) => {
   const { t } = useTranslation('common');
-  const { gutters } = useTheme();
   const dispatch = useDispatch();
   const features: any = useSelector(getFeaturedSelector);
+
+  const featuresLoading = useSelector(getMerchantLoaderSelector);
+  const { gutters } = useTheme();
 
   useEffect(() => {
     dispatch(getFeaturedAction({ pageable: false }));
@@ -34,11 +39,6 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
       navigateToDetails={() => {
         onPress(item);
       }}
-      descriptiveText={
-        i18next.language === Languages.AR
-          ? item.branchNameAr
-          : item.branchNameEn
-      }
     />
   );
 
@@ -54,14 +54,48 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
         data={features?.content ?? []}
         renderItem={renderFeaturedItem}
         horizontal
+        style={{ paddingVertical: moderateScale(10) }}
         // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         keyExtractor={(item: any) => `featured-${item.id}`}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         onEndReached={handleEndReached}
+        ListEmptyComponent={() => {
+          if (featuresLoading) {
+            return (
+              <>
+                <SkeltonCard
+                  width={moderateScale(200)}
+                  height={moderateScale(50)}
+                  style={styles.skeleton}
+                />
+                <SkeltonCard
+                  width={moderateScale(200)}
+                  height={moderateScale(50)}
+                  style={styles.skeleton}
+                />
+                <SkeltonCard
+                  width={moderateScale(200)}
+                  height={moderateScale(50)}
+                  style={styles.skeleton}
+                />
+              </>
+            );
+          }
+          return null;
+        }}
       />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  skeleton: {
+    marginHorizontal: 5,
+    padding: 5,
+    borderRadius: 16,
+    margin: 10,
+  },
+});
 
 export default FeaturedSection;

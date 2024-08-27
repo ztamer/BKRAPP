@@ -78,8 +78,8 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             {
               height:
                 Dim.getFullHeight() < 700
-                  ? Dim.getDimension(1200)
-                  : Dim.getDimension(1000),
+                  ? Dim.getDimension(1300)
+                  : Dim.getDimension(1100),
             },
           ]}>
           {!isUserAuthenticated && (
