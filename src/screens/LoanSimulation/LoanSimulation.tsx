@@ -15,7 +15,11 @@ import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/sel
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
-import { AlertModule, LookupModule } from '@/store/localStore';
+import {
+  AlertModule,
+  LookupModule,
+  UserIdentityModule,
+} from '@/store/localStore';
 import { CommonActions } from '@react-navigation/native';
 import {
   Dimensions,
@@ -38,6 +42,8 @@ import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { FactorType } from '@/store/localStore/loanStore/types';
+import TermsAndConditions from './TermsAndConditions';
+import { useTranslation } from 'react-i18next';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -46,12 +52,17 @@ const LoanSimulationScreen = ({
   const { dismissAll } = useBottomSheetModal();
   const dispatch = useDispatch();
   const { backgrounds, colors } = useTheme();
-
+  const { t } = useTranslation();
+  const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
+  );
+
+  const termsAndConditions = useSelector(
+    UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -214,6 +225,14 @@ const LoanSimulationScreen = ({
     }
   }, [maritalStatus]);
 
+  useEffect(() => {
+    dispatch(
+      UserIdentityModule.actions.getTermsConditionsByNameAction({
+        name: 'ACCOUNT REGISTRATION AND USE',
+      }),
+    );
+  }, []);
+
   const children = task ? (
     <View
       style={
@@ -271,6 +290,30 @@ const LoanSimulationScreen = ({
                 editMartialStatusRef.current?.close();
               }}
             />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.TERMS_AND_CONDITIONS}
+        ref={termsAndConditionsRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          termsAndConditionsRef &&
+          termsAndConditionsRef.current &&
+          termsAndConditionsRef.current.close()
+        }
+        snapPoints={['100%', '100%']}>
+        <BottomSheetView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              termsAndConditionsRef.current?.close();
+            }}
+            actionText={t('Terms & conditions')}>
+            <TermsAndConditions termsAndConditions={termsAndConditions} />
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>

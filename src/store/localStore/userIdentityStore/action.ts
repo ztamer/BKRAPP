@@ -13,6 +13,9 @@ import {
   GET_SAVED_CARDS_ERROR,
   GET_SAVED_CARDS_SUCCESS,
   GET_TERMS_CONDITIONS,
+  GET_TERMS_CONDITIONS_BY_NAME,
+  GET_TERMS_CONDITIONS_BY_NAME_ERROR,
+  GET_TERMS_CONDITIONS_BY_NAME_SUCCESS,
   GET_TERMS_CONDITIONS_ERROR,
   GET_TERMS_CONDITIONS_SUCCESS,
   GET_TOKEN,
@@ -36,6 +39,21 @@ import {
   UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
 import { ValifyConfigResponse } from './types';
+
+export const getTermsConditionsByNameAction = (payload: { name: string }) => ({
+  type: GET_TERMS_CONDITIONS_BY_NAME,
+  payload,
+});
+
+export const getTermsConditionsByNameErrorAction = (error: any) => ({
+  type: GET_TERMS_CONDITIONS_BY_NAME_ERROR,
+  payload: error,
+});
+
+export const getTermsConditionsByNameSuccessAction = (response: any) => ({
+  type: GET_TERMS_CONDITIONS_BY_NAME_SUCCESS,
+  payload: response,
+});
 
 export const updateOnboardingProcessStepAction = (step: string) => ({
   type: PROCESS_STEP,

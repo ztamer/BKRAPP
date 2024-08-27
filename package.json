@@ -30,7 +30,8 @@
     "ios:dev": "yarn env:dev && yarn ios",
     "ios:staging": "yarn env:staging && yarn ios",
     "ios:prod": "yarn env:prod && yarn ios",
-    "ios:qa": "yarn env:qa && yarn ios"
+    "ios:qa": "yarn env:qa && yarn ios",
+    "open:apk:debug": " cd ./android/app/build/outputs/apk/debug && explorer ."
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^4",
@@ -76,6 +77,7 @@
     "react-native-permissions": "^4.1.5",
     "react-native-reanimated": "3.6.0",
     "react-native-reanimated-carousel": "^3.5.1",
+    "react-native-render-html": "^6.3.4",
     "react-native-restart": "^0.0.27",
     "react-native-safe-area-context": "^4.7.4",
     "react-native-screens": "^3.27.0",

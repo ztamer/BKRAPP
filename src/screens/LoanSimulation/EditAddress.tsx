@@ -70,7 +70,7 @@ const EditAddress = ({
   };
   return (
     <View style={[{ width: '100%', padding: 15 }]}>
-      <View style={[layout.col, gutters.rowGap_5]}>
+      <View style={[layout.col, gutters.rowGap_5, gutters.paddingBottom_20]}>
         <BaseText variant={TextVariant.M}>Governorate</BaseText>
         <DropDownSelectBox
           boxStyles={{
@@ -108,11 +108,13 @@ const EditAddress = ({
           maxWidth={moderateScale(168)}
           dropdownSelectedItemStyles={[
             backgrounds.primary,
-            { color: colors.gray800 },
+            { color: 'colors.gray800' },
           ]}
           dropdownTextStyles={{ color: colors.gray800 }}
         />
-        <BaseText variant={TextVariant.M}>Full address</BaseText>
+        <BaseText style={[gutters.paddingTop_20]} variant={TextVariant.M}>
+          Full address
+        </BaseText>
 
         <TextInput
           value={fullAddress}
@@ -126,6 +128,8 @@ const EditAddress = ({
             setFullAddress(text);
           }}
         />
+      </View>
+      <View style={[gutters.paddingTop_20]}>
         <BaseButton
           label={'Update'}
           type={'darkPrimary'}
@@ -133,6 +137,7 @@ const EditAddress = ({
           labelStyle={{
             color: colors.primaryLime,
           }}
+          withShadow
           onPress={handleSelectLevel}
         />
       </View>

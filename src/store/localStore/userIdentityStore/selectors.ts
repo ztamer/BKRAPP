@@ -1,5 +1,6 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import { VALIFY_KEY_IN_STORE } from './constant';
+import { Term } from './types';
 
 export const getCurrentStepSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.currentStep;
@@ -31,4 +32,8 @@ export const getErrorSelector = (state: any) => {
 
 export const getValifyConfigSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.valifyConfig;
+};
+
+export const getTermsConditionByNameSelector = (state: any): Term => {
+  return state[VALIFY_KEY_IN_STORE]?.termsAndConditionsByName;
 };

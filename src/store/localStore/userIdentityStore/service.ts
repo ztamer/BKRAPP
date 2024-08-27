@@ -108,6 +108,29 @@ export class UserIdentityServices {
         });
     });
   }
+
+  fetchTermsAndConditionsByName(value: { [key: string]: string }) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.LEGAL_NOTICE
+            .TERMS_CONDITIONS_BY_NAME,
+          {},
+          {
+            queryParams: {
+              ...value,
+            },
+          },
+        )
+        .then((data: any) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+
   /**
    * POST upload documents
    * @returns {Promise}
