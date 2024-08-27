@@ -15,6 +15,9 @@ import {
   GET_SAVED_CARDS_ERROR,
   GET_SAVED_CARDS_SUCCESS,
   GET_TERMS_CONDITIONS,
+  GET_TERMS_CONDITIONS_BY_NAME,
+  GET_TERMS_CONDITIONS_BY_NAME_ERROR,
+  GET_TERMS_CONDITIONS_BY_NAME_SUCCESS,
   GET_TERMS_CONDITIONS_ERROR,
   GET_TERMS_CONDITIONS_SUCCESS,
   GET_TOKEN,
@@ -48,6 +51,7 @@ const initialState = {
   biometricSecret: null,
   faqList: null,
   valifyConfig: null,
+  termsAndConditionsByName: null,
 };
 
 export const UserIdentityReducer = produce(
@@ -56,6 +60,7 @@ export const UserIdentityReducer = produce(
     const draft = safeDraft;
     switch (action.type) {
       case GET_VALIFY_CONFIG:
+      case GET_TERMS_CONDITIONS_BY_NAME:
         draft.loading = true;
         break;
       case PROCESS_STEP:
@@ -165,6 +170,16 @@ export const UserIdentityReducer = produce(
         draft.loading = false;
         draft.error = action.payload;
         break;
+
+      case GET_TERMS_CONDITIONS_BY_NAME_SUCCESS:
+        draft.loading = false;
+        draft.termsAndConditionsByName = action.payload;
+        break;
+      case GET_TERMS_CONDITIONS_BY_NAME_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
       default:
         return safeDraft;
     }

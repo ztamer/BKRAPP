@@ -14,6 +14,8 @@ import {
   errorUpdatePasswordAction,
   errorUpdateProfileAction,
   errorUploadDocumentAction,
+  getTermsConditionsByNameErrorAction,
+  getTermsConditionsByNameSuccessAction,
   successFetchDocumentsAction,
   successGetDocumentByIdAction,
   successGetFAQsAction,
@@ -31,6 +33,7 @@ import {
   GET_FAQS,
   GET_SAVED_CARDS,
   GET_TERMS_CONDITIONS,
+  GET_TERMS_CONDITIONS_BY_NAME,
   GET_TOKEN,
   GET_VALIFY_CONFIG,
   UPDATE_PASSWORD,
@@ -76,6 +79,27 @@ function* fetchTermsAndConditions(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
+
+function* fetchTermsAndConditionsByName(
+  data: AnyAction,
+): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const identityServices = new UserIdentityServices(
+      globalApplicationContext as IApplicationContext,
+    );
+
+    const termsList: any = yield identityServices.fetchTermsAndConditionsByName(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      data.payload,
+    );
+    yield put(getTermsConditionsByNameSuccessAction(termsList));
+  } catch (e) {
+    yield put(getTermsConditionsByNameErrorAction(e));
+    LoggerService.error(e);
+  }
+}
+
 function* uploadDocument(data: AnyAction): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
@@ -207,4 +231,5 @@ export function* UserIdentitySagas() {
   yield takeEvery(FETCH_DOCUMENT, fetchDocuments);
   yield takeEvery(GET_DOCUMENT_BY_ID, fetchDocumentContent);
   yield takeEvery(GET_VALIFY_CONFIG, fetchValifyConfig);
+  yield takeEvery(GET_TERMS_CONDITIONS_BY_NAME, fetchTermsAndConditionsByName);
 }

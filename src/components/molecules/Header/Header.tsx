@@ -100,7 +100,7 @@ const Header: React.FC<HeaderProps> = ({
             <ImageVariant
               source={images.completeLogo}
               resizeMode={'contain'}
-              style={[styles.topImage, gutters.marginHorizontal_10]}
+              style={[styles.topImage]}
             />
           )}
           <View style={[layout.row, layout.center, gutters.columnGap_5]}>
