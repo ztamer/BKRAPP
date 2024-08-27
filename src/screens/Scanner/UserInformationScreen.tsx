@@ -101,9 +101,9 @@ const UserInformationScreen =
       if (task?.data?.approved_amount > 0) {
         setUserData((prev: any) => {
           return {
-            ...userData,
+            ...prev,
             approved_amount: task?.data?.approved_amount,
-          }
+          };
         });
       }
     }, [task]);

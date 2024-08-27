@@ -13,9 +13,11 @@ import type { PropsWithChildren } from 'react';
 import React, { useRef } from 'react';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
+import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 
 export type PropsType = {
   title?: string;
+  loading?: boolean;
   centerChildren?: boolean;
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
@@ -27,6 +29,7 @@ export const EmptyViewComponent = () => <View />;
 
 function SafeScreen({
   title,
+  loading = false,
   centerChildren = false,
   displayBackIcon = false,
   displayFilterIcon = false,
@@ -41,7 +44,7 @@ function SafeScreen({
 
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
-      {title && (
+      {(title || loading) && (
         <View
           style={[
             layout.row,
@@ -58,17 +61,27 @@ function SafeScreen({
             <View style={{ width: '10%' }} />
           )}
           <View style={[layout.center]}>
-            <BaseText
-              variant={TextVariant.L}
-              weight={TextWeight.Bold}
-              style={{
-                maxWidth: Dim.getFullWidth() * 0.75,
-              }}
-              textAlign={'center'}
-              ellipsizeMode={'tail'}
-              numberOfLines={1}>
-              {title}
-            </BaseText>
+            {!loading ? (
+              <BaseText
+                variant={TextVariant.L}
+                weight={TextWeight.Bold}
+                style={{
+                  maxWidth: Dim.getFullWidth() * 0.75,
+                }}
+                textAlign={'center'}
+                ellipsizeMode={'tail'}
+                numberOfLines={1}>
+                {title}
+              </BaseText>
+            ) : (
+              <SkeltonCard
+                width={Dim.getFullWidth() * 0.2}
+                height={Dim.getFullHeight() * 0.05}
+                style={{
+                  borderRadius: 10,
+                }}
+              />
+            )}
           </View>
           {displayFilterIcon ? (
             <FilterIcon

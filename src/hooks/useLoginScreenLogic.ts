@@ -81,7 +81,7 @@ export function useLoginScreenLogic() {
           dispatch(AuthModule.actions.clearKeycloakLogin());
         }
         if (isIOS && result) {
-          return await Linking.openURL(result?.url);
+          return await Linking.openURL(result?.url as string);
         }
         return result;
 

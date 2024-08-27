@@ -34,5 +34,10 @@
     "Method_Descrip": "Easily connect your card and establish automatic payments on Lime without the need for third-party involvement!",
     "Btn_Label": "Set up a Bank Card",
     "Alternative_Method": "Alternative payment methods"
+  },
+  "Buttons": {
+    "Mail": "Mail",
+    "Call": "Call",
+    "Web": "Web"
   }
 }

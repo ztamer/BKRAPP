@@ -156,6 +156,10 @@ export interface MerchantBranchDetails {
   logo: string;
   images?: string[] | null;
   curriculumConfig?: CurriculumConfigEntity[] | null;
+  phoneNumber: string;
+  email: string;
+  website: string;
+  strGrades: string;
 }
 export interface CurriculumConfigEntity {
   id: number;
