@@ -9,8 +9,10 @@ import Animated, {
   SharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
-import { NotificationStyledIcon } from '@/components/atoms/Icons/styled-icons/NotificationIcon';
-import { SearchStyledIcon } from '@/components/atoms/Icons/styled-icons/SearchIcon';
+import {
+  CustomNotificationIcon,
+  CustomSearchIcon,
+} from '@/components/atoms/Icons/customIcons';
 
 interface HomeHeaderProps {
   onSearchPress?: () => void;
@@ -32,7 +34,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       {}
     );
   });
-  const { images, layout, gutters, backgrounds, colors } = useTheme();
+  const { images, layout, gutters, backgrounds } = useTheme();
   return (
     <View
       style={[
@@ -41,8 +43,6 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         layout.top0,
         layout.right0,
         layout.left0,
-        layout.row,
-        layout.justifyBetween,
         isRTL && layout.rowReverse,
         { height: 70, zIndex: 2 },
       ]}>
@@ -55,25 +55,43 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           stylez,
         ]}
       />
-      <ImageVariant
-        source={images.completeLogo}
-        resizeMode={'contain'}
-        style={[styles.topImage, gutters.marginHorizontal_10]}
-      />
+      <View
+        style={[
+          layout.flex_1,
+          layout.row,
+          layout.justifyBetween,
+          layout.rowHCenter,
+          gutters.paddingHorizontal_18,
+        ]}>
+        <View style={[{ flex: 0.7 }]}>
+          <ImageVariant
+            source={images.completeLogo}
+            resizeMode={'contain'}
+            style={[styles.topImage]}
+          />
+        </View>
 
-      <View style={layout.row}>
-        <View style={[layout.row]}>
+        <View
+          style={[
+            layout.row,
+            layout.justifyEnd,
+            gutters.columnGap_12,
+            { flex: 0.3 },
+          ]}>
           {showSearchBtn && (
-            <TouchableOpacity
-              onPress={onSearchPress}
-              style={{ marginHorizontal: moderateScale(-22) }}>
-              <SearchStyledIcon color={colors.light} size={moderateScale(65)} />
+            <TouchableOpacity onPress={onSearchPress} style={{ elevation: 5 }}>
+              <CustomSearchIcon
+                width={moderateScale(48)}
+                height={moderateScale(48)}
+              />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={onNotificationPress}>
-            <NotificationStyledIcon
-              color={colors.light}
-              size={moderateScale(65)}
+          <TouchableOpacity
+            onPress={onNotificationPress}
+            style={{ elevation: 5 }}>
+            <CustomNotificationIcon
+              width={moderateScale(48)}
+              height={moderateScale(48)}
             />
           </TouchableOpacity>
         </View>

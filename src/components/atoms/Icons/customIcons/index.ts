@@ -18,3 +18,6 @@ export { default as CalculatorFilledIcon } from './navMenu/calc-active.svg';
 export { default as CardIcon } from './card-icon.svg';
 export { default as NextArrowIcon } from './next-arrow-icon.svg';
 export { default as BackArrowIcon } from './back-arrow-icon.svg';
+export { default as CustomNotificationIcon } from './NotificationIcon.svg';
+export { default as CustomSearchIcon } from './SearchIcon.svg';
+export { default as NavigationRightArrowIcon } from './NavigationRightArrowIcon.svg';

@@ -17,6 +17,7 @@ import {
   PersonIcon,
   UserIcon,
   LanguageIcon,
+  CardsIcon,
 } from '@/components/atoms/Icons';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useDispatch, useSelector } from 'react-redux';
@@ -32,17 +33,14 @@ import { Languages } from '@/enums/Languages';
 
 type ProfileSettingsItem = {
   id: number;
-  nameEn: string;
-  nameAR: string;
+  name: string;
   display?: boolean;
   icon?: React.ReactNode;
 };
 type BlocsItem = {
   id: number;
-  titleEn: string;
-  titleAr: string;
-  descriptionEn: string;
-  descriptionAr: string;
+  title: 'personal_infos' | 'card_payment';
+  description: 'personal_infos_description' | 'card_payment_description';
   icon: React.ReactNode;
   imgSource: any;
   bgColor?: any;
@@ -52,8 +50,9 @@ type BlocsItem = {
 const ProfileScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout, gutters, borders, backgrounds, images, fonts } = useTheme();
-  const { t } = useTranslation(['login', 'common', 'loan']);
+  const { layout, gutters, borders, backgrounds, images, fonts, colors } =
+    useTheme();
+  const { t } = useTranslation(['profile', 'login', 'common', 'loan']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -66,14 +65,17 @@ const ProfileScreen = ({
   const TopBlocs: BlocsItem[] = [
     {
       id: 1,
-      titleEn: 'Personal info',
-      titleAr: 'المعلومات الشخصية',
-      descriptionEn: 'Manage your profile',
-      descriptionAr: 'إدارة ملفك الشخصي',
+      title: 'personal_infos',
+      description: 'personal_infos_description',
       icon: (
         <PersonIcon
-          width={moderateScale(18)}
-          style={[gutters.marginBottom_10]}
+          width={moderateScale(48)}
+          height={moderateScale(48)}
+          color={'white'}
+          style={[
+            gutters.marginBottom_20,
+            i18next.language === Languages.AR && layout.selfEnd,
+          ]}
         />
       ),
       imgSource: images.ProfileScreen.profileInfo,
@@ -82,14 +84,16 @@ const ProfileScreen = ({
     },
     {
       id: 2,
-      titleEn: 'Payment cards',
-      titleAr: 'بطاقات الدفع',
-      descriptionEn: 'Manage saved cards',
-      descriptionAr: 'إدارة البطاقات المحفوظة',
+      title: 'card_payment',
+      description: 'card_payment_description',
       icon: (
-        <SupportIcon
-          width={moderateScale(18)}
-          style={[gutters.marginBottom_10]}
+        <CardsIcon
+          width={moderateScale(48)}
+          height={moderateScale(48)}
+          style={[
+            gutters.marginBottom_20,
+            i18next.language === Languages.AR && layout.selfEnd,
+          ]}
         />
       ),
       imgSource: images.ProfileScreen.paymentCard,
@@ -99,43 +103,37 @@ const ProfileScreen = ({
   const ProfileSettingsList: ProfileSettingsItem[] = [
     {
       id: 1,
-      nameEn: 'Support',
-      nameAR: 'الدعم / اتصل بنا',
+      name: 'support',
       display: true,
-      icon: <SupportIcon width={moderateScale(18)} />,
+      icon: <SupportIcon width={WIDTH_ICON} />,
     },
     {
       id: 2,
-      nameEn: 'Frequently asked',
-      nameAR: 'الأسئلة الشائعة',
+      name: 'frequently_asked',
       display: true,
       icon: <FAQIcon width={WIDTH_ICON} />,
     },
     {
       id: 3,
-      nameEn: 'How it works',
-      nameAR: 'كيف يعمل',
+      name: 'how_it_works',
       display: true,
       icon: <WorksIcon width={WIDTH_ICON} />,
     },
     {
       id: 4,
-      nameEn: 'Branch locator',
-      nameAR: 'محدد الفروع',
+      name: 'branch_locator',
       display: true,
       icon: <BranchIcon width={WIDTH_ICON} />,
     },
     {
       id: 5,
-      nameEn: 'Payment methods',
-      nameAR: 'طرق الدفع',
+      name: 'payment_methods',
       display: true,
       icon: <BankIcon width={WIDTH_ICON} />,
     },
     {
       id: 6,
-      nameEn: 'Terms & conditions',
-      nameAR: 'البنود والشروط',
+      name: 'terms_and_conditions',
       display: true,
       icon: <TermsIcon width={WIDTH_ICON} />,
     },
@@ -232,30 +230,35 @@ const ProfileScreen = ({
             </View>
           )}
           {isUserAuthenticated && (
-            <View style={[layout.row, gutters.columnGap_10]}>
+            <View style={[layout.row, layout.justifyBetween, layout.fullWidth]}>
               {TopBlocs.map(item => (
-                <TouchableOpacity onPress={item.onPress} key={item.id}>
+                <TouchableOpacity
+                  onPress={item.onPress}
+                  key={item.id}
+                  style={[layout.fullWidth, { maxWidth: '48%' }]}>
                   <View
                     style={[
-                      borders.rounded_10,
-                      layout.relative,
-                      { backgroundColor: item.bgColor },
+                      borders.rounded_20,
+                      layout.fullWidth,
+                      { backgroundColor: item.bgColor, overflow: 'hidden' },
                     ]}>
                     <ImageVariant
                       source={item.imgSource}
-                      resizeMode={'cover'}
-                      style={[layout.absolute, { width: '100%' }]}
+                      resizeMode={'stretch'}
+                      style={[layout.absolute, layout.top0, { width: '100%' }]}
                     />
                     <View style={[gutters.padding_16]}>
                       {item.icon}
                       <BaseText
                         variant={TextVariant.H3}
                         weight={TextWeight.Bold}
-                        color={'light'}>
-                        {item.titleEn}
+                        style={{ color: colors.light }}>
+                        {t(item.title)}
                       </BaseText>
-                      <BaseText variant={TextVariant.M} color={'light'}>
-                        {item.descriptionEn}
+                      <BaseText
+                        variant={TextVariant.M}
+                        style={{ color: colors.light }}>
+                        {t(item.description)}
                       </BaseText>
                     </View>
                   </View>
@@ -268,9 +271,7 @@ const ProfileScreen = ({
           }).map(item => (
             <NavigationItem
               key={item.id}
-              label={
-                i18next.language === Languages.AR ? item.nameAR : item.nameEn
-              }
+              label={t(item.name, item.name)}
               icon={item.icon}
               onPress={() => handleNavigateToItem(item.id)}
             />
@@ -282,8 +283,15 @@ const ProfileScreen = ({
             layout.justifyBetween,
             gutters.marginVertical_16,
             gutters.marginHorizontal_5,
+            i18next.language === Languages.AR && layout.rowReverse,
           ]}>
-          <View style={[layout.row, layout.itemsCenter, gutters.columnGap_10]}>
+          <View
+            style={[
+              layout.row,
+              layout.itemsCenter,
+              gutters.columnGap_10,
+              i18next.language === Languages.AR && layout.rowReverse,
+            ]}>
             <LanguageIcon width={WIDTH_ICON} />
             <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
               {t('common:Change_language')}
@@ -291,7 +299,11 @@ const ProfileScreen = ({
           </View>
 
           <TouchableOpacity
-            onPress={() => console.log('updateLanguage')}
+            onPress={() =>
+              void i18next.changeLanguage(
+                i18next.language === Languages.AR ? Languages.EN : Languages.AR,
+              )
+            }
             style={[layout.row, layout.center]}>
             <BaseText
               weight={TextWeight.Bold}
@@ -307,12 +319,13 @@ const ProfileScreen = ({
               gutters.marginVertical_20,
               gutters.marginHorizontal_10,
               layout.itemsStart,
+              i18next.language === Languages.AR && layout.rowReverse,
             ]}>
             <LabeledIcon
               leftIcon={
                 <LogoutIcon width={WIDTH_ICON} height={moderateScale(18)} />
               }
-              label={'logout'}
+              label={t('common:logout')}
               color={'red600'}
               onPress={() => {
                 setIsModalVisible(true);
@@ -343,7 +356,7 @@ const ProfileScreen = ({
                 variant={TextVariant.L}
                 weight={TextWeight.Bold}
                 textAlign={'center'}>
-                Log out?
+                {t('common:ask_logout')}
               </BaseText>
               <TouchableOpacity
                 style={[
@@ -363,12 +376,12 @@ const ProfileScreen = ({
                 gutters.marginBottom_20,
                 fonts.gray500,
               ]}>
-              Are you sure you want to log out from Lime?
+              {t('common:logout_confirm')}
             </BaseText>
             <View style={[layout.colVCenter, gutters.rowGap_20]}>
               <BaseButton
                 onPress={() => handleLogout()}
-                label={'Yes, Log Out'}
+                label={t('common:logout_accept')}
                 labelStyle={[{ color: '#9E2E42' }]}
                 style={[borders.rounded_20, backgrounds.red400, borders.red400]}
                 width={moderateScale(295)}
