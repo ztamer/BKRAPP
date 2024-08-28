@@ -58,7 +58,7 @@ function IdentityScanner({
             </BaseText>
             <BaseText
               variant={TextVariant.M}
-              color={'gray200'}
+              color={'gray500'}
               textAlign={'left'}>
               {t('scanner:description')}
             </BaseText>

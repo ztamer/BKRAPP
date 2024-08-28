@@ -43,15 +43,15 @@ function App() {
       <SafeAreaProvider>
         <GestureHandlerRootView style={[{ flex: 1 }]}>
           <ThemeProvider storage={storage}>
-            <BottomSheetModalProvider>
-              <Provider store={store}>
+            <Provider store={store}>
+              <BottomSheetModalProvider>
                 <QueryClientProvider client={queryClient}>
                   <ApplicationNavigator />
                 </QueryClientProvider>
                 <GlobalLoader />
                 <OtpModal />
-              </Provider>
-            </BottomSheetModalProvider>
+              </BottomSheetModalProvider>
+            </Provider>
           </ThemeProvider>
         </GestureHandlerRootView>
       </SafeAreaProvider>
