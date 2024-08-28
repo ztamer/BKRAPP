@@ -11,7 +11,7 @@ import { ApplicationScreenProps } from '@/types/navigation';
 import { useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { LightIcon, ScanIcon } from '@/components/atoms/Icons';
 import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
@@ -21,7 +21,7 @@ import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/sel
 function IdentityScanner({
   navigation,
 }: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
-  const { gutters, layout, colors, borders, backgrounds } = useTheme();
+  const { gutters, layout, colors, borders } = useTheme();
   const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const token = useSelector(getValifyTokenSelector);
@@ -47,34 +47,45 @@ function IdentityScanner({
           <ActivityIndicator size={'large'} />
         </View>
       ) : (
-        <View style={gutters.paddingHorizontal_15}>
+        <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
           <Stepper steps={steps} />
-          <View style={[gutters.marginVertical_20, gutters.rowGap_18]}>
-            <BaseText
-              variant={TextVariant.H2}
-              weight={TextWeight.Bold}
-              textAlign={'left'}>
-              {t('scanner:subtitle')}
-            </BaseText>
-            <BaseText
-              variant={TextVariant.M}
-              color={'gray200'}
-              textAlign={'left'}>
-              {t('scanner:description')}
-            </BaseText>
-            <View
-              style={[
-                layout.row,
-                layout.justifyStart,
-                borders.rounded_12,
-                gutters.paddingVertical_12,
-                { backgroundColor: colors.primaryLight100 },
-              ]}>
-              <LightIcon style={gutters.marginHorizontal_12} />
-              <BaseText variant={TextVariant.M}>
-                Make sure you re in a well lit place
+          <View style={[gutters.marginVertical_20]}>
+            <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
+              <BaseText variant={TextVariant.H1} textAlign={'left'}>
+                {t('scanner:subtitle')}
               </BaseText>
+              <BaseText
+                variant={TextVariant.M}
+                color={'gray200'}
+                textAlign={'left'}>
+                {t('scanner:description')}
+              </BaseText>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyStart,
+                  borders.rounded_12,
+                  gutters.paddingVertical_12,
+                  gutters.marginTop_20,
+                  { backgroundColor: colors.primaryLight100 },
+                ]}>
+                <LightIcon style={gutters.marginHorizontal_12} />
+                <BaseText variant={TextVariant.M}>
+                  Make sure you&apos;re in a well-lit place.
+                </BaseText>
+              </View>
             </View>
+          </View>
+
+          <View
+            style={[
+              gutters.marginBottom_40,
+              {
+                flex: 1,
+                justifyContent: 'flex-end',
+                alignItems: 'center',
+              },
+            ]}>
             <BaseButton
               type={'darkPrimary'}
               style={[borders.rounded_24, gutters.marginHorizontal_10]}
@@ -83,11 +94,11 @@ function IdentityScanner({
               width={moderateScale(320)}
               height={moderateScale(55)}
               labelStyle={[{ color: '#C3D72D' }]}
+              withShadow
               leftIcon={
                 <ScanIcon
                   width={moderateScale(18)}
                   height={moderateScale(18)}
-                  fill={backgrounds.primaryLight.backgroundColor}
                 />
               }
             />
