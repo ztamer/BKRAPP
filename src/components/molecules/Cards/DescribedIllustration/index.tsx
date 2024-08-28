@@ -86,6 +86,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         gutters.marginRight_20,
         isDashboard ? gutters.padding_5 : gutters.padding_14,
         isDashboard ? layout.row : layout.col,
+        gutters.marginBottom_20,
         borders.rounded_16,
         backgrounds.light,
         layout.itemsCenter,
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 12 }, // Décalage horizontal et vertical de l'ombre
     shadowOpacity: 0.26, // Opacité de l'ombre
     shadowRadius: 32, // Rayon de l'ombre
-    elevation: 1,
+    elevation: 3,
   },
   image: {
     width: moderateScale(48),
