@@ -35,6 +35,7 @@ import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/se
 import { UserIdentityModule } from '@/store/localStore';
 import TermsAndConditions from '../LoanSimulation/TermsAndConditions';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment-timezone';
 
 const UserInformationScreen =
   ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
@@ -203,20 +204,24 @@ const UserInformationScreen =
             `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
           form_first_name: ocrResponse.firstName || '',
           form_last_name: ocrResponse.fullName || '',
-          form_address_on_id: `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
           form_street: ocrResponse.street || '',
           showAddressBlock: true,
           form_police_station: ocrResponse.policeStation || '',
-          form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
           form_governorate: ocrResponse.governorate || '',
-          form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
+          form_updated_street: ocrResponse?.street,
+          form_address_on_id: `${ocrResponse?.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
+          form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
+          form_date_of_birth: moment(ocrResponse.dateOfBirth, [
+            'YYYY/MM/DD',
+          ]).toDate(),
           form_gender: ocrResponse.gender || '',
           form_age: ocrResponse.age || '',
           // TODO (MRM) : Remove the random generater in SIT env
           form_national_id: generateRandomString(12) || '',
           form_id_number: generateRandomString(12) || '',
-          form_expiration_date:
-            formatDate(ocrResponse.expiryDate) || new Date(),
+          form_expiration_date: moment(ocrResponse.expiryDate, [
+            'YYYY/MM/DD',
+          ]).toDate(),
           form_profession: ocrResponse.profession || '',
           form_nationality: 'EGP',
           form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
@@ -227,8 +232,7 @@ const UserInformationScreen =
           transactionIdBack: ocrResponse.transactionIdBack || '',
           nbr_dependents: task?.data?.nbr_dependents || 0,
           form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-          form_updated_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-          form_updated_street: ocrResponse?.street,
+          form_updated_marital_status: task?.data?.form_marital_status,
           form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
           form_email: task?.data?.form_email || '',
           form_employment_type: task?.data?.form_employment_type || 'S',
@@ -294,6 +298,7 @@ const UserInformationScreen =
                       };
                     });
                   } else if (type === 'triggerTermsAndConditions') {
+                    console.log('>>>> here');
                     termsAndConditionsRef?.current?.present();
                   }
                 }}
