@@ -153,6 +153,10 @@ export interface MerchantBranchDetails {
   studentNumber: string;
   minimumFees: number;
   maximumFees: number;
+  latitude?: number;
+  longitude?: number;
+  admissionStartDate: string;
+  address: string;
   logo: string;
   images?: string[] | null;
   curriculumConfig?: CurriculumConfigEntity[] | null;

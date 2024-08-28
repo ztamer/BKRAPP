@@ -103,6 +103,9 @@ const UserInformationScreen =
           return {
             ...prev,
             approved_amount: task?.data?.approved_amount,
+            principal_approved_amount: Number(
+              task?.data?.principal_approved_amount,
+            ),
           };
         });
       }
@@ -202,6 +205,7 @@ const UserInformationScreen =
           form_email: task?.data?.form_email || '',
           form_employment_type: task?.data?.form_employment_type || 'S',
           approved_amount: task?.data?.approved_amount,
+          principal_approved_amount: task?.data?.principal_approved_amount,
           plan: task?.data?.plan || false,
           // academic_year_id: levelDetails.academicYear?.id,
           school_fees: task?.data?.requested_amount || '',

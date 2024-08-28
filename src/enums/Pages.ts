@@ -47,6 +47,7 @@ export enum Modals {
   EDIT_MARTIAL_STATUS = 'EditMartialStatus',
   EDIT_ADDRESS = 'EditAddress',
   TRIGGER_INTEREST_RATE = 'triggerInterestRate',
+  TERMS_AND_CONDITIONS = 'terms&conditions',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

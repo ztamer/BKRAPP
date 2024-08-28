@@ -97,23 +97,16 @@ function TipsScreen() {
   const renderText: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
-        style={[
-          layout.fullWidth,
-          layout.center,
-          gutters.paddingHorizontal_20,
-          { width: Dim.getHorizontalDimension(374) },
-        ]}>
+        style={[layout.fullWidth, layout.center, gutters.paddingHorizontal_20]}>
         <Text
           key={`tip-title-${item}`}
           style={[
-            fonts.bold,
             fonts.textDark,
             fonts.alignCenter,
-            gutters.paddingHorizontal_20,
+            fonts.bold,
             gutters.marginTop_20,
-
             {
-              fontSize: Dim.getDimension(35),
+              fontSize: moderateScale(37),
             },
           ]}>
           {i18next.language === Languages.AR
@@ -131,6 +124,7 @@ function TipsScreen() {
             gutters.paddingHorizontal_20,
             {
               fontSize: Dim.getDimension(16),
+              lineHeight: 24,
             },
           ]}>
           {i18next.language === Languages.AR
@@ -239,10 +233,11 @@ function TipsScreen() {
 
         <View
           style={[
+            layout.justifyEnd,
             layout.row,
             layout.itemsEnd,
             gutters.paddingHorizontal_16,
-            gutters.marginTop_20,
+            { gap: 5 },
           ]}>
           {progressIndex !== 0 && (
             <BaseButton

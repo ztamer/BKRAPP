@@ -180,6 +180,12 @@ export const APIS: any = {
         useMock: false,
         mock: Mock.LegalNoticeMock.LegalNotice,
       },
+      TERMS_CONDITIONS_BY_NAME: {
+        url: `${API_BASIC_URL.PUBLIC_API}termsAndConditions/getByName`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.LegalNoticeMock.LegalNotice,
+      },
     },
     SIMULATOR: {
       GET_LOANS: {

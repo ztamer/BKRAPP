@@ -50,7 +50,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
       if (loadingLogo) {
         return (
           <SkeltonCard
-            height={moderateScale(40)}
+            height={moderateScale(48)}
             width={moderateScale(40)}
             style={{
               borderRadius: 8,
@@ -83,7 +83,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     <TouchableOpacity
       onPress={navigateToDetails}
       style={[
-        gutters.marginHorizontal_5,
+        gutters.marginRight_20,
         isDashboard ? gutters.padding_5 : gutters.padding_14,
         isDashboard ? layout.row : layout.col,
         borders.rounded_16,
@@ -92,6 +92,10 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         styles.container,
         gutters.gap_20,
         gutters.rowGap_5,
+        {
+          height: moderateScale(96),
+          width: moderateScale(250),
+        },
       ]}>
       <View
         style={[
@@ -103,40 +107,33 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         ]}>
         {Logo()}
       </View>
-      <Text
-        numberOfLines={3}
-        style={[
-          fonts.textLeft,
-          fonts.textDark,
-          fonts.size_12,
-          fonts.bold,
-          isDashboard && { width: moderateScale(180) },
-        ]}>
-        {isRTL ? item?.displayNameAr : item?.displayNameEn}
-      </Text>
-      {!isDashboard && (
+      <View style={isDashboard && { flex: 2, width: moderateScale(180) }}>
         <Text
           numberOfLines={3}
-          style={[fonts.alignCenter, fonts.gray200, fonts.size_12]}>
-          American International School in Egypt
+          style={[fonts.textLeft, fonts.textDark, fonts.size_16, fonts.bold]}>
+          {isRTL ? item?.displayNameAr : item?.displayNameEn}
         </Text>
-      )}
+        {isDashboard && (
+          <Text numberOfLines={3} style={[fonts.gray200, fonts.size_14]}>
+            American International School in Egypt
+          </Text>
+        )}
+      </View>
     </TouchableOpacity>
   );
 };
 const styles = StyleSheet.create({
   container: {
-    margin: 10,
     backgroundColor: '#fff',
     shadowColor: '#003A3F',
     shadowOffset: { width: 0, height: 12 }, // Décalage horizontal et vertical de l'ombre
     shadowOpacity: 0.26, // Opacité de l'ombre
     shadowRadius: 32, // Rayon de l'ombre
-    elevation: 5, // Élévation (pour Android)
+    elevation: 1,
   },
   image: {
-    width: moderateScale(40),
-    height: moderateScale(40),
+    width: moderateScale(48),
+    height: moderateScale(48),
   },
 });
 
