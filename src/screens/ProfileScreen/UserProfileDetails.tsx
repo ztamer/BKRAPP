@@ -14,6 +14,7 @@ import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
+import { useTranslation } from 'react-i18next';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -28,7 +29,8 @@ const UserProfileDetails = ({
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const [biometricIdStatus, setBiometricIdStatus] = useState<boolean>(true);
+  const { t } = useTranslation(['common', 'profile']);
+  const [biometricIdStatus, setBiometricIdStatus] = useState<boolean>(false);
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
   >(null);
@@ -120,6 +122,9 @@ const UserProfileDetails = ({
           gutters.marginBottom_40,
           gutters.marginHorizontal_14,
         ]}>
+        <BaseText variant={TextVariant.M}>
+          {t('profile:personal_infos_params_description')}
+        </BaseText>
         {userPersonalData &&
           userPersonalData.map(item => (
             <View key={item.key}>
@@ -154,7 +159,7 @@ const UserProfileDetails = ({
                     style={[fonts.primary]}
                     weight={TextWeight.Bold}
                     variant={TextVariant.M}>
-                    Edit
+                    {t('common:edit')}
                   </BaseText>
                   <EditIcon width={20} />
                 </TouchableOpacity>
@@ -208,6 +213,7 @@ const UserProfileDetails = ({
             ]}>
             <BaseText variant={TextVariant.M}>Biometric ID</BaseText>
             <ToggleSwitch
+              disabled
               isOn={biometricIdStatus}
               onColor={'#0F4B8D'}
               offColor={'#B0BBD2'}
