@@ -12,6 +12,7 @@ import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+  getMerchantLoaderSelector,
   selectMerchantCurriculumList,
   selectMerchantIsLastPage,
   selectMerchantList,
@@ -27,11 +28,7 @@ import {
 } from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
-import {
-  AlphabetButton,
-  DescribedIllustration,
-  Spacer,
-} from '@/components/molecules';
+import { AlphabetButton, DescribedIllustration } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
@@ -44,9 +41,9 @@ import SafeScreen, {
   EmptyViewComponent,
 } from '@/components/template/SafeScreen/SafeScreen';
 import { AccountStatus } from '@/store/localStore/merchantStore/types';
-import BaseTextFlatList from '@/components/atoms/BaseText/BaseTextFlatList';
-import { moderateScale } from '@/helpers/dim';
 import ContactUs from './ContactUs';
+import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
+import { BaseTextFlatList } from '@/components/atoms/BaseText/BaseTextFlatList';
 
 const MerchantList = ({
   navigation,
@@ -56,7 +53,7 @@ const MerchantList = ({
   const { t } = useTranslation(['common']);
   const { layout, gutters, borders, backgrounds } = useTheme();
 
-  const scrollRef = useRef();
+  const scrollRef = useRef<FlatList<any>>(null);
 
   const [refreshing, setRefreshing] = useState(false);
   const merchantCategory: IMerchantType | undefined =
@@ -81,6 +78,7 @@ const MerchantList = ({
   const currentMerchantPage = useSelector(selectMerchantPage);
   const curriculumList = useSelector(selectMerchantCurriculumList);
   const isLastPage = useSelector(selectMerchantIsLastPage);
+  const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
 
   useEffect(() => {
     if (merchantCategory) {
@@ -223,6 +221,7 @@ const MerchantList = ({
         navigateToDetails={() => {
           handleApplyLoanBtn(item);
         }}
+        direction={Direction.VERTICAL}
         item={item}
       />
     </View>
@@ -356,9 +355,7 @@ const MerchantList = ({
           data={startingLetters}
           keyExtractor={item => item}
           nestedScrollEnabled
-          ref={ref => {
-            scrollRef.current = ref;
-          }}
+          ref={scrollRef}
           style={[
             layout.fullWidth,
             layout.fullHeight,
@@ -370,11 +367,21 @@ const MerchantList = ({
           onEndReached={handleEndReached}
           renderItem={renderHorizontalFlatList}
           onEndReachedThreshold={0.1}
-          ListFooterComponent={
-            <View>
-              <Spacer height={moderateScale(100)} />
-            </View>
-          }
+          // eslint-disable-next-line consistent-return
+          ListFooterComponent={() => {
+            if (!merchantDetailsLoading) {
+              return (
+                <View>
+                  <View style={styles.container}>
+                    <View style={styles.line} />
+                  </View>
+                  <View style={[gutters.marginTop_15, gutters.padding_10]}>
+                    <ContactUs />
+                  </View>
+                </View>
+              );
+            }
+          }}
           ListEmptyComponent={EmptyViewComponent}
           refreshControl={
             <RefreshControl
@@ -385,19 +392,6 @@ const MerchantList = ({
             />
           }
         />
-        <View style={styles.container}>
-          <View style={styles.line} />
-        </View>
-        <View
-          style={[
-            {
-              height: moderateScale(280),
-            },
-            gutters.marginTop_15,
-            gutters.padding_10,
-          ]}>
-          <ContactUs />
-        </View>
       </View>
     </SafeScreen>
   );

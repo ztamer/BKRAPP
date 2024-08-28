@@ -2,7 +2,7 @@ import { useTheme } from '@/theme';
 import { SafeAreaView, View, ViewStyle } from 'react-native';
 
 import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
@@ -63,11 +63,7 @@ function SafeScreen({
           <View style={[layout.center]}>
             {!loading ? (
               <BaseText
-                variant={TextVariant.L}
                 weight={TextWeight.Bold}
-                style={{
-                  maxWidth: Dim.getFullWidth() * 0.75,
-                }}
                 textAlign={'center'}
                 ellipsizeMode={'tail'}
                 numberOfLines={1}>

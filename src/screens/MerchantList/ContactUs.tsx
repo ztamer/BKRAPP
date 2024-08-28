@@ -11,7 +11,7 @@ export default function ContactUs() {
   const { fonts, layout, backgrounds, gutters, borders } = useTheme();
 
   return (
-    <View style={[layout.col, { gap: moderateScale(20) }]}>
+    <View style={[layout.flex_1, layout.col, { gap: moderateScale(20) }]}>
       <Text style={[fonts.bold, fonts.size_20]}>Didn’t find your entity?</Text>
       <Text style={[fonts.regular, fonts.size_16, { color: '#565656' }]}>
         Reach out to us and we&apos;ll work out a solution for the entity you

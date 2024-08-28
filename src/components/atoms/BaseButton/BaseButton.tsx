@@ -41,7 +41,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   withShadow = false,
   type,
 }) => {
-  const { common, layout, backgrounds, borders, gutters } = useTheme();
+  const { layout, backgrounds, borders, gutters } = useTheme();
 
   const getBackgroundColor = (ButtonType: string | undefined) => {
     switch (ButtonType) {
@@ -72,7 +72,9 @@ const BaseButton: React.FC<BaseButtonProps> = ({
           height: height ?? moderateScale(48),
         },
         withShadow ? styles.container : {},
-        disabled && common.backgroundDisabledBlue,
+        disabled && {
+          backgroundColor: '#E6F0F1',
+        },
       ]}
       onPress={onPress}>
       {leftIcon && <View style={[gutters.marginRight_10]}>{leftIcon}</View>}
@@ -80,7 +82,12 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         variant={TextVariant.H2}
         textAlign={'center'}
         color={light ? 'primaryLight' : 'primary'}
-        style={labelStyle}>
+        style={[
+          labelStyle,
+          disabled && {
+            color: '#8ABABF',
+          },
+        ]}>
         {label}
       </BaseText>
       {rightIcon && <View style={[gutters.marginLeft_10]}>{rightIcon}</View>}

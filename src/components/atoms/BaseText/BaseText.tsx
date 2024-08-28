@@ -65,35 +65,6 @@ export function BaseText({
     }
   }, [weight, fonts]);
 
-  const FontWeight: TextStyles = useMemo(() => {
-    switch (weight) {
-      case TextWeight.Bold:
-        return {
-          fontWeight: '700',
-        };
-      case TextWeight.SemiBold:
-        return {
-          fontWeight: '600',
-        };
-      case TextWeight.ExtraBold:
-        return {
-          fontWeight: '800',
-        };
-      case TextWeight.Medium:
-        return {
-          fontWeight: '500',
-        };
-      case TextWeight.Regular:
-        return {
-          fontWeight: '400',
-        };
-      default:
-        return {
-          fontWeight: '400',
-        };
-    }
-  }, [weight]);
-
   const textStyles: TextStyles = useMemo(() => {
     switch (variant) {
       case TextVariant.H1:
@@ -190,7 +161,6 @@ export function BaseText({
             fontFamily,
             ...textStyles,
             ...textAlignStyle,
-            ...FontWeight,
             backgroundColor: line === 'through' ? 'white' : 'transparent',
           },
           style,

@@ -77,6 +77,7 @@ export interface MerchantBranchDto {
   id: number;
   name: string;
   phoneNumber: string;
+  displayNameEn: string;
   email: string;
   audience: string;
   governorate: string;
