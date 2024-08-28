@@ -13,6 +13,7 @@ import {
 } from '@/store/localStore/merchantStore/selectors';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { moderateScale } from '@/helpers/dim';
+import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
@@ -33,7 +34,7 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
 
   const renderFeaturedItem: ListRenderItem<any> = ({ item }) => (
     <DescribedIllustration
-      isDashboard
+      direction={Direction.HORIZONTAL}
       key={item.id}
       item={item}
       navigateToDetails={() => {

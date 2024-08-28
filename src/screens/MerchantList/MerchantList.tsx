@@ -39,6 +39,7 @@ import SafeScreen, {
   EmptyViewComponent,
 } from '@/components/template/SafeScreen/SafeScreen';
 import { AccountStatus } from '@/store/localStore/merchantStore/types';
+import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
 
 const MerchantList = ({
   navigation,
@@ -231,6 +232,7 @@ const MerchantList = ({
         navigateToDetails={() => {
           handleApplyLoanBtn(item);
         }}
+        direction={Direction.VERTICAL}
         item={item}
       />
     </View>

@@ -1,27 +1,34 @@
 import { useTheme } from '@/theme';
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { ImageVariant } from '@/components/atoms';
 import { APIS } from '@/config/endPoints';
 import { ImageResult } from '@/types/schemas/merchant';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { isRTL } from '@/helpers/utils';
 
+export enum Direction {
+  VERTICAL = 'vertical',
+  HORIZONTAL = 'horizontal',
+}
+
 interface ClauseProps {
   navigateToDetails?: () => void;
-  isDashboard?: boolean;
+  // fullName?: boolean;
+  direction: Direction;
   item?: any;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
-  isDashboard = false,
+  direction,
   item,
 }) => {
   const [logoData, setLogoData] = useState<ImageResult | null>(null);
   const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
+  const isHorizontal = direction === Direction.HORIZONTAL;
   useEffect(() => {
     if (item && item?.merchant?.logo !== null) {
       const fetchLogo = async () => {
@@ -78,47 +85,62 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     );
   };
 
-  const { gutters, fonts, layout, borders, backgrounds } = useTheme();
+  const { fonts, layout, borders, backgrounds } = useTheme();
   return (
     <TouchableOpacity
       onPress={navigateToDetails}
       style={[
-        gutters.marginRight_20,
-        isDashboard ? gutters.padding_5 : gutters.padding_14,
-        isDashboard ? layout.row : layout.col,
-        gutters.marginBottom_20,
+        styles.container,
         borders.rounded_16,
         backgrounds.light,
-        layout.itemsCenter,
-        styles.container,
-        gutters.gap_20,
-        gutters.rowGap_5,
-        {
-          height: moderateScale(96),
-          width: moderateScale(250),
-        },
+        isHorizontal ? styles.containerHorizontal : styles.containerVertical,
       ]}>
       <View
         style={[
           layout.flex_1,
-          layout.justifyCenter,
-          {
-            alignItems: 'center',
+          { alignItems: 'center' },
+          isHorizontal && {
+            flexDirection: 'row',
+          },
+          !isHorizontal && {
+            justifyContent: 'center',
+            gap: 16,
           },
         ]}>
-        {Logo()}
-      </View>
-      <View style={isDashboard && { flex: 2, width: moderateScale(180) }}>
-        <Text
-          numberOfLines={3}
-          style={[fonts.textLeft, fonts.textDark, fonts.size_16, fonts.bold]}>
-          {isRTL ? item?.displayNameAr : item?.displayNameEn}
-        </Text>
-        {isDashboard && (
-          <Text numberOfLines={3} style={[fonts.gray200, fonts.size_14]}>
-            American International School in Egypt
+        <View style={[layout.flex_1, layout.justifyCenter]}>{Logo()}</View>
+        <View
+          style={{
+            flex: 2,
+            alignItems: isHorizontal ? 'flex-start' : 'center',
+            marginBottom: moderateScale(10),
+          }}>
+          <Text
+            numberOfLines={3}
+            style={[
+              fonts.textLeft,
+              fonts.textDark,
+              fonts.size_16,
+              fonts.bold,
+              isHorizontal && {
+                textAlign: 'left',
+              },
+            ]}>
+            {isRTL ? item?.displayNameAr : item?.displayNameEn}
           </Text>
-        )}
+          <Text
+            numberOfLines={2}
+            ellipsizeMode={'tail'}
+            style={[
+              fonts.regular,
+              fonts.gray500,
+              fonts.size_14,
+              !isHorizontal && {
+                textAlign: 'center',
+              },
+            ]}>
+            {isRTL ? item?.branchNameAr : item?.branchNameEn}
+          </Text>
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -132,6 +154,24 @@ const styles = StyleSheet.create({
     shadowRadius: 32, // Rayon de l'ombre
     elevation: 3,
   },
+  containerVertical: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    padding: 20,
+    width: Dim.getHorizontalDimension(160),
+    height: Dim.getDimension(190),
+    marginVertical: moderateScale(10),
+  },
+  containerHorizontal: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 20,
+    height: moderateScale(96),
+    width: moderateScale(250),
+    marginRight: moderateScale(10),
+    marginBottom: moderateScale(10),
+  },
+
   image: {
     width: moderateScale(48),
     height: moderateScale(48),

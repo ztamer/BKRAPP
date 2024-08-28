@@ -47,7 +47,10 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileName }) => {
       <SkeltonCard
         width={moderateScale(266)}
         height={moderateScale(200)}
-        style={[borders.rounded_20, gutters.marginHorizontal_10]}
+        style={{
+          borderRadius: moderateScale(20),
+          marginHorizontal: moderateScale(10),
+        }}
       />
     );
   }
