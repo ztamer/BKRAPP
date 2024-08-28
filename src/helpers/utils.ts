@@ -100,3 +100,11 @@ export function findElementByKey<T>(
 ): T | undefined {
   return array.find(elem => elem[keyName] === keyToFind);
 }
+
+export function maskEmail(email?: string) {
+  if (!email) return '';
+  const [local, domain] = email.split('@');
+  return local.length <= 2
+    ? email
+    : `${local[0]}${'*'.repeat(local.length - 2)}${local.slice(-1)}@${domain}`;
+}
