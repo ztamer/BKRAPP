@@ -186,7 +186,7 @@ function MerchantDetailsScreen({
       getSimulatorForm();
       const selectedMerchantAction: MerchantBranchAcademicYearDto = {
         id: orgDetails.id,
-        merchantName: orgDetails.merchant?.nameEn,
+        merchantName: orgDetails.displayNameEn,
         merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
           curriculum =>
             selectedCurriculum && curriculum.id === selectedCurriculum,
