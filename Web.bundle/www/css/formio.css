@@ -41,7 +41,6 @@ body {
     height: 56px;
     border-radius: 12px;
     display: flex;
-    align-items: flex-end;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
 .input-bottom-border input.form-control{
