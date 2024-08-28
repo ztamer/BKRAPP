@@ -94,16 +94,12 @@ body {
     width: 180px;
 }
 .borderless-input .field-label {
-<<<<<<< HEAD
-    font-size: 12px;
-=======
     font-size: 16px;
     color: #565656 !important;
     flex: none !important;
 }
 .simulator-school-name .field-content {
     flex: none !important;
->>>>>>> 79b6b736dc26fc14c22f944837beda62d40d000c
 }
 .borderless-input .field-content {
     flex: 14px !important;
@@ -411,8 +407,6 @@ button.recalculate-button {
     height: 1.2em !important;
     margin-left: -1.7rem !important;
 }
-<<<<<<< HEAD
-=======
 .national-id-details-container{
     border-bottom: 3px solid #DEEBED;
     margin-bottom: 25px;
@@ -427,4 +421,3 @@ button.recalculate-button {
 .custom-select-container{
     margin: 0 -14px;
 }
->>>>>>> 79b6b736dc26fc14c22f944837beda62d40d000c
