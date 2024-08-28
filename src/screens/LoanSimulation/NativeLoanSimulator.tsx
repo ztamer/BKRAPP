@@ -671,10 +671,10 @@ const NativeLoanSimulator = ({
           handleClose={closeBottomSheet}>
           <View style={gutters.margin_16}>
             <BaseText style={[fonts.size_16]} textAlign={'left'}>
-              This is an indicative reducing balance interest rate and it is not
+              is an indicative reducing balance interest rate and it is not
               confirmed that this is the rate that will be applied to your loan.
               Interest rates are determined at the time of loan booking
-              depending on customer profile.
+              depending on customer profile.This
             </BaseText>
           </View>
         </CombinedHeaderLayout>
