@@ -298,7 +298,6 @@ const UserInformationScreen =
                       };
                     });
                   } else if (type === 'triggerTermsAndConditions') {
-                    console.log('>>>> here');
                     termsAndConditionsRef?.current?.present();
                   }
                 }}
