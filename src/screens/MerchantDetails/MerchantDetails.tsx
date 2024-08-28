@@ -1,7 +1,7 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { DropDownSelectBox, Spacer } from '@/components/molecules';
-import { BackIcon, NetworkIcon } from '@/components/atoms/Icons';
+import { BackIcon, NetworkIcon, SendIcon } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
 import { SafeScreen } from '@/components/template';
@@ -186,7 +186,7 @@ function MerchantDetailsScreen({
       getSimulatorForm();
       const selectedMerchantAction: MerchantBranchAcademicYearDto = {
         id: orgDetails.id,
-        merchantName: orgDetails.merchant?.nameEn,
+        merchantName: orgDetails.displayNameEn,
         merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
           curriculum =>
             selectedCurriculum && curriculum.id === selectedCurriculum,
@@ -220,13 +220,32 @@ function MerchantDetailsScreen({
     }
   };
 
-  // const aboutMerchantImages: string[] = [
-  //   require('@/theme/assets/images/illustration/board_1.png'),
-  //   require('@/theme/assets/images/illustration/board_1.png'),
-  //   require('@/theme/assets/images/illustration/board_1.png'),
-  //   require('@/theme/assets/images/illustration/board_1.png'),
-  // ];
+  // TODO : ADD I18n
   const merchantDetailsTab = [
+    {
+      label: 'Address',
+      description: merchantBranchDetails?.address,
+      icon: (
+        <TouchableOpacity
+          style={{ justifyContent: 'center' }}
+          onPress={() => {
+            if (
+              merchantBranchDetails &&
+              merchantBranchDetails?.latitude &&
+              merchantBranchDetails?.longitude
+            ) {
+              Linking.openURL(
+                `https://www.google.com/maps/search/?api=1&query=${merchantBranchDetails?.latitude},${merchantBranchDetails?.longitude}`,
+              );
+            }
+          }}>
+          <SendIcon width={moderateScale(18)} height={moderateScale(18)} />
+        </TouchableOpacity>
+      ),
+      style: {
+        color: colors.primaryLimeDark,
+      },
+    },
     {
       label: 'Curriculum',
       description: merchantBranchDetails?.curriculums?.join(', '),
@@ -238,7 +257,21 @@ function MerchantDetailsScreen({
     },
     {
       label: 'Annual fees',
-      description: `EGP ${merchantBranchDetails?.maximumFees ?? '0'}`,
+      description: `EGP ${merchantBranchDetails?.minimumFees ?? '0'} to EGP ${
+        merchantBranchDetails?.maximumFees ?? '0'
+      }`,
+    },
+    {
+      label: 'Admission start date',
+      description: merchantBranchDetails?.admissionStartDate
+        ? new Date(merchantBranchDetails?.admissionStartDate).toLocaleString(
+            'en-US',
+            {
+              month: 'long',
+              year: 'numeric',
+            },
+          )
+        : '-',
     },
   ];
 
@@ -360,12 +393,13 @@ function MerchantDetailsScreen({
                 common.dividerLarge,
               ]}>
               {merchantDetailsLoading ? (
-                <>
+                <View style={{ paddingRight: moderateScale(20), flex: 1 }}>
                   <SkeltonCard
-                    height={moderateScale(15)}
+                    height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
                       marginHorizontal: moderateScale(10),
+                      marginVertical: moderateScale(5),
                     }}
                   />
                   <SkeltonCard
@@ -373,6 +407,7 @@ function MerchantDetailsScreen({
                     style={{
                       borderRadius: 20,
                       marginHorizontal: moderateScale(10),
+                      marginVertical: moderateScale(5),
                     }}
                   />
                   <SkeltonCard
@@ -380,6 +415,7 @@ function MerchantDetailsScreen({
                     style={{
                       borderRadius: 20,
                       marginHorizontal: moderateScale(10),
+                      marginVertical: moderateScale(5),
                     }}
                   />
                   <SkeltonCard
@@ -387,12 +423,16 @@ function MerchantDetailsScreen({
                     style={{
                       borderRadius: 20,
                       marginHorizontal: moderateScale(10),
+                      marginVertical: moderateScale(5),
                     }}
                   />
-                </>
+                </View>
               ) : (
                 <View style={styles.container}>
-                  <BaseText variant={TextVariant.M}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    textAlign={'justify'}
+                    style={{ fontSize: moderateScale(16) }}>
                     {isRTL
                       ? merchantBranchDetails?.descriptionAr?.substring?.(
                           0,
@@ -416,6 +456,7 @@ function MerchantDetailsScreen({
                     <View
                       key={index}
                       style={[
+                        layout.flex_1,
                         gutters.marginTop_14,
                         {
                           display: isExpanded ? 'flex' : 'none',
@@ -423,15 +464,34 @@ function MerchantDetailsScreen({
                           justifyContent: 'space-between',
                         },
                       ]}>
-                      <View>
-                        <BaseText variant={TextVariant.M}>{tab.label}</BaseText>
+                      <View style={{ flex: 1 }}>
+                        <BaseText
+                          weight={TextWeight.Regular}
+                          style={{
+                            fontSize: moderateScale(16),
+                          }}>
+                          {tab.label}
+                        </BaseText>
                       </View>
-                      <View>
+                      <View
+                        style={{
+                          flex: 1,
+                          flexDirection: 'row',
+                          justifyContent: 'flex-end',
+                        }}>
                         <BaseText
                           variant={TextVariant.M}
-                          weight={TextWeight.Bold}>
+                          weight={TextWeight.Bold}
+                          style={[
+                            tab?.style,
+                            {
+                              fontSize: moderateScale(16),
+                            },
+                          ]}>
                           {tab.description}
                         </BaseText>
+                        <Spacer width={moderateScale(10)} />
+                        {tab?.icon}
                       </View>
                     </View>
                   ))}
@@ -445,8 +505,7 @@ function MerchantDetailsScreen({
                       />
                     )}
                   {merchantBranchDetails &&
-                    merchantBranchDetails.descriptionEn &&
-                    merchantBranchDetails?.descriptionEn?.length > 200 && (
+                    merchantBranchDetails.descriptionEn && (
                       <TouchableOpacity
                         onPress={handleToggle}
                         style={[
@@ -462,7 +521,8 @@ function MerchantDetailsScreen({
                         <BaseText
                           variant={TextVariant.M}
                           weight={TextWeight.Bold}
-                          color={'primary'}>
+                          color={'primary'}
+                          style={{ fontSize: moderateScale(16) }}>
                           {isExpanded ? 'View Less' : 'View More'}
                         </BaseText>
                         <View>
@@ -483,19 +543,15 @@ function MerchantDetailsScreen({
                 </View>
               )}
             </View>
-            <View
-              style={[
-                gutters.rowGap_14,
-                layout.fullWidth,
-                gutters.paddingHorizontal_10,
-              ]}>
+            <View style={[gutters.rowGap_14, layout.fullWidth]}>
+              {/* TODO (MRM): Add the translation and i18n here */}
               <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
                 Tuition fees
               </BaseText>
 
               <View style={[layout.row, layout.justifyBetween]}>
                 {curriculums && (
-                  <View style={[layout.col]}>
+                  <View style={[layout.col, layout.flex_1]}>
                     <BaseText variant={TextVariant.M}>
                       {t('OrganizationDetails.Academic_Levels')}
                     </BaseText>
@@ -522,7 +578,7 @@ function MerchantDetailsScreen({
                   </View>
                 )}
                 {academicYears && (
-                  <View style={[layout.col]}>
+                  <View style={[layout.col, layout.flex_1]}>
                     <BaseText variant={TextVariant.M}>
                       {t('OrganizationDetails.School_year')}
                     </BaseText>
