@@ -351,6 +351,7 @@ const ProfileScreen = ({
                 layout.row,
                 layout.justifyBetween,
                 gutters.columnGap_14,
+                i18next.language === Languages.AR && layout.rowReverse,
               ]}>
               <BaseText
                 variant={TextVariant.L}

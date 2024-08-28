@@ -300,7 +300,7 @@ const NativeLoanSimulator = ({
         />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter, gutters.marginBottom_100]}>
+        <View style={[layout.colVCenter]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -504,12 +504,12 @@ const NativeLoanSimulator = ({
                     )
                       ? 0
                       : formatAmount(
-                          Math.round(
-                            toNumber(
-                              requestedAmount + Number(resultSet?.['FEES_AMT']),
-                            ),
-                          ) ?? 0,
-                        )}
+                        Math.round(
+                          toNumber(
+                            requestedAmount + Number(resultSet?.['FEES_AMT']),
+                          ),
+                        ) ?? 0,
+                      )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
@@ -654,7 +654,7 @@ const NativeLoanSimulator = ({
             start={{ x: 0.0, y: 0.5 }}
             end={{ x: 1.0, y: 0.5 }}
             style={[layout.fullWidth, { marginTop: -30, zIndex: -99 }]}>
-            <Spacer height={moderateScale(1200)} />
+            <Spacer height={moderateScale(120)} />
           </LinearGradient>
         </View>
       </ScrollView>
@@ -663,7 +663,7 @@ const NativeLoanSimulator = ({
         ref={infoModalRef}
         handleComponent={() => <View />}
         enableDismissOnClose
-        onDismiss={() => {}}
+        onDismiss={() => { }}
         snapPoints={['35%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
