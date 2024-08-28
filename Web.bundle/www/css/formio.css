@@ -15,7 +15,7 @@ body {
     padding: 10px 10px 100px 10px;
 }
 .input-group input,.form-group .form-control {
-    border: 1px solid #8ABABF;
+    border: 1px solid #8ABABF !important;
     border-radius: 12px !important;
     height: 56px;
     background-color: transparent !important;
