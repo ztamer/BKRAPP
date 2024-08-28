@@ -125,7 +125,7 @@ body {
     background-color: white !important;
     box-shadow: 0px 12px 32px -12px #003A3F26;
     border-radius: 20px;
-    padding: 16px;
+    padding: 16px 0px;
     margin-top: 32px;
 }
 
@@ -153,11 +153,14 @@ body {
     align-items: baseline;
     margin-top: -11px !important
 }
+.total-section p.field-label{
+    margin-bottom: 0 !important;
+}
 
 /* Styling the total value font size : by Dhia */
 
 .total-section-value .form-control{
-    font-size: 44px;
+    font-size: 40px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     font-weight: 700;
     text-align: start;
@@ -349,6 +352,7 @@ button.recalculate-button {
 }
 .input-details label {
     padding: 0;
+    color: #565656 !important;
 }
 .national-id-details-row > div > div {
     display: flex;
@@ -376,8 +380,11 @@ button.recalculate-button {
     margin: 0 !important;
     flex-direction: row !important;
     justify-content: space-between !important;
-    align-items: flex-end !important;
+    align-items: center !important;
     gap: 5px !important;
+}
+.total-section > div:first-child{
+    padding-right: 0 !important;
 }
 .national-id-details-row .card{
     border: none !important;
