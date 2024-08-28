@@ -15,13 +15,13 @@ body {
     padding: 10px 10px 100px 10px;
 }
 .input-group input,.form-group .form-control {
-    border: 1px solid #8ABABF;
-    border-radius: 12px;
-    border-top-right-radius: 12px !important;
-    border-bottom-right-radius: 12px !important;
+    border: 1px solid #8ABABF !important;
+    border-radius: 12px !important;
     height: 56px;
     background-color: transparent !important;
     box-shadow: none !important;
+    align-items: center;
+    display: flex;
 }
 .details-section .form-group .form-control {
     height: auto;
@@ -41,7 +41,6 @@ body {
     height: 56px;
     border-radius: 12px;
     display: flex;
-    align-items: flex-end;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
 .input-bottom-border input.form-control{
@@ -430,5 +429,10 @@ button.recalculate-button {
     color: #565656 !important;
 }
 .custom-select-container{
-    margin: 0 -14px;
+    margin: 0 -14px !important;
+}
+/*personal_info */
+.personal-info-bg .card .card-body{
+    padding-right: 4px !important;
+    padding-left: 4px !important;
 }
