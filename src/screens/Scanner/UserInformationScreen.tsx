@@ -98,14 +98,12 @@ const UserInformationScreen =
             : task.form;
         setStepperObj(formObj.name as string);
       }
-      if (task?.data?.approved_amount > 0) {
+      if (Number(task?.data?.approved_amount ?? 0) > 0) {
         setUserData((prev: any) => {
           return {
             ...prev,
             approved_amount: task?.data?.approved_amount,
-            principal_approved_amount: Number(
-              task?.data?.principal_approved_amount,
-            ),
+            principal_approved_amount: task?.data?.principal_approved_amount,
           };
         });
       }
@@ -114,6 +112,20 @@ const UserInformationScreen =
     useEffect(() => {
       dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     }, []);
+
+    const checkTaskNameToEnableStepper = (taskName: string) => {
+      switch (taskName) {
+        case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
+          return false;
+          break;
+        case OnboardingForms.APPLICANT_DETAILS_V0:
+          return false;
+          break;
+        default:
+          return true;
+          break;
+      }
+    };
 
     const setStepperObj = (taskName: string) => {
       switch (taskName) {
@@ -208,7 +220,8 @@ const UserInformationScreen =
           principal_approved_amount: task?.data?.principal_approved_amount,
           plan: task?.data?.plan || false,
           // academic_year_id: levelDetails.academicYear?.id,
-          school_fees: task?.data?.requested_amount || '',
+          school_fees: Number(task?.data?.principal_approved_amount),
+          requested_amount: task?.data?.requested_amount,
           academic_year_id: levelDetails.tuitionFees.id,
           admin_fees: factorMapper?.FEES_PERCENTAGE,
           interest_rate: factorMapper?.TI,
@@ -225,7 +238,9 @@ const UserInformationScreen =
       <>
         <SafeScreen title={'Loan request'} displayBackIcon>
           <View style={gutters.paddingHorizontal_15}>
-            {stepper && <Stepper steps={stepper} />}
+            {stepper && checkTaskNameToEnableStepper(task?.name) && (
+              <Stepper steps={stepper} />
+            )}
             {task ? (
               <TaskScreen
                 taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
@@ -253,11 +268,14 @@ const UserInformationScreen =
                   } else if (type === 'editAddress') {
                     // editAddressRef?.current?.present();
                   } else if (type === 'recalculatePaymentPlan') {
-                    setPaymentPlanPayload({
-                      selectPayload: {
-                        processInstanceId: task?.processInstanceId || '',
-                        requestAmount: Number(task?.data?.school_fees),
-                      },
+                    setUserData((prev: any) => {
+                      return {
+                        ...prev,
+                        selectPayload: {
+                          processInstanceId: task?.processInstanceId || '',
+                          requestAmount: Number(task?.data?.school_fees),
+                        },
+                      };
                     });
                   }
                 }}
