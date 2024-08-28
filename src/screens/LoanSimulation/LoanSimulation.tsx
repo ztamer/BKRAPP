@@ -252,6 +252,8 @@ const LoanSimulationScreen = ({
             editAddressRef?.current?.present();
           } else if (type === 'triggerInterestRateEvent') {
             triggerInterestRate?.current?.present();
+          } else if (type === 'triggerTermsAndConditions') {
+            termsAndConditionsRef?.current?.present();
           }
         }}
         bgColor={

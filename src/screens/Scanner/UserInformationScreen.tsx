@@ -31,12 +31,20 @@ import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import { UserIdentityModule } from '@/store/localStore';
+import TermsAndConditions from '../LoanSimulation/TermsAndConditions';
+import { useTranslation } from 'react-i18next';
 
 const UserInformationScreen =
   ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
     const { layout, common, gutters } = useTheme();
+    const { t } = useTranslation();
     const dispatch = useDispatch();
+    const termsAndConditions = useSelector(
+      UserIdentityModule.selectors.getTermsConditionByNameSelector,
+    );
 
+    const termsAndConditionsRef = useRef<BottomSheetModal>(null);
     const editMartialStatusRef = useRef<BottomSheetModal>(null);
 
     const [userData, setUserData] = useState<any>(null);
@@ -113,6 +121,14 @@ const UserInformationScreen =
 
     useEffect(() => {
       dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
+    }, []);
+
+    useEffect(() => {
+      dispatch(
+        UserIdentityModule.actions.getTermsConditionsByNameAction({
+          name: 'ACCOUNT REGISTRATION AND USE',
+        }),
+      );
     }, []);
 
     const setStepperObj = (taskName: string) => {
@@ -259,6 +275,8 @@ const UserInformationScreen =
                         requestAmount: Number(task?.data?.school_fees),
                       },
                     });
+                  } else if (type === 'triggerTermsAndConditions') {
+                    termsAndConditionsRef?.current?.present();
                   }
                 }}
                 ocrUser={{ ...userData }}
@@ -299,6 +317,30 @@ const UserInformationScreen =
               />
             </CombinedHeaderLayout>
           </BottomSheetView>
+
+          <BottomSheetContainer
+            name={Modals.TERMS_AND_CONDITIONS}
+            ref={termsAndConditionsRef}
+            handleComponent={() => null}
+            enableDismissOnClose
+            onDismiss={() =>
+              termsAndConditionsRef &&
+              termsAndConditionsRef.current &&
+              termsAndConditionsRef.current.close()
+            }
+            snapPoints={['100%', '100%']}>
+            <BottomSheetView
+              style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+              <CombinedHeaderLayout
+                isLoading={false}
+                handleClose={() => {
+                  termsAndConditionsRef.current?.close();
+                }}
+                actionText={t('Terms & conditions')}>
+                <TermsAndConditions termsAndConditions={termsAndConditions} />
+              </CombinedHeaderLayout>
+            </BottomSheetView>
+          </BottomSheetContainer>
         </BottomSheetContainer>
       </>
     );
