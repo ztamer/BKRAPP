@@ -8,8 +8,8 @@ import {
 import Stepper from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
+import { ILoan } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
-import { LoanData } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +33,7 @@ type LoanItemProps = {
   disableDetails?: boolean;
   stepper?: any;
   itemStyle?: StyleProp<ViewStyle>;
-  itemData: LoanData;
+  itemData: ILoan & { paidInstallments: number; totalInstallments: number };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
 const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
@@ -49,14 +49,14 @@ const LoanItem = ({
   const { layout, fonts, backgrounds, gutters, borders, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const {
-    dueAmount,
-    dueDate,
-    loanId,
-    status,
-    paidAmount,
+    nextRepaymentAmount: dueAmount,
+    nextRepaymentDate: dueDate,
+    financeReqId: loanId,
     paidInstallments,
     totalInstallments,
+    totalPaid: paidAmount,
     active,
+    loanInstallmentStatus: status,
   } = itemData;
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
@@ -86,6 +86,7 @@ const LoanItem = ({
   const statusColor = {
     DUE: colors.alertingOrange,
     OVERDUE: colors.red600,
+    PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
   };
   return (

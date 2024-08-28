@@ -269,7 +269,7 @@ export const LoansRequests = [
     totalProfitAmount: 3,
     totalDueAmount: 105,
     dueDays: 12,
-    loanInstallmentStatus: 'Overdue', // ==== NEW | "DUE" | "OVERDUE" | "PAID" | "PARTIALLY_PAID"
+    loanInstallmentStatus: 'OVERDUE', // ==== NEW | "DUE" | "OVERDUE" | "PAID" | "PARTIALLY_PAID"
     loanSchedules: [
       {
         period: 0,
@@ -1052,7 +1052,7 @@ export const LoansRequests = [
             totalProfitAmount: 3,
             totalDueAmount: 105,
             dueDays: 12,
-            loanInstallmentStatus: 'Overdue', // ==== NEW | "DUE" | "OVERDUE" | "PAID" | "PARTIALLY_PAID"
+            loanInstallmentStatus: 'OVERDUE', // ==== NEW | "DUE" | "OVERDUE" | "PAID" | "PARTIALLY_PAID"
             loanSchedule: [
               {
                 cuAccountID: 19,

@@ -1,5 +1,6 @@
 import { LOAN_KEY_IN_STORE } from './constant';
 import { LoanConfiguration } from './types';
+import { LoansRequests } from '@/__mocks__/loans';
 
 export const getLoanRequestSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.activeLoanRequest;
@@ -19,6 +20,6 @@ export const getCalculatorSelector = (state: any): LoanConfiguration | null => {
 
 //? Loans Screen | Installments | Loan Details
 
-export const getLoansListSelector = (state: any) => {
+export const getLoansListSelector = (state: any): typeof LoansRequests => {
   return state[LOAN_KEY_IN_STORE]?.loansList;
 };

@@ -1,1 +1,1 @@
-export type InstallmentStatus = 'DUE' | 'OVERDUE' | 'PAID';
+export type InstallmentStatus = 'DUE' | 'OVERDUE' | 'PAID' | 'PARTIALLY_PAID';

@@ -1,3 +1,5 @@
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
+
 export type LocalizedText = {
   ar: string;
   en: string;
@@ -119,9 +121,9 @@ interface DetailedFinanceRequest {
   loanSchedulesPartiallypaid: any[];
   loanSchedulesLateUnpaid: any[];
   loanSchedulesOwning: LoanSchedule[];
-  loans: Loan[];
+  loans: ILoan[];
 }
-interface Loan {
+export interface ILoan {
   financeReqId: number;
   profit: number;
   accountNumber: string;
@@ -145,38 +147,8 @@ interface Loan {
   totalProfitAmount: number;
   totalDueAmount: number;
   dueDays: number;
-  loanInstallmentStatus: string;
-  loanSchedule: LoanSchedule2[];
-}
-interface LoanSchedule2 {
-  cuAccountID: number;
-  period: number;
-  repaymentDate: string;
-  totalRepayment: number;
-  totalRepaymentPaid: string;
-  feeRepayment: number;
-  interestRepayment: number;
-  interestAmtPaid: string;
-  loanRepayment: number;
-  loanRepaymentPaid: string;
-  penaltyDue: string;
-  penaltyDuePaid: string;
-  outstandingFeeDue: string;
-  outstandingFeeDuePaid: string;
-  writtenOffAmount: string;
-  balance: number;
-  status: string;
-  repaidDate: string;
-  repaymentAmount: number;
-  lateDays: number;
-  totalRepaymentString: string;
-  feeRepaymentString: string;
-  interestRepaymentString: string;
-  loanRepaymentString: string;
-  balanceString: string;
-  dateChanged: boolean;
-  nbrPurchase: number;
-  nbrNotPaidPurchase: number;
+  loanInstallmentStatus: InstallmentStatus;
+  loanSchedule: LoanSchedule[];
 }
 interface LoanSchedule {
   period: number;
