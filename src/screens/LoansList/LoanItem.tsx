@@ -1,43 +1,63 @@
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import {
+  ArrowLineIcon,
+  DeleteBinIcon,
+  InstallmentStatusIcon,
+} from '@/components/atoms/Icons';
+import Stepper from '@/components/molecules/Stepper';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
+import { useTheme } from '@/theme';
+import { LoanData } from '@/types/schemas/loan';
+import moment from 'moment-timezone';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Animated,
+  StyleProp,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
-import { Dim, moderateScale } from '@/helpers/dim';
 import { RectButton, Swipeable } from 'react-native-gesture-handler';
-import { isRTL } from '@/helpers/utils';
-import { ArrowLineIcon, DeleteBinIcon } from '@/components/atoms/Icons';
-import { useTheme } from '@/theme';
-import { BaseText } from '@/components/atoms';
-import { Loan } from '@/types/schemas/loan';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import moment from 'moment-timezone';
-import Stepper from '@/components/molecules/Stepper';
 
 type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 
-type ListItemProps = {
+type LoanItemProps = {
   disableSwipe?: boolean;
-  item: Loan;
   deleteItem?: () => void;
   showDetails?: () => void;
   disableDetails?: boolean;
   stepper?: any;
+  itemStyle?: StyleProp<ViewStyle>;
+  itemData: LoanData;
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
 const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
-const ListItem = ({
+const LoanItem = ({
   deleteItem,
-  item,
   disableSwipe,
   disableDetails,
   showDetails,
   stepper,
-}: ListItemProps) => {
-  const { layout, fonts, backgrounds, gutters, borders, common } = useTheme();
+  itemStyle,
+  itemData,
+}: LoanItemProps) => {
+  const { layout, fonts, backgrounds, gutters, borders, colors } = useTheme();
+  const { t } = useTranslation(['loan']);
+  const {
+    dueAmount,
+    dueDate,
+    loanId,
+    status,
+    paidAmount,
+    paidInstallments,
+    totalInstallments,
+    active,
+  } = itemData;
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
       inputRange: [0, 1],
@@ -62,8 +82,15 @@ const ListItem = ({
       </RectButton>
     );
   };
+
+  const statusColor = {
+    DUE: colors.alertingOrange,
+    OVERDUE: colors.red600,
+    PAID: colors.primary,
+  };
   return (
     <Swipeable
+      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_15]}
       {...(!disableSwipe &&
         (isRTL
           ? { renderLeftActions: renderRightActions }
@@ -75,48 +102,45 @@ const ListItem = ({
           styles.container,
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
-          gutters.padding_10,
+          gutters.padding_15,
           gutters.marginHorizontal_15,
           layout.crop,
+          itemStyle,
         ]}>
         <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M}>Loan #{item.id}</BaseText>
-            <BaseText variant={TextVariant.M} style={[fonts.bold]}>
-              Due in 8d
-            </BaseText>
+            <BaseText variant={TextVariant.M}>#{loanId}</BaseText>
+            <View style={[layout.row, gutters.columnGap_5]}>
+              <BaseText
+                variant={TextVariant.M}
+                style={[
+                  fonts.bold,
+                  { color: active ? statusColor[status] : colors.primary },
+                ]}>
+                {active ? `${status} in 8d` : 'Fully Settled'}
+              </BaseText>
+              <InstallmentStatusIcon size={20} status={status} />
+            </View>
           </View>
           <View style={[layout.col, layout.justifyBetween]}>
             <View
               style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+              <BaseText variant={TextVariant.H3}>EGP {dueAmount}</BaseText>
               <BaseText variant={TextVariant.H3}>
-                EGP{item.approvedAmount}
-              </BaseText>
-              <BaseText variant={TextVariant.H3}>
-                {moment(item.bookingDate).format('DD MMM YYYY')}
+                {moment(dueDate).format('DD MMM YYYY')}
               </BaseText>
             </View>
             <View
               style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-              <BaseText variant={TextVariant.M} color={'gray200'}>
-                Due amount
+              <BaseText variant={TextVariant.M}>
+                {t('loan_details.due_amount')}
               </BaseText>
-              <BaseText variant={TextVariant.M} color={'gray200'}>
-                Due date
+              <BaseText variant={TextVariant.M}>
+                {t('loan_details.due_date')}
               </BaseText>
             </View>
           </View>
-
-          {/* <View style={[gutters.marginBottom_40,]}>
-            <Slider
-              initialValue={3}
-              max={6}
-              min={1}
-              width={moderateScale(330)}
-              onChange={newVal => console.log(newVal.value)}
-            />
-          </View> */}
         </View>
         <View>
           <Stepper steps={stepper} width={48} />
@@ -125,8 +149,11 @@ const ListItem = ({
               gutters.paddingTop_5,
               { textAlign: 'left', color: '#565656' },
             ]}>
-            <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>3 of 6</Text>{' '}
-            installments paid (16,800 EGP/mo.)
+            <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
+              {paidInstallments} of {totalInstallments}
+            </Text>{' '}
+            {t('loan_details.installments_paid')?.toLowerCase()} ({paidAmount}{' '}
+            EGP/mo.)
           </Text>
         </View>
 
@@ -137,7 +164,7 @@ const ListItem = ({
             <BaseText
               variant={TextVariant.M}
               style={[fonts.bold, { color: fonts.textPrimary.color }]}>
-              Loan Details
+              {t('loan_details.title')}
             </BaseText>
             <ArrowLineIcon
               width={moderateScale(22)}
@@ -146,23 +173,17 @@ const ListItem = ({
             />
           </TouchableOpacity>
         )}
-        {/* <View style={[layout.row, layout.justifyBetween, layout.itemsEnd]}>
-        </View> */}
       </View>
-      <View
-        style={[common.dividerLarge, gutters.marginTop_20, layout.fullWidth]}
-      />
     </Swipeable>
   );
 };
 const styles = StyleSheet.create({
   container: {
-    margin: 3,
     shadowColor: '#006A73',
     shadowOffset: { width: 0, height: 28 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.15,
     shadowRadius: 20,
-    elevation: 5,
+    elevation: 2,
   },
 });
-export default ListItem;
+export default LoanItem;

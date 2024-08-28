@@ -9,6 +9,7 @@ import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_CALCULATOR_CONFIG_REQUEST,
   INITIATE_LOAN_PAYMENT,
+  GET_LOANS_LIST,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD,
 } from '@/store/localStore/loanStore/constant';
@@ -24,7 +25,19 @@ import {
   successMakeOldCardPaymentAction,
   successGetCalculatorConfigAction,
   errorGetCalculatorConfigAction,
+  getLoansListSuccessAction,
+  getLoansListFailed,
 } from '@/store/localStore/loanStore/action';
+import { LoansRequests } from '@/__mocks__/loans';
+
+function* getLoansListSaga(): Generator<any, any, any> {
+  try {
+    yield put(getLoansListSuccessAction(LoansRequests));
+  } catch (e) {
+    yield put(getLoansListFailed(e));
+    LoggerService.error(e);
+  }
+}
 
 function* fetchCalculatorConfigSaga(
   action: AnyAction,
@@ -109,4 +122,5 @@ export function* LoanSagas() {
   yield takeEvery(MAKE_LOAN_PAYMENT_NEW_CARD, lancePayment);
   yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, lanceSavedCardPayment);
   yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
+  yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
 }

@@ -1,9 +1,6 @@
 import { LOAN_KEY_IN_STORE } from './constant';
 import { LoanConfiguration } from './types';
 
-export const getLoansListSelector = (state: any) => {
-  return state[LOAN_KEY_IN_STORE]?.loansList;
-};
 export const getLoanRequestSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.activeLoanRequest;
 };
@@ -18,4 +15,10 @@ export const getErrorSelector = (state: any) => {
 };
 export const getCalculatorSelector = (state: any): LoanConfiguration | null => {
   return state[LOAN_KEY_IN_STORE]?.calculatorConfig;
+};
+
+//? Loans Screen | Installments | Loan Details
+
+export const getLoansListSelector = (state: any) => {
+  return state[LOAN_KEY_IN_STORE]?.loansList;
 };

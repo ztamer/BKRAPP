@@ -36,5 +36,14 @@
       "Call": "الاتصال",
       "Web": "الويب"
     }
+  },
+  "due_installments": "الأقساط المستحقة ({{x}})",
+  "past_loans": "القروض السابقة ({{x}})",
+  "loan_details": {
+    "title": "تفاصيل القرض",
+    "due_amount": "المبلغ المستحق",
+    "due_date": "تاريخ الاستحقاق",
+    "installments": "أقساط",
+    "installments_paid": "الأقساط مدفوعة"
   }
 }

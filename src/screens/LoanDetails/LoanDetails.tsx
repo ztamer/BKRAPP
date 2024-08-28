@@ -91,7 +91,7 @@ const LoanDetails = ({
               borders.rounded_20,
               backgrounds.light,
               styles.boxShadow,
-              gutters.marginHorizontal_18,
+              layout.selfCenter,
               {
                 height: moderateScale(430),
                 width: moderateScale(300),

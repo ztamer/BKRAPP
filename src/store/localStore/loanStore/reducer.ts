@@ -6,19 +6,22 @@ import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_ACTIVE_LOAN_REQUEST_ERROR,
   GET_ACTIVE_LOAN_REQUEST_SUCCESS,
+  GET_CALCULATOR_CONFIG_ERROR,
+  GET_CALCULATOR_CONFIG_REQUEST,
+  GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOANS_LIST,
+  GET_LOANS_LIST_FAILED,
+  GET_LOANS_LIST_RESET,
+  GET_LOANS_LIST_SUCCESS,
   INITIATE_LOAN_PAYMENT,
   INITIATE_LOAN_PAYMENT_ERROR,
   INITIATE_LOAN_PAYMENT_SUCCESS,
-  LOAN_REQUEST,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
-  GET_CALCULATOR_CONFIG_REQUEST,
-  GET_CALCULATOR_CONFIG_ERROR,
-  GET_CALCULATOR_CONFIG_SUCCESS,
 } from './constant';
 import { LoanConfiguration } from './types';
 
@@ -99,9 +102,22 @@ export const loanReducer = produce(
       case MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS:
         draft.loading = false;
         break;
-      case LOAN_REQUEST:
+      //? Loans Screen | Installments | Loan Details
+      case GET_LOANS_LIST:
+        draft.loading = true;
+        draft.loansList = [];
+        break;
+      case GET_LOANS_LIST_SUCCESS:
         draft.loading = false;
         draft.loansList = action.payload;
+        break;
+      case GET_LOANS_LIST_FAILED:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+      case GET_LOANS_LIST_RESET:
+        draft.loading = false;
+        draft.loansList = [];
         break;
       default:
         return safeDraft;

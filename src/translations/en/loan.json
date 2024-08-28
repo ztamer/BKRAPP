@@ -39,5 +39,14 @@
     "Mail": "Mail",
     "Call": "Call",
     "Web": "Web"
+  },
+  "due_installments": "Due installments ({{x}})",
+  "past_loans": "Past loans ({{x}})",
+  "loan_details": {
+    "title": "Loan Details",
+    "due_amount": "Due Amount",
+    "due_date": "Due Date",
+    "installments": "Installments",
+    "installments_paid": "Installments paid"
   }
 }

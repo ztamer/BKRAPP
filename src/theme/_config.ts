@@ -104,7 +104,7 @@ export const config = {
     colors: colorsLight,
   },
   navigationColors: {
-    ...DarkTheme.colors,
+    primary: '#006A73',
     background: colorsLight.gray50,
     card: colorsLight.gray50,
   },

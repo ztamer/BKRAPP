@@ -3,19 +3,22 @@ import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_ACTIVE_LOAN_REQUEST_ERROR,
   GET_ACTIVE_LOAN_REQUEST_SUCCESS,
+  GET_CALCULATOR_CONFIG_ERROR,
+  GET_CALCULATOR_CONFIG_REQUEST,
+  GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOANS_LIST,
+  GET_LOANS_LIST_FAILED,
+  GET_LOANS_LIST_RESET,
+  GET_LOANS_LIST_SUCCESS,
   INITIATE_LOAN_PAYMENT,
   INITIATE_LOAN_PAYMENT_ERROR,
   INITIATE_LOAN_PAYMENT_SUCCESS,
-  LOAN_REQUEST,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
-  GET_CALCULATOR_CONFIG_REQUEST,
-  GET_CALCULATOR_CONFIG_SUCCESS,
-  GET_CALCULATOR_CONFIG_ERROR,
 } from './constant';
 
 export const getCalculatorConfigAction = (name?: any) => ({
@@ -92,7 +95,22 @@ export const errorMakeOldCardPaymentAction = (error: any) => ({
   payload: error,
 });
 
-export const getLoanRequestObject = (error: any) => ({
-  type: LOAN_REQUEST,
-  payload: error,
+//? Loans Screen | Installments | Loan Details
+
+export const getLoansListAction = () => ({
+  type: GET_LOANS_LIST,
+});
+
+export const getLoansListSuccessAction = (payload: any) => ({
+  type: GET_LOANS_LIST_SUCCESS,
+  payload,
+});
+
+export const getLoansListFailed = (e: unknown) => ({
+  type: GET_LOANS_LIST_FAILED,
+  payload: e,
+});
+
+export const resetGetLoansState = () => ({
+  type: GET_LOANS_LIST_RESET,
 });

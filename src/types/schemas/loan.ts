@@ -1,3 +1,5 @@
+import { InstallmentStatus } from './InstallmentStatus';
+
 export interface IncomeDetails {
   availableDbrRoom: number;
   dbr: number;
@@ -214,6 +216,17 @@ export interface Loan {
       iscoreDetails: string[];
     };
   };
+}
+
+export interface LoanData {
+  loanId: string;
+  dueDate: string;
+  status: InstallmentStatus;
+  dueAmount: string;
+  paidAmount: string;
+  paidInstallments: string;
+  totalInstallments: string;
+  active: boolean;
 }
 
 export interface LoansResponse {
