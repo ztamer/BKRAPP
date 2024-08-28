@@ -1,10 +1,9 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 
 interface Step {
   label?: string;
@@ -15,12 +14,10 @@ export type StepsProp = Step[];
 
 interface StepperProps {
   steps: StepsProp;
-  width?: number;
 }
 
-const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
+const Stepper: React.FC<StepperProps> = ({ steps }) => {
   const { gutters, layout, borders } = useTheme();
-  const initalWidth = (SCREEN_WIDTH / steps.length) * 0.9;
 
   return (
     <View
@@ -42,11 +39,6 @@ const Stepper: React.FC<StepperProps> = ({ steps, width }) => {
                     step.status === 'done' || step.status === 'current'
                       ? styles.activeLine
                       : styles.inactiveLine,
-                    {
-                      width: width
-                        ? moderateScale(width)
-                        : moderateScale(initalWidth),
-                    },
                   ]}
                 />
                 <View
@@ -93,11 +85,14 @@ const styles = StyleSheet.create({
     height: 8,
     borderTopLeftRadius: moderateScale(10),
     borderBottomLeftRadius: moderateScale(10),
+    width: Dim.getDimension(60),
   },
   activeLine: {
     backgroundColor: '#C3D72D',
     borderRadius: moderateScale(10),
     zIndex: 9,
+    width: Dim.getDimension(60),
+    marginRight: moderateScale(-2),
   },
   passedStep: {
     backgroundColor: '#C3D72D',
@@ -105,6 +100,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: moderateScale(0),
     borderBottomLeftRadius: moderateScale(0),
     zIndex: 10,
+    width: Dim.getDimension(65),
   },
   inactiveLine: {
     backgroundColor: '#DEEBED',
@@ -112,6 +108,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: moderateScale(10),
     zIndex: 0,
     marginLeft: moderateScale(-4),
+    width: Dim.getDimension(60),
   },
 });
 
