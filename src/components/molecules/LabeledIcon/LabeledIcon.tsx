@@ -4,6 +4,8 @@ import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { FontColors } from '@/types/theme/fonts';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
 
 interface LabeledIconProps {
   leftIcon?: React.ReactNode;
@@ -28,15 +30,21 @@ const LabeledIcon: React.FC<LabeledIconProps> = ({
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={[layout.row, layout.center, style]}>
-      {leftIcon && <View style={[gutters.marginRight_5]}>{leftIcon}</View>}
+      style={[
+        layout.row,
+        layout.center,
+        style,
+        gutters.columnGap_5,
+        i18next.language === Languages.AR && layout.rowReverse,
+      ]}>
+      {leftIcon && <View>{leftIcon}</View>}
       <BaseText
         color={color ?? 'dark'}
         variant={TextVariant.M}
         style={[gutters.marginRight_5, underlineLabel && fonts.textUnderLine]}>
         {label}
       </BaseText>
-      {rightIcon && <View style={[gutters.marginRight_5]}>{rightIcon}</View>}
+      {rightIcon && <View>{rightIcon}</View>}
     </TouchableOpacity>
   );
 };

@@ -82,5 +82,6 @@
   "logout": "logout",
   "ask_logout": "logout ?",
   "logout_confirm": "Are you sure you want to log out from Lime?",
-  "logout_accept": "Yes, Log Out"
+  "logout_accept": "Yes, Log Out",
+  "edit": "Edit"
 }
