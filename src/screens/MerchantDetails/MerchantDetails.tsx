@@ -1,7 +1,7 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { DropDownSelectBox, Spacer } from '@/components/molecules';
-import { BackIcon, NetworkIcon } from '@/components/atoms/Icons';
+import { BackIcon, NetworkIcon, SendIcon } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
 import { SafeScreen } from '@/components/template';
@@ -226,8 +226,25 @@ function MerchantDetailsScreen({
       label: 'Address',
       description: merchantBranchDetails?.address,
       icon: (
-        <NetworkIcon width={moderateScale(18)} height={moderateScale(18)} />
+        <TouchableOpacity
+          style={{ justifyContent: 'center' }}
+          onPress={() => {
+            if (
+              merchantBranchDetails &&
+              merchantBranchDetails?.latitude &&
+              merchantBranchDetails?.longitude
+            ) {
+              Linking.openURL(
+                `https://www.google.com/maps/search/?api=1&query=${merchantBranchDetails?.latitude},${merchantBranchDetails?.longitude}`,
+              );
+            }
+          }}>
+          <SendIcon width={moderateScale(18)} height={moderateScale(18)} />
+        </TouchableOpacity>
       ),
+      style: {
+        color: colors.primaryLimeDark,
+      },
     },
     {
       label: 'Curriculum',
@@ -456,15 +473,25 @@ function MerchantDetailsScreen({
                           {tab.label}
                         </BaseText>
                       </View>
-                      <View style={{ flex: 1 }}>
+                      <View
+                        style={{
+                          flex: 1,
+                          flexDirection: 'row',
+                          justifyContent: 'flex-end',
+                        }}>
                         <BaseText
                           variant={TextVariant.M}
                           weight={TextWeight.Bold}
-                          style={{
-                            fontSize: moderateScale(16),
-                          }}>
+                          style={[
+                            tab?.style,
+                            {
+                              fontSize: moderateScale(16),
+                            },
+                          ]}>
                           {tab.description}
                         </BaseText>
+                        <Spacer width={moderateScale(10)} />
+                        {tab?.icon}
                       </View>
                     </View>
                   ))}
