@@ -98,7 +98,7 @@ const UserInformationScreen =
             : task.form;
         setStepperObj(formObj.name as string);
       }
-      if (Number(task?.data?.approved_amount) > 0) {
+      if (Number(task?.data?.approved_amount ?? 0) > 0) {
         setUserData((prev: any) => {
           return {
             ...prev,
