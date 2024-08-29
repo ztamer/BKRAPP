@@ -21,3 +21,4 @@ export { default as BackArrowIcon } from './back-arrow-icon.svg';
 export { default as CustomNotificationIcon } from './NotificationIcon.svg';
 export { default as CustomSearchIcon } from './SearchIcon.svg';
 export { default as NavigationRightArrowIcon } from './NavigationRightArrowIcon.svg';
+export { default as DropDownArrowIcon } from './dropdown-arrow.svg';

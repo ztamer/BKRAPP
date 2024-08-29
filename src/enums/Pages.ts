@@ -48,6 +48,8 @@ export enum Modals {
   EDIT_ADDRESS = 'EditAddress',
   TRIGGER_INTEREST_RATE = 'triggerInterestRate',
   TERMS_AND_CONDITIONS = 'terms&conditions',
+  EDUCATION_LEVEL_SELECTION = 'EducationLevelSelection',
+  GRADE_SELECTION = 'GradeSelection',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

@@ -1,5 +1,11 @@
 import { FC, useEffect, useState } from 'react';
-import { View, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  Text,
+  TouchableWithoutFeedback,
+  ScrollView,
+} from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -71,21 +77,25 @@ const AnimatedSelect = <R extends string>({
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
 
-  return options.map(option => (
-    <Option
-      key={option.value}
-      label={option.label}
-      isSelected={
-        selectedOption
-          ? selectedOption === option.value
-          : defaultValue === option.value
-      }
-      onSelect={() => {
-        setSelectedOption(option.value);
-        onChange(option.value);
-      }}
-    />
-  ));
+  return (
+    <ScrollView>
+      {options.map(option => (
+        <Option
+          key={option.value}
+          label={option.label}
+          isSelected={
+            selectedOption
+              ? selectedOption === option.value
+              : defaultValue === option.value
+          }
+          onSelect={() => {
+            setSelectedOption(option.value);
+            onChange(option.value);
+          }}
+        />
+      ))}
+    </ScrollView>
+  );
 };
 
 const useStyles = (fonts: Fonts, colors: Colors) =>
