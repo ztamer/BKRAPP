@@ -144,19 +144,19 @@ const ProfileScreen = ({
   };
   const handleNavigateToItem = (id: number) => {
     switch (id) {
-      case 2:
+      case 1:
         navigation.navigate(Pages.FAQ_SCREEN);
         break;
-      case 3:
+      case 2:
         navigation.navigate(Pages.HOW_IT_WORKS);
         break;
-      case 4:
+      case 3:
         navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
         break;
-      case 5:
+      case 4:
         navigation.navigate(Pages.PAYMENT_METHODS);
         break;
-      case 6:
+      case 5:
         navigation.navigate(Pages.TERMS_CONDITIONS_SCREEN);
         break;
       default:
