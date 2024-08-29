@@ -67,6 +67,7 @@ function MerchantDetailsScreen({
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<number>();
   const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
+  const scrollViewRef = React.useRef<ScrollView>(null);
 
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -287,7 +288,7 @@ function MerchantDetailsScreen({
       }
       loading={merchantDetailsLoading}
       displayBackIcon>
-      <ScrollView>
+      <ScrollView ref={scrollViewRef}>
         <View>
           <View
             style={[
@@ -586,6 +587,7 @@ function MerchantDetailsScreen({
                     <DropDownSelectBox
                       setSelected={val => {
                         setSelectedAcademicYear(toNumber(val));
+                        scrollViewRef.current?.scrollToEnd();
                       }}
                       data={academicYears}
                       save={'key'}
