@@ -8,14 +8,12 @@ import { IllustratedCardItem } from '@/components/organism';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { useTranslation } from 'react-i18next';
-import { CardIcon } from '@/components/atoms/Icons';
-import { moderateScale } from '@/helpers/dim';
-import { BaseButton, BaseText } from '@/components/atoms';
+import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const PaymentMethodsScreen =
   ({}: UserProfileScreenProps<Pages.PAYMENT_METHODS>) => {
-    const { layout, gutters, images, borders, common } = useTheme();
+    const { layout, gutters, images, common } = useTheme();
     const { t } = useTranslation(['loan']);
     const PAYMENT_METHODS_LIST_MOCK = [
       {
@@ -56,28 +54,6 @@ const PaymentMethodsScreen =
               imgHeight={200}
               badgeText={'Quickest'}
             />
-            <View style={[layout.center]}>
-              <BaseButton
-                type={'darkPrimary'}
-                style={[
-                  borders.rounded_50,
-                  gutters.marginHorizontal_10,
-                  gutters.marginTop_20,
-                ]}
-                onPress={() => {}}
-                label={t('PaymentMethodScreen.Btn_Label')}
-                width={moderateScale(320)}
-                height={moderateScale(55)}
-                labelStyle={[{ color: '#C3D72D' }]}
-                withShadow
-                leftIcon={
-                  <CardIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                  />
-                }
-              />
-            </View>
             <View
               style={[
                 common.dividerLarge,

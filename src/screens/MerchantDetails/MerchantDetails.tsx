@@ -1,12 +1,21 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { DropDownSelectBox, Spacer } from '@/components/molecules';
-import { BackIcon, NetworkIcon, SendIcon } from '@/components/atoms/Icons';
+import { Spacer } from '@/components/molecules';
+import {
+  BackIcon,
+  DropDownArrowIcon,
+  NetworkIcon,
+  SendIcon,
+} from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
-import { SafeScreen } from '@/components/template';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+} from '@/components/template';
 import { Languages } from '@/enums/Languages';
-import { Pages } from '@/enums/Pages';
+import { Pages, Modals } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { MerchantModule } from '@/store/localStore';
@@ -29,8 +38,7 @@ import {
   BusinessProcessModule,
 } from '@retail/rise-frontend-state-management';
 import i18next from 'i18next/index';
-import { toNumber } from 'lodash';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -50,12 +58,14 @@ import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 import { APIS } from '@/config/endPoints';
 import { isIOS, isRTL } from '@/helpers/utils';
+import { BottomSheetScrollView, BottomSheetModal } from '@gorhom/bottom-sheet';
+import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
 
 function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { t } = useTranslation(['loan']);
+  const { t } = useTranslation(['loan', 'merchant']);
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
@@ -65,9 +75,12 @@ function MerchantDetailsScreen({
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
   const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedCurriculum, setSelectedCurriculum] = useState<number>();
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
+  const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState<string>();
   const scrollViewRef = React.useRef<ScrollView>(null);
+
+  const educationLevelSheetRef = useRef<BottomSheetModal>(null);
+  const gradeBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -81,27 +94,31 @@ function MerchantDetailsScreen({
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-  const curriculums = merchantBranchDetails?.curriculumConfig?.map?.(
-    curriculum => ({
+  const curriculums =
+    merchantBranchDetails?.curriculumConfig?.map?.(curriculum => ({
       key: curriculum.id,
       value: curriculum.nameEn,
-    }),
-  );
+    })) ?? [];
+
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
-      curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
+      curriculum =>
+        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
     )
     ?.merchantConfig?.map(academicYear => ({
       key: academicYear.id,
       value: academicYear.academicYear.nameEn,
     }));
+
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
-      curriculum => selectedCurriculum && curriculum.id === selectedCurriculum,
+      curriculum =>
+        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
     )
     ?.merchantConfig?.find(
       academicYear =>
-        selectedAcademicYear && academicYear.id === selectedAcademicYear,
+        selectedAcademicYear &&
+        academicYear.academicYear.nameEn === selectedAcademicYear,
     );
 
   useEffect(() => {
@@ -190,7 +207,7 @@ function MerchantDetailsScreen({
         merchantName: orgDetails.displayNameEn,
         merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
           curriculum =>
-            selectedCurriculum && curriculum.id === selectedCurriculum,
+            selectedCurriculum && curriculum.nameEn === selectedCurriculum,
         )?.id,
         academicYear: selectedAcademicLevel.academicYear,
         tuitionFees: {
@@ -262,8 +279,14 @@ function MerchantDetailsScreen({
     },
     {
       label: 'Annual fees',
-      description: `EGP ${merchantBranchDetails?.minimumFees ?? 0} to EGP ${
-        merchantBranchDetails?.maximumFees ?? 0
+      description: `EGP ${
+        new Intl.NumberFormat('EGP')
+          .format(merchantBranchDetails?.minimumFees ?? 0)
+          .replaceAll(' ', ',') ?? 0
+      } to EGP ${
+        new Intl.NumberFormat('EGP')
+          .format(merchantBranchDetails?.maximumFees ?? 0)
+          .replaceAll(' ', ',') ?? 0
       }`,
       expand: true,
     },
@@ -555,61 +578,87 @@ function MerchantDetailsScreen({
                 Tuition fees
               </BaseText>
 
-              <View style={[layout.row, layout.justifyBetween]}>
+              <View style={[layout.row, layout.justifyBetween, { gap: 10 }]}>
                 {curriculums && (
                   <View style={[layout.col, layout.flex_1]}>
                     <BaseText variant={TextVariant.M}>
                       {t('OrganizationDetails.Academic_Levels')}
                     </BaseText>
                     <Spacer height={moderateScale(10)} />
+                    <TouchableOpacity
+                      onPress={() => {
+                        educationLevelSheetRef.current?.present();
+                      }}
+                      style={{
+                        borderWidth: 1,
+                        borderColor: '#8ABABF',
+                        borderRadius: 12,
+                        padding: 10,
+                        paddingHorizontal: 20,
+                        height: moderateScale(56),
+                        justifyContent: 'center',
+                      }}>
+                      <View
+                        style={[
+                          layout.row,
+                          layout.center,
+                          layout.justifyBetween,
+                        ]}>
+                        <BaseText variant={TextVariant.M}>
+                          {selectedCurriculum ?? 'Education Level'}
+                        </BaseText>
 
-                    <DropDownSelectBox
-                      setSelected={val => {
-                        setSelectedCurriculum(toNumber(val));
-                      }}
-                      data={curriculums}
-                      save={'key'}
-                      inputStyles={{
-                        color: colors.gray800,
-                      }}
-                      placeholder={t('OrganizationDetails.Academic_Levels')}
-                      search={false}
-                      dropdownSelectedItemStyles={[
-                        backgrounds.primary,
-                        { color: colors.gray800 },
-                      ]}
-                      dropdownTextStyles={{ color: colors.gray800 }}
-                      maxWidth={Dim.getFullWidth() * 0.4}
-                    />
+                        <DropDownArrowIcon
+                          style={{
+                            alignSelf: 'center',
+                            marginLeft: 10,
+                          }}
+                        />
+                      </View>
+                    </TouchableOpacity>
                   </View>
                 )}
-                {academicYears && (
-                  <View style={[layout.col, layout.flex_1]}>
-                    <BaseText variant={TextVariant.M}>
-                      {t('OrganizationDetails.School_year')}
-                    </BaseText>
-                    <Spacer height={moderateScale(10)} />
-                    <DropDownSelectBox
-                      setSelected={val => {
-                        setSelectedAcademicYear(toNumber(val));
-                        scrollViewRef.current?.scrollToEnd();
-                      }}
-                      data={academicYears}
-                      save={'key'}
-                      inputStyles={{
-                        color: colors.gray800,
-                      }}
-                      placeholder={t('OrganizationDetails.School_year')}
-                      search={false}
-                      dropdownSelectedItemStyles={[
-                        backgrounds.primary,
-                        { color: colors.gray800 },
-                      ]}
-                      dropdownTextStyles={{ color: colors.gray800 }}
-                      maxWidth={Dim.getFullWidth() * 0.4}
-                    />
-                  </View>
-                )}
+                <View style={[layout.col, layout.flex_1]}>
+                  {academicYears && (
+                    <View style={[layout.col, layout.flex_1]}>
+                      <BaseText variant={TextVariant.M}>
+                        {t('OrganizationDetails.School_year')}{' '}
+                      </BaseText>
+                      <Spacer height={moderateScale(10)} />
+                      <TouchableOpacity
+                        onPress={() => {
+                          gradeBottomSheetRef?.current?.present();
+                        }}
+                        style={{
+                          borderWidth: 1,
+                          borderColor: '#8ABABF',
+                          borderRadius: 12,
+                          padding: 10,
+                          paddingHorizontal: 20,
+                          height: moderateScale(56),
+                          justifyContent: 'center',
+                        }}>
+                        <View
+                          style={[
+                            layout.row,
+                            layout.center,
+                            layout.justifyBetween,
+                          ]}>
+                          <BaseText variant={TextVariant.M}>
+                            {selectedAcademicYear ?? 'School year'}
+                          </BaseText>
+
+                          <DropDownArrowIcon
+                            style={{
+                              alignSelf: 'center',
+                              marginLeft: 10,
+                            }}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                </View>
               </View>
             </View>
           </View>
@@ -676,6 +725,71 @@ function MerchantDetailsScreen({
           )}
         </View>
       </ScrollView>
+      <BottomSheetContainer
+        name={Modals.EDUCATION_LEVEL_SELECTION}
+        ref={educationLevelSheetRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          educationLevelSheetRef &&
+          educationLevelSheetRef.current &&
+          educationLevelSheetRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              educationLevelSheetRef.current?.close();
+            }}
+            actionText={t('merchant:select_edu_level')}>
+            <SelectMerchantLevel
+              defaultValue={selectedCurriculum}
+              onChange={value => {
+                setSelectedCurriculum(value);
+                setTimeout(() => {
+                  educationLevelSheetRef.current?.close();
+                }, 1000);
+              }}
+              options={curriculums ?? []}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+      <BottomSheetContainer
+        name={Modals.GRADE_SELECTION}
+        ref={gradeBottomSheetRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          gradeBottomSheetRef &&
+          gradeBottomSheetRef.current &&
+          gradeBottomSheetRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              gradeBottomSheetRef.current?.close();
+            }}
+            actionText={t('merchant:select_grade')}>
+            <SelectMerchantLevel
+              defaultValue={selectedAcademicYear}
+              onChange={value => {
+                setSelectedAcademicYear(value);
+                setTimeout(() => {
+                  gradeBottomSheetRef.current?.close();
+                  scrollViewRef.current?.scrollToEnd({ animated: true });
+                }, 1000);
+              }}
+              options={academicYears ?? []}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
     </SafeScreen>
   );
 }
