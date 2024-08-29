@@ -107,12 +107,16 @@ const UserInformationScreen =
             : task.form;
         setStepperObj(formObj.name as string);
       }
-      if (Number(task?.data?.approved_amount ?? 0) > 0) {
+      if (
+        task?.data?.approved_amount &&
+        Number(task?.data?.approved_amount) > 0
+      ) {
         setUserData((prev: any) => {
           return {
             ...prev,
             approved_amount: task?.data?.approved_amount,
             principal_approved_amount: task?.data?.principal_approved_amount,
+            school_fees: Number(task?.data?.principal_approved_amount),
           };
         });
       }
@@ -132,6 +136,18 @@ const UserInformationScreen =
 
     const checkTaskNameToEnableStepper = (taskName: string) => {
       switch (taskName) {
+        case OnboardingForms.VALIFY_FORM:
+          return true;
+          break;
+        case OnboardingForms.APPLICANT_DETAILS:
+          return true;
+          break;
+        case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
+          return true;
+          break;
+        case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+          return true;
+          break;
         case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
           return false;
           break;
@@ -139,7 +155,7 @@ const UserInformationScreen =
           return false;
           break;
         default:
-          return true;
+          return false;
           break;
       }
     };
@@ -196,6 +212,16 @@ const UserInformationScreen =
       {},
     );
 
+    const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
+      (map: any, factor: any) => {
+        return {
+          ...map,
+          [factor.name]: factor,
+        };
+      },
+      {},
+    );
+
     const dataValifyMapper = (ocrResponse: ValifyOcrResult) => {
       let userDataObj = {};
       if (!isUserAuthenticated) {
@@ -213,7 +239,7 @@ const UserInformationScreen =
           form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
           form_date_of_birth: moment(ocrResponse.dateOfBirth, [
             'YYYY/MM/DD',
-          ]).toDate(),
+          ]).format('MM/DD/YYYY'),
           form_gender: ocrResponse.gender || '',
           form_age: ocrResponse.age || '',
           // TODO (MRM) : Remove the random generater in SIT env
@@ -221,7 +247,7 @@ const UserInformationScreen =
           form_id_number: generateRandomString(12) || '',
           form_expiration_date: moment(ocrResponse.expiryDate, [
             'YYYY/MM/DD',
-          ]).toDate(),
+          ]).format('MM/DD/YYYY'),
           form_profession: ocrResponse.profession || '',
           form_nationality: 'EGP',
           form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
@@ -245,9 +271,10 @@ const UserInformationScreen =
           academic_year_id: levelDetails.tuitionFees.id,
           admin_fees: factorMapper?.FEES_PERCENTAGE,
           interest_rate: factorMapper?.TI,
+          requested_min_value: factorIntervalMapper?.LA.startValue,
           selectPayload: {
             processInstanceId: task?.processInstanceId || '',
-            requestAmount: Number(task?.data?.requested_amount),
+            requestAmount: Number(task?.data?.school_fees),
           },
         };
       }
@@ -293,8 +320,11 @@ const UserInformationScreen =
                         ...prev,
                         selectPayload: {
                           processInstanceId: task?.processInstanceId || '',
-                          requestAmount: Number(task?.data?.school_fees),
+                          requestAmount: Number(
+                            receivedData?.data?.school_fees,
+                          ),
                         },
+                        school_fees: Number(receivedData?.data?.school_fees),
                       };
                     });
                   } else if (type === 'triggerTermsAndConditions') {

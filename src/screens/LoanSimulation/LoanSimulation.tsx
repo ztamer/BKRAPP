@@ -76,6 +76,7 @@ const LoanSimulationScreen = ({
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
+  const [userData, setUserData] = useState<any>(null);
 
   useEffect(() => {
     if (task && task.form) {
@@ -104,6 +105,19 @@ const LoanSimulationScreen = ({
           routes: [{ name: 'Home' }],
         }),
       ); // TODO should navigate on alert hide action
+      if (
+        task?.data?.approved_amount &&
+        Number(task?.data?.approved_amount) > 0
+      ) {
+        setUserData((prev: any) => {
+          return {
+            ...prev,
+            approved_amount: task?.data?.approved_amount,
+            principal_approved_amount: task?.data?.principal_approved_amount,
+            school_fees: Number(task?.data?.principal_approved_amount),
+          };
+        });
+      }
     }
   }, [task]);
 
@@ -183,9 +197,10 @@ const LoanSimulationScreen = ({
       ...(addressData || {}),
       school_fees: Number(task?.data?.principal_approved_amount),
       requested_amount: task?.data?.requested_amount,
+      requested_min_value: factorIntervalMapper?.LA.startValue,
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
-        requestAmount: Number(task?.data?.requested_amount),
+        requestAmount: Number(task?.data?.school_fees),
       },
       admin_fees: factorMapper?.FEES_PERCENTAGE,
       principal_approved_amount: task?.data?.principal_approved_amount,
@@ -219,6 +234,16 @@ const LoanSimulationScreen = ({
       return map;
     }, {});
 
+  const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
+    (map: any, factor: any) => {
+      return {
+        ...map,
+        [factor.name]: factor,
+      };
+    },
+    {},
+  );
+
   const loanRequestAdditionalData = loanRequestMapper();
 
   useEffect(() => {
@@ -247,7 +272,7 @@ const LoanSimulationScreen = ({
         task={task}
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
-        onCustomEvent={(type: string) => {
+        onCustomEvent={(type: string, receivedData: any) => {
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
@@ -256,6 +281,17 @@ const LoanSimulationScreen = ({
             triggerInterestRate?.current?.present();
           } else if (type === 'triggerTermsAndConditions') {
             termsAndConditionsRef?.current?.present();
+          } else if (type === 'recalculatePaymentPlan') {
+            setUserData((prev: any) => {
+              return {
+                ...prev,
+                selectPayload: {
+                  processInstanceId: task?.processInstanceId || '',
+                  requestAmount: Number(receivedData?.data?.school_fees),
+                },
+                school_fees: Number(receivedData?.data?.school_fees),
+              };
+            });
           }
         }}
         bgColor={
@@ -266,6 +302,7 @@ const LoanSimulationScreen = ({
         submissionData={{
           ...(addressData || {}),
           ...loanRequestAdditionalData,
+          ...userData,
         }}
       />
       <BottomSheetContainer
