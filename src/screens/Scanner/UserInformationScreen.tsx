@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import {
@@ -31,12 +32,21 @@ import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import { UserIdentityModule } from '@/store/localStore';
+import TermsAndConditions from '../LoanSimulation/TermsAndConditions';
+import { useTranslation } from 'react-i18next';
+import moment from 'moment-timezone';
 
 const UserInformationScreen =
   ({}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
     const { layout, common, gutters } = useTheme();
+    const { t } = useTranslation();
     const dispatch = useDispatch();
+    const termsAndConditions = useSelector(
+      UserIdentityModule.selectors.getTermsConditionByNameSelector,
+    );
 
+    const termsAndConditionsRef = useRef<BottomSheetModal>(null);
     const editMartialStatusRef = useRef<BottomSheetModal>(null);
 
     const [userData, setUserData] = useState<any>(null);
@@ -57,7 +67,6 @@ const UserInformationScreen =
     );
 
     const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
-    const [paymentPlanPayload, setPaymentPlanPayload] = useState<any>({});
     const [newRecievedData, setNewReceivedData] = useState<any>();
 
     useEffect(() => {
@@ -98,14 +107,12 @@ const UserInformationScreen =
             : task.form;
         setStepperObj(formObj.name as string);
       }
-      if (task?.data?.approved_amount > 0) {
+      if (Number(task?.data?.approved_amount ?? 0) > 0) {
         setUserData((prev: any) => {
           return {
             ...prev,
             approved_amount: task?.data?.approved_amount,
-            principal_approved_amount: Number(
-              task?.data?.principal_approved_amount,
-            ),
+            principal_approved_amount: task?.data?.principal_approved_amount,
           };
         });
       }
@@ -114,6 +121,28 @@ const UserInformationScreen =
     useEffect(() => {
       dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     }, []);
+
+    useEffect(() => {
+      dispatch(
+        UserIdentityModule.actions.getTermsConditionsByNameAction({
+          name: 'ACCOUNT REGISTRATION AND USE',
+        }),
+      );
+    }, []);
+
+    const checkTaskNameToEnableStepper = (taskName: string) => {
+      switch (taskName) {
+        case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
+          return false;
+          break;
+        case OnboardingForms.APPLICANT_DETAILS_V0:
+          return false;
+          break;
+        default:
+          return true;
+          break;
+      }
+    };
 
     const setStepperObj = (taskName: string) => {
       switch (taskName) {
@@ -175,20 +204,24 @@ const UserInformationScreen =
             `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
           form_first_name: ocrResponse.firstName || '',
           form_last_name: ocrResponse.fullName || '',
-          form_address_on_id: `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
           form_street: ocrResponse.street || '',
           showAddressBlock: true,
           form_police_station: ocrResponse.policeStation || '',
-          form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
           form_governorate: ocrResponse.governorate || '',
-          form_date_of_birth: formatDate(ocrResponse.dateOfBirth) || new Date(),
+          form_updated_street: ocrResponse?.street,
+          form_address_on_id: `${ocrResponse?.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
+          form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
+          form_date_of_birth: moment(ocrResponse.dateOfBirth, [
+            'YYYY/MM/DD',
+          ]).toDate(),
           form_gender: ocrResponse.gender || '',
           form_age: ocrResponse.age || '',
           // TODO (MRM) : Remove the random generater in SIT env
           form_national_id: generateRandomString(12) || '',
           form_id_number: generateRandomString(12) || '',
-          form_expiration_date:
-            formatDate(ocrResponse.expiryDate) || new Date(),
+          form_expiration_date: moment(ocrResponse.expiryDate, [
+            'YYYY/MM/DD',
+          ]).toDate(),
           form_profession: ocrResponse.profession || '',
           form_nationality: 'EGP',
           form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
@@ -199,8 +232,7 @@ const UserInformationScreen =
           transactionIdBack: ocrResponse.transactionIdBack || '',
           nbr_dependents: task?.data?.nbr_dependents || 0,
           form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-          form_updated_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-          form_updated_street: ocrResponse?.street,
+          form_updated_marital_status: task?.data?.form_marital_status,
           form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
           form_email: task?.data?.form_email || '',
           form_employment_type: task?.data?.form_employment_type || 'S',
@@ -208,7 +240,8 @@ const UserInformationScreen =
           principal_approved_amount: task?.data?.principal_approved_amount,
           plan: task?.data?.plan || false,
           // academic_year_id: levelDetails.academicYear?.id,
-          school_fees: task?.data?.requested_amount || '',
+          school_fees: Number(task?.data?.principal_approved_amount),
+          requested_amount: task?.data?.requested_amount,
           academic_year_id: levelDetails.tuitionFees.id,
           admin_fees: factorMapper?.FEES_PERCENTAGE,
           interest_rate: factorMapper?.TI,
@@ -225,7 +258,9 @@ const UserInformationScreen =
       <>
         <SafeScreen title={'Loan request'} displayBackIcon>
           <View style={gutters.paddingHorizontal_15}>
-            {stepper && <Stepper steps={stepper} />}
+            {stepper && checkTaskNameToEnableStepper(task?.name) && (
+              <Stepper steps={stepper} />
+            )}
             {task ? (
               <TaskScreen
                 taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
@@ -253,18 +288,22 @@ const UserInformationScreen =
                   } else if (type === 'editAddress') {
                     // editAddressRef?.current?.present();
                   } else if (type === 'recalculatePaymentPlan') {
-                    setPaymentPlanPayload({
-                      selectPayload: {
-                        processInstanceId: task?.processInstanceId || '',
-                        requestAmount: Number(task?.data?.school_fees),
-                      },
+                    setUserData((prev: any) => {
+                      return {
+                        ...prev,
+                        selectPayload: {
+                          processInstanceId: task?.processInstanceId || '',
+                          requestAmount: Number(task?.data?.school_fees),
+                        },
+                      };
                     });
+                  } else if (type === 'triggerTermsAndConditions') {
+                    termsAndConditionsRef?.current?.present();
                   }
                 }}
                 ocrUser={{ ...userData }}
                 submissionData={{
                   ...userData,
-                  ...paymentPlanPayload,
                 }}
               />
             ) : null}
@@ -299,6 +338,30 @@ const UserInformationScreen =
               />
             </CombinedHeaderLayout>
           </BottomSheetView>
+
+          <BottomSheetContainer
+            name={Modals.TERMS_AND_CONDITIONS}
+            ref={termsAndConditionsRef}
+            handleComponent={() => null}
+            enableDismissOnClose
+            onDismiss={() =>
+              termsAndConditionsRef &&
+              termsAndConditionsRef.current &&
+              termsAndConditionsRef.current.close()
+            }
+            snapPoints={['100%', '100%']}>
+            <BottomSheetView
+              style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+              <CombinedHeaderLayout
+                isLoading={false}
+                handleClose={() => {
+                  termsAndConditionsRef.current?.close();
+                }}
+                actionText={t('Terms & conditions')}>
+                <TermsAndConditions termsAndConditions={termsAndConditions} />
+              </CombinedHeaderLayout>
+            </BottomSheetView>
+          </BottomSheetContainer>
         </BottomSheetContainer>
       </>
     );

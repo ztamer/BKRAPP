@@ -63,5 +63,10 @@
   "already_registered": "هل لديك حساب؟",
   "login_description": "تسجيل الدخول إلى حسابك.",
   "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت",
-  "Change_language": "تغيير اللغة"
+  "Change_language": "تغيير اللغة",
+  "logout": "تسجيل الخروج",
+  "ask_logout": "تسجيل الخروج ؟",
+  "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج من Lime؟",
+  "logout_accept": "نعم، تسجيل الخروج",
+  "edit": "تعديل"
 }

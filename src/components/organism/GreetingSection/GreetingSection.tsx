@@ -8,11 +8,17 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { maskEmail } from '@/helpers/utils';
+import { moderateScale } from '@/helpers/dim';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
+  isProfileScreen?: boolean;
 }
-const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
+const GreetingSection = ({
+  isHomeScreen = true,
+  isProfileScreen = false,
+}: GreetingProps) => {
   const { fonts, layout, images } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login']);
   const isUserAuthenticated = useSelector(
@@ -42,19 +48,28 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
     );
   }
   return (
-    <View style={styles.header}>
+    <View
+      style={[
+        styles.header,
+        {
+          backgroundColor: isHomeScreen ? '#C3D72D' : 'rgba(227, 218, 214, 1)',
+        },
+      ]}>
       <View>
         <Text>
-          {currentUser &&
-            currentUser.userApp &&
-            currentUser.userApp.user &&
-            currentUser.userApp.user.firstNameAr && (
-              <BaseText weight={TextWeight.Bold}>
-                Hello, {currentUser.userApp.user.firstNameAr}
-              </BaseText>
-            )}
+          {currentUser?.userApp.user.firstNameAr && (
+            <BaseText weight={TextWeight.Bold}>
+              {isProfileScreen
+                ? currentUser?.userApp.user.fullName
+                : `Hello, ${currentUser?.userApp.user.firstNameAr}`}
+            </BaseText>
+          )}
         </Text>
-        <Text style={[fonts.textDark, fonts.size_16]}>{t('HomeDescrip')}</Text>
+        <Text style={[fonts.textDark, fonts.size_16]}>
+          {isProfileScreen
+            ? maskEmail(currentUser?.userApp.user.email)
+            : t('HomeDescrip')}
+        </Text>
       </View>
       {isHomeScreen && (
         <ImageVariant source={images.welcome.headerBg} style={styles.img} />
@@ -65,14 +80,14 @@ const GreetingSection = ({ isHomeScreen = true }: GreetingProps) => {
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
-    paddingRight: 14,
-    paddingLeft: 14,
-    paddingBottom: 60,
-    paddingTop: 60,
+    paddingRight: moderateScale(20),
+    paddingLeft: moderateScale(20),
+    paddingBottom: moderateScale(60),
+    paddingTop: moderateScale(60),
   },
   img: {
-    width: 86,
-    height: 80,
+    width: moderateScale(86),
+    height: moderateScale(80),
     objectFit: 'contain',
     position: 'absolute',
     right: 0,

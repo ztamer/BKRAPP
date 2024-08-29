@@ -111,10 +111,9 @@ const BranchLocatorScreen =
                 </BaseText>
                 <DropDownSelectBox
                   setSelected={() => handleSelectLevel()}
-                  data={citiesList}
+                  data={[]}
                   save={'key'}
                   placeholder={'Select...'}
-                  defaultOption={citiesList[0]}
                   search={false}
                   maxWidth={moderateScale(168)}
                   boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}
@@ -126,10 +125,9 @@ const BranchLocatorScreen =
                 </BaseText>
                 <DropDownSelectBox
                   setSelected={() => handleSelectLevel()}
-                  data={citiesList}
+                  data={[]}
                   save={'key'}
                   placeholder={'Select...'}
-                  defaultOption={citiesList[0]}
                   search={false}
                   maxWidth={moderateScale(168)}
                   boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}

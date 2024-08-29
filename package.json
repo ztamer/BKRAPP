@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "android": "node scripts/copy_build_extra &&  react-native run-android",
+    "copy-build-android": "node scripts/copy_build_extra",
     "ios": "node scripts/copy_build_extra &&  react-native run-ios",
     "lint": "eslint .",
     "lint:fix": "yarn lint --fix",

@@ -54,8 +54,12 @@ const BestDealsSection = ({
       <View
         key={`best-deals-pagination-event-${item}`}
         style={[
-          layout.itemsCenter,
-          { width: CARD_WIDTH, height: CARD_HEIGHT },
+          {
+            width: CARD_WIDTH + moderateScale(25),
+            height: CARD_HEIGHT,
+            marginLeft: moderateScale(-20),
+          },
+          layout.flex_1,
         ]}>
         {dealsList && dealsList[item] && showDetailsSection && (
           <View
@@ -63,7 +67,6 @@ const BestDealsSection = ({
             style={[
               backgrounds.primary,
               gutters.padding_16,
-              layout.fullWidth,
               layout.fullHeight,
               gutters.rowGap_14,
               borders.rounded_16,

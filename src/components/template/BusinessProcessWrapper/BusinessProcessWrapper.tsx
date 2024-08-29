@@ -64,7 +64,7 @@ function BusinessProcessWrapper({
             showSearchBtn={showSearchBtn}
             scroll={translationY}
           />
-          <GreetingSection isHomeScreen={false} />
+          <GreetingSection isHomeScreen={false} isProfileScreen />
         </>
       );
     }
@@ -87,7 +87,7 @@ function BusinessProcessWrapper({
           layout.top0,
           layout.right0,
           layout.left0,
-          gutters.paddingTop_180,
+          gutters.paddingTop_160,
           gutters.paddingBottom_40,
           isHomeScreen && isIOS
             ? gutters.negative_marginTop_80

@@ -27,6 +27,8 @@ import { Parser } from 'expr-eval';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
+import { Spacer } from '@/components/molecules';
+import LinearGradient from 'react-native-linear-gradient';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -298,7 +300,7 @@ const NativeLoanSimulator = ({
         />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter, gutters.marginBottom_100]}>
+        <View style={[layout.colVCenter]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -502,12 +504,12 @@ const NativeLoanSimulator = ({
                     )
                       ? 0
                       : formatAmount(
-                          Math.round(
-                            toNumber(
-                              requestedAmount + Number(resultSet?.['FEES_AMT']),
-                            ),
-                          ) ?? 0,
-                        )}
+                        Math.round(
+                          toNumber(
+                            requestedAmount + Number(resultSet?.['FEES_AMT']),
+                          ),
+                        ) ?? 0,
+                      )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
@@ -641,16 +643,19 @@ const NativeLoanSimulator = ({
               </View>
             </View>
           </View>
-          {/* <LinearGradient
-            colors={['#4c669f', '#3b5998', '#192f6a']}
-            style={[{
-              flex: 1,
-              paddingLeft: 15,
-              paddingRight: 15,
-              borderRadius: 5,
-            }, layout.fullWidth]}>
-            <Spacer height={moderateScale(70)} />
-          </LinearGradient> */}
+
+          <LinearGradient
+            colors={[
+              'rgba(195, 215, 45, 0.1)',
+              'rgba(195, 215, 45, 0)',
+              'rgba(0, 106, 115, 0)',
+              'rgba(0, 106, 115, 0.1)',
+            ]}
+            start={{ x: 0.0, y: 0.5 }}
+            end={{ x: 1.0, y: 0.5 }}
+            style={[layout.fullWidth, { marginTop: -30, zIndex: -99 }]}>
+            <Spacer height={moderateScale(120)} />
+          </LinearGradient>
         </View>
       </ScrollView>
       <BottomSheetContainer
@@ -658,7 +663,7 @@ const NativeLoanSimulator = ({
         ref={infoModalRef}
         handleComponent={() => <View />}
         enableDismissOnClose
-        onDismiss={() => {}}
+        onDismiss={() => { }}
         snapPoints={['35%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
@@ -695,7 +700,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.15,
     shadowRadius: 32,
-    elevation: 5,
   },
   background: {
     height: '100%',

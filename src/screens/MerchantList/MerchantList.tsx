@@ -5,12 +5,14 @@ import {
   RefreshControl,
   TouchableOpacity,
   View,
+  StyleSheet,
 } from 'react-native';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+  getMerchantLoaderSelector,
   selectMerchantCurriculumList,
   selectMerchantIsLastPage,
   selectMerchantList,
@@ -39,6 +41,9 @@ import SafeScreen, {
   EmptyViewComponent,
 } from '@/components/template/SafeScreen/SafeScreen';
 import { AccountStatus } from '@/store/localStore/merchantStore/types';
+import ContactUs from './ContactUs';
+import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
+import { BaseTextFlatList } from '@/components/atoms/BaseText/BaseTextFlatList';
 
 const MerchantList = ({
   navigation,
@@ -48,10 +53,7 @@ const MerchantList = ({
   const { t } = useTranslation(['common']);
   const { layout, gutters, borders, backgrounds } = useTheme();
 
-  const verticalRef = useRef<FlatList>(null);
-  const flatListRefs = useRef<{
-    [key: string]: FlatList<MerchantBranchDto> | null;
-  }>({});
+  const scrollRef = useRef<FlatList<any>>(null);
 
   const [refreshing, setRefreshing] = useState(false);
   const merchantCategory: IMerchantType | undefined =
@@ -61,14 +63,11 @@ const MerchantList = ({
     [key: string]: MerchantBranchDto[] | null;
   } | null>({});
 
-  const [selectedUniversities, setSelectedUniversities] = useState<{
-    [key: string]: MerchantBranchDto[] | null;
-  } | null>(null);
   const [curuclim, setCurculm] = useState<string | undefined>(undefined);
 
   const [startingLetters, setStartingLetters] = useState<string[] | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
-  const [, setScrollIndex] = useState<number>(0);
+
   const [selectedSystem, setSelectedSystem] = useState<number>(0);
   const [educationalSystem, setEducationalSystem] = useState<
     EducationalSystem[] | null
@@ -79,6 +78,7 @@ const MerchantList = ({
   const currentMerchantPage = useSelector(selectMerchantPage);
   const curriculumList = useSelector(selectMerchantCurriculumList);
   const isLastPage = useSelector(selectMerchantIsLastPage);
+  const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
 
   useEffect(() => {
     if (merchantCategory) {
@@ -131,16 +131,6 @@ const MerchantList = ({
       );
     }
   }, [curuclim, currentMerchantPage]);
-
-  useEffect(() => {
-    if (
-      selectedLetter !== '#' &&
-      selectedLetter != null &&
-      groupedUniversities != null
-    ) {
-      setSelectedUniversities(groupedUniversities[selectedLetter]);
-    }
-  }, [selectedLetter, groupedUniversities]);
 
   useEffect(() => {
     handleQuery(0);
@@ -231,6 +221,7 @@ const MerchantList = ({
         navigateToDetails={() => {
           handleApplyLoanBtn(item);
         }}
+        direction={Direction.VERTICAL}
         item={item}
       />
     </View>
@@ -243,60 +234,27 @@ const MerchantList = ({
     setRefreshing(false);
   };
 
-  const scrollToLetter = (letter: string, index: number) => {
-    setScrollIndex(index);
+  const scrollToLetter = (letter: string) => {
     setSelectedLetter(letter);
   };
 
-  // useEffect(() => {
-  //   if (
-  //     startingLetters &&
-  //     selectedLetter &&
-  //     verticalRef &&
-  //     verticalRef.current
-  //   ) {
-  //     verticalRef.current.scrollToOffset({ animated: true, offset: 0 });
-  //   }
-  // }, [selectedLetter, startingLetters?.length, scrollIndex, verticalRef]);
-
-  const assignRef = (ref: FlatList<any>, letter: string) => {
-    if (ref) {
-      flatListRefs.current[letter] = ref;
-    }
+  const scrollToIndex = (index: number) => {
+    scrollRef?.current?.scrollToIndex({
+      index,
+    });
   };
 
   const renderHorizontalFlatList = ({ item: letter }: { item: string }) => (
     <View key={letter} style={[layout.fullWidth, layout.relative]}>
-      <BaseText variant={TextVariant.H3} textAlign={'center'} line={'through'}>
+      <BaseTextFlatList
+        variant={TextVariant.H3}
+        textAlign={'center'}
+        line={'through'}>
         {letter}
-      </BaseText>
+      </BaseTextFlatList>
       <FlatList
-        ref={ref => {
-          if (ref) assignRef(ref, letter);
-        }}
         style={[layout.fullWidth, layout.relative]}
         data={groupedUniversities?.[letter]}
-        horizontal={false}
-        numColumns={2}
-        renderItem={renderItem}
-        keyExtractor={(university, index) =>
-          `merchant-${university?.merchant?.id ?? ''}-${index}`
-        }
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        ListEmptyComponent={EmptyViewComponent}
-      />
-    </View>
-  );
-
-  const renderSelectedUniversities = ({ item: letter }: { item: string }) => (
-    <View key={letter} style={[layout.fullWidth, layout.relative]}>
-      <FlatList
-        ref={ref => {
-          if (ref) assignRef(ref, letter);
-        }}
-        style={[layout.fullWidth, layout.relative]}
-        data={selectedUniversities ?? []}
         horizontal={false}
         numColumns={2}
         renderItem={renderItem}
@@ -369,7 +327,11 @@ const MerchantList = ({
             renderItem={({ item, index }) => (
               <AlphabetButton
                 letter={item}
-                scrollTo={i => scrollToLetter(i, index)}
+                scrollTo={i => {
+                  scrollToLetter(i);
+
+                  scrollToIndex(index);
+                }}
                 selectedChar={selectedLetter}
               />
             )}
@@ -389,72 +351,63 @@ const MerchantList = ({
           </View>
         ) : null}
 
-        {/**vertical merchants list */}
-        {selectedLetter !== '#' ? (
-          <>
-            <BaseText
-              variant={TextVariant.H3}
-              textAlign={'center'}
-              line={'through'}>
-              {selectedLetter}
-            </BaseText>
-            <FlatList
-              data={universitiesList}
-              keyExtractor={item => item}
-              nestedScrollEnabled
-              ref={verticalRef}
-              style={[
-                layout.fullWidth,
-                layout.fullHeight,
-                layout.relative,
-                layout.shrink,
-                gutters.marginBottom_40,
-              ]}
-              contentContainerStyle={[gutters.paddingBottom_100]}
-              // onEndReached={handleEndReached}
-              renderItem={renderSelectedUniversities}
-              onEndReachedThreshold={0.1}
-              ListEmptyComponent={EmptyViewComponent}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  colors={['#0034AF']}
-                  tintColor={'#0034AF'}
-                />
-              }
-            />
-          </>
-        ) : (
-          <FlatList
-            data={startingLetters}
-            keyExtractor={item => item}
-            nestedScrollEnabled
-            ref={verticalRef}
-            style={[
-              layout.fullWidth,
-              layout.fullHeight,
-              layout.relative,
-              layout.shrink,
-              gutters.marginBottom_40,
-            ]}
-            contentContainerStyle={[gutters.paddingBottom_100]}
-            onEndReached={handleEndReached}
-            renderItem={renderHorizontalFlatList}
-            onEndReachedThreshold={0.1}
-            ListEmptyComponent={EmptyViewComponent}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={handleRefresh}
-                colors={['#0034AF']}
-                tintColor={'#0034AF'}
-              />
+        <FlatList
+          data={startingLetters}
+          keyExtractor={item => item}
+          nestedScrollEnabled
+          ref={scrollRef}
+          style={[
+            layout.fullWidth,
+            layout.fullHeight,
+            layout.relative,
+            layout.shrink,
+            gutters.marginBottom_40,
+          ]}
+          contentContainerStyle={[gutters.paddingBottom_100]}
+          onEndReached={handleEndReached}
+          renderItem={renderHorizontalFlatList}
+          onEndReachedThreshold={0.1}
+          // eslint-disable-next-line consistent-return
+          ListFooterComponent={() => {
+            if (!merchantDetailsLoading) {
+              return (
+                <View>
+                  <View style={styles.container}>
+                    <View style={styles.line} />
+                  </View>
+                  <View style={[gutters.marginTop_15, gutters.padding_10]}>
+                    <ContactUs />
+                  </View>
+                </View>
+              );
             }
-          />
-        )}
+          }}
+          ListEmptyComponent={EmptyViewComponent}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              colors={['#0034AF']}
+              tintColor={'#0034AF'}
+            />
+          }
+        />
       </View>
     </SafeScreen>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  line: {
+    width: '100%',
+    height: 3,
+    backgroundColor: '#DEEBED',
+  },
+});
 
 export default MerchantList;

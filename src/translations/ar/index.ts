@@ -5,3 +5,4 @@ export { default as loan } from './loan.json';
 export { default as startup } from './startup.json';
 export { default as scanner } from './scanner.json';
 export { default as welcome } from './welcome.json';
+export { default as profile } from './profile.json';

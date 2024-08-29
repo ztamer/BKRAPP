@@ -97,40 +97,48 @@ function TipsScreen() {
   const renderText: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
-        style={[layout.fullWidth, layout.center, gutters.paddingHorizontal_20]}>
-        <Text
-          key={`tip-title-${item}`}
-          style={[
-            fonts.textDark,
-            fonts.alignCenter,
-            fonts.bold,
-            gutters.marginTop_20,
-            {
-              fontSize: moderateScale(37),
-            },
-          ]}>
-          {i18next.language === Languages.AR
-            ? TIPS_DATA[item].titleAR
-            : TIPS_DATA[item].title}
-        </Text>
-        <BaseText
-          key={`tip-text-${item}`}
-          variant={TextVariant.M}
-          weight={TextWeight.Regular}
-          style={[
-            fonts.gray500,
-            fonts.alignCenter,
-            gutters.marginTop_20,
-            gutters.paddingHorizontal_20,
-            {
-              fontSize: Dim.getDimension(16),
-              lineHeight: 24,
-            },
-          ]}>
-          {i18next.language === Languages.AR
-            ? TIPS_DATA[item].descriptionAR
-            : TIPS_DATA[item].description}
-        </BaseText>
+        style={[
+          layout.fullWidth,
+          layout.center,
+          gutters.paddingHorizontal_20,
+          layout.flex_1,
+        ]}>
+        <View>
+          <Text
+            key={`tip-title-${item}`}
+            style={[
+              fonts.textDark,
+              fonts.alignCenter,
+              fonts.bold,
+              gutters.marginTop_10,
+              {
+                fontSize: moderateScale(37),
+              },
+            ]}>
+            {i18next.language === Languages.AR
+              ? TIPS_DATA[item].titleAR
+              : TIPS_DATA[item].title}
+          </Text>
+        </View>
+        <View>
+          <BaseText
+            key={`tip-text-${item}`}
+            variant={TextVariant.M}
+            weight={TextWeight.Regular}
+            style={[
+              fonts.gray500,
+              fonts.alignCenter,
+              gutters.marginTop_20,
+              {
+                fontSize: Dim.getDimension(16),
+                lineHeight: 24,
+              },
+            ]}>
+            {i18next.language === Languages.AR
+              ? TIPS_DATA[item].descriptionAR
+              : TIPS_DATA[item].description}
+          </BaseText>
+        </View>
       </View>
     );
   };
@@ -237,7 +245,7 @@ function TipsScreen() {
             layout.row,
             layout.itemsEnd,
             gutters.paddingHorizontal_16,
-            { gap: 5 },
+            { gap: 20 },
           ]}>
           {progressIndex !== 0 && (
             <BaseButton

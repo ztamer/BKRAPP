@@ -78,5 +78,10 @@
   "LOAN_ENHANCEMENT_DOCUMENTS": "Loan request",
   "CUSTOMER_ADDITIONAL_DETAILS_FORM": "Loan request",
   "CONGRATULATION_SCREEN_MOBILE": "Congratulations",
-  "Change_language": "Change language"
+  "Change_language": "Change language",
+  "logout": "logout",
+  "ask_logout": "logout ?",
+  "logout_confirm": "Are you sure you want to log out from Lime?",
+  "logout_accept": "Yes, Log Out",
+  "edit": "Edit"
 }
