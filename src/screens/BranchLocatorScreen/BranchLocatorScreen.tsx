@@ -24,7 +24,6 @@ export interface BranchsDataItem {
   status: string;
   // value: string | number;
 }
-
 const handleSelectLevel = () => {};
 
 const BranchLocatorScreen =
