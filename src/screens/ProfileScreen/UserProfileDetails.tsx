@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  ScrollView,
+  StyleProp,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
@@ -8,13 +14,17 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { ArrowLineIcon, EditIcon } from '@/components/atoms/Icons';
+import { EditIcon, NavigationRightArrowIcon } from '@/components/atoms/Icons';
 import ToggleSwitch from 'toggle-switch-react-native';
 import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
 import { useTranslation } from 'react-i18next';
+import { maskEmail, maskPhoneNumber } from '@/helpers/utils';
+import { moderateScale } from '@/helpers/dim';
+import i18next from '@/translations';
+import { Languages } from '@/enums/Languages';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -29,7 +39,7 @@ const UserProfileDetails = ({
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const { t } = useTranslation(['common', 'profile']);
+  const { t } = useTranslation(['profile', 'common']);
   const [biometricIdStatus, setBiometricIdStatus] = useState<boolean>(false);
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
@@ -87,85 +97,107 @@ const UserProfileDetails = ({
       });
   };
   useEffect(() => {
-    if (currentUser && currentUser?.userApp?.user) {
+    if (currentUser?.userApp?.user) {
       const data: UserPersonalDataItem[] = [
         {
           key: 'MOBILE',
-          label: 'Phone number',
-          value: currentUser?.userApp?.user?.phoneNumber,
+          label: 'phone_number',
+          value: maskPhoneNumber(currentUser.userApp.user?.phoneNumber),
         },
         {
           key: 'EMAIL',
-          label: 'Email address',
-          value: currentUser?.userApp?.user?.email,
+          label: 'email',
+          value: maskEmail(currentUser.userApp.user?.email),
         },
         { key: 'PASSWORD', label: 'Password', value: '**********' },
         {
           key: 'EMPLOYMENT',
-          label: 'Work info',
-          value: currentUser?.userApp?.user?.employedType,
+          label: 'work_info',
+          value: currentUser.userApp.user?.employedType,
         },
         {
           key: 'CHILDREN',
-          label: 'Number of children',
-          value: currentUser?.userApp?.user?.nbrDependents,
+          label: 'number_of_children',
+          value: t('profile:number_children', {
+            x: currentUser.userApp.user?.nbrDependents,
+          }),
         },
       ];
       setUserPersonalData(data);
     }
   }, [currentUser]);
   return (
-    <SafeScreen title={'Personal info'} displayBackIcon>
-      <ScrollView
-        style={[
-          layout.fullHeight,
-          gutters.marginBottom_40,
-          gutters.marginHorizontal_14,
-        ]}>
-        <BaseText variant={TextVariant.M}>
+    <SafeScreen title={t('personal_infos')} displayBackIcon>
+      <ScrollView style={[layout.fullHeight, gutters.marginBottom_40]}>
+        <BaseText
+          color={'gray200'}
+          variant={TextVariant.M}
+          weight={TextWeight.Regular}
+          style={[gutters.marginHorizontal_14]}>
           {t('profile:personal_infos_params_description')}
         </BaseText>
-        {userPersonalData &&
-          userPersonalData.map(item => (
-            <View key={item.key}>
-              <View
-                style={[
-                  layout.row,
-                  layout.justifyBetween,
-                  gutters.marginVertical_16,
-                ]}>
-                <View style={gutters.rowGap_5}>
-                  <BaseText color={'gray200'} variant={TextVariant.M}>
-                    {item.label}
-                  </BaseText>
-                  <BaseText variant={TextVariant.M}>{item.value}</BaseText>
+
+        <View
+          style={[
+            gutters.rowGap_12,
+            gutters.marginVertical_20,
+            gutters.marginHorizontal_14,
+          ]}>
+          {userPersonalData &&
+            userPersonalData.map(item => (
+              <View key={item.key}>
+                <View
+                  style={[
+                    layout.row,
+                    layout.justifyBetween,
+                    i18next.language === Languages.AR && layout.rowReverse,
+                  ]}>
+                  <View style={gutters.rowGap_5}>
+                    <BaseText
+                      color={'gray200'}
+                      variant={TextVariant.M}
+                      weight={TextWeight.Regular}>
+                      {t(item.label, item.label)}
+                    </BaseText>
+                    <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                      {item.value}
+                    </BaseText>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => {
+                      if (item.key === 'MOBILE') {
+                        navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                          isMobileEdit: true,
+                        });
+                      } else if (item.key === 'EMAIL') {
+                        navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                          isMobileEdit: false,
+                        });
+                      } else if (item.key === 'PASSWORD') {
+                        navigation.navigate(Pages.EDIT_PASSWORD);
+                      }
+                    }}
+                    style={[
+                      layout.row,
+                      layout.center,
+                      gutters.columnGap_10,
+                      i18next.language === Languages.AR && layout.rowReverse,
+                    ]}>
+                    <BaseText
+                      style={[fonts.primary]}
+                      weight={TextWeight.Bold}
+                      variant={TextVariant.M}>
+                      {t('common:edit')}
+                    </BaseText>
+                    <EditIcon
+                      width={moderateScale(19)}
+                      height={moderateScale(19)}
+                    />
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                  onPress={() => {
-                    if (item.key === 'MOBILE') {
-                      navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
-                        isMobileEdit: true,
-                      });
-                    } else if (item.key === 'EMAIL') {
-                      navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
-                        isMobileEdit: false,
-                      });
-                    } else if (item.key === 'PASSWORD') {
-                      navigation.navigate(Pages.EDIT_PASSWORD);
-                    }
-                  }}
-                  style={[layout.row, layout.center, gutters.columnGap_5]}>
-                  <BaseText
-                    style={[fonts.primary]}
-                    weight={TextWeight.Bold}
-                    variant={TextVariant.M}>
-                    {t('common:edit')}
-                  </BaseText>
-                  <EditIcon width={20} />
-                </TouchableOpacity>
               </View>
-            </View>
-          ))}
+            ))}
+        </View>
         <View>
           <View
             style={[
@@ -175,49 +207,36 @@ const UserProfileDetails = ({
               layout.fullWidth,
             ]}
           />
-          {/* <View
-            style={[
-              layout.row,
-              layout.justifyBetween,
-              gutters.marginVertical_16,
-            ]}>
-            <View style={gutters.rowGap_5}>
-              <BaseText color={'gray200'} variant={TextVariant.M}>
-                Manage my cards
-              </BaseText>
-              <BaseText variant={TextVariant.M}>No cards saved</BaseText>
-            </View>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate(Pages.MANAGE_SAVED_CARDS);
-              }}
-              style={[layout.row, layout.center]}>
-              <ArrowLineIcon />
-            </TouchableOpacity>
-          </View>
-          <View
-            style={[
-              common.divider,
-              layout.center,
-              layout.itemsCenter,
-              layout.fullWidth,
-            ]}
-          /> */}
         </View>
-        <View>
+        <View style={[gutters.marginHorizontal_14]}>
           <View
             style={[
               layout.row,
               layout.justifyBetween,
               gutters.marginVertical_16,
+              i18next.language === Languages.AR && layout.rowReverse,
             ]}>
-            <BaseText variant={TextVariant.M}>Biometric ID</BaseText>
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              {t('biometric_id')}
+            </BaseText>
             <ToggleSwitch
               disabled
               isOn={biometricIdStatus}
               onColor={'#0F4B8D'}
               offColor={'#B0BBD2'}
               size={'medium'}
+              thumbOnStyle={{ backgroundColor: '#006A73' }}
+              trackOnStyle={{
+                backgroundColor: 'white',
+                borderWidth: 1,
+                borderColor: '#006A73',
+              }}
+              trackOffStyle={{
+                backgroundColor: 'white',
+                borderWidth: 1,
+                borderColor: '#006A73',
+              }}
+              thumbOffStyle={{ backgroundColor: '#006A73' }}
               onToggle={isOn => {
                 setBiometricIdStatus(isOn);
                 void isTouchIdSupported();
@@ -233,40 +252,32 @@ const UserProfileDetails = ({
             ]}
           />
         </View>
-        <View>
+        <View style={[gutters.marginHorizontal_14]}>
           <View
             style={[
               layout.row,
               layout.justifyBetween,
               gutters.marginVertical_16,
+              i18next.language === Languages.AR && layout.rowReverse,
             ]}>
-            <BaseText variant={TextVariant.M}>Uploaded documents</BaseText>
+            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+              {t('uploaded_documents')}
+            </BaseText>
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate(Pages.UPLOADED_DOCUMENTS);
               }}
               style={[layout.row, layout.center]}>
-              <ArrowLineIcon />
+              <NavigationRightArrowIcon
+                style={
+                  i18next.language === Languages.AR
+                    ? (layout.rotate180 as StyleProp<ViewStyle>)
+                    : undefined
+                }
+              />
             </TouchableOpacity>
           </View>
         </View>
-        {/* <View>
-          <View
-            style={[
-              layout.row,
-              layout.justifyBetween,
-              gutters.marginVertical_16,
-            ]}>
-            <BaseText variant={TextVariant.M}>Change language</BaseText>
-            <TouchableOpacity
-              onPress={() => console.log('updateLanguage')}
-              style={[layout.row, layout.center]}>
-              <BaseText variant={TextVariant.M} color={'primary'}>
-                {i18next.language === Languages.AR ? 'English' : 'عربي'}
-              </BaseText>
-            </TouchableOpacity>
-          </View>
-        </View> */}
       </ScrollView>
     </SafeScreen>
   );
