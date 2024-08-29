@@ -213,7 +213,7 @@ const LoanSimulationScreen = ({
 
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
 
-  const formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
+  let formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
     (map: any, formula: any) => {
       return {
         ...map,
@@ -223,7 +223,7 @@ const LoanSimulationScreen = ({
     {},
   );
 
-  const factorMapper: { [key: string]: string } =
+  let factorMapper: { [key: string]: string } =
     calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
       if (factor.type === FactorType.UniqueValueFactor) {
         return {
@@ -234,7 +234,7 @@ const LoanSimulationScreen = ({
       return map;
     }, {});
 
-  const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
+  let factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
     (map: any, factor: any) => {
       return {
         ...map,
@@ -243,6 +243,41 @@ const LoanSimulationScreen = ({
     },
     {},
   );
+
+  useEffect(() => {
+    if (calculatorConfigSelecor) {
+      formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
+        (map: any, formula: any) => {
+          return {
+            ...map,
+            [formula.name]: formula.value,
+          };
+        },
+        {},
+      );
+      factorMapper = calculatorConfigSelecor?.factors?.reduce?.(
+        (map: any, factor) => {
+          if (factor.type === FactorType.UniqueValueFactor) {
+            return {
+              ...map,
+              [factor.name]: factor?.value,
+            };
+          }
+          return map;
+        },
+        {},
+      );
+      factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
+        (map: any, factor: any) => {
+          return {
+            ...map,
+            [factor.name]: factor,
+          };
+        },
+        {},
+      );
+    }
+  }, [calculatorConfigSelecor]);
 
   const loanRequestAdditionalData = loanRequestMapper();
 

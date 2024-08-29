@@ -134,7 +134,12 @@ const UserInformationScreen =
       );
     }, []);
 
-    const checkTaskNameToEnableStepper = (taskName: string) => {
+    const checkTaskNameToEnableStepper = (taskFn: any) => {
+      const formObj =
+        typeof taskFn?.form === 'string'
+          ? JSON.parse(taskFn.form as string)
+          : taskFn.form;
+      const taskName = formObj?.name;
       switch (taskName) {
         case OnboardingForms.VALIFY_FORM:
           return true;
@@ -285,7 +290,7 @@ const UserInformationScreen =
       <>
         <SafeScreen title={'Loan request'} displayBackIcon>
           <View style={gutters.paddingHorizontal_15}>
-            {stepper && checkTaskNameToEnableStepper(task?.name) && (
+            {stepper && task && checkTaskNameToEnableStepper(task) && (
               <Stepper steps={stepper} />
             )}
             {task ? (
