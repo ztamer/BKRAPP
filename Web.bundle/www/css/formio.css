@@ -436,3 +436,7 @@ button.recalculate-button {
     padding-right: 4px !important;
     padding-left: 4px !important;
 }
+   
+.formio-component-ConditionTerms label::after{
+    display: none;
+}
