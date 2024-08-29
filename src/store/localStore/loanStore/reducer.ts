@@ -23,10 +23,15 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
 } from './constant';
-import { LoanConfiguration } from './types';
+import {
+  DetailedFinanceRequest,
+  ILoanRequest,
+  LoanConfiguration,
+} from './types';
 
 const initialState: {
-  loansList: null | any;
+  loansList: ILoanRequest | null;
+  loanItem: DetailedFinanceRequest | null;
   loading: boolean;
   error: null | any;
   activeLoanRequest: null | any;
@@ -34,6 +39,7 @@ const initialState: {
   calculatorConfig: LoanConfiguration | null;
 } = {
   loansList: null,
+  loanItem: null,
   loading: false,
   error: null,
   activeLoanRequest: null,

@@ -42,11 +42,36 @@
   },
   "due_installments": "Due installments ({{x}})",
   "past_loans": "Past loans ({{x}})",
+  "due": "Due",
+  "overdue": "Overdue",
+  "paid": "Paid",
+  "fully_settled": "Fully settled",
+  "remaining": "Remaining",
+  "upcoming": "Upcoming",
+  "in_x": "in {{x}}d",
+  "setup_automatic_payment": "Setup automatic payment",
+  "all_installments": "All installments",
+  "loan_installments": "Loan installments",
   "loan_details": {
     "title": "Loan Details",
     "due_amount": "Due Amount",
     "due_date": "Due Date",
     "installments": "Installments",
-    "installments_paid": "Installments paid"
+    "installments_paid": "Installments paid",
+    "total_remaining": "Total remaining",
+    "total_amount": "Total amount",
+    "installment_due": "Your installment is",
+    "requested_loan_amount": "Requested loan amount",
+    "admin_fee": "Admin fee",
+    "total_loan_amount": "Total loan amount",
+    "interest_rate": "Interest rate",
+    "loan_duration": "Loan duration",
+    "monthly_installment": "Monthly installment"
+  },
+  "request_details": {
+    "title": "Request Details"
+  },
+  "supporting_documents": {
+    "title": "Supporting Documents"
   }
 }

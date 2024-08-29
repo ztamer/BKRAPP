@@ -53,7 +53,7 @@ export type UserProfileStackParamList = {
 };
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
-  [Pages.LOAN_DETAILS]: { itemId: any };
+  [Pages.LOAN_DETAILS]: undefined;
   [Pages.LOAN_REQUEST_DETAILS]: { item: LoanRequest };
   [Pages.MAKE_PAYMENT]: { paymentDetails: any };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };

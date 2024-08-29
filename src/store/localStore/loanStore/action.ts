@@ -6,6 +6,8 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOAN_ITEM,
+  GET_LOAN_ITEM_RESET,
   GET_LOANS_LIST,
   GET_LOANS_LIST_FAILED,
   GET_LOANS_LIST_RESET,
@@ -20,6 +22,7 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
 } from './constant';
+import { DetailedFinanceRequest, ILoanRequest } from './types';
 
 export const getCalculatorConfigAction = (name?: any) => ({
   type: GET_CALCULATOR_CONFIG_REQUEST,
@@ -101,7 +104,7 @@ export const getLoansListAction = () => ({
   type: GET_LOANS_LIST,
 });
 
-export const getLoansListSuccessAction = (payload: any) => ({
+export const getLoansListSuccessAction = (payload: ILoanRequest) => ({
   type: GET_LOANS_LIST_SUCCESS,
   payload,
 });
@@ -113,4 +116,13 @@ export const getLoansListFailed = (e: unknown) => ({
 
 export const resetGetLoansState = () => ({
   type: GET_LOANS_LIST_RESET,
+});
+
+export const getLoanItemAction = (payload: DetailedFinanceRequest) => ({
+  type: GET_LOAN_ITEM,
+  payload,
+});
+
+export const resetGetLoanItemState = () => ({
+  type: GET_LOAN_ITEM_RESET,
 });

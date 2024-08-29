@@ -1,49 +1,77 @@
 {
-  "Check_Offer": "التحقق من عرض القرض",
+  "Check_Offer": "التحقق من عروض القروض",
   "Starting_Price": "سعر البداية",
-  "Loan_List_Title": "لائحة القروض",
+  "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
   "Apply_btn": "التقدم بطلب للحصول على قرض",
   "OrganizationDetails": {
-    "Academic_Levels": "المستوى الأكاديمي",
+    "Academic_Levels": "مستوى التعليم",
     "School_year": "العام الدراسي"
   },
   "SimulatorScreen": {
-    "Title": "طلب القرض",
+    "Title": "حاسبة القروض",
+    "Loan_Amount": "أحتاج إلى مبلغ تمويل قدره",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
-    "description": "يتم توفير القرض للاستخدام بناءً على ملفهم الشخصي والمستندات التي تم تحميلها",
-    "Apply_BTN": "اذهب إلى الصفحة الرئيسية",
-    "Cost_Label": "تكلفة لـ",
-    "Tenure_Label": "المدة",
+    "description": "الرسوم والفوائد والمصاريف.",
+    "Apply_BTN": "العودة إلى المنزل",
+    "Cost_Label": "التكلفة ل ",
+    "Tenure_Label": "أريد سداد المبلغ",
     "Interest_Rate": "سعر الفائدة:",
     "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
-    "Monthly_Rate": "مبلغ القسط شهريا"
+    "Monthly_Rate": "ستدفع مبلغًا شهريًا قدره",
+    "Total_Amount": "إجمالي مبلغ القرض"
   },
   "LocatorScreen": {
-    "Help": "تحتاج مساعدة"
+    "Help": "بحاجة الى مساعدة؟",
+    "CallUs": "اتصل بنا",
+    "ViewBranches": "عرض فقط تلك الفروع التي تكون مفتوحة في عطلة نهاية الأسبوع.",
+    "City": "مدينة",
+    "Area": "منطقة"
   },
   "PaymentMethodScreen": {
     "Method": "الدفع بالبطاقة المصرفية",
-    "Method_Descrip": "Easily connect your card and establish automatic payments on Lime without the need for third-party involvement!",
-    "Btn_Label": "Set up a Bank Card",
-    "Alternative_Method": "Alternative payment methods"
+    "Method_Descrip": "قم بتوصيل بطاقتك بسهولة وإجراء عمليات دفع تلقائية على Lime دون الحاجة إلى مشاركة طرف ثالث!",
+    "Btn_Label": "قم بإعداد بطاقة مصرفية",
+    "Alternative_Method": "طرق الدفع البديلة"
   },
-
   "Buttons": {
-    "Buttons": {
-      "Mail": "البريد",
-      "Call": "الاتصال",
-      "Web": "الويب"
-    }
+    "Mail": "بريد",
+    "Call": "يتصل",
+    "Web": "ويب"
   },
   "due_installments": "الأقساط المستحقة ({{x}})",
   "past_loans": "القروض السابقة ({{x}})",
+  "due": "حق",
+  "overdue": "تأخرت",
+  "paid": "مدفوع",
+  "fully_settled": "استقر بالكامل",
+  "remaining": "متبقي",
+  "upcoming": "القادمة",
+  "in_x": "في {{x}}د",
+  "setup_automatic_payment": "إعداد الدفع التلقائي",
+  "all_installments": "جميع الأقساط",
+  "loan_installments": "أقساط القرض",
   "loan_details": {
     "title": "تفاصيل القرض",
     "due_amount": "المبلغ المستحق",
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
-    "installments_paid": "الأقساط مدفوعة"
+    "installments_paid": "الأقساط مدفوعة",
+    "total_remaining": "المجموع المتبقي",
+    "total_amount": "المبلغ الإجمالي",
+    "installment_due": "القسط الخاص بك هو",
+    "requested_loan_amount": "مبلغ القرض المطلوب",
+    "admin_fee": "رسوم إدارية",
+    "total_loan_amount": "إجمالي مبلغ القرض",
+    "interest_rate": "سعر الفائدة",
+    "loan_duration": "مدة القرض",
+    "monthly_installment": "القسط الشهري"
+  },
+  "request_details": {
+    "title": "تفاصيل الطلب"
+  },
+  "supporting_documents": {
+    "title": "الوثائق الداعمة"
   }
 }

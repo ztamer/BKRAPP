@@ -73,31 +73,9 @@ export type LoanConfiguration = {
 //? Loans Screen | Installments | Loan Details
 
 export interface ILoanRequest {
-  availableLimit: number;
-  totalOwing: number;
-  totalOwingWithProfit: number;
-  monthsRemaining: number;
-  monthsRemainingLate: number;
-  nextRepaymentDate: string;
-  nextRepaymentAmount: number;
-  nextRepaymentLateAmount: number;
-  nextRepaymentLateAmountWithoutPenalty: number;
-  latePaymentAmount: number;
-  totalPaid: number;
-  totalRequestedAmount: number;
-  totalProfitAmount: number;
-  totalDueAmount: number;
-  dueDays: number;
-  loanInstallmentStatus: string;
-  loanSchedules: LoanSchedule[];
-  loanSchedulesPaid: any[];
-  loanSchedulesUnpaid: LoanSchedule[];
-  loanSchedulesPartiallyPaid: any[];
-  loanSchedulesLateUnpaid: any[];
-  loanSchedulesOwning: LoanSchedule[];
   detailedFinanceRequests: DetailedFinanceRequest[];
 }
-interface DetailedFinanceRequest {
+export interface DetailedFinanceRequest {
   totalOwing: number;
   totalOwingWithProfit: number;
   nextRepaymentAmount: number;
@@ -115,6 +93,8 @@ interface DetailedFinanceRequest {
   totalProfitAmount: number;
   totalDueAmount: number;
   requestDate: string;
+  dueDays: number;
+  currentStatus: InstallmentStatus;
   loanSchedules: LoanSchedule[];
   loanSchedulesPaid: any[];
   loanSchedulesUnpaid: LoanSchedule[];
@@ -123,7 +103,7 @@ interface DetailedFinanceRequest {
   loanSchedulesOwning: LoanSchedule[];
   loans: ILoan[];
 }
-export interface ILoan {
+interface ILoan {
   financeReqId: number;
   profit: number;
   accountNumber: string;
@@ -132,23 +112,37 @@ export interface ILoan {
   date: string;
   balance: string;
   active: boolean;
-  availableLimit: number;
-  totalOwing: number;
-  totalOwingWithProfit: number;
-  monthsRemaining: number;
-  monthsRemainingLate: number;
-  nextRepaymentDate: string;
-  nextRepaymentAmount: number;
-  nextRepaymentLateAmount: number;
-  nextRepaymentLateAmountWithoutPenalty: number;
-  latePaymentAmount: number;
-  totalPaid: number;
-  totalRequestedAmount: number;
-  totalProfitAmount: number;
-  totalDueAmount: number;
-  dueDays: number;
-  loanInstallmentStatus: InstallmentStatus;
-  loanSchedule: LoanSchedule[];
+  loanSchedule: LoanSchedule2[];
+}
+interface LoanSchedule2 {
+  cuAccountID: number;
+  period: number;
+  repaymentDate: string;
+  totalRepayment: number;
+  totalRepaymentPaid: string;
+  feeRepayment: number;
+  interestRepayment: number;
+  interestAmtPaid: string;
+  loanRepayment: number;
+  loanRepaymentPaid: string;
+  penaltyDue: string;
+  penaltyDuePaid: string;
+  outstandingFeeDue: string;
+  outstandingFeeDuePaid: string;
+  writtenOffAmount: string;
+  balance: number;
+  status: string;
+  repaidDate: string;
+  repaymentAmount: number;
+  lateDays: number;
+  totalRepaymentString: string;
+  feeRepaymentString: string;
+  interestRepaymentString: string;
+  loanRepaymentString: string;
+  balanceString: string;
+  dateChanged: boolean;
+  nbrPurchase: number;
+  nbrNotPaidPurchase: number;
 }
 interface LoanSchedule {
   period: number;

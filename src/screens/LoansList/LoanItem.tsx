@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import {
@@ -8,10 +9,10 @@ import {
 import Stepper from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
-import { ILoan } from '@/store/localStore/loanStore/types';
+import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
@@ -29,11 +30,14 @@ type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 type LoanItemProps = {
   disableSwipe?: boolean;
   deleteItem?: () => void;
-  showDetails?: () => void;
+  showDetails: (loanItem?: DetailedFinanceRequest) => void;
   disableDetails?: boolean;
   stepper?: any;
   itemStyle?: StyleProp<ViewStyle>;
-  itemData: ILoan & { paidInstallments: number; totalInstallments: number };
+  itemData: DetailedFinanceRequest & {
+    paidInstallments: number;
+    totalInstallments: number;
+  };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
 const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
@@ -51,13 +55,16 @@ const LoanItem = ({
   const {
     nextRepaymentAmount: dueAmount,
     nextRepaymentDate: dueDate,
-    financeReqId: loanId,
     paidInstallments,
     totalInstallments,
     totalPaid: paidAmount,
-    active,
-    loanInstallmentStatus: status,
+    currentStatus: status,
   } = itemData;
+
+  const isActive = useMemo(
+    () => itemData?.loans[0]?.active,
+    [itemData?.loans[0]?.active],
+  );
   const renderRightActions = (progress: AnimatedInterpolation) => {
     const trans = progress.interpolate({
       inputRange: [0, 1],
@@ -89,6 +96,17 @@ const LoanItem = ({
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
   };
+
+  const getDueStatus = () => {
+    if (status === 'OVERDUE') {
+      return `${t('overdue')} ${Math.abs(itemData?.dueDays)} ago`;
+    }
+    if (status === 'DUE') {
+      return `${t('due')} in ${Math.abs(itemData?.dueDays)}d`;
+    }
+    return t('paid');
+  };
+
   return (
     <Swipeable
       containerStyle={[gutters.padding_5, gutters.paddingHorizontal_15]}
@@ -111,15 +129,17 @@ const LoanItem = ({
         <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-            <BaseText variant={TextVariant.M}>#{loanId}</BaseText>
+            <BaseText variant={TextVariant.M}>
+              #{itemData?.loans[0]?.financeReqId}
+            </BaseText>
             <View style={[layout.row, gutters.columnGap_5]}>
               <BaseText
                 variant={TextVariant.M}
                 style={[
                   fonts.bold,
-                  { color: active ? statusColor[status] : colors.primary },
+                  { color: isActive ? statusColor[status] : colors.primary },
                 ]}>
-                {active ? `${status} in 8d` : 'Fully Settled'}
+                {isActive ? getDueStatus() : 'Fully Settled'}
               </BaseText>
               <InstallmentStatusIcon size={20} status={status} />
             </View>
@@ -160,7 +180,9 @@ const LoanItem = ({
 
         {!disableDetails && (
           <TouchableOpacity
-            onPress={showDetails}
+            onPress={() => {
+              if (itemData) showDetails(itemData);
+            }}
             style={[layout.row, gutters.columnGap_5]}>
             <BaseText
               variant={TextVariant.M}

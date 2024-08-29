@@ -46,6 +46,7 @@ const colorsLight = {
   warning: '#FFF1CE',
   accentDark: '#FF9C48',
   alertingOrange: '#CC7E22',
+  darkOrange: '#F8EBDC',
 
   // Grayscale colors:
   grayDark: '#C7C7D2',
@@ -105,6 +106,9 @@ export const config = {
   },
   navigationColors: {
     primary: '#006A73',
+    border: '#006A73',
+    notification: '#006A73',
+    text: colorsLight.gray50,
     background: colorsLight.gray50,
     card: colorsLight.gray50,
   },

@@ -1,12 +1,14 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { moderateScale } from '@/helpers/dim';
-import moment from 'moment-timezone';
-import { Installment } from '@/types/schemas/loan';
-import { useTheme } from '@/theme';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { CheckIcon } from '@/components/atoms/Icons';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { CheckIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import { Installment } from '@/types/schemas/loan';
+import moment from 'moment-timezone';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
@@ -14,19 +16,21 @@ type InstallmentItemProps = {
 };
 
 const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
-  const { layout, borders, gutters, images, backgrounds } = useTheme();
-  const getInstallmentLabel = (status: string): string => {
-    switch (status) {
-      case 'UNPAID':
-        return index === 0 ? 'Next' : 'Upcoming';
-      case 'PAID':
-        return 'Paid';
-      default:
-        return 'Done';
-    }
+  const { layout, borders, gutters, images, backgrounds, colors, fonts } =
+    useTheme();
+  const { t } = useTranslation(['loan']);
+  const statusColor = {
+    DUE: colors.alertingOrange,
+    OVERDUE: colors.red600,
+    PARTIALLY_PAID: colors.alertingOrange,
+    PAID: colors.primary,
   };
-  const getInstallmentBorderColor = (status: string): string => {
-    switch (status) {
+
+  const status = 'DUE';
+  const active = true;
+
+  const getInstallmentBorderColor = (_status: string): string => {
+    switch (_status) {
       case 'UNPAID':
         return index === 0 ? '#CC7E22' : '#DEEBED';
       default:
@@ -34,7 +38,13 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
     }
   };
   return (
-    <View style={[layout.relative, gutters.marginTop_12, layout.colVCenter]}>
+    <View
+      style={[
+        layout.relative,
+        gutters.marginTop_12,
+        layout.col,
+        gutters.paddingHorizontal_15,
+      ]}>
       <View
         style={[
           backgrounds.light,
@@ -43,8 +53,7 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
           layout.row,
           layout.justifyBetween,
           layout.itemsCenter,
-          gutters.paddingHorizontal_14,
-          { height: moderateScale(80), width: moderateScale(320) },
+          gutters.padding_14,
         ]}>
         <View
           style={[gutters.marginHorizontal_5, { width: moderateScale(180) }]}>
@@ -87,11 +96,10 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
                 {item.paymentAmount} EGP
               </BaseText>
               <ImageVariant
-                source={
-                  item.paymentMethod === 'PAYPAL'
-                    ? images.paymentMethods.masterCard
-                    : images.paymentMethods.fawri
-                }
+                style={[
+                  { width: moderateScale(30), height: moderateScale(20) },
+                ]}
+                source={images.paymentMethods.masterCard}
               />
             </View>
           ) : (
@@ -100,31 +108,38 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
               textAlign={'right'}
               color={'gray400'}
               weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
-              {getInstallmentLabel(item.status)}
+              <View style={[layout.row, gutters.columnGap_5]}>
+                <BaseText
+                  variant={TextVariant.S}
+                  style={[
+                    fonts.bold,
+                    { color: active ? statusColor[status] : colors.primary },
+                  ]}>
+                  {active ? `${t(status, status)} in 8d` : 'Fully Settled'}
+                </BaseText>
+                <InstallmentStatusIcon size={20} status={status} />
+              </View>
             </BaseText>
           )}
         </View>
+        <View
+          style={[
+            layout.absolute,
+            borders.rounded_4,
+            styles.installmentIndicator,
+            {
+              backgroundColor: getInstallmentBorderColor(item.status),
+            },
+          ]}
+        />
       </View>
-      <View
-        style={[
-          layout.absolute,
-          borders.rounded_4,
-          styles.installmentIndicator,
-          {
-            borderColor: getInstallmentBorderColor(item.status),
-          },
-        ]}
-      />
     </View>
   );
 };
 const styles = StyleSheet.create({
   installmentIndicator: {
-    width: moderateScale(35),
-    top: moderateScale(35),
-    borderTopWidth: moderateScale(6),
-    transform: [{ rotate: '-90deg' }],
-    left: -3,
+    width: moderateScale(5),
+    height: moderateScale(50),
   },
   boxShadow: {
     shadowColor: '#003A3F',
