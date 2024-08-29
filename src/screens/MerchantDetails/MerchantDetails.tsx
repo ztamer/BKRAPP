@@ -258,9 +258,9 @@ function MerchantDetailsScreen({
     },
     {
       label: 'Annual fees',
-      description: `EGP ${merchantBranchDetails?.minimumFees ?? '0'} to EGP ${
-        merchantBranchDetails?.maximumFees ?? '0'
-      }`,
+      description: `EGP ${Number(
+        (merchantBranchDetails?.minimumFees ?? 0) / 1000,
+      )}k to EGP ${Number((merchantBranchDetails?.maximumFees ?? 0) / 1000)}k`,
     },
     {
       label: 'Admission start date',
@@ -294,7 +294,7 @@ function MerchantDetailsScreen({
             style={[
               gutters.paddingHorizontal_20,
               layout.center,
-              gutters.marginBottom_40,
+              gutters.marginBottom_10,
             ]}>
             {merchantDetailsLoading ? (
               <SkeltonCard
