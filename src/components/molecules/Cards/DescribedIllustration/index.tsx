@@ -85,7 +85,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     );
   };
 
-  const { fonts, layout, borders, backgrounds } = useTheme();
+  const { fonts, layout, borders, backgrounds, gutters } = useTheme();
   return (
     <TouchableOpacity
       onPress={navigateToDetails}
@@ -93,6 +93,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         styles.container,
         borders.rounded_16,
         backgrounds.light,
+        gutters.marginLeft_5,
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
       ]}>
       <View
