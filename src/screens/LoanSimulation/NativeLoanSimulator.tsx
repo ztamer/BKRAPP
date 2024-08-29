@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
@@ -236,18 +235,13 @@ const NativeLoanSimulator = ({
     formulaNames: string[],
     initialFactors: any,
   ) => {
-    // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
     let initialResultSet: any = null;
     formulasList.forEach((itemFormula: any) => {
-      // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
       const element = Parser.parse(itemFormula?.value).variables();
       if (
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
         !element.every(factor => Object.keys(initialFactors).includes(factor))
       ) {
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
         const commonElements = formulasList.filter((item: any) =>
-          // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
           element.includes(item.name.trim()),
         );
         const result = calculateFormula(
@@ -255,23 +249,19 @@ const NativeLoanSimulator = ({
           formulaNames,
           initialFactors,
         );
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+
         initialResultSet = { ...initialResultSet, ...result };
         // eslint-disable-next-line no-param-reassign
         initialFactors = { ...initialFactors, ...result };
       } else {
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
         const item: any = {};
-        // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
+
         item[itemFormula.name.trim()] = Math.abs(
-          // eslint-disable-next-line  @typescript-eslint/no-unsafe-argument
-          // eslint-disable-next-line no-param-reassign
-          // eslint-disable-next-line
           Number(Parser?.evaluate(itemFormula?.value, initialFactors)),
         );
         // eslint-disable-next-line
         initialFactors = { ...initialFactors, ...item };
-        // eslint-disable-next-line no-param-reassign
+
         initialResultSet = { ...initialResultSet, ...item };
       }
     });
@@ -504,12 +494,12 @@ const NativeLoanSimulator = ({
                     )
                       ? 0
                       : formatAmount(
-                        Math.round(
-                          toNumber(
-                            requestedAmount + Number(resultSet?.['FEES_AMT']),
-                          ),
-                        ) ?? 0,
-                      )}
+                          Math.round(
+                            toNumber(
+                              requestedAmount + Number(resultSet?.['FEES_AMT']),
+                            ),
+                          ) ?? 0,
+                        )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
@@ -663,7 +653,7 @@ const NativeLoanSimulator = ({
         ref={infoModalRef}
         handleComponent={() => <View />}
         enableDismissOnClose
-        onDismiss={() => { }}
+        onDismiss={() => {}}
         snapPoints={['35%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}

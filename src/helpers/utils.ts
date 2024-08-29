@@ -108,3 +108,8 @@ export function maskEmail(email?: string) {
     ? email
     : `${local[0]}${'*'.repeat(local.length - 2)}${local.slice(-1)}@${domain}`;
 }
+
+export function maskPhoneNumber(phoneNumber?: string) {
+  if (!phoneNumber) return '';
+  return '*'.repeat(Math.floor(phoneNumber.length / 2)) + phoneNumber.slice(-4);
+}

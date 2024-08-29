@@ -9,5 +9,13 @@
   "branch_locator": "محدد الفروع",
   "payment_methods": "طرق الدفع",
   "terms_and_conditions": "البنود والشروط",
-  "personal_infos_params_description": "قم بتحديث معلوماتك الشخصية وإجراء أي تعديلات ضرورية."
+  "personal_infos_params_description": "قم بتحديث معلوماتك الشخصية وإجراء أي تعديلات ضرورية.",
+  "phone_number": "رقم الهاتف",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "work_info": "معلومات العمل",
+  "number_of_children": "عدد الاطفال",
+  "number_children": "{{x}} طفل",
+  "biometric_id": "أمن الهوية البيومترية",
+  "uploaded_documents": "المستندات المرفوعة"
 }

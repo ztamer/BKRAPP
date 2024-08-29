@@ -108,6 +108,7 @@ module.exports = {
     'prettier/prettier': [
       'error',
       {
+        endOfLine: 'auto',
         arrowParens: 'avoid',
         bracketSameLine: true,
         semi: true,
@@ -115,7 +116,6 @@ module.exports = {
         proseWrap: 'always',
         tabWidth: 2,
         trailingComma: 'all',
-        endOfLine: 'auto',
         'no-inline-styles': false,
       },
     ],
