@@ -53,6 +53,7 @@ import {
 } from '@/types/navigation';
 import { navigationRef } from '@/navigators/utils';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
+import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -208,6 +209,10 @@ function ProfileStackNavigator() {
       <Stack.Screen
         name={Pages.USER_PROFILE_DETAILS_SCREEN}
         component={UserProfileDetails}
+      />
+      <Stack.Screen
+        name={Pages.PAYMENT_CARDS_SCREEN}
+        component={PaymentCardsScreen}
       />
       <Stack.Screen
         name={Pages.BRANCH_LOCATOR_SCREEN}

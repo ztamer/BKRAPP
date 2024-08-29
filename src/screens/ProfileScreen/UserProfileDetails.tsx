@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ScrollView,
-  StyleProp,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
@@ -14,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { EditIcon, NavigationRightArrowIcon } from '@/components/atoms/Icons';
+import { EditIcon } from '@/components/atoms/Icons';
 import ToggleSwitch from 'toggle-switch-react-native';
 import { SafeScreen } from '@/components/template';
 import TouchID from 'react-native-touch-id';
@@ -242,40 +236,6 @@ const UserProfileDetails = ({
                 void isTouchIdSupported();
               }}
             />
-          </View>
-          <View
-            style={[
-              common.divider,
-              layout.center,
-              layout.itemsCenter,
-              layout.fullWidth,
-            ]}
-          />
-        </View>
-        <View style={[gutters.marginHorizontal_14]}>
-          <View
-            style={[
-              layout.row,
-              layout.justifyBetween,
-              gutters.marginVertical_16,
-              i18next.language === Languages.AR && layout.rowReverse,
-            ]}>
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              {t('uploaded_documents')}
-            </BaseText>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate(Pages.UPLOADED_DOCUMENTS);
-              }}
-              style={[layout.row, layout.center]}>
-              <NavigationRightArrowIcon
-                style={
-                  i18next.language === Languages.AR
-                    ? (layout.rotate180 as StyleProp<ViewStyle>)
-                    : undefined
-                }
-              />
-            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

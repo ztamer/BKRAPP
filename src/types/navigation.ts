@@ -39,6 +39,7 @@ export type UserProfileStackParamList = {
   [Pages.PROFILE_SCREEN]: undefined;
   [Pages.HOW_IT_WORKS]: undefined;
   [Pages.USER_PROFILE_DETAILS_SCREEN]: undefined;
+  [Pages.PAYMENT_CARDS_SCREEN]: undefined;
   [Pages.BRANCH_LOCATOR_SCREEN]: undefined;
   [Pages.PAYMENT_METHODS]: undefined;
   [Pages.TERMS_CONDITIONS_SCREEN]: undefined;

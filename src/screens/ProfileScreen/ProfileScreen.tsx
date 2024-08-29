@@ -8,7 +8,6 @@ import { LabeledIcon, NavigationItem } from '@/components/molecules';
 import {
   CloseIcon,
   LogoutIcon,
-  SupportIcon,
   WorksIcon,
   BranchIcon,
   TermsIcon,
@@ -98,41 +97,36 @@ const ProfileScreen = ({
       ),
       imgSource: images.ProfileScreen.paymentCard,
       bgColor: '#49499C',
+      onPress: () => navigation.navigate(Pages.PAYMENT_CARDS_SCREEN),
     },
   ];
   const ProfileSettingsList: ProfileSettingsItem[] = [
     {
       id: 1,
-      name: 'support',
-      display: true,
-      icon: <SupportIcon width={WIDTH_ICON} />,
-    },
-    {
-      id: 2,
       name: 'frequently_asked',
       display: true,
       icon: <FAQIcon width={WIDTH_ICON} />,
     },
     {
-      id: 3,
+      id: 2,
       name: 'how_it_works',
       display: true,
       icon: <WorksIcon width={WIDTH_ICON} />,
     },
     {
-      id: 4,
+      id: 3,
       name: 'branch_locator',
       display: true,
       icon: <BranchIcon width={WIDTH_ICON} />,
     },
     {
-      id: 5,
+      id: 4,
       name: 'payment_methods',
       display: true,
       icon: <BankIcon width={WIDTH_ICON} />,
     },
     {
-      id: 6,
+      id: 5,
       name: 'terms_and_conditions',
       display: true,
       icon: <TermsIcon width={WIDTH_ICON} />,
@@ -183,112 +177,110 @@ const ProfileScreen = ({
           { height: Dim.getDimension(1000) },
         ]}
         showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter]}>
-          {!isUserAuthenticated && (
-            <View
-              style={[
-                borders.rounded_20,
-                layout.row,
-                i18next.language === Languages.AR && layout.rowReverse,
-                layout.justifyBetween,
-                layout.center,
-                layout.fullWidth,
-                gutters.columnGap_10,
-                gutters.paddingHorizontal_20,
-                gutters.paddingLeft_30,
-                backgrounds.primaryLight500,
-              ]}>
-              <UserIcon width={22} />
-              <View style={[layout.width60]}>
-                <Text
-                  style={[
-                    fonts.textDark,
-                    fonts.bold,
-                    i18next.language === Languages.AR
-                      ? fonts.textRight
-                      : fonts.textLeft,
-                  ]}>
-                  {t('common:already_registered')}
-                </Text>
-                <Text
-                  style={[
-                    fonts.textDark,
-                    i18next.language === Languages.AR
-                      ? fonts.textRight
-                      : fonts.textLeft,
-                  ]}>
-                  {t('common:login_description')}
-                </Text>
-              </View>
-              <BaseButton
-                onPress={() => handleLoginPress()}
-                label={t('login:LoginScreen.Login_btn')}
-                type={'darkPrimary'}
-                labelStyle={[{ color: '#C3D72D' }]}
-                withShadow
-              />
+        {!isUserAuthenticated && (
+          <View
+            style={[
+              borders.rounded_20,
+              layout.row,
+              i18next.language === Languages.AR && layout.rowReverse,
+              layout.justifyBetween,
+              layout.center,
+              layout.fullWidth,
+              gutters.columnGap_10,
+              gutters.paddingHorizontal_20,
+              gutters.paddingLeft_30,
+              backgrounds.primaryLight500,
+            ]}>
+            <UserIcon width={22} />
+            <View style={[layout.width60]}>
+              <Text
+                style={[
+                  fonts.textDark,
+                  fonts.bold,
+                  i18next.language === Languages.AR
+                    ? fonts.textRight
+                    : fonts.textLeft,
+                ]}>
+                {t('common:already_registered')}
+              </Text>
+              <Text
+                style={[
+                  fonts.textDark,
+                  i18next.language === Languages.AR
+                    ? fonts.textRight
+                    : fonts.textLeft,
+                ]}>
+                {t('common:login_description')}
+              </Text>
             </View>
-          )}
-          {isUserAuthenticated && (
-            <View
-              style={[
-                layout.row,
-                layout.justifyBetween,
-                layout.fullWidth,
-                i18next.language === Languages.AR && layout.rowReverse,
-              ]}>
-              {TopBlocs.map(item => (
-                <TouchableOpacity
-                  onPress={item.onPress}
-                  key={item.id}
-                  style={[layout.fullWidth, { maxWidth: '48%' }]}>
-                  <View
-                    style={[
-                      borders.rounded_20,
-                      layout.fullWidth,
-                      { backgroundColor: item.bgColor, overflow: 'hidden' },
-                    ]}>
-                    <ImageVariant
-                      source={item.imgSource}
-                      resizeMode={'stretch'}
-                      style={[layout.absolute, layout.top0, { width: '100%' }]}
-                    />
-                    <View style={[gutters.padding_16]}>
-                      {item.icon}
-                      <BaseText
-                        variant={TextVariant.H3}
-                        weight={TextWeight.Bold}
-                        style={{ color: colors.light }}>
-                        {t(item.title)}
-                      </BaseText>
-                      <BaseText
-                        variant={TextVariant.M}
-                        style={{ color: colors.light }}>
-                        {t(item.description)}
-                      </BaseText>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-          {ProfileSettingsList.filter(i => {
-            return i.display === true;
-          }).map(item => (
-            <NavigationItem
-              key={item.id}
-              label={t(item.name, item.name)}
-              icon={item.icon}
-              onPress={() => handleNavigateToItem(item.id)}
+            <BaseButton
+              onPress={() => handleLoginPress()}
+              label={t('login:LoginScreen.Login_btn')}
+              type={'darkPrimary'}
+              labelStyle={[{ color: '#C3D72D' }]}
+              withShadow
             />
-          ))}
-        </View>
+          </View>
+        )}
+        {isUserAuthenticated && (
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              layout.fullWidth,
+              gutters.marginBottom_16,
+              i18next.language === Languages.AR && layout.rowReverse,
+            ]}>
+            {TopBlocs.map(item => (
+              <TouchableOpacity
+                onPress={item.onPress}
+                key={item.id}
+                style={[layout.fullWidth, { maxWidth: '48%' }]}>
+                <View
+                  style={[
+                    borders.rounded_20,
+                    layout.fullWidth,
+                    { backgroundColor: item.bgColor, overflow: 'hidden' },
+                  ]}>
+                  <ImageVariant
+                    source={item.imgSource}
+                    resizeMode={'stretch'}
+                    style={[layout.absolute, layout.top0, { width: '100%' }]}
+                  />
+                  <View style={[gutters.padding_16]}>
+                    {item.icon}
+                    <BaseText
+                      variant={TextVariant.H3}
+                      weight={TextWeight.Bold}
+                      style={{ color: colors.light }}>
+                      {t(item.title)}
+                    </BaseText>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={{ color: colors.light }}>
+                      {t(item.description)}
+                    </BaseText>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+        {ProfileSettingsList.filter(i => {
+          return i.display === true;
+        }).map(item => (
+          <NavigationItem
+            key={item.id}
+            label={t(item.name, item.name)}
+            icon={item.icon}
+            onPress={() => handleNavigateToItem(item.id)}
+          />
+        ))}
         <View
           style={[
             layout.row,
             layout.justifyBetween,
             gutters.marginVertical_16,
-            gutters.marginHorizontal_5,
             i18next.language === Languages.AR && layout.rowReverse,
           ]}>
           <View
@@ -323,7 +315,6 @@ const ProfileScreen = ({
           <View
             style={[
               gutters.marginVertical_16,
-              gutters.marginHorizontal_5,
               layout.itemsStart,
               i18next.language === Languages.AR && layout.rowReverse,
             ]}>
