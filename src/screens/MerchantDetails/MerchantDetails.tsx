@@ -67,6 +67,7 @@ function MerchantDetailsScreen({
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<number>();
   const [selectedAcademicYear, setSelectedAcademicYear] = useState<number>();
+  const scrollViewRef = React.useRef<ScrollView>(null);
 
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -250,16 +251,21 @@ function MerchantDetailsScreen({
       label: 'Curriculum',
       description: merchantBranchDetails?.curriculums?.join(', '),
     },
-    { label: 'Grades', description: merchantBranchDetails?.strGrades },
+    {
+      label: 'Grades',
+      description: merchantBranchDetails?.strGrades,
+      expand: true,
+    },
     {
       label: 'Number of students',
       description: merchantBranchDetails?.studentNumber,
     },
     {
       label: 'Annual fees',
-      description: `EGP ${merchantBranchDetails?.minimumFees ?? '0'} to EGP ${
-        merchantBranchDetails?.maximumFees ?? '0'
+      description: `EGP ${merchantBranchDetails?.minimumFees ?? 0} to EGP ${
+        merchantBranchDetails?.maximumFees ?? 0
       }`,
+      expand: true,
     },
     {
       label: 'Admission start date',
@@ -287,13 +293,13 @@ function MerchantDetailsScreen({
       }
       loading={merchantDetailsLoading}
       displayBackIcon>
-      <ScrollView>
+      <ScrollView ref={scrollViewRef}>
         <View>
           <View
             style={[
               gutters.paddingHorizontal_20,
               layout.center,
-              gutters.marginBottom_40,
+              gutters.marginBottom_10,
             ]}>
             {merchantDetailsLoading ? (
               <SkeltonCard
@@ -475,7 +481,7 @@ function MerchantDetailsScreen({
                       </View>
                       <View
                         style={{
-                          flex: 1,
+                          flex: tab?.expand ? 2 : 1,
                           flexDirection: 'row',
                           justifyContent: 'flex-end',
                         }}>
@@ -586,6 +592,7 @@ function MerchantDetailsScreen({
                     <DropDownSelectBox
                       setSelected={val => {
                         setSelectedAcademicYear(toNumber(val));
+                        scrollViewRef.current?.scrollToEnd();
                       }}
                       data={academicYears}
                       save={'key'}

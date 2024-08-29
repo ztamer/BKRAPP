@@ -41,8 +41,7 @@ const Header: React.FC<HeaderProps> = ({
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
+  const [, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const handleLanguageUpdate = (val: string, event: any) => {
