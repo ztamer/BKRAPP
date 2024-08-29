@@ -24,16 +24,6 @@ export interface BranchsDataItem {
   status: string;
   // value: string | number;
 }
-type City = {
-  key: string;
-  label: string;
-};
-
-const citiesList: City[] = [
-  { key: 'city1', label: 'City 1' },
-  { key: 'city2', label: 'City 2' },
-];
-
 const handleSelectLevel = () => {};
 
 const BranchLocatorScreen =
