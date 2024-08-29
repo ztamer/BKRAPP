@@ -20,42 +20,43 @@ const NavigationItem: React.FC<NavigationItemProps> = ({
 }) => {
   const { layout, gutters, common } = useTheme();
   return (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity
+      onPress={onPress}
+      style={[
+        layout.row,
+        layout.justifyBetween,
+        gutters.paddingVertical_16,
+        common.divider,
+        layout.rowHCenter,
+        layout.fullWidth,
+        i18next.language === Languages.AR && layout.rowReverse,
+      ]}>
       <View
         style={[
           layout.row,
-          layout.justifyBetween,
-          gutters.paddingVertical_16,
-          common.divider,
           layout.rowHCenter,
+          layout.justifyBetween,
+          gutters.columnGap_12,
           i18next.language === Languages.AR && layout.rowReverse,
         ]}>
-        <View
-          style={[
-            layout.row,
-            layout.rowHCenter,
-            gutters.columnGap_12,
-            i18next.language === Languages.AR && layout.rowReverse,
-          ]}>
-          {icon}
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'left'}
-            weight={TextWeight.Bold}>
-            {label}
-          </BaseText>
-        </View>
-        <NavigationRightArrowIcon
-          width={moderateScale(7)}
-          height={moderateScale(14)}
-          color={'black'}
-          style={
-            i18next.language === Languages.AR
-              ? (layout.rotate180 as StyleProp<ViewStyle>)
-              : undefined
-          }
-        />
+        {icon}
+        <BaseText
+          variant={TextVariant.M}
+          textAlign={'left'}
+          weight={TextWeight.Bold}>
+          {label}
+        </BaseText>
       </View>
+      <NavigationRightArrowIcon
+        width={moderateScale(7)}
+        height={moderateScale(14)}
+        color={'black'}
+        style={
+          i18next.language === Languages.AR
+            ? (layout.rotate180 as StyleProp<ViewStyle>)
+            : undefined
+        }
+      />
     </TouchableOpacity>
   );
 };

@@ -36,6 +36,7 @@ export enum Pages {
   ADVANCE_PAYMENT = 'AdvancePayment',
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   UNDER_CONSTRUCTION = 'UnderConstruction',
+  PAYMENT_CARDS_SCREEN = 'PaymentCardsScreen',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',

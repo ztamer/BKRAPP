@@ -17,5 +17,6 @@
   "number_of_children": "Number of children",
   "number_children": "{{x}} children",
   "biometric_id": "Biometric ID security",
-  "uploaded_documents": "Uploaded documents"
+  "uploaded_documents": "Uploaded documents",
+  "payment_cards": "Payment cards"
 }

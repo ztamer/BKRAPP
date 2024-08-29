@@ -17,5 +17,6 @@
   "number_of_children": "عدد الاطفال",
   "number_children": "{{x}} طفل",
   "biometric_id": "أمن الهوية البيومترية",
-  "uploaded_documents": "المستندات المرفوعة"
+  "uploaded_documents": "المستندات المرفوعة",
+  "payment_cards": "بطاقات الدفع"
 }
