@@ -230,7 +230,13 @@ const ProfileScreen = ({
             </View>
           )}
           {isUserAuthenticated && (
-            <View style={[layout.row, layout.justifyBetween, layout.fullWidth]}>
+            <View
+              style={[
+                layout.row,
+                layout.justifyBetween,
+                layout.fullWidth,
+                i18next.language === Languages.AR && layout.rowReverse,
+              ]}>
               {TopBlocs.map(item => (
                 <TouchableOpacity
                   onPress={item.onPress}
@@ -316,8 +322,8 @@ const ProfileScreen = ({
         {isUserAuthenticated && (
           <View
             style={[
-              gutters.marginVertical_20,
-              gutters.marginHorizontal_10,
+              gutters.marginVertical_16,
+              gutters.marginHorizontal_5,
               layout.itemsStart,
               i18next.language === Languages.AR && layout.rowReverse,
             ]}>
@@ -325,6 +331,10 @@ const ProfileScreen = ({
               leftIcon={
                 <LogoutIcon width={WIDTH_ICON} height={moderateScale(18)} />
               }
+              labelProps={{
+                weight: TextWeight.Bold,
+              }}
+              style={gutters.columnGap_10}
               label={t('common:logout')}
               color={'red600'}
               onPress={() => {

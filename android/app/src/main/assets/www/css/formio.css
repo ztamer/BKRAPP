@@ -444,3 +444,6 @@ button.recalculate-button {
 .no-box-shadow {
     box-shadow: none !important;
 }
+.formio-component-ConditionTerms label::after{
+    display: none;
+}

@@ -9,5 +9,13 @@
   "branch_locator": "Branch locator",
   "payment_methods": "Payment methods",
   "terms_and_conditions": "Terms & conditions",
-  "personal_infos_params_description": "Update your personal information and make any necessary adjustments."
+  "personal_infos_params_description": "Update your personal information and make any necessary adjustments.",
+  "phone_number": "Phone number",
+  "email": "Email address",
+  "password": "Password",
+  "work_info": "Work info",
+  "number_of_children": "Number of children",
+  "number_children": "{{x}} children",
+  "biometric_id": "Biometric ID security",
+  "uploaded_documents": "Uploaded documents"
 }
