@@ -113,7 +113,6 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           style={{
             flex: 2,
             alignItems: isHorizontal ? 'flex-start' : 'center',
-            marginBottom: moderateScale(10),
           }}>
           <Text
             numberOfLines={3}

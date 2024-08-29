@@ -251,16 +251,21 @@ function MerchantDetailsScreen({
       label: 'Curriculum',
       description: merchantBranchDetails?.curriculums?.join(', '),
     },
-    { label: 'Grades', description: merchantBranchDetails?.strGrades },
+    {
+      label: 'Grades',
+      description: merchantBranchDetails?.strGrades,
+      expand: true,
+    },
     {
       label: 'Number of students',
       description: merchantBranchDetails?.studentNumber,
     },
     {
       label: 'Annual fees',
-      description: `EGP ${Number(
-        (merchantBranchDetails?.minimumFees ?? 0) / 1000,
-      )}k to EGP ${Number((merchantBranchDetails?.maximumFees ?? 0) / 1000)}k`,
+      description: `EGP ${merchantBranchDetails?.minimumFees ?? 0} to EGP ${
+        merchantBranchDetails?.maximumFees ?? 0
+      }`,
+      expand: true,
     },
     {
       label: 'Admission start date',
@@ -476,7 +481,7 @@ function MerchantDetailsScreen({
                       </View>
                       <View
                         style={{
-                          flex: 1,
+                          flex: tab?.expand ? 2 : 1,
                           flexDirection: 'row',
                           justifyContent: 'flex-end',
                         }}>
