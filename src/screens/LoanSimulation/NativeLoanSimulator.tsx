@@ -659,12 +659,14 @@ const NativeLoanSimulator = ({
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
           handleClose={closeBottomSheet}>
-          <View style={gutters.margin_16}>
-            <BaseText style={[fonts.size_16]} textAlign={'left'}>
-              is an indicative reducing balance interest rate and it is not
-              confirmed that this is the rate that will be applied to your loan.
-              Interest rates are determined at the time of loan booking
-              depending on customer profile.This
+          <View style={gutters.marginHorizontal_16}>
+            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+              The actual interest rate for your loan will be determined at the
+              time of loan booking, depending on your profile.{'\n'}
+            </BaseText>
+            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+              This rate is applied to the total loan amount, including the
+              desired disbursed amount and the 2.5% admin fee.
             </BaseText>
           </View>
         </CombinedHeaderLayout>

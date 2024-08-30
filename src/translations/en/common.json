@@ -83,5 +83,7 @@
   "ask_logout": "logout ?",
   "logout_confirm": "Are you sure you want to log out from Lime?",
   "logout_accept": "Yes, Log Out",
-  "edit": "Edit"
+  "edit": "Edit",
+  "under_construction_title": "No active loans currently",
+  "under_construction_subtitle": "Discover our categories, apply for a loan, and effortlessly track your installments from here!"
 }

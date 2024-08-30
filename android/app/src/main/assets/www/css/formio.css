@@ -71,13 +71,16 @@ body {
     background: #D1E4E6;
     color: #006A73;
 }
-.btn.btn-link {
+.btn.btn-link, .btn-link-login  {
     border: 0;
     background-color: transparent;
     box-shadow: none;
     text-align: start;
 }
-
+.btn-link-login  {
+    color: #006A73;
+    font-weight: 700;
+}
 .text-link {
     color: #006A73 !important;
     text-decoration: underline;
@@ -446,4 +449,29 @@ button.recalculate-button {
 }
 .formio-component-ConditionTerms label::after{
     display: none;
+}
+.info-fs-14 > div {
+    font-size: 14px;
+    color: #727272;
+}
+.fs-16{
+    font-size: 16px;
+}
+.login-btn .card {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+.login-btn .card > div:first-child {
+    display: flex !important;
+    width: 100% !important;
+    margin: 0 !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+.login-btn .card div:first-child> p {
+    text-wrap: nowrap;
+    margin-bottom: 0;
+    margin-right: 5px;
 }

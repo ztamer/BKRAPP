@@ -320,7 +320,7 @@ function MerchantDetailsScreen({
         <View>
           <View
             style={[
-              gutters.paddingHorizontal_20,
+              gutters.paddingHorizontal_14,
               layout.center,
               gutters.marginBottom_10,
             ]}>
@@ -459,9 +459,8 @@ function MerchantDetailsScreen({
               ) : (
                 <View style={styles.container}>
                   <BaseText
-                    variant={TextVariant.M}
                     textAlign={'justify'}
-                    style={{ fontSize: moderateScale(16) }}>
+                    style={{ fontSize: moderateScale(15) }}>
                     {isRTL
                       ? merchantBranchDetails?.descriptionAr?.substring?.(
                           0,
@@ -497,7 +496,7 @@ function MerchantDetailsScreen({
                         <BaseText
                           weight={TextWeight.Regular}
                           style={{
-                            fontSize: moderateScale(16),
+                            fontSize: moderateScale(15),
                           }}>
                           {tab.label}
                         </BaseText>
@@ -514,7 +513,7 @@ function MerchantDetailsScreen({
                           style={[
                             tab?.style,
                             {
-                              fontSize: moderateScale(16),
+                              fontSize: moderateScale(15),
                             },
                           ]}>
                           {tab.description}

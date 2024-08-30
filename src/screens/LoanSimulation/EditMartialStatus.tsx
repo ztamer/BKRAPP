@@ -5,6 +5,7 @@ import { BaseButton } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { useTranslation } from 'react-i18next';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+import { moderateScale } from '@/helpers/dim';
 
 interface IEditMartialStatusProps {
   onChange: (value: MARITAL_STATUSES | undefined) => void;
@@ -41,7 +42,6 @@ const EditMartialStatus: FC<IEditMartialStatusProps> = ({
           setMaritalStatus(selectedMaritalStatus);
         }}
       />
-
       <View style={styles.buttonContainer}>
         <BaseButton
           label={t('UPDATE')}
@@ -60,7 +60,7 @@ const EditMartialStatus: FC<IEditMartialStatusProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    height: '100%',
+    height: moderateScale(300),
     width: '100%',
   },
   buttonContainer: {

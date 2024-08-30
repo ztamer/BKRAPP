@@ -1,69 +1,93 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { moderateScale } from '@/helpers/dim';
+import { SafeScreen } from '@/components/template';
+import { MerchantGroupsSection } from '@/components/organism';
 
 const UnderConstruction = () => {
   const { t } = useTranslation('common');
   const { gutters, layout, images } = useTheme();
-  const { startKeyClockLogin } = useLoginScreenLogic();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+  const handleMerchantSelected = () => {
+    //navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
+    console.info('clicked');
+  };
   return (
-    <ScrollView
-      style={layout.flex_1}
-      contentContainerStyle={[
-        layout.fullWidth,
-        layout.fullHeight,
-        layout.colCenter,
-        layout.justifyBetween,
-      ]}>
+    <SafeScreen title={'My loans'} style={{ position: 'relative' }}>
       <View
-        style={[
-          layout.flex_1,
-          layout.relative,
-          layout.fullWidth,
-          layout.fullHeight,
-          layout.justifyAround,
-          layout.itemsCenter,
-        ]}>
-        <View style={[layout.center, layout.flex_1]}>
-          {!isUserAuthenticated ? (
-            <>
-              <ImageVariant
-                source={images.accessDenied}
-                resizeMode={'contain'}
-                style={[layout.itemsCenter]}
-              />
-              <TouchableOpacity
-                onPress={() => {
-                  void startKeyClockLogin();
-                }}
-                style={gutters.padding_20}>
-                <BaseText
-                  variant={TextVariant.L}
-                  weight={TextWeight.Bold}
-                  color={'red500'}>
-                  {t('signup_login_btn')}
-                </BaseText>
-              </TouchableOpacity>
-            </>
-          ) : (
-            <ImageVariant
-              source={images.underConstruction}
-              resizeMode={'contain'}
-              style={[layout.z1, layout.flex_1, layout.itemsCenter]}
-            />
-          )}
-        </View>
+        testID={'brand-img-wrapper'}
+        style={{
+          height: 24,
+          width: 100,
+          position: 'absolute',
+          left: 15,
+          top: -45,
+        }}>
+        <ImageVariant
+          testID={'brand-img'}
+          style={[layout.fullHeight, layout.fullWidth]}
+          source={images.completeLogo}
+          sourceDark={images.completeLogo}
+        />
       </View>
-    </ScrollView>
+
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View
+          style={[
+            layout.flex_1,
+            layout.relative,
+            layout.fullWidth,
+            layout.fullHeight,
+            layout.justifyAround,
+            gutters.marginBottom_80,
+            gutters.paddingHorizontal_14,
+            layout.itemsCenter,
+          ]}>
+          <View style={[layout.center, layout.flex_1]}>
+            {!isUserAuthenticated ? (
+              <>
+                <ImageVariant
+                  source={images.underConstruction}
+                  resizeMode={'contain'}
+                  style={[layout.itemsCenter]}
+                />
+                <BaseText
+                  weight={TextWeight.Bold}
+                  style={[
+                    gutters.paddingBottom_10,
+                    { fontSize: moderateScale(23) },
+                  ]}>
+                  {t('under_construction_title')}
+                </BaseText>
+                <BaseText
+                  textAlign={'justify'}
+                  style={{ fontSize: moderateScale(15) }}>
+                  {t('under_construction_subtitle')}
+                </BaseText>
+                <MerchantGroupsSection
+                  withTitle={false}
+                  onPress={handleMerchantSelected}
+                />
+              </>
+            ) : (
+              <ImageVariant
+                source={images.underConstruction}
+                resizeMode={'contain'}
+                style={[layout.z1, layout.flex_1, layout.itemsCenter]}
+              />
+            )}
+          </View>
+        </View>
+      </ScrollView>
+    </SafeScreen>
   );
 };
 

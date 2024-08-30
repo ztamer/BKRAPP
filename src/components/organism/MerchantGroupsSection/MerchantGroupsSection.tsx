@@ -17,8 +17,12 @@ import { ArrowLineRight } from '@/components/atoms/Icons';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
+  withTitle?: boolean;
 };
-const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
+const MerchantGroupsSection = ({
+  onPress,
+  withTitle = true,
+}: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
   const merchantCategories = useSelector(selectMerchantCategoriesList);
@@ -55,12 +59,14 @@ const MerchantGroupsSection = ({ onPress }: MerchantGroupsProps) => {
 
   return (
     <View style={[layout.flex_1]}>
-      <BaseText
-        variant={TextVariant.XL}
-        weight={TextWeight.Bold}
-        textAlign={'left'}>
-        {t('ExplorePerCategory')}
-      </BaseText>
+      {withTitle && (
+        <BaseText
+          variant={TextVariant.XL}
+          weight={TextWeight.Bold}
+          textAlign={'left'}>
+          {t('ExplorePerCategory')}
+        </BaseText>
+      )}
       <View
         style={{
           display: 'flex',
