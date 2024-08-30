@@ -341,15 +341,17 @@ const MerchantList = ({
             horizontal
             data={startingLetters}
             renderItem={({ item, index }) => (
-              <AlphabetButton
-                letter={item}
-                scrollTo={i => {
-                  scrollToLetter(i);
+              <View style={[gutters.marginRight_5]}>
+                <AlphabetButton
+                  letter={item}
+                  scrollTo={i => {
+                    scrollToLetter(i);
 
-                  scrollToIndex(index);
-                }}
-                selectedChar={selectedLetter}
-              />
+                    scrollToIndex(index);
+                  }}
+                  selectedChar={selectedLetter}
+                />
+              </View>
             )}
             keyExtractor={item => item}
           />
