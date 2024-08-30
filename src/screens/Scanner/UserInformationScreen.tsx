@@ -367,8 +367,10 @@ const UserInformationScreen =
               <EditMartialStatus
                 defaultValue={maritalStatus}
                 onChange={newMaritalStatus => {
-                  setMaritalStatus(newMaritalStatus);
-                  editMartialStatusRef.current?.close();
+                  if (newMaritalStatus) {
+                    setMaritalStatus(newMaritalStatus);
+                    editMartialStatusRef.current?.close();
+                  }
                 }}
               />
             </CombinedHeaderLayout>
