@@ -192,7 +192,7 @@ const ProfileScreen = ({
               backgrounds.primaryLight500,
             ]}>
             <UserIcon width={22} />
-            <View style={[layout.width60]}>
+            <View style={[layout.width60, gutters.padding_5]}>
               <Text
                 style={[
                   fonts.textDark,
