@@ -4,6 +4,7 @@ import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
+import RenderHTML from 'react-native-render-html';
 
 interface IllustratedCardItemProps {
   title: string;
@@ -14,7 +15,6 @@ interface IllustratedCardItemProps {
   illustrationPath?: ImageSourcePropType;
   index?: number;
   viewContainerStyle?: StyleProp<ViewStyle>;
-  badgeText?: string;
   isHorizontal?: boolean;
   imgHeight?: number;
   imgWidth?: number;
@@ -31,12 +31,11 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   isHorizontal = false,
   index = 0,
   viewContainerStyle,
-  badgeText,
   imgHeight,
   imgWidth,
   textVariant = TextVariant.H3,
 }) => {
-  const { images, layout, gutters, borders, backgrounds, fonts } = useTheme();
+  const { images, layout, gutters, borders } = useTheme();
 
   return (
     <View
@@ -76,7 +75,6 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             withBadge ? layout.row : layout.col,
             withBadge ? gutters.columnGap_5 : gutters.columnGap_0,
             layout.wrap,
-            layout.itemsCenter,
           ]}>
           <BaseText
             variant={textVariant}
@@ -84,24 +82,9 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             style={[gutters.marginBottom_10]}>
             {showNumbering ? `${index + 1}. ` : ''} {title}
           </BaseText>
-          {withBadge && (
-            <View
-              style={[
-                borders.rounded_20,
-                backgrounds.primary,
-                gutters.paddingHorizontal_12,
-                gutters.paddingVertical_5,
-                gutters.marginTop_10,
-              ]}>
-              <BaseText variant={TextVariant.M} color={'primaryLime'}>
-                {badgeText}
-              </BaseText>
-            </View>
-          )}
+
+          <RenderHTML source={{ html: description }} />
         </View>
-        <BaseText style={[fonts.size_16, fonts.gray500]}>
-          {description}
-        </BaseText>
       </View>
     </View>
   );

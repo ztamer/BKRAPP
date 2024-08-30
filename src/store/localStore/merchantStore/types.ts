@@ -11,6 +11,7 @@ export type MerchantListPayload = {
   agreementType?: boolean;
   featured?: boolean;
   firstCharacter?: string;
+  selectedLetter?: string;
 };
 export type MerchantListQueryParams = {
   page?: number;

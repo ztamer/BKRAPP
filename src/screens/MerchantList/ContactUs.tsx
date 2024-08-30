@@ -28,6 +28,7 @@ export default function ContactUs() {
           borders.rounded_50,
           backgrounds.primaryLight500,
           { width: moderateScale(130) },
+          { height: moderateScale(48) },
         ]}>
         <BaseText
           variant={TextVariant.M}
