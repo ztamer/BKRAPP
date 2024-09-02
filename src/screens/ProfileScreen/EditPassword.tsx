@@ -7,7 +7,12 @@ import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
-import { EyeHiddenIcon, EyeIcon, InfoIcon } from '@/components/atoms/Icons';
+import {
+  EmptyCheckboxIcon,
+  EyeHiddenIcon,
+  EyeIcon,
+  SuccessCheckBoxIcon,
+} from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePasswordAction } from '@/store/localStore/userIdentityStore/action';
 import { CurrentUser } from '@/types/schemas/types';
@@ -15,9 +20,10 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TextInput } from 'react-native-gesture-handler';
 import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
+import { useTranslation } from 'react-i18next';
 
 const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
-  const { gutters, borders, layout, fonts, common, colors } = useTheme();
+  const { gutters, borders, layout, fonts, colors } = useTheme();
   const [password, setPassword] = useState<string>('');
 
   const dispatch = useDispatch();
@@ -59,10 +65,31 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
       isValidInput();
     }
   }, [password]);
-  const passwordRules = [
-    { text: 'Capital and small letters' },
-    { text: 'One number' },
-    { text: 'One special character' },
+  const { t } = useTranslation(['profile']);
+  const passwordRules: {
+    text: string;
+    evaluator: RegExp;
+  }[] = [
+    {
+      text: t('password_min_length'),
+      evaluator: /^.{8,}$/,
+    },
+    {
+      text: t('password_min_uppercase'),
+      evaluator: /[A-Z]/,
+    },
+    {
+      text: t('password_min_lowercase'),
+      evaluator: /[a-z]/,
+    },
+    {
+      text: t('password_min_number'),
+      evaluator: /[0-9]/,
+    },
+    {
+      text: t('password_min_special_char'),
+      evaluator: /[!@#$%^&*_]/,
+    },
   ];
   const textInputRef = useRef<TextInput>(null);
   const [hidePassword, setHidePassword] = useState<boolean>(true);
@@ -79,7 +106,7 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
         {!hidePassword ? (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
             <EyeIcon
-              fill={'#00468C'}
+              fill={'#006A73'}
               width={moderateScale(19)}
               height={moderateScale(15)}
             />
@@ -87,7 +114,7 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
         ) : (
           <Animated.View entering={ZoomIn} exiting={ZoomOut}>
             <EyeHiddenIcon
-              fill={'#00468C'}
+              fill={'#006A73'}
               width={moderateScale(19)}
               height={moderateScale(15)}
             />
@@ -97,78 +124,102 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
     </TouchableWithoutFeedback>
   );
   return (
-    <SafeScreen title={'Change password'} displayBackIcon>
+    <SafeScreen title={t('change_password_title')} displayBackIcon>
       <View
         style={[
-          gutters.marginVertical_16,
-          common.width90,
+          layout.height80,
           layout.justifyBetween,
-          gutters.rowGap_14,
+          gutters.marginVertical_16,
+          gutters.paddingHorizontal_20,
         ]}>
-        <BaseText variant={TextVariant.M} textAlign={'left'}>
-          Enter new password
-        </BaseText>
-        <View style={[gutters.rowGap_12]}>
-          <TextInputField
-            ref={textInputRef}
-            customStyle={{
-              container: {
-                width: moderateScale(330),
-              },
-            }}
-            onChangeText={(e: string) => {
-              setPassword(e);
-            }}
-            placeholder={'*********'}
-            value={password}
-            rightAccessory={renderEye}
-            textContentType={'password'}
-            isError={passwordError !== ''}
-            errorMessage={passwordError}
-            secureTextEntry={hidePassword}
-          />
-
-          <View>
-            <BaseText
-              style={{
-                width: moderateScale(330),
+        <View style={[layout.col, layout.justifyBetween, gutters.rowGap_14]}>
+          <BaseText
+            style={{
+              color: colors.gray500,
+              fontWeight: '400',
+            }}>
+            {t('change_password_label')}
+          </BaseText>
+          <View style={[gutters.rowGap_12]}>
+            <TextInputField
+              ref={textInputRef}
+              onChangeText={(e: string) => {
+                setPassword(e);
               }}
-              variant={TextVariant.M}
-              color={'gray200'}
-              textAlign={'left'}>
-              Make sure password includes:
-            </BaseText>
-            {passwordRules.map((rule, index) => (
-              <View key={index} style={[layout.row, layout.selfStart]}>
-                <InfoIcon fill={colors.success} onPress={() => {}} />
-                <BaseText
-                  style={{
-                    width: moderateScale(330),
-                  }}
-                  variant={TextVariant.M}
-                  color={'gray200'}
-                  textAlign={'left'}>
-                  {rule.text}
-                </BaseText>
-              </View>
-            ))}
+              value={password}
+              rightAccessory={renderEye}
+              textContentType={'password'}
+              secureTextEntry={hidePassword}
+              customStyle={{
+                textContainer: [
+                  borders.rounded_12,
+                  gutters.paddingHorizontal_16,
+                  {
+                    borderWidth: 2,
+                    borderColor: 'rgba(0, 106, 115, 1)',
+                    shadowColor: '#006A73',
+                    backgroundColor: '#fff',
+                    shadowOffset: { width: 1, height: 1 },
+                    shadowOpacity: 0.4,
+                    shadowRadius: 20,
+                    elevation: 5,
+                  },
+                ],
+                text: [
+                  fonts.size_16,
+                  {
+                    fontWeight: '100',
+                  },
+                ],
+              }}
+            />
+
+            <View style={[layout.col, gutters.rowGap_5]}>
+              <BaseText
+                variant={TextVariant.M}
+                color={'bodyGray2'}
+                textAlign={'left'}>
+                {t('password_rules_title')}
+              </BaseText>
+              {passwordRules.map((rule, index) => (
+                <View
+                  key={index}
+                  style={[layout.row, layout.selfStart, gutters.columnGap_10]}>
+                  {rule.evaluator.test(password) ? (
+                    <SuccessCheckBoxIcon
+                      width={moderateScale(16)}
+                      height={moderateScale(20)}
+                    />
+                  ) : (
+                    <EmptyCheckboxIcon
+                      width={moderateScale(15)}
+                      height={moderateScale(20)}
+                    />
+                  )}
+                  <BaseText
+                    variant={TextVariant.M}
+                    color={
+                      rule.evaluator.test(password) ? 'primary' : 'bodyGray2'
+                    }
+                    textAlign={'left'}>
+                    {rule.text}
+                  </BaseText>
+                </View>
+              ))}
+            </View>
           </View>
         </View>
-      </View>
-      <View style={layout.center}>
-        <BaseButton
-          label={'Update password'}
-          onPress={handleSubmitNewPassword}
-          style={[
-            borders.rounded_16,
-            gutters.marginVertical_16,
-            gutters.marginBottom_40,
-          ]}
-          disabled={passwordError !== '' || !password}
-          labelStyle={fonts.size_14}
-          width={moderateScale(330)}
-          height={moderateScale(50)}
-        />
+        <View style={(layout.center, layout.fullWidth)}>
+          <BaseButton
+            label={t('update_password_action_label')}
+            onPress={handleSubmitNewPassword}
+            type={'darkPrimary'}
+            width={layout.fullWidth}
+            withShadow
+            disabled={passwordError !== '' || !password}
+            labelStyle={[{ color: '#C3D72D' }]}
+          />
+        </View>
       </View>
     </SafeScreen>
   );

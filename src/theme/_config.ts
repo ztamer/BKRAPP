@@ -55,6 +55,9 @@ const colorsLight = {
   grayUltraLight: '#F9F9FA',
   shadowColor: '#4B7DE1',
   transaprent: 'transparent',
+
+  // lime body colors:
+  bodyGray2: '#727272',
 } as const;
 
 const colorsDark = {
