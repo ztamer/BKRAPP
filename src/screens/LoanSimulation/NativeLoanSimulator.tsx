@@ -679,7 +679,7 @@ const NativeLoanSimulator = ({
         handleComponent={() => <View />}
         enableDismissOnClose
         onDismiss={() => {}}
-        snapPoints={['35%']}>
+        snapPoints={['43%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
           isLoading={false}

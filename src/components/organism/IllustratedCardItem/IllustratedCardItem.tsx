@@ -41,15 +41,18 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   return (
     <View
       style={[
-        gutters.marginHorizontal_5,
         gutters.rowGap_5,
         borders.rounded_8,
         viewContainerStyle,
         isHorizontal ? layout.row : layout.col,
         isHorizontal ? gutters.columnGap_10 : layout.col,
-        layout.itemsCenter,
+        isHorizontal ? layout.itemsStart : layout.itemsCenter,
+        gutters.marginBottom_10,
       ]}>
-      <View>
+      <View
+        style={[
+          isHorizontal ? gutters.paddingBottom_0 : gutters.paddingBottom_10,
+        ]}>
         {withIllustration && (
           <ImageVariant
             source={illustrationPath ?? images.defaultImage}
@@ -57,7 +60,6 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             style={[
               layout.itemsCenter,
               borders.rounded_20,
-              gutters.marginVertical_20,
               {
                 height: moderateScale(imgHeight || 110),
                 width: moderateScale(imgWidth || 350),
@@ -69,19 +71,17 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
       <View
         style={[
           layout.fullWidth,
-          isHorizontal ? layout.width70 : layout.fullWidth,
+          isHorizontal ? layout.width75 : layout.fullWidth,
         ]}>
         <View
           style={[
             withBadge ? layout.row : layout.col,
             withBadge ? gutters.columnGap_5 : gutters.columnGap_0,
             layout.wrap,
-            layout.itemsCenter,
+            layout.itemsEnd,
+            gutters.paddingBottom_5,
           ]}>
-          <BaseText
-            variant={textVariant}
-            weight={TextWeight.Bold}
-            style={[gutters.marginBottom_10]}>
+          <BaseText variant={textVariant} weight={TextWeight.Bold}>
             {showNumbering ? `${index + 1}. ` : ''} {title}
           </BaseText>
           {withBadge && (
@@ -91,7 +91,6 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
                 backgrounds.primary,
                 gutters.paddingHorizontal_12,
                 gutters.paddingVertical_5,
-                gutters.marginTop_10,
               ]}>
               <BaseText variant={TextVariant.M} color={'primaryLime'}>
                 {badgeText}
@@ -99,7 +98,11 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             </View>
           )}
         </View>
-        <BaseText style={[fonts.size_16, fonts.gray500]}>
+        <BaseText
+          style={[
+            fonts.gray500,
+            { textAlign: 'justify', fontSize: moderateScale(15) },
+          ]}>
           {description}
         </BaseText>
       </View>

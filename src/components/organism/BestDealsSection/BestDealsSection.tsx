@@ -70,6 +70,7 @@ const BestDealsSection = ({
               layout.fullHeight,
               gutters.rowGap_14,
               borders.rounded_16,
+              layout.justifyBetween,
               { height: moderateScale(192) },
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>

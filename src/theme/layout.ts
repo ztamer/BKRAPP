@@ -86,6 +86,9 @@ export default {
   height80: {
     height: '80%',
   },
+  width75: {
+    width: '75%',
+  },
   width70: {
     width: '70%',
   },

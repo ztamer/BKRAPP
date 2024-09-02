@@ -8,8 +8,10 @@ import { IllustratedCardItem } from '@/components/organism';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
 import { useTranslation } from 'react-i18next';
-import { BaseText } from '@/components/atoms';
+import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { moderateScale } from '@/helpers/dim';
+import { CardIcon } from '@/components/atoms/Icons';
 
 const PaymentMethodsScreen =
   ({}: UserProfileScreenProps<Pages.PAYMENT_METHODS>) => {
@@ -54,6 +56,18 @@ const PaymentMethodsScreen =
               imgHeight={200}
               badgeText={'Quickest'}
             />
+            <BaseButton
+              type={'darkPrimary'}
+              label={t('PaymentMethodScreen.Btn_Label')}
+              onPress={() => {
+                console.info('Pressed');
+              }}
+              leftIcon={<CardIcon size={moderateScale(20)} />}
+              width={layout.fullWidth}
+              style={[common.borderNone, gutters.marginTop_15]}
+              labelStyle={[{ color: '#C3D72D' }]}
+              withShadow
+            />
             <View
               style={[
                 common.dividerLarge,
@@ -63,7 +77,9 @@ const PaymentMethodsScreen =
                 gutters.paddingTop_24,
               ]}
             />
-            <BaseText variant={TextVariant.H2} style={[gutters.marginTop_20]}>
+            <BaseText
+              variant={TextVariant.H2}
+              style={[gutters.marginTop_20, gutters.marginBottom_20]}>
               {t('PaymentMethodScreen.Alternative_Method')}
             </BaseText>
             {PAYMENT_METHODS_LIST_MOCK.map(item => (

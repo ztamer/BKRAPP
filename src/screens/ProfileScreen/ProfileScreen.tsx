@@ -14,7 +14,6 @@ import {
   BankIcon,
   FAQIcon,
   PersonIcon,
-  UserIcon,
   LanguageIcon,
   CardsIcon,
 } from '@/components/atoms/Icons';
@@ -29,6 +28,7 @@ import { CommonActions } from '@react-navigation/native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
+import { UserStyledIcon } from '@/components/atoms/Icons/styled-icons/UserIcon';
 
 type ProfileSettingsItem = {
   id: number;
@@ -183,16 +183,15 @@ const ProfileScreen = ({
               borders.rounded_20,
               layout.row,
               i18next.language === Languages.AR && layout.rowReverse,
-              layout.justifyBetween,
               layout.center,
               layout.fullWidth,
               gutters.columnGap_10,
-              gutters.paddingHorizontal_20,
-              gutters.paddingLeft_30,
+              gutters.padding_10,
               backgrounds.primaryLight500,
+              layout.justifyBetween,
             ]}>
-            <UserIcon width={22} />
-            <View style={[layout.width60]}>
+            <UserStyledIcon color={undefined} size={20} />
+            <View>
               <Text
                 style={[
                   fonts.textDark,
