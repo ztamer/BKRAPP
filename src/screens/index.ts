@@ -18,7 +18,7 @@ export { default as WelcomeScreen } from './Welcome/WelcomeScreen';
 export { default as HomeScreen } from './HomeScreen/HomeScreen';
 export { default as ProfileScreen } from './ProfileScreen/ProfileScreen';
 export { default as TermsAndConditionsScreen } from './TermsAndConditions/TermsAndConditions';
-export { default as UnderConstruction } from './UnderConstraction/UnderConstruction';
+export { default as MyLoansScreen } from './MyLoans/MyLoansScreen';
 export { default as SelectPaymentCard } from '@/screens/PaymentScreens/SelectPaymentCard/SelectPaymentCard';
 export { default as MakePayment } from '@/screens/PaymentScreens/MakePayment/MakePayment';
 export { default as AdvancePayment } from '@/screens/PaymentScreens/AdvancePayment/AdvancePayment';
