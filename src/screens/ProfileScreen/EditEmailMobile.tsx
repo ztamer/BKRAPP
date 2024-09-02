@@ -138,22 +138,22 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
             </View>
           </View>
         </View>
-      </View>
-      <View style={[layout.flex_1, layout.justifyEnd]}>
-        <BaseButton
-          onPress={handleOTPVerification}
-          width={layout.fullWidth}
-          label={
-            isMobileEdit
-              ? t('verify_number_action_label')
-              : t('verify_email_action_label')
-          }
-          type={'darkPrimary'}
-          labelStyle={[{ color: '#C3D72D' }]}
-          withShadow
-          disabled={!isValidInput()}
-          style={[gutters.marginBottom_24]}
-        />
+        <View style={(layout.center, layout.fullWidth)}>
+          <BaseButton
+            onPress={handleOTPVerification}
+            width={layout.fullWidth}
+            label={
+              isMobileEdit
+                ? t('verify_number_action_label')
+                : t('verify_email_action_label')
+            }
+            type={'darkPrimary'}
+            labelStyle={[{ color: '#C3D72D' }]}
+            withShadow
+            disabled={!isValidInput()}
+            style={[gutters.marginBottom_24]}
+          />
+        </View>
       </View>
     </SafeScreen>
   );
