@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   ListRenderItem,
@@ -28,11 +28,7 @@ import {
 } from '@/store/localStore/merchantStore/action';
 import i18next from 'i18next/index';
 import { Languages } from '@/enums/Languages';
-import {
-  AlphabetButton,
-  DescribedIllustration,
-  Spacer,
-} from '@/components/molecules';
+import { DescribedIllustration } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
@@ -47,8 +43,8 @@ import SafeScreen, {
 import { AccountStatus } from '@/store/localStore/merchantStore/types';
 import ContactUs from './ContactUs';
 import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
-import { BaseTextFlatList } from '@/components/atoms/BaseText/BaseTextFlatList';
-import { moderateScale } from '@/helpers/dim';
+// import { BaseTextFlatList } from '@/components/atoms/BaseText/BaseTextFlatList';
+// import { moderateScale } from '@/helpers/dim';
 
 const MerchantList = ({
   navigation,
@@ -64,25 +60,29 @@ const MerchantList = ({
   const merchantCategory: IMerchantType | undefined =
     route.params?.merchantCategory;
   const [title, setTitle] = useState<string>('');
-  const [groupedUniversities, setGroupedUniversities] = useState<
-    | {
-        [key: string]: MerchantBranchDto[] | null;
-      }
-    | null
-    | never[]
-  >({});
+  // const [groupedUniversities, setGroupedUniversities] = useState<
+  //   | {
+  //       [key: string]: MerchantBranchDto[] | null;
+  //     }
+  //   | null
+  //   | never[]
+  // >({});
 
   const [curuclim, setCurculm] = useState<string | undefined>(undefined);
 
-  const startingLetters = useMemo(() => {
-    return Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
-  }, []);
-  const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+  // const startingLetters = useMemo(() => {
+  //   return Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+  // }, []);
+  const [selectedLetter] = useState<string | null>(null);
 
   const [selectedSystem, setSelectedSystem] = useState<number>(0);
   const [educationalSystem, setEducationalSystem] = useState<
     EducationalSystem[] | null
   >(null);
+
+  const [universitiesListState, setUniversitiesListListState] = useState<
+    MerchantBranchDto[] | never[]
+  >([]);
 
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
@@ -130,6 +130,7 @@ const MerchantList = ({
 
   useEffect(() => {
     if (curuclim) {
+      setUniversitiesListListState([]);
       dispatch(
         getUniversitiesAction({
           body: {
@@ -174,40 +175,50 @@ const MerchantList = ({
     }
   }, [curriculumList]);
 
-  const updateGroupedUniversities = () => {
-    const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
-      {};
-    universitiesList?.forEach(university => {
-      let firstLetter = '';
-      if (i18next.language === Languages.AR && university.branchNameAr) {
-        firstLetter = university.branchNameAr?.trim()?.charAt(0);
-      } else if (i18next.language === Languages.EN && university.branchNameEn) {
-        firstLetter = university.branchNameEn?.trim()?.charAt(0).toUpperCase();
-      } else {
-        firstLetter = '#';
-      }
-      if (!updatedGroupedUniversities[firstLetter]) {
-        updatedGroupedUniversities[firstLetter] = [];
-      }
-      updatedGroupedUniversities[firstLetter].push(university);
-    });
-
-    setGroupedUniversities(updatedGroupedUniversities);
-  };
-
   useEffect(() => {
-    if (universitiesList && universitiesList.length) {
-      updateGroupedUniversities();
+    if (universitiesList?.length) {
+      setUniversitiesListListState(previousState => [
+        ...previousState,
+        ...universitiesList,
+      ]);
     } else {
-      setGroupedUniversities([]);
+      setUniversitiesListListState([]);
     }
   }, [universitiesList]);
 
-  useEffect(() => {
-    if (startingLetters && startingLetters?.length > 0) {
-      setSelectedLetter('#');
-    }
-  }, [startingLetters]);
+  // const updateGroupedUniversities = () => {
+  //   // const updatedGroupedUniversities: { [key: string]: MerchantBranchDto[] } =
+  //   //   {};
+  //   // universitiesList?.forEach(university => {
+  //   //   let firstLetter = '';
+  //   //   if (i18next.language === Languages.AR && university.branchNameAr) {
+  //   //     firstLetter = university.branchNameAr?.trim()?.charAt(0);
+  //   //   } else if (i18next.language === Languages.EN && university.branchNameEn) {
+  //   //     firstLetter = university.branchNameEn?.trim()?.charAt(0).toUpperCase();
+  //   //   } else {
+  //   //     firstLetter = '#';
+  //   //   }
+  //   //   if (!updatedGroupedUniversities[firstLetter]) {
+  //   //     updatedGroupedUniversities[firstLetter] = [];
+  //   //   }
+  //   //   updatedGroupedUniversities[firstLetter].push(university);
+  //   // });
+  //   // setGroupedUniversities(universitiesList);
+  // };
+
+  // useEffect(() => {
+  //   if (universitiesList && universitiesList.length) {
+  //     updateGroupedUniversities();
+  //   } else {
+  //     setGroupedUniversities([]);
+  //   }
+  // }, [universitiesList]);
+
+  // useEffect(() => {
+  //   if (startingLetters && startingLetters?.length > 0) {
+  //     setSelectedLetter('#');
+  //   }
+  // }, [startingLetters]);
 
   const handleEndReached = () => {
     if (universitiesList && !isLastPage) {
@@ -226,7 +237,7 @@ const MerchantList = ({
     return (
       <View style={[layout.halfWidth]}>
         <DescribedIllustration
-          key={item.merchant?.id}
+          key={item?.merchant?.id}
           navigateToDetails={() => {
             handleApplyLoanBtn(item);
           }}
@@ -240,49 +251,49 @@ const MerchantList = ({
   const handleRefresh = () => {
     setRefreshing(true);
     dispatch(resetUniversitiesAction());
-    handleQuery(1);
+    handleQuery(0);
     setRefreshing(false);
   };
 
-  const scrollToLetter = (letter: string) => {
-    setSelectedLetter(letter);
-  };
+  // const scrollToLetter = (letter: string) => {
+  //   setSelectedLetter(letter);
+  // };
 
-  const scrollToIndex = (index: number) => {
-    scrollRef?.current?.scrollToIndex({
-      index,
-    });
-  };
+  // const scrollToIndex = (index: number) => {
+  //   scrollRef?.current?.scrollToIndex({
+  //     index,
+  //   });
+  // };
 
-  const renderHorizontalFlatList = ({ item: letter }: { item: string }) => {
-    return (
-      <View key={letter} style={[layout.fullWidth, layout.relative]}>
-        <BaseTextFlatList
-          variant={TextVariant.H3}
-          textAlign={'center'}
-          line={'through'}>
-          {letter}
-        </BaseTextFlatList>
-        {!groupedUniversities?.[letter] ? (
-          <Spacer height={moderateScale(20)} />
-        ) : (
-          <FlatList
-            style={[layout.fullWidth, layout.relative]}
-            data={groupedUniversities?.[letter]}
-            horizontal={false}
-            numColumns={2}
-            renderItem={renderItem}
-            keyExtractor={(university, index) =>
-              `merchant-${university?.merchant?.id ?? ''}-${index}`
-            }
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-            ListEmptyComponent={EmptyViewComponent}
-          />
-        )}
-      </View>
-    );
-  };
+  // const renderHorizontalFlatList = ({ item: letter }: { item: string }) => {
+  //   return (
+  //     // <View key={letter} style={[layout.fullWidth, layout.relative]}>
+  //     //   <BaseTextFlatList
+  //     //     variant={TextVariant.H3}
+  //     //     textAlign={'center'}
+  //     //     line={'through'}>
+  //     //     {letter}
+  //     //   </BaseTextFlatList>
+  //     //   {!groupedUniversities?.[letter] ? (
+  //     //     <Spacer height={moderateScale(20)} />
+  //     //   ) : (
+  //     <FlatList
+  //       style={[layout.fullWidth, layout.relative]}
+  //       data={groupedUniversities?.[letter]}
+  //       horizontal={false}
+  //       numColumns={2}
+  //       renderItem={renderItem}
+  //       keyExtractor={(university, index) =>
+  //         `merchant-${university?.merchant?.id ?? ''}-${index}`
+  //       }
+  //       showsVerticalScrollIndicator={false}
+  //       showsHorizontalScrollIndicator={false}
+  //       ListEmptyComponent={EmptyViewComponent}
+  //     />
+  //     // )}
+  //     // </View>
+  //   );
+  // };
 
   return (
     <SafeScreen
@@ -328,7 +339,7 @@ const MerchantList = ({
       </View>
 
       {/* letters list */}
-      <View>
+      {/* <View>
         {startingLetters && selectedLetter && (
           <FlatList
             style={[
@@ -356,20 +367,20 @@ const MerchantList = ({
             keyExtractor={item => item}
           />
         )}
-      </View>
+      </View> */}
       <View style={[layout.flex_1, gutters.paddingHorizontal_10]}>
         <View style={gutters.paddingBottom_5}>
           <BaseText
             variant={TextVariant.S}
             color={'gray200'}
             textAlign={'left'}>
-            Showing {universitiesList?.length ?? 0} {title ? t(title) : ''}
+            Showing {universitiesListState?.length ?? 0} {title ? t(title) : ''}
           </BaseText>
         </View>
 
         <FlatList
-          data={startingLetters}
-          keyExtractor={item => item}
+          data={universitiesListState}
+          // keyExtractor={item => item?.merchant?.id}
           nestedScrollEnabled
           ref={scrollRef}
           style={[
@@ -377,11 +388,13 @@ const MerchantList = ({
             layout.fullHeight,
             layout.relative,
             layout.shrink,
+            layout.flex_1,
             gutters.marginBottom_40,
           ]}
+          numColumns={2}
           contentContainerStyle={[gutters.paddingBottom_100]}
           onEndReached={handleEndReached}
-          renderItem={renderHorizontalFlatList}
+          renderItem={renderItem}
           onEndReachedThreshold={0.1}
           // eslint-disable-next-line consistent-return
           ListFooterComponent={() => {
