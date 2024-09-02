@@ -9,6 +9,8 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOAN_ITEM,
+  GET_LOAN_ITEM_RESET,
   GET_LOANS_LIST,
   GET_LOANS_LIST_FAILED,
   GET_LOANS_LIST_RESET,
@@ -50,7 +52,7 @@ const initialState: {
 export const loanReducer = produce(
   // eslint-disable-next-line @typescript-eslint/default-param-last
   (safeDraft = initialState, action: AnyAction) => {
-    const draft = safeDraft;
+    const draft = safeDraft as typeof initialState;
     switch (action.type) {
       case GET_ACTIVE_LOAN_REQUEST:
         draft.loading = true;
@@ -111,7 +113,7 @@ export const loanReducer = produce(
       //? Loans Screen | Installments | Loan Details
       case GET_LOANS_LIST:
         draft.loading = true;
-        draft.loansList = [];
+        draft.loansList = null;
         break;
       case GET_LOANS_LIST_SUCCESS:
         draft.loading = false;
@@ -123,7 +125,14 @@ export const loanReducer = produce(
         break;
       case GET_LOANS_LIST_RESET:
         draft.loading = false;
-        draft.loansList = [];
+        draft.loansList = null;
+        break;
+
+      case GET_LOAN_ITEM:
+        draft.loanItem = action.payload;
+        break;
+      case GET_LOAN_ITEM_RESET:
+        draft.loanItem = null;
         break;
       default:
         return safeDraft;

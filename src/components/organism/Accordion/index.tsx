@@ -56,10 +56,18 @@ function AccordionItem({
 
 const Accordion = forwardRef(
   (
-    { children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> },
+    {
+      children,
+      style,
+      defaultOpen = false,
+    }: {
+      children: ReactNode;
+      style?: StyleProp<ViewStyle>;
+      defaultOpen?: boolean;
+    },
     ref,
   ) => {
-    const open = useSharedValue(false);
+    const open = useSharedValue(defaultOpen);
 
     const onPress = () => {
       open.value = !open.value;

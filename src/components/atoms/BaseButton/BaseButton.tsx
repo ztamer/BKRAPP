@@ -79,7 +79,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
       onPress={onPress}>
       {leftIcon && <View style={[gutters.marginRight_10]}>{leftIcon}</View>}
       <BaseText
-        variant={TextVariant.H2}
+        variant={TextVariant.H3}
         textAlign={'center'}
         color={light ? 'primaryLight' : 'primary'}
         style={[

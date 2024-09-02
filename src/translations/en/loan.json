@@ -1,5 +1,6 @@
 {
   "Check_Offer": "Check loans offers",
+  "loan": "Loan",
   "Starting_Price": "Starting Price",
   "Loan_List_Title": "My loans",
   "Loan_Details": "Loan details",
@@ -73,5 +74,21 @@
   },
   "supporting_documents": {
     "title": "Supporting Documents"
+  },
+  "make_payment": {
+    "title": "Make a payment",
+    "pay_upcoming_installment": "Pay upcoming installment",
+    "enter_payment_amount": "Enter payment amount",
+    "allowed_amount": "Allowed up to EGP {{x}} (max amount)",
+    "payment_summary": "Payment summary",
+    "total_amount": "Total amount",
+    "total_installments": "Installment {{nbInstallments}} ({{date}})",
+    "pay_with_card": "Pay with card",
+    "pay_with_partner": "Pay with one of our partners' services",
+    "learn_more": "Learn more about our partners",
+    "ends_with": "Ends with {{cardNumber}}",
+    "select_card": "Select a card",
+    "pay_with_another_card": "Pay with another card",
+    "confirm_payment": "Confirm payment"
   }
 }

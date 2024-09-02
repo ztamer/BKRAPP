@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -19,11 +19,22 @@ import RadioCircle from '@/components/atoms/RadioCircle';
 
 interface IOptionProps {
   label: string;
+  value: string;
   isSelected: boolean;
   onSelect: () => void;
+  renderCustomComponent?: (option: {
+    label: string;
+    value: string;
+  }) => ReactNode;
 }
 
-const Option: FC<IOptionProps> = ({ label, isSelected, onSelect }) => {
+const Option: FC<IOptionProps> = ({
+  label,
+  value,
+  isSelected,
+  onSelect,
+  renderCustomComponent,
+}) => {
   const { fonts, colors } = useTheme();
   const styles = useStyles(fonts, colors);
 
@@ -55,7 +66,9 @@ const Option: FC<IOptionProps> = ({ label, isSelected, onSelect }) => {
       <TouchableWithoutFeedback onPress={onSelect}>
         <View style={styles.row}>
           <Text style={isSelected ? styles.optionSelected : styles.option}>
-            {label}
+            {renderCustomComponent
+              ? renderCustomComponent({ label, value })
+              : label}
           </Text>
           <RadioCircle checked={isSelected} />
         </View>
@@ -68,12 +81,17 @@ interface IAnimatedSelectProps<R extends string> {
   options: Array<{ label: string; value: R }>;
   onChange: (value: R) => void;
   defaultValue?: R;
+  renderCustomComponent?: (option: {
+    label: string;
+    value: string;
+  }) => ReactNode;
 }
 
 const AnimatedSelect = <R extends string>({
   options,
   onChange,
   defaultValue,
+  renderCustomComponent,
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
 
@@ -83,6 +101,7 @@ const AnimatedSelect = <R extends string>({
         <Option
           key={option.value}
           label={option.label}
+          value={option.value}
           isSelected={
             selectedOption
               ? selectedOption === option.value
@@ -92,6 +111,7 @@ const AnimatedSelect = <R extends string>({
             setSelectedOption(option.value);
             onChange(option.value);
           }}
+          renderCustomComponent={renderCustomComponent}
         />
       ))}
     </ScrollView>

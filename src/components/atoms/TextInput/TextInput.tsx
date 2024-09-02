@@ -96,9 +96,9 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         {props.label && (
           <Text
             style={[
-              fonts.dark,
+              fonts.gray300,
               fonts.textLeft,
-              fonts.size_16,
+              fonts.size_14,
               props.labelStyle,
             ]}>
             {!props.required ? props.label : `${props.label}*`}
@@ -109,6 +109,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             common.textInputContainer,
             layout.rowHCenter,
             common.roundedInputContainer,
+            gutters.paddingHorizontal_10,
             isFocused && common.borderSecondary,
             props.isError && common.borderError,
             props.editable === false && [backgrounds.light, common.borderNone],
@@ -121,7 +122,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             testID={TestIDs.CUSTOM_TEXT_INPUT}
             ref={ref}
             style={[
-              fonts.textDark,
               fonts.size_14,
               layout.flex_1,
               fonts.bold,
@@ -140,6 +140,8 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               {
                 fontWeight: '100',
               },
+              fonts.dark,
+              fonts.semiBold,
             ]}
             value={props.value}
             placeholder={props.placeholder ?? ''}

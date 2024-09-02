@@ -1,5 +1,6 @@
 {
   "Check_Offer": "التحقق من عروض القروض",
+  "loan": "يُقرض",
   "Starting_Price": "سعر البداية",
   "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
@@ -73,5 +74,21 @@
   },
   "supporting_documents": {
     "title": "الوثائق الداعمة"
+  },
+  "make_payment": {
+    "title": "قم بالدفع",
+    "pay_upcoming_installment": "دفع القسط القادم",
+    "enter_payment_amount": "أدخل مبلغ الدفع",
+    "allowed_amount": "مسموح به حتى جنيه مصري {{x}} (الحد الأقصى للمبلغ)",
+    "payment_summary": "ملخص الدفع",
+    "total_amount": "المبلغ الإجمالي",
+    "total_installments": "تقسيط {{nbInstallments}} ({{date}})",
+    "pay_with_card": "الدفع بالبطاقة",
+    "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",
+    "learn_more": "تعلم المزيد عن شركائنا",
+    "ends_with": "ينتهي ب {{cardNumber}}",
+    "select_card": "اختر بطاقة",
+    "pay_with_another_card": "الدفع ببطاقة أخرى",
+    "confirm_payment": "تأكيد الدفع"
   }
 }

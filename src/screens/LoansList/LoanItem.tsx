@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import {
@@ -6,7 +5,7 @@ import {
   DeleteBinIcon,
   InstallmentStatusIcon,
 } from '@/components/atoms/Icons';
-import Stepper from '@/components/molecules/Stepper';
+import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
@@ -37,6 +36,7 @@ type LoanItemProps = {
   itemData: DetailedFinanceRequest & {
     paidInstallments: number;
     totalInstallments: number;
+    loansSteps: StepsProp;
   };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
@@ -164,7 +164,7 @@ const LoanItem = ({
           </View>
         </View>
         <View>
-          <Stepper steps={stepper} width={48} />
+          <Stepper steps={stepper} />
           <Text
             style={[
               gutters.paddingTop_5,

@@ -9,6 +9,7 @@ const colorsLight = {
   gray800: '#303030',
   gray500: '#565656',
   gray400: '#4D4D4D',
+  gray300: '#565656',
   gray200: '#A1A1A1',
   gray100: '#DFDFDF',
   gray50: '#EFEFEF',

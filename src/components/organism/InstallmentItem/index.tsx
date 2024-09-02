@@ -1,10 +1,12 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { CheckIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
+import {
+  CustomSuccessIcon,
+  InstallmentStatusIcon,
+} from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
-import { Installment } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,13 +14,15 @@ import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
-  item: Installment;
+  item: LoanSchedule2;
+  isActive: boolean;
 };
 
-const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
+const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const { layout, borders, gutters, images, backgrounds, colors, fonts } =
     useTheme();
   const { t } = useTranslation(['loan']);
+
   const statusColor = {
     DUE: colors.alertingOrange,
     OVERDUE: colors.red600,
@@ -26,17 +30,16 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
     PAID: colors.primary,
   };
 
-  const status = 'DUE';
-  const active = true;
-
-  const getInstallmentBorderColor = (_status: string): string => {
-    switch (_status) {
-      case 'UNPAID':
-        return index === 0 ? '#CC7E22' : '#DEEBED';
-      default:
-        return '#C3D72D';
+  const getDueStatus = () => {
+    if (item?.status === 'OVERDUE') {
+      return `${t('overdue')} ${Math.abs(item?.lateDays)} ago`;
     }
+    if (item?.status === 'DUE') {
+      return `${t('due')} in ${Math.abs(item?.lateDays)}d`;
+    }
+    return t('paid');
   };
+
   return (
     <View
       style={[
@@ -61,30 +64,33 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
             variant={TextVariant.M}
             textAlign={'left'}
             weight={TextWeight.Bold}>
-            {item.status === 'UNPAID' ? 'Due date' : ''}{' '}
-            {moment(item.paymentDate).format('DD MMM YYYY')}
+            {item.status !== 'PAID' ? 'Due date' : ''}{' '}
+            {moment(item?.repaymentDate).format('DD MMM YYYY')}
           </BaseText>
-          {item.status === 'UNPAID' ? (
+          {item?.status !== 'PAID' ? (
             <BaseText
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              EGP {item.paymentMethod} due
+              EGP {item.loanRepayment} due
             </BaseText>
           ) : (
             <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
-              <CheckIcon fill={'#C3D72D'} width={moderateScale(16)} />
+              <CustomSuccessIcon
+                height={moderateScale(16)}
+                width={moderateScale(16)}
+              />
               <BaseText
                 variant={TextVariant.M}
                 textAlign={'left'}
                 color={'gray200'}>
-                Paied with {item.paymentMethod}
+                Paid with N/A
               </BaseText>
             </View>
           )}
         </View>
         <View style={[layout.justifyStart]}>
-          {item.paymentMethod ? (
+          {item?.status === 'PAID' ? (
             <View
               style={[
                 layout.row,
@@ -93,7 +99,7 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
                 layout.itemsCenter,
               ]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {item.paymentAmount} EGP
+                {item.loanRepayment} EGP
               </BaseText>
               <ImageVariant
                 style={[
@@ -110,14 +116,18 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
               weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
               <View style={[layout.row, gutters.columnGap_5]}>
                 <BaseText
-                  variant={TextVariant.S}
+                  variant={TextVariant.M}
                   style={[
                     fonts.bold,
-                    { color: active ? statusColor[status] : colors.primary },
+                    {
+                      color: isActive
+                        ? statusColor[item?.status]
+                        : colors.primary,
+                    },
                   ]}>
-                  {active ? `${t(status, status)} in 8d` : 'Fully Settled'}
+                  {isActive ? getDueStatus() : 'Fully Settled'}
                 </BaseText>
-                <InstallmentStatusIcon size={20} status={status} />
+                <InstallmentStatusIcon size={20} status={item?.status} />
               </View>
             </BaseText>
           )}
@@ -128,7 +138,7 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
             borders.rounded_4,
             styles.installmentIndicator,
             {
-              backgroundColor: getInstallmentBorderColor(item.status),
+              backgroundColor: statusColor[item?.status],
             },
           ]}
         />

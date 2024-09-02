@@ -114,7 +114,7 @@ interface ILoan {
   active: boolean;
   loanSchedule: LoanSchedule2[];
 }
-interface LoanSchedule2 {
+export interface LoanSchedule2 {
   cuAccountID: number;
   period: number;
   repaymentDate: string;
@@ -131,7 +131,7 @@ interface LoanSchedule2 {
   outstandingFeeDuePaid: string;
   writtenOffAmount: string;
   balance: number;
-  status: string;
+  status: InstallmentStatus;
   repaidDate: string;
   repaymentAmount: number;
   lateDays: number;
