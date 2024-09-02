@@ -185,7 +185,7 @@ const ProfileScreen = ({
               i18next.language === Languages.AR && layout.rowReverse,
               layout.center,
               layout.fullWidth,
-              gutters.columnGap_10,
+              gutters.columnGap_5,
               gutters.padding_10,
               backgrounds.primaryLight500,
               layout.justifyBetween,
