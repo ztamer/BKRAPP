@@ -18,5 +18,20 @@
   "number_children": "{{x}} children",
   "biometric_id": "Biometric ID security",
   "uploaded_documents": "Uploaded documents",
-  "payment_cards": "Payment cards"
+  "payment_cards": "Payment cards",
+  "phone_number_label": "Enter new phone number",
+  "verify_number_action_label": "Verify New Number",
+  "email_address_label": "Enter new email address",
+  "verify_email_action_label": "Verify New Email",
+  "edit_phone_number_title": "Edit phone number",
+  "edit_email_address_title": "Edit email address",
+  "change_password_title": "Change Password",
+  "change_password_label": "Create a new password",
+  "update_password_action_label": "Update Password",
+  "password_rules_title": "Please make sure your password consists of:",
+  "password_min_length": "Min. 8 characters",
+  "password_min_uppercase": "At least 1 uppercase letter",
+  "password_min_lowercase": "At least 1 lowercase letter",
+  "password_min_number": "At least 1 number",
+  "password_min_special_char": "At least 1 special character (!@#$%^&*_)"
 }

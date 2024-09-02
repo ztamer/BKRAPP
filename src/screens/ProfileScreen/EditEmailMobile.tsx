@@ -5,17 +5,17 @@ import { SafeScreen } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { moderateScale } from '@/helpers/dim';
 import { useDispatch } from 'react-redux';
 import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
+import { useTranslation } from 'react-i18next';
 
 const EditEmailMobile = ({
   route,
 }: // navigation,
 UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
-  const { gutters, layout, borders } = useTheme();
+  const { gutters, layout, borders, fonts, colors } = useTheme();
   const { isMobileEdit } = route.params;
+  const { t } = useTranslation(['profile']);
   const [mobileNumber, setMobileNumber] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const dispatch = useDispatch();
@@ -41,7 +41,11 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   };
   return (
     <SafeScreen
-      title={isMobileEdit ? 'Edit mobile number' : 'Edit email address'}
+      title={
+        isMobileEdit
+          ? t('edit_phone_number_title')
+          : t('edit_email_address_title')
+      }
       displayBackIcon>
       <View
         style={[
@@ -57,54 +61,99 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
               layout.justifyBetween,
               gutters.rowGap_14,
             ]}>
-            <BaseText variant={TextVariant.M} textAlign={'left'}>
-              {isMobileEdit ? 'Change phone number' : 'Enter new email address'}
+            <BaseText
+              textAlign={'left'}
+              style={{
+                color: colors.gray500,
+                fontWeight: '400',
+              }}>
+              {isMobileEdit
+                ? t('phone_number_label')
+                : t('email_address_label')}
             </BaseText>
             <View style={[layout.row, gutters.columnGap_14]}>
               {isMobileEdit ? (
                 <TextInputField
                   key={'new-mobile'}
                   keyboardType={'phone-pad'}
-                  placeholder={'000 000 0000'}
                   onChangeText={(newMob: string) => {
                     setMobileNumber(newMob);
                   }}
                   value={mobileNumber}
-                  style={[borders.rounded_12, { elevation: 2 }]}
+                  customStyle={{
+                    textContainer: [
+                      borders.rounded_12,
+                      gutters.paddingHorizontal_16,
+                      {
+                        borderWidth: 2,
+                        borderColor: 'rgba(0, 106, 115, 1)',
+                        shadowColor: '#006A73',
+                        backgroundColor: '#fff',
+                        shadowOffset: { width: 1, height: 1 },
+                        shadowOpacity: 0.4,
+                        shadowRadius: 20,
+                        elevation: 5,
+                      },
+                    ],
+                    text: [
+                      fonts.size_16,
+                      {
+                        fontWeight: '100',
+                      },
+                    ],
+                  }}
                 />
               ) : (
-                <View style={gutters.rowGap_12}>
-                  <TextInputField
-                    customStyle={{
-                      container: {
-                        width: moderateScale(330),
+                <TextInputField
+                  key={'new-email'}
+                  keyboardType={'email-address'}
+                  onChangeText={(e: string) => {
+                    setEmail(e);
+                  }}
+                  value={email}
+                  customStyle={{
+                    textContainer: [
+                      borders.rounded_12,
+                      gutters.paddingHorizontal_16,
+                      {
+                        borderWidth: 2,
+                        borderColor: 'rgba(0, 106, 115, 1)',
+                        shadowColor: '#006A73',
+                        backgroundColor: '#fff',
+                        shadowOffset: { width: 1, height: 1 },
+                        shadowOpacity: 0.4,
+                        shadowRadius: 20,
+                        elevation: 5,
                       },
-                    }}
-                    key={'new-email'}
-                    keyboardType={'email-address'}
-                    placeholder={'test.test@test.com'}
-                    onChangeText={(e: string) => {
-                      setEmail(e);
-                    }}
-                    value={email}
-                  />
-                </View>
+                    ],
+                    text: [
+                      fonts.size_16,
+                      {
+                        fontWeight: '100',
+                      },
+                    ],
+                  }}
+                />
               )}
             </View>
           </View>
         </View>
-        <View style={(layout.center, layout.fullWidth)}>
-          <BaseButton
-            onPress={handleOTPVerification}
-            width={layout.fullWidth}
-            label={'Verify with OTP'}
-            type={'darkPrimary'}
-            labelStyle={[{ color: '#C3D72D' }]}
-            withShadow
-            disabled={!isValidInput()}
-            style={[gutters.marginBottom_24]}
-          />
-        </View>
+      </View>
+      <View style={[layout.flex_1, layout.justifyEnd]}>
+        <BaseButton
+          onPress={handleOTPVerification}
+          width={layout.fullWidth}
+          label={
+            isMobileEdit
+              ? t('verify_number_action_label')
+              : t('verify_email_action_label')
+          }
+          type={'darkPrimary'}
+          labelStyle={[{ color: '#C3D72D' }]}
+          withShadow
+          disabled={!isValidInput()}
+          style={[gutters.marginBottom_24]}
+        />
       </View>
     </SafeScreen>
   );

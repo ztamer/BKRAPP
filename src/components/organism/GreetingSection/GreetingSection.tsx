@@ -80,8 +80,8 @@ const GreetingSection = ({
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
-    paddingRight: moderateScale(20),
-    paddingLeft: moderateScale(20),
+    paddingRight: moderateScale(14),
+    paddingLeft: moderateScale(14),
     paddingBottom: moderateScale(60),
     paddingTop: moderateScale(60),
   },

@@ -18,5 +18,20 @@
   "number_children": "{{x}} طفل",
   "biometric_id": "أمن الهوية البيومترية",
   "uploaded_documents": "المستندات المرفوعة",
-  "payment_cards": "بطاقات الدفع"
+  "payment_cards": "بطاقات الدفع",
+  "phone_number_label": "أدخل رقم الهاتف الجديد",
+  "verify_number_action_label": "تحقق من الرقم الجديد",
+  "email_address_label": "أدخل عنوان البريد الإلكتروني الجديد",
+  "verify_email_action_label": "تحقق من البريد الإلكتروني الجديد",
+  "edit_phone_number_title": "تعديل رقم الهاتف",
+  "edit_email_address_title": "تعديل عنوان البريد الإلكتروني",
+  "change_password_title": "تغيير كلمة المرور",
+  "change_password_label": "إنشاء كلمة مرور جديدة",
+  "update_password_action_label": "تحديث كلمة المرور",
+  "password_rules_title": "يرجى التأكد من أن كلمة المرور الخاصة بك تتكون من:",
+  "password_min_length": "الحد الأدنى 8 أحرف",
+  "password_min_uppercase": "على الأقل حرف كبير واحد",
+  "password_min_lowercase": "على الأقل حرف صغير واحد",
+  "password_min_number": "على الأقل رقم واحد",
+  "password_min_special_char": "على الأقل رمز خاص واحد"
 }
