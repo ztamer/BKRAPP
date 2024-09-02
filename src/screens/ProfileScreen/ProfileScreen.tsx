@@ -191,7 +191,7 @@ const ProfileScreen = ({
               layout.justifyBetween,
             ]}>
             <UserStyledIcon color={undefined} size={20} />
-            <View>
+            <View style={[layout.width60, gutters.padding_5]}>
               <Text
                 style={[
                   fonts.textDark,
