@@ -77,6 +77,7 @@ const LoanSimulationScreen = ({
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
   const [userData, setUserData] = useState<any>(null);
+  const [newRecievedData, setNewReceivedData] = useState<any>();
 
   useEffect(() => {
     if (task && task.form) {
@@ -86,6 +87,20 @@ const LoanSimulationScreen = ({
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
+    } else if (task && task.businessCode === 'FAB.ONBOARDING.1' && !task.form) {
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: ErrorMsgTypes.Error,
+          message: task.message,
+        }),
+      );
+      dispatch(BusinessProcessModule.actions.clearTask());
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [{ name: 'Home' }],
+        }),
+      );
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
@@ -98,6 +113,22 @@ const LoanSimulationScreen = ({
             message: task.status ?? '',
           }),
         );
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+      if (task.status === 'OPENED') {
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Success,
+            message: 'Process Submitted Successfully',
+          }),
+        );
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [{ name: 'Home' }],
+          }),
+        );
+        dispatch(BusinessProcessModule.actions.clearTask());
       }
       navigation.dispatch(
         CommonActions.reset({
@@ -122,6 +153,7 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
+    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     dispatch(
       LookupModule.actions.getGovernorateAction({
         category: 'governorate_list',
@@ -129,7 +161,6 @@ const LoanSimulationScreen = ({
         depth: 1,
       }),
     );
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
   }, []);
 
   useEffect(() => {
@@ -282,9 +313,13 @@ const LoanSimulationScreen = ({
   const loanRequestAdditionalData = loanRequestMapper();
 
   useEffect(() => {
-    if (maritalStatus === task?.data?.form_marital_status) {
-      delete loanRequestAdditionalData['form_updated_marital_status'];
-    }
+    setUserData((prev: any) => {
+      return {
+        ...prev,
+        form_updated_marital_status: maritalStatus,
+        form_email: newRecievedData?.data?.form_email,
+      };
+    });
   }, [maritalStatus]);
 
   useEffect(() => {
@@ -308,6 +343,7 @@ const LoanSimulationScreen = ({
         isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string, receivedData: any) => {
+          receivedData && setNewReceivedData(receivedData);
           if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
@@ -362,8 +398,10 @@ const LoanSimulationScreen = ({
             <EditMartialStatus
               defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={newMaritalStatus => {
-                setMaritalStatus(newMaritalStatus);
-                editMartialStatusRef.current?.close();
+                if (newMaritalStatus) {
+                  setMaritalStatus(newMaritalStatus);
+                  editMartialStatusRef.current?.close();
+                }
               }}
             />
           </CombinedHeaderLayout>
