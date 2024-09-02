@@ -480,3 +480,11 @@ button.recalculate-button {
     width: 20% !important;
     text-wrap: nowrap;
 }
+/*.formio-component-ConditionTerms > div > div {
+    margin-left: -5px !important;
+}*/
+.formio-component-ConditionTerms > div > div label span {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px;
+}

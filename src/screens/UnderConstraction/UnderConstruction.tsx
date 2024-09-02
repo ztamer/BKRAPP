@@ -5,7 +5,6 @@ import { useTheme } from '@/theme';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { SafeScreen } from '@/components/template';
 import { MerchantGroupsSection } from '@/components/organism';
@@ -59,14 +58,6 @@ const UnderConstruction = () => {
                   resizeMode={'contain'}
                   style={[layout.itemsCenter]}
                 />
-                <BaseText
-                  weight={TextWeight.Bold}
-                  style={[
-                    gutters.paddingBottom_10,
-                    { fontSize: moderateScale(23) },
-                  ]}>
-                  {t('under_construction_title')}
-                </BaseText>
                 <BaseText
                   textAlign={'justify'}
                   style={{ fontSize: moderateScale(15) }}>
