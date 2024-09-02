@@ -1,59 +1,49 @@
 import { useEffect, useState } from 'react';
-import {
-  Button,
-  Keyboard,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import {
-  ChallengesModule,
-  CommonModule,
-} from '@retail/rise-frontend-state-management';
+import { Modal, TouchableWithoutFeedback, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { CommonModule } from '@retail/rise-frontend-state-management';
+import { useTheme } from '@/theme';
+import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import PinCodeInput from '../PinCode/PinCodeInput';
+import { LoggerService } from '@platform/rise-frontend-core';
+import { useTranslation } from 'react-i18next';
+import { BackIcon } from '@/components/atoms/Icons';
+import LottieView from 'lottie-react-native';
 import { moderateScale } from '@/helpers/dim';
-import { OTPInput } from './OtpInputFields';
 
 const OtpModal = (): JSX.Element => {
-  const [otpString, setOtpString] = useState('');
-  const dispatch = useDispatch();
   const otp: any = useSelector(CommonModule.selectors.getOtpSelector);
+  const { t } = useTranslation(['login']);
 
-  const [isOpen, setOpen] = useState<boolean>(false);
+  const [isOpen, setOpen] = useState<boolean>(true);
+  const { gutters, layout, fonts, images } = useTheme();
 
-  const disabledSubmit = otpString.length !== 6;
+  const isMobileEdit = false;
+  const mobileNumber = '';
+  const email = '';
 
   useEffect(() => {
     otp ? setOpen(true) : setOpen(false);
   }, [otp]);
 
-  const handleSubmit = (): void => {
-    if (!disabledSubmit) {
-      try {
-        otp?.submitChallengeAnswer(otpString);
-        setOtpString('');
-      } catch (error) {
-        console.error('error', error);
-        // TODO: handle error
-      }
-    }
-  };
+  // const handleResendOtp = (): void => {
+  //   const request = {
+  //     key: otp?.encryptionKey,
+  //     uuid: otp?.uuid,
+  //   };
+  //   dispatch(ChallengesModule.actions.resendOtp(request));
+  // };
 
-  const handleResendOtp = (): void => {
-    const request = {
-      key: otp?.encryptionKey,
-      uuid: otp?.uuid,
-    };
-    dispatch(ChallengesModule.actions.resendOtp(request));
-  };
-
-  useEffect(() => {
-    if (!disabledSubmit) {
-      Keyboard.dismiss();
+  const handleFulfill = (code: string) => {
+    try {
+      otp?.submitChallengeAnswer(code);
+    } catch (error) {
+      console.error('error', error);
+      // TODO: handle error
     }
-  }, [disabledSubmit]);
+    LoggerService.log('pin code ===', code);
+  };
 
   const handleClose = () => {
     otp?.cancelChallenge?.();
@@ -61,155 +51,106 @@ const OtpModal = (): JSX.Element => {
   };
 
   return (
-    <Modal visible={isOpen} transparent>
+    <Modal visible={isOpen}>
       <View
-        style={{
-          flex: 1,
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: 'rgba(27, 27, 34, 0.7)',
-        }}>
+        style={[
+          layout.flex_1,
+          gutters.padding_10,
+          {
+            backgroundColor: '#F9FBEA',
+          },
+        ]}>
         <View
-          style={{
-            backgroundColor: 'white',
-            width: '90%',
-            height: moderateScale(414),
-            borderRadius: moderateScale(5),
-            borderColor: 'rgba(9, 87, 143, 0.1)',
-          }}>
-          <View
-            style={{
-              backgroundColor: 'white',
-              width: '90%',
-              height: moderateScale(300),
-              borderRadius: moderateScale(5),
-              borderColor: 'rgba(9, 87, 143, 0.1)',
-              justifyContent: 'center',
-              alignItems: 'center',
-              alignSelf: 'center',
-            }}>
-            <Text style={styles.title}>Ajouter votre code</Text>
-            <View style={styles.OtpContainer}>
-              <Text style={styles.subtitle}>
-                Un code d&apos;activation vous a été envoyé sur votre numéro de
-                téléphone.
-              </Text>
-
-              <OTPInput otpCodeChanged={setOtpString} length={6} />
-              <View style={{ flexDirection: 'column' }}>
-                <Text style={styles.resendText}>
-                  N&apos;avez-vous pas reçu le code ?
-                </Text>
-                <Pressable onPress={handleResendOtp}>
-                  <Text style={styles.resendLink}>Renvoyer le code</Text>
-                </Pressable>
-              </View>
-            </View>
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            gutters.marginVertical_10,
+            layout.itemsCenter,
+          ]}>
+          <TouchableWithoutFeedback
+            style={[gutters.marginTop_5, gutters.marginLeft_20, layout.flex_1]}
+            onPress={handleClose}>
+            <BackIcon />
+          </TouchableWithoutFeedback>
+          <View style={[layout.center]}>
+            <BaseText
+              weight={TextWeight.Bold}
+              textAlign={'center'}
+              ellipsizeMode={'tail'}
+              style={{ alignSelf: 'center' }}
+              numberOfLines={1}>
+              Verify mobile number
+            </BaseText>
           </View>
-          <View
-            style={{
-              alignSelf: 'center',
-              flexDirection: 'row',
-              marginTop: 10,
-            }}>
-            <Button title={'Annuler'} onPress={handleClose} color={'#09578F'} />
-            <Button
-              title={'Valider'}
-              onPress={handleSubmit}
-              color={'#09578F'}
-            />
-          </View>
+          <View style={{ width: '10%' }} />
         </View>
+        <View
+          style={[
+            gutters.marginVertical_16,
+            layout.justifyBetween,
+            gutters.rowGap_14,
+          ]}>
+          <View style={[layout.center]}>
+            <LottieView
+              autoPlay
+              source={images.animations.wobblingLemon}
+              style={{ width: moderateScale(200), height: moderateScale(100) }}
+            />
+            <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+              {t('OTPScreen.CheckSMS')}
+            </BaseText>
+          </View>
+
+          <BaseText variant={TextVariant.M} textAlign={'center'}>
+            {isMobileEdit ? (
+              <>
+                We’ve sent you a message with an OTP to your number
+                <BaseText
+                  style={[gutters.marginTop_5]}
+                  variant={TextVariant.M}
+                  weight={TextWeight.Bold}>
+                  +20 {mobileNumber ?? ''}
+                </BaseText>
+              </>
+            ) : (
+              <>
+                We’ve sent you a message with an OTP to your email address
+                <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                  {email ?? ''}
+                </BaseText>
+              </>
+            )}
+          </BaseText>
+          <BaseText variant={TextVariant.M} textAlign={'center'}>
+            {isMobileEdit ? (
+              <>
+                Incorrect phone number?
+                <BaseText
+                  style={[
+                    fonts.textUnderLine,
+                    fonts.primary,
+                    gutters.marginLeft_5,
+                  ]}
+                  weight={TextWeight.Bold}
+                  variant={TextVariant.M}>
+                  Change Number
+                </BaseText>
+              </>
+            ) : (
+              <>
+                Incorrect email address?
+                <BaseText variant={TextVariant.M}>Change Email</BaseText>
+              </>
+            )}
+          </BaseText>
+          <BaseText variant={TextVariant.M} textAlign={'center'}>
+            Enter code
+          </BaseText>
+        </View>
+        <PinCodeInput onFulfill={handleFulfill} showTimer />
       </View>
     </Modal>
   );
 };
-
-export const styles = StyleSheet.create({
-  container: {
-    borderRadius: 7,
-    alignSelf: 'center',
-    flex: 1,
-    width: '100%',
-    padding: moderateScale(20),
-    borderWidth: 0,
-    paddingVertical: moderateScale(15),
-    backgroundColor: '#fff',
-  },
-  OtpContainer: {
-    borderRadius: 5,
-    alignSelf: 'center',
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: 'rgba(9, 87, 143, 0.10)',
-    marginHorizontal: moderateScale(15),
-    padding: moderateScale(10),
-    paddingVertical: moderateScale(30),
-    // zIndex: 1
-  },
-  backdrop: {
-    backgroundColor: 'rgba(0, 0, 0, 0.2)',
-  },
-  title: {
-    alignSelf: 'center',
-    marginBottom: 30,
-    marginTop: moderateScale(40),
-    textAlign: 'center',
-
-    fontWeight: '700',
-    fontSize: moderateScale(15),
-    color: '#12185F',
-  },
-  subtitle: {
-    alignSelf: 'center',
-    marginBottom: 10,
-    textAlign: 'center',
-
-    fontWeight: '700',
-    fontSize: moderateScale(13),
-    color: '#12185F',
-  },
-  resendText: {
-    alignSelf: 'center',
-    marginBottom: 10,
-    textAlign: 'center',
-
-    fontWeight: '500',
-    fontSize: moderateScale(13),
-    color: 'rgba(17, 23, 94, 1)',
-  },
-  resendLink: {
-    alignSelf: 'center',
-    marginBottom: 10,
-    textAlign: 'center',
-
-    fontWeight: '500',
-    fontSize: moderateScale(13),
-    color: '#09578F',
-    textDecorationLine: 'underline',
-    textDecorationColor: '#09578F',
-  },
-  errorMessage: {
-    alignSelf: 'center',
-    marginBottom: 10,
-    textAlign: 'center',
-
-    fontWeight: '700',
-    fontSize: moderateScale(13),
-    color: 'red',
-  },
-  icon: {
-    alignSelf: 'center',
-    marginBottom: 28,
-  },
-
-  svg: {
-    position: 'absolute',
-    bottom: moderateScale(-20),
-    left: moderateScale(-20),
-    opacity: 0.2,
-  },
-});
 
 export default OtpModal;

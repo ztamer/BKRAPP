@@ -76,6 +76,12 @@ const images = () => {
       profileInfo: require('./assets/images/profile/profile-info.png'),
       paymentCard: require('./assets/images/profile/payment-card.png'),
     },
+    animations: {
+      confetti: require('./assets/animations/confetti.json'),
+      glassLoader: require('./assets/animations/glass-loader.json'),
+      successPlant: require('./assets/animations/success-plant.json'),
+      wobblingLemon: require('./assets/animations/wobbling-lemon-sms.json'),
+    },
   };
 };
 export default images;
