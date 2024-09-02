@@ -25,7 +25,7 @@ const SelectPaymentCard = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
-  const { layout, gutters, common, fonts } = useTheme();
+  const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
   const loanId = route.params?.loanId;
   const { t } = useTranslation(['loan', 'common']);
   const savedCardsMock: ICard[] = [
@@ -99,16 +99,38 @@ const SelectPaymentCard = ({
           <View style={[gutters.rowGap_10]}>
             <AnimatedSelect<string>
               defaultValue={savedCardsMock[0]?.cardNumber}
-              renderCustomComponent={({ label, value }) => (
-                <View>
-                  <BaseText variant={TextVariant.M} style={[fonts.bold]}>
-                    {label}
-                  </BaseText>
-                  <BaseText variant={TextVariant.M}>
-                    {t('make_payment.ends_with', { cardNumber: value })}
-                  </BaseText>
-                </View>
-              )}
+              renderCustomComponent={({ label, value }) => {
+                const isDefault = savedCardsMock?.find(
+                  item => item?.cardNumber === value,
+                )?.default;
+                return (
+                  <View>
+                    <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                      <BaseText variant={TextVariant.M} style={[fonts.bold]}>
+                        {label}
+                      </BaseText>
+                      {isDefault && (
+                        <View
+                          style={[
+                            backgrounds.primaryLimeDark,
+                            borders.rounded_24,
+                            gutters.paddingHorizontal_10,
+                            gutters.paddingVertical_0,
+                          ]}>
+                          <BaseText
+                            variant={TextVariant.M}
+                            style={[fonts.primaryLime]}>
+                            Default
+                          </BaseText>
+                        </View>
+                      )}
+                    </View>
+                    <BaseText variant={TextVariant.M}>
+                      {t('make_payment.ends_with', { cardNumber: value })}
+                    </BaseText>
+                  </View>
+                );
+              }}
               options={savedCardsMock?.map(item => ({
                 label: item?.name,
                 value: item?.cardNumber,
