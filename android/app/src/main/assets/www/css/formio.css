@@ -335,20 +335,19 @@ body {
 }*/
 button.recalculate-button {
     border: none;
-    width: 75%;
+    width: 80%;
     padding: 0;
     height: 48px;
     outline: none;
     box-shadow: none;
-    margin: 10px 0;
+    font-weight: 700;
 }
 .payment-section .col-xs-12 {
     padding: 0;
 }
 .payment-plan-container label.col-form-label {
-    font-weight: 900;
     font-size: 20px;
-    padding: 0 18px;
+    padding: 0 10px 10px 10px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold' , sans-serif;
 }
 .input-details input {
@@ -488,3 +487,10 @@ button.recalculate-button {
     height: 32px !important;
     border-radius: 8px;
 }
+.national-id-details-container .card-widget{
+    margin-top: 4px !important;
+}
+.formio-component-school_fees label {
+    color: #565656 !important;
+}
+
