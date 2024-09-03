@@ -23,3 +23,5 @@ export { default as CustomNotificationIcon } from './NotificationIcon.svg';
 export { default as CustomSearchIcon } from './SearchIcon.svg';
 export { default as NavigationRightArrowIcon } from './NavigationRightArrowIcon.svg';
 export { default as DropDownArrowIcon } from './dropdown-arrow.svg';
+export { default as SuccessCheckBoxIcon } from './SuccessCheckboxIcon.svg';
+export { default as EmptyCheckboxIcon } from './EmptyCheckboxIcon.svg';

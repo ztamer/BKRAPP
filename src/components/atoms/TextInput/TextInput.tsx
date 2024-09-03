@@ -38,10 +38,10 @@ type TextProps = TextInputProps & {
   date?: boolean;
   email?: boolean;
   customStyle?: {
-    container?: ViewStyle;
-    text?: TextStyle;
-    shadow?: ViewStyle;
-    textContainer?: ViewStyle;
+    container?: StyleProp<ViewStyle>;
+    text?: StyleProp<TextStyle>;
+    shadow?: StyleProp<ViewStyle>;
+    textContainer?: StyleProp<ViewStyle>;
   };
   onFocus?: () => void;
   errorMessage?: string;
@@ -123,8 +123,9 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             style={[
               fonts.textDark,
               fonts.size_14,
-              props?.customStyle?.text,
               layout.flex_1,
+              fonts.bold,
+              props?.customStyle?.text,
               props.isError && fonts.textError,
               props.multiline && [
                 gutters.marginVertical_10,
@@ -136,7 +137,9 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
                   { height: props.height },
                   gutters.paddingVertical_10,
                 ],
-              fonts.bold,
+              {
+                fontWeight: '100',
+              },
             ]}
             value={props.value}
             placeholder={props.placeholder ?? ''}

@@ -29,7 +29,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
-        height: clamp(scroll.value - 150, 0, 80),
+        height: clamp(scroll.value - 120, 0, 80),
       }) ||
       {}
     );
@@ -44,7 +44,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         layout.right0,
         layout.left0,
         isRTL && layout.rowReverse,
-        { height: 70, zIndex: 2 },
+        { height: moderateScale(70), zIndex: 2 },
       ]}>
       <Animated.View
         style={[
@@ -61,7 +61,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           layout.row,
           layout.justifyBetween,
           layout.rowHCenter,
-          gutters.paddingHorizontal_18,
+          gutters.paddingHorizontal_14,
         ]}>
         <View style={[{ flex: 0.7 }]}>
           <ImageVariant
