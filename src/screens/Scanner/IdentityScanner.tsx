@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
 
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
@@ -17,6 +17,8 @@ import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { Mock } from '@/__mocks__';
+import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
 
 function IdentityScanner({
   navigation,
@@ -24,12 +26,14 @@ function IdentityScanner({
   const { gutters, layout, colors, borders } = useTheme();
   const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
+  const dispatch = useDispatch();
   const token = useSelector(getValifyTokenSelector);
 
   const { launchOCR } = useValifyOCR(navigation);
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
+      dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
       navigation.navigate(Pages.USER_INFORMATION_SCREEN);
     } else if (token) {
       void launchOCR();
