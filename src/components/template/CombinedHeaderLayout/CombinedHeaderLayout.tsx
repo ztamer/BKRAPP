@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
 import { ModalHeader } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
@@ -11,6 +11,8 @@ type CombinedHeaderLayoutProp = {
   isLoading?: any;
   handleClose: () => void;
   children: any;
+  containerStyle?: ViewStyle;
+  textAlign?: 'center' | 'auto' | 'left' | 'right' | 'justify' | undefined;
 };
 const CombinedHeaderLayout = ({
   actionText,
@@ -18,18 +20,19 @@ const CombinedHeaderLayout = ({
   handleClose,
   children,
   headerTextStyle,
+  containerStyle,
+  textAlign,
 }: CombinedHeaderLayoutProp) => {
   const { layout } = useTheme();
-
   return (
-    <View>
+    <View style={containerStyle}>
       <ModalHeader
         whiteBackground
         customTitle={
           <BaseText
             variant={TextVariant.L}
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={textAlign ?? 'left'}
             style={[headerTextStyle, isLoading ? layout.hide : null]}>
             {actionText}
           </BaseText>
@@ -37,7 +40,7 @@ const CombinedHeaderLayout = ({
         onCustomClose={handleClose}
         title={''}
       />
-      <View style={[layout.center]}>{children}</View>
+      <View style={[layout.center, containerStyle]}>{children}</View>
     </View>
   );
 };

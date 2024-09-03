@@ -3,9 +3,9 @@ import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { CheckIcon } from '@/components/atoms/Icons';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
 import { moderateScale } from '@/helpers/dim';
+import { StyledCheckBox } from '@/components/atoms/Icons/styled-icons/StyledCheckBox';
 
 interface FilterButtonProps {
   label: string;
@@ -27,7 +27,6 @@ const FilterButton: React.FC<FilterButtonProps> = ({
       style={[
         layout.row,
         layout.justifyBetween,
-        gutters.marginVertical_5,
         gutters.padding_12,
         { backgroundColor: isSelected ? '#C3D72D' : 'transparent' },
       ]}>
@@ -70,8 +69,8 @@ const FilterButton: React.FC<FilterButtonProps> = ({
             layout.center,
             layout.justifyCenter,
             {
-              height: moderateScale(20),
-              width: moderateScale(20),
+              height: moderateScale(32),
+              width: moderateScale(32),
               borderRadius: moderateScale(5),
               borderWidth: moderateScale(2),
               borderColor: isSelected
@@ -82,13 +81,7 @@ const FilterButton: React.FC<FilterButtonProps> = ({
                 : 'transparent',
             },
           ]}>
-          {isSelected && (
-            <CheckIcon
-              fill={'#C3D72D'}
-              width={moderateScale(18)}
-              height={moderateScale(20)}
-            />
-          )}
+          {isSelected && <StyledCheckBox />}
         </Animated.View>
       )}
     </TouchableOpacity>

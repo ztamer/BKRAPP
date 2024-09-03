@@ -106,7 +106,7 @@ function SafeScreen({
             filterModalRef.current &&
             filterModalRef.current.close()
           }
-          snapPoints={['90%', '95%']}>
+          snapPoints={['100%', '95%']}>
           <FilterModal />
         </BottomSheetContainer>
       )}
