@@ -149,9 +149,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     shadowColor: '#003A3F',
-    shadowOffset: { width: 0, height: 12 }, // Décalage horizontal et vertical de l'ombre
-    shadowOpacity: 0.26, // Opacité de l'ombre
-    shadowRadius: 32, // Rayon de l'ombre
+    shadowOffset: { width: 0, height: 2 }, // Décalage horizontal et vertical de l'ombre
+    shadowOpacity: 0.04, // Opacité de l'ombre
+    shadowRadius: 10, // Rayon de l'ombre
     elevation: 3,
   },
   containerVertical: {

@@ -37,7 +37,6 @@ interface Route {
 interface IconProps {
   focused: boolean;
 }
-
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(35);
 const TAB_ICON_HEIGHT = moderateScale(30);
