@@ -7,6 +7,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import { useNavigation } from '@react-navigation/native';
 import { isIOS } from '@/helpers/utils';
+import globalApplicationContext from '@/store/globalApplicationContext';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
@@ -24,6 +25,7 @@ export function useLoginScreenLogic() {
   useEffect(() => {
     if (logoutUrl?.redirectUrl) {
       void WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
+      globalApplicationContext.setIsLoggedIn(false);
     }
   }, [logoutUrl]);
 

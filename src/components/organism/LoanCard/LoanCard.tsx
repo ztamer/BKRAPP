@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { StyleProp, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
@@ -7,35 +7,28 @@ import { TestIDs } from '@/enums/TestIDs';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { ArrowLineIcon, CheckRoundedIcon } from '@/components/atoms/Icons';
-import { isIOS } from '@/helpers/utils';
 
 interface LoanCardProps {
   loan: Loan;
   handleDetails: () => void;
-  cardHeight?: number;
+  style?: StyleProp<ViewStyle>[];
 }
-const CARD_HEIGHT = Dim.getDimension(175);
-const LoanCard = ({ loan, handleDetails, cardHeight }: LoanCardProps) => {
+
+const LoanCard = ({ loan, handleDetails, style }: LoanCardProps) => {
   const { gutters, borders, backgrounds, layout } = useTheme();
 
   return (
     <TouchableOpacity
       testID={TestIDs.LOAN_CARD}
-      style={[
-        layout.fullWidth,
-        isIOS && gutters.marginBottom_80,
-
-        { height: cardHeight ?? CARD_HEIGHT },
-      ]}
+      style={[layout.fullWidth]}
       onPress={handleDetails}>
       <View
         style={[
           borders.rounded_24,
           gutters.padding_14,
           backgrounds.primaryLight400,
-
           gutters.rowGap_10,
-          { height: Dim.getDimension(200) },
+          style,
         ]}>
         <View style={[layout.rowHCenter, gutters.columnGap_5]}>
           <CheckRoundedIcon width={Dim.getDimension(20)} />

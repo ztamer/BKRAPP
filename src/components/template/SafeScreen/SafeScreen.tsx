@@ -23,6 +23,7 @@ export type PropsType = {
   displayFilterIcon?: boolean;
   style?: ViewStyle;
   isDisplayingBottomSheet?: boolean;
+  customBackAction?: () => void;
 } & PropsWithChildren;
 
 export const EmptyViewComponent = () => <View />;
@@ -36,6 +37,7 @@ function SafeScreen({
   children,
   style,
   isDisplayingBottomSheet = true,
+  customBackAction,
 }: PropsType) {
   const { layout, gutters, backgrounds } = useTheme();
   const navigation = useNavigation();
@@ -54,7 +56,7 @@ function SafeScreen({
           {displayBackIcon ? (
             <TouchableWithoutFeedback
               style={[gutters.marginTop_5, gutters.marginLeft_20]}
-              onPress={() => navigation.goBack()}>
+              onPress={() => customBackAction?.() ?? navigation.goBack()}>
               <BackIcon />
             </TouchableWithoutFeedback>
           ) : (

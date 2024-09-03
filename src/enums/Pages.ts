@@ -35,7 +35,7 @@ export enum Pages {
   NOTIFICATION_SCREEN = 'NotificationScreen',
   ADVANCE_PAYMENT = 'AdvancePayment',
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
-  UNDER_CONSTRUCTION = 'UnderConstruction',
+  MY_LOANS = 'Myloans',
   PAYMENT_CARDS_SCREEN = 'PaymentCardsScreen',
 }
 export enum Modals {

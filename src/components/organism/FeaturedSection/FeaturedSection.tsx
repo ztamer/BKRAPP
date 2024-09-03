@@ -1,5 +1,12 @@
 import React, { useEffect } from 'react';
-import { ListRenderItem, FlatList, View, StyleSheet } from 'react-native';
+import {
+  ListRenderItem,
+  FlatList,
+  View,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { DescribedIllustration } from '@/components/molecules';
@@ -17,8 +24,9 @@ import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
+  style?: StyleProp<ViewStyle>;
 };
-const FeaturedSection = ({ onPress }: FeaturedProps) => {
+const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   const { t } = useTranslation('common');
   const dispatch = useDispatch();
   const features: any = useSelector(getFeaturedSelector);
@@ -44,7 +52,7 @@ const FeaturedSection = ({ onPress }: FeaturedProps) => {
   );
 
   return (
-    <View style={[gutters.marginVertical_10, gutters.rowGap_10]}>
+    <View style={[gutters.marginVertical_10, gutters.rowGap_10, style]}>
       <BaseText
         variant={TextVariant.XL}
         weight={TextWeight.Bold}

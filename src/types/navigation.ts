@@ -17,7 +17,6 @@ export type ApplicationStackParamList = {
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
-  [Pages.UNDER_CONSTRUCTION]: undefined;
   [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: undefined;
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
@@ -60,6 +59,7 @@ export type UserLoansStackParamList = {
   [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
   [Pages.PAYMENT_PAGE]: undefined;
   [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
+  [Pages.MY_LOANS]: undefined;
 };
 
 export type LoanSimulatorStackParamList = {

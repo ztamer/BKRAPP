@@ -152,8 +152,6 @@ export const useValifyOCR = ({
     }
   };
 
-  // Scanning Actions
-
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
     if (valifyConfig) {

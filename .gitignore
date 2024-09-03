@@ -77,3 +77,6 @@ Web.bundle/www/server/
 
 
 .xcode.env.local
+
+
+package-lock.json

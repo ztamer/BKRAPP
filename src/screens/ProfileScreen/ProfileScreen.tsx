@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, TouchableOpacity, View, Text } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
@@ -22,13 +22,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import Modal from 'react-native-modal';
 import { CommonActions } from '@react-navigation/native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
-import { UserStyledIcon } from '@/components/atoms/Icons/styled-icons/UserIcon';
+import LoginCard from '@/components/molecules/LoginCard';
 
 type ProfileSettingsItem = {
   id: number;
@@ -55,11 +54,8 @@ const ProfileScreen = ({
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const { startKeyClockLogin } = useLoginScreenLogic();
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const handleLoginPress = () => {
-    void startKeyClockLogin();
-  };
+
   const WIDTH_ICON = moderateScale(20);
   const TopBlocs: BlocsItem[] = [
     {
@@ -177,50 +173,7 @@ const ProfileScreen = ({
           { height: Dim.getDimension(1000) },
         ]}
         showsVerticalScrollIndicator={false}>
-        {!isUserAuthenticated && (
-          <View
-            style={[
-              borders.rounded_20,
-              layout.row,
-              i18next.language === Languages.AR && layout.rowReverse,
-              layout.center,
-              layout.fullWidth,
-              gutters.columnGap_5,
-              gutters.padding_10,
-              backgrounds.primaryLight500,
-              layout.justifyBetween,
-            ]}>
-            <UserStyledIcon color={undefined} size={20} />
-            <View style={[layout.width60, gutters.padding_5]}>
-              <Text
-                style={[
-                  fonts.textDark,
-                  fonts.bold,
-                  i18next.language === Languages.AR
-                    ? fonts.textRight
-                    : fonts.textLeft,
-                ]}>
-                {t('common:already_registered')}
-              </Text>
-              <Text
-                style={[
-                  fonts.textDark,
-                  i18next.language === Languages.AR
-                    ? fonts.textRight
-                    : fonts.textLeft,
-                ]}>
-                {t('common:login_description')}
-              </Text>
-            </View>
-            <BaseButton
-              onPress={() => handleLoginPress()}
-              label={t('login:LoginScreen.Login_btn')}
-              type={'darkPrimary'}
-              labelStyle={[{ color: '#C3D72D' }]}
-              withShadow
-            />
-          </View>
-        )}
+        {!isUserAuthenticated && <LoginCard />}
         {isUserAuthenticated && (
           <View
             style={[

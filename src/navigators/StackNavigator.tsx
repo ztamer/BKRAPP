@@ -32,13 +32,13 @@ import {
   SelectPaymentCard,
   TermsAndConditionsScreen,
   TipsScreen,
-  UnderConstruction,
   UserInformationScreen,
   UserProfileDetails,
   VerifyMobileNumberOrEmail,
   FAQsScreen,
   LoanRequestDetails,
   UploadedDocuments,
+  MyLoansScreen,
 } from '@/screens';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import { useTheme } from '@/theme';
@@ -54,6 +54,7 @@ import {
 import { navigationRef } from '@/navigators/utils';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -107,10 +108,6 @@ function MainStackNavigator() {
         name={Pages.USER_INFORMATION_SCREEN}
         component={UserInformationScreen}
       />
-      <Stack.Screen
-        name={Pages.UNDER_CONSTRUCTION}
-        component={UnderConstruction}
-      />
       <Stack.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
       <Stack.Screen
         name={Navigator.SIMULATOR}
@@ -131,6 +128,7 @@ function MainStackNavigator() {
 
 function LoanStackNavigator() {
   const Stack = createStackNavigator<UserLoansStackParamList>();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const screenOptionStyle = {
     headerShown: false,
@@ -140,7 +138,11 @@ function LoanStackNavigator() {
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.LOANS_LIST}>
+      initialRouteName={
+        isUserAuthenticated ? Pages.LOANS_LIST : Pages.MY_LOANS
+      }>
+      <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
+
       <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
       <Stack.Screen

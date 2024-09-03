@@ -11,8 +11,6 @@ import {
   UserIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
 import Animated, {
@@ -24,7 +22,6 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { useTheme } from '@/theme';
 import { NavigationContainer } from '@react-navigation/native';
 
-import UnderConstruction from '../screens/UnderConstraction/UnderConstruction';
 import {
   LoanStackNavigator,
   MainStackNavigator,
@@ -40,7 +37,6 @@ interface Route {
 interface IconProps {
   focused: boolean;
 }
-
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(35);
 const TAB_ICON_HEIGHT = moderateScale(30);
@@ -48,9 +44,6 @@ const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
 function BottomTabNavigator() {
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
   const { layout, navigationTheme, backgrounds } = useTheme();
   const routeName = useRef<string>('');
   const onNavigationContainerReady = (): void => {
@@ -161,9 +154,7 @@ function BottomTabNavigator() {
             />
             <Tab.Screen
               name={'Loans'}
-              component={
-                isUserAuthenticated ? LoanStackNavigator : UnderConstruction
-              }
+              component={LoanStackNavigator}
               options={tabScreenOptionStyle}
               listeners={({ navigation }) => ({
                 tabPress: e => {

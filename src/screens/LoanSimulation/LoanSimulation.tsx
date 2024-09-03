@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { useEffect, useRef, useState } from 'react';
 import {
   BottomSheetContainer,
@@ -10,7 +9,11 @@ import { ApplicationScreenProps } from '@/types/navigation';
 import { Modals, Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { OnboardingForms, Workflows } from '@/enums/Workflows';
+import {
+  OnboardingForms,
+  Workflows,
+  OnboardingFormTitles,
+} from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
@@ -74,6 +77,7 @@ const LoanSimulationScreen = ({
     getSelectedMerchantSelector,
   );
 
+  const [title, setTitle] = useState<string>('Loan calculator');
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
   const [userData, setUserData] = useState<any>(null);
@@ -167,15 +171,16 @@ const LoanSimulationScreen = ({
     if (
       currentOnboardingStep &&
       currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
+      (currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS)
     ) {
-      if (
-        currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS
-      ) {
-        navigation.replace(Pages.SCANNER_SCREEN);
-      }
+      navigation.replace(Pages.SCANNER_SCREEN);
     }
+    setTitle(
+      OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
+        'Loan calculator',
+    );
   }, [currentOnboardingStep]);
 
   useEffect(() => {
@@ -398,10 +403,10 @@ const LoanSimulationScreen = ({
             <EditMartialStatus
               defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={newMaritalStatus => {
-                if (newMaritalStatus) {
-                  setMaritalStatus(newMaritalStatus);
+                setMaritalStatus(newMaritalStatus);
+                setTimeout(() => {
                   editMartialStatusRef.current?.close();
-                }
+                }, 1000);
               }}
             />
           </CombinedHeaderLayout>
@@ -479,7 +484,7 @@ const LoanSimulationScreen = ({
     children
   ) : (
     <SafeScreen
-      title={'Calculator'}
+      title={title}
       displayBackIcon
       isDisplayingBottomSheet
       style={

@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getMerchantCategoriesAction } from '@/store/localStore/merchantStore/action';
 import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/selectors';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { Dim } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
 
 type MerchantGroupsProps = {
@@ -82,8 +82,8 @@ const MerchantGroupsSection = ({
             style={[
               borders.rounded_20,
               {
-                width: Dim.getFullWidth() / 2 - 20,
-                height: Dim.getFullWidth() / 2 - 20,
+                width: Dim.getFullWidth() / 2 - moderateScale(26),
+                height: Dim.getFullWidth() / 2 - moderateScale(26),
                 backgroundColor: '#E3DAD6',
                 flexDirection: 'row',
                 flexWrap: 'wrap',
@@ -94,7 +94,7 @@ const MerchantGroupsSection = ({
               <View
                 style={[layout.row, layout.justifyBetween, gutters.padding_10]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
-                  {item?.title?.[i18next.language] ??
+                  {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                     item?.title?.[Languages.AR]}
                 </BaseText>
                 <ArrowLineRight />
