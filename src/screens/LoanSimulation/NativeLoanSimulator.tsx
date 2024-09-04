@@ -53,7 +53,9 @@ const NativeLoanSimulator = ({
   }, []);
 
   const infoModalRef = useRef<BottomSheetModal>(null);
+  const FeesModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
+
   const [tenur, setTenur] = useState<number>(3);
 
   const [factors, setFactors] = useState<{ [key: string]: string }>({});
@@ -627,7 +629,7 @@ const NativeLoanSimulator = ({
                     fonts.primary,
                     fonts.bold,
                   ]}
-                  onPress={() => TotalAmountModalRef?.current?.present()}>
+                  onPress={() => FeesModalRef?.current?.present()}>
                   {t('SimulatorScreen.description')}
                 </Text>
               </View>
@@ -676,9 +678,34 @@ const NativeLoanSimulator = ({
         ref={TotalAmountModalRef}
         handleComponent={() => <View />}
         enableDismissOnClose
+        onDismiss={() => {}}
+        snapPoints={['43%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Total_Amount')}
+          isLoading={false}
+          handleClose={() => TotalAmountModalRef?.current?.close()}>
+          <View style={gutters.marginHorizontal_16}>
+            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+              This is the amount adjusted to cover both your desired disbursed
+              amount and the 2.5% admin fee.{'\n'}
+            </BaseText>
+            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+              For example, if you need EGP 10,000 disbursed to you, your total
+              loan amount is adjusted to approximately EGP 10,256.41. After the
+              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
+              amount of EGP 10,000.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
+      <BottomSheetContainer
+        name={Modals.INFORMATION_MODAL}
+        ref={FeesModalRef}
+        handleComponent={() => <View />}
+        enableDismissOnClose
         snapPoints={['80%']}>
         <IntrestRateContent
-          handleClose={() => TotalAmountModalRef?.current?.close()}
+          handleClose={() => FeesModalRef?.current?.close()}
         />
       </BottomSheetContainer>
     </SafeScreen>

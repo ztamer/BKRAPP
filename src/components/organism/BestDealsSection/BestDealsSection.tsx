@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleProp, Text, View, ViewStyle } from 'react-native';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers, isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import Carousel, {
@@ -16,9 +16,7 @@ import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 import { BaseButton } from '@/components/atoms';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { Spacer } from '@/components/molecules';
 
-const CARD_WIDTH = moderateScale(350);
 const CARD_HEIGHT = moderateScale(180);
 
 type CheckNowProps = {
@@ -54,57 +52,60 @@ const BestDealsSection = ({
       <View
         key={`best-deals-pagination-event-${item}`}
         style={[
-          {
-            width: CARD_WIDTH + moderateScale(25),
-            height: CARD_HEIGHT,
-            marginLeft: moderateScale(-20),
-          },
           layout.flex_1,
+          gutters.paddingVertical_12,
+          gutters.paddingHorizontal_20,
         ]}>
         {dealsList && dealsList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
             style={[
               backgrounds.primary,
-              gutters.padding_16,
               layout.fullHeight,
               gutters.rowGap_14,
               borders.rounded_16,
-              { height: moderateScale(192) },
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
-            <View style={[layout.width70]}>
-              <Text style={[fonts.bold, fonts.size_18, fonts.textLight]}>
-                {i18next.language === Languages.AR
-                  ? dealsList[item].titleAR
-                  : dealsList[item].titleEN}
-              </Text>
-              <Text style={[fonts.textLight, fonts.size_14]}>
-                {i18next.language === Languages.AR
-                  ? dealsList[item].descriptionAR
-                  : dealsList[item].descriptionEN}
-              </Text>
-            </View>
             <ImageVariant
               source={images.common.offerImg}
-              style={{
-                objectFit: 'contain',
-                position: 'absolute',
-                right: -moderateScale(80),
-                bottom: 0,
-                height: CARD_HEIGHT,
-                width: CARD_WIDTH,
-              }}
+              resizeMode={'contain'}
+              style={[
+                layout.fullHeight,
+                layout.absolute,
+                layout.top0,
+                layout.right0,
+              ]}
             />
-            {exploreMoreBtn && (
-              <BaseButton
-                style={[backgrounds.primaryLight]}
-                labelStyle={[fonts.textPrimary]}
-                label={t('common:SeeMore')}
-                light
-                onPress={onPress}
-              />
-            )}
+            <View
+              style={[
+                gutters.padding_16,
+                layout.justifyBetween,
+                layout.fullHeight,
+              ]}>
+              <View style={[layout.justifyBetween, gutters.columnGap_10]}>
+                <Text style={[fonts.bold, fonts.size_18, fonts.textLight]}>
+                  {i18next.language === Languages.AR
+                    ? dealsList[item].titleAR
+                    : dealsList[item].titleEN}
+                </Text>
+                <Text
+                  style={[fonts.textLight, fonts.size_14, layout.width80]}
+                  numberOfLines={4}>
+                  {i18next.language === Languages.AR
+                    ? dealsList[item].descriptionAR
+                    : dealsList[item].descriptionEN}
+                </Text>
+              </View>
+              {exploreMoreBtn && (
+                <BaseButton
+                  style={[backgrounds.primaryLight]}
+                  labelStyle={[fonts.textPrimary]}
+                  label={t('common:SeeMore')}
+                  light
+                  onPress={onPress}
+                />
+              )}
+            </View>
           </View>
         )}
       </View>
@@ -112,15 +113,15 @@ const BestDealsSection = ({
   };
 
   return (
-    <View style={[gutters.marginBottom_20]}>
-      <View style={{ height: CARD_HEIGHT + 20 }}>
+    <View>
+      <View>
         <Carousel
+          style={{ padding: 0, margin: 0 }}
           testID={TestIDs.CAROUSEL}
           ref={carouselRef}
           loop={false}
-          width={CARD_WIDTH}
+          width={Dim.getFullWidth()}
           height={CARD_HEIGHT + 20}
-          style={[layout.itemsCenter]}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(dealsList?.length ?? 0)}
@@ -128,7 +129,7 @@ const BestDealsSection = ({
           renderItem={renderItem}
           mode={'parallax'}
           modeConfig={{
-            parallaxScrollingScale: 0.9,
+            parallaxScrollingScale: 1,
             parallaxScrollingOffset: 1,
           }}
           onScrollEnd={index => {
@@ -143,9 +144,9 @@ const BestDealsSection = ({
           }}
         />
       </View>
-      <Spacer height={moderateScale(0)} />
+
       {!!progressValue && showPagination && (
-        <View style={[layout.row, layout.center, { gap: 10 }]}>
+        <View style={[layout.row, layout.center]}>
           <Pagination progressIndex={progressIndex} />
         </View>
       )}

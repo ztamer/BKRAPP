@@ -299,7 +299,15 @@ const MerchantList = ({
     <SafeScreen
       title={title ?? t('MerchantList')}
       displayBackIcon
-      displayFilterIcon>
+      displayFilterIcon
+      customBackAction={() => {
+        navigation.canGoBack()
+          ? navigation.goBack()
+          : navigation.reset({
+              index: 0,
+              routes: [{ name: 'Home' }],
+            });
+      }}>
       {/* curriculums list */}
       <View>
         {educationalSystem && (

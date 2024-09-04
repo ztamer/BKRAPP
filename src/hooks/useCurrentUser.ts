@@ -11,10 +11,13 @@ export const useCurrentUser = () => {
     AuthModule.selectors.getAuthUserSelector,
   );
 
+  const isUserAuthenticated = Boolean(currentUser);
+
   // Computed
 
   // Result
   return {
     user: currentUser,
+    isUserAuthenticated,
   };
 };

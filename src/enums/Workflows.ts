@@ -13,3 +13,15 @@ export enum OnboardingForms {
   APPLICANT_DETAILS_V0 = 'APPLICANT_DETAILS_V0',
   CONGRATULATION_SCREEN_MOBILE = 'CONGRATULATION_SCREEN_MOBILE',
 }
+
+export const OnboardingFormTitles: Record<OnboardingForms, string> = {
+  [OnboardingForms.VALIFY_FORM]: 'Loan request',
+  [OnboardingForms.FINISH]: 'Finish',
+  [OnboardingForms.LOAN_SIMULATION_FORM]: 'Calculator',
+  [OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM]: 'Loan request',
+  [OnboardingForms.REGISTRATION_FORM]: 'Create an account',
+  [OnboardingForms.APPLICANT_DETAILS]: 'Loan request',
+  [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: 'Loan Enhancement Documents',
+  [OnboardingForms.APPLICANT_DETAILS_V0]: 'Loan request',
+  [OnboardingForms.CONGRATULATION_SCREEN_MOBILE]: '',
+};

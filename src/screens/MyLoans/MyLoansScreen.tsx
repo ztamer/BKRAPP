@@ -5,20 +5,25 @@ import { useTheme } from '@/theme';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { SafeScreen } from '@/components/template';
 import { MerchantGroupsSection } from '@/components/organism';
+import { Pages } from '@/enums/Pages';
+import { UserLoansScreenProps } from '@/types/navigation';
 
-const UnderConstruction = () => {
+const MyLoansScreen = ({
+  navigation,
+}: UserLoansScreenProps<Pages.MY_LOANS>) => {
   const { t } = useTranslation('common');
   const { gutters, layout, images } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const handleMerchantSelected = () => {
-    //navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
-    console.info('clicked');
+  const handleMerchantSelected = item => {
+    navigation.navigate('Home', {
+      screen: Pages.MERCHANT_LIST,
+      params: { merchantCategory: item },
+    });
   };
   return (
     <SafeScreen title={'My loans'} style={{ position: 'relative' }}>
@@ -60,14 +65,6 @@ const UnderConstruction = () => {
                   style={[layout.itemsCenter]}
                 />
                 <BaseText
-                  weight={TextWeight.Bold}
-                  style={[
-                    gutters.paddingBottom_10,
-                    { fontSize: moderateScale(23) },
-                  ]}>
-                  {t('under_construction_title')}
-                </BaseText>
-                <BaseText
                   textAlign={'justify'}
                   style={{ fontSize: moderateScale(15) }}>
                   {t('under_construction_subtitle')}
@@ -91,4 +88,4 @@ const UnderConstruction = () => {
   );
 };
 
-export default UnderConstruction;
+export default MyLoansScreen;

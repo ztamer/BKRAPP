@@ -132,13 +132,16 @@ const BranchLocatorScreen =
                 layout.justifyBetween,
                 gutters.marginVertical_20,
               ]}>
-              <BaseText variant={TextVariant.M} color={'gray200'}>
-                {t('LocatorScreen.ViewBranches')}
-              </BaseText>
+              <View style={[layout.width75]}>
+                <BaseText variant={TextVariant.M} color={'gray200'}>
+                  {t('LocatorScreen.ViewBranches')}
+                </BaseText>
+              </View>
+
               <ToggleSwitch
                 isOn={openBranchesStatus}
                 onColor={'#f4f3f4'}
-                offColor={'#DEEBED'}
+                offColor={'#FFFF'}
                 circleColor={openBranchesStatus ? '#f4f3f4' : '#006A73'}
                 onToggle={isOn => {
                   setOpenBranchesStatus(isOn);

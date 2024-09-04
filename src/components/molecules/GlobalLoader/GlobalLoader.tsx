@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
-import { Animated, Easing } from 'react-native';
+import { View } from 'react-native';
 
 import {
   LoaderModule,
@@ -10,8 +10,8 @@ import {
 } from '@/store/localStore';
 import Modal from 'react-native-modal';
 import { useTheme } from '@/theme';
-import { ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
+import LottieView from 'lottie-react-native';
 
 export const GlobalLoader = () => {
   const { images, layout } = useTheme();
@@ -27,47 +27,16 @@ export const GlobalLoader = () => {
   );
   const showLoader = globalLoader || loanLoader || merchantLoader || userLoader;
 
-  const spinValue = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    const spin = Animated.loop(
-      Animated.timing(spinValue, {
-        toValue: 1,
-        duration: 700,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      }),
-    );
-
-    if (showLoader) {
-      spin.start();
-    } else {
-      spin.stop();
-      spinValue.setValue(0);
-    }
-
-    return () => spin.stop();
-  }, [showLoader]);
-
-  const spin = spinValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  });
-
   return (
     <Modal isVisible={showLoader} backdropOpacity={0.4}>
-      <Animated.View
-        style={[
-          layout.selfCenter,
-          { height: moderateScale(100), width: moderateScale(100) },
-          { transform: [{ rotate: spin }] },
-        ]}>
-        <ImageVariant
-          source={images.launcher}
-          style={{ height: '100%', width: '100%' }}
-          resizeMode={'contain'}
+      <View style={[layout.selfCenter]}>
+        <LottieView
+          autoPlay
+          source={images.animations.wobblingLemon}
+          style={{ width: moderateScale(200), height: moderateScale(100) }}
+          speed={1.5}
         />
-      </Animated.View>
+      </View>
     </Modal>
   );
 };
