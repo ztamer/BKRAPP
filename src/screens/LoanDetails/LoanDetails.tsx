@@ -44,13 +44,22 @@ const LoanDetails = ({
   };
 
   const getDueStatus = () => {
-    if (selectedLoanItem?.currentStatus === 'OVERDUE') {
-      return `${t('overdue')} ${Math.abs(selectedLoanItem?.dueDays)} ago`;
+    switch (selectedLoanItem?.currentStatus) {
+      case InstallmentStatus.OVERDUE:
+        return `${t('overdue')} ${Math.abs(
+          selectedLoanItem?.dueDays ?? 0,
+        )} ago`;
+      case InstallmentStatus.DUE:
+        return `${t('due')} ${t('in')} ${Math.abs(
+          selectedLoanItem?.dueDays ?? 0,
+        )}d`;
+      case InstallmentStatus.UPCOMING:
+        return t('upcoming');
+      case InstallmentStatus.PAID:
+        return t('paid');
+      default:
+        return 'N/A'; // Handle unexpected status values
     }
-    if (selectedLoanItem?.currentStatus === 'DUE') {
-      return `${t('due')} in ${Math.abs(selectedLoanItem?.dueDays)}d`;
-    }
-    return t('paid');
   };
 
   const loanInstallments = useMemo(() => {

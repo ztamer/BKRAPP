@@ -101,16 +101,18 @@ const LoanItem = ({
   };
 
   const getDueStatus = () => {
-    if (status === InstallmentStatus.OVERDUE) {
-      return `${t('overdue')} ${Math.abs(itemData?.dueDays)} ago`;
+    switch (status) {
+      case InstallmentStatus.OVERDUE:
+        return `${t('overdue')} ${Math.abs(itemData?.dueDays ?? 0)} ago`;
+      case InstallmentStatus.DUE:
+        return `${t('due')} ${t('in')} ${Math.abs(itemData?.dueDays ?? 0)}d`;
+      case InstallmentStatus.UPCOMING:
+        return t('upcoming');
+      case InstallmentStatus.PAID:
+        return t('paid');
+      default:
+        return 'N/A'; // Handle unexpected status values
     }
-    if (status === InstallmentStatus.DUE) {
-      return `${t('due')} in ${Math.abs(itemData?.dueDays)}d`;
-    }
-    if (status === InstallmentStatus.UPCOMING) {
-      return t('upcoming');
-    }
-    return t('paid');
   };
 
   return (
