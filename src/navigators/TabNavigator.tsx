@@ -16,13 +16,11 @@ import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { useTheme } from '@/theme';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useRef, useState } from 'react';
 import Animated, {
   Layout as AnimatedLayout,
   FadeIn,
 } from 'react-native-reanimated';
-import { useSelector } from 'react-redux';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -51,9 +49,6 @@ const screensHiddenTabs = [
 ] as string[];
 
 function BottomTabNavigator() {
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
   const [currentRoute, setCurrentRoute] = useState<undefined | string>(
     undefined,
   );
