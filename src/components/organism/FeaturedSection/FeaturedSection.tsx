@@ -1,26 +1,26 @@
-import React, { useEffect } from 'react';
-import {
-  ListRenderItem,
-  FlatList,
-  View,
-  StyleSheet,
-  StyleProp,
-  ViewStyle,
-} from 'react-native';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { DescribedIllustration } from '@/components/molecules';
-import { useTranslation } from 'react-i18next';
-import { useTheme } from '@/theme';
-import { useDispatch, useSelector } from 'react-redux';
+import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
+import { moderateScale } from '@/helpers/dim';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import {
   getFeaturedSelector,
   getMerchantLoaderSelector,
 } from '@/store/localStore/merchantStore/selectors';
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
-import { moderateScale } from '@/helpers/dim';
-import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
+import { useTheme } from '@/theme';
+import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  FlatList,
+  ListRenderItem,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
@@ -73,17 +73,17 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
           if (featuresLoading) {
             return (
               <>
-                <SkeltonCard
+                <SkeletonCard
                   width={moderateScale(200)}
                   height={moderateScale(50)}
                   style={styles.skeleton}
                 />
-                <SkeltonCard
+                <SkeletonCard
                   width={moderateScale(200)}
                   height={moderateScale(50)}
                   style={styles.skeleton}
                 />
-                <SkeltonCard
+                <SkeletonCard
                   width={moderateScale(200)}
                   height={moderateScale(50)}
                   style={styles.skeleton}

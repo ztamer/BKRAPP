@@ -95,7 +95,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     <SafeScreen title={t('Loan_List_Title')}>
       <ScrollView contentContainerStyle={[gutters.rowGap_10]}>
         <View style={[layout.fullWidth, gutters.rowGap_10]}>
-          <BaseText style={[fonts.bold, gutters.paddingHorizontal_15]}>
+          <BaseText style={[fonts.bold, gutters.paddingHorizontal_20]}>
             {t('due_installments', { x: activeLoans?.length })}
           </BaseText>
           <FlatList

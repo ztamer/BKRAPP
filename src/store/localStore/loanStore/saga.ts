@@ -1,40 +1,65 @@
-import { AnyAction } from 'redux';
-import { getContext, put, takeEvery } from 'redux-saga/effects';
+import { LoansRequests } from '@/__mocks__/loans';
 import {
-  IApplicationContext,
-  LoggerService,
-} from '@platform/rise-frontend-core';
-import { Response } from '@/types/schemas/merchant';
+  errorGetActiveLoanRequestAction,
+  errorGetCalculatorConfigAction,
+  errorInitiatePaymentAction,
+  errorMakeNewCardPaymentAction,
+  errorMakeOldCardPaymentAction,
+  getLoanDetailsFailed,
+  getLoanDetailsSuccessAction,
+  getLoansListFailed,
+  getLoansListSuccessAction,
+  successGetActiveLoanRequestAction,
+  successGetCalculatorConfigAction,
+  successInitiatePaymentAction,
+  successMakeNewCardPaymentAction,
+  successMakeOldCardPaymentAction,
+} from '@/store/localStore/loanStore/action';
 import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_CALCULATOR_CONFIG_REQUEST,
-  INITIATE_LOAN_PAYMENT,
+  GET_LOAN_DETAILS,
   GET_LOANS_LIST,
+  INITIATE_LOAN_PAYMENT,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD,
 } from '@/store/localStore/loanStore/constant';
 import { LoanServices } from '@/store/localStore/loanStore/service';
+import { Response } from '@/types/schemas/merchant';
+import { SagaPayload } from '@/types/schemas/sagaPayload';
 import {
-  errorGetActiveLoanRequestAction,
-  errorInitiatePaymentAction,
-  errorMakeNewCardPaymentAction,
-  errorMakeOldCardPaymentAction,
-  successGetActiveLoanRequestAction,
-  successInitiatePaymentAction,
-  successMakeNewCardPaymentAction,
-  successMakeOldCardPaymentAction,
-  successGetCalculatorConfigAction,
-  errorGetCalculatorConfigAction,
-  getLoansListSuccessAction,
-  getLoansListFailed,
-} from '@/store/localStore/loanStore/action';
-import { LoansRequests } from '@/__mocks__/loans';
+  IApplicationContext,
+  LoggerService,
+} from '@platform/rise-frontend-core';
+import { AnyAction } from 'redux';
+import { getContext, put, takeEvery } from 'redux-saga/effects';
+import { IGetLoanDetailsRequest, ILoanDetails } from './types';
 
 function* getLoansListSaga(): Generator<any, any, any> {
   try {
     yield put(getLoansListSuccessAction(LoansRequests));
   } catch (e) {
     yield put(getLoansListFailed(e));
+    LoggerService.error(e);
+  }
+}
+function* getLoanDetails({
+  payload,
+}: SagaPayload<IGetLoanDetailsRequest>): Generator<unknown, void, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const loanServices = new LoanServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response: ILoanDetails = yield loanServices.getLoanDetails(payload);
+    yield put(
+      getLoanDetailsSuccessAction({
+        ...response,
+        financeReqId: payload?.id,
+      }),
+    );
+  } catch (e) {
+    yield put(getLoanDetailsFailed(e));
     LoggerService.error(e);
   }
 }
@@ -123,4 +148,5 @@ export function* LoanSagas() {
   yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, lanceSavedCardPayment);
   yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
   yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
+  yield takeEvery(GET_LOAN_DETAILS, getLoanDetails);
 }

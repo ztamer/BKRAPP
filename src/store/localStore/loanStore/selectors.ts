@@ -1,7 +1,6 @@
-import { StepsProp } from '@/components/molecules/Stepper';
-import { LOAN_KEY_IN_STORE } from './constant';
-import { DetailedFinanceRequest, LoanConfiguration } from './types';
 import { LoansRequests } from '@/__mocks__/loans';
+import { LOAN_KEY_IN_STORE } from './constant';
+import { ILoanInitialState, LoanConfiguration } from './types';
 
 export const getLoanRequestSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.activeLoanRequest;
@@ -25,12 +24,20 @@ export const getLoansListSelector = (state: any): typeof LoansRequests => {
   return state[LOAN_KEY_IN_STORE]?.loansList;
 };
 
-export const getLoanItemSelector = (
-  state: any,
-): DetailedFinanceRequest & {
-  paidInstallments: number;
-  totalInstallments: number;
-  loansSteps: StepsProp;
-} => {
+export const getLoanDetailsSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.loanDetails;
+};
+
+export const getLoanDetailsLoaderSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isLoanDetailsLoading;
+};
+
+export const getLoanItemSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
   return state[LOAN_KEY_IN_STORE]?.loanItem;
 };

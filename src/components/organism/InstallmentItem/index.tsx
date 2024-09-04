@@ -5,6 +5,7 @@ import {
   InstallmentStatusIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { formatCurrency } from '@/helpers/utils';
 import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
@@ -27,7 +28,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     DUE: colors.alertingOrange,
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
-    PAID: colors.primary,
+    PAID: colors.primaryLime,
   };
 
   const getDueStatus = () => {
@@ -64,7 +65,6 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
             variant={TextVariant.M}
             textAlign={'left'}
             weight={TextWeight.Bold}>
-            {item.status !== 'PAID' ? 'Due date' : ''}{' '}
             {moment(item?.repaymentDate).format('DD MMM YYYY')}
           </BaseText>
           {item?.status !== 'PAID' ? (
@@ -72,7 +72,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              EGP {item.loanRepayment} due
+              {formatCurrency(item?.loanRepayment)} due
             </BaseText>
           ) : (
             <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
@@ -84,7 +84,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                 variant={TextVariant.M}
                 textAlign={'left'}
                 color={'gray200'}>
-                Paid with N/A
+                {t('make_payment.paid_with', { cardType: 'N/A' })}
               </BaseText>
             </View>
           )}
@@ -92,14 +92,9 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
         <View style={[layout.justifyStart]}>
           {item?.status === 'PAID' ? (
             <View
-              style={[
-                layout.row,
-                layout.width60,
-                gutters.columnGap_10,
-                layout.itemsCenter,
-              ]}>
+              style={[layout.row, gutters.columnGap_10, layout.itemsCenter]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {item.loanRepayment} EGP
+                {formatCurrency(item?.loanRepayment)}
               </BaseText>
               <ImageVariant
                 style={[

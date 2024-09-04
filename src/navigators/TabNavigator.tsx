@@ -15,7 +15,7 @@ import { sharedLocalStorage } from '@/localStorage';
 import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { useTheme } from '@/theme';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, NavigationState } from '@react-navigation/native';
 import React, { useRef, useState } from 'react';
 import Animated, {
   Layout as AnimatedLayout,
@@ -49,19 +49,34 @@ const screensHiddenTabs = [
 ] as string[];
 
 function BottomTabNavigator() {
-  const [currentRoute, setCurrentRoute] = useState<undefined | string>(
-    undefined,
-  );
+  const [currentRoute, setCurrentRoute] = useState<string | null>(null);
   const { layout, navigationTheme, backgrounds } = useTheme();
   const routeName = useRef<string>('');
   const onNavigationContainerReady = (): void => {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
     sharedLocalStorage.remove(StorageKeys.IS_RESTART);
   };
-  const onStateChange = () => {
-    const currentRouteName = navigationRef?.current?.getCurrentRoute()?.name;
-    routeName.current = currentRouteName ?? '';
-    setCurrentRoute(currentRouteName);
+
+  const getActiveRouteName = (
+    state: NavigationState | undefined,
+  ): string | undefined => {
+    if (!state) return undefined;
+    const route = state.routes[state?.index || 0];
+
+    if (route.state) {
+      //@ts-ignore
+      return getActiveRouteName(route.state);
+    }
+
+    return route.name;
+  };
+
+  const onStateChange = (state: NavigationState) => {
+    if (!state) return;
+    const currentRouteName = getActiveRouteName(state);
+    if (currentRouteName !== undefined) {
+      setCurrentRoute(currentRouteName);
+    }
   };
   const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
     tabBarIcon: ({ focused }: IconProps) => {
@@ -115,7 +130,10 @@ function BottomTabNavigator() {
       ref={navigationRef}
       onUnhandledAction={() => navigateAndSimpleReset(Pages.HOME_SCREEN)}
       onReady={onNavigationContainerReady}
-      onStateChange={onStateChange}
+      onStateChange={state => {
+        //@ts-ignore
+        onStateChange(state);
+      }}
       independent>
       <SafeAreaView>
         <Animated.View

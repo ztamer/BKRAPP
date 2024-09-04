@@ -1,6 +1,5 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { Spacer } from '@/components/molecules';
 import {
   BackIcon,
   DropDownArrowIcon,
@@ -9,15 +8,19 @@ import {
 } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import { Spacer } from '@/components/molecules';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
   SafeScreen,
 } from '@/components/template';
+import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
-import { Pages, Modals } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { isIOS, isRTL } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
@@ -33,6 +36,7 @@ import {
   MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
+import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import {
   AuthModule,
   BusinessProcessModule,
@@ -54,12 +58,8 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
-import { ImageDisplay } from './MerchantImages/ImageDisplay';
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
-import { APIS } from '@/config/endPoints';
-import { isIOS, isRTL } from '@/helpers/utils';
-import { BottomSheetScrollView, BottomSheetModal } from '@gorhom/bottom-sheet';
 import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
+import { ImageDisplay } from './MerchantImages/ImageDisplay';
 
 function MerchantDetailsScreen({
   navigation,
@@ -158,7 +158,7 @@ function MerchantDetailsScreen({
     if (logoData && !errorLoadingLogo) {
       if (loadingLogo) {
         return (
-          <SkeltonCard
+          <SkeletonCard
             height={moderateScale(60)}
             width={moderateScale(50)}
             style={{
@@ -325,7 +325,7 @@ function MerchantDetailsScreen({
               gutters.marginBottom_10,
             ]}>
             {merchantDetailsLoading ? (
-              <SkeltonCard
+              <SkeletonCard
                 width={moderateScale(266)}
                 height={moderateScale(200)}
                 style={{
@@ -423,7 +423,7 @@ function MerchantDetailsScreen({
               ]}>
               {merchantDetailsLoading ? (
                 <View style={{ paddingRight: moderateScale(20), flex: 1 }}>
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -431,7 +431,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -439,7 +439,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -447,7 +447,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,

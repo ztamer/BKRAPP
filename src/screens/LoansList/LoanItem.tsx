@@ -7,7 +7,7 @@ import {
 } from '@/components/atoms/Icons';
 import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
@@ -109,7 +109,7 @@ const LoanItem = ({
 
   return (
     <Swipeable
-      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_15]}
+      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_20]}
       {...(!disableSwipe &&
         (isRTL
           ? { renderLeftActions: renderRightActions }
@@ -122,7 +122,6 @@ const LoanItem = ({
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_15,
-          gutters.marginHorizontal_15,
           layout.crop,
           itemStyle,
         ]}>
@@ -147,7 +146,9 @@ const LoanItem = ({
           <View style={[layout.col, layout.justifyBetween]}>
             <View
               style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-              <BaseText variant={TextVariant.H3}>EGP {dueAmount}</BaseText>
+              <BaseText variant={TextVariant.H3}>
+                {formatCurrency(dueAmount)}
+              </BaseText>
               <BaseText variant={TextVariant.H3}>
                 {moment(dueDate).format('DD MMM YYYY')}
               </BaseText>
@@ -173,8 +174,8 @@ const LoanItem = ({
             <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
               {paidInstallments} of {totalInstallments}
             </Text>{' '}
-            {t('loan_details.installments_paid')?.toLowerCase()} ({paidAmount}{' '}
-            EGP/mo.)
+            {t('loan_details.installments_paid')?.toLowerCase()} (
+            {formatCurrency(paidAmount, true)} EGP/mo.)
           </Text>
         </View>
 

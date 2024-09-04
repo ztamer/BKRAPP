@@ -9,6 +9,10 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOAN_DETAILS,
+  GET_LOAN_DETAILS_FAILED,
+  GET_LOAN_DETAILS_RESET,
+  GET_LOAN_DETAILS_SUCCESS,
   GET_LOAN_ITEM,
   GET_LOAN_ITEM_RESET,
   GET_LOANS_LIST,
@@ -25,28 +29,22 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
 } from './constant';
-import {
-  DetailedFinanceRequest,
-  ILoanRequest,
-  LoanConfiguration,
-} from './types';
+import { ILoanInitialState } from './types';
 
-const initialState: {
-  loansList: ILoanRequest | null;
-  loanItem: DetailedFinanceRequest | null;
-  loading: boolean;
-  error: null | any;
-  activeLoanRequest: null | any;
-  initiatePaymentObj: null | any;
-  calculatorConfig: LoanConfiguration | null;
-} = {
+const initialState: ILoanInitialState = {
   loansList: null,
   loanItem: null,
   loading: false,
-  error: null,
   activeLoanRequest: null,
   initiatePaymentObj: null,
   calculatorConfig: null,
+
+  //? Loan Details selectors
+
+  loanDetails: null,
+  isLoanDetailsLoading: false,
+
+  error: null,
 };
 
 export const loanReducer = produce(
@@ -126,6 +124,25 @@ export const loanReducer = produce(
       case GET_LOANS_LIST_RESET:
         draft.loading = false;
         draft.loansList = null;
+        break;
+
+      //? LOAN DETAILS
+      case GET_LOAN_DETAILS:
+        draft.isLoanDetailsLoading = true;
+        draft.loanDetails = null;
+        break;
+      case GET_LOAN_DETAILS_SUCCESS:
+        draft.isLoanDetailsLoading = false;
+        draft.loanDetails = action.payload;
+        break;
+      case GET_LOAN_DETAILS_FAILED:
+        draft.isLoanDetailsLoading = false;
+        draft.loanDetails = null;
+        draft.error = action.payload;
+        break;
+      case GET_LOAN_DETAILS_RESET:
+        draft.isLoanDetailsLoading = false;
+        draft.loanDetails = null;
         break;
 
       case GET_LOAN_ITEM:

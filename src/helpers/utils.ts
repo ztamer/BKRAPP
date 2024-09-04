@@ -1,6 +1,8 @@
+import moment from 'moment-timezone';
 import { I18nManager, Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
-import moment from 'moment-timezone';
+import i18n from '../translations';
+import { CURRENCY } from '@/enums/Currencies';
 
 const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
 export const { isRTL } = I18nManager;
@@ -112,4 +114,18 @@ export function maskEmail(email?: string) {
 export function maskPhoneNumber(phoneNumber?: string) {
   if (!phoneNumber) return '';
   return '*'.repeat(Math.floor(phoneNumber.length / 2)) + phoneNumber.slice(-4);
+}
+
+export function formatCurrency(
+  amount: number | undefined | null,
+  hideCurrency?: boolean,
+) {
+  if (typeof amount !== 'number') return 'N/A';
+  const isAmountZero = amount === 0;
+  return new Intl.NumberFormat(i18n.language, {
+    style: hideCurrency ? 'decimal' : 'currency',
+    currency: CURRENCY.EGP,
+    minimumFractionDigits: isAmountZero ? 0 : 2,
+    maximumFractionDigits: isAmountZero ? 0 : 2,
+  }).format(amount);
 }

@@ -1,3 +1,4 @@
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import React, { forwardRef, ReactNode, useImperativeHandle } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, {
@@ -60,10 +61,12 @@ const Accordion = forwardRef(
       children,
       style,
       defaultOpen = false,
+      isLoading = false,
     }: {
       children: ReactNode;
       style?: StyleProp<ViewStyle>;
       defaultOpen?: boolean;
+      isLoading?: boolean;
     },
     ref,
   ) => {
@@ -80,7 +83,7 @@ const Accordion = forwardRef(
 
     return (
       <AccordionItem isExpanded={open} viewKey={'Accordion'} style={style}>
-        {children}
+        {isLoading ? <SkeletonCard /> : children}
       </AccordionItem>
     );
   },

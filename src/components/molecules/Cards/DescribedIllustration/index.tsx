@@ -1,12 +1,12 @@
+import { ImageVariant } from '@/components/atoms';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import { APIS } from '@/config/endPoints';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
+import { ImageResult } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Dim, moderateScale } from '@/helpers/dim';
-import { ImageVariant } from '@/components/atoms';
-import { APIS } from '@/config/endPoints';
-import { ImageResult } from '@/types/schemas/merchant';
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
-import { isRTL } from '@/helpers/utils';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -56,7 +56,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     if (logoData && !errorLoadingLogo) {
       if (loadingLogo) {
         return (
-          <SkeltonCard
+          <SkeletonCard
             height={moderateScale(48)}
             width={moderateScale(40)}
             style={{

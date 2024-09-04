@@ -4,45 +4,20 @@ import { InstallmentStatusIcon } from '@/components/atoms/Icons';
 import { Spacer } from '@/components/molecules';
 import Stepper from '@/components/molecules/Stepper';
 import { InstallmentItem } from '@/components/organism';
-import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { SafeScreen } from '@/components/template';
-import { CURRENCY } from '@/enums/Currencies';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
+import { formatCurrency } from '@/helpers/utils';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import moment from 'moment-timezone';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import ToggleSwitch from 'toggle-switch-react-native';
-import DetailsSection from './DetailsSection';
-
-const LoanDetailInfo = ({
-  title,
-  content,
-}: {
-  title: string;
-  content: string;
-}) => {
-  const { layout } = useTheme();
-  return (
-    <View style={[layout.rowHCenter, layout.justifyBetween, layout.fullWidth]}>
-      <BaseText variant={TextVariant.M}>{title}</BaseText>
-      <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-        {content}
-      </BaseText>
-    </View>
-  );
-};
+import LoanAccordionDetails from './LoanAcordionDetails';
 
 const LoanDetails = ({
   navigation,
@@ -50,38 +25,14 @@ const LoanDetails = ({
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
-  const loanDetailsAccordionRef = useRef<AccordionRef>(null);
   const { t } = useTranslation(['loan']);
-  const [isLoanDetailsAccordionOpen, setLoanDetailsAccordionOpen] =
-    useState(false);
-  // const [paidInstallments, setPaidInstallments] = useState<
-  //   Installment[] | null
-  // >();
-  // const [unpaidInstallments, setUnpaidInstallments] = useState<
-  //   Installment[] | null
-  // >();
   const [openPayment, setOpenPayment] = useState<boolean>(false);
 
-  // useEffect(() => {
-  //   if (InstallmentList) {
-  //     const unpaid = InstallmentList.filter(value => value.status !== 'PAID');
-  //     const paid = InstallmentList.filter(value => value.status === 'PAID');
-  //     setUnpaidInstallments(unpaid);
-  //     setPaidInstallments(paid);
-  //   }
-  // }, [InstallmentList]);
-
-  const handlePayBtn = (loanId: number) => () => {
+  const handlePayBtn = (loanId: number | undefined) => () => {
+    if (!loanId) return;
     navigation.navigate(Pages.MAKE_PAYMENT, {
       loanId,
     });
-  };
-
-  const handleToggleAccordion = () => {
-    if (loanDetailsAccordionRef.current) {
-      loanDetailsAccordionRef.current.toggleAccordion(); // This calls the toggleAccordion method inside the Accordion
-      setLoanDetailsAccordionOpen(_prev => !_prev);
-    }
   };
 
   const isActive = useMemo(
@@ -118,6 +69,8 @@ const LoanDetails = ({
       paidInstallments: paid,
     };
   }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
+
+  if (!selectedLoanItem) return <View />;
 
   return (
     <SafeScreen
@@ -157,7 +110,7 @@ const LoanDetails = ({
                   ]}>
                   <View>
                     <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                      EGP {selectedLoanItem?.totalRequestedAmount}
+                      {formatCurrency(selectedLoanItem?.totalRequestedAmount)}
                     </BaseText>
                     <BaseText variant={TextVariant.M} color={'gray200'}>
                       {t('loan_details.total_amount')}
@@ -169,7 +122,7 @@ const LoanDetails = ({
                       variant={TextVariant.M}
                       weight={TextWeight.Bold}
                       style={[fonts.textRight]}>
-                      EGP {selectedLoanItem?.totalOwing}
+                      {formatCurrency(selectedLoanItem?.totalOwing)}
                     </BaseText>
                     <BaseText variant={TextVariant.M} color={'gray200'}>
                       {t('loan_details.total_remaining')}
@@ -188,7 +141,7 @@ const LoanDetails = ({
                       {selectedLoanItem?.totalInstallments}
                     </Text>{' '}
                     {t('loan_details.installments_paid')} (
-                    {selectedLoanItem?.totalPaid} EGP/mo.)
+                    {formatCurrency(selectedLoanItem?.totalPaid, true)} EGP/mo.)
                   </Text>
                 </View>
               </View>
@@ -208,7 +161,7 @@ const LoanDetails = ({
                       fonts.bold,
                       fonts.textLeft,
                     ]}>
-                    {`${selectedLoanItem?.nextRepaymentAmount} ${CURRENCY.EGP}`}
+                    {formatCurrency(selectedLoanItem?.nextRepaymentAmount)}
                   </Text>
                 </View>
                 <ImageVariant
@@ -259,7 +212,7 @@ const LoanDetails = ({
                     selectedLoanItem?.loans[0]?.financeReqId,
                   )}
                   width={moderateScale(270)}
-                  label={'Make a payment'}
+                  label={t('make_payment.title')}
                   type={'darkPrimary'}
                   labelStyle={[{ color: '#C3D72D' }]}
                   withShadow
@@ -309,7 +262,7 @@ const LoanDetails = ({
                 layout.row,
                 gutters.columnGap_5,
                 layout.justifyBetween,
-                gutters.marginHorizontal_12,
+                gutters.paddingHorizontal_20,
                 gutters.paddingTop_20,
               ]}>
               <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
@@ -321,7 +274,7 @@ const LoanDetails = ({
                 style={[
                   layout.row,
                   gutters.columnGap_12,
-                  gutters.paddingHorizontal_10,
+                  gutters.paddingHorizontal_20,
                   layout.itemsCenter,
                   gutters.marginTop_18,
                 ]}>
@@ -345,7 +298,7 @@ const LoanDetails = ({
                 style={[
                   layout.row,
                   gutters.columnGap_12,
-                  gutters.paddingHorizontal_10,
+                  gutters.paddingHorizontal_20,
                   layout.itemsCenter,
                 ]}>
                 <BaseText variant={TextVariant.M} textAlign={'left'}>
@@ -372,40 +325,10 @@ const LoanDetails = ({
               layout.fullWidth,
             ]}
           />
-          <View style={[gutters.paddingHorizontal_10, gutters.rowGap_10]}>
-            <TouchableOpacity onPress={handleToggleAccordion}>
-              <DetailsSection
-                title={t('loan_details.title')}
-                isAccordionOpen={isLoanDetailsAccordionOpen}
-              />
-            </TouchableOpacity>
-            <Accordion ref={loanDetailsAccordionRef} style={[gutters.rowGap_5]}>
-              <LoanDetailInfo
-                title={t('loan_details.requested_loan_amount')}
-                content={'100,000 EGP'}
-              />
-              <LoanDetailInfo
-                title={t('loan_details.admin_fee')}
-                content={'2,562 EGP'}
-              />
-              <LoanDetailInfo
-                title={t('loan_details.total_loan_amount')}
-                content={'102,510 EGP'}
-              />
-              <LoanDetailInfo
-                title={t('loan_details.interest_rate')}
-                content={'8%'}
-              />
-              <LoanDetailInfo
-                title={t('loan_details.loan_duration')}
-                content={'6 months'}
-              />
-              <LoanDetailInfo
-                title={t('loan_details.monthly_installment')}
-                content={'16,800 EGP'}
-              />
-            </Accordion>
-          </View>
+          <LoanAccordionDetails
+            key={selectedLoanItem?.loans[0]?.financeReqId}
+            financeRequestId={selectedLoanItem?.loans[0]?.financeReqId}
+          />
           <Spacer height={moderateScale(80)} />
         </View>
       </ScrollView>

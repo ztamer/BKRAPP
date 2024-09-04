@@ -4,6 +4,7 @@ import { SafeAreaView, View, ViewStyle } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { Dim } from '@/helpers/dim';
@@ -13,7 +14,6 @@ import type { PropsWithChildren } from 'react';
 import React, { useRef } from 'react';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
 
 export type PropsType = {
   title?: string;
@@ -72,7 +72,7 @@ function SafeScreen({
                 {title}
               </BaseText>
             ) : (
-              <SkeltonCard
+              <SkeletonCard
                 width={Dim.getFullWidth() * 0.2}
                 height={Dim.getFullHeight() * 0.05}
                 style={{
