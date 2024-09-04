@@ -79,7 +79,7 @@
     "title": "قم بالدفع",
     "pay_upcoming_installment": "دفع القسط القادم",
     "enter_payment_amount": "أدخل مبلغ الدفع",
-    "allowed_amount": "مسموح به حتى جنيه مصري {{x}} (الحد الأقصى للمبلغ)",
+    "allowed_amount": "مسموح به حتى {{x}} (الحد الأقصى للمبلغ)",
     "payment_summary": "ملخص الدفع",
     "total_amount": "المبلغ الإجمالي",
     "total_installments": "تقسيط {{nbInstallments}} ({{date}})",

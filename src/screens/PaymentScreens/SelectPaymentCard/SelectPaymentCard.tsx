@@ -4,6 +4,7 @@ import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
+import { formatCurrency } from '@/helpers/utils';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
@@ -26,7 +27,7 @@ const SelectPaymentCard = ({
   navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
-  const loanId = route.params?.loanId;
+  const { loanId, totalAmount } = route.params;
   const { t } = useTranslation(['loan', 'common']);
   const savedCardsMock: ICard[] = [
     {
@@ -85,7 +86,7 @@ const SelectPaymentCard = ({
             style={[
               gutters.rowGap_12,
               gutters.marginVertical_16,
-              gutters.paddingHorizontal_10,
+              gutters.paddingHorizontal_20,
             ]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
@@ -114,7 +115,7 @@ const SelectPaymentCard = ({
                           style={[
                             backgrounds.primaryLimeDark,
                             borders.rounded_24,
-                            gutters.paddingHorizontal_10,
+                            gutters.paddingHorizontal_20,
                             gutters.paddingVertical_0,
                           ]}>
                           <BaseText
@@ -141,7 +142,7 @@ const SelectPaymentCard = ({
             />
             <TouchableOpacity
               onPress={handlePayWithNewCard}
-              style={[gutters.paddingHorizontal_10]}>
+              style={[gutters.paddingHorizontal_20]}>
               <View style={[layout.rowHCenter, gutters.columnGap_5]}>
                 <BaseText variant={TextVariant.M}>
                   {t('or', { ns: 'common' })}
@@ -161,7 +162,7 @@ const SelectPaymentCard = ({
           style={[
             layout.justifyBetween,
             layout.flex_1,
-            gutters.paddingHorizontal_10,
+            gutters.paddingHorizontal_20,
           ]}>
           <View style={[gutters.rowGap_10]}>
             <TouchableOpacity onPress={handleToggleAccordion}>
@@ -187,7 +188,7 @@ const SelectPaymentCard = ({
                   })}
                 </BaseText>
                 <BaseText weight={TextWeight.Bold} variant={TextVariant.H3}>
-                  1312 EGP
+                  {formatCurrency(totalAmount)}
                 </BaseText>
               </View>
               <View style={[common.divider, layout.fullWidth]} />
@@ -201,7 +202,7 @@ const SelectPaymentCard = ({
                   {t('make_payment.total_amount')}
                 </BaseText>
                 <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-                  1312 EGP
+                  {formatCurrency(totalAmount)}
                 </BaseText>
               </View>
             </Accordion>
@@ -215,13 +216,6 @@ const SelectPaymentCard = ({
             withShadow
           />
         </View>
-        {/* <BaseButton
-          style={[borders.rounded_24, gutters.marginHorizontal_20]}
-          onPress={handlePayBtn}
-          label={'Pay'}
-          width={moderateScale(320)}
-          height={moderateScale(55)}
-        /> */}
       </View>
     </SafeScreen>
   );

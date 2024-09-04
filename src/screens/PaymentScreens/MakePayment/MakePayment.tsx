@@ -3,6 +3,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
+import { formatCurrency } from '@/helpers/utils';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
@@ -17,22 +18,24 @@ const MakePayment = ({
 }: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
-  const loanId = route.params?.loanId;
+  const { loanId, nbInstallments, totalAmount } = route.params;
   const dispatch = useDispatch();
   const handlePayBtn = () => {
     const initPaymentPayload = {
-      amount: 75.0,
+      amount: totalAmount,
     };
     dispatch(initiatePaymentAction(initPaymentPayload));
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-      loanId: 30000,
+      loanId,
+      nbInstallments,
+      totalAmount,
     });
   };
   return (
-    <SafeScreen title={'Make a payment'} displayBackIcon>
+    <SafeScreen title={t('make_payment.title')} displayBackIcon>
       <View
         style={[
-          gutters.paddingHorizontal_10,
+          gutters.paddingHorizontal_20,
           gutters.marginBottom_10,
           layout.flex_1,
           layout.justifyBetween,
@@ -51,15 +54,13 @@ const MakePayment = ({
               <TextInput
                 label={t('make_payment.enter_payment_amount')}
                 keyboardType={'number-pad'}
-                value={'200,000'}
-                rightAccessory={() => (
-                  <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                    EGP
-                  </BaseText>
-                )}
+                value={totalAmount?.toString()}
+                currency
               />
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                {t('make_payment.allowed_amount', { x: 100 })}
+                {t('make_payment.allowed_amount', {
+                  x: formatCurrency(totalAmount),
+                })}
               </BaseText>
             </View>
           </View>
@@ -80,7 +81,7 @@ const MakePayment = ({
                   {t('make_payment.total_amount')}
                 </BaseText>
                 <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-                  1312 EGP
+                  {formatCurrency(totalAmount)}
                 </BaseText>
               </View>
             </View>

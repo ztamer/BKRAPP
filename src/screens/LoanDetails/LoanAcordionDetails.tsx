@@ -47,12 +47,17 @@ const LoanAccordionDetails = ({
     useState(false);
 
   const handleToggleAccordion = () => {
-    if (loanDetailsAccordionRef.current) {
-      loanDetailsAccordionRef.current.toggleAccordion(); // This calls the toggleAccordion method inside the Accordion
-      setLoanDetailsAccordionOpen(_prev => !_prev);
-      if (!loanDetails && financeRequestId) {
-        dispatch(getLoanDetails({ id: financeRequestId }));
-      }
+    if (!loanDetailsAccordionRef.current) return;
+
+    loanDetailsAccordionRef.current.toggleAccordion();
+    setLoanDetailsAccordionOpen(prev => !prev);
+
+    if (
+      loanDetails &&
+      financeRequestId &&
+      loanDetails?.financeReqId !== financeRequestId
+    ) {
+      dispatch(getLoanDetails({ id: financeRequestId }));
     }
   };
   return (

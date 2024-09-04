@@ -95,6 +95,7 @@ const LoanItem = ({
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
+    FULLY_PAID: colors.primary,
   };
 
   const getDueStatus = () => {

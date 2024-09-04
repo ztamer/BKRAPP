@@ -54,9 +54,17 @@ export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.LOAN_DETAILS]: undefined;
   [Pages.LOAN_REQUEST_DETAILS]: { item: LoanRequest };
-  [Pages.MAKE_PAYMENT]: { loanId: number };
+  [Pages.MAKE_PAYMENT]: {
+    loanId: number;
+    totalAmount: number;
+    nbInstallments: number;
+  };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
-  [Pages.SELECT_PAYMENT_CARD]: { loanId: number };
+  [Pages.SELECT_PAYMENT_CARD]: {
+    loanId: number;
+    totalAmount: number;
+    nbInstallments: number;
+  };
   [Pages.PAYMENT_PAGE]: undefined;
   [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
   [Pages.MY_LOANS]: undefined;

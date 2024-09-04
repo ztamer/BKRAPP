@@ -13,11 +13,14 @@ import {
 
 import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
 import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
-import { isRTL } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import { Dim } from '@/helpers/dim';
 import useTheme from '@/theme/hooks/useTheme';
 import { rgba } from 'polished';
 import { TestIDs } from '@/enums/TestIDs';
+import { CURRENCY } from '@/enums/Currencies';
+import { BaseText } from '../BaseText';
+import { TextVariant } from '../BaseText/BaseText';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -53,6 +56,7 @@ type TextProps = TextInputProps & {
   onHandleKeyboardEvents?: (val: boolean) => void;
   label?: string;
   height?: number;
+  currency?: boolean;
 } & TextInputAccessoryProps;
 
 const TEXT_MULTILINE_HEIGHT = Dim.getDimension(110);
@@ -143,7 +147,14 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               fonts.dark,
               fonts.semiBold,
             ]}
-            value={props.value}
+            value={
+              props?.currency
+                ? formatCurrency(
+                    parseFloat(props?.value) as unknown as number,
+                    true,
+                  )
+                : props.value
+            }
             placeholder={props.placeholder ?? ''}
             placeholderTextColor={rgba('#0D4261', 0.5)}
             onChangeText={handleTextChange}
@@ -161,7 +172,11 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             textAlignVertical={props.multiline ? 'top' : 'center'}
             {...(props.multiline && { numberOfLines: 5 })}
           />
-
+          {props?.currency ? (
+            <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
+              {CURRENCY.EGP}
+            </BaseText>
+          ) : null}
           {props.rightAccessory && props.rightAccessory(20)}
         </View>
         {(props.isError || props.displayError) && (

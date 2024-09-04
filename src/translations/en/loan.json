@@ -79,7 +79,7 @@
     "title": "Make a Payment",
     "pay_upcoming_installment": "Pay upcoming installment",
     "enter_payment_amount": "Enter payment amount",
-    "allowed_amount": "Allowed up to EGP {{x}} (max amount)",
+    "allowed_amount": "Allowed up to {{x}} (max amount)",
     "payment_summary": "Payment summary",
     "total_amount": "Total amount",
     "total_installments": "Installment {{nbInstallments}} ({{date}})",

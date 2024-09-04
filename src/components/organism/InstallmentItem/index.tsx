@@ -29,6 +29,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primaryLime,
+    FULLY_PAID: colors.primaryLime,
   };
 
   const getDueStatus = () => {

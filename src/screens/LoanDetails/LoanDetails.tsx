@@ -30,8 +30,11 @@ const LoanDetails = ({
 
   const handlePayBtn = (loanId: number | undefined) => () => {
     if (!loanId) return;
+    if (!selectedLoanItem) return;
     navigation.navigate(Pages.MAKE_PAYMENT, {
       loanId,
+      totalAmount: selectedLoanItem?.totalOwing,
+      nbInstallments: 3,
     });
   };
 
@@ -45,6 +48,7 @@ const LoanDetails = ({
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
+    FULLY_PAID: colors.primary,
   };
 
   const getDueStatus = () => {
