@@ -471,8 +471,6 @@ const LoanSimulationScreen = ({
             actionText={'For a faster process'}>
             <ScanConfirm
               onPress={() => {
-                console.log('dimissing');
-
                 scanConfirmRef.current?.close();
                 setTimeout(() => {
                   dispatch(

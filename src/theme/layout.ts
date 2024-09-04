@@ -74,6 +74,12 @@ export default {
   halfHeight: {
     height: '50%',
   },
+  width95: {
+    width: '95%',
+  },
+  height95: {
+    height: '95%',
+  },
   width90: {
     width: '90%',
   },
