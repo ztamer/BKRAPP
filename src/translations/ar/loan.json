@@ -82,7 +82,7 @@
     "allowed_amount": "مسموح به حتى {{x}} (الحد الأقصى للمبلغ)",
     "payment_summary": "ملخص الدفع",
     "total_amount": "المبلغ الإجمالي",
-    "total_installments": "تقسيط {{nbInstallments}} ({{date}})",
+    "total_installments": "تقسيط ({{date}})",
     "paid_with": "دفعت مع {{cardType}}",
     "pay_with_card": "الدفع بالبطاقة",
     "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",

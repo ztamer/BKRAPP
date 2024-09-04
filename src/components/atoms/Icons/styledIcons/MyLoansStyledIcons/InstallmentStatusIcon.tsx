@@ -16,8 +16,13 @@ const StatusIcon = {
 
 export const InstallmentStatusIcon: StyledIconComponent<{
   status: InstallmentStatus;
+  // eslint-disable-next-line react/prop-types
 }> = ({ size, color = 'none', status }) => {
   const { width, height } = getImageAutoHeightDimensions(24, 24, size);
+
+  if (status === InstallmentStatus.UPCOMING) {
+    return null;
+  }
 
   return SvgXml({
     xml: `<svg width="${width}" height="${height}" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg">${StatusIcon[status]}</svg>`,

@@ -1,24 +1,24 @@
 import React, { ReactNode, useCallback, useState } from 'react';
 import {
   NativeSyntheticEvent,
+  TextInput as NativeTextInput,
+  View as NativeView,
   StyleProp,
   Text,
-  TextInput as NativeTextInput,
   TextInputFocusEventData,
   TextInputProps,
   TextStyle,
-  View as NativeView,
   ViewStyle,
 } from 'react-native';
 
-import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
-import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
-import { formatCurrency, isRTL } from '@/helpers/utils';
-import { Dim } from '@/helpers/dim';
-import useTheme from '@/theme/hooks/useTheme';
-import { rgba } from 'polished';
-import { TestIDs } from '@/enums/TestIDs';
 import { CURRENCY } from '@/enums/Currencies';
+import { TestIDs } from '@/enums/TestIDs';
+import { Dim } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
+import useTheme from '@/theme/hooks/useTheme';
+import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
+import { rgba } from 'polished';
+import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 
@@ -147,15 +147,8 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               fonts.dark,
               fonts.semiBold,
             ]}
-            value={
-              props?.currency
-                ? formatCurrency(
-                    parseFloat(props?.value) as unknown as number,
-                    true,
-                  )
-                : props.value
-            }
-            placeholder={props.placeholder ?? ''}
+            value={props.value}
+            placeholder={props.placeholder ?? props.label ?? ''}
             placeholderTextColor={rgba('#0D4261', 0.5)}
             onChangeText={handleTextChange}
             onFocus={handleFocus}
@@ -179,7 +172,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           ) : null}
           {props.rightAccessory && props.rightAccessory(20)}
         </View>
-        {(props.isError || props.displayError) && (
+        {props.errorMessage && (props.isError || props.displayError) && (
           <Text
             style={[
               fonts.size_10,

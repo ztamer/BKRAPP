@@ -82,7 +82,7 @@
     "allowed_amount": "Allowed up to {{x}} (max amount)",
     "payment_summary": "Payment summary",
     "total_amount": "Total amount",
-    "total_installments": "Installment {{nbInstallments}} ({{date}})",
+    "total_installments": "Installment ({{date}})",
     "paid_with": "Paid with {{cardType}}",
     "pay_with_card": "Pay with card",
     "pay_with_partner": "Pay with one of our partners' services",

@@ -10,6 +10,7 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency, isRTL } from '@/helpers/utils';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -96,14 +97,18 @@ const LoanItem = ({
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
     FULLY_PAID: colors.primary,
+    UPCOMING: colors.grayLight,
   };
 
   const getDueStatus = () => {
-    if (status === 'OVERDUE') {
+    if (status === InstallmentStatus.OVERDUE) {
       return `${t('overdue')} ${Math.abs(itemData?.dueDays)} ago`;
     }
-    if (status === 'DUE') {
+    if (status === InstallmentStatus.DUE) {
       return `${t('due')} in ${Math.abs(itemData?.dueDays)}d`;
+    }
+    if (status === InstallmentStatus.UPCOMING) {
+      return t('upcoming');
     }
     return t('paid');
   };

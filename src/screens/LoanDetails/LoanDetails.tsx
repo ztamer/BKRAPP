@@ -11,6 +11,7 @@ import { formatCurrency } from '@/helpers/utils';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,16 +29,6 @@ const LoanDetails = ({
   const { t } = useTranslation(['loan']);
   const [openPayment, setOpenPayment] = useState<boolean>(false);
 
-  const handlePayBtn = (loanId: number | undefined) => () => {
-    if (!loanId) return;
-    if (!selectedLoanItem) return;
-    navigation.navigate(Pages.MAKE_PAYMENT, {
-      loanId,
-      totalAmount: selectedLoanItem?.totalOwing,
-      nbInstallments: 3,
-    });
-  };
-
   const isActive = useMemo(
     () => selectedLoanItem?.loans[0]?.active,
     [selectedLoanItem?.loans[0]?.active],
@@ -49,6 +40,7 @@ const LoanDetails = ({
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
     FULLY_PAID: colors.primary,
+    UPCOMING: colors.grayLight,
   };
 
   const getDueStatus = () => {
@@ -63,10 +55,11 @@ const LoanDetails = ({
 
   const loanInstallments = useMemo(() => {
     const unpaid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status !== 'PAID',
+      installment => installment.status !== InstallmentStatus?.PAID,
     );
+
     const paid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status === 'PAID',
+      installment => installment.status === InstallmentStatus?.PAID,
     );
     return {
       unpaidInstallments: unpaid,
@@ -75,6 +68,19 @@ const LoanDetails = ({
   }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
 
   if (!selectedLoanItem) return <View />;
+
+  const handlePayBtn = (loanId: number | undefined) => () => {
+    if (!loanId) return;
+    if (!selectedLoanItem) return;
+    navigation.navigate(Pages.MAKE_PAYMENT, {
+      loanId,
+      installmentsToBePaid: loanInstallments?.unpaidInstallments?.filter(
+        installment =>
+          installment?.status === InstallmentStatus.DUE ||
+          installment?.status === InstallmentStatus.OVERDUE,
+      ),
+    });
+  };
 
   return (
     <SafeScreen
@@ -92,15 +98,13 @@ const LoanDetails = ({
           ]}>
           <View
             style={[
+              gutters.marginHorizontal_40,
               borders.rounded_20,
               backgrounds.light,
               styles.boxShadow,
               layout.selfCenter,
-              {
-                width: moderateScale(300),
-              },
               layout.justifyBetween,
-              gutters.padding_10,
+              gutters.padding_15,
               gutters.negative_marginTop_80,
               layout.crop,
             ]}>
@@ -341,7 +345,6 @@ const LoanDetails = ({
 };
 const styles = StyleSheet.create({
   boxShadow: {
-    margin: 10,
     shadowColor: '#003A3F',
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.15,

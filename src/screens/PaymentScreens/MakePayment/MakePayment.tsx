@@ -1,5 +1,5 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
@@ -7,10 +7,11 @@ import { formatCurrency } from '@/helpers/utils';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
+import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 const MakePayment = ({
   route,
@@ -18,8 +19,21 @@ const MakePayment = ({
 }: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
-  const { loanId, nbInstallments, totalAmount } = route.params;
+
+  const { loanId, installmentsToBePaid } = route.params;
   const dispatch = useDispatch();
+
+  const totalAmount = useMemo(
+    () =>
+      installmentsToBePaid?.reduce(
+        (partialSum, installment) => partialSum + installment.loanRepayment,
+        0,
+      ),
+    [installmentsToBePaid?.length],
+  );
+  const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
+    totalAmount?.toString(),
+  );
   const handlePayBtn = () => {
     const initPaymentPayload = {
       amount: totalAmount,
@@ -27,7 +41,7 @@ const MakePayment = ({
     dispatch(initiatePaymentAction(initPaymentPayload));
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
       loanId,
-      nbInstallments,
+      installmentsToBePaid,
       totalAmount,
     });
   };
@@ -54,7 +68,13 @@ const MakePayment = ({
               <TextInput
                 label={t('make_payment.enter_payment_amount')}
                 keyboardType={'number-pad'}
-                value={totalAmount?.toString()}
+                value={paymentAmount?.toString() as string}
+                onChangeText={setPaymentAmount}
+                isError={
+                  paymentAmount
+                    ? parseFloat(paymentAmount) > totalAmount
+                    : false
+                }
                 currency
               />
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
@@ -71,21 +91,10 @@ const MakePayment = ({
               layout.fullWidth,
             ]}
           />
-          <View>
-            <View>
-              <BaseText variant={TextVariant.H3}>
-                {t('make_payment.payment_summary')}
-              </BaseText>
-              <View style={[layout.rowHCenter, layout.justifyBetween]}>
-                <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                  {t('make_payment.total_amount')}
-                </BaseText>
-                <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-                  {formatCurrency(totalAmount)}
-                </BaseText>
-              </View>
-            </View>
-          </View>
+          <PaymentSummary
+            totalAmount={totalAmount}
+            installmentsToBePaid={installmentsToBePaid}
+          />
         </View>
         <View style={[layout.fullWidth, layout.itemsCenter, gutters.rowGap_10]}>
           <BaseButton
@@ -95,6 +104,9 @@ const MakePayment = ({
             width={'100%'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
+            disabled={
+              paymentAmount ? parseFloat(paymentAmount) > totalAmount : false
+            }
           />
           <View
             style={[layout.rowHCenter, layout.fullWidth, gutters.columnGap_10]}>

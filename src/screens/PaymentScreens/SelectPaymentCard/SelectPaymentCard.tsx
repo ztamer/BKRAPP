@@ -1,19 +1,17 @@
 import { BaseButton, BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
-import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
-import { formatCurrency } from '@/helpers/utils';
-import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 export interface ICard {
   cardNumber: string;
@@ -27,7 +25,7 @@ const SelectPaymentCard = ({
   navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
-  const { loanId, totalAmount } = route.params;
+  const { loanId, totalAmount, installmentsToBePaid } = route.params;
   const { t } = useTranslation(['loan', 'common']);
   const savedCardsMock: ICard[] = [
     {
@@ -43,9 +41,7 @@ const SelectPaymentCard = ({
       default: false,
     },
   ];
-  const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
-  const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
-    useState(true);
+
   const dispatch = useDispatch();
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const handlePayBtn = () => {
@@ -68,13 +64,6 @@ const SelectPaymentCard = ({
   const handlePayWithNewCard = () => {
     if (intObjPayment) {
       navigation.navigate(Pages.PAYMENT_PAGE);
-    }
-  };
-
-  const handleToggleAccordion = () => {
-    if (summaryPaymentAccordionRef.current) {
-      summaryPaymentAccordionRef.current.toggleAccordion(); // This calls the toggleAccordion method inside the Accordion
-      setPaymentSummaryAccordionOpen(_prev => !_prev);
     }
   };
 
@@ -164,49 +153,10 @@ const SelectPaymentCard = ({
             layout.flex_1,
             gutters.paddingHorizontal_20,
           ]}>
-          <View style={[gutters.rowGap_10]}>
-            <TouchableOpacity onPress={handleToggleAccordion}>
-              <DetailsSection
-                title={t('make_payment.payment_summary')}
-                isAccordionOpen={isPaymentSummaryAccordionOpen}
-              />
-            </TouchableOpacity>
-            <Accordion
-              ref={summaryPaymentAccordionRef}
-              defaultOpen
-              style={[gutters.rowGap_5, layout.itemsStart]}>
-              <View
-                style={[
-                  layout.rowHCenter,
-                  layout.fullWidth,
-                  layout.justifyBetween,
-                ]}>
-                <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                  {t('make_payment.total_installments', {
-                    nbInstallments: 3,
-                    date: '20 Feb',
-                  })}
-                </BaseText>
-                <BaseText weight={TextWeight.Bold} variant={TextVariant.H3}>
-                  {formatCurrency(totalAmount)}
-                </BaseText>
-              </View>
-              <View style={[common.divider, layout.fullWidth]} />
-              <View
-                style={[
-                  layout.rowHCenter,
-                  layout.fullWidth,
-                  layout.justifyBetween,
-                ]}>
-                <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                  {t('make_payment.total_amount')}
-                </BaseText>
-                <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-                  {formatCurrency(totalAmount)}
-                </BaseText>
-              </View>
-            </Accordion>
-          </View>
+          <PaymentSummary
+            totalAmount={totalAmount}
+            installmentsToBePaid={installmentsToBePaid}
+          />
           <BaseButton
             onPress={handlePayBtn}
             label={t('make_payment.confirm_payment')}

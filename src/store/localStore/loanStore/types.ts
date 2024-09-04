@@ -1,4 +1,3 @@
-import { StepsProp } from '@/components/molecules/Stepper';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 
 export type LocalizedText = {
@@ -115,11 +114,6 @@ export interface DetailedFinanceRequest {
   loanSchedulesLateUnpaid: any[];
   loanSchedulesOwning: LoanSchedule[];
   loans: ILoan[];
-
-  // Custom added props
-  paidInstallments: number;
-  totalInstallments: number;
-  loansSteps: StepsProp;
 }
 interface ILoan {
   financeReqId: number;

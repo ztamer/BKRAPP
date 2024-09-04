@@ -51,11 +51,9 @@ const LoanAccordionDetails = ({
 
     loanDetailsAccordionRef.current.toggleAccordion();
     setLoanDetailsAccordionOpen(prev => !prev);
-
     if (
-      loanDetails &&
       financeRequestId &&
-      loanDetails?.financeReqId !== financeRequestId
+      (!loanDetails || loanDetails?.financeReqId !== financeRequestId)
     ) {
       dispatch(getLoanDetails({ id: financeRequestId }));
     }
@@ -91,11 +89,11 @@ const LoanAccordionDetails = ({
         />
         <LoanDetailInfo
           title={t('loan_details.interest_rate')}
-          content={loanDetails?.interestRate ?? ''}
+          content={loanDetails?.interestRate ?? 'N/A'}
         />
         <LoanDetailInfo
           title={t('loan_details.loan_duration')}
-          content={loanDetails?.term ?? ''}
+          content={loanDetails?.term ?? 'N/A'}
         />
         <LoanDetailInfo
           title={t('loan_details.monthly_installment')}

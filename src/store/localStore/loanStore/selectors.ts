@@ -1,4 +1,5 @@
 import { LoansRequests } from '@/__mocks__/loans';
+import { StepsProp } from '@/components/molecules/Stepper';
 import { LOAN_KEY_IN_STORE } from './constant';
 import { ILoanInitialState, LoanConfiguration } from './types';
 
@@ -39,5 +40,10 @@ export const getLoanDetailsLoaderSelector = (state: {
 export const getLoanItemSelector = (state: {
   [LOAN_KEY_IN_STORE]: ILoanInitialState;
 }) => {
-  return state[LOAN_KEY_IN_STORE]?.loanItem;
+  return state[LOAN_KEY_IN_STORE]?.loanItem as ILoanInitialState['loanItem'] & {
+    // Custom added props
+    paidInstallments: number;
+    totalInstallments: number;
+    loansSteps: StepsProp;
+  };
 };

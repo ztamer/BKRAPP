@@ -8,6 +8,7 @@ import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,14 +31,18 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primaryLime,
     FULLY_PAID: colors.primaryLime,
+    UPCOMING: colors.grayLight,
   };
 
   const getDueStatus = () => {
-    if (item?.status === 'OVERDUE') {
+    if (item?.status === InstallmentStatus.OVERDUE) {
       return `${t('overdue')} ${Math.abs(item?.lateDays)} ago`;
     }
-    if (item?.status === 'DUE') {
+    if (item?.status === InstallmentStatus.DUE) {
       return `${t('due')} in ${Math.abs(item?.lateDays)}d`;
+    }
+    if (item?.status === InstallmentStatus.UPCOMING) {
+      return t('upcoming');
     }
     return t('paid');
   };
@@ -73,7 +78,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              {formatCurrency(item?.loanRepayment)} due
+              {formatCurrency(item?.loanRepayment)} {t('due').toLowerCase()}
             </BaseText>
           ) : (
             <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
@@ -91,7 +96,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
           )}
         </View>
         <View style={[layout.justifyStart]}>
-          {item?.status === 'PAID' ? (
+          {item?.status === InstallmentStatus.PAID ? (
             <View
               style={[layout.row, gutters.columnGap_10, layout.itemsCenter]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>

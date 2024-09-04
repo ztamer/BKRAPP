@@ -74,7 +74,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
         deleteItem={() => LoggerService.log('delete this item ---', item)}
         showDetails={itemData => {
           if (!itemData) return;
-          dispatch(getLoanItemAction({ ...itemData }));
+          dispatch(getLoanItemAction(itemData));
           navigation.navigate(Pages.LOAN_DETAILS);
         }}
         stepper={loansSteps}
