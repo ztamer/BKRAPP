@@ -80,7 +80,7 @@ const LoanSimulationScreen = ({
   const [title, setTitle] = useState<string>('Loan calculator');
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
-  const [userData, setUserData] = useState<any>(null);
+  const [userData, setUserData] = useState<Record<string, any> | null>(null);
   const [newRecievedData, setNewReceivedData] = useState<any>();
 
   useEffect(() => {
@@ -178,6 +178,7 @@ const LoanSimulationScreen = ({
       navigation.replace(Pages.SCANNER_SCREEN);
     }
     setTitle(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
         'Loan calculator',
     );
@@ -233,15 +234,15 @@ const LoanSimulationScreen = ({
       ...(addressData || {}),
       school_fees: Number(task?.data?.principal_approved_amount),
       requested_amount: task?.data?.requested_amount,
-      requested_min_value: factorIntervalMapper?.LA.startValue,
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
         requestAmount: Number(task?.data?.school_fees),
       },
       admin_fees: factorMapper?.FEES_PERCENTAGE,
-      principal_approved_amount: task?.data?.principal_approved_amount,
+      requested_min_value: factorIntervalMapper?.LA.startValue,
       interest_rate: factorMapper?.TI,
       formula: formulasMapper && formulasMapper['Education Simulator'],
+      principal_approved_amount: task?.data?.principal_approved_amount,
     };
 
     return payload;
@@ -249,7 +250,7 @@ const LoanSimulationScreen = ({
 
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
 
-  let formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
+  const formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
     (map: any, formula: any) => {
       return {
         ...map,
@@ -259,7 +260,7 @@ const LoanSimulationScreen = ({
     {},
   );
 
-  let factorMapper: { [key: string]: string } =
+  const factorMapper: { [key: string]: string } =
     calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
       if (factor.type === FactorType.UniqueValueFactor) {
         return {
@@ -270,7 +271,7 @@ const LoanSimulationScreen = ({
       return map;
     }, {});
 
-  let factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
+  const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
     (map: any, factor: any) => {
       return {
         ...map,
@@ -282,43 +283,22 @@ const LoanSimulationScreen = ({
 
   useEffect(() => {
     if (calculatorConfigSelecor) {
-      formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
-        (map: any, formula: any) => {
-          return {
-            ...map,
-            [formula.name]: formula.value,
-          };
-        },
-        {},
-      );
-      factorMapper = calculatorConfigSelecor?.factors?.reduce?.(
-        (map: any, factor) => {
-          if (factor.type === FactorType.UniqueValueFactor) {
-            return {
-              ...map,
-              [factor.name]: factor?.value,
-            };
-          }
-          return map;
-        },
-        {},
-      );
-      factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
-        (map: any, factor: any) => {
-          return {
-            ...map,
-            [factor.name]: factor,
-          };
-        },
-        {},
-      );
+      setUserData(prev => {
+        return {
+          ...prev,
+          admin_fees: factorMapper?.FEES_PERCENTAGE,
+          requested_min_value: factorIntervalMapper?.LA.startValue,
+          interest_rate: factorMapper?.TI,
+          formula: formulasMapper && formulasMapper['Education Simulator'],
+        };
+      });
     }
   }, [calculatorConfigSelecor]);
 
   const loanRequestAdditionalData = loanRequestMapper();
 
   useEffect(() => {
-    setUserData((prev: any) => {
+    setUserData(prev => {
       return {
         ...prev,
         form_updated_marital_status: maritalStatus,
