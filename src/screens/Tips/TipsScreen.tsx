@@ -13,7 +13,7 @@ import useTheme from '@/theme/hooks/useTheme';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
-import { ImageVariant } from '@/components/atoms';
+import { ImageVariant, BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next/index';
 import { useMMKVBoolean } from 'react-native-mmkv';
@@ -25,7 +25,6 @@ import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { BaseText } from '@/components/atoms';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import {

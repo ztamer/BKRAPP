@@ -164,7 +164,7 @@ const NativeLoanSimulator = ({
         setFactors(items);
       }
     } catch (e) {
-      console.log('🚀 ~ initFactors ~ e', e);
+      console.error('🚀 ~ initFactors ~ e', e);
     }
   };
 
@@ -210,7 +210,7 @@ const NativeLoanSimulator = ({
 
       setResultSet((prev: any) => ({ ...prev, ...initialResultSet }));
     } catch (e) {
-      console.log('🚀 ~ getSimulatorResult ~ e', e);
+      console.error('🚀 ~ getSimulatorResult ~ e', e);
     }
   };
 
@@ -261,7 +261,7 @@ const NativeLoanSimulator = ({
         item[itemFormula.name.trim()] = Math.abs(
           Number(Parser?.evaluate(itemFormula?.value, initialFactors)),
         );
-        // eslint-disable-next-line
+        // eslint-disable-next-line no-param-reassign
         initialFactors = { ...initialFactors, ...item };
 
         initialResultSet = { ...initialResultSet, ...item };
