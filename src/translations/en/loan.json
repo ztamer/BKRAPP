@@ -90,6 +90,6 @@
     "ends_with": "Ends with {{cardNumber}}",
     "select_card": "Select a card",
     "pay_with_another_card": "Pay with another card",
-    "confirm_payment": "Confirm payment"
+    "confirm_payment": "Confirm Payment"
   }
 }
