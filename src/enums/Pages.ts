@@ -51,6 +51,7 @@ export enum Modals {
   TERMS_AND_CONDITIONS = 'terms&conditions',
   EDUCATION_LEVEL_SELECTION = 'EducationLevelSelection',
   GRADE_SELECTION = 'GradeSelection',
+  SCAN_CONFIRM = 'ScanConfirm',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

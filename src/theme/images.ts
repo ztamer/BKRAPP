@@ -22,6 +22,8 @@ const images = () => {
     scan: {
       identityCard: require('./assets/images/scan/EG_ID_card.png'),
       scan_illustration: require('./assets/images/scan/idScan.png'),
+      nid: require('./assets/images/scan/nid.png'),
+      wellLit: require('./assets/images/scan/well-lit.png'),
     },
     termsAndPolicies: {
       terms: require('./assets/images/termsAndPolicies/file_illustration.png'),
