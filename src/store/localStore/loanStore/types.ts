@@ -72,6 +72,18 @@ export type LoanConfiguration = {
 
 //? Loans Screen | Installments | Loan Details
 
+export interface ILoanInitialState {
+  loansList: ILoanRequest | null;
+  loanItem: DetailedFinanceRequest | null;
+  loanDetails: ILoanDetails | null;
+  loading: boolean;
+  isLoanDetailsLoading: boolean;
+  activeLoanRequest: null | any;
+  initiatePaymentObj: null | any;
+  calculatorConfig: LoanConfiguration | null;
+  error: null | any;
+}
+
 export interface ILoanRequest {
   detailedFinanceRequests: DetailedFinanceRequest[];
 }
@@ -114,7 +126,7 @@ interface ILoan {
   active: boolean;
   loanSchedule: LoanSchedule2[];
 }
-interface LoanSchedule2 {
+export interface LoanSchedule2 {
   cuAccountID: number;
   period: number;
   repaymentDate: string;
@@ -131,7 +143,7 @@ interface LoanSchedule2 {
   outstandingFeeDuePaid: string;
   writtenOffAmount: string;
   balance: number;
-  status: string;
+  status: InstallmentStatus;
   repaidDate: string;
   repaymentAmount: number;
   lateDays: number;
@@ -163,4 +175,17 @@ interface LoanSchedule {
   dateChanged: boolean;
   nbrPurchase: number;
   nbrNotPaidPurchase: number;
+}
+
+export interface ILoanDetails {
+  term: number;
+  adminFeesAmount: number;
+  principalApprovedAmount: number;
+  interestRate: number;
+  installmentAmount: number;
+  financeReqId: number;
+}
+
+export interface IGetLoanDetailsRequest {
+  id: number;
 }

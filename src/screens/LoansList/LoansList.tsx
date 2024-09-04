@@ -50,11 +50,12 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   if (!data) return null;
   const renderLoanItem: ListRenderItem<DetailedFinanceRequest> = ({ item }) => {
     const loansSteps: StepsProp = Array.from({
-      length: item?.loanSchedules?.length ?? 0 ?? 0,
+      length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,
     }).map((_, index) => ({
       status:
         index + 1 <=
-        (item?.loanSchedules?.length ?? 0) - (item?.monthsRemaining ?? 0)
+        (item?.loans[0]?.loanSchedule?.length ?? 0) -
+          (item?.monthsRemaining ?? 0)
           ? 'current'
           : 'future',
     }));
@@ -65,8 +66,10 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
         itemData={{
           ...item,
           paidInstallments:
-            (item?.loanSchedules?.length ?? 0) - (item?.monthsRemaining ?? 0),
-          totalInstallments: item?.loanSchedules?.length,
+            (item?.loans[0]?.loanSchedule?.length ?? 0) -
+            (item?.monthsRemaining ?? 0),
+          totalInstallments: item?.loans[0]?.loanSchedule?.length,
+          loansSteps,
         }}
         deleteItem={() => LoggerService.log('delete this item ---', item)}
         showDetails={itemData => {
@@ -92,7 +95,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     <SafeScreen title={t('Loan_List_Title')}>
       <ScrollView contentContainerStyle={[gutters.rowGap_10]}>
         <View style={[layout.fullWidth, gutters.rowGap_10]}>
-          <BaseText style={[fonts.bold, gutters.paddingHorizontal_15]}>
+          <BaseText style={[fonts.bold, gutters.paddingHorizontal_20]}>
             {t('due_installments', { x: activeLoans?.length })}
           </BaseText>
           <FlatList
@@ -101,7 +104,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             renderItem={renderLoanItem}
             contentContainerStyle={[gutters.rowGap_5]}
             keyExtractor={item =>
-              `loan-request-${item?.loans[0]?.financeReqId}`
+              `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
             }
             refreshControl={
               <RefreshControl
@@ -137,7 +140,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             renderItem={renderLoanItem}
             contentContainerStyle={[gutters.rowGap_5]}
             keyExtractor={item =>
-              `loan-request-${item?.loans[0]?.financeReqId}`
+              `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
             }
             showsVerticalScrollIndicator={false}
             onEndReached={handleEndReached}

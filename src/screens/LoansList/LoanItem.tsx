@@ -5,11 +5,12 @@ import {
   DeleteBinIcon,
   InstallmentStatusIcon,
 } from '@/components/atoms/Icons';
-import Stepper from '@/components/molecules/Stepper';
+import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,7 @@ type LoanItemProps = {
   itemData: DetailedFinanceRequest & {
     paidInstallments: number;
     totalInstallments: number;
+    loansSteps: StepsProp;
   };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
@@ -94,21 +96,28 @@ const LoanItem = ({
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
+    FULLY_PAID: colors.primary,
+    UPCOMING: colors.grayLight,
   };
 
   const getDueStatus = () => {
-    if (status === 'OVERDUE') {
-      return `${t('overdue')} ${Math.abs(itemData?.dueDays)} ago`;
+    switch (status) {
+      case InstallmentStatus.OVERDUE:
+        return `${t('overdue')} ${Math.abs(itemData?.dueDays ?? 0)} ago`;
+      case InstallmentStatus.DUE:
+        return `${t('due')} ${t('in')} ${Math.abs(itemData?.dueDays ?? 0)}d`;
+      case InstallmentStatus.UPCOMING:
+        return t('upcoming');
+      case InstallmentStatus.PAID:
+        return t('paid');
+      default:
+        return 'N/A'; // Handle unexpected status values
     }
-    if (status === 'DUE') {
-      return `${t('due')} in ${Math.abs(itemData?.dueDays)}d`;
-    }
-    return t('paid');
   };
 
   return (
     <Swipeable
-      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_15]}
+      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_20]}
       {...(!disableSwipe &&
         (isRTL
           ? { renderLeftActions: renderRightActions }
@@ -121,7 +130,6 @@ const LoanItem = ({
           { height: LIST_ITEM_HEIGHT },
           layout.justifyBetween,
           gutters.padding_15,
-          gutters.marginHorizontal_15,
           layout.crop,
           itemStyle,
         ]}>
@@ -146,7 +154,9 @@ const LoanItem = ({
           <View style={[layout.col, layout.justifyBetween]}>
             <View
               style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-              <BaseText variant={TextVariant.H3}>EGP {dueAmount}</BaseText>
+              <BaseText variant={TextVariant.H3}>
+                {formatCurrency(dueAmount)}
+              </BaseText>
               <BaseText variant={TextVariant.H3}>
                 {moment(dueDate).format('DD MMM YYYY')}
               </BaseText>
@@ -163,7 +173,7 @@ const LoanItem = ({
           </View>
         </View>
         <View>
-          <Stepper steps={stepper} width={48} />
+          <Stepper steps={stepper} />
           <Text
             style={[
               gutters.paddingTop_5,
@@ -172,8 +182,8 @@ const LoanItem = ({
             <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
               {paidInstallments} of {totalInstallments}
             </Text>{' '}
-            {t('loan_details.installments_paid')?.toLowerCase()} ({paidAmount}{' '}
-            EGP/mo.)
+            {t('loan_details.installments_paid')?.toLowerCase()} (
+            {formatCurrency(paidAmount, true)} EGP/mo.)
           </Text>
         </View>
 

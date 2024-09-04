@@ -1,11 +1,11 @@
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { APIS } from '@/config/endPoints';
 import { moderateScale } from '@/helpers/dim';
 import { getMerchantLoaderSelector } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ImageResult } from '@/types/schemas/merchant';
 import React, { FC, useEffect, useState } from 'react';
-import { View, Image, StyleSheet } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
 export type ImageDisplayProps = {
@@ -44,7 +44,7 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileName }) => {
 
   if (loading || merchantDetailsLoading) {
     return (
-      <SkeltonCard
+      <SkeletonCard
         width={moderateScale(266)}
         height={moderateScale(200)}
         style={{

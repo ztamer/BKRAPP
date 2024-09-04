@@ -1,3 +1,4 @@
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import React, { forwardRef, ReactNode, useImperativeHandle } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, {
@@ -56,10 +57,20 @@ function AccordionItem({
 
 const Accordion = forwardRef(
   (
-    { children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> },
+    {
+      children,
+      style,
+      defaultOpen = false,
+      isLoading = false,
+    }: {
+      children: ReactNode;
+      style?: StyleProp<ViewStyle>;
+      defaultOpen?: boolean;
+      isLoading?: boolean;
+    },
     ref,
   ) => {
-    const open = useSharedValue(false);
+    const open = useSharedValue(defaultOpen);
 
     const onPress = () => {
       open.value = !open.value;
@@ -72,7 +83,7 @@ const Accordion = forwardRef(
 
     return (
       <AccordionItem isExpanded={open} viewKey={'Accordion'} style={style}>
-        {children}
+        {isLoading ? <SkeletonCard /> : children}
       </AccordionItem>
     );
   },

@@ -1,23 +1,26 @@
 import React, { ReactNode, useCallback, useState } from 'react';
 import {
   NativeSyntheticEvent,
+  TextInput as NativeTextInput,
+  View as NativeView,
   StyleProp,
   Text,
-  TextInput as NativeTextInput,
   TextInputFocusEventData,
   TextInputProps,
   TextStyle,
-  View as NativeView,
   ViewStyle,
 } from 'react-native';
 
-import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
-import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
-import { isRTL } from '@/helpers/utils';
-import { Dim } from '@/helpers/dim';
-import useTheme from '@/theme/hooks/useTheme';
-import { rgba } from 'polished';
+import { CURRENCY } from '@/enums/Currencies';
 import { TestIDs } from '@/enums/TestIDs';
+import { Dim } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
+import useTheme from '@/theme/hooks/useTheme';
+import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
+import { rgba } from 'polished';
+import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
+import { BaseText } from '../BaseText';
+import { TextVariant } from '../BaseText/BaseText';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -53,6 +56,7 @@ type TextProps = TextInputProps & {
   onHandleKeyboardEvents?: (val: boolean) => void;
   label?: string;
   height?: number;
+  currency?: boolean;
 } & TextInputAccessoryProps;
 
 const TEXT_MULTILINE_HEIGHT = Dim.getDimension(110);
@@ -96,9 +100,9 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         {props.label && (
           <Text
             style={[
-              fonts.dark,
+              fonts.gray300,
               fonts.textLeft,
-              fonts.size_16,
+              fonts.size_14,
               props.labelStyle,
             ]}>
             {!props.required ? props.label : `${props.label}*`}
@@ -109,6 +113,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             common.textInputContainer,
             layout.rowHCenter,
             common.roundedInputContainer,
+            gutters.paddingHorizontal_10,
             isFocused && common.borderSecondary,
             props.isError && common.borderError,
             props.editable === false && [backgrounds.light, common.borderNone],
@@ -121,7 +126,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             testID={TestIDs.CUSTOM_TEXT_INPUT}
             ref={ref}
             style={[
-              fonts.textDark,
               fonts.size_14,
               layout.flex_1,
               fonts.bold,
@@ -140,9 +144,11 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               {
                 fontWeight: '100',
               },
+              fonts.dark,
+              fonts.semiBold,
             ]}
             value={props.value}
-            placeholder={props.placeholder ?? ''}
+            placeholder={props.placeholder ?? props.label ?? ''}
             placeholderTextColor={rgba('#0D4261', 0.5)}
             onChangeText={handleTextChange}
             onFocus={handleFocus}
@@ -159,10 +165,14 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             textAlignVertical={props.multiline ? 'top' : 'center'}
             {...(props.multiline && { numberOfLines: 5 })}
           />
-
+          {props?.currency ? (
+            <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
+              {CURRENCY.EGP}
+            </BaseText>
+          ) : null}
           {props.rightAccessory && props.rightAccessory(20)}
         </View>
-        {(props.isError || props.displayError) && (
+        {props.errorMessage && (props.isError || props.displayError) && (
           <Text
             style={[
               fonts.size_10,

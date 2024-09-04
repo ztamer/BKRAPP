@@ -1,32 +1,47 @@
-import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { UserLoansScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
-import { SafeScreen } from '@/components/template';
-import { useTheme } from '@/theme';
 import { BaseButton, BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { moderateScale } from '@/helpers/dim';
-import { FilterButton } from '@/components/molecules';
-import { useDispatch, useSelector } from 'react-redux';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import AnimatedSelect from '@/components/molecules/AnimatedSelect';
+import { SafeScreen } from '@/components/template';
+import { Pages } from '@/enums/Pages';
 import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import { LoggerService } from '@platform/rise-frontend-core';
+import { useTheme } from '@/theme';
+import { UserLoansScreenProps } from '@/types/navigation';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 export interface ICard {
   cardNumber: string;
   token: string;
+  name: string;
+  default: boolean;
 }
+
 const SelectPaymentCard = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
-  const { layout, borders, gutters, common, fonts } = useTheme();
-  const loanId = route.params?.paymentDetails;
+  const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
+  const { loanId, totalAmount, installmentsToBePaid } = route.params;
+  const { t } = useTranslation(['loan', 'common']);
   const savedCardsMock: ICard[] = [
-    { cardNumber: 'XXXX 8456', token: 'azertyuikjhgsdfghjkl' },
-    { cardNumber: 'XXXX 8226', token: 'azertyuikjhgsdfghjkl' },
+    {
+      cardNumber: 'xxxx 8456',
+      name: 'Visa card',
+      default: true,
+      token: 'azertyuikjhgsdfghjkl',
+    },
+    {
+      cardNumber: 'xxxx 1024',
+      token: 'azertyuikjhgsdfghjkl',
+      name: 'Personal expenses card',
+      default: false,
+    },
   ];
+
   const dispatch = useDispatch();
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const handlePayBtn = () => {
@@ -45,79 +60,112 @@ const SelectPaymentCard = ({
       dispatch(makeOldCardPaymentAction(paymentPayload));
     }
   };
-  const handleSelectCard = (item: ICard) => {
-    LoggerService.log('Card !', item);
-  };
+
   const handlePayWithNewCard = () => {
     if (intObjPayment) {
       navigation.navigate(Pages.PAYMENT_PAGE);
     }
   };
+
   return (
-    <SafeScreen title={'Choose payment card'} displayBackIcon>
-      <View>
-        <View style={[gutters.rowGap_12, gutters.marginVertical_16]}>
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'left'}
-            color={'gray200'}>
-            Loan #{loanId}
-          </BaseText>
-          <BaseText
-            variant={TextVariant.M}
-            weight={TextWeight.Bold}
-            textAlign={'left'}>
-            Select payment method
-          </BaseText>
-        </View>
-        {savedCardsMock.map((item, index) => (
-          <FilterButton
-            key={`card-${index}`}
-            onSelect={() => handleSelectCard(item)}
-            isSelected={index === 0}
-            label={`Bank card ${item.cardNumber}`}
-          />
-        ))}
-
-        <TouchableOpacity onPress={handlePayWithNewCard}>
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'left'}
-            style={fonts.textUnderLine}>
-            + Pay with another card
-          </BaseText>
-        </TouchableOpacity>
-        <View style={[gutters.marginVertical_24, common.divider]} />
-
-        <View style={[gutters.rowGap_14, gutters.marginBottom_24]}>
-          <BaseText
-            variant={TextVariant.M}
-            weight={TextWeight.Bold}
-            textAlign={'left'}>
-            Payment summary
-          </BaseText>
-          <View style={[layout.row, layout.justifyBetween]}>
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'left'}
-              color={'gray200'}>
-              Total amount
-            </BaseText>
-            <BaseText
-              variant={TextVariant.M}
-              weight={TextWeight.Bold}
-              textAlign={'right'}>
-              EGP 15,000
-            </BaseText>
+    <SafeScreen title={t('make_payment.pay_with_card')} displayBackIcon>
+      <View style={[gutters.marginBottom_10, layout.flex_1, gutters.rowGap_20]}>
+        <View>
+          <View
+            style={[
+              gutters.rowGap_12,
+              gutters.marginVertical_16,
+              gutters.paddingHorizontal_20,
+            ]}>
+            <View>
+              <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
+                {t('loan', { defaultValue: 'loan' })} #{loanId}
+              </BaseText>
+              <BaseText variant={TextVariant.H3}>
+                {t('make_payment.select_card')}
+              </BaseText>
+            </View>
+          </View>
+          <View style={[gutters.rowGap_10]}>
+            <AnimatedSelect<string>
+              defaultValue={savedCardsMock[0]?.cardNumber}
+              renderCustomComponent={({ label, value }) => {
+                const isDefault = savedCardsMock?.find(
+                  item => item?.cardNumber === value,
+                )?.default;
+                return (
+                  <View>
+                    <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                      <BaseText variant={TextVariant.M} style={[fonts.bold]}>
+                        {label}
+                      </BaseText>
+                      {isDefault && (
+                        <View
+                          style={[
+                            backgrounds.primaryLimeDark,
+                            borders.rounded_24,
+                            gutters.paddingHorizontal_20,
+                            gutters.paddingVertical_0,
+                          ]}>
+                          <BaseText
+                            variant={TextVariant.M}
+                            style={[fonts.primaryLime]}>
+                            Default
+                          </BaseText>
+                        </View>
+                      )}
+                    </View>
+                    <BaseText variant={TextVariant.M}>
+                      {t('make_payment.ends_with', { cardNumber: value })}
+                    </BaseText>
+                  </View>
+                );
+              }}
+              options={savedCardsMock?.map(item => ({
+                label: item?.name,
+                value: item?.cardNumber,
+              }))}
+              onChange={selectedValue => {
+                console.info('selectedValue', selectedValue);
+              }}
+            />
+            <TouchableOpacity
+              onPress={handlePayWithNewCard}
+              style={[gutters.paddingHorizontal_20]}>
+              <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                <BaseText variant={TextVariant.M}>
+                  {t('or', { ns: 'common' })}
+                </BaseText>
+                <BaseText
+                  variant={TextVariant.M}
+                  textAlign={'left'}
+                  style={[fonts.textUnderLine, fonts.primary, fonts.bold]}>
+                  {t('make_payment.pay_with_another_card')}
+                </BaseText>
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
-        <BaseButton
-          style={[borders.rounded_24, gutters.marginHorizontal_20]}
-          onPress={handlePayBtn}
-          label={'Pay'}
-          width={moderateScale(320)}
-          height={moderateScale(55)}
-        />
+        <View style={[common.dividerLarge, layout.fullWidth]} />
+        <View
+          style={[
+            layout.justifyBetween,
+            layout.flex_1,
+            gutters.paddingHorizontal_20,
+          ]}>
+          <PaymentSummary
+            totalAmount={totalAmount}
+            installmentsToBePaid={installmentsToBePaid}
+          />
+          <BaseButton
+            onPress={handlePayBtn}
+            label={t('make_payment.confirm_payment')}
+            type={'darkPrimary'}
+            width={'100%'}
+            labelStyle={[{ color: '#C3D72D' }]}
+            withShadow
+          />
+        </View>
       </View>
     </SafeScreen>
   );

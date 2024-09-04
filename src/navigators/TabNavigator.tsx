@@ -1,5 +1,3 @@
-import React, { useRef } from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   CalculatorFilledIcon,
   CalculatorIcon,
@@ -10,25 +8,27 @@ import {
   UserFilledIcon,
   UserIcon,
 } from '@/components/atoms/Icons';
-import { moderateScale } from '@/helpers/dim';
-import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
-import Animated, {
-  FadeIn,
-  Layout as AnimatedLayout,
-} from 'react-native-reanimated';
-import { sharedLocalStorage } from '@/localStorage';
 import { StorageKeys } from '@/enums/StorageKeys';
+import { moderateScale } from '@/helpers/dim';
+import { sharedLocalStorage } from '@/localStorage';
+import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { useTheme } from '@/theme';
-import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer, NavigationState } from '@react-navigation/native';
+import React, { useRef, useState } from 'react';
+import Animated, {
+  Layout as AnimatedLayout,
+  FadeIn,
+} from 'react-native-reanimated';
 
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   LoanStackNavigator,
   MainStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Route {
   name: string;
@@ -43,16 +43,40 @@ const TAB_ICON_HEIGHT = moderateScale(30);
 const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
+const screensHiddenTabs = [
+  Pages.MAKE_PAYMENT,
+  Pages.SELECT_PAYMENT_CARD,
+] as string[];
+
 function BottomTabNavigator() {
+  const [currentRoute, setCurrentRoute] = useState<string | null>(null);
   const { layout, navigationTheme, backgrounds } = useTheme();
   const routeName = useRef<string>('');
   const onNavigationContainerReady = (): void => {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
     sharedLocalStorage.remove(StorageKeys.IS_RESTART);
   };
-  const onStateChange = () => {
-    const currentRouteName = navigationRef?.current?.getCurrentRoute()?.name;
-    routeName.current = currentRouteName ?? '';
+
+  const getActiveRouteName = (
+    state: NavigationState | undefined,
+  ): string | undefined => {
+    if (!state) return undefined;
+    const route = state.routes[state?.index || 0];
+
+    if (route.state) {
+      //@ts-ignore
+      return getActiveRouteName(route.state);
+    }
+
+    return route.name;
+  };
+
+  const onStateChange = (state: NavigationState) => {
+    if (!state) return;
+    const currentRouteName = getActiveRouteName(state);
+    if (currentRouteName !== undefined) {
+      setCurrentRoute(currentRouteName);
+    }
   };
   const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
     tabBarIcon: ({ focused }: IconProps) => {
@@ -106,7 +130,10 @@ function BottomTabNavigator() {
       ref={navigationRef}
       onUnhandledAction={() => navigateAndSimpleReset(Pages.HOME_SCREEN)}
       onReady={onNavigationContainerReady}
-      onStateChange={onStateChange}
+      onStateChange={state => {
+        //@ts-ignore
+        onStateChange(state);
+      }}
       independent>
       <SafeAreaView>
         <Animated.View
@@ -121,6 +148,10 @@ function BottomTabNavigator() {
                 borderColor: '#F8F8F8',
                 height: 60,
                 paddingBottom: 5,
+                display:
+                  currentRoute && screensHiddenTabs.includes(currentRoute)
+                    ? 'none'
+                    : 'flex',
               },
             }}
             initialRouteName={Pages.HOME_SCREEN}>

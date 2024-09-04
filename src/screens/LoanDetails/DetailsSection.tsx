@@ -22,7 +22,7 @@ const DetailsSection = ({
         width={moderateScale(10)}
         height={moderateScale(10)}
         style={{
-          transform: [{ rotate: isAccordionOpen ? '180deg' : '0deg' }],
+          transform: [{ rotate: !isAccordionOpen ? '180deg' : '0deg' }],
         }}
       />
     </View>

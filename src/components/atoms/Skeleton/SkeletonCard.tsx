@@ -9,7 +9,7 @@ export type SkeltonProps = StyledProps & {
   color?: string;
 };
 
-export const SkeltonCard: FC<SkeltonProps> = ({ style, ...props }) => {
+export const SkeletonCard: FC<SkeltonProps> = ({ style, ...props }) => {
   const { styles, animatedStyles } = useSkeletonStyle(props);
   return (
     <Animated.View
@@ -35,6 +35,7 @@ export const useSkeletonStyle = (props: SkeltonProps) => {
         width,
         height,
         backgroundColor: color,
+        borderRadius: 12,
       },
     }),
     animatedStyles: {
