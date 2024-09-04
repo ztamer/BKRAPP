@@ -68,7 +68,7 @@ const SelectPaymentCard = ({
   };
 
   return (
-    <SafeScreen title={'Choose payment card'} displayBackIcon>
+    <SafeScreen title={t('make_payment.pay_with_card')} displayBackIcon>
       <View style={[gutters.marginBottom_10, layout.flex_1, gutters.rowGap_20]}>
         <View>
           <View
