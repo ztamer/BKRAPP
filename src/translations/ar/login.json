@@ -65,5 +65,12 @@
     "otp_description": "سوف نرسل لك كلمة مرور لمرة واحدة على رقم الهاتف هذا",
     "SendOTP": "إعادة إرسال OTP",
     "DontHaveOTP": "ليس لديك OTP"
+  },
+  "status_card": {
+    "ENHANCEMENT_REQUEST_UNDER_REVIEW​": {
+      "title": "Enhancement is pending approval...",
+      "description": "Your uploaded documents are currently being reviewed to help us enhance your loan amount.",
+      "button_text": "View Loan Details"
+    }
   }
 }
