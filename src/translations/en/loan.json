@@ -86,10 +86,17 @@
     "paid_with": "Paid with {{cardType}}",
     "pay_with_card": "Pay with card",
     "pay_with_partner": "Pay with one of our partners' services",
+    "pay_with_our_partners": "Pay with our partners",
     "learn_more": "Learn more about our partners",
     "ends_with": "Ends with {{cardNumber}}",
     "select_card": "Select a card",
     "pay_with_another_card": "Pay with another card",
-    "confirm_payment": "Confirm Payment"
+    "confirm_payment": "Confirm Payment",
+    "partners": {
+      "instapay": "Pay with Instapay",
+      "instapay_description": "Select a payment to Lime on the Instapay app and pay your due installment amount within seconds.",
+      "fawry": "Pay with Fawry",
+      "fawry_description": "Visit any Fawry outlet and make a payment to Lime using your loan account number."
+    }
   }
 }

@@ -1,13 +1,13 @@
 import { useTheme } from '@/theme';
 import { SafeAreaView, View, ViewStyle } from 'react-native';
 
-import { BaseText } from '@/components/atoms';
+import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
-import { Dim } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useNavigation } from '@react-navigation/native';
 import type { PropsWithChildren } from 'react';
@@ -21,6 +21,7 @@ export type PropsType = {
   centerChildren?: boolean;
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
+  displayLogo?: boolean;
   style?: ViewStyle;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
@@ -34,63 +35,82 @@ function SafeScreen({
   centerChildren = false,
   displayBackIcon = false,
   displayFilterIcon = false,
+  displayLogo = false,
   children,
   style,
   isDisplayingBottomSheet = true,
   customBackAction,
 }: PropsType) {
-  const { layout, gutters, backgrounds } = useTheme();
+  const { layout, gutters, backgrounds, images } = useTheme();
   const navigation = useNavigation();
 
   const filterModalRef = useRef<BottomSheetModal>(null);
 
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
-      {(title || loading) && (
-        <View
-          style={[
-            layout.row,
-            layout.justifyBetween,
-            gutters.marginVertical_20,
-          ]}>
-          {displayBackIcon ? (
-            <TouchableWithoutFeedback
-              style={[gutters.marginTop_5, gutters.marginLeft_20]}
-              onPress={() => customBackAction?.() ?? navigation.goBack()}>
-              <BackIcon />
-            </TouchableWithoutFeedback>
-          ) : (
-            <View style={{ width: '10%' }} />
-          )}
-          <View style={[layout.center]}>
-            {!loading ? (
-              <BaseText
-                weight={TextWeight.Bold}
-                textAlign={'center'}
-                ellipsizeMode={'tail'}
-                numberOfLines={1}>
-                {title}
-              </BaseText>
+      <View
+        style={[layout.rowHCenter, displayLogo && gutters.marginHorizontal_20]}>
+        {displayLogo && (
+          <View
+            style={[
+              { width: moderateScale(80), height: moderateScale(70) },
+              layout.absolute,
+            ]}>
+            <ImageVariant
+              style={[layout.fullWidth, layout.fullHeight]}
+              source={images.completeLogo}
+              resizeMode={'contain'}
+            />
+          </View>
+        )}
+        {(title || loading) && (
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              layout.itemsCenter,
+              layout.fullWidth,
+              gutters.marginVertical_20,
+            ]}>
+            {displayBackIcon ? (
+              <TouchableWithoutFeedback
+                style={[gutters.marginTop_5, gutters.marginLeft_20]}
+                onPress={() => customBackAction?.() ?? navigation.goBack()}>
+                <BackIcon />
+              </TouchableWithoutFeedback>
             ) : (
-              <SkeletonCard
-                width={Dim.getFullWidth() * 0.2}
-                height={Dim.getFullHeight() * 0.05}
-                style={{
-                  borderRadius: 10,
-                }}
+              <View style={{ width: '10%' }} />
+            )}
+            <View style={[layout.center]}>
+              {!loading ? (
+                <BaseText
+                  weight={TextWeight.Bold}
+                  textAlign={'center'}
+                  ellipsizeMode={'tail'}
+                  numberOfLines={1}>
+                  {title}
+                </BaseText>
+              ) : (
+                <SkeletonCard
+                  width={Dim.getFullWidth() * 0.2}
+                  height={Dim.getFullHeight() * 0.05}
+                  style={{
+                    borderRadius: 10,
+                  }}
+                />
+              )}
+            </View>
+            {displayFilterIcon ? (
+              <FilterIcon
+                style={[gutters.marginRight_15]}
+                onPress={() => filterModalRef?.current?.present()}
               />
+            ) : (
+              <View style={{ width: '10%' }} />
             )}
           </View>
-          {displayFilterIcon ? (
-            <FilterIcon
-              style={[gutters.marginRight_15]}
-              onPress={() => filterModalRef?.current?.present()}
-            />
-          ) : (
-            <View style={{ width: '10%' }} />
-          )}
-        </View>
-      )}
+        )}
+      </View>
       <View style={[layout.flex_1, centerChildren && layout.center]}>
         {children}
       </View>

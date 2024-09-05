@@ -1,17 +1,20 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
-import { SafeScreen } from '@/components/template';
-import { Pages } from '@/enums/Pages';
+import { BottomSheetContainer, SafeScreen } from '@/components/template';
+import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen';
+import { Modals, Pages } from '@/enums/Pages';
 import { formatCurrency } from '@/helpers/utils';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import React, { useMemo, useState } from 'react';
+import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
+import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
+import PartnersModal from './PartnersModal';
 
 const MakePayment = ({
   route,
@@ -19,7 +22,7 @@ const MakePayment = ({
 }: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
-
+  const partnersModalRef = useRef<BottomSheetModal>(null);
   const { loanId, installmentsToBePaid } = route.params;
   const dispatch = useDispatch();
 
@@ -54,7 +57,7 @@ const MakePayment = ({
           layout.flex_1,
           layout.justifyBetween,
         ]}>
-        <View style={[gutters.rowGap_10]}>
+        <View style={[gutters.rowGap_20]}>
           <View style={[gutters.rowGap_10]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
@@ -77,20 +80,14 @@ const MakePayment = ({
                 }
                 currency
               />
-              <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
+              <BaseText variant={TextVariant.M} style={[fonts.bodyGray2]}>
                 {t('make_payment.allowed_amount', {
                   x: formatCurrency(totalAmount),
                 })}
               </BaseText>
             </View>
           </View>
-          <View
-            style={[
-              common.dividerLarge,
-              gutters.marginTop_20,
-              layout.fullWidth,
-            ]}
-          />
+          <View style={[common.dividerLarge, layout.fullWidth]} />
           <PaymentSummary
             totalAmount={totalAmount}
             installmentsToBePaid={installmentsToBePaid}
@@ -134,6 +131,7 @@ const MakePayment = ({
               ]}
             />
           </View>
+
           <BaseText variant={TextVariant.M}>
             {t('make_payment.pay_with_partner')}
           </BaseText>
@@ -141,14 +139,30 @@ const MakePayment = ({
             <ImageVariant source={images.paymentMethods.instaPayLogo} />
             <ImageVariant source={images.paymentMethods.fawriLogo} />
           </View>
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'center'}
-            style={[fonts.textUnderLine, fonts.primary, fonts.bold]}>
-            {t('make_payment.learn_more')}
-          </BaseText>
+          <TouchableOpacity
+            onPress={() => partnersModalRef?.current?.present()}>
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'center'}
+              style={[fonts.textUnderLine, fonts.primary, fonts.bold]}>
+              {t('make_payment.learn_more')}
+            </BaseText>
+          </TouchableOpacity>
         </View>
       </View>
+      <BottomSheetContainer
+        name={Modals.PARTNERS_MODAL}
+        ref={partnersModalRef}
+        handleComponent={EmptyViewComponent}
+        enableDismissOnClose
+        onDismiss={() =>
+          partnersModalRef &&
+          partnersModalRef.current &&
+          partnersModalRef.current.close()
+        }
+        snapPoints={[SCREEN_HEIGHT / 2.5, '50%']}>
+        <PartnersModal />
+      </BottomSheetContainer>
     </SafeScreen>
   );
 };

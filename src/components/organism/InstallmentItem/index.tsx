@@ -10,6 +10,7 @@ import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
+import { rgba } from 'polished';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -155,7 +156,7 @@ const styles = StyleSheet.create({
     height: moderateScale(50),
   },
   boxShadow: {
-    shadowColor: '#003A3F',
+    shadowColor: rgba('#003A3F', 0.5),
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.15,
     shadowRadius: 20,
