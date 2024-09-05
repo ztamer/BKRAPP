@@ -417,9 +417,8 @@ function MerchantDetailsScreen({
               style={[
                 gutters.rowGap_14,
                 gutters.marginVertical_16,
-                gutters.paddingBottom_24,
                 gutters.paddingTop_15,
-                common.dividerLarge,
+                layout.fullWidth,
               ]}>
               {merchantDetailsLoading ? (
                 <View style={{ paddingRight: moderateScale(20), flex: 1 }}>
@@ -571,6 +570,14 @@ function MerchantDetailsScreen({
                 </View>
               )}
             </View>
+            <View
+              style={[
+                common.dividerLarge,
+                gutters.marginBottom_14,
+                { width: Dim.getHorizontalDimension(400) },
+              ]}
+            />
+
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
               {/* TODO (MRM): Add the translation and i18n here */}
               <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>

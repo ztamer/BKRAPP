@@ -8,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '@/theme';
 import { BaseText } from '@/components/atoms';
-import { ArrowPointIcon } from '@/components/atoms/Icons';
+import { ArrowstrokeIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 
@@ -31,7 +31,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   icon,
   style,
 }) => {
-  const { layout, borders, gutters, backgrounds, fonts } = useTheme();
+  const { layout, borders, gutters, common, fonts } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const rotationValue = useSharedValue(0);
   const heightValue = useSharedValue(collapsedBoxHeight);
@@ -66,20 +66,15 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
 
   return (
     <View
-      style={[
-        gutters.margin_10,
-        borders.w_1,
-        layout.crop,
-        backgrounds.light,
-        style,
-      ]}>
+      style={[gutters.marginHorizontal_10, borders.w_1, layout.crop, style]}>
       <Pressable
         onPress={toggleExpand}
         style={[
           layout.row,
           layout.justifyBetween,
           layout.itemsCenter,
-          gutters.padding_10,
+          gutters.paddingLeft_10,
+          gutters.paddingVertical_10,
         ]}>
         <BaseText
           weight={TextWeight.Bold}
@@ -89,20 +84,16 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
         </BaseText>
         {icon || (
           <Animated.View style={rotationStyle}>
-            <ArrowPointIcon
-              width={moderateScale(24)}
-              height={moderateScale(24)}
+            <ArrowstrokeIcon
+              width={moderateScale(16)}
+              height={moderateScale(8)}
               color={'black'}
             />
           </Animated.View>
         )}
       </Pressable>
       {expanded && (
-        <View
-          style={[
-            gutters.padding_10,
-            { borderBottomWidth: 1, borderBottomColor: '#006A73' },
-          ]}>
+        <View style={[gutters.paddingHorizontal_10]}>
           <BaseText
             textAlign={'left'}
             style={[fonts.size_16, { ...descriptionStyle }]}>
@@ -110,6 +101,15 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
           </BaseText>
         </View>
       )}
+      <View
+        style={[
+          common.divider,
+          layout.fullWidth,
+          gutters.marginHorizontal_10,
+          gutters.marginVertical_10,
+          { borderColor: expanded ? '#006A73' : '#DEEBED' },
+        ]}
+      />
     </View>
   );
 };

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, ImageSourcePropType, ViewStyle, StyleProp } from 'react-native';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import RenderHTML from 'react-native-render-html';
 
@@ -15,6 +15,7 @@ interface IllustratedCardItemProps {
   illustrationPath?: ImageSourcePropType;
   index?: number;
   viewContainerStyle?: StyleProp<ViewStyle>;
+  badgeText?: string;
   isHorizontal?: boolean;
   imgHeight?: number;
   imgWidth?: number;
@@ -33,9 +34,10 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   viewContainerStyle,
   imgHeight,
   imgWidth,
+  badgeText,
   textVariant = TextVariant.H3,
 }) => {
-  const { images, layout, gutters, borders } = useTheme();
+  const { images, layout, gutters, borders, backgrounds } = useTheme();
 
   return (
     <View
@@ -48,10 +50,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         isHorizontal ? layout.itemsStart : layout.itemsCenter,
         gutters.marginBottom_10,
       ]}>
-      <View
-        style={[
-          isHorizontal ? gutters.paddingBottom_0 : gutters.paddingBottom_10,
-        ]}>
+      <View>
         {withIllustration && (
           <ImageVariant
             source={illustrationPath ?? images.defaultImage}
@@ -61,7 +60,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
               borders.rounded_20,
               {
                 height: moderateScale(imgHeight || 110),
-                width: moderateScale(imgWidth || 350),
+                width: Dim.getHorizontalDimension(imgWidth || 340),
               },
             ]}
           />
@@ -71,20 +70,47 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         style={[
           layout.fullWidth,
           isHorizontal ? layout.width75 : layout.fullWidth,
+          gutters.marginVertical_10,
         ]}>
         <View
           style={[
             withBadge ? layout.row : layout.col,
-            withBadge ? gutters.columnGap_5 : gutters.columnGap_0,
+            withBadge ? gutters.columnGap_5 : gutters.rowGap_5,
             layout.wrap,
-            layout.itemsEnd,
             gutters.paddingBottom_5,
+            withBadge && layout.itemsEnd,
           ]}>
-          <BaseText variant={textVariant} weight={TextWeight.Bold}>
+          <BaseText
+            variant={textVariant}
+            weight={TextWeight.Bold}
+            style={[withBadge && gutters.marginBottom_10]}>
             {showNumbering ? `${index + 1}. ` : ''} {title}
           </BaseText>
-
-          <RenderHTML source={{ html: description }} />
+          {withBadge && (
+            <View
+              style={[
+                borders.rounded_20,
+                backgrounds.primary,
+                gutters.paddingHorizontal_12,
+                gutters.paddingVertical_5,
+                gutters.marginTop_10,
+                gutters.marginBottom_10,
+              ]}>
+              <BaseText variant={TextVariant.M} color={'primaryLime'}>
+                {badgeText}
+              </BaseText>
+            </View>
+          )}
+          <RenderHTML
+            source={{ html: description }}
+            baseStyle={{
+              color: '#565656',
+              fontSize: moderateScale(15),
+              textAlign: 'justify',
+              lineHeight: 21,
+              fontFamily: 'IBMPlexSans-Regular',
+            }}
+          />
         </View>
       </View>
     </View>
