@@ -39,7 +39,9 @@ const GreetingSection = ({
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
             {t('Greeting')}
           </Text>
-          <Text style={[fonts.textDark]}>{t('App_Description')}</Text>
+          <Text style={[fonts.textDark, { lineHeight: 24 }]}>
+            {t('App_Description')}
+          </Text>
         </View>
         {isHomeScreen && (
           <ImageVariant source={images.welcome.headerBg} style={styles.img} />
@@ -80,8 +82,8 @@ const GreetingSection = ({
 const styles = StyleSheet.create({
   header: {
     position: 'relative',
-    paddingRight: moderateScale(14),
-    paddingLeft: moderateScale(14),
+    paddingRight: moderateScale(20),
+    paddingLeft: moderateScale(20),
     paddingBottom: moderateScale(60),
     paddingTop: moderateScale(60),
   },
@@ -91,7 +93,7 @@ const styles = StyleSheet.create({
     objectFit: 'contain',
     position: 'absolute',
     right: 0,
-    bottom: '50%',
+    top: '80%',
   },
 });
 

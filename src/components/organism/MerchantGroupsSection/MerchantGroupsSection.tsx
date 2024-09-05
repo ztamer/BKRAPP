@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { StyleProp, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
@@ -18,10 +18,12 @@ import { ArrowLineRight } from '@/components/atoms/Icons';
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
   withTitle?: boolean;
+  style?: StyleProp<ViewStyle>[];
 };
 const MerchantGroupsSection = ({
   onPress,
   withTitle = true,
+  style,
 }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
@@ -58,7 +60,7 @@ const MerchantGroupsSection = ({
   };
 
   return (
-    <View style={[layout.flex_1]}>
+    <View style={[layout.flex_1, style]}>
       {withTitle && (
         <BaseText
           variant={TextVariant.XL}
