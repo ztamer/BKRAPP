@@ -136,7 +136,7 @@ const LoanItem = ({
           </View>
         </View>
         <View>
-          <Stepper steps={stepper} />
+          <Stepper isLoanCard steps={stepper} />
           <Text
             style={[
               gutters.paddingTop_5,

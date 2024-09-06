@@ -4,6 +4,7 @@ import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 
 interface Step {
   label?: string;
@@ -14,10 +15,13 @@ export type StepsProp = Step[];
 
 interface StepperProps {
   steps: StepsProp;
+  width?: number;
+  isLoanCard?: boolean;
 }
 
-const Stepper: React.FC<StepperProps> = ({ steps }) => {
+const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
   const { gutters, layout, borders } = useTheme();
+  const initalWidth = (SCREEN_WIDTH / steps.length) * 0.8;
 
   return (
     <View
@@ -36,14 +40,21 @@ const Stepper: React.FC<StepperProps> = ({ steps }) => {
                 <View
                   style={[
                     styles.line,
+                    !isLoanCard && { width: Dim.getDimension(60) },
                     step.status === 'done' || step.status === 'current'
                       ? styles.activeLine
                       : styles.inactiveLine,
+                    isLoanCard && {
+                      width: width
+                        ? moderateScale(width)
+                        : moderateScale(initalWidth),
+                    },
                   ]}
                 />
                 <View
                   style={[
                     styles.line,
+                    !isLoanCard && { width: Dim.getDimension(60) },
                     step.status === 'done'
                       ? styles.passedStep
                       : styles.inactiveLine,
@@ -85,7 +96,6 @@ const styles = StyleSheet.create({
     height: 8,
     borderTopLeftRadius: moderateScale(10),
     borderBottomLeftRadius: moderateScale(10),
-    width: Dim.getDimension(60),
   },
   activeLine: {
     backgroundColor: '#C3D72D',
@@ -107,8 +117,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: moderateScale(10),
     borderBottomRightRadius: moderateScale(10),
     zIndex: 0,
-    marginLeft: moderateScale(-4),
-    width: Dim.getDimension(60),
+    marginLeft: moderateScale(-3),
   },
 });
 
