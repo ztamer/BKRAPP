@@ -60,6 +60,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 
 function MerchantDetailsScreen({
   navigation,
@@ -122,6 +123,7 @@ function MerchantDetailsScreen({
     );
 
   useEffect(() => {
+    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     dispatch(
       MerchantModule.actions.getMerchantBranchDetails({ id: orgDetails.id }),
     );
