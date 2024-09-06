@@ -32,15 +32,10 @@ import {
 } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import {
-  BottomSheetModal,
-  BottomSheetView,
-  useBottomSheetModal,
-} from '@gorhom/bottom-sheet';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { FactorType } from '@/store/localStore/loanStore/types';
@@ -52,10 +47,10 @@ const LoanSimulationScreen = ({
   navigation,
 }: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const { layout, common } = useTheme();
-  const { dismissAll } = useBottomSheetModal();
   const dispatch = useDispatch();
   const { backgrounds, colors } = useTheme();
   const { t } = useTranslation();
+
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
@@ -70,9 +65,6 @@ const LoanSimulationScreen = ({
   );
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const isTaskLoading = useSelector(
-    BusinessProcessModule.selectors.continueProcessLoadingSelector,
-  );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
@@ -123,10 +115,12 @@ const LoanSimulationScreen = ({
           }),
         );
         navigation.navigate(Pages.HOME_SCREEN);
+
         dispatch(BusinessProcessModule.actions.clearTask());
       }
       navigation.navigate(Pages.HOME_SCREEN);
-
+      // TODO should navigate on alert hide action
+      dispatch(BusinessProcessModule.actions.clearTask());
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0
@@ -144,7 +138,6 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     dispatch(
       LookupModule.actions.getGovernorateAction({
         category: 'governorate_list',
@@ -208,18 +201,20 @@ const LoanSimulationScreen = ({
       academic_year_id: levelDetails.tuitionFees.id,
       merchant_branch_id: levelDetails.id,
       form_marital_status: task?.data?.form_marital_status || '',
-      form_updated_marital_status: maritalStatus,
+      ...(maritalStatus ? { form_updated_marital_status: maritalStatus } : {}),
       form_email: task?.data?.form_email || '',
       form_age: task?.data?.form_age?.toString() || '',
-      form_updated_police_station:
-        task?.data?.form_updated_police_station?.toString() || '',
       form_employment_type: task?.data?.form_employment_type || 'S',
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount,
       plan: task?.data?.plan || false,
+      form_street: task?.data?.form_street || '',
+      form_governorate: task?.data?.form_governorate || '',
+      form_police_station: task?.data?.form_police_station || '',
       ...(addressData || {}),
       school_fees: Number(task?.data?.principal_approved_amount),
       requested_amount: task?.data?.requested_amount,
+      processInstanceId: task?.processInstanceId || '',
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
         requestAmount: Number(task?.data?.school_fees),
@@ -287,11 +282,14 @@ const LoanSimulationScreen = ({
     setUserData(prev => {
       return {
         ...prev,
-        form_updated_marital_status: maritalStatus,
         form_email: newRecievedData?.data?.form_email,
+        ...(maritalStatus
+          ? { form_updated_marital_status: maritalStatus }
+          : {}),
+        ...(addressData || {}),
       };
     });
-  }, [maritalStatus]);
+  }, [maritalStatus, addressData]);
 
   useEffect(() => {
     dispatch(
@@ -311,7 +309,6 @@ const LoanSimulationScreen = ({
       <TaskScreen
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
-        isLoading={isTaskLoading}
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string, receivedData: any) => {
           receivedData && setNewReceivedData(receivedData);
@@ -344,7 +341,6 @@ const LoanSimulationScreen = ({
             : undefined
         }
         submissionData={{
-          ...(addressData || {}),
           ...loanRequestAdditionalData,
           ...userData,
         }}
@@ -426,16 +422,15 @@ const LoanSimulationScreen = ({
           editAddressRef.current &&
           editAddressRef.current.close()
         }
-        snapPoints={['60%', '100%']}>
+        snapPoints={['60%']}>
         <BottomSheetView>
           <CombinedHeaderLayout
             isLoading={false}
-            handleClose={dismissAll}
+            handleClose={() => editAddressRef?.current?.close()}
             actionText={'Edit Address'}>
             <EditAddress
               defaultGov={task?.data?.form_governorate}
               governorateList={governorateList}
-              defaultAddress={task?.data?.form_address_on_id}
               updateAddressData={updateAddressData}
             />
           </CombinedHeaderLayout>
