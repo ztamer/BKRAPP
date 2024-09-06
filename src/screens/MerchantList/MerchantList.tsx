@@ -96,8 +96,7 @@ const MerchantList = ({
       setTitle(
         i18next.language === Languages.AR
           ? merchantCategory.nameAr
-          : merchantCategory.nameEn.charAt(0).toUpperCase() +
-              merchantCategory.nameEn.substring(1).toLocaleLowerCase(),
+          : merchantCategory.nameEn,
       );
       if (
         previousSelectedMerchantType &&
@@ -326,7 +325,6 @@ const MerchantList = ({
                   layout.center,
                   gutters.paddingVertical_10,
                   gutters.paddingHorizontal_16,
-                  gutters.marginHorizontal_5,
                   borders.rounded_50,
                   selectedSystem === item.id
                     ? backgrounds.primary
