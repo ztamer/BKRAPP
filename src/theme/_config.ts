@@ -9,6 +9,7 @@ const colorsLight = {
   gray800: '#303030',
   gray500: '#565656',
   gray400: '#4D4D4D',
+  gray300: '#565656',
   gray200: '#A1A1A1',
   gray100: '#DFDFDF',
   gray50: '#EFEFEF',
@@ -104,7 +105,7 @@ export const config = {
   backgrounds: colorsLight,
   borders: {
     widths: [1, 2],
-    radius: [4, 8, 10, 12, 16, 18, 20, 24, 36, 50],
+    radius: [4, 8, 10, 12, 16, 18, 20, 24, 36, 40, 50],
     colors: colorsLight,
   },
   navigationColors: {

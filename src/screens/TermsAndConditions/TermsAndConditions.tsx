@@ -10,6 +10,9 @@ import { ScrollView, View } from 'react-native';
 import { Languages } from '@/enums/Languages';
 import { IllustratedCardItem } from '@/components/organism';
 import { useTheme } from '@/theme';
+import { BaseText } from '@/components/atoms';
+import { useTranslation } from 'react-i18next';
+import { moderateScale } from '@/helpers/dim';
 
 export type TermAndCondition = {
   id: number;
@@ -26,7 +29,7 @@ export type TermAndCondition = {
 const TermsAndConditionsScreen =
   ({}: UserProfileScreenProps<Pages.TERMS_CONDITIONS_SCREEN>) => {
     const { gutters } = useTheme();
-
+    const { t } = useTranslation(['common']);
     const dispatch = useDispatch();
     const terms = useSelector(getTermsSelector);
     const [termsAndConditions, setTermsAndConditions] =
@@ -42,7 +45,15 @@ const TermsAndConditionsScreen =
       <SafeScreen title={'Terms & conditions'} displayBackIcon>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View
-            style={[gutters.paddingHorizontal_15, gutters.marginBottom_100]}>
+            style={[gutters.paddingHorizontal_20, gutters.marginBottom_100]}>
+            <BaseText
+              style={{
+                fontSize: moderateScale(16),
+                color: '#565656',
+                textAlign: 'justify',
+              }}>
+              {t('terms_description')}
+            </BaseText>
             {termsAndConditions &&
               termsAndConditions.map((term, index) => (
                 <IllustratedCardItem

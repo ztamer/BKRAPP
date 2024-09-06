@@ -119,7 +119,11 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
 
       <FlatList
         data={displayedFaqs}
-        style={[layout.flex_1, { marginBottom: Dim.getFullHeight() * 0.1 }]}
+        style={[
+          layout.flex_1,
+          { marginBottom: Dim.getFullHeight() * 0.1 },
+          gutters.paddingTop_10,
+        ]}
         renderItem={({ item: faq, index }) => (
           <ExpandableView
             descriptionStyle={{

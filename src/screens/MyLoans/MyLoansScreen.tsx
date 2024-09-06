@@ -10,12 +10,13 @@ import { SafeScreen } from '@/components/template';
 import { MerchantGroupsSection } from '@/components/organism';
 import { Pages } from '@/enums/Pages';
 import { UserLoansScreenProps } from '@/types/navigation';
+import { Spacer } from '@/components/molecules';
 
 const MyLoansScreen = ({
   navigation,
 }: UserLoansScreenProps<Pages.MY_LOANS>) => {
   const { t } = useTranslation('common');
-  const { gutters, layout, images } = useTheme();
+  const { gutters, layout, images, fonts } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -65,10 +66,22 @@ const MyLoansScreen = ({
                   style={[layout.itemsCenter]}
                 />
                 <BaseText
-                  textAlign={'justify'}
-                  style={{ fontSize: moderateScale(15) }}>
+                  style={[
+                    fonts.bold,
+                    {
+                      fontSize: moderateScale(24),
+                      marginBottom: moderateScale(7),
+                    },
+                  ]}>
+                  No active loans currently
+                </BaseText>
+                <BaseText
+                  textAlign={'center'}
+                  style={{ fontSize: moderateScale(15), color: '#565656' }}>
                   {t('under_construction_subtitle')}
                 </BaseText>
+                <Spacer height={moderateScale(15)} />
+
                 <MerchantGroupsSection
                   withTitle={false}
                   onPress={handleMerchantSelected}

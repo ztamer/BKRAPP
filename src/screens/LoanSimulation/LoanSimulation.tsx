@@ -47,6 +47,7 @@ import IntrestRateContent from '@/components/organism/Simulator/IntrestRateConte
 import { FactorType } from '@/store/localStore/loanStore/types';
 import TermsAndConditions from './TermsAndConditions';
 import { useTranslation } from 'react-i18next';
+import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -60,6 +61,7 @@ const LoanSimulationScreen = ({
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
+  const scanConfirmRef = useRef<BottomSheetModal>(null);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
@@ -178,7 +180,6 @@ const LoanSimulationScreen = ({
       navigation.replace(Pages.SCANNER_SCREEN);
     }
     setTitle(
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
         'Loan calculator',
     );
@@ -329,7 +330,9 @@ const LoanSimulationScreen = ({
         ocrUser={loanRequestAdditionalData}
         onCustomEvent={(type: string, receivedData: any) => {
           receivedData && setNewReceivedData(receivedData);
-          if (type === 'editMaritalStatus') {
+          if (type === 'applyLoan') {
+            scanConfirmRef?.current?.present();
+          } else if (type === 'editMaritalStatus') {
             editMartialStatusRef?.current?.present();
           } else if (type === 'editAddress') {
             editAddressRef?.current?.present();
@@ -366,11 +369,7 @@ const LoanSimulationScreen = ({
         ref={editMartialStatusRef}
         handleComponent={() => null}
         enableDismissOnClose
-        onDismiss={() =>
-          editMartialStatusRef &&
-          editMartialStatusRef.current &&
-          editMartialStatusRef.current.close()
-        }
+        onDismiss={() => editMartialStatusRef.current?.close()}
         snapPoints={['50%', '50%']}>
         <BottomSheetView
           style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
@@ -432,6 +431,7 @@ const LoanSimulationScreen = ({
           handleClose={() => triggerInterestRate?.current?.close()}
         />
       </BottomSheetContainer>
+
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
@@ -452,6 +452,39 @@ const LoanSimulationScreen = ({
               governorateList={governorateList}
               defaultAddress={task?.data?.form_address_on_id}
               updateAddressData={updateAddressData}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.SCAN_CONFIRM}
+        ref={scanConfirmRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() => scanConfirmRef.current?.close()}
+        snapPoints={['50%', '50%']}>
+        <BottomSheetView>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => scanConfirmRef.current?.close()}
+            actionText={'For a faster process'}>
+            <ScanConfirm
+              onPress={() => {
+                scanConfirmRef.current?.close();
+                setTimeout(() => {
+                  dispatch(
+                    BusinessProcessModule.actions.startProcessAction({
+                      processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                      request: {
+                        additionalData: {
+                          ...newRecievedData.data,
+                        },
+                      },
+                    }),
+                  );
+                }, 300);
+              }}
             />
           </CombinedHeaderLayout>
         </BottomSheetView>

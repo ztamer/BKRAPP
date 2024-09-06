@@ -6,6 +6,10 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_LOAN_DETAILS,
+  GET_LOAN_DETAILS_FAILED,
+  GET_LOAN_DETAILS_RESET,
+  GET_LOAN_DETAILS_SUCCESS,
   GET_LOAN_ITEM,
   GET_LOAN_ITEM_RESET,
   GET_LOANS_LIST,
@@ -22,7 +26,12 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
 } from './constant';
-import { DetailedFinanceRequest, ILoanRequest } from './types';
+import {
+  DetailedFinanceRequest,
+  IGetLoanDetailsRequest,
+  ILoanDetails,
+  ILoanRequest,
+} from './types';
 
 export const getCalculatorConfigAction = (name?: any) => ({
   type: GET_CALCULATOR_CONFIG_REQUEST,
@@ -116,6 +125,25 @@ export const getLoansListFailed = (e: unknown) => ({
 
 export const resetGetLoansState = () => ({
   type: GET_LOANS_LIST_RESET,
+});
+
+export const getLoanDetails = (payload: IGetLoanDetailsRequest) => ({
+  type: GET_LOAN_DETAILS,
+  payload,
+});
+
+export const getLoanDetailsSuccessAction = (payload: ILoanDetails) => ({
+  type: GET_LOAN_DETAILS_SUCCESS,
+  payload,
+});
+
+export const getLoanDetailsFailed = (e: unknown) => ({
+  type: GET_LOAN_DETAILS_FAILED,
+  payload: e,
+});
+
+export const resetGetLoanDetailsState = () => ({
+  type: GET_LOAN_DETAILS_RESET,
 });
 
 export const getLoanItemAction = (payload: DetailedFinanceRequest) => ({

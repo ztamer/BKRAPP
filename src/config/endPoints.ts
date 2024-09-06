@@ -291,10 +291,6 @@ export const APIS: any = {
         useMock: true, // TODO update when API is ready
         mock: Mock.LoansMock.Loans,
       },
-      GET_LOAN_DETAILS: {
-        url: `${API_BASIC_URL.SECURED_API}api/loans/details`,
-        method: 'POST',
-      },
       CALCULATE_LOAN: {
         url: `${API_BASIC_URL.UNSECURED_API}loans/calculator/calculate`,
       },
@@ -305,6 +301,10 @@ export const APIS: any = {
       },
       GET_LOAN_REQUEST: {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/active`,
+        method: 'GET',
+      },
+      GET_LOAN_DETAILS: {
+        url: `${API_BASIC_URL.SECURED_API}finance/requests/details`,
         method: 'GET',
       },
     },

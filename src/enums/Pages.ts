@@ -43,6 +43,7 @@ export enum Modals {
   OTP_MODAL = 'OTPModal',
   PIN_CODE_MODAL = 'PinCodeModal',
   FILTER_MODAL = 'FilterModal',
+  PARTNERS_MODAL = 'PartnersModal',
   INFORMATION_MODAL = 'InformationModal',
   ENHANCE_LOAN_MODAL = 'EnhanceLoanModal',
   EDIT_MARTIAL_STATUS = 'EditMartialStatus',
@@ -51,6 +52,7 @@ export enum Modals {
   TERMS_AND_CONDITIONS = 'terms&conditions',
   EDUCATION_LEVEL_SELECTION = 'EducationLevelSelection',
   GRADE_SELECTION = 'GradeSelection',
+  SCAN_CONFIRM = 'ScanConfirm',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

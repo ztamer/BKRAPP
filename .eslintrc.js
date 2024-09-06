@@ -67,6 +67,7 @@ module.exports = {
     '@typescript-eslint/ban-ts-comment': 'off',
     '@typescript-eslint/dot-notation': 'off',
     'react-hooks/rules-of-hooks': 'error',
+    'import/no-named-as-default': 'off',
     quotes: [
       'error',
       'single',

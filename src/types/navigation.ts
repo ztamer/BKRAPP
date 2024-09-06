@@ -1,8 +1,9 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
-import type { StackScreenProps } from '@react-navigation/stack';
+import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
+import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
-import { LoanRequest } from '@/types/schemas/loan';
+import type { StackScreenProps } from '@react-navigation/stack';
 
 export type ApplicationStackParamList = {
   [Navigator.ONBOARDING]: NavigatorScreenParams<OnboardingStackParamList>;
@@ -54,9 +55,16 @@ export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.LOAN_DETAILS]: undefined;
   [Pages.LOAN_REQUEST_DETAILS]: { item: LoanRequest };
-  [Pages.MAKE_PAYMENT]: { paymentDetails: any };
+  [Pages.MAKE_PAYMENT]: {
+    loanId: number;
+    installmentsToBePaid: LoanSchedule2[];
+  };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
-  [Pages.SELECT_PAYMENT_CARD]: { paymentDetails: any };
+  [Pages.SELECT_PAYMENT_CARD]: {
+    loanId: number;
+    totalAmount: number;
+    installmentsToBePaid: LoanSchedule2[];
+  };
   [Pages.PAYMENT_PAGE]: undefined;
   [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
   [Pages.MY_LOANS]: undefined;

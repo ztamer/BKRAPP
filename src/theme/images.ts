@@ -22,6 +22,8 @@ const images = () => {
     scan: {
       identityCard: require('./assets/images/scan/EG_ID_card.png'),
       scan_illustration: require('./assets/images/scan/idScan.png'),
+      nid: require('./assets/images/scan/nid.png'),
+      wellLit: require('./assets/images/scan/well-lit.png'),
     },
     termsAndPolicies: {
       terms: require('./assets/images/termsAndPolicies/file_illustration.png'),
@@ -70,7 +72,9 @@ const images = () => {
     paymentMethodsScreen: {
       banner: require('./assets/images/paymentMethods/banner.png'),
       instapay: require('./assets/images/paymentMethods/instapay.png'),
+      instapayLarger: require('./assets/images/paymentMethods/instapay_larger.png'),
       fawry: require('./assets/images/paymentMethods/fawry.png'),
+      fawryLarger: require('./assets/images/paymentMethods/fawry_larger.png'),
     },
     ProfileScreen: {
       profileInfo: require('./assets/images/profile/profile-info.png'),

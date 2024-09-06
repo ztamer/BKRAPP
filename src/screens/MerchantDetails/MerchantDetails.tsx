@@ -1,23 +1,26 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { Spacer } from '@/components/molecules';
 import {
-  BackIcon,
+  DownArrowIcon,
   DropDownArrowIcon,
   NetworkIcon,
   SendIcon,
 } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import { Spacer } from '@/components/molecules';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
   SafeScreen,
 } from '@/components/template';
+import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
-import { Pages, Modals } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { isIOS, isRTL } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
@@ -33,6 +36,7 @@ import {
   MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
+import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import {
   AuthModule,
   BusinessProcessModule,
@@ -54,12 +58,8 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
-import { ImageDisplay } from './MerchantImages/ImageDisplay';
-import { SkeltonCard } from '@/components/atoms/Skeleton/SkeltonCard';
-import { APIS } from '@/config/endPoints';
-import { isIOS, isRTL } from '@/helpers/utils';
-import { BottomSheetScrollView, BottomSheetModal } from '@gorhom/bottom-sheet';
 import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
+import { ImageDisplay } from './MerchantImages/ImageDisplay';
 
 function MerchantDetailsScreen({
   navigation,
@@ -158,7 +158,7 @@ function MerchantDetailsScreen({
     if (logoData && !errorLoadingLogo) {
       if (loadingLogo) {
         return (
-          <SkeltonCard
+          <SkeletonCard
             height={moderateScale(60)}
             width={moderateScale(50)}
             style={{
@@ -325,7 +325,7 @@ function MerchantDetailsScreen({
               gutters.marginBottom_10,
             ]}>
             {merchantDetailsLoading ? (
-              <SkeltonCard
+              <SkeletonCard
                 width={moderateScale(266)}
                 height={moderateScale(200)}
                 style={{
@@ -369,7 +369,6 @@ function MerchantDetailsScreen({
                 layout.row,
                 layout.rowHCenter,
                 layout.justifyAround,
-                gutters.columnGap_10,
                 gutters.paddingTop_20,
               ]}>
               <BaseButton
@@ -417,13 +416,12 @@ function MerchantDetailsScreen({
               style={[
                 gutters.rowGap_14,
                 gutters.marginVertical_16,
-                gutters.paddingBottom_24,
                 gutters.paddingTop_15,
-                common.dividerLarge,
+                layout.fullWidth,
               ]}>
               {merchantDetailsLoading ? (
                 <View style={{ paddingRight: moderateScale(20), flex: 1 }}>
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -431,7 +429,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -439,7 +437,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -447,7 +445,7 @@ function MerchantDetailsScreen({
                       marginVertical: moderateScale(5),
                     }}
                   />
-                  <SkeltonCard
+                  <SkeletonCard
                     height={moderateScale(10)}
                     style={{
                       borderRadius: 20,
@@ -460,7 +458,7 @@ function MerchantDetailsScreen({
                 <View style={styles.container}>
                   <BaseText
                     textAlign={'justify'}
-                    style={{ fontSize: moderateScale(15) }}>
+                    style={{ fontSize: moderateScale(15), color: '#565656' }}>
                     {isRTL
                       ? merchantBranchDetails?.descriptionAr?.substring?.(
                           0,
@@ -553,24 +551,29 @@ function MerchantDetailsScreen({
                           style={{ fontSize: moderateScale(16) }}>
                           {isExpanded ? 'View Less' : 'View More'}
                         </BaseText>
-                        <View>
-                          <BackIcon
-                            style={[
-                              isExpanded
-                                ? (layout.rotate90 as StyleProp<ViewStyle>)
-                                : (layout.rotate90Inverse as StyleProp<ViewStyle>),
-                              gutters.padding_5,
-                            ]}
-                            fill={backgrounds.primary.backgroundColor}
-                            width={moderateScale(16)}
-                            height={moderateScale(13)}
-                          />
-                        </View>
+
+                        <DownArrowIcon
+                          style={[
+                            isExpanded &&
+                              (layout.rotate180 as StyleProp<ViewStyle>),
+                            gutters.padding_5,
+                          ]}
+                          fill={'#006A73'}
+                          height={moderateScale(15)}
+                        />
                       </TouchableOpacity>
                     )}
                 </View>
               )}
             </View>
+            <View
+              style={[
+                common.dividerLarge,
+                gutters.marginBottom_14,
+                { width: Dim.getHorizontalDimension(400) },
+              ]}
+            />
+
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
               {/* TODO (MRM): Add the translation and i18n here */}
               <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>

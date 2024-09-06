@@ -1,42 +1,55 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { CheckIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
+import {
+  CustomSuccessIcon,
+  InstallmentStatusIcon,
+} from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { formatCurrency } from '@/helpers/utils';
+import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
-import { Installment } from '@/types/schemas/loan';
+import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
+import { rgba } from 'polished';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
-  item: Installment;
+  item: LoanSchedule2;
+  isActive: boolean;
 };
 
-const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
+const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const { layout, borders, gutters, images, backgrounds, colors, fonts } =
     useTheme();
   const { t } = useTranslation(['loan']);
+
   const statusColor = {
     DUE: colors.alertingOrange,
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
-    PAID: colors.primary,
+    PAID: colors.primaryLime,
+    FULLY_PAID: colors.primaryLime,
+    UPCOMING: colors.grayLight,
   };
 
-  const status = 'DUE';
-  const active = true;
-
-  const getInstallmentBorderColor = (_status: string): string => {
-    switch (_status) {
-      case 'UNPAID':
-        return index === 0 ? '#CC7E22' : '#DEEBED';
+  const getDueStatus = () => {
+    switch (item?.status) {
+      case InstallmentStatus.OVERDUE:
+        return `${t('overdue')} ${Math.abs(item?.lateDays ?? 0)} ago`;
+      case InstallmentStatus.DUE:
+        return `${t('due')} ${t('in')} ${Math.abs(item?.lateDays ?? 0)}d`;
+      case InstallmentStatus.UPCOMING:
+        return t('upcoming');
+      case InstallmentStatus.PAID:
+        return t('paid');
       default:
-        return '#C3D72D';
+        return 'N/A'; // Handle unexpected status values
     }
   };
+
   return (
     <View
       style={[
@@ -61,39 +74,36 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
             variant={TextVariant.M}
             textAlign={'left'}
             weight={TextWeight.Bold}>
-            {item.status === 'UNPAID' ? 'Due date' : ''}{' '}
-            {moment(item.paymentDate).format('DD MMM YYYY')}
+            {moment(item?.repaymentDate).format('DD MMM YYYY')}
           </BaseText>
-          {item.status === 'UNPAID' ? (
+          {item?.status !== 'PAID' ? (
             <BaseText
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              EGP {item.paymentMethod} due
+              {formatCurrency(item?.loanRepayment)} {t('due').toLowerCase()}
             </BaseText>
           ) : (
             <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
-              <CheckIcon fill={'#C3D72D'} width={moderateScale(16)} />
+              <CustomSuccessIcon
+                height={moderateScale(16)}
+                width={moderateScale(16)}
+              />
               <BaseText
                 variant={TextVariant.M}
                 textAlign={'left'}
                 color={'gray200'}>
-                Paied with {item.paymentMethod}
+                {t('make_payment.paid_with', { cardType: 'N/A' })}
               </BaseText>
             </View>
           )}
         </View>
         <View style={[layout.justifyStart]}>
-          {item.paymentMethod ? (
+          {item?.status === InstallmentStatus.PAID ? (
             <View
-              style={[
-                layout.row,
-                layout.width60,
-                gutters.columnGap_10,
-                layout.itemsCenter,
-              ]}>
+              style={[layout.row, gutters.columnGap_10, layout.itemsCenter]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {item.paymentAmount} EGP
+                {formatCurrency(item?.loanRepayment)}
               </BaseText>
               <ImageVariant
                 style={[
@@ -110,14 +120,18 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
               weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
               <View style={[layout.row, gutters.columnGap_5]}>
                 <BaseText
-                  variant={TextVariant.S}
+                  variant={TextVariant.M}
                   style={[
                     fonts.bold,
-                    { color: active ? statusColor[status] : colors.primary },
+                    {
+                      color: isActive
+                        ? statusColor[item?.status]
+                        : colors.primary,
+                    },
                   ]}>
-                  {active ? `${t(status, status)} in 8d` : 'Fully Settled'}
+                  {isActive ? getDueStatus() : 'Fully Settled'}
                 </BaseText>
-                <InstallmentStatusIcon size={20} status={status} />
+                <InstallmentStatusIcon size={20} status={item?.status} />
               </View>
             </BaseText>
           )}
@@ -128,7 +142,7 @@ const InstallmentItem = ({ index, item }: InstallmentItemProps) => {
             borders.rounded_4,
             styles.installmentIndicator,
             {
-              backgroundColor: getInstallmentBorderColor(item.status),
+              backgroundColor: statusColor[item?.status],
             },
           ]}
         />
@@ -142,7 +156,7 @@ const styles = StyleSheet.create({
     height: moderateScale(50),
   },
   boxShadow: {
-    shadowColor: '#003A3F',
+    shadowColor: rgba('#003A3F', 0.5),
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.15,
     shadowRadius: 20,

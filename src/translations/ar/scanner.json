@@ -22,5 +22,15 @@
     "area": "المنطقة",
     "governorate": "المحافظة",
     "save_btn": "حفظ"
+  },
+  "confirm": {
+    "nid": {
+      "title": "Prepare your National ID",
+      "text": "Have your valid National ID prepared and within reach."
+    },
+    "lit": {
+      "title": "Be in a well-lit place",
+      "text": "Open your camera for facial recognition and ensure you are in good lighting."
+    }
   }
 }
