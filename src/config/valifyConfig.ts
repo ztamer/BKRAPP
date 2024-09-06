@@ -11,8 +11,10 @@ export const OCR_LAUNCHING_PARAMS = {
   capture_only_mode: false,
   headers: {},
   enable_logging: true,
+  manual_capture_mode: true,
   document_verification_plus: true,
   advanced_confidence: true,
+  preview_captured_image: true,
 };
 
 export const FACEMATCH_PARAMS = {
