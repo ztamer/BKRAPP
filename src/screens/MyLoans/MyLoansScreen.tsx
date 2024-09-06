@@ -15,7 +15,7 @@ import { IMerchantType } from '@/types/schemas/merchant';
 
 const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
   const { t } = useTranslation('common');
-  const { gutters, layout, images, fonts } = useTheme();
+  const { gutters, layout, images } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -44,16 +44,6 @@ const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
                   resizeMode={'contain'}
                   style={[layout.itemsCenter]}
                 />
-                <BaseText
-                  style={[
-                    fonts.bold,
-                    {
-                      fontSize: moderateScale(24),
-                      marginBottom: moderateScale(7),
-                    },
-                  ]}>
-                  No active loans currently
-                </BaseText>
                 <BaseText
                   textAlign={'center'}
                   style={{ fontSize: moderateScale(15), color: '#565656' }}>
