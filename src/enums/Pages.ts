@@ -52,6 +52,7 @@ export enum Modals {
   TERMS_AND_CONDITIONS = 'terms&conditions',
   EDUCATION_LEVEL_SELECTION = 'EducationLevelSelection',
   GRADE_SELECTION = 'GradeSelection',
+  SCAN_CONFIRM = 'ScanConfirm',
   SELECT_CITY = 'SELECT_CITY',
   SELECT_AREA = 'SELECT_AREA',
 }

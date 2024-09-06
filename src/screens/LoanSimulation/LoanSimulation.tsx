@@ -291,8 +291,6 @@ const LoanSimulationScreen = ({
 
   const loanRequestAdditionalData = loanRequestMapper();
 
-  console.log('loanRequestAdditionalData ', loanRequestAdditionalData);
-
   useEffect(() => {
     setUserData(prev => {
       return {
