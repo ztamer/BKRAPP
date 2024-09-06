@@ -13,11 +13,10 @@ import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
-import ToggleSwitch from 'toggle-switch-react-native';
 import LoanAccordionDetails from './LoanAcordionDetails';
 
 const LoanDetails = ({
@@ -27,7 +26,6 @@ const LoanDetails = ({
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
   const { t } = useTranslation(['loan']);
-  const [openPayment, setOpenPayment] = useState<boolean>(false);
 
   const isActive = useMemo(
     () => selectedLoanItem?.loans[0]?.active,
@@ -94,7 +92,11 @@ const LoanDetails = ({
   return (
     <SafeScreen
       title={`Loan #${selectedLoanItem?.loans[0]?.financeReqId}`}
-      style={backgrounds.primaryLimeLight}
+      style={
+        selectedLoanItem?.currentStatus === InstallmentStatus?.PAID
+          ? backgrounds.primaryLight100
+          : backgrounds.primaryLimeLight
+      }
       displayBackIcon>
       <ScrollView style={layout.flex_1} showsVerticalScrollIndicator={false}>
         <View
@@ -235,7 +237,7 @@ const LoanDetails = ({
                   withShadow
                 />
               )}
-              <View
+              {/* <View
                 style={[
                   layout.row,
                   layout.fullWidth,
@@ -270,7 +272,7 @@ const LoanDetails = ({
                     setOpenPayment(isOn);
                   }}
                 />
-              </View>
+              </View> */}
             </View>
           </View>
           <View>

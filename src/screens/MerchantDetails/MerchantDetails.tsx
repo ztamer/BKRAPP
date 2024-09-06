@@ -1,7 +1,7 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
-  BackIcon,
+  DownArrowIcon,
   DropDownArrowIcon,
   NetworkIcon,
   SendIcon,
@@ -369,7 +369,6 @@ function MerchantDetailsScreen({
                 layout.row,
                 layout.rowHCenter,
                 layout.justifyAround,
-                gutters.columnGap_10,
                 gutters.paddingTop_20,
               ]}>
               <BaseButton
@@ -459,7 +458,7 @@ function MerchantDetailsScreen({
                 <View style={styles.container}>
                   <BaseText
                     textAlign={'justify'}
-                    style={{ fontSize: moderateScale(15) }}>
+                    style={{ fontSize: moderateScale(15), color: '#565656' }}>
                     {isRTL
                       ? merchantBranchDetails?.descriptionAr?.substring?.(
                           0,
@@ -552,19 +551,16 @@ function MerchantDetailsScreen({
                           style={{ fontSize: moderateScale(16) }}>
                           {isExpanded ? 'View Less' : 'View More'}
                         </BaseText>
-                        <View>
-                          <BackIcon
-                            style={[
-                              isExpanded
-                                ? (layout.rotate90 as StyleProp<ViewStyle>)
-                                : (layout.rotate90Inverse as StyleProp<ViewStyle>),
-                              gutters.padding_5,
-                            ]}
-                            fill={backgrounds.primary.backgroundColor}
-                            width={moderateScale(16)}
-                            height={moderateScale(13)}
-                          />
-                        </View>
+
+                        <DownArrowIcon
+                          style={[
+                            isExpanded &&
+                              (layout.rotate180 as StyleProp<ViewStyle>),
+                            gutters.padding_5,
+                          ]}
+                          fill={'#006A73'}
+                          height={moderateScale(15)}
+                        />
                       </TouchableOpacity>
                     )}
                 </View>

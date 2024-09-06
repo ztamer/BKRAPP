@@ -1,13 +1,9 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import {
-  ArrowLineIcon,
-  DeleteBinIcon,
-  InstallmentStatusIcon,
-} from '@/components/atoms/Icons';
+import { ArrowLineIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
 import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { formatCurrency, isRTL } from '@/helpers/utils';
+import { formatCurrency } from '@/helpers/utils';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
@@ -15,7 +11,6 @@ import moment from 'moment-timezone';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Animated,
   StyleProp,
   StyleSheet,
   Text,
@@ -23,13 +18,8 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { RectButton, Swipeable } from 'react-native-gesture-handler';
-
-type AnimatedInterpolation = ReturnType<Animated.Value['interpolate']>;
 
 type LoanItemProps = {
-  disableSwipe?: boolean;
-  deleteItem?: () => void;
   showDetails: (loanItem?: DetailedFinanceRequest) => void;
   disableDetails?: boolean;
   stepper?: any;
@@ -41,10 +31,7 @@ type LoanItemProps = {
   };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
-const SIDE_BUTTON_WIDTH = Dim.getHorizontalDimension(70);
 const LoanItem = ({
-  deleteItem,
-  disableSwipe,
   disableDetails,
   showDetails,
   stepper,
@@ -66,30 +53,6 @@ const LoanItem = ({
     () => itemData?.loans[0]?.active,
     [itemData?.loans[0]?.active],
   );
-  const renderRightActions = (progress: AnimatedInterpolation) => {
-    const trans = progress.interpolate({
-      inputRange: [0, 1],
-      outputRange: [isRTL ? -SIDE_BUTTON_WIDTH : SIDE_BUTTON_WIDTH, 0],
-      extrapolate: 'clamp',
-    });
-    return (
-      <RectButton onPress={deleteItem} style={[{ width: SIDE_BUTTON_WIDTH }]}>
-        <Animated.View
-          style={[
-            borders.rounded_8,
-            layout.center,
-            backgrounds.gray100,
-            gutters.marginLeft_10,
-            layout.flex_1,
-            {
-              transform: [{ translateX: trans }],
-            },
-          ]}>
-          <DeleteBinIcon />
-        </Animated.View>
-      </RectButton>
-    );
-  };
 
   const statusColor = {
     DUE: colors.alertingOrange,
@@ -116,12 +79,12 @@ const LoanItem = ({
   };
 
   return (
-    <Swipeable
-      containerStyle={[gutters.padding_5, gutters.paddingHorizontal_20]}
-      {...(!disableSwipe &&
-        (isRTL
-          ? { renderLeftActions: renderRightActions }
-          : { renderRightActions }))}>
+    <View
+      style={[
+        gutters.padding_5,
+        gutters.paddingHorizontal_20,
+        { overflow: 'hidden' },
+      ]}>
       <View
         style={[
           borders.rounded_20,
@@ -206,16 +169,16 @@ const LoanItem = ({
           </TouchableOpacity>
         )}
       </View>
-    </Swipeable>
+    </View>
   );
 };
 const styles = StyleSheet.create({
   container: {
-    shadowColor: '#006A73',
-    shadowOffset: { width: 0, height: 28 },
-    shadowOpacity: 0.15,
+    shadowColor: '#003A3F26',
+    shadowOffset: { width: 1, height: 5 },
+    shadowOpacity: 0.4,
     shadowRadius: 20,
-    elevation: 2,
+    elevation: 25,
   },
 });
 export default LoanItem;

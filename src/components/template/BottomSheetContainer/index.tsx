@@ -82,7 +82,7 @@ const BottomSheetContainer = React.forwardRef<
   BottomSheetModal,
   BottomSheetContainerParams
 >((props, ref) => {
-  const { backgrounds } = useTheme();
+  const { backgrounds, borders } = useTheme();
   const { top } = useSafeAreaInsets();
   const tabBarHeight = 50; // Adjust this value based on your actual tab bar height
   const totalTopInset = top + tabBarHeight;
@@ -114,7 +114,7 @@ const BottomSheetContainer = React.forwardRef<
           android_keyboardInputMode={'adjustResize'}
           topInset={totalTopInset}
           enableDynamicSizing={props.enableAnimatedSnaps}
-          backgroundStyle={backgrounds.base}
+          backgroundStyle={[backgrounds.base, borders.rounded_40]}
           backdropComponent={
             (!props.disableDrop &&
               (p =>

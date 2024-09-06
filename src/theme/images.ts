@@ -72,7 +72,9 @@ const images = () => {
     paymentMethodsScreen: {
       banner: require('./assets/images/paymentMethods/banner.png'),
       instapay: require('./assets/images/paymentMethods/instapay.png'),
+      instapayLarger: require('./assets/images/paymentMethods/instapay_larger.png'),
       fawry: require('./assets/images/paymentMethods/fawry.png'),
+      fawryLarger: require('./assets/images/paymentMethods/fawry_larger.png'),
     },
     ProfileScreen: {
       profileInfo: require('./assets/images/profile/profile-info.png'),

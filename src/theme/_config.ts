@@ -105,7 +105,7 @@ export const config = {
   backgrounds: colorsLight,
   borders: {
     widths: [1, 2],
-    radius: [4, 8, 10, 12, 16, 18, 20, 24, 36, 50],
+    radius: [4, 8, 10, 12, 16, 18, 20, 24, 36, 40, 50],
     colors: colorsLight,
   },
   navigationColors: {

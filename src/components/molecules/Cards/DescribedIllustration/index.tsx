@@ -95,6 +95,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         backgrounds.light,
         gutters.marginLeft_5,
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
+        { elevation: 7 },
       ]}>
       <View
         style={[
@@ -150,9 +151,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     shadowColor: '#003A3F',
     shadowOffset: { width: 0, height: 2 }, // Décalage horizontal et vertical de l'ombre
-    shadowOpacity: 0.04, // Opacité de l'ombre
+    shadowOpacity: 0.02, // Opacité de l'ombre
     shadowRadius: 10, // Rayon de l'ombre
-    elevation: 3,
   },
   containerVertical: {
     flexDirection: 'column',
@@ -160,13 +160,13 @@ const styles = StyleSheet.create({
     paddingTop: moderateScale(16),
     paddingBottom: moderateScale(5),
     width: Dim.getHorizontalDimension(160),
-    height: Dim.getDimension(180),
+    height: Dim.getDimension(160),
     marginVertical: moderateScale(10),
   },
   containerHorizontal: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: moderateScale(20),
+    padding: moderateScale(25),
     height: moderateScale(96),
     width: moderateScale(250),
     marginRight: moderateScale(10),

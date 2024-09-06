@@ -86,10 +86,17 @@
     "paid_with": "دفعت مع {{cardType}}",
     "pay_with_card": "الدفع بالبطاقة",
     "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",
+    "pay_with_our_partners": "ادفع مع شركائنا",
     "learn_more": "تعلم المزيد عن شركائنا",
     "ends_with": "ينتهي ب {{cardNumber}}",
     "select_card": "اختر بطاقة",
     "pay_with_another_card": "الدفع ببطاقة أخرى",
-    "confirm_payment": "تأكيد الدفع"
+    "confirm_payment": "تأكيد الدفع",
+    "partners": {
+      "instapay": "ادفع باستخدام Instapay",
+      "instapay_description": "حدد دفعة إلى Lime على تطبيق Instapay وادفع مبلغ القسط المستحق خلال ثوانٍ.",
+      "fawry": "ادفع مع فوري",
+      "fawry_description": "قم بزيارة أي منفذ لفوري وقم بالدفع إلى Lime باستخدام رقم حساب القرض الخاص بك."
+    }
   }
 }
