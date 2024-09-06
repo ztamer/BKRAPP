@@ -23,7 +23,6 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { CommonActions } from '@react-navigation/native';
 import {
   Dimensions,
   Platform,
@@ -101,12 +100,7 @@ const LoanSimulationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      );
+      navigation.navigate(Pages.HOME_SCREEN);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
@@ -128,20 +122,11 @@ const LoanSimulationScreen = ({
             message: 'Process Submitted Successfully',
           }),
         );
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 0,
-            routes: [{ name: 'Home' }],
-          }),
-        );
+        navigation.navigate(Pages.HOME_SCREEN);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      ); // TODO should navigate on alert hide action
+      navigation.navigate(Pages.HOME_SCREEN);
+
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0

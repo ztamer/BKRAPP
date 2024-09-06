@@ -82,6 +82,13 @@ export type UserLoansScreenProps<T extends keyof UserLoansStackParamList> =
 export type LoanSimulatorScreenProps<
   T extends keyof LoanSimulatorStackParamList,
 > = StackScreenProps<LoanSimulatorStackParamList, T>;
-
+export type AppParamList = UserLoansStackParamList &
+  ApplicationStackParamList &
+  OnboardingStackParamList &
+  UserProfileStackParamList;
+export type AppScreenProps<T extends keyof AppParamList> = StackScreenProps<
+  AppParamList,
+  T
+>;
 export type ApplicationScreenProps<T extends keyof ApplicationStackParamList> =
   StackScreenProps<ApplicationStackParamList, T>;

@@ -37,6 +37,8 @@ export enum Pages {
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   MY_LOANS = 'Myloans',
   PAYMENT_CARDS_SCREEN = 'PaymentCardsScreen',
+  CALCULATOR = 'Calculator',
+  LOANS = 'Loans',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
@@ -59,4 +61,6 @@ export enum Navigator {
   SIMULATOR = 'Simulator',
   PROFILE = 'Profile',
   LOANS = 'Loans',
+  CALCULATOR = 'Calculator',
+  HOME = 'Home',
 }

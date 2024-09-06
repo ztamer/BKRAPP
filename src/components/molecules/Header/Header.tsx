@@ -19,8 +19,6 @@ import { ArrowPointIcon } from '@/components/atoms/Icons';
 import { goBack } from '@/navigators/utils';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { CommonActions, useNavigation } from '@react-navigation/native';
-import { TipsScreenNavigationProp } from '@/screens/Tips/TipsScreen';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { useMMKVBoolean } from 'react-native-mmkv';
 
@@ -36,7 +34,6 @@ const Header: React.FC<HeaderProps> = ({
   showBackButton = true,
   showSkipIntro = false,
 }) => {
-  const navigation = useNavigation<TipsScreenNavigationProp>();
   const { images, layout, gutters, fonts } = useTheme();
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
@@ -48,14 +45,7 @@ const Header: React.FC<HeaderProps> = ({
     event.persist();
     setLanguage(val as Languages);
   };
-
   const skipIntro = () => {
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
-        routes: [{ name: 'Home' }], // Specify the route name for the Home screen
-      }),
-    );
     setOnBoarding(true);
   };
   const updateLanguage = async () => {

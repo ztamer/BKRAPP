@@ -9,42 +9,21 @@ import { moderateScale } from '@/helpers/dim';
 import { SafeScreen } from '@/components/template';
 import { MerchantGroupsSection } from '@/components/organism';
 import { Pages } from '@/enums/Pages';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { Spacer } from '@/components/molecules';
+import { IMerchantType } from '@/types/schemas/merchant';
 
-const MyLoansScreen = ({
-  navigation,
-}: UserLoansScreenProps<Pages.MY_LOANS>) => {
+const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
   const { t } = useTranslation('common');
   const { gutters, layout, images, fonts } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const handleMerchantSelected = item => {
-    navigation.navigate('Home', {
-      screen: Pages.MERCHANT_LIST,
-      params: { merchantCategory: item },
-    });
+  const handleMerchantSelected = (item: IMerchantType) => {
+    navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
   return (
-    <SafeScreen title={'My loans'} style={{ position: 'relative' }}>
-      <View
-        testID={'brand-img-wrapper'}
-        style={{
-          height: 24,
-          width: 100,
-          position: 'absolute',
-          left: 15,
-          top: -45,
-        }}>
-        <ImageVariant
-          testID={'brand-img'}
-          style={[layout.fullHeight, layout.fullWidth]}
-          source={images.completeLogo}
-          sourceDark={images.completeLogo}
-        />
-      </View>
-
+    <SafeScreen displayLogo title={'My loans'}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={[

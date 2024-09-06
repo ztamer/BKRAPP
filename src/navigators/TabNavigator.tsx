@@ -8,14 +8,22 @@ import {
   UserFilledIcon,
   UserIcon,
 } from '@/components/atoms/Icons';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { moderateScale } from '@/helpers/dim';
 import { sharedLocalStorage } from '@/localStorage';
 import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
 import { useTheme } from '@/theme';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NavigationContainer, NavigationState } from '@react-navigation/native';
+import {
+  BottomTabNavigationOptions,
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
+import {
+  NavigationContainer,
+  NavigationState,
+  ParamListBase,
+  RouteProp,
+} from '@react-navigation/native';
 import React, { useRef, useState } from 'react';
 import Animated, {
   Layout as AnimatedLayout,
@@ -29,14 +37,8 @@ import {
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
+import { useTranslation } from 'react-i18next';
 
-interface Route {
-  name: string;
-}
-
-interface IconProps {
-  focused: boolean;
-}
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(35);
 const TAB_ICON_HEIGHT = moderateScale(30);
@@ -56,7 +58,7 @@ function BottomTabNavigator() {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
     sharedLocalStorage.remove(StorageKeys.IS_RESTART);
   };
-
+  const { t } = useTranslation(['common']);
   const getActiveRouteName = (
     state: NavigationState | undefined,
   ): string | undefined => {
@@ -78,51 +80,70 @@ function BottomTabNavigator() {
       setCurrentRoute(currentRouteName);
     }
   };
-  const tabScreenOptionStyle = ({ route }: { route: Route }) => ({
-    tabBarIcon: ({ focused }: IconProps) => {
-      let icon;
-      switch (route.name) {
-        case 'Home':
-          icon = focused ? (
-            <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          ) : (
-            <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          );
-          break;
-        case 'Calculator':
-          icon = focused ? (
-            <CalculatorFilledIcon
-              width={TAB_ICON_WIDTH}
-              height={TAB_ICON_HEIGHT}
-            />
-          ) : (
-            <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          );
-          break;
-        case 'Loans':
-          icon = focused ? (
-            <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          ) : (
-            <LoanIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          );
-          break;
-        case 'Profile':
-          icon = focused ? (
-            <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          ) : (
-            <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-          );
-          break;
-        default:
-          icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
-          break;
-      }
-      return icon;
-    },
-    tabBarActiveTintColor: ACTIVE_TAB_COLOR,
-    tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
-    headerShown: false,
-  });
+  const tabScreenOptionStyle = ({
+    route,
+  }: {
+    route: RouteProp<ParamListBase, string>;
+    navigation: any;
+  }): BottomTabNavigationOptions => {
+    return {
+      tabBarIcon: ({ focused }) => {
+        let icon;
+        switch (route.name) {
+          case Navigator.HOME:
+            icon = focused ? (
+              <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            ) : (
+              <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            );
+            break;
+          case Navigator.CALCULATOR:
+            icon = focused ? (
+              <CalculatorFilledIcon
+                width={TAB_ICON_WIDTH}
+                height={TAB_ICON_HEIGHT}
+              />
+            ) : (
+              <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            );
+            break;
+          case Navigator.LOANS:
+            icon = focused ? (
+              <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            ) : (
+              <LoanIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            );
+            break;
+          case Navigator.PROFILE:
+            icon = focused ? (
+              <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            ) : (
+              <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
+            );
+            break;
+          default:
+            icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
+            break;
+        }
+        return icon;
+      },
+      tabBarActiveTintColor: ACTIVE_TAB_COLOR,
+      tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
+      headerShown: false,
+      tabBarStyle: {
+        position: 'absolute',
+        backgroundColor: '#F8FCFC',
+        borderColor: '#F8F8F8',
+        height: 60,
+        paddingBottom: 5,
+        display:
+          currentRoute && screensHiddenTabs.includes(currentRoute)
+            ? 'none'
+            : 'flex',
+      },
+      title: t(route.name, route.name),
+    };
+  };
 
   return (
     <NavigationContainer
@@ -141,75 +162,17 @@ function BottomTabNavigator() {
           layout={AnimatedLayout.springify()}
           style={[layout.fullHeight, backgrounds.base]}>
           <Tab.Navigator
-            screenOptions={{
-              tabBarStyle: {
-                position: 'absolute',
-                backgroundColor: '#F8FCFC',
-                borderColor: '#F8F8F8',
-                height: 60,
-                paddingBottom: 5,
-                display:
-                  currentRoute && screensHiddenTabs.includes(currentRoute)
-                    ? 'none'
-                    : 'flex',
-              },
-            }}
-            initialRouteName={Pages.HOME_SCREEN}>
+            screenOptions={tabScreenOptionStyle}
+            initialRouteName={Navigator.HOME}>
+            <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
             <Tab.Screen
-              name={'Home'}
-              component={MainStackNavigator}
-              options={tabScreenOptionStyle}
-              listeners={({ navigation }) => ({
-                tabPress: e => {
-                  e.preventDefault();
-                  navigation.reset({
-                    index: 0,
-                    routes: [{ name: 'Home' }],
-                  });
-                },
-              })}
-            />
-            <Tab.Screen
-              name={'Calculator'}
+              name={Navigator.CALCULATOR}
               component={SimulatorStackNavigator}
-              options={tabScreenOptionStyle}
-              listeners={({ navigation }) => ({
-                tabPress: e => {
-                  e.preventDefault();
-                  navigation.reset({
-                    index: 0,
-                    routes: [{ name: 'Calculator' }],
-                  });
-                },
-              })}
             />
+            <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
             <Tab.Screen
-              name={'Loans'}
-              component={LoanStackNavigator}
-              options={tabScreenOptionStyle}
-              listeners={({ navigation }) => ({
-                tabPress: e => {
-                  e.preventDefault();
-                  navigation.reset({
-                    index: 0,
-                    routes: [{ name: 'Loans' }],
-                  });
-                },
-              })}
-            />
-            <Tab.Screen
-              name={'Profile'}
+              name={Navigator.PROFILE}
               component={ProfileStackNavigator}
-              options={tabScreenOptionStyle}
-              listeners={({ navigation }) => ({
-                tabPress: e => {
-                  e.preventDefault();
-                  navigation.reset({
-                    index: 0,
-                    routes: [{ name: 'Profile' }],
-                  });
-                },
-              })}
             />
           </Tab.Navigator>
         </Animated.View>

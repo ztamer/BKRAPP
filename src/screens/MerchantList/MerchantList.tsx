@@ -304,10 +304,7 @@ const MerchantList = ({
       customBackAction={() => {
         navigation.canGoBack()
           ? navigation.goBack()
-          : navigation.reset({
-              index: 0,
-              routes: [{ name: 'Home' }],
-            });
+          : navigation.navigate(Pages.HOME_SCREEN);
       }}>
       {/* curriculums list */}
       <View>
