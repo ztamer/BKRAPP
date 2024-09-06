@@ -141,6 +141,7 @@ const UserInformationScreen = ({
             message: 'Process Submitted Successfully',
           }),
         );
+        dispatch(BusinessProcessModule.actions.clearTask());
         navigation.dispatch(
           CommonActions.reset({
             index: 0,
@@ -154,6 +155,7 @@ const UserInformationScreen = ({
           routes: [{ name: 'Home' }],
         }),
       ); // TODO should navigate on alert hide action
+      dispatch(BusinessProcessModule.actions.clearTask());
     }
     if (
       task?.data?.approved_amount &&
@@ -409,12 +411,12 @@ const UserInformationScreen = ({
             }}
             actionText={'Edit marital status'}>
             <EditMartialStatus
-              defaultValue={maritalStatus}
+              defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={newMaritalStatus => {
-                if (newMaritalStatus) {
-                  setMaritalStatus(newMaritalStatus);
+                setMaritalStatus(newMaritalStatus);
+                setTimeout(() => {
                   editMartialStatusRef.current?.close();
-                }
+                }, 1000);
               }}
             />
           </CombinedHeaderLayout>

@@ -41,7 +41,6 @@ import {
 import EditMartialStatus from './EditMartialStatus';
 import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { FactorType } from '@/store/localStore/loanStore/types';
@@ -142,6 +141,7 @@ const LoanSimulationScreen = ({
           routes: [{ name: 'Home' }],
         }),
       ); // TODO should navigate on alert hide action
+      dispatch(BusinessProcessModule.actions.clearTask());
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0
@@ -159,7 +159,6 @@ const LoanSimulationScreen = ({
   }, [task]);
 
   useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
     dispatch(
       LookupModule.actions.getGovernorateAction({
         category: 'governorate_list',
