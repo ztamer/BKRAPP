@@ -378,7 +378,7 @@ const UserInformationScreen = ({
                 if (type === 'editMaritalStatus') {
                   editMartialStatusRef?.current?.present();
                 } else if (type === 'editAddress') {
-                  // editAddressRef?.current?.present();
+                  editAddressRef?.current?.present();
                 } else if (type === 'recalculatePaymentPlan') {
                   setUserData((prev: any) => {
                     return {
