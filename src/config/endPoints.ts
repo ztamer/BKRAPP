@@ -1,4 +1,5 @@
 import { Mock } from '@/__mocks__';
+import { LoansMock } from '@/__mocks__/loans';
 import * as env from '../../env.json';
 
 export const SESSION = {
@@ -285,23 +286,14 @@ export const APIS: any = {
       },
     },
     LOANS: {
-      GET_LOANS: {
-        url: `${API_BASIC_URL.SECURED_API}api/loans`,
-        method: 'POST',
-        useMock: true, // TODO update when API is ready
-        mock: Mock.LoansMock.Loans,
-      },
-      CALCULATE_LOAN: {
-        url: `${API_BASIC_URL.UNSECURED_API}loans/calculator/calculate`,
-      },
-      GET_LOAN_SCHEDULE_FILE: {
-        url: `${API_BASIC_URL.SECURED_API}loan/report/txhistory`,
-        method: 'POST',
-        useMock: USE_MOCK,
-      },
       GET_LOAN_REQUEST: {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/active`,
         method: 'GET',
+      },
+      GET_LOANS_LIST: {
+        url: `${API_BASIC_URL.SECURED_API}payment/allocaitons`,
+        method: 'GET',
+        mock: LoansMock.LoansRequests,
       },
       GET_LOAN_DETAILS: {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/details`,

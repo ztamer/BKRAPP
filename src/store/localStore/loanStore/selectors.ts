@@ -6,7 +6,9 @@ import { ILoanInitialState, LoanConfiguration } from './types';
 export const getLoanRequestSelector = (state: any) => {
   return state[LOAN_KEY_IN_STORE]?.activeLoanRequest;
 };
-export const getPaymentInitiatorSelector = (state: any) => {
+export const getPaymentInitiatorSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
   return state[LOAN_KEY_IN_STORE]?.initiatePaymentObj;
 };
 export const getLoaderSelector = (state: any) => {
@@ -46,4 +48,24 @@ export const getLoanItemSelector = (state: {
     totalInstallments: number;
     loansSteps: StepsProp;
   };
+};
+
+//? Payment selectors
+
+export const getPaymentLoadingSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isPaymentLoading;
+};
+
+export const getPaymentResponsePayloadSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.paymentResponsePayload;
+};
+
+export const getPaymentFailureSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isPaymentFailed;
 };

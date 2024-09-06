@@ -77,6 +77,7 @@
   },
   "make_payment": {
     "title": "Make a Payment",
+    "payment_method": "Payment method",
     "pay_upcoming_installment": "Pay upcoming installment",
     "enter_payment_amount": "Enter payment amount",
     "allowed_amount": "Allowed up to {{x}} (max amount)",
@@ -97,6 +98,22 @@
       "instapay_description": "Select a payment to Lime on the Instapay app and pay your due installment amount within seconds.",
       "fawry": "Pay with Fawry",
       "fawry_description": "Visit any Fawry outlet and make a payment to Lime using your loan account number."
+    },
+    "fees": {
+      "service_fee": "Service fee",
+      "early_payment_fee": "Early payment fee"
+    },
+    "processing_payment": "Processing your payment.",
+    "processing_payment_timing": "This process might take a few seconds.",
+    "payment_confirmation": {
+      "payment_success": "Your payment was successful!",
+      "payment_success_description_part1": "Payment for ",
+      "payment_success_description_part2": "Loan #",
+      "payment_success_description_part3": "processed successfully. Review your payment details below.",
+      "total_paid_amount": "Total paid amount",
+      "payment_breakdown": "Payment breakdown",
+      "back_to_loan": "Back to Loan",
+      "download_receipt": "Download Receipt PDF"
     }
   }
 }

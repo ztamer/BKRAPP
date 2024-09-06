@@ -39,8 +39,14 @@ const MakePayment = ({
   );
   const handlePayBtn = () => {
     const initPaymentPayload = {
-      amount: totalAmount,
+      amount: totalAmount?.toFixed(2),
+      loanId,
+      installmentsToBePaid,
     };
+    // navigation.navigate(Pages.PAYMENT_CONFIRMATION, {
+    //   paidInstallments: installmentsToBePaid,
+    //   loanId,
+    // });
     dispatch(initiatePaymentAction(initPaymentPayload));
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
       loanId,

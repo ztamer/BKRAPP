@@ -66,7 +66,11 @@ export type UserLoansStackParamList = {
     installmentsToBePaid: LoanSchedule2[];
   };
   [Pages.PAYMENT_PAGE]: undefined;
-  [Pages.PAYMENT_CONFIRMATION]: { itemId: any };
+  [Pages.PAYMENT_CONFIRMATION]: {
+    loanId: number;
+    paidInstallments: LoanSchedule2[];
+    totalAmount: number;
+  };
   [Pages.MY_LOANS]: undefined;
 };
 

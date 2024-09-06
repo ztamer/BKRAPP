@@ -28,6 +28,7 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
+  RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import { ILoanInitialState } from './types';
 
@@ -35,6 +36,9 @@ const initialState: ILoanInitialState = {
   loansList: null,
   loanItem: null,
   loading: false,
+  isPaymentLoading: false,
+  paymentResponsePayload: null,
+  isPaymentFailed: false,
   activeLoanRequest: null,
   initiatePaymentObj: null,
   calculatorConfig: null,
@@ -91,22 +95,36 @@ export const loanReducer = produce(
         draft.initiatePaymentObj = action.payload;
         break;
       case MAKE_LOAN_PAYMENT_NEW_CARD:
-        draft.loading = true;
+        draft.isPaymentLoading = true;
+        draft.isPaymentFailed = false;
+        draft.paymentResponsePayload = null;
         break;
       case MAKE_LOAN_PAYMENT_NEW_CARD_ERROR:
-        draft.loading = false;
+        draft.isPaymentLoading = false;
+        draft.isPaymentFailed = true;
+        draft.paymentResponsePayload = null;
         break;
       case MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS:
-        draft.loading = false;
+        draft.isPaymentLoading = false;
+        draft.isPaymentFailed = false;
+        draft.paymentResponsePayload = action?.payload;
         break;
       case MAKE_LOAN_PAYMENT_SAVED_CARD:
-        draft.loading = true;
+        draft.isPaymentLoading = true;
+        draft.paymentResponsePayload = null;
         break;
       case MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR:
-        draft.loading = false;
+        draft.isPaymentLoading = false;
+        draft.paymentResponsePayload = null;
         break;
       case MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS:
-        draft.loading = false;
+        draft.isPaymentLoading = false;
+        draft.paymentResponsePayload = action?.payload;
+        break;
+      case RESET_MAKE_PAYMENT_STATE:
+        draft.isPaymentLoading = false;
+        draft.paymentResponsePayload = null;
+        draft.isPaymentFailed = false;
         break;
       //? Loans Screen | Installments | Loan Details
       case GET_LOANS_LIST:

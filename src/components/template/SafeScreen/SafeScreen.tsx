@@ -1,4 +1,5 @@
 import { useTheme } from '@/theme';
+<<<<<<< HEAD
 import {
   SafeAreaView,
   StyleProp,
@@ -6,6 +7,9 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
+=======
+import { SafeAreaView, StyleProp, View, ViewStyle } from 'react-native';
+>>>>>>> 722bafe (Integrated Payment process & UI improvements & fixes)
 
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';

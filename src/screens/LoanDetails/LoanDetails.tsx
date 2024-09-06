@@ -351,6 +351,7 @@ const LoanDetails = ({
           <Spacer height={moderateScale(80)} />
         </View>
       </ScrollView>
+      {/* <ProcessPaymentLoader /> */}
     </SafeScreen>
   );
 };

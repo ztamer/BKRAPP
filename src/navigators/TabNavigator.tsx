@@ -48,6 +48,8 @@ const INACTIVE_TAB_COLOR = '#2D3648';
 const screensHiddenTabs = [
   Pages.MAKE_PAYMENT,
   Pages.SELECT_PAYMENT_CARD,
+  Pages.PAYMENT_CONFIRMATION,
+  Pages.PAYMENT_PAGE,
 ] as string[];
 
 function BottomTabNavigator() {
