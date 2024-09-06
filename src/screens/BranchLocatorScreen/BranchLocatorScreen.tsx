@@ -1,12 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { SafeScreen } from '@/components/template';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+} from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
-import { DropDownSelectBox } from '@/components/molecules';
+import { Modals, Pages } from '@/enums/Pages';
+import { Spacer } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
-import { PhoneIcon, SendIcon } from '@/components/atoms/Icons';
+import {
+  DropDownArrowIcon,
+  PhoneIcon,
+  SendIcon,
+} from '@/components/atoms/Icons';
 import {
   BaseText,
   TextVariant,
@@ -16,6 +24,10 @@ import { useTranslation } from 'react-i18next';
 
 import { ImageVariant } from '@/components/atoms';
 import ToggleSwitch from 'toggle-switch-react-native';
+import { LookupModule } from '@/store/localStore';
+import { useDispatch, useSelector } from 'react-redux';
+import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import SelectAreaCity from './SelectAreaCity';
 
 export interface BranchsDataItem {
   key: string;
@@ -24,12 +36,21 @@ export interface BranchsDataItem {
   status: string;
   // value: string | number;
 }
-const handleSelectLevel = () => {};
 
 const BranchLocatorScreen =
   ({}: UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>) => {
+    const dispatch = useDispatch();
     const { layout, gutters, fonts, common, images, borders } = useTheme();
     const { t } = useTranslation(['loan']);
+    const selectCityRef = useRef<BottomSheetModal>();
+    const selectAreaRef = useRef<BottomSheetModal>();
+
+    const governorateList = useSelector(
+      LookupModule.selectors.governorateListSelector,
+    );
+
+    const [governorate, setGovernorate] = useState<string>('');
+    const [area, setArea] = useState<string>('');
     const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(true);
     const BranchsDataItem = [
       {
@@ -85,6 +106,43 @@ const BranchLocatorScreen =
           return 'primary';
       }
     };
+
+    useEffect(() => {
+      dispatch(
+        LookupModule.actions.getGovernorateAction({
+          category: 'governorate_list',
+          name: 'governorates',
+          depth: 1,
+        }),
+      );
+    }, []);
+
+    const citiesList = governorateList?.values?.map((gov: any) => {
+      return {
+        key: gov?.key,
+        value: gov?.value,
+        /* eslint-disable @typescript-eslint/no-shadow */
+        areas: gov?.children?.content?.map((area: any) => {
+          return {
+            /* eslint-disable @typescript-eslint/no-shadow */
+            key: area?.key,
+            value: area?.value,
+          };
+        }),
+      };
+    });
+
+    const selectedAreaS =
+      citiesList?.find((city: any) => {
+        if (governorate) {
+          return city?.value === governorate;
+        }
+
+        return false;
+      })?.areas ?? [];
+
+    console.log('SELECTED AREAS', selectedAreaS);
+
     return (
       <SafeScreen title={'Branch locator'} displayBackIcon>
         <ScrollView showsVerticalScrollIndicator={false}>
@@ -95,33 +153,76 @@ const BranchLocatorScreen =
               gutters.paddingHorizontal_16,
             ]}>
             <View style={[layout.row, gutters.columnGap_5]}>
-              <View style={[layout.col, gutters.rowGap_5]}>
+              <View style={[layout.col, layout.flex_1]}>
                 <BaseText variant={TextVariant.M}>
                   {t('LocatorScreen.City')}
                 </BaseText>
-                <DropDownSelectBox
-                  setSelected={() => handleSelectLevel()}
-                  data={[]}
-                  save={'key'}
-                  placeholder={'Select...'}
-                  search={false}
-                  maxWidth={moderateScale(168)}
-                  boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}
-                />
+                <Spacer height={moderateScale(10)} />
+                <TouchableOpacity
+                  onPress={() => {
+                    selectCityRef.current?.present();
+                  }}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: '#8ABABF',
+                    borderRadius: 12,
+                    padding: 10,
+                    paddingHorizontal: 20,
+                    height: moderateScale(56),
+                    justifyContent: 'center',
+                  }}>
+                  <View
+                    style={[layout.row, layout.center, layout.justifyBetween]}>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={{ fontWeight: '700' }}>
+                      {governorate || 'Select city'}
+                    </BaseText>
+
+                    <DropDownArrowIcon
+                      style={{
+                        alignSelf: 'center',
+                        marginLeft: 10,
+                      }}
+                    />
+                  </View>
+                </TouchableOpacity>
               </View>
-              <View style={[layout.col, gutters.rowGap_5]}>
+              <View style={[layout.col, layout.flex_1]}>
                 <BaseText variant={TextVariant.M}>
                   {t('LocatorScreen.Area')}
                 </BaseText>
-                <DropDownSelectBox
-                  setSelected={() => handleSelectLevel()}
-                  data={[]}
-                  save={'key'}
-                  placeholder={'Select...'}
-                  search={false}
-                  maxWidth={moderateScale(168)}
-                  boxStyles={[{ borderWidth: 1, borderColor: '#8ABABF' }]}
-                />
+                <Spacer height={moderateScale(10)} />
+
+                <TouchableOpacity
+                  onPress={() => {
+                    selectAreaRef.current?.present();
+                  }}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: '#8ABABF',
+                    borderRadius: 12,
+                    padding: 10,
+                    paddingHorizontal: 20,
+                    height: moderateScale(56),
+                    justifyContent: 'center',
+                  }}>
+                  <View
+                    style={[layout.row, layout.center, layout.justifyBetween]}>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={{ fontWeight: '700' }}>
+                      {area || 'Select Area'}
+                    </BaseText>
+
+                    <DropDownArrowIcon
+                      style={{
+                        alignSelf: 'center',
+                        marginLeft: 10,
+                      }}
+                    />
+                  </View>
+                </TouchableOpacity>
               </View>
             </View>
 
@@ -229,6 +330,70 @@ const BranchLocatorScreen =
                     <SendIcon width={18} height={18} />
                   </TouchableOpacity>
                 </View>
+
+                <BottomSheetContainer
+                  name={Modals.SELECT_CITY}
+                  ref={selectCityRef}
+                  handleComponent={() => null}
+                  enableDismissOnClose
+                  onDismiss={() =>
+                    selectCityRef &&
+                    selectCityRef.current &&
+                    selectCityRef.current.close()
+                  }
+                  snapPoints={['50%']}>
+                  <BottomSheetScrollView
+                    style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+                    <CombinedHeaderLayout
+                      isLoading={false}
+                      handleClose={() => {
+                        selectCityRef.current?.close();
+                      }}
+                      actionText={t('LocatorScreen.City')}>
+                      <SelectAreaCity
+                        onChange={value => {
+                          setGovernorate(value);
+                          setTimeout(() => {
+                            selectCityRef.current?.close();
+                          }, 2000);
+                        }}
+                        options={citiesList ?? []}
+                      />
+                    </CombinedHeaderLayout>
+                  </BottomSheetScrollView>
+                </BottomSheetContainer>
+
+                <BottomSheetContainer
+                  name={Modals.SELECT_AREA}
+                  ref={selectAreaRef}
+                  handleComponent={() => null}
+                  enableDismissOnClose
+                  onDismiss={() =>
+                    selectAreaRef &&
+                    selectAreaRef.current &&
+                    selectAreaRef.current.close()
+                  }
+                  snapPoints={['50%']}>
+                  <BottomSheetScrollView
+                    style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+                    <CombinedHeaderLayout
+                      isLoading={false}
+                      handleClose={() => {
+                        selectAreaRef.current?.close();
+                      }}
+                      actionText={t('LocatorScreen.Area')}>
+                      <SelectAreaCity
+                        onChange={value => {
+                          setArea(value);
+                          setTimeout(() => {
+                            selectAreaRef.current?.close();
+                          }, 2000);
+                        }}
+                        options={selectedAreaS ?? []}
+                      />
+                    </CombinedHeaderLayout>
+                  </BottomSheetScrollView>
+                </BottomSheetContainer>
               </View>
             ))}
           </View>

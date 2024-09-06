@@ -34,7 +34,7 @@ const GreetingSection = ({
         style={[
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
-          !isHomeScreen && { paddingTop: moderateScale(80) },
+          !isHomeScreen && { paddingTop: moderateScale(75) },
         ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
