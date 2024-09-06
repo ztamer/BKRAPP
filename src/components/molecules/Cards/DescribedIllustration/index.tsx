@@ -94,7 +94,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         borders.rounded_16,
         backgrounds.light,
         gutters.marginLeft_5,
-
+        gutters.paddingHorizontal_5,
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
         { elevation: 7 },
       ]}>
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingTop: moderateScale(16),
     paddingBottom: moderateScale(5),
-    width: Dim.getHorizontalDimension(160),
+    width: Dim.getHorizontalDimension(170),
     height: Dim.getDimension(160),
     marginVertical: moderateScale(10),
   },
