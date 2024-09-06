@@ -11,6 +11,7 @@ export { default as BusinessIcon } from './BusinessIcon.svg';
 export { default as CalendarIcon } from './CalendarIcon.svg';
 export { default as CalendarSquareIcon } from './CalendarSquareIcon.svg';
 export { default as CameraIcon } from './CameraIcon.svg';
+export { default as ArrowstrokeIcon } from './ArrowstrokeIcon.svg';
 export { default as ConvertIcon } from './ConvertIcon.svg';
 export { default as CarIcon } from './CarIcon.svg';
 export { default as CartIcon } from './CartIcon.svg';

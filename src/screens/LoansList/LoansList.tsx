@@ -12,7 +12,6 @@ import { getLoansListSelector } from '@/store/localStore/loanStore/selectors';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import { LoggerService } from '@platform/rise-frontend-core';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -71,7 +70,6 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
           totalInstallments: item?.loans[0]?.loanSchedule?.length,
           loansSteps,
         }}
-        deleteItem={() => LoggerService.log('delete this item ---', item)}
         showDetails={itemData => {
           if (!itemData) return;
           dispatch(getLoanItemAction(itemData));
@@ -92,8 +90,8 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   };
 
   return (
-    <SafeScreen title={t('Loan_List_Title')}>
-      <ScrollView contentContainerStyle={[gutters.rowGap_10]}>
+    <SafeScreen displayLogo title={t('Loan_List_Title')}>
+      <ScrollView contentContainerStyle={[gutters.rowGap_20]}>
         <View style={[layout.fullWidth, gutters.rowGap_10]}>
           <BaseText style={[fonts.bold, gutters.paddingHorizontal_20]}>
             {t('due_installments', { x: activeLoans?.length })}
@@ -119,17 +117,11 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             ListEmptyComponent={() => (
               <NoDataFound message={t('common:NO_DATA_FOUND')} />
             )}
-            ListFooterComponent={() => (
-              <View
-                style={[
-                  common.dividerLarge,
-                  gutters.marginTop_20,
-                  layout.fullWidth,
-                ]}
-              />
-            )}
           />
         </View>
+        <View
+          style={[common.dividerLarge, layout.fullWidth, gutters.marginTop_5]}
+        />
         <View style={[layout.fullWidth, gutters.rowGap_10]}>
           <BaseText style={[fonts.bold, gutters.paddingHorizontal_15]}>
             {t('past_loans', { x: pastLoans?.length })}

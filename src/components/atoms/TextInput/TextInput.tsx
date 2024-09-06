@@ -99,7 +99,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         {props.label && (
           <Text
             style={[
-              fonts.gray300,
+              fonts.gray500,
               fonts.textLeft,
               fonts.size_14,
               props.labelStyle,

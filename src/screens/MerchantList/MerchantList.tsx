@@ -96,7 +96,8 @@ const MerchantList = ({
       setTitle(
         i18next.language === Languages.AR
           ? merchantCategory.nameAr
-          : merchantCategory.nameEn,
+          : merchantCategory.nameEn.charAt(0).toUpperCase() +
+              merchantCategory.nameEn.substring(1).toLocaleLowerCase(),
       );
       if (
         previousSelectedMerchantType &&
@@ -377,7 +378,7 @@ const MerchantList = ({
         )}
       </View> */}
       <View style={[layout.flex_1, gutters.paddingHorizontal_10]}>
-        <View style={gutters.paddingBottom_5}>
+        <View style={gutters.padding_10}>
           <BaseText
             variant={TextVariant.S}
             color={'gray200'}

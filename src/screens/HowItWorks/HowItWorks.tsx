@@ -63,7 +63,12 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
   return (
     <SafeScreen title={'How it works'} displayBackIcon>
       <ScrollView style={[layout.flex_1]}>
-        <View style={[layout.colVCenter, gutters.marginBottom_80]}>
+        <View
+          style={[
+            gutters.marginBottom_80,
+            gutters.paddingHorizontal_20,
+            gutters.paddingTop_15,
+          ]}>
           {HOW_IT_WORKS_LIST_MOCK.map((item, index) => (
             <IllustratedCardItem
               imgHeight={200}

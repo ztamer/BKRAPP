@@ -278,11 +278,11 @@ const NativeLoanSimulator = ({
       <View
         testID={'brand-img-wrapper'}
         style={{
-          height: 24,
-          width: 100,
+          height: moderateScale(24),
+          width: moderateScale(90),
           position: 'absolute',
-          left: 15,
-          top: -45,
+          left: moderateScale(20),
+          top: moderateScale(-45),
         }}>
         <ImageVariant
           testID={'brand-img'}
@@ -319,6 +319,8 @@ const NativeLoanSimulator = ({
                     borderTopWidth: 0,
                     borderLeftWidth: 0,
                     borderRightWidth: 0,
+                    marginLeft: 0,
+                    paddingHorizontal: 0,
                   },
                   container: {
                     backgroundColor: '#F9FBEA',
@@ -621,7 +623,7 @@ const NativeLoanSimulator = ({
                   gutters.columnGap_5,
                   { alignItems: 'center' },
                 ]}>
-                <Text style={[fonts.size_16]}>View</Text>
+                <Text style={[fonts.size_16, { color: '#565656' }]}>View</Text>
                 <Text
                   style={[
                     fonts.size_16,

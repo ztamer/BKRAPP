@@ -10,8 +10,10 @@ import { Languages } from '@/enums/Languages';
 import { useTranslation } from 'react-i18next';
 import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { CardIcon } from '@/components/atoms/Icons';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 const PaymentMethodsScreen =
   ({}: UserProfileScreenProps<Pages.PAYMENT_METHODS>) => {
@@ -32,69 +34,75 @@ const PaymentMethodsScreen =
           'Visit any Fawry outlet and make a payment to Lime using your loan account number.',
       },
     ];
+    const isUserAuthenticated = useSelector(
+      AuthModule.selectors.getIsLoggedInSelector,
+    );
     return (
       <SafeScreen title={'Payment methods'} displayBackIcon>
         <ScrollView
           style={[layout.flex_1]}
           showsVerticalScrollIndicator={false}>
-          <View style={[gutters.marginBottom_80, gutters.paddingHorizontal_14]}>
-            <IllustratedCardItem
-              key={'payment'}
-              title={
-                i18next.language === Languages.AR
-                  ? t('PaymentMethodScreen.Method')
-                  : t('PaymentMethodScreen.Method')
-              }
-              description={
-                i18next.language === Languages.AR
-                  ? t('PaymentMethodScreen.Method_Descrip')
-                  : t('PaymentMethodScreen.Method_Descrip')
-              }
-              withIllustration
-              illustrationPath={images.paymentMethodsScreen.banner}
-              withBadge
-              imgHeight={200}
-              badgeText={'Quickest'}
-            />
-            <BaseButton
-              type={'darkPrimary'}
-              label={t('PaymentMethodScreen.Btn_Label')}
-              onPress={() => {
-                console.info('Pressed');
-              }}
-              leftIcon={<CardIcon size={moderateScale(20)} />}
-              width={layout.fullWidth}
-              style={[common.borderNone, gutters.marginTop_15]}
-              labelStyle={[{ color: '#C3D72D' }]}
-              withShadow
-            />
+          <View style={[gutters.marginBottom_80]}>
+            <View style={[gutters.paddingHorizontal_20]}>
+              <IllustratedCardItem
+                key={'payment'}
+                title={
+                  i18next.language === Languages.AR
+                    ? t('PaymentMethodScreen.Method')
+                    : t('PaymentMethodScreen.Method')
+                }
+                description={
+                  i18next.language === Languages.AR
+                    ? t('PaymentMethodScreen.Method_Descrip')
+                    : t('PaymentMethodScreen.Method_Descrip')
+                }
+                withIllustration
+                illustrationPath={images.paymentMethodsScreen.banner}
+                withBadge
+                imgHeight={200}
+                badgeText={'Quickest'}
+              />
+              {isUserAuthenticated && (
+                <BaseButton
+                  type={'darkPrimary'}
+                  label={t('PaymentMethodScreen.Btn_Label')}
+                  onPress={() => {
+                    console.info('Pressed');
+                  }}
+                  leftIcon={<CardIcon size={moderateScale(20)} />}
+                  width={layout.fullWidth}
+                  style={[common.borderNone, gutters.marginBottom_30]}
+                  labelStyle={[{ color: '#C3D72D' }]}
+                  withShadow
+                />
+              )}
+            </View>
             <View
               style={[
                 common.dividerLarge,
-                layout.center,
-                layout.itemsCenter,
-                layout.fullWidth,
-                gutters.paddingTop_24,
+                { width: Dim.getHorizontalDimension(400) },
               ]}
             />
-            <BaseText
-              variant={TextVariant.H2}
-              style={[gutters.marginTop_20, gutters.marginBottom_20]}>
-              {t('PaymentMethodScreen.Alternative_Method')}
-            </BaseText>
-            {PAYMENT_METHODS_LIST_MOCK.map(item => (
-              <IllustratedCardItem
-                textVariant={TextVariant.M}
-                isHorizontal
-                imgWidth={70}
-                imgHeight={70}
-                key={item.id}
-                title={item.title}
-                description={item.description}
-                withIllustration
-                illustrationPath={item.illustration}
-              />
-            ))}
+            <View style={[gutters.paddingHorizontal_20]}>
+              <BaseText
+                variant={TextVariant.H2}
+                style={[gutters.marginTop_20, gutters.marginBottom_20]}>
+                {t('PaymentMethodScreen.Alternative_Method')}
+              </BaseText>
+              {PAYMENT_METHODS_LIST_MOCK.map(item => (
+                <IllustratedCardItem
+                  textVariant={TextVariant.M}
+                  isHorizontal
+                  imgWidth={Dim.getHorizontalDimension(70)}
+                  imgHeight={Dim.getDimension(70)}
+                  key={item.id}
+                  title={item.title}
+                  description={item.description}
+                  withIllustration
+                  illustrationPath={item.illustration}
+                />
+              ))}
+            </View>
           </View>
         </ScrollView>
       </SafeScreen>

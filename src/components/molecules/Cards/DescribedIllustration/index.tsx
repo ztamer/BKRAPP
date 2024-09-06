@@ -96,6 +96,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         gutters.marginLeft_5,
 
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
+        { elevation: 7 },
       ]}>
       <View
         style={[
@@ -163,13 +164,13 @@ const styles = StyleSheet.create({
     paddingTop: moderateScale(16),
     paddingBottom: moderateScale(5),
     width: Dim.getHorizontalDimension(160),
-    height: Dim.getDimension(180),
+    height: Dim.getDimension(160),
     marginVertical: moderateScale(10),
   },
   containerHorizontal: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: moderateScale(20),
+    padding: moderateScale(25),
     height: moderateScale(96),
     width: moderateScale(250),
     marginRight: moderateScale(10),
