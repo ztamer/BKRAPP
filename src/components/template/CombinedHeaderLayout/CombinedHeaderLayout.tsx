@@ -10,7 +10,7 @@ type CombinedHeaderLayoutProp = {
   headerTextStyle?: any;
   isLoading?: any;
   handleClose: () => void;
-  children: any;
+  children?: any;
   containerStyle?: ViewStyle;
   textAlign?: 'center' | 'auto' | 'left' | 'right' | 'justify' | undefined;
 };

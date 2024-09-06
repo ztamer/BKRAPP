@@ -31,12 +31,17 @@ import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
-import { AlertModule, UserIdentityModule } from '@/store/localStore';
+import {
+  AlertModule,
+  UserIdentityModule,
+  LookupModule,
+} from '@/store/localStore';
 import TermsAndConditions from '../LoanSimulation/TermsAndConditions';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment-timezone';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { CommonActions } from '@react-navigation/native';
+import EditAddress from '@/screens/LoanSimulation/EditAddress';
 
 const UserInformationScreen = ({
   navigation,
@@ -44,30 +49,32 @@ const UserInformationScreen = ({
   const { layout, common, gutters } = useTheme();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
+  const editAddressRef = useRef<BottomSheetModal>(null);
 
   const [userData, setUserData] = useState<any>(null);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
+  const [addressData, setAddressData] = useState(null);
 
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const isTaskLoading = useSelector(
-    BusinessProcessModule.selectors.continueProcessLoadingSelector,
-  );
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
 
+  const governorateList = useSelector(
+    LookupModule.selectors.governorateListSelector,
+  );
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [newRecievedData, setNewReceivedData] = useState<any>();
 
@@ -277,6 +284,12 @@ const UserInformationScreen = ({
     {},
   );
 
+  const updateAddressData = (values: any) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    setAddressData(values);
+    editAddressRef?.current?.close();
+  };
+
   const dataValifyMapper = (ocrResponse: ValifyOcrResult) => {
     let userDataObj = {};
     if (!isUserAuthenticated) {
@@ -289,9 +302,7 @@ const UserInformationScreen = ({
         showAddressBlock: true,
         form_police_station: ocrResponse.policeStation || '',
         form_governorate: ocrResponse.governorate || '',
-        form_updated_street: ocrResponse?.street,
         form_address_on_id: `${ocrResponse?.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
-        form_updated_police_station: 'اول المنتزه', //TODO: to be updated with address bottom sheet
         form_date_of_birth: moment(ocrResponse.dateOfBirth, [
           'YYYY/MM/DD',
         ]).format('MM/DD/YYYY'),
@@ -313,8 +324,6 @@ const UserInformationScreen = ({
         transactionIdBack: ocrResponse.transactionIdBack || '',
         nbr_dependents: task?.data?.nbr_dependents || 0,
         form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-        form_updated_marital_status: task?.data?.form_marital_status,
-        form_updated_governorate: 'الإسكندرية', //TODO: to be updated with address bottom sheet
         form_email: task?.data?.form_email || '',
         form_employment_type: task?.data?.form_employment_type || 'S',
         approved_amount: task?.data?.approved_amount,
@@ -327,6 +336,10 @@ const UserInformationScreen = ({
         admin_fees: factorMapper?.FEES_PERCENTAGE,
         interest_rate: factorMapper?.TI,
         requested_min_value: factorIntervalMapper?.LA.startValue,
+        ...(maritalStatus
+          ? { form_updated_marital_status: maritalStatus }
+          : {}),
+        ...(addressData || {}),
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
           requestAmount: Number(task?.data?.school_fees),
@@ -347,7 +360,6 @@ const UserInformationScreen = ({
             <TaskScreen
               taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
               task={task}
-              isLoading={isTaskLoading}
               change={event => {
                 if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
                   dispatch(
@@ -396,11 +408,7 @@ const UserInformationScreen = ({
         ref={editMartialStatusRef}
         handleComponent={() => null}
         enableDismissOnClose
-        onDismiss={() =>
-          editMartialStatusRef &&
-          editMartialStatusRef.current &&
-          editMartialStatusRef.current.close()
-        }
+        onDismiss={() => editMartialStatusRef.current?.close()}
         snapPoints={['50%', '50%']}>
         <BottomSheetView
           style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
@@ -421,30 +429,54 @@ const UserInformationScreen = ({
             />
           </CombinedHeaderLayout>
         </BottomSheetView>
+      </BottomSheetContainer>
 
-        <BottomSheetContainer
-          name={Modals.TERMS_AND_CONDITIONS}
-          ref={termsAndConditionsRef}
-          handleComponent={() => null}
-          enableDismissOnClose
-          onDismiss={() =>
-            termsAndConditionsRef &&
-            termsAndConditionsRef.current &&
-            termsAndConditionsRef.current.close()
-          }
-          snapPoints={['100%', '100%']}>
-          <BottomSheetView
-            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-            <CombinedHeaderLayout
-              isLoading={false}
-              handleClose={() => {
-                termsAndConditionsRef.current?.close();
-              }}
-              actionText={t('Terms & conditions')}>
-              <TermsAndConditions termsAndConditions={termsAndConditions} />
-            </CombinedHeaderLayout>
-          </BottomSheetView>
-        </BottomSheetContainer>
+      <BottomSheetContainer
+        name={Modals.EDIT_ADDRESS}
+        ref={editAddressRef}
+        enableDismissOnClose
+        onDismiss={() =>
+          editAddressRef &&
+          editAddressRef.current &&
+          editAddressRef.current.close()
+        }
+        snapPoints={['60%']}>
+        <BottomSheetView>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => editAddressRef?.current?.close()}
+            actionText={'Edit Address'}>
+            <EditAddress
+              defaultGov={task?.data?.form_governorate}
+              governorateList={governorateList}
+              updateAddressData={updateAddressData}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.TERMS_AND_CONDITIONS}
+        ref={termsAndConditionsRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() =>
+          termsAndConditionsRef &&
+          termsAndConditionsRef.current &&
+          termsAndConditionsRef.current.close()
+        }
+        snapPoints={['100%', '100%']}>
+        <BottomSheetView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              termsAndConditionsRef.current?.close();
+            }}
+            actionText={t('Terms & conditions')}>
+            <TermsAndConditions termsAndConditions={termsAndConditions} />
+          </CombinedHeaderLayout>
+        </BottomSheetView>
       </BottomSheetContainer>
     </>
   );

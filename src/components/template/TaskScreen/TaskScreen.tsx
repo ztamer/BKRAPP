@@ -1,14 +1,13 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
-import { ActivityIndicator, StyleProp, TextStyle, View } from 'react-native';
+import { StyleProp, TextStyle, View } from 'react-native';
 
 import TaskContainer from './TaskContainer';
 
 interface TaskProps {
   taskName: string;
   task: any;
-  isLoading: any;
   title?: string;
   subTitle?: string;
   complete?: boolean;
@@ -50,24 +49,18 @@ const TaskScreen = (props: TaskProps) => {
         </BaseText>
       )}
       <View>
-        {props?.isLoading ? (
-          <View style={[layout.flex_1, layout.justifyCenter]}>
-            <ActivityIndicator size={'large'} />
-          </View>
-        ) : (
-          <TaskContainer
-            ocrUser={props?.ocrUser ? props?.ocrUser : null}
-            complete={props?.complete}
-            onCustomEvent={props?.onCustomEvent}
-            onChange={props?.change}
-            onProcessEnd={props?.onProcessEnd}
-            task={props?.task}
-            name={props?.taskName}
-            setWebViewHeight={props?.setWebViewHeight}
-            submissionData={props?.submissionData}
-            bgColor={props?.bgColor}
-          />
-        )}
+        <TaskContainer
+          ocrUser={props?.ocrUser ? props?.ocrUser : null}
+          complete={props?.complete}
+          onCustomEvent={props?.onCustomEvent}
+          onChange={props?.change}
+          onProcessEnd={props?.onProcessEnd}
+          task={props?.task}
+          name={props?.taskName}
+          setWebViewHeight={props?.setWebViewHeight}
+          submissionData={props?.submissionData}
+          bgColor={props?.bgColor}
+        />
       </View>
     </View>
   );

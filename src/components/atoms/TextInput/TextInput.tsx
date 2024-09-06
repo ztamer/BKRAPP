@@ -17,7 +17,6 @@ import { Dim } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
-import { rgba } from 'polished';
 import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
@@ -149,7 +148,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             ]}
             value={props.value}
             placeholder={props.placeholder ?? props.label ?? ''}
-            placeholderTextColor={rgba('#0D4261', 0.5)}
+            placeholderTextColor={'#BEBEBE'}
             onChangeText={handleTextChange}
             onFocus={handleFocus}
             onBlur={handleBlur}

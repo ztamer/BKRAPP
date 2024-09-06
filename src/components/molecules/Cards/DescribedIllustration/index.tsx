@@ -94,6 +94,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         borders.rounded_16,
         backgrounds.light,
         gutters.marginLeft_5,
+
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
         { elevation: 7 },
       ]}>

@@ -25,6 +25,7 @@ type CheckNowProps = {
   showDetailsSection?: boolean;
   showPagination?: boolean;
   exploreMoreBtn?: boolean;
+  style?: StyleProp<ViewStyle>[];
 };
 
 const BestDealsSection = ({
@@ -33,6 +34,7 @@ const BestDealsSection = ({
   showDetailsSection = true,
   showPagination = false,
   exploreMoreBtn = true,
+  style,
 }: CheckNowProps) => {
   const { fonts, gutters, layout, borders, backgrounds, images } = useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
@@ -62,8 +64,8 @@ const BestDealsSection = ({
             style={[
               backgrounds.primary,
               layout.fullHeight,
-              gutters.rowGap_14,
               borders.rounded_16,
+
               isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
             <ImageVariant
@@ -78,18 +80,30 @@ const BestDealsSection = ({
             />
             <View
               style={[
-                gutters.padding_16,
                 layout.justifyBetween,
                 layout.fullHeight,
+                gutters.paddingVertical_12,
+                gutters.paddingHorizontal_16,
               ]}>
-              <View style={[layout.justifyBetween, gutters.columnGap_10]}>
-                <Text style={[fonts.bold, fonts.size_18, fonts.textLight]}>
+              <View style={[layout.justifyBetween, { columnGap: 8 }]}>
+                <Text
+                  style={[
+                    fonts.bold,
+                    fonts.size_18,
+                    fonts.textLight,
+                    { lineHeight: moderateScale(32) },
+                  ]}>
                   {i18next.language === Languages.AR
                     ? dealsList[item].titleAR
                     : dealsList[item].titleEN}
                 </Text>
                 <Text
-                  style={[fonts.textLight, fonts.size_14, layout.width80]}
+                  style={[
+                    fonts.textLight,
+                    fonts.size_14,
+                    layout.width70,
+                    { lineHeight: moderateScale(24) },
+                  ]}
                   numberOfLines={4}>
                   {i18next.language === Languages.AR
                     ? dealsList[item].descriptionAR
@@ -113,7 +127,7 @@ const BestDealsSection = ({
   };
 
   return (
-    <View>
+    <View style={[style]}>
       <View>
         <Carousel
           style={{ padding: 0, margin: 0 }}

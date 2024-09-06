@@ -1,5 +1,5 @@
 import { useTheme } from '@/theme';
-import { SafeAreaView, View, ViewStyle } from 'react-native';
+import { SafeAreaView, StyleProp, View, ViewStyle } from 'react-native';
 
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -21,8 +21,8 @@ export type PropsType = {
   centerChildren?: boolean;
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
+  style?: StyleProp<ViewStyle>[];
   displayLogo?: boolean;
-  style?: ViewStyle;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
 } & PropsWithChildren;

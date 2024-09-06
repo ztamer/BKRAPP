@@ -52,48 +52,51 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   );
 
   return (
-    <View style={[gutters.marginVertical_10, gutters.rowGap_10, style]}>
-      <BaseText
-        variant={TextVariant.XL}
-        weight={TextWeight.Bold}
-        textAlign={'left'}>
-        {t('Featured')}
-      </BaseText>
-      <FlatList
-        data={features?.content ?? []}
-        renderItem={renderFeaturedItem}
-        horizontal
-        style={{ paddingVertical: moderateScale(10) }}
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-        keyExtractor={(item: any) => `featured-${item.id}`}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        onEndReached={handleEndReached}
-        ListEmptyComponent={() => {
-          if (featuresLoading) {
-            return (
-              <>
-                <SkeletonCard
-                  width={moderateScale(200)}
-                  height={moderateScale(50)}
-                  style={styles.skeleton}
-                />
-                <SkeletonCard
-                  width={moderateScale(200)}
-                  height={moderateScale(50)}
-                  style={styles.skeleton}
-                />
-                <SkeletonCard
-                  width={moderateScale(200)}
-                  height={moderateScale(50)}
-                  style={styles.skeleton}
-                />
-              </>
-            );
-          }
-          return null;
-        }}
-      />
+    <View style={[gutters.marginBottom_12]}>
+      <View style={[style]}>
+        <BaseText
+          variant={TextVariant.XL}
+          weight={TextWeight.Bold}
+          textAlign={'left'}>
+          {t('Featured')}
+        </BaseText>
+      </View>
+      <View style={[gutters.marginLeft_20]}>
+        <FlatList
+          data={features?.content ?? []}
+          renderItem={renderFeaturedItem}
+          horizontal
+          // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+          keyExtractor={(item: any) => `featured-${item.id}`}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+          onEndReached={handleEndReached}
+          ListEmptyComponent={() => {
+            if (featuresLoading) {
+              return (
+                <>
+                  <SkeletonCard
+                    width={moderateScale(200)}
+                    height={moderateScale(50)}
+                    style={styles.skeleton}
+                  />
+                  <SkeletonCard
+                    width={moderateScale(200)}
+                    height={moderateScale(50)}
+                    style={styles.skeleton}
+                  />
+                  <SkeletonCard
+                    width={moderateScale(200)}
+                    height={moderateScale(50)}
+                    style={styles.skeleton}
+                  />
+                </>
+              );
+            }
+            return null;
+          }}
+        />
+      </View>
     </View>
   );
 };
