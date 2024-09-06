@@ -68,7 +68,9 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             gutters.paddingVertical_14,
           ]}>
           {!isUserAuthenticated && (
-            <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
+            <LoginCard
+              extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
+            />
           )}
           {isUserAuthenticated && loanRequest && (
             <LoanCard
@@ -86,18 +88,23 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
             />
           )}
 
-          <BestDealsSection showPagination onPress={() => {}} />
+          <BestDealsSection
+            style={[gutters.marginBottom_30]}
+            showPagination
+            onPress={() => {}}
+          />
           <FeaturedSection
-            style={[gutters.marginHorizontal_20]}
+            style={[gutters.marginHorizontal_20, gutters.marginBottom_20]}
             onPress={(item: any) => {
               navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
                 orgDetails: item,
               });
             }}
           />
-          <View style={[gutters.marginHorizontal_20]}>
-            <MerchantGroupsSection onPress={id => handleMerchantSelected(id)} />
-          </View>
+          <MerchantGroupsSection
+            onPress={id => handleMerchantSelected(id)}
+            style={[gutters.marginHorizontal_20, gutters.marginTop_10]}
+          />
         </View>
         <Spacer height={moderateScale(200)} />
       </SafeAreaView>

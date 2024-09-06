@@ -86,6 +86,7 @@ const images = () => {
       successPlant: require('./assets/animations/success-plant.json'),
       wobblingLemon: require('./assets/animations/wobbling-lemon-sms.json'),
     },
+    emptyNotification: require('./assets/images/illustration/empty_notification_illustration.png'),
   };
 };
 export default images;

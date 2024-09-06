@@ -26,3 +26,4 @@ export { default as NavigationRightArrowIcon } from './NavigationRightArrowIcon.
 export { default as DropDownArrowIcon } from './dropdown-arrow.svg';
 export { default as SuccessCheckBoxIcon } from './SuccessCheckboxIcon.svg';
 export { default as EmptyCheckboxIcon } from './EmptyCheckboxIcon.svg';
+export { default as TimeIcon } from './ClockIcon.svg';

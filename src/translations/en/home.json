@@ -5,5 +5,11 @@
   "Cost_Label": "تكلفة لـ",
   "Tenure_Label": "المدة",
   "Interest_Rate": "سعر الفائدة:",
-  "Monthly_Rate": "الدفعة الشهرية المقدرة"
+  "Monthly_Rate": "الدفعة الشهرية المقدرة",
+  "notifications": "Notifications",
+  "empty_notifications_title": "No notifications yet!",
+  "empty_notifications_description": "Keep an eye out for notifications, they'll be popping up here soon! In the meantime, explore Lime!",
+  "empty_notifications_action_text": "Back to Home",
+  "recent_searches": "Recent searches",
+  "search_suggestions": "Search suggestions"
 }

@@ -44,6 +44,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         layout.right0,
         layout.left0,
         isRTL && layout.rowReverse,
+
         { height: moderateScale(70), zIndex: 2 },
       ]}>
       <Animated.View
@@ -51,7 +52,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           layout.absolute,
           layout.fullWidth,
           layout.bottom0,
-          backgrounds.light,
+          backgrounds.base,
           stylez,
         ]}
       />
@@ -61,7 +62,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           layout.row,
           layout.justifyBetween,
           layout.rowHCenter,
-          gutters.paddingHorizontal_14,
+          gutters.paddingHorizontal_20,
         ]}>
         <View style={[{ flex: 0.7 }]}>
           <ImageVariant
@@ -81,8 +82,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           {showSearchBtn && (
             <TouchableOpacity onPress={onSearchPress} style={{ elevation: 5 }}>
               <CustomSearchIcon
-                width={moderateScale(48)}
-                height={moderateScale(48)}
+                width={moderateScale(40)}
+                height={moderateScale(40)}
               />
             </TouchableOpacity>
           )}
@@ -90,8 +91,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             onPress={onNotificationPress}
             style={{ elevation: 5 }}>
             <CustomNotificationIcon
-              width={moderateScale(48)}
-              height={moderateScale(48)}
+              width={moderateScale(40)}
+              height={moderateScale(40)}
             />
           </TouchableOpacity>
         </View>
