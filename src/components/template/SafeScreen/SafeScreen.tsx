@@ -53,7 +53,12 @@ function SafeScreen({
         {displayLogo && (
           <View
             style={[
-              { width: moderateScale(80), height: moderateScale(70) },
+              {
+                width: moderateScale(95),
+                height: moderateScale(60),
+                resizeMode: 'contain',
+              },
+
               layout.absolute,
             ]}>
             <ImageVariant
