@@ -34,13 +34,13 @@ const GreetingSection = ({
         style={[
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
-          !isHomeScreen && { paddingTop: moderateScale(80) },
+          !isHomeScreen && { paddingTop: moderateScale(75) },
         ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
             {isHomeScreen ? t('Greeting') : 'My profile'}
           </Text>
-          <Text style={[fonts.textDark, { lineHeight: 24 }]}>
+          <Text style={[fonts.textDark]}>
             {isHomeScreen
               ? t('App_Description')
               : 'You’re not currently signed in.'}

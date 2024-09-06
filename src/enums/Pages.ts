@@ -53,6 +53,8 @@ export enum Modals {
   EDUCATION_LEVEL_SELECTION = 'EducationLevelSelection',
   GRADE_SELECTION = 'GradeSelection',
   SCAN_CONFIRM = 'ScanConfirm',
+  SELECT_CITY = 'SELECT_CITY',
+  SELECT_AREA = 'SELECT_AREA',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',

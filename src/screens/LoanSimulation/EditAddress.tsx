@@ -1,35 +1,19 @@
 import { View, StyleSheet } from 'react-native';
-import React, { useEffect, useState } from 'react';
 import { BaseButton, BaseText } from '@/components/atoms';
 import DropDownSelectBox from '@/components/molecules/DropDownSelectBox';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
 
 const EditAddress = ({
   governorateList = [],
-  defaultAddress,
   defaultGov,
   updateAddressData,
 }: any) => {
-  const {
-    layout,
-    gutters,
-    backgrounds,
-
-    colors,
-  } = useTheme();
-  const [fullAddress, setFullAddress] = useState('');
-  const [policeStation, setPoliceStation] = useState('');
-  const [governorate, setGovernorate] = useState('');
-
-  useEffect(() => {
-    if (defaultAddress) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      setFullAddress(defaultAddress);
-    }
-  }, [defaultAddress]);
+  const { layout, gutters, backgrounds, colors } = useTheme();
 
   const citiesList = governorateList?.values?.map((gov: any) => {
     return {
@@ -48,100 +32,160 @@ const EditAddress = ({
     (gov: any) => gov?.value === defaultGov,
   );
 
-  const selectedArea = citiesList?.find((city: any) => {
-    if (governorate) {
-      return city?.value === governorate;
-    }
-    if (defaultGov) {
-      return city?.value === defaultGov;
-    }
-    return false;
-  })?.areas;
+  const validationSchema = Yup.object().shape({
+    governorate: Yup.string().required('Governorate is required'),
+    policeStation: Yup.string().required('Area is required'),
+    street: Yup.string().required('Street address is required'),
+  });
 
-  const handleSelectLevel = () => {
+  const handleSubmitForm = (values: {
+    governorate: string;
+    policeStation: string;
+    street: string;
+  }) => {
+    const { governorate, policeStation, street } = values;
     const dataToSend = {
-      form_governorate: governorate,
-      form_address_on_id: fullAddress,
-      form_updated_street: fullAddress,
-      form_updated_police_station: policeStation,
-      form_updated_governorate: governorate,
+      form_address_on_id: `${governorate} ${policeStation} ${street}`,
+      ...(street ? { form_updated_street: street } : {}),
+      ...(policeStation ? { form_updated_police_station: policeStation } : {}),
+      ...(governorate ? { form_updated_governorate: governorate } : {}),
     };
+
     updateAddressData(dataToSend);
   };
-  return (
-    <View style={[{ width: '100%', padding: 15 }]}>
-      <View style={[layout.col, gutters.rowGap_5, gutters.paddingBottom_20]}>
-        <BaseText variant={TextVariant.M}>Governorate</BaseText>
-        <DropDownSelectBox
-          boxStyles={{
-            width: '100%',
-          }}
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          setSelected={(val: any) => setGovernorate(val)}
-          data={citiesList}
-          save={'key'}
-          placeholder={'Select...'}
-          defaultOption={defaultGovValue}
-          search={false}
-          dropdownSelectedItemStyles={[
-            backgrounds.primary,
-            { color: colors.gray800 },
-          ]}
-          inputStyles={[styles.textStyle]}
-          dropdownTextStyles={{ color: colors.gray800 }}
-          maxWidth={moderateScale(168)}
-        />
-      </View>
-      <View style={[layout.col, gutters.rowGap_5]}>
-        <BaseText variant={TextVariant.M}>Area</BaseText>
-        <DropDownSelectBox
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-          setSelected={(val: any) => setPoliceStation(val)}
-          data={selectedArea ?? []}
-          save={'key'}
-          boxStyles={{
-            width: '100%',
-          }}
-          inputStyles={[styles.textStyle]}
-          placeholder={'Select...'}
-          search={false}
-          maxWidth={moderateScale(168)}
-          dropdownSelectedItemStyles={[
-            backgrounds.primary,
-            { color: 'colors.gray800' },
-          ]}
-          dropdownTextStyles={{ color: colors.gray800 }}
-        />
-        <BaseText style={[gutters.paddingTop_20]} variant={TextVariant.M}>
-          Full address
-        </BaseText>
 
-        <TextInput
-          value={fullAddress}
-          isBottomSheet
-          style={{
-            backgroundColor: 'red',
-            color: 'red',
-          }}
-          onChange={event => {
-            const { text } = event.nativeEvent;
-            setFullAddress(text);
-          }}
-        />
-      </View>
-      <View style={[gutters.paddingTop_20]}>
-        <BaseButton
-          label={'Update'}
-          type={'darkPrimary'}
-          width={'100%'}
-          labelStyle={{
-            color: colors.primaryLime,
-          }}
-          withShadow
-          onPress={handleSelectLevel}
-        />
-      </View>
-    </View>
+  return (
+    <Formik
+      initialValues={{ governorate: '', policeStation: '', street: '' }}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmitForm}>
+      {({
+        handleBlur,
+        handleSubmit,
+        setFieldValue,
+        values,
+        errors,
+        touched,
+        isValid,
+        dirty,
+      }) => (
+        <View style={[{ width: '100%', padding: 15 }]}>
+          <View style={[layout.col, gutters.paddingBottom_20]}>
+            <View style={layout.row}>
+              <BaseText variant={TextVariant.M}>Governorate</BaseText>
+              <BaseText variant={TextVariant.M} color={'error'}>
+                *
+              </BaseText>
+            </View>
+            <DropDownSelectBox
+              boxStyles={{
+                width: '100%',
+              }}
+              setSelected={(val: any) => {
+                setFieldValue('governorate', val);
+              }}
+              data={citiesList}
+              save={'key'}
+              placeholder={'Select...'}
+              defaultOption={defaultGovValue}
+              search={false}
+              dropdownSelectedItemStyles={[
+                backgrounds.primary,
+                { color: colors.gray800 },
+              ]}
+              inputStyles={[styles.textStyle]}
+              dropdownTextStyles={{ color: colors.gray800 }}
+              maxWidth={moderateScale(168)}
+            />
+            {touched.governorate && errors.governorate && (
+              <BaseText variant={TextVariant.S} color={'error'}>
+                {errors.governorate}
+              </BaseText>
+            )}
+          </View>
+
+          <View style={[layout.col, gutters.rowGap_5]}>
+            <View style={layout.row}>
+              <BaseText variant={TextVariant.M}>Area</BaseText>
+              <BaseText variant={TextVariant.M} color={'error'}>
+                *
+              </BaseText>
+            </View>
+            <DropDownSelectBox
+              setSelected={(val: any) => {
+                setFieldValue('policeStation', val);
+              }}
+              data={
+                citiesList?.find(
+                  (city: any) =>
+                    city?.value === values.governorate ||
+                    city?.value === defaultGov,
+                )?.areas ?? []
+              }
+              save={'key'}
+              boxStyles={{
+                width: '100%',
+              }}
+              inputStyles={[styles.textStyle]}
+              placeholder={'Select...'}
+              search={false}
+              maxWidth={moderateScale(168)}
+              dropdownSelectedItemStyles={[
+                backgrounds.primary,
+                { color: 'colors.gray800' },
+              ]}
+              dropdownTextStyles={{ color: colors.gray800 }}
+            />
+            {touched.policeStation && errors.policeStation && (
+              <BaseText variant={TextVariant.S} color={'error'}>
+                {errors.policeStation}
+              </BaseText>
+            )}
+          </View>
+
+          <View style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
+            <View style={layout.row}>
+              <BaseText variant={TextVariant.M}>Full address</BaseText>
+              <BaseText variant={TextVariant.M} color={'error'}>
+                *
+              </BaseText>
+            </View>
+            <TextInput
+              value={values.street}
+              isBottomSheet
+              style={{
+                backgroundColor: 'red',
+                color: 'red',
+              }}
+              onChange={event => {
+                const { text } = event.nativeEvent;
+                setFieldValue('street', text);
+              }}
+              onBlur={handleBlur('street')}
+            />
+            {touched.street && errors.street && (
+              <BaseText variant={TextVariant.S} color={'error'}>
+                {errors.street}
+              </BaseText>
+            )}
+          </View>
+
+          <View style={[gutters.paddingTop_20]}>
+            <BaseButton
+              label={'Update'}
+              type={'darkPrimary'}
+              disabled={!dirty || !isValid}
+              width={'100%'}
+              labelStyle={{
+                color: colors.primaryLime,
+              }}
+              withShadow
+              onPress={handleSubmit}
+            />
+          </View>
+        </View>
+      )}
+    </Formik>
   );
 };
 
