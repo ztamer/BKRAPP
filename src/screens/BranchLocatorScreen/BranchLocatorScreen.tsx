@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
@@ -47,6 +52,10 @@ const BranchLocatorScreen =
 
     const governorateList = useSelector(
       LookupModule.selectors.governorateListSelector,
+    );
+
+    const isLoading = useSelector(
+      LookupModule.selectors.isGettingGovernorateSelector,
     );
 
     const [governorate, setGovernorate] = useState<string>('');
@@ -350,15 +359,19 @@ const BranchLocatorScreen =
                         selectCityRef.current?.close();
                       }}
                       actionText={t('LocatorScreen.City')}>
-                      <SelectAreaCity
-                        onChange={value => {
-                          setGovernorate(value);
-                          setTimeout(() => {
-                            selectCityRef.current?.close();
-                          }, 2000);
-                        }}
-                        options={citiesList ?? []}
-                      />
+                      {isLoading ? (
+                        <ActivityIndicator size={'large'} />
+                      ) : (
+                        <SelectAreaCity
+                          onChange={value => {
+                            setGovernorate(value);
+                            setTimeout(() => {
+                              selectCityRef.current?.close();
+                            }, 2000);
+                          }}
+                          options={citiesList ?? []}
+                        />
+                      )}
                     </CombinedHeaderLayout>
                   </BottomSheetScrollView>
                 </BottomSheetContainer>

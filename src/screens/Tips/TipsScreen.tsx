@@ -8,7 +8,6 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { OnboardingStackParamList } from '@/types/navigation';
-import { CommonActions, useNavigation } from '@react-navigation/native';
 import useTheme from '@/theme/hooks/useTheme';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { Pages } from '@/enums/Pages';
@@ -33,18 +32,11 @@ export type TipsScreenNavigationProp = StackNavigationProp<
 
 function TipsScreen() {
   const { layout, gutters, fonts, images, backgrounds } = useTheme();
-  const navigation = useNavigation<TipsScreenNavigationProp>();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common']);
   const handleButtonPress = () => {
     if (progressIndex === 2) {
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0, // Set the index to  0 to start at the first screen in the BottomTabNavigator
-          routes: [{ name: 'Home' }], // Specify the route name for the Home screen
-        }),
-      );
       setOnBoarding(true);
     } else {
       carouselRef.current?.scrollTo({ index: progressIndex + 1 });

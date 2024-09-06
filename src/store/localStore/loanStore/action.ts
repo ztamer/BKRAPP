@@ -25,12 +25,16 @@ import {
   MAKE_LOAN_PAYMENT_SAVED_CARD,
   MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
+  RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import {
   DetailedFinanceRequest,
   IGetLoanDetailsRequest,
   ILoanDetails,
   ILoanRequest,
+  IPaymentResponse,
+  IStartPaymentSession,
+  IStartPaymentSessionResponse,
 } from './types';
 
 export const getCalculatorConfigAction = (name?: any) => ({
@@ -66,13 +70,15 @@ export const clearGetActiveLoanRequestAction = () => ({
   type: CLEAR_ACTIVE_LOAD_REQUEST_SUCCESS,
 });
 
-export const initiatePaymentAction = (req?: any) => ({
+export const initiatePaymentAction = (payload?: IStartPaymentSession) => ({
   type: INITIATE_LOAN_PAYMENT,
-  payload: req,
+  payload,
 });
-export const successInitiatePaymentAction = (req?: any) => ({
+export const successInitiatePaymentAction = (
+  payload?: IStartPaymentSessionResponse,
+) => ({
   type: INITIATE_LOAN_PAYMENT_SUCCESS,
-  payload: req,
+  payload,
 });
 
 export const errorInitiatePaymentAction = (error: any) => ({
@@ -83,9 +89,11 @@ export const makeNewCardPaymentAction = (req?: any) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD,
   payload: req,
 });
-export const successMakeNewCardPaymentAction = (req?: any) => ({
+export const successMakeNewCardPaymentAction = (
+  payload?: IPaymentResponse,
+) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
-  payload: req,
+  payload,
 });
 
 export const errorMakeNewCardPaymentAction = (error: any) => ({
@@ -105,6 +113,10 @@ export const successMakeOldCardPaymentAction = (req?: any) => ({
 export const errorMakeOldCardPaymentAction = (error: any) => ({
   type: MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   payload: error,
+});
+
+export const resetMakePaymentState = () => ({
+  type: RESET_MAKE_PAYMENT_STATE,
 });
 
 //? Loans Screen | Installments | Loan Details

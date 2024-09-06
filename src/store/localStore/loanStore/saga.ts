@@ -33,7 +33,12 @@ import {
 } from '@platform/rise-frontend-core';
 import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
-import { IGetLoanDetailsRequest, ILoanDetails } from './types';
+import {
+  IGetLoanDetailsRequest,
+  ILoanDetails,
+  IPaymentResponse,
+  IStartPaymentSession,
+} from './types';
 
 function* getLoansListSaga(): Generator<any, any, any> {
   try {
@@ -98,16 +103,23 @@ function* fetchLoanRequest(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* initiatePayment(data: AnyAction): Generator<any, any, any> {
+function* initiatePayment({
+  payload,
+}: SagaPayload<IStartPaymentSession>): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const currentActiveLoan: Response = yield loanServices.initiateLoanPayment(
-      data?.payload,
+    const currentActiveLoan: string = yield loanServices.initiateLoanPayment({
+      amount: parseFloat(payload?.amount),
+    });
+    yield put(
+      successInitiatePaymentAction({
+        ...payload,
+        sessionId: currentActiveLoan,
+      }),
     );
-    yield put(successInitiatePaymentAction(currentActiveLoan));
   } catch (e) {
     yield put(errorInitiatePaymentAction(e));
     LoggerService.error(e);
@@ -119,7 +131,7 @@ function* lancePayment(data: AnyAction): Generator<any, any, any> {
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const paymentResponse: Response =
+    const paymentResponse: IPaymentResponse =
       yield loanServices.makeLoanPaymentWithCard(data?.payload);
     yield put(successMakeNewCardPaymentAction(paymentResponse));
   } catch (e) {

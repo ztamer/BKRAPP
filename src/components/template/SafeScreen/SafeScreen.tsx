@@ -1,5 +1,15 @@
 import { useTheme } from '@/theme';
+<<<<<<< HEAD
+import {
+  SafeAreaView,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from 'react-native';
+=======
 import { SafeAreaView, StyleProp, View, ViewStyle } from 'react-native';
+>>>>>>> 722bafe (Integrated Payment process & UI improvements & fixes)
 
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -21,7 +31,7 @@ export type PropsType = {
   centerChildren?: boolean;
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
-  style?: StyleProp<ViewStyle>[];
+  style?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   displayLogo?: boolean;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
@@ -51,13 +61,9 @@ function SafeScreen({
       <View
         style={[layout.rowHCenter, displayLogo && gutters.marginHorizontal_20]}>
         {displayLogo && (
-          <View
-            style={[
-              { width: moderateScale(80), height: moderateScale(70) },
-              layout.absolute,
-            ]}>
+          <View style={[layout.absolute, { top: 5 }]}>
             <ImageVariant
-              style={[layout.fullWidth, layout.fullHeight]}
+              style={[layout.fullWidth, layout.fullHeight, styles.topImage]}
               source={images.completeLogo}
               resizeMode={'contain'}
             />
@@ -133,5 +139,11 @@ function SafeScreen({
     </SafeAreaView>
   );
 }
-
+const styles = StyleSheet.create({
+  topImage: {
+    height: moderateScale(60),
+    width: moderateScale(95),
+    resizeMode: 'contain',
+  },
+});
 export default SafeScreen;

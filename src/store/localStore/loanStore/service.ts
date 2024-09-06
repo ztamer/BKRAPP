@@ -85,25 +85,13 @@ export class LoanServices {
    */
 
   initiateLoanPayment(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().PRIVATE.PAYMENT
-            .INITIATE_PAYMENT,
-          {},
-          {
-            queryParams: { ...value },
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
-        )
-        .then((data: any) => {
-          resolve(data);
-        })
-        .catch((error: any) => {
-          reject(error);
-        });
+    const endpoint =
+      this.applicationContext.getApiConfig().PRIVATE.PAYMENT.INITIATE_PAYMENT;
+
+    return this.apiService.invoke(endpoint, null, {
+      queryParams: {
+        ...value,
+      },
     });
   }
   /**

@@ -52,7 +52,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
       case 'secondary':
         return backgrounds.secondary;
       case 'primaryLight':
-        return backgrounds.primaryLight600;
+        return backgrounds.primaryLight500;
       default:
         return backgrounds.light;
     }

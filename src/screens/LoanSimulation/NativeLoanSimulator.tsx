@@ -32,8 +32,7 @@ import LinearGradient from 'react-native-linear-gradient';
 const NativeLoanSimulator = ({
   navigation,
 }: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { images, fonts, layout, gutters, borders, colors, backgrounds } =
-    useTheme();
+  const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const [resultSet, setResultSet] = useState<any>(null);
@@ -109,7 +108,7 @@ const NativeLoanSimulator = ({
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
-        routes: [{ name: 'Home' }],
+        routes: [{ name: Pages.HOME_SCREEN }],
       }),
     );
   };
@@ -273,24 +272,9 @@ const NativeLoanSimulator = ({
 
   return (
     <SafeScreen
-      title={'Calculator'}
+      title={Pages.CALCULATOR}
+      displayLogo
       style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
-      <View
-        testID={'brand-img-wrapper'}
-        style={{
-          height: moderateScale(24),
-          width: moderateScale(90),
-          position: 'absolute',
-          left: moderateScale(20),
-          top: moderateScale(-45),
-        }}>
-        <ImageVariant
-          testID={'brand-img'}
-          style={[layout.fullHeight, layout.fullWidth]}
-          source={images.completeLogo}
-          sourceDark={images.completeLogo}
-        />
-      </View>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[layout.colVCenter]}>
           <View style={gutters.rowGap_24}>

@@ -2,8 +2,6 @@ import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
-import { useNavigation } from '@react-navigation/native';
-import { Pages } from '@/enums/Pages';
 import { GreetingSection } from '@/components/organism';
 import React from 'react';
 import Animated, {
@@ -18,9 +16,9 @@ interface BusinessProcessWrapperProps {
   showLogo?: boolean;
   showSearchBtn?: boolean;
   showBackButton?: boolean;
-  onSearchPress?: () => void;
-  onNotificationPress?: () => void;
   isHomeScreen?: boolean;
+  withGreeting?: boolean;
+  isProfileScreen?: boolean;
 }
 function BusinessProcessWrapper({
   children,
@@ -28,9 +26,9 @@ function BusinessProcessWrapper({
   showLogo,
   showSearchBtn = false,
   showBackButton,
-  onSearchPress,
-  onNotificationPress,
   isHomeScreen = false,
+  withGreeting = false,
+  isProfileScreen = false,
 }: BusinessProcessWrapperProps) {
   const translationY = useSharedValue(0);
 
@@ -38,33 +36,16 @@ function BusinessProcessWrapper({
     translationY.value = event.contentOffset.y;
   });
   const { layout, gutters, backgrounds } = useTheme();
-  const navigation = useNavigation();
-  const routeName =
-    navigation?.getState?.()?.routes?.[navigation?.getState?.()?.index ?? 0]
-      ?.name ?? '';
-  const renderHeader = () => {
-    if (routeName === Pages.HOME_SCREEN) {
+
+  const renderHeader = (showGreetingHeader: boolean) => {
+    if (showGreetingHeader) {
       return (
         <>
-          <HomeHeader
-            onNotificationPress={onNotificationPress}
-            onSearchPress={onSearchPress}
-            scroll={translationY}
+          <HomeHeader showSearchBtn={showSearchBtn} scroll={translationY} />
+          <GreetingSection
+            isHomeScreen={isHomeScreen}
+            isProfileScreen={isProfileScreen}
           />
-          <GreetingSection />
-        </>
-      );
-    }
-    if (routeName === Pages.PROFILE_SCREEN) {
-      return (
-        <>
-          <HomeHeader
-            onNotificationPress={onNotificationPress}
-            onSearchPress={onSearchPress}
-            showSearchBtn={showSearchBtn}
-            scroll={translationY}
-          />
-          <GreetingSection isHomeScreen={false} isProfileScreen />
         </>
       );
     }
@@ -78,7 +59,7 @@ function BusinessProcessWrapper({
   };
   return (
     <View style={[layout.flex_1, backgrounds.base]}>
-      {renderHeader()}
+      {renderHeader(withGreeting)}
       <Animated.ScrollView
         onScroll={scrollHandler}
         style={[

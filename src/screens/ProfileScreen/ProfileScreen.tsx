@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BusinessProcessWrapper } from '@/components/template';
-import { UserProfileScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
 import {
@@ -23,7 +23,6 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-native-modal';
-import { CommonActions } from '@react-navigation/native';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
@@ -47,7 +46,7 @@ type BlocsItem = {
 
 const ProfileScreen = ({
   navigation,
-}: UserProfileScreenProps<Pages.PROFILE_SCREEN>) => {
+}: AppScreenProps<Pages.PROFILE_SCREEN>) => {
   const { layout, gutters, borders, backgrounds, images, fonts, colors } =
     useTheme();
   const { t } = useTranslation(['profile', 'login', 'common', 'loan']);
@@ -131,12 +130,8 @@ const ProfileScreen = ({
   const dispatch = useDispatch();
   const handleLogout = () => {
     dispatch(AuthModule.actions.authLogoutRequestAction());
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0,
-        routes: [{ name: 'Home' }],
-      }),
-    );
+    setIsModalVisible(false);
+    navigation.navigate(Pages.HOME_SCREEN);
   };
   const handleNavigateToItem = (id: number) => {
     switch (id) {
@@ -160,10 +155,7 @@ const ProfileScreen = ({
     }
   };
   return (
-    <BusinessProcessWrapper
-      onNotificationPress={() => {
-        // navigation.navigate(Pages.NOTIFICATION_SCREEN);
-      }}>
+    <BusinessProcessWrapper withGreeting isProfileScreen>
       <ScrollView
         style={[
           backgrounds.base,

@@ -1,63 +1,107 @@
-import { moderateScale } from '@/helpers/dim';
+import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
+import { SafeScreen } from '@/components/template';
+import { Pages } from '@/enums/Pages';
 import { makeNewCardPaymentAction } from '@/store/localStore/loanStore/action';
-import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@gorhom/bottom-sheet';
-import React from 'react';
-import { View } from 'react-native';
+import {
+  getPaymentFailureSelector,
+  getPaymentInitiatorSelector,
+  getPaymentLoadingSelector,
+  getPaymentResponsePayloadSelector,
+} from '@/store/localStore/loanStore/selectors';
+import { UserLoansScreenProps } from '@/types/navigation';
+import { PaymentStatus } from '@/types/schemas/paymentStatus';
+import { LoggerService } from '@platform/rise-frontend-core';
+import React, { useEffect, useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
-import { LoggerService } from '@platform/rise-frontend-core';
 
-const PaymentPage = () => {
-  const intObjPayment: string = useSelector(getPaymentInitiatorSelector);
+type PaymentType = 'success' | 'cancel' | 'error';
+
+const PaymentPage = ({
+  navigation,
+}: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
+  const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const dispatch = useDispatch();
+  const webViewRef = useRef<WebView>(null);
+  const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
+  const hasPaymentFailed = useSelector(getPaymentFailureSelector);
+  const [paymentProcessStatus, setPaymentProcessStatus] =
+    useState<null | PaymentType>(null);
+  const isPaymentProcessing = useSelector(getPaymentLoadingSelector);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const init = async () => {
+    await new Promise(resolve => {
+      setTimeout(() => {
+        resolve(true);
+      }, 5000);
+    });
+  };
+
+  useEffect(() => {
+    if (payloadSuccessPayload && intObjPayment) {
+      init().finally(() => {
+        setIsLoading?.(false);
+        if (
+          payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
+          (paymentProcessStatus === 'success' && hasPaymentFailed)
+        ) {
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
+            loanId: intObjPayment?.loanId,
+            paidInstallments: intObjPayment?.installmentsToBePaid,
+            totalAmount: parseFloat(intObjPayment?.amount),
+          });
+        }
+      });
+    }
+  }, [payloadSuccessPayload?.paymentStatus, paymentProcessStatus]);
 
   return (
-    <View
-      style={{
-        height: SCREEN_HEIGHT - moderateScale(60),
-        width: SCREEN_WIDTH,
-      }}>
-      <WebView
-        source={{
-          uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment}`,
-        }}
-        onError={(e: any) => {
-          console.error(e);
-        }}
-        onHttpError={(e: any) => {
-          console.error('httperror', e?.nativeEvent);
-        }}
-        javaScriptEnabled
-        domStorageEnabled
-        scalesPageToFit
-        startInLoadingState
-        allowFileAccess
-        allowFileAccessFromFileURLs
-        allowUniversalAccessFromFileURLs
-        originWhitelist={['*']}
-        incognito={false}
-        mixedContentMode={'always'}
-        onMessage={(event: WebViewMessageEvent) => {
-          const message = JSON.parse(event.nativeEvent.data);
-          LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
-          if (message.type === 'error') {
-            console.error('Received error from WebView:', message.data);
-          } else if (message.type === 'success') {
-            LoggerService.log('Received success from WebView:', message.data);
-            const paymentPayload = {
-              successIndicator: message?.data?.resultIndicator,
-              saveCard: false,
-              isDefault: false,
-            };
-            dispatch(makeNewCardPaymentAction(paymentPayload));
-          } else if (message.type === 'cancel') {
-            LoggerService.log('Received cancel from WebView');
-          }
-        }}
-      />
-    </View>
+    <SafeScreen>
+      {intObjPayment?.sessionId && (
+        <WebView
+          ref={webViewRef}
+          source={{
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/${intObjPayment?.sessionId}`,
+          }}
+          onError={(e: any) => {
+            console.error(e);
+          }}
+          onHttpError={(e: any) => {
+            console.error('httperror', e?.nativeEvent);
+          }}
+          javaScriptEnabled
+          domStorageEnabled
+          scalesPageToFit
+          startInLoadingState
+          allowFileAccess
+          allowFileAccessFromFileURLs
+          allowUniversalAccessFromFileURLs
+          originWhitelist={['*']}
+          incognito={false}
+          mixedContentMode={'always'}
+          onMessage={(event: WebViewMessageEvent) => {
+            const message = JSON.parse(event.nativeEvent.data);
+            if (message?.type) {
+              LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
+              setPaymentProcessStatus(message?.type as PaymentType);
+              const paymentPayload = {
+                successIndicator: message?.data?.resultIndicator,
+                saveCard: false,
+                isDefault: false,
+                result: message?.type,
+                financeRequestId: intObjPayment?.loanId,
+              };
+              setIsLoading(true);
+              dispatch(makeNewCardPaymentAction(paymentPayload));
+            }
+          }}
+        />
+      )}
+
+      <ProcessPaymentLoader isVisible={isPaymentProcessing || isLoading} />
+    </SafeScreen>
   );
 };
 
