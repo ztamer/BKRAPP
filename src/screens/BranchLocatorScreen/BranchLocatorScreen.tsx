@@ -133,7 +133,6 @@ const BranchLocatorScreen =
         /* eslint-disable @typescript-eslint/no-shadow */
         areas: gov?.children?.content?.map((area: any) => {
           return {
-            /* eslint-disable @typescript-eslint/no-shadow */
             key: area?.key,
             value: area?.value,
           };
@@ -149,8 +148,6 @@ const BranchLocatorScreen =
 
         return false;
       })?.areas ?? [];
-
-    console.log('SELECTED AREAS', selectedAreaS);
 
     return (
       <SafeScreen title={'Branch locator'} displayBackIcon>

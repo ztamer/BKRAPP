@@ -15,9 +15,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
 
   getSubmitChallengeApiConfig(): any {
     if (this.globalState.getStore().getState().auth.currentUser) {
-      return APIS.CHALLENGE.SECURED.VALIDATE_OTP;
+      return APIS.CHALLENGE.OTP.SECURE;
     }
-    return APIS.CHALLENGE.PUBLIC.VALIDATE_OTP;
+    return APIS.CHALLENGE.OTP.PUBLIC;
   }
 
   showChallenge() {

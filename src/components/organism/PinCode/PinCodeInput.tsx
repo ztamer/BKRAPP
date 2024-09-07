@@ -14,8 +14,13 @@ import { BaseText, TextInputField } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  ChallengesModule,
+  CommonModule,
+} from '@retail/rise-frontend-state-management';
 
-const CELL_COUNT = 4;
+const CELL_COUNT = 6;
 type PinCodeProps = {
   onFulfill: (code: string) => void;
   cellCount?: number;
@@ -26,15 +31,20 @@ type PinCodeProps = {
 const PinCodeInput = ({
   onFulfill,
   cellCount = CELL_COUNT,
-  timeToReach = 30,
+  timeToReach = 2,
   isBottomSheet,
   showTimer = true,
 }: PinCodeProps) => {
-  const [code, setCode] = useState('');
+  const dispatch = useDispatch();
+  const { t } = useTranslation(['login']);
   const { layout, common, borders, gutters, fonts } = useTheme();
+
+  const [code, setCode] = useState('');
   const [containerIsFocused, setContainerIsFocused] = useState(false);
   const [timer, setTimer] = useState(timeToReach);
-  const { t } = useTranslation(['login']);
+
+  const otp: any = useSelector(CommonModule.selectors.getOtpSelector);
+
   useEffect(() => {
     const intervalId = setInterval(() => {
       setTimer(prevTimer => (prevTimer > 0 ? prevTimer - 1 : 0));
@@ -58,8 +68,8 @@ const PinCodeInput = ({
     const isCodeFull = code?.length === cellCount;
     const getStyle = (): ViewStyle => {
       return {
-        width: moderateScale(66),
-        height: moderateScale(70),
+        width: CELL_COUNT > 4 ? moderateScale(46) : moderateScale(66),
+        height: CELL_COUNT > 4 ? moderateScale(50) : moderateScale(70),
         backgroundColor: 'transparent',
         borderColor: timer > 0 || code || !showTimer ? '#B0D1D4' : 'red',
         borderTopWidth: 0,
@@ -69,6 +79,7 @@ const PinCodeInput = ({
       };
     };
     const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);
+
     return (
       <View
         key={idx}
@@ -90,9 +101,21 @@ const PinCodeInput = ({
     );
   };
 
+  const handleResendOtp = (): void => {
+    dispatch(
+      ChallengesModule.actions.resendOtp({
+        uuid: otp?.initialResponse?.uuid,
+        key: otp?.initialResponse?.encryptionKey,
+      }),
+    );
+  };
+
   const handleOnPress = () => {
-    setContainerIsFocused(true);
-    ref?.current?.focus();
+    if (ref.current) {
+      setContainerIsFocused(true);
+      ref.current.blur();
+      ref.current.focus();
+    }
   };
 
   const handleOnBlur = () => {
@@ -133,7 +156,11 @@ const PinCodeInput = ({
         gutters.margin_5,
       ]}>
       <Pressable
-        style={[layout.row, layout.justifyAround, gutters.columnGap_5]}
+        style={[
+          layout.row,
+          layout.justifyBetween,
+          gutters.paddingHorizontal_10,
+        ]}
         onPress={handleOnPress}>
         {codeDigitsArray.map(toDigitInput)}
       </Pressable>
@@ -153,12 +180,17 @@ const PinCodeInput = ({
 
       {showTimer && (
         <>
-          <Text style={[gutters.marginBottom_5, gutters.marginTop_24]}>
-            Resend code in
-          </Text>
-          <Text style={[gutters.marginVertical_5, fonts.primary, fonts.bold]}>
-            {timer !== 0 ? timer : '00'}
-          </Text>
+          {timer ? (
+            <>
+              <Text style={[gutters.marginBottom_5, gutters.marginTop_24]}>
+                Resend code in
+              </Text>
+              <Text
+                style={[gutters.marginVertical_5, fonts.primary, fonts.bold]}>
+                {timer !== 0 ? timer : '00'}
+              </Text>
+            </>
+          ) : null}
           <View
             style={[
               layout.col,
@@ -168,7 +200,12 @@ const PinCodeInput = ({
               { display: timer > 0 ? 'none' : 'flex' },
             ]}>
             <Text>{t('OTPScreen.DontHaveOTP')}</Text>
-            <TouchableOpacity onPress={() => setTimer(timeToReach ?? 30)}>
+            <TouchableOpacity
+              onPress={() => {
+                setTimer(timeToReach ?? 30);
+                handleResendOtp();
+                setCode('');
+              }}>
               <Text style={[fonts.bold, fonts.textUnderLine, fonts.primary]}>
                 {t('OTPScreen.SendOTP')}
               </Text>
