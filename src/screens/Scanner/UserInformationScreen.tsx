@@ -320,6 +320,7 @@ const UserInformationScreen = ({
         admin_fees: factorMapper?.FEES_PERCENTAGE,
         interest_rate: factorMapper?.TI,
         requested_min_value: factorIntervalMapper?.LA.startValue,
+        processInstanceId: task?.processInstanceId || '',
         ...(maritalStatus
           ? { form_updated_marital_status: maritalStatus }
           : {}),
