@@ -16,7 +16,6 @@ export type IntrestRateContentProps = {
 const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
   const { layout, gutters, fonts } = useTheme();
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
-
   const factorMapper: { [key: string]: string } =
     calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
       if (factor.type === FactorType.UniqueValueFactor) {
@@ -65,6 +64,8 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
       <CombinedHeaderLayout
         isLoading={false}
         handleClose={handleClose}
+        closeIconStyle={[gutters.paddingHorizontal_30]}
+        closeIconDimension={moderateScale(20)}
         actionText={'Fees, interest & charges'}>
         <ScrollView
           style={[
@@ -80,24 +81,22 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
               gutters.marginTop_20,
             ]}>
             {data.map((item, index) => (
-              <View
-                key={index}
-                style={[layout.flex_1, gutters.paddingHorizontal_5]}>
+              <View key={index} style={[layout.flex_1]}>
                 <View style={[layout.row]}>
                   <Text
                     style={[
                       fonts.base,
                       fonts.regular,
                       fonts.size_16,
-                      { color: '#2C2C2C', width: '40%' },
+                      { color: '#2C2C2C', width: '45%' },
                     ]}>
                     {item.label}
                   </Text>
-                  <Spacer width={'10%'} />
+                  <Spacer width={20} />
                   <Text
                     style={[
                       fonts.bold,
-                      fonts.size_16,
+                      fonts.size_15,
                       {
                         textAlign: 'left',
                         color: '#2C2C2C',
@@ -108,16 +107,22 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
                   </Text>
                 </View>
                 {item.subtext && (
-                  <Text style={[fonts.size_14, gutters.marginTop_5]}>
+                  <Text
+                    style={[
+                      fonts.size_14,
+                      gutters.marginTop_5,
+                      { color: '#565656' },
+                    ]}>
                     {item.subtext}
                   </Text>
                 )}
                 <Spacer
                   height={1}
                   style={{
-                    borderWidth: moderateScale(1),
+                    borderWidth:
+                      data.length - 1 !== index ? moderateScale(1) : 0,
                     borderColor: '#DEEBED',
-                    marginVertical: 20,
+                    marginVertical: moderateScale(17),
                   }}
                 />
               </View>

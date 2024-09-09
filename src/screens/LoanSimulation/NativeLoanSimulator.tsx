@@ -639,20 +639,27 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
-        handleComponent={() => <View />}
         enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['35%']}>
+        snapPoints={['43%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
+          closeIconDimension={moderateScale(24)}
+          closeIconStyle={[gutters.paddingHorizontal_30]}
           handleClose={closeBottomSheet}>
           <View style={gutters.marginHorizontal_16}>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               The actual interest rate for your loan will be determined at the
               time of loan booking, depending on your profile.{'\n'}
             </BaseText>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               This rate is applied to the total loan amount, including the
               desired disbursed amount and the 2.5% admin fee.
             </BaseText>
@@ -662,20 +669,30 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
-        handleComponent={() => <View />}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
         enableDismissOnClose
+        backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['43%']}>
+        snapPoints={['50%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
+          closeIconDimension={moderateScale(24)}
+          closeIconStyle={[gutters.paddingHorizontal_30]}
           isLoading={false}
           handleClose={() => TotalAmountModalRef?.current?.close()}>
           <View style={gutters.marginHorizontal_16}>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               This is the amount adjusted to cover both your desired disbursed
-              amount and the 2.5% admin fee.{'\n'}
+              amount and the{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text> admin
+              fee.
+              {'\n'}
             </BaseText>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               For example, if you need EGP 10,000 disbursed to you, your total
               loan amount is adjusted to approximately EGP 10,256.41. After the
               2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
@@ -687,8 +704,9 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={FeesModalRef}
-        handleComponent={() => <View />}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
         enableDismissOnClose
+        backDropColor={'black'}
         snapPoints={['80%']}>
         <IntrestRateContent
           handleClose={() => FeesModalRef?.current?.close()}
