@@ -36,6 +36,7 @@ const images = () => {
       instaPayLogo: require('./assets/images/payment/instaPayLogo.png'),
       fawriLogo: require('./assets/images/payment/fawryLogo.png'),
       fawri: require('./assets/images/payment/fawri.png'),
+      paymentSuccessful: require('./assets/images/payment/payment-success.png'),
     },
     simulator: {
       congrats: require('./assets/images/simulator/congrats.png'),

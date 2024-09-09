@@ -13,16 +13,16 @@ import {
   CustomNotificationIcon,
   CustomSearchIcon,
 } from '@/components/atoms/Icons/customIcons';
+import { Pages } from '@/enums/Pages';
+import { useNavigation } from '@react-navigation/native';
+import { ApplicationStackParamList } from '@/types/navigation';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 interface HomeHeaderProps {
-  onSearchPress?: () => void;
-  onNotificationPress?: () => void;
   scroll?: SharedValue<number>;
   showSearchBtn?: boolean;
 }
 const HomeHeader: React.FC<HomeHeaderProps> = ({
-  onSearchPress,
-  onNotificationPress,
   scroll,
   showSearchBtn = true,
 }) => {
@@ -35,6 +35,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     );
   });
   const { images, layout, gutters, backgrounds } = useTheme();
+  const navigation =
+    useNavigation<StackNavigationProp<ApplicationStackParamList>>();
+
   return (
     <View
       style={[
@@ -80,7 +83,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             { flex: 0.3 },
           ]}>
           {showSearchBtn && (
-            <TouchableOpacity onPress={onSearchPress} style={{ elevation: 5 }}>
+            <TouchableOpacity
+              onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}
+              style={{ elevation: 5 }}>
               <CustomSearchIcon
                 width={moderateScale(40)}
                 height={moderateScale(40)}
@@ -88,7 +93,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             </TouchableOpacity>
           )}
           <TouchableOpacity
-            onPress={onNotificationPress}
+            onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}
             style={{ elevation: 5 }}>
             <CustomNotificationIcon
               width={moderateScale(40)}

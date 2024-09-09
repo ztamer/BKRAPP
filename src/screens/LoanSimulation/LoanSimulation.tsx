@@ -23,7 +23,6 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { CommonActions } from '@react-navigation/native';
 import {
   Dimensions,
   Platform,
@@ -93,12 +92,7 @@ const LoanSimulationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      );
+      navigation.navigate(Pages.HOME_SCREEN);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
@@ -120,20 +114,12 @@ const LoanSimulationScreen = ({
             message: 'Process Submitted Successfully',
           }),
         );
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 0,
-            routes: [{ name: 'Home' }],
-          }),
-        );
+        navigation.navigate(Pages.HOME_SCREEN);
+
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      ); // TODO should navigate on alert hide action
+      navigation.navigate(Pages.HOME_SCREEN);
+      // TODO should navigate on alert hide action
       dispatch(BusinessProcessModule.actions.clearTask());
       if (
         task?.data?.approved_amount &&
@@ -228,6 +214,7 @@ const LoanSimulationScreen = ({
       ...(addressData || {}),
       school_fees: Number(task?.data?.principal_approved_amount),
       requested_amount: task?.data?.requested_amount,
+      processInstanceId: task?.processInstanceId || '',
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
         requestAmount: Number(task?.data?.school_fees),

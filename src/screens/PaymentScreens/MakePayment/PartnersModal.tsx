@@ -66,7 +66,7 @@ const PartnersModal = () => {
         <BaseText variant={TextVariant.H1}>
           {t('make_payment.pay_with_our_partners')}
         </BaseText>
-        <CloseIcon />
+        <CloseIcon width={moderateScale(20)} height={moderateScale(20)} />
       </View>
       <View style={[gutters.rowGap_10]}>
         <PartnerSection type={'INSTAPAY'} />

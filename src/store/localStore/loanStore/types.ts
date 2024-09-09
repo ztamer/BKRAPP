@@ -1,4 +1,5 @@
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
+import { PaymentStatus } from '@/types/schemas/paymentStatus';
 
 export type LocalizedText = {
   ar: string;
@@ -77,9 +78,12 @@ export interface ILoanInitialState {
   loanItem: DetailedFinanceRequest | null;
   loanDetails: ILoanDetails | null;
   loading: boolean;
+  isPaymentFailed: boolean;
+  isPaymentLoading: boolean;
+  paymentResponsePayload: null | IPaymentResponse;
   isLoanDetailsLoading: boolean;
   activeLoanRequest: null | any;
-  initiatePaymentObj: null | any;
+  initiatePaymentObj: IStartPaymentSessionResponse | null;
   calculatorConfig: LoanConfiguration | null;
   error: null | any;
 }
@@ -188,4 +192,29 @@ export interface ILoanDetails {
 
 export interface IGetLoanDetailsRequest {
   id: number;
+}
+
+export interface IStartPaymentSession {
+  amount: string;
+  loanId: number;
+  installmentsToBePaid: LoanSchedule2[];
+}
+
+export interface IStartPaymentSessionResponse extends IStartPaymentSession {
+  sessionId: string;
+}
+
+export interface IPaymentResponse {
+  createdDate: number;
+  lastModifiedDate: number;
+  id: number;
+  orderId: string;
+  orderAmount: number;
+  orderCurrency: string;
+  sessionId: string;
+  transactionId: string;
+  cardToken: string;
+  feeAmount: number;
+  customerId: string;
+  paymentStatus: PaymentStatus;
 }

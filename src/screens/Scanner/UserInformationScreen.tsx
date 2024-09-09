@@ -40,7 +40,6 @@ import TermsAndConditions from '../LoanSimulation/TermsAndConditions';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment-timezone';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import { CommonActions } from '@react-navigation/native';
 import EditAddress from '@/screens/LoanSimulation/EditAddress';
 
 const UserInformationScreen = ({
@@ -122,12 +121,7 @@ const UserInformationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      );
+      navigation.navigate(Pages.HOME_SCREEN);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
@@ -149,19 +143,9 @@ const UserInformationScreen = ({
           }),
         );
         dispatch(BusinessProcessModule.actions.clearTask());
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 0,
-            routes: [{ name: 'Home' }],
-          }),
-        );
+        navigation.navigate(Pages.HOME_SCREEN);
       }
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        }),
-      ); // TODO should navigate on alert hide action
+      navigation.navigate(Pages.HOME_SCREEN);
       dispatch(BusinessProcessModule.actions.clearTask());
     }
     if (
@@ -378,7 +362,7 @@ const UserInformationScreen = ({
                 if (type === 'editMaritalStatus') {
                   editMartialStatusRef?.current?.present();
                 } else if (type === 'editAddress') {
-                  // editAddressRef?.current?.present();
+                  editAddressRef?.current?.present();
                 } else if (type === 'recalculatePaymentPlan') {
                   setUserData((prev: any) => {
                     return {

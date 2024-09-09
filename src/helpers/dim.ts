@@ -1,4 +1,4 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, DimensionValue } from 'react-native';
 
 export const Dim = {
   getDimension(dim: number) {
@@ -12,6 +12,16 @@ export const Dim = {
   },
   getFullHeight() {
     return Dimensions.get('window').height;
+  },
+  setMaxHeight(height: DimensionValue) {
+    return {
+      maxHeight: height,
+    };
+  },
+  setMinWidth(width: DimensionValue) {
+    return {
+      minWidth: width,
+    };
   },
 };
 export const moderateScale = (size: number, factor = 0.5) =>

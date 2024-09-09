@@ -108,7 +108,7 @@ const NativeLoanSimulator = ({
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
-        routes: [{ name: 'Home' }],
+        routes: [{ name: Pages.HOME_SCREEN }],
       }),
     );
   };
@@ -272,8 +272,8 @@ const NativeLoanSimulator = ({
 
   return (
     <SafeScreen
+      title={Pages.CALCULATOR}
       displayLogo
-      title={'Calculator'}
       style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[layout.colVCenter]}>
