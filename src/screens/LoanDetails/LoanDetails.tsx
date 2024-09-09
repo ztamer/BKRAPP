@@ -8,12 +8,13 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -25,12 +26,8 @@ const LoanDetails = ({
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
+  const { loanInstallments, isLoanActive } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
-
-  const isActive = useMemo(
-    () => selectedLoanItem?.loans[0]?.active,
-    [selectedLoanItem?.loans[0]?.active],
-  );
 
   const statusColor = {
     DUE: colors.alertingOrange,
@@ -60,34 +57,17 @@ const LoanDetails = ({
     }
   };
 
-  const loanInstallments = useMemo(() => {
-    const unpaid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status !== InstallmentStatus?.PAID,
-    );
-
-    const paid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status === InstallmentStatus?.PAID,
-    );
-    return {
-      unpaidInstallments: unpaid,
-      paidInstallments: paid,
-    };
-  }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
-
   if (!selectedLoanItem) return <View />;
 
-  const handlePayBtn = (loanId: number | undefined) => () => {
-    if (!loanId) return;
-    if (!selectedLoanItem) return;
-    navigation.navigate(Pages.MAKE_PAYMENT, {
-      loanId,
-      installmentsToBePaid: loanInstallments?.unpaidInstallments?.filter(
-        installment =>
-          installment?.status === InstallmentStatus.DUE ||
-          installment?.status === InstallmentStatus.OVERDUE,
-      ),
-    });
-  };
+  const handlePayBtn =
+    (loanId: number | undefined, earlySettlement = false) =>
+    () => {
+      if (!loanId) return;
+      if (!selectedLoanItem) return;
+      navigation.navigate(Pages.MAKE_PAYMENT, {
+        isEarlySettlement: earlySettlement,
+      });
+    };
 
   return (
     <SafeScreen
@@ -149,7 +129,7 @@ const LoanDetails = ({
                   </View>
                 </View>
                 <View>
-                  <Stepper steps={selectedLoanItem?.loansSteps} />
+                  <Stepper steps={selectedLoanItem?.loansSteps} isLoanCard />
                   <Text
                     style={[
                       gutters.paddingTop_5,
@@ -216,27 +196,33 @@ const LoanDetails = ({
                     style={[
                       fonts.bold,
                       {
-                        color: isActive
+                        color: isLoanActive
                           ? statusColor[selectedLoanItem?.currentStatus]
                           : colors.primary,
                       },
                     ]}>
-                    {isActive ? getDueStatus() : 'Fully Settled'}
+                    {isLoanActive ? getDueStatus() : 'Fully Settled'}
                   </BaseText>
                 </View>
               </View>
-              {isActive && selectedLoanItem?.currentStatus !== 'PAID' && (
-                <BaseButton
-                  onPress={handlePayBtn(
-                    selectedLoanItem?.loans[0]?.financeReqId,
-                  )}
-                  width={moderateScale(270)}
-                  label={t('make_payment.title')}
-                  type={'darkPrimary'}
-                  labelStyle={[{ color: '#C3D72D' }]}
-                  withShadow
-                />
-              )}
+              {isLoanActive &&
+                selectedLoanItem?.currentStatus !== InstallmentStatus.PAID && (
+                  <BaseButton
+                    onPress={handlePayBtn(
+                      selectedLoanItem?.loans[0]?.financeReqId,
+                      selectedLoanItem?.earlySettlementEnabled,
+                    )}
+                    width={moderateScale(270)}
+                    label={t(
+                      selectedLoanItem?.earlySettlementEnabled
+                        ? 'make_payment.early_settlement'
+                        : 'make_payment.title',
+                    )}
+                    type={'darkPrimary'}
+                    labelStyle={[{ color: '#C3D72D' }]}
+                    withShadow
+                  />
+                )}
               {/* <View
                 style={[
                   layout.row,

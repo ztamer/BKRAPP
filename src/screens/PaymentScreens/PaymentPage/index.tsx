@@ -1,6 +1,8 @@
+import { GlobalLoader } from '@/components/molecules';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { makeNewCardPaymentAction } from '@/store/localStore/loanStore/action';
 import {
   getPaymentFailureSelector,
@@ -30,6 +32,7 @@ const PaymentPage = ({
     useState<null | PaymentType>(null);
   const isPaymentProcessing = useSelector(getPaymentLoadingSelector);
   const [isLoading, setIsLoading] = useState(false);
+  const { loanId } = useLoanInstallments();
 
   const init = async () => {
     await new Promise(resolve => {
@@ -47,11 +50,7 @@ const PaymentPage = ({
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
           (paymentProcessStatus === 'success' && hasPaymentFailed)
         ) {
-          navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
-            loanId: intObjPayment?.loanId,
-            paidInstallments: intObjPayment?.installmentsToBePaid,
-            totalAmount: parseFloat(intObjPayment?.amount),
-          });
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
         }
       });
     }
@@ -81,6 +80,7 @@ const PaymentPage = ({
           originWhitelist={['*']}
           incognito={false}
           mixedContentMode={'always'}
+          renderLoading={() => <GlobalLoader />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
             if (message?.type) {
@@ -91,7 +91,7 @@ const PaymentPage = ({
                 saveCard: false,
                 isDefault: false,
                 result: message?.type,
-                financeRequestId: intObjPayment?.loanId,
+                financeRequestId: loanId,
               };
               setIsLoading(true);
               dispatch(makeNewCardPaymentAction(paymentPayload));

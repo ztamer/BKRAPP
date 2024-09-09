@@ -291,8 +291,9 @@ export const APIS: any = {
         method: 'GET',
       },
       GET_LOANS_LIST: {
-        url: `${API_BASIC_URL.SECURED_API}payment/allocaitons`,
+        url: `${API_BASIC_URL.SECURED_API}payment/allocations`,
         method: 'GET',
+        useMock: true,
         mock: LoansMock.LoansRequests,
       },
       GET_LOAN_DETAILS: {

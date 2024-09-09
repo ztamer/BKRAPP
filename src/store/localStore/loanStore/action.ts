@@ -30,6 +30,7 @@ import {
 import {
   DetailedFinanceRequest,
   IGetLoanDetailsRequest,
+  IGetLoansPayload,
   ILoanDetails,
   ILoanRequest,
   IPaymentResponse,
@@ -121,8 +122,9 @@ export const resetMakePaymentState = () => ({
 
 //? Loans Screen | Installments | Loan Details
 
-export const getLoansListAction = () => ({
+export const getLoansListAction = (payload: IGetLoansPayload) => ({
   type: GET_LOANS_LIST,
+  payload,
 });
 
 export const getLoansListSuccessAction = (payload: ILoanRequest) => ({

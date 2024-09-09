@@ -1,4 +1,3 @@
-import { LoansRequests } from '@/__mocks__/loans';
 import {
   errorGetActiveLoanRequestAction,
   errorGetCalculatorConfigAction,
@@ -35,14 +34,23 @@ import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
 import {
   IGetLoanDetailsRequest,
+  IGetLoansPayload,
   ILoanDetails,
+  ILoanRequest,
   IPaymentResponse,
   IStartPaymentSession,
 } from './types';
 
-function* getLoansListSaga(): Generator<any, any, any> {
+function* getLoansListSaga({
+  payload,
+}: SagaPayload<IGetLoansPayload>): Generator<any, any, any> {
   try {
-    yield put(getLoansListSuccessAction(LoansRequests));
+    const globalApplicationContext = yield getContext('applicationContext');
+    const loanServices = new LoanServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response: ILoanRequest = yield loanServices.getLoansList(payload);
+    yield put(getLoansListSuccessAction(response));
   } catch (e) {
     yield put(getLoansListFailed(e));
     LoggerService.error(e);
