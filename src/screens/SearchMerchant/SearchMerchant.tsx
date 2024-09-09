@@ -69,7 +69,7 @@ const SearchMerchant = ({
           variant={TextVariant.M}
           color={'bodyGray2'}
           weight={TextWeight.Medium}
-          style={[{ fontWeight: '500', lineHeight: 20 }]}>
+          style={[{ lineHeight: 20 }]}>
           {t('recent_searches')}
         </BaseText>
         <View>
@@ -103,7 +103,11 @@ const SearchMerchant = ({
                   ]}>
                   <TimeIcon width={20} height={20} />
                 </View>
-                <BaseText weight={TextWeight.Bold}>{text}</BaseText>
+                <BaseText
+                  style={{ fontSize: moderateScale(15) }}
+                  weight={TextWeight.Bold}>
+                  {text}
+                </BaseText>
               </View>
               <CloseIcon width={16} height={16} />
             </View>
@@ -128,7 +132,7 @@ const SearchMerchant = ({
           variant={TextVariant.M}
           weight={TextWeight.Medium}
           color={'bodyGray2'}
-          style={[{ fontWeight: '500', lineHeight: 20 }]}>
+          style={[{ lineHeight: 20 }]}>
           {t('search_suggestions')}
         </BaseText>
         <View
@@ -150,7 +154,7 @@ const SearchMerchant = ({
               <BaseText
                 weight={TextWeight.Bold}
                 color={'primary'}
-                style={{ fontWeight: '700' }}>
+                style={{ fontWeight: '700', fontSize: moderateScale(15) }}>
                 {text}
               </BaseText>
             </View>

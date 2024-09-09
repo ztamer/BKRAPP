@@ -94,7 +94,14 @@ const MerchantGroupsSection = ({
             ]}>
             <View style={[layout.flex_1, layout.justifyBetween]}>
               <View
-                style={[layout.row, layout.justifyBetween, gutters.padding_10]}>
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  gutters.paddingHorizontal_10,
+                  gutters.paddingVertical_14,
+
+                  layout.itemsCenter,
+                ]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                     item?.title?.[Languages.AR]}

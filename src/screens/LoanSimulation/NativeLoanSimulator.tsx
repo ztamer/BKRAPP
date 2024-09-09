@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -276,7 +276,7 @@ const NativeLoanSimulator = ({
       displayLogo
       style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter]}>
+        <View style={[gutters.paddingHorizontal_20]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -343,7 +343,7 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                width={moderateScale(330)}
+                width={moderateScale(343)}
                 label={'months'}
                 displayInterval
                 labelStyle={{ color: '#565656' }}
@@ -359,7 +359,6 @@ const NativeLoanSimulator = ({
                 gutters.marginTop_24,
                 gutters.paddingBottom_16,
                 borders.rounded_20,
-                styles.container,
               ]}>
               <View
                 style={[
@@ -572,7 +571,7 @@ const NativeLoanSimulator = ({
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(92) }]}
+                  style={[{ width: moderateScale(113) }]}
                 />
               </View>
 
@@ -697,18 +696,4 @@ const NativeLoanSimulator = ({
     </SafeScreen>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    margin: 5,
-    backgroundColor: '#fff',
-    shadowColor: '#003A3F',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.15,
-    shadowRadius: 32,
-  },
-  background: {
-    height: '100%',
-    width: '100%',
-  },
-});
 export default NativeLoanSimulator;
