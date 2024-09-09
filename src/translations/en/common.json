@@ -24,7 +24,7 @@
   "Utilities": "Utilities",
   "Content": "Content",
   "LegalNotice": "Legal Notice",
-  "SCHOOL": "schools",
+  "SCHOOL": "Schools",
   "UNIVERSITY": "universities",
   "NURSERY": "nurseries",
   "Credits": "Credits",
@@ -89,5 +89,6 @@
   "proceed": "Proceed",
   "or": "Or",
   "terms_description": "Welcome to Lime! Before you begin using our services, please take a moment to read through our terms and conditions.",
-  "HomeScreen": "Home"
+  "HomeScreen": "Home",
+  "list_end":"You've reached the end of the list"
 }

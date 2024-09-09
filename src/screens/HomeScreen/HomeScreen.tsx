@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Navigator, Pages } from '@/enums/Pages';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { moderateScale } from '@/helpers/dim';
 import {
   BestDealsSection,
@@ -20,8 +20,10 @@ import { CurrentUser } from '@/types/schemas/types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
+import QuestionCard from '@/components/organism/QuestionCard';
+import { useTranslation } from 'react-i18next';
 
-function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
+function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
@@ -32,7 +34,7 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
     AuthModule.selectors.getAuthUserSelector,
   );
   const dispatch = useDispatch();
-
+  const { t } = useTranslation(['home']);
   useEffect(() => {
     if (
       isUserAuthenticated &&
@@ -100,8 +102,30 @@ function HomeScreen({ navigation }: ApplicationScreenProps<Pages.HOME_SCREEN>) {
           />
           <MerchantGroupsSection
             onPress={id => handleMerchantSelected(id)}
-            style={[gutters.marginHorizontal_20, gutters.marginTop_10]}
+            style={[
+              gutters.marginHorizontal_20,
+              gutters.marginTop_10,
+              gutters.marginBottom_40,
+            ]}
           />
+          <View style={[gutters.marginHorizontal_20, gutters.rowGap_40]}>
+            <QuestionCard
+              title={t('home:try_loan_title')}
+              description={t('home:try_loan_description')}
+              buttonText={t('home:try_loan_button_text')}
+              buttonStyle={{ width: moderateScale(160) }}
+              onButtonPress={() =>
+                navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
+              }
+            />
+            <QuestionCard
+              title={t('home:entity_not_found_title')}
+              description={t('home:entity_not_found_description')}
+              buttonText={t('home:entity_not_found_button_text')}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
+              onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+            />
+          </View>
         </View>
         <Spacer height={moderateScale(200)} />
       </SafeAreaView>

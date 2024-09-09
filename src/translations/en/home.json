@@ -11,5 +11,11 @@
   "empty_notifications_description": "Keep an eye out for notifications, they'll be popping up here soon! In the meantime, explore Lime!",
   "empty_notifications_action_text": "Back to Home",
   "recent_searches": "Recent searches",
-  "search_suggestions": "Search suggestions"
+  "search_suggestions": "Search suggestions",
+  "entity_not_found_title":"Didn’t find your entity?",
+  "entity_not_found_description":"Reach out to us and we'll work out a solution for the entity you have in mind.",
+  "entity_not_found_button_text":"Contact Us",
+  "try_loan_title":"Didn’t settle yet?",
+  "try_loan_description":"Try our loan calculator and explore how flexible our payment plans are!",
+  "try_loan_button_text":"Try Loan Calculator"
 }

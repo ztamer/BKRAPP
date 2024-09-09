@@ -89,7 +89,8 @@ export type LoanSimulatorScreenProps<
 export type AppParamList = UserLoansStackParamList &
   ApplicationStackParamList &
   OnboardingStackParamList &
-  UserProfileStackParamList;
+  UserProfileStackParamList &
+  LoanSimulatorStackParamList;
 export type AppScreenProps<T extends keyof AppParamList> = StackScreenProps<
   AppParamList,
   T

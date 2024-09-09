@@ -29,12 +29,12 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
-        height: clamp(scroll.value - 120, 0, 80),
+        height: clamp(scroll.value - 100, 0, 80),
       }) ||
       {}
     );
   });
-  const { images, layout, gutters, backgrounds } = useTheme();
+  const { images, layout, gutters } = useTheme();
   const navigation =
     useNavigation<StackNavigationProp<ApplicationStackParamList>>();
 
@@ -55,7 +55,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           layout.absolute,
           layout.fullWidth,
           layout.bottom0,
-          backgrounds.base,
+          { backgroundColor: 'white' },
           stylez,
         ]}
       />
