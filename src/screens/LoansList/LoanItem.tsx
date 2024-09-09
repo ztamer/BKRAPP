@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 1, height: 5 },
     shadowOpacity: 0.4,
     shadowRadius: 20,
-    elevation: 25,
+    elevation: 40,
   },
 });
 export default LoanItem;

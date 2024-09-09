@@ -44,19 +44,16 @@ const PaymentConfirmation = ({
           layout.itemsCenter,
           layout.rowHCenter,
           layout.justifyCenter,
-          gutters.marginTop_20,
+          gutters.paddingTop_40,
+          gutters.marginTop_10,
         ]}>
-        <ImageVariant
-          style={[{ width: moderateScale(200), height: moderateScale(200) }]}
-          source={images.paymentMethods.paymentSuccessful}
-        />
         <TouchableOpacity
           onPress={goBackToLoan}
           style={[
             layout.absolute,
             layout.right0,
             layout.top0,
-            gutters.padding_20,
+            gutters.padding_10,
             gutters.marginHorizontal_20,
             backgrounds.light,
             borders.rounded_40,
@@ -64,6 +61,10 @@ const PaymentConfirmation = ({
           <CloseIcon />
         </TouchableOpacity>
       </View>
+      <ImageVariant
+        style={[{ width: moderateScale(200), height: moderateScale(150) }]}
+        source={images.paymentMethods.paymentSuccessful}
+      />
       <View
         style={[
           gutters.rowGap_20,
@@ -78,17 +79,17 @@ const PaymentConfirmation = ({
             {t('make_payment.payment_confirmation.payment_success')}
           </BaseText>
           <View style={[gutters.rowGap_10]}>
-            <BaseText variant={TextVariant.M}>
+            <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
               {t(
                 'make_payment.payment_confirmation.payment_success_description_part1',
               )}
-              <Text style={[fonts.bold]}>
+              <Text style={[fonts.bold, fonts.dark]}>
                 {t(
                   'make_payment.payment_confirmation.payment_success_description_part2',
                 )}
                 {loanId}{' '}
               </Text>
-              <Text>
+              <Text style={[fonts.gray500]}>
                 {t(
                   'make_payment.payment_confirmation.payment_success_description_part3',
                 )}
@@ -116,7 +117,7 @@ const PaymentConfirmation = ({
             layout.justifyBetween,
           ]}>
           <View style={[gutters.rowGap_10]}>
-            <BaseText variant={TextVariant.H3}>
+            <BaseText variant={TextVariant.H3} style={[fonts.gray500]}>
               {t('make_payment.payment_confirmation.payment_breakdown')}
             </BaseText>
             <ScrollView

@@ -11,6 +11,11 @@ const useLoanInstallments = () => {
     [selectedLoanItem?.loans?.length],
   );
 
+  const isEarlySettlement = useMemo(
+    () => selectedLoanItem?.earlySettlementEnabled,
+    [selectedLoanItem?.earlySettlementEnabled],
+  );
+
   const isActive = useMemo(
     () => selectedLoanItem?.loans[0]?.active,
     [selectedLoanItem?.loans[0]?.active],
@@ -30,6 +35,18 @@ const useLoanInstallments = () => {
     };
   }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
 
+  const loansToBePaid = useMemo(
+    () =>
+      loanInstallments?.unpaidInstallments?.filter(
+        installment =>
+          installment?.status === InstallmentStatus.DUE ||
+          installment?.status === InstallmentStatus.OVERDUE ||
+          (isEarlySettlement &&
+            installment?.status === InstallmentStatus.UPCOMING),
+      ),
+    [loanInstallments?.unpaidInstallments?.length],
+  );
+
   const overdueFees = useMemo(
     () =>
       loanInstallments?.unpaidInstallments?.reduce(
@@ -41,7 +58,7 @@ const useLoanInstallments = () => {
 
   const hasOverdueFees = useMemo(
     () =>
-      loanInstallments?.unpaidInstallments?.find(
+      loanInstallments?.unpaidInstallments?.some(
         installment => installment?.status === InstallmentStatus?.OVERDUE,
       ),
     [loanInstallments?.unpaidInstallments?.length],
@@ -49,11 +66,11 @@ const useLoanInstallments = () => {
 
   const totalAmount = useMemo(
     () =>
-      loanInstallments?.unpaidInstallments?.reduce(
+      loansToBePaid?.reduce(
         (partialSum, installment) => partialSum + installment.loanRepayment,
         0,
       ),
-    [loanInstallments?.unpaidInstallments?.length],
+    [loansToBePaid?.length],
   );
 
   const totalAmountIncludingFees = useMemo(() => {
@@ -67,7 +84,7 @@ const useLoanInstallments = () => {
   return {
     loanId,
     loanInstallments,
-    loanInstallmentsToBePaid: loanInstallments?.unpaidInstallments,
+    loanInstallmentsToBePaid: loansToBePaid,
     isLoanActive: isActive,
     overdueFees: hasOverdueFees ? overdueFees : null,
     totalAmount: totalAmountIncludingFees,
