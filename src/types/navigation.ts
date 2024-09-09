@@ -1,5 +1,4 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
-import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
 import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
@@ -56,21 +55,12 @@ export type UserLoansStackParamList = {
   [Pages.LOAN_DETAILS]: undefined;
   [Pages.LOAN_REQUEST_DETAILS]: { item: LoanRequest };
   [Pages.MAKE_PAYMENT]: {
-    loanId: number;
-    installmentsToBePaid: LoanSchedule2[];
+    isEarlySettlement: boolean;
   };
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
-  [Pages.SELECT_PAYMENT_CARD]: {
-    loanId: number;
-    totalAmount: number;
-    installmentsToBePaid: LoanSchedule2[];
-  };
+  [Pages.SELECT_PAYMENT_CARD]: undefined;
   [Pages.PAYMENT_PAGE]: undefined;
-  [Pages.PAYMENT_CONFIRMATION]: {
-    loanId: number;
-    paidInstallments: LoanSchedule2[];
-    totalAmount: number;
-  };
+  [Pages.PAYMENT_CONFIRMATION]: undefined;
   [Pages.MY_LOANS]: undefined;
 };
 

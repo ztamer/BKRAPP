@@ -1,6 +1,11 @@
 import { getTimezone } from '@/helpers/utils';
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
-import { IGetLoanDetailsRequest, ILoanDetails } from './types';
+import {
+  IGetLoanDetailsRequest,
+  IGetLoansPayload,
+  ILoanDetails,
+  ILoanRequest,
+} from './types';
 
 /**
  * Effects core service business
@@ -24,6 +29,15 @@ export class LoanServices {
   getLoanDetails(payload: IGetLoanDetailsRequest): ILoanDetails {
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.LOANS.GET_LOAN_DETAILS;
+
+    return this.apiService.invoke(endpoint, null, {
+      queryParams: payload,
+    });
+  }
+
+  getLoansList(payload: IGetLoansPayload): ILoanRequest {
+    const endpoint =
+      this.applicationContext.getApiConfig().PRIVATE.LOANS.GET_LOANS_LIST;
 
     return this.apiService.invoke(endpoint, null, {
       queryParams: payload,

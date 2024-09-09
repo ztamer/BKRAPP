@@ -7,7 +7,7 @@ import { Pages } from '@/enums/Pages';
 import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
 import { ScrollView } from 'react-native-gesture-handler';
-import { IllustratedCardItem } from '@/components/organism';
+import { IllustratedCardItemCustom } from '@/components/organism';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
@@ -70,7 +70,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
             gutters.paddingTop_15,
           ]}>
           {HOW_IT_WORKS_LIST_MOCK.map((item, index) => (
-            <IllustratedCardItem
+            <IllustratedCardItemCustom
               imgHeight={200}
               key={item.id}
               title={

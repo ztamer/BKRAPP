@@ -33,7 +33,7 @@ const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
             layout.fullHeight,
             layout.justifyAround,
             gutters.marginBottom_80,
-            gutters.paddingHorizontal_14,
+            gutters.paddingHorizontal_20,
             layout.itemsCenter,
           ]}>
           <View style={[layout.center, layout.flex_1]}>
@@ -46,15 +46,26 @@ const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
                 />
                 <BaseText
                   textAlign={'center'}
-                  style={{ fontSize: moderateScale(15), color: '#565656' }}>
+                  style={{
+                    fontSize: moderateScale(15),
+                    color: '#565656',
+                    lineHeight: moderateScale(24),
+                  }}>
                   {t('under_construction_subtitle')}
                 </BaseText>
-                <Spacer height={moderateScale(15)} />
+                <Spacer height={moderateScale(10)} />
 
-                <MerchantGroupsSection
-                  withTitle={false}
-                  onPress={handleMerchantSelected}
-                />
+                <View
+                  style={{
+                    flex: 1,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                  <MerchantGroupsSection
+                    withTitle={false}
+                    onPress={handleMerchantSelected}
+                  />
+                </View>
               </>
             ) : (
               <ImageVariant

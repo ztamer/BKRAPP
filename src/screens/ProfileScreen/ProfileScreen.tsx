@@ -159,7 +159,7 @@ const ProfileScreen = ({
       <ScrollView
         style={[
           backgrounds.base,
-          gutters.paddingHorizontal_14,
+          gutters.paddingHorizontal_20,
           gutters.paddingVertical_14,
           borders.rounded_24,
           { height: Dim.getDimension(1000) },
