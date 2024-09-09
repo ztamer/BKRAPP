@@ -118,6 +118,8 @@ export interface DetailedFinanceRequest {
   loanSchedulesLateUnpaid: any[];
   loanSchedulesOwning: LoanSchedule[];
   loans: ILoan[];
+  earlySettlementEnabled: boolean;
+  serviceFee: number;
 }
 interface ILoan {
   financeReqId: number;
@@ -141,7 +143,7 @@ export interface LoanSchedule2 {
   interestAmtPaid: string;
   loanRepayment: number;
   loanRepaymentPaid: string;
-  penaltyDue: string;
+  penaltyDue: number | null;
   penaltyDuePaid: string;
   outstandingFeeDue: string;
   outstandingFeeDuePaid: string;
@@ -196,8 +198,6 @@ export interface IGetLoanDetailsRequest {
 
 export interface IStartPaymentSession {
   amount: string;
-  loanId: number;
-  installmentsToBePaid: LoanSchedule2[];
 }
 
 export interface IStartPaymentSessionResponse extends IStartPaymentSession {
@@ -217,4 +217,8 @@ export interface IPaymentResponse {
   feeAmount: number;
   customerId: string;
   paymentStatus: PaymentStatus;
+}
+
+export interface IGetLoansPayload {
+  nid: string;
 }

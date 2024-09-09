@@ -1,10 +1,12 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
+import Closure from '@/components/molecules/Closure';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { resetMakePaymentState } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
@@ -14,28 +16,17 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 
-const Closure = ({ label, value }: { label: string; value: string }) => {
-  const { layout, fonts } = useTheme();
-  return (
-    <View style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
-      <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-        {label}
-      </BaseText>
-      <BaseText weight={TextWeight.Bold} variant={TextVariant.H3}>
-        {value}
-      </BaseText>
-    </View>
-  );
-};
-
 const PaymentConfirmation = ({
-  route,
   navigation,
 }: UserLoansScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
   const dispatch = useDispatch();
-  const { loanId, paidInstallments, totalAmount } = route.params;
+  const {
+    loanId,
+    loanInstallmentsToBePaid: paidInstallments,
+    totalAmount,
+  } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
 
   const goBackToLoan = () => {
@@ -81,7 +72,6 @@ const PaymentConfirmation = ({
           layout.flex_1,
           borders.roundedTopEnd_40,
           borders.roundedTopStart_40,
-          // ,
         ]}>
         <View style={[gutters.rowGap_10, gutters.paddingHorizontal_20]}>
           <BaseText variant={TextVariant.H2}>
@@ -131,7 +121,10 @@ const PaymentConfirmation = ({
             </BaseText>
             <ScrollView
               style={[Dim.setMaxHeight(120)]}
-              contentContainerStyle={[gutters.rowGap_5]}>
+              contentContainerStyle={[gutters.rowGap_5]}
+              showsVerticalScrollIndicator={false}
+              fadingEdgeLength={300}
+              scrollEventThrottle={400}>
               {paidInstallments?.map((installment, index) => (
                 <Closure
                   key={index}

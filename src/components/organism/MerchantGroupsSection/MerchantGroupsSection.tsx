@@ -97,10 +97,8 @@ const MerchantGroupsSection = ({
                 style={[
                   layout.row,
                   layout.justifyBetween,
-                  gutters.paddingHorizontal_10,
-                  gutters.paddingVertical_14,
-
-                  layout.itemsCenter,
+                  gutters.padding_10,
+                  { alignItems: 'center' },
                 ]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language as 'fr' | 'ar'] ??

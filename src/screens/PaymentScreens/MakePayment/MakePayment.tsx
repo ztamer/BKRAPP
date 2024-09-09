@@ -5,11 +5,12 @@ import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen';
 import { Modals, Pages } from '@/enums/Pages';
 import { formatCurrency } from '@/helpers/utils';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
@@ -17,42 +18,27 @@ import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import PartnersModal from './PartnersModal';
 
 const MakePayment = ({
-  route,
   navigation,
 }: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);
-  const { loanId, installmentsToBePaid } = route.params;
-  const dispatch = useDispatch();
-
-  const totalAmount = useMemo(
-    () =>
-      installmentsToBePaid?.reduce(
-        (partialSum, installment) => partialSum + installment.loanRepayment,
-        0,
-      ),
-    [installmentsToBePaid?.length],
-  );
+  const { loanId, loanInstallmentsToBePaid, totalAmount } =
+    useLoanInstallments();
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmount?.toString(),
   );
+  const dispatch = useDispatch();
+
   const handlePayBtn = () => {
+    if (!paymentAmount) return;
     const initPaymentPayload = {
-      amount: totalAmount?.toFixed(2),
+      amount: parseFloat(paymentAmount)?.toFixed(2),
       loanId,
-      installmentsToBePaid,
+      installmentsToBePaid: loanInstallmentsToBePaid,
     };
-    // navigation.navigate(Pages.PAYMENT_CONFIRMATION, {
-    //   paidInstallments: installmentsToBePaid,
-    //   loanId,
-    // });
     dispatch(initiatePaymentAction(initPaymentPayload));
-    navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-      loanId,
-      installmentsToBePaid,
-      totalAmount,
-    });
+    navigation.navigate(Pages.SELECT_PAYMENT_CARD);
   };
   return (
     <SafeScreen title={t('make_payment.title')} displayBackIcon>
@@ -94,10 +80,7 @@ const MakePayment = ({
             </View>
           </View>
           <View style={[common.dividerLarge, layout.fullWidth]} />
-          <PaymentSummary
-            totalAmount={totalAmount}
-            installmentsToBePaid={installmentsToBePaid}
-          />
+          <PaymentSummary />
         </View>
         <View style={[layout.fullWidth, layout.itemsCenter, gutters.rowGap_10]}>
           <BaseButton

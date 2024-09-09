@@ -33,7 +33,11 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
-    dispatch(getLoansListAction());
+    dispatch(
+      getLoansListAction({
+        nid: '2277904231',
+      }),
+    );
   }, []);
 
   const pastLoans = useMemo(

@@ -13,6 +13,8 @@ type CombinedHeaderLayoutProp = {
   children?: any;
   containerStyle?: ViewStyle;
   textAlign?: 'center' | 'auto' | 'left' | 'right' | 'justify' | undefined;
+  closeIconDimension?: number;
+  closeIconStyle?: ViewStyle;
 };
 const CombinedHeaderLayout = ({
   actionText,
@@ -22,12 +24,16 @@ const CombinedHeaderLayout = ({
   headerTextStyle,
   containerStyle,
   textAlign,
+  closeIconDimension,
+  closeIconStyle,
 }: CombinedHeaderLayoutProp) => {
   const { layout } = useTheme();
   return (
     <View style={containerStyle}>
       <ModalHeader
         whiteBackground
+        closeIconStyle={closeIconStyle}
+        closeIconDimension={closeIconDimension}
         customTitle={
           <BaseText
             variant={TextVariant.L}

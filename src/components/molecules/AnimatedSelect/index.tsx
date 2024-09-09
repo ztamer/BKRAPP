@@ -1,21 +1,22 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  Text,
-  TouchableWithoutFeedback,
-  ScrollView,
-} from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-} from 'react-native-reanimated';
+import RadioCircle from '@/components/atoms/RadioCircle';
 import FontFamilyType from '@/enums/FontFamily';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
-import { Colors } from '@/types/theme/colors';
-import RadioCircle from '@/components/atoms/RadioCircle';
+import { FC, ReactNode, useEffect, useState } from 'react';
+import {
+  ScrollView,
+  StyleProp,
+  StyleSheet,
+  Text,
+  TouchableWithoutFeedback,
+  View,
+  ViewStyle,
+} from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 interface IOptionProps {
   label: string;
@@ -26,6 +27,7 @@ interface IOptionProps {
     label: string;
     value: string;
   }) => ReactNode;
+  itemStyle?: StyleProp<ViewStyle>;
 }
 
 const Option: FC<IOptionProps> = ({
@@ -34,11 +36,12 @@ const Option: FC<IOptionProps> = ({
   isSelected,
   onSelect,
   renderCustomComponent,
+  itemStyle,
 }) => {
-  const { fonts, colors } = useTheme();
-  const styles = useStyles(fonts, colors);
+  const { fonts, layout, gutters, backgrounds } = useTheme();
+  const styles = useStyles(fonts);
 
-  const opacity = useSharedValue(0);
+  const opacity = useSharedValue(1);
   const translateX = useSharedValue(-100);
 
   const animatedStyle = useAnimatedStyle(() => {
@@ -54,17 +57,26 @@ const Option: FC<IOptionProps> = ({
     opacity.value = !isSelected ? 0 : 1;
     translateX.value = !isSelected ? -100 : 0;
   }, [isSelected]);
-
   return (
     <View>
       <Animated.View
         style={[
-          isSelected ? styles.rowChecked : styles.rowUnchecked,
+          isSelected ? backgrounds.primaryLime : null,
+          layout.fullWidth,
+          layout.absolute,
+          layout.fullHeight,
           animatedStyle,
         ]}
       />
       <TouchableWithoutFeedback onPress={onSelect}>
-        <View style={styles.row}>
+        <View
+          style={[
+            layout.rowHCenter,
+            layout.justifyBetween,
+            gutters.paddingVertical_10,
+            gutters.paddingHorizontal_20,
+            itemStyle,
+          ]}>
           <Text style={isSelected ? styles.optionSelected : styles.option}>
             {renderCustomComponent
               ? renderCustomComponent({ label, value })
@@ -85,6 +97,8 @@ interface IAnimatedSelectProps<R extends string> {
     label: string;
     value: string;
   }) => ReactNode;
+  containerStyle?: StyleProp<ViewStyle>;
+  itemStyle?: StyleProp<ViewStyle>;
 }
 
 const AnimatedSelect = <R extends string>({
@@ -92,11 +106,12 @@ const AnimatedSelect = <R extends string>({
   onChange,
   defaultValue,
   renderCustomComponent,
+  containerStyle,
+  itemStyle,
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
-
   return (
-    <ScrollView>
+    <ScrollView contentContainerStyle={[containerStyle]}>
       {options.map(option => (
         <Option
           key={option.value}
@@ -112,34 +127,15 @@ const AnimatedSelect = <R extends string>({
             onChange(option.value);
           }}
           renderCustomComponent={renderCustomComponent}
+          itemStyle={itemStyle}
         />
       ))}
     </ScrollView>
   );
 };
 
-const useStyles = (fonts: Fonts, colors: Colors) =>
+const useStyles = (fonts: Fonts) =>
   StyleSheet.create({
-    row: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      paddingVertcal: 10,
-      paddingHorizontal: 20,
-      height: 48,
-      width: '100%',
-      position: 'absolute',
-      backgroundColor: 'transparent',
-    },
-    rowChecked: {
-      height: 48,
-      width: '100%',
-      backgroundColor: colors.primaryLime,
-    },
-    rowUnchecked: {
-      height: 48,
-      width: '100%',
-    },
     option: {
       fontFamily: FontFamilyType.primaryLight,
       fontSize: fonts.size_16.fontSize,
