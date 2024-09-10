@@ -10,8 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
-import { LoanSimulatorScreenProps } from '@/types/navigation';
-import { CommonActions } from '@react-navigation/native';
+import { AppScreenProps } from '@/types/navigation';
 import { InfoIcon } from '@/components/atoms/Icons';
 import {
   BottomSheetContainer,
@@ -31,7 +30,7 @@ import LinearGradient from 'react-native-linear-gradient';
 
 const NativeLoanSimulator = ({
   navigation,
-}: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
   const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
@@ -105,12 +104,7 @@ const NativeLoanSimulator = ({
     setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
   };
   const backToHome = () => {
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0,
-        routes: [{ name: Pages.HOME_SCREEN }],
-      }),
-    );
+    navigation.navigate(Pages.HOME_SCREEN);
   };
   const closeBottomSheet = () => {
     if (infoModalRef.current) {

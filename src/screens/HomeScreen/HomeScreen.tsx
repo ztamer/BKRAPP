@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { Navigator, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
+
 import { moderateScale } from '@/helpers/dim';
 import {
   BestDealsSection,
@@ -22,6 +23,7 @@ import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { useTranslation } from 'react-i18next';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -74,16 +76,11 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           {isUserAuthenticated && loanRequest && (
             <LoanCard
               key={loanRequest.id}
-              loan={loanRequest}
-              style={[gutters.marginHorizontal_20]}
-              handleDetails={() => {
-                navigation.navigate(Navigator.LOANS, {
-                  screen: Pages.LOAN_REQUEST_DETAILS,
-                  params: {
-                    item: loanRequest,
-                  },
-                });
+              loan={{
+                ...loanRequest,
+                status: LoanStatusEnum.SIGN_CONTRACT,
               }}
+              customStyle={[gutters.marginHorizontal_20]}
             />
           )}
 

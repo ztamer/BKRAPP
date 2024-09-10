@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { View } from 'react-native';
+import { Modal, View } from 'react-native';
 
 import {
   LoaderModule,
@@ -8,7 +8,6 @@ import {
   MerchantModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import Modal from 'react-native-modal';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import LottieView from 'lottie-react-native';
@@ -28,8 +27,8 @@ export const GlobalLoader = () => {
   const showLoader = globalLoader || loanLoader || merchantLoader || userLoader;
 
   return (
-    <Modal isVisible={showLoader} backdropOpacity={0.4}>
-      <View style={[layout.selfCenter]}>
+    <Modal visible={showLoader} animationType={'none'} transparent>
+      <View style={[layout.fullHeight, layout.center]}>
         <LottieView
           autoPlay
           source={images.animations.wobblingLemon}

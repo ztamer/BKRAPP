@@ -3,7 +3,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
+import { isIOS, isRTL } from '@/helpers/utils';
 import Animated, {
   clamp,
   SharedValue,
@@ -29,7 +29,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
-        height: clamp(scroll.value - 100, 0, 80),
+        height: clamp(scroll.value - (isIOS ? 80 : 100), 0, 80),
       }) ||
       {}
     );
