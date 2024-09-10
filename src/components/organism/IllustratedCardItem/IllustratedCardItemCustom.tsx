@@ -83,7 +83,10 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
           <BaseText
             variant={textVariant}
             weight={TextWeight.Bold}
-            style={[withBadge && gutters.marginBottom_10]}>
+            style={[
+              withBadge && gutters.marginBottom_10,
+              { fontSize: moderateScale(16) },
+            ]}>
             {showNumbering ? `${index + 1}. ` : ''} {title}
           </BaseText>
           {withBadge && (

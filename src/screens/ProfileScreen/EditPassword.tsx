@@ -137,6 +137,7 @@ const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
             style={{
               color: colors.gray500,
               fontWeight: '400',
+              fontSize: moderateScale(16),
             }}>
             {t('change_password_label')}
           </BaseText>

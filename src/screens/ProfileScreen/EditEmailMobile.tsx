@@ -8,6 +8,7 @@ import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { useDispatch } from 'react-redux';
 import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
 import { useTranslation } from 'react-i18next';
+import { moderateScale } from '@/helpers/dim';
 
 const EditEmailMobile = ({
   route,
@@ -66,6 +67,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
               style={{
                 color: colors.gray500,
                 fontWeight: '400',
+                fontSize: moderateScale(16),
               }}>
               {isMobileEdit
                 ? t('phone_number_label')
