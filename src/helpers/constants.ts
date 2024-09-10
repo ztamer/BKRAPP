@@ -4,3 +4,5 @@ export const NUMBER_MASK = {
   delimiter: ',',
   precision: 2,
 };
+
+export const ALPHABETS = 'abcdefghijklmnopqrstuvwxyz'.split('');

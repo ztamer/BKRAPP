@@ -1,4 +1,4 @@
-import { ImageVariant } from '@/components/atoms';
+import { BaseText, ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -6,7 +6,7 @@ import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { ImageResult } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -117,8 +117,8 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             justifyContent: 'flex-start',
           },
         ]}>
-        <Text
-          numberOfLines={3}
+        <BaseText
+          numberOfLines={2}
           style={[
             fonts.textLeft,
             fonts.textDark,
@@ -130,9 +130,9 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             },
           ]}>
           {isRTL ? item?.displayNameAr : item?.displayNameEn}
-        </Text>
-        <Text
-          numberOfLines={2}
+        </BaseText>
+        <BaseText
+          numberOfLines={1}
           ellipsizeMode={'tail'}
           style={[
             fonts.regular,
@@ -142,7 +142,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             { fontWeight: '400' },
           ]}>
           {isRTL ? item?.branchNameAr : item?.branchNameEn}
-        </Text>
+        </BaseText>
       </View>
     </TouchableOpacity>
   );

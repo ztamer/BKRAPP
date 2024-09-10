@@ -25,7 +25,6 @@ const AlphabetButton = ({
         borders.rounded_50,
         gutters.padding_5,
         layout.itemsCenter,
-        layout.justifyCenter,
         letter === selectedChar && backgrounds.primaryLight,
         {
           width: WIDTH,
@@ -36,7 +35,7 @@ const AlphabetButton = ({
         color={letter === selectedChar ? 'primary' : 'dark'}
         weight={TextWeight.Bold}
         variant={TextVariant.L}>
-        {letter}
+        {letter?.toUpperCase()}
       </BaseText>
     </TouchableOpacity>
   );
