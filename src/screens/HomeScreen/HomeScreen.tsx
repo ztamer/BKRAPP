@@ -110,7 +110,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
               title={t('home:try_loan_title')}
               description={t('home:try_loan_description')}
               buttonText={t('home:try_loan_button_text')}
-              buttonStyle={{ width: moderateScale(160) }}
+              buttonStyle={{ width: moderateScale(165) }}
               onButtonPress={() =>
                 navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
               }

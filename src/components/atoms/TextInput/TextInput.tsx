@@ -17,7 +17,9 @@ import { Dim } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
+import CurrencyInput from 'react-native-currency-input';
 import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
+import { NUMBER_MASK } from '../../../helpers/constants';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 
@@ -87,6 +89,37 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
     const handleTextChange = (val: string) => {
       props.onChangeText && props.onChangeText(val);
     };
+
+    const sharedProps: Partial<TextProps> = {
+      placeholder: props.placeholder ?? props.label ?? '',
+      autoFocus: props.autoFocus ?? false,
+      editable: props.editable,
+      returnKeyType: props.returnKeyType ?? 'done',
+      textAlign: isRTL ? 'right' : 'left',
+      style: [
+        fonts.size_14,
+        layout.flex_1,
+        fonts.bold,
+        props?.customStyle?.text,
+        props.isError && fonts.textError,
+        props.multiline && [
+          gutters.marginVertical_10,
+          { height: TEXT_MULTILINE_HEIGHT },
+          !!props.height && { height: props.height },
+        ],
+        !props.multiline &&
+          !!props.height && [
+            { height: props.height },
+            gutters.paddingVertical_10,
+          ],
+        {
+          fontWeight: '100',
+        },
+        fonts.dark,
+        fonts.semiBold,
+      ],
+    };
+
     return (
       <View
         testID={TestIDs.TEXT_INPUT_CONTAINER}
@@ -120,50 +153,42 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             props?.customStyle?.textContainer,
           ]}>
           {props.leftAccessory && props.leftAccessory(20)}
-          <CustomTextInput
-            {...props}
-            testID={TestIDs.CUSTOM_TEXT_INPUT}
-            ref={ref}
-            style={[
-              fonts.size_14,
-              layout.flex_1,
-              fonts.bold,
-              props?.customStyle?.text,
-              props.isError && fonts.textError,
-              props.multiline && [
-                gutters.marginVertical_10,
-                { height: TEXT_MULTILINE_HEIGHT },
-                !!props.height && { height: props.height },
-              ],
-              !props.multiline &&
-                !!props.height && [
-                  { height: props.height },
-                  gutters.paddingVertical_10,
-                ],
-              {
-                fontWeight: '100',
-              },
-              fonts.dark,
-              fonts.semiBold,
-            ]}
-            value={props.value}
-            placeholder={props.placeholder ?? props.label ?? ''}
-            placeholderTextColor={'#BEBEBE'}
-            onChangeText={handleTextChange}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            editable={props.editable}
-            autoFocus={props.autoFocus ?? false}
-            keyboardType={props.keyboardType}
-            secureTextEntry={props.secureTextEntry}
-            returnKeyType={props.returnKeyType}
-            onSubmitEditing={props.onSubmitEditing}
-            blurOnSubmit={props.blurOnSubmit}
-            textAlign={isRTL ? 'right' : 'left'}
-            multiline={props.multiline}
-            textAlignVertical={props.multiline ? 'top' : 'center'}
-            {...(props.multiline && { numberOfLines: 5 })}
-          />
+          {!props.currency ? (
+            <CustomTextInput
+              {...props}
+              {...sharedProps}
+              testID={TestIDs.CUSTOM_TEXT_INPUT}
+              ref={ref}
+              value={props.value ?? props.defaultValue}
+              onChangeText={handleTextChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
+              keyboardType={props.keyboardType}
+              secureTextEntry={props.secureTextEntry}
+              blurOnSubmit={props.blurOnSubmit}
+              multiline={props.multiline}
+              textAlignVertical={props.multiline ? 'top' : 'center'}
+              {...(props.multiline && { numberOfLines: 5 })}
+            />
+          ) : (
+            <CurrencyInput
+              {...sharedProps}
+              defaultValue={props?.defaultValue}
+              value={
+                // eslint-disable-next-line no-nested-ternary
+                props?.value
+                  ? Number(props?.value)
+                  : props?.defaultValue
+                  ? Number(props?.defaultValue)
+                  : null
+              }
+              onChangeValue={text =>
+                handleTextChange(text ? text?.toString() : '')
+              }
+              keyboardType={'numeric'}
+              {...NUMBER_MASK}
+            />
+          )}
           {props?.currency ? (
             <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
               {CURRENCY.EGP}

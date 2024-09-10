@@ -62,7 +62,6 @@ const MakePayment = ({
             <View style={[gutters.rowGap_10]}>
               <TextInput
                 label={t('make_payment.enter_payment_amount')}
-                keyboardType={'number-pad'}
                 value={paymentAmount?.toString() as string}
                 onChangeText={setPaymentAmount}
                 isError={
