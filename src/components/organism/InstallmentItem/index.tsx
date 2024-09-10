@@ -81,7 +81,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              {formatCurrency(item?.loanRepayment)} {t('due').toLowerCase()}
+              {formatCurrency(item?.totalRepayment)} {t('due').toLowerCase()}
             </BaseText>
           ) : (
             <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
@@ -103,7 +103,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
             <View
               style={[layout.row, gutters.columnGap_10, layout.itemsCenter]}>
               <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {formatCurrency(item?.loanRepayment)}
+                {formatCurrency(item?.totalRepayment)}
               </BaseText>
               <ImageVariant
                 style={[
@@ -152,7 +152,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
 };
 const styles = StyleSheet.create({
   installmentIndicator: {
-    width: moderateScale(5),
+    width: moderateScale(4),
     height: moderateScale(50),
   },
   boxShadow: {
