@@ -139,7 +139,7 @@ function LoanStackNavigator() {
       key={variant}
       screenOptions={screenOptionStyle}
       initialRouteName={
-        isUserAuthenticated ? Pages.LOANS_LIST : Pages.LOANS_LIST
+        isUserAuthenticated ? Pages.LOANS_LIST : Pages.MY_LOANS
       }>
       <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
 
