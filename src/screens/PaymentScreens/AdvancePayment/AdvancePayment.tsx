@@ -1,16 +1,16 @@
-import React from 'react';
-import { View } from 'react-native';
-import { UserLoansScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
-import { SafeScreen } from '@/components/template';
-import { useTheme } from '@/theme';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TickIcon } from '@/components/atoms/Icons';
+import { SafeScreen } from '@/components/template';
+import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import { UserLoansScreenProps } from '@/types/navigation';
 import { Installment } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
+import React from 'react';
+import { View } from 'react-native';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
-import { TickIcon } from '@/components/atoms/Icons';
 
 const AdvancePayment = ({
   route,
@@ -28,9 +28,7 @@ const AdvancePayment = ({
   } = useTheme();
   const loanId = route.params?.paymentDetails;
   const handlePayBtn = () => {
-    navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-      paymentDetails: 3000,
-    });
+    navigation.navigate(Pages.SELECT_PAYMENT_CARD);
   };
   const advancedInstallmentMock: Installment[] = [
     {

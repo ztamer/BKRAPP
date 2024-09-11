@@ -6,7 +6,7 @@ import {
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
-import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
+import { LoanSchedule } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
@@ -17,7 +17,7 @@ import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
-  item: LoanSchedule2;
+  item: LoanSchedule;
   isActive: boolean;
 };
 
