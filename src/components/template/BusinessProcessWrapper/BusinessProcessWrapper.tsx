@@ -62,13 +62,16 @@ function BusinessProcessWrapper({
       {renderHeader(withGreeting)}
       <Animated.ScrollView
         onScroll={scrollHandler}
+        showsVerticalScrollIndicator={false}
         style={[
           layout.fullHeight,
           layout.absolute,
           layout.top0,
           layout.right0,
           layout.left0,
-          gutters.paddingTop_160,
+          isHomeScreen && isIOS
+            ? gutters.paddingTop_180
+            : gutters.paddingTop_160,
           gutters.paddingBottom_40,
           isHomeScreen && isIOS
             ? gutters.negative_marginTop_80

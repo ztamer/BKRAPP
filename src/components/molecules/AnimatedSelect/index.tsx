@@ -2,7 +2,7 @@ import RadioCircle from '@/components/atoms/RadioCircle';
 import FontFamilyType from '@/enums/FontFamily';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
   ScrollView,
   StyleProp,
@@ -46,9 +46,9 @@ const Option: FC<IOptionProps> = ({
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      opacity: withTiming(opacity.value, { duration: 500 }),
+      opacity: withTiming(opacity.value, { duration: 400 }),
       transform: [
-        { translateX: withTiming(translateX.value, { duration: 500 }) },
+        { translateX: withTiming(translateX.value, { duration: 400 }) },
       ],
     };
   });
@@ -110,9 +110,10 @@ const AnimatedSelect = <R extends string>({
   itemStyle,
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
+  const selectOptions = useMemo(() => options, [JSON.stringify(options)]);
   return (
     <ScrollView contentContainerStyle={[containerStyle]}>
-      {options.map(option => (
+      {selectOptions.map(option => (
         <Option
           key={option.value}
           label={option.label}

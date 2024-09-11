@@ -1,78 +1,20 @@
 import React from 'react';
-import { StyleProp, TouchableOpacity, View, ViewStyle } from 'react-native';
-import { Dim } from '@/helpers/dim';
-import { useTheme } from '@/theme';
 import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
-import { TestIDs } from '@/enums/TestIDs';
-import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { ArrowLineIcon, CheckRoundedIcon } from '@/components/atoms/Icons';
 
-interface LoanCardProps {
+import AlertCard, { AlertCardProps } from '@/components/molecules/AlertCard';
+import { useLoanAlertProps } from '@/hooks/useLoanAlertProps';
+
+interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: Loan;
-  handleDetails: () => void;
-  style?: StyleProp<ViewStyle>[];
 }
 
-const LoanCard = ({ loan, handleDetails, style }: LoanCardProps) => {
-  const { gutters, borders, backgrounds, layout } = useTheme();
+const LoanCard = ({ loan, ...props }: LoanCardProps) => {
+  const alertProps = useLoanAlertProps(loan);
 
   return (
-    <TouchableOpacity
-      testID={TestIDs.LOAN_CARD}
-      style={[layout.fullWidth]}
-      onPress={handleDetails}>
-      <View
-        style={[
-          borders.rounded_24,
-          gutters.padding_14,
-          backgrounds.primaryLight400,
-          gutters.rowGap_10,
-          style,
-        ]}>
-        <View style={[layout.rowHCenter, gutters.columnGap_5]}>
-          <CheckRoundedIcon width={Dim.getDimension(20)} />
-          <BaseText variant={TextVariant.H3}>
-            {loan.status === 'PRE_APPROVED'
-              ? 'Pending approval'
-              : 'Your loan is approved!'}
-          </BaseText>
-        </View>
-
-        {loan.status === 'PRE_APPROVED' ? (
-          <BaseText variant={TextVariant.M}>
-            Your documents to enhance your loan amount are well received and
-            under review.
-          </BaseText>
-        ) : (
-          <BaseText variant={TextVariant.M}>
-            Your approved loan amount has been enhanced to
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              {' '}
-              {loan.originalAmount ?? 'EGP 70,000'}{' '}
-            </BaseText>
-            . Please visit the nearest FAB branch within 30 days with the
-            required documents
-          </BaseText>
-        )}
-        <TouchableOpacity
-          style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
-          onPress={handleDetails}>
-          <BaseText
-            variant={TextVariant.H3}
-            color={'primary'}
-            textAlign={'left'}>
-            {loan.status === 'PRE_APPROVED'
-              ? 'Loan request details'
-              : 'View required documents'}
-          </BaseText>
-          <ArrowLineIcon
-            width={Dim.getDimension(20)}
-            fill={backgrounds.primary.backgroundColor}
-          />
-        </TouchableOpacity>
-      </View>
-    </TouchableOpacity>
+    alertProps?.status && (
+      <AlertCard {...alertProps} customStyle={props?.customStyle} />
+    )
   );
 };
 

@@ -24,6 +24,7 @@ export interface UserPersonalDataItem {
   key: string;
   label: string;
   value: string | number;
+  editable: boolean;
 }
 
 const UserProfileDetails = ({
@@ -97,17 +98,25 @@ const UserProfileDetails = ({
           key: 'MOBILE',
           label: 'phone_number',
           value: maskPhoneNumber(currentUser.userApp.user?.phoneNumber),
+          editable: false,
         },
         {
           key: 'EMAIL',
           label: 'email',
           value: maskEmail(currentUser.userApp.user?.email),
+          editable: true,
         },
-        { key: 'PASSWORD', label: 'Password', value: '**********' },
+        {
+          key: 'PASSWORD',
+          label: 'Password',
+          value: '**********',
+          editable: true,
+        },
         {
           key: 'EMPLOYMENT',
           label: 'work_info',
           value: currentUser.userApp.user?.employedType,
+          editable: true,
         },
         {
           key: 'CHILDREN',
@@ -115,6 +124,7 @@ const UserProfileDetails = ({
           value: t('profile:number_children', {
             x: currentUser.userApp.user?.nbrDependents,
           }),
+          editable: true,
         },
       ];
       setUserPersonalData(data);
@@ -157,37 +167,42 @@ const UserProfileDetails = ({
                       {item.value}
                     </BaseText>
                   </View>
-                  <TouchableOpacity
-                    onPress={() => {
-                      if (item.key === 'MOBILE') {
-                        navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
-                          isMobileEdit: true,
-                        });
-                      } else if (item.key === 'EMAIL') {
-                        navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
-                          isMobileEdit: false,
-                        });
-                      } else if (item.key === 'PASSWORD') {
-                        navigation.navigate(Pages.EDIT_PASSWORD);
-                      }
-                    }}
-                    style={[
-                      layout.row,
-                      layout.center,
-                      gutters.columnGap_10,
-                      i18next.language === Languages.AR && layout.rowReverse,
-                    ]}>
-                    <BaseText
-                      style={[fonts.primary]}
-                      weight={TextWeight.Bold}
-                      variant={TextVariant.M}>
-                      {t('common:edit')}
-                    </BaseText>
-                    <EditIcon
-                      width={moderateScale(19)}
-                      height={moderateScale(19)}
-                    />
-                  </TouchableOpacity>
+                  {item.editable ? (
+                    <TouchableOpacity
+                      disabled={!item.editable}
+                      onPress={() => {
+                        if (item.key === 'MOBILE') {
+                          navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                            isMobileEdit: true,
+                          });
+                        } else if (item.key === 'EMAIL') {
+                          navigation.navigate(Pages.EDIT_MOBILE_OR_EMAIL, {
+                            isMobileEdit: false,
+                          });
+                        } else if (item.key === 'PASSWORD') {
+                          navigation.navigate(Pages.EDIT_PASSWORD);
+                        }
+                      }}
+                      style={[
+                        layout.row,
+                        layout.center,
+                        gutters.columnGap_10,
+                        i18next.language === Languages.AR && layout.rowReverse,
+                      ]}>
+                      <BaseText
+                        style={[fonts.primary]}
+                        weight={TextWeight.Bold}
+                        variant={TextVariant.M}>
+                        {t('common:edit')}
+                      </BaseText>
+                      <EditIcon
+                        width={moderateScale(19)}
+                        height={moderateScale(19)}
+                      />
+                    </TouchableOpacity>
+                  ) : (
+                    <View />
+                  )}
                 </View>
               </View>
             ))}

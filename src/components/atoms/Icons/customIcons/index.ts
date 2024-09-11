@@ -27,3 +27,8 @@ export { default as DropDownArrowIcon } from './dropdown-arrow.svg';
 export { default as SuccessCheckBoxIcon } from './SuccessCheckboxIcon.svg';
 export { default as EmptyCheckboxIcon } from './EmptyCheckboxIcon.svg';
 export { default as TimeIcon } from './ClockIcon.svg';
+export { default as PendingIcon } from './PendingIcon.svg';
+export { default as ScheduledIcon } from './ScheduledIcon.svg';
+export { default as AlertInfoIcon } from './InfoIcon.svg';
+export { default as ExpiredIcon } from './ExpiredIcon.svg';
+export { default as CustomUploadIcon } from './UploadIcon.svg';

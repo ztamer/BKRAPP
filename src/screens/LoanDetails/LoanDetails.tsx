@@ -183,64 +183,68 @@ const LoanDetails = ({
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(100) }]}
+                  style={[
+                    { width: moderateScale(100), marginRight: -20 },
+                    layout.absolute,
+                    layout.right0,
+                  ]}
                 />
               </View>
-            </View>
-            <View style={[layout.colVCenter, gutters.rowGap_10]}>
-              <View
-                style={[
-                  layout.rowHCenter,
-                  layout.justifyStart,
-                  gutters.padding_10,
-                  borders.rounded_12,
-                  gutters.columnGap_5,
-                  {
-                    backgroundColor: colors.darkOrange,
-                    width: moderateScale(280),
-                  },
-                ]}>
-                <InstallmentStatusIcon
-                  size={20}
-                  status={selectedLoanItem?.currentStatus}
-                />
-                <View style={[layout.rowHCenter]}>
-                  <BaseText variant={TextVariant.M}>
-                    {t('loan_details.installment_due')}{' '}
-                  </BaseText>
-                  <BaseText
-                    variant={TextVariant.M}
-                    style={[
-                      fonts.bold,
-                      {
-                        color: isLoanActive
-                          ? statusColor[selectedLoanItem?.currentStatus]
-                          : colors.primary,
-                      },
-                    ]}>
-                    {isLoanActive ? getDueStatus() : 'Fully Settled'}
-                  </BaseText>
-                </View>
-              </View>
-              {isLoanActive &&
-                selectedLoanItem?.currentStatus !== InstallmentStatus.PAID && (
-                  <BaseButton
-                    onPress={handlePayBtn(
-                      selectedLoanItem?.loans[0]?.financeReqId,
-                      selectedLoanItem?.earlySettlementEnabled,
-                    )}
-                    width={moderateScale(270)}
-                    label={t(
-                      selectedLoanItem?.earlySettlementEnabled
-                        ? 'make_payment.early_settlement'
-                        : 'make_payment.title',
-                    )}
-                    type={'darkPrimary'}
-                    labelStyle={[{ color: '#C3D72D' }]}
-                    withShadow
+              <View style={[layout.colVCenter, gutters.rowGap_10]}>
+                <View
+                  style={[
+                    layout.rowHCenter,
+                    layout.justifyStart,
+                    gutters.padding_10,
+                    borders.rounded_12,
+                    gutters.columnGap_5,
+                    {
+                      backgroundColor: colors.darkOrange,
+                      width: moderateScale(280),
+                    },
+                  ]}>
+                  <InstallmentStatusIcon
+                    size={20}
+                    status={selectedLoanItem?.currentStatus}
                   />
-                )}
-              {/* <View
+                  <View style={[layout.rowHCenter]}>
+                    <BaseText variant={TextVariant.M}>
+                      {t('loan_details.installment_due')}{' '}
+                    </BaseText>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={[
+                        fonts.bold,
+                        {
+                          color: isLoanActive
+                            ? statusColor[selectedLoanItem?.currentStatus]
+                            : colors.primary,
+                        },
+                      ]}>
+                      {isLoanActive ? getDueStatus() : 'Fully Settled'}
+                    </BaseText>
+                  </View>
+                </View>
+                {isLoanActive &&
+                  selectedLoanItem?.currentStatus !==
+                    InstallmentStatus.PAID && (
+                    <BaseButton
+                      onPress={handlePayBtn(
+                        selectedLoanItem?.loans[0]?.financeReqId,
+                        selectedLoanItem?.earlySettlementEnabled,
+                      )}
+                      width={moderateScale(270)}
+                      label={t(
+                        selectedLoanItem?.earlySettlementEnabled
+                          ? 'make_payment.early_settlement'
+                          : 'make_payment.title',
+                      )}
+                      type={'darkPrimary'}
+                      labelStyle={[{ color: '#C3D72D' }]}
+                      withShadow
+                    />
+                  )}
+                {/* <View
                 style={[
                   layout.row,
                   layout.fullWidth,
@@ -276,6 +280,7 @@ const LoanDetails = ({
                   }}
                 />
               </View> */}
+              </View>
             </View>
           </View>
           <View>
