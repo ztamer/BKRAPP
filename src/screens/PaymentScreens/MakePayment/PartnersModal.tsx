@@ -5,7 +5,7 @@ import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 
 const partners = {
   INSTAPAY: {
@@ -57,16 +57,24 @@ const PartnerSection = ({ type }: { type: keyof typeof partners }) => {
   );
 };
 
-const PartnersModal = () => {
+const PartnersModal = ({ onClose }: { onClose: () => void }) => {
   const { layout, gutters } = useTheme();
   const { t } = useTranslation(['loan']);
   return (
-    <View style={[layout.fullWidth, gutters.padding_20, gutters.rowGap_20]}>
+    <View
+      style={[
+        layout.fullWidth,
+        gutters.padding_20,
+        gutters.paddingHorizontal_24,
+        gutters.rowGap_20,
+      ]}>
       <View style={[layout.rowHCenter, layout.justifyBetween]}>
         <BaseText variant={TextVariant.H1}>
           {t('make_payment.pay_with_our_partners')}
         </BaseText>
-        <CloseIcon width={moderateScale(20)} height={moderateScale(20)} />
+        <TouchableOpacity onPress={onClose}>
+          <CloseIcon width={moderateScale(20)} height={moderateScale(20)} />
+        </TouchableOpacity>
       </View>
       <View style={[gutters.rowGap_10]}>
         <PartnerSection type={'INSTAPAY'} />

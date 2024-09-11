@@ -11,18 +11,26 @@ import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
 import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  ScrollView,
+  StyleProp,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { useSelector } from 'react-redux';
 
 interface PaymentSummaryProps {
   title?: string;
   displayAmount?: boolean;
+  containerStyle?: StyleProp<ViewStyle>;
 }
 
 const PaymentSummary = ({
-  title = 'make_payment.payment_summary',
+  title,
   displayAmount = true,
   children,
+  containerStyle,
 }: PropsWithChildren<PaymentSummaryProps>) => {
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
@@ -41,7 +49,7 @@ const PaymentSummary = ({
   };
 
   return (
-    <View style={[gutters.rowGap_10]}>
+    <View style={[gutters.rowGap_10, containerStyle]}>
       <TouchableOpacity onPress={handleToggleAccordion}>
         <DetailsSection
           title={title ?? t('make_payment.payment_summary')}
