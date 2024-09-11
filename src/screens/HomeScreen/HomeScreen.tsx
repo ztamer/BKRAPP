@@ -121,7 +121,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             />
           </View>
         </View>
-        <Spacer height={moderateScale(isIOS ? 100 : 200)} />
+        <Spacer height={moderateScale(isIOS ? 110 : 200)} />
       </SafeAreaView>
     </BusinessProcessWrapper>
   );
