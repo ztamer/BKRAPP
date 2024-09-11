@@ -23,7 +23,6 @@ import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { useTranslation } from 'react-i18next';
-import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -76,10 +75,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           {isUserAuthenticated && loanRequest && (
             <LoanCard
               key={loanRequest.id}
-              loan={{
-                ...loanRequest,
-                status: LoanStatusEnum.SIGN_CONTRACT,
-              }}
+              loan={loanRequest}
               customStyle={[gutters.marginHorizontal_20]}
             />
           )}
