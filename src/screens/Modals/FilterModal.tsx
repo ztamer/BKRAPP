@@ -1,6 +1,6 @@
 import { TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { CombinedHeaderLayout } from '@/components/template';
 import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { BaseButton, BaseText } from '@/components/atoms';
@@ -128,7 +128,7 @@ const educationalSystem = [
 ];
 
 const FilterModal = () => {
-  const { gutters, layout, fonts, backgrounds } = useTheme();
+  const { gutters, layout, fonts, backgrounds, common } = useTheme();
   const dispatch = useDispatch();
   const [selectedCriteria, setSelectedCriteria] = useState<string>('');
   const [selectedCities, setSelectedCities] = useState<Filter[]>([]);
@@ -187,9 +187,13 @@ const FilterModal = () => {
                 onSelect={() => setSelectedCriteria(criteria.id)}
               />
             ))}
-          <BaseText textAlign={'center'} color={'gray100'}>
-            ______________________________
-          </BaseText>
+          <View
+            style={[
+              common.dividerLarge,
+              gutters.marginTop_20,
+              { width: Dim.getHorizontalDimension(400) },
+            ]}
+          />
         </View>
         <View>
           <BaseText
@@ -223,9 +227,13 @@ const FilterModal = () => {
                 }}
               />
             ))}
-          <BaseText textAlign={'center'} color={'gray100'}>
-            ______________________________
-          </BaseText>
+          <View
+            style={[
+              common.dividerLarge,
+              gutters.marginTop_20,
+              { width: Dim.getHorizontalDimension(400) },
+            ]}
+          />
         </View>
         <BaseText
           variant={TextVariant.H3}
@@ -282,9 +290,13 @@ const FilterModal = () => {
             <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
           </TouchableOpacity>
         ) : null}
-        <BaseText textAlign={'center'} color={'gray100'}>
-          _______________________________
-        </BaseText>
+        <View
+          style={[
+            common.dividerLarge,
+            gutters.marginTop_20,
+            { width: Dim.getHorizontalDimension(400) },
+          ]}
+        />
         <View>
           <BaseText
             variant={TextVariant.H3}
@@ -322,9 +334,13 @@ const FilterModal = () => {
               />
             ))}
 
-          <BaseText textAlign={'center'} color={'gray100'}>
-            _______________________________
-          </BaseText>
+          <View
+            style={[
+              common.dividerLarge,
+              gutters.marginTop_20,
+              { width: Dim.getHorizontalDimension(400) },
+            ]}
+          />
           <BaseText
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
@@ -353,10 +369,6 @@ const FilterModal = () => {
               }}
             />
           </View>
-
-          <BaseText textAlign={'center'} color={'gray100'}>
-            ______________________________
-          </BaseText>
         </View>
       </BottomSheetScrollView>
       <BaseButton

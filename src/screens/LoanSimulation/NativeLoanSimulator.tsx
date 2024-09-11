@@ -571,7 +571,13 @@ const NativeLoanSimulator = ({
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(113) }]}
+                  style={[
+                    {
+                      width: moderateScale(110),
+                      position: 'absolute',
+                      right: 0,
+                    },
+                  ]}
                 />
               </View>
 
