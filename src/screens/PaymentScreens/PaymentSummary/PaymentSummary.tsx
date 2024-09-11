@@ -9,12 +9,21 @@ import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
-import React, { useRef, useState } from 'react';
+import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
-const PaymentSummary = () => {
+interface PaymentSummaryProps {
+  title?: string;
+  displayAmount?: boolean;
+}
+
+const PaymentSummary = ({
+  title = 'make_payment.payment_summary',
+  displayAmount = true,
+  children,
+}: PropsWithChildren<PaymentSummaryProps>) => {
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
     useState(true);
@@ -35,7 +44,7 @@ const PaymentSummary = () => {
     <View style={[gutters.rowGap_10]}>
       <TouchableOpacity onPress={handleToggleAccordion}>
         <DetailsSection
-          title={t('make_payment.payment_summary')}
+          title={title ?? t('make_payment.payment_summary')}
           isAccordionOpen={isPaymentSummaryAccordionOpen}
         />
       </TouchableOpacity>
@@ -55,7 +64,7 @@ const PaymentSummary = () => {
               label={t('make_payment.total_installments', {
                 date: moment(installment?.repaymentDate).format('DD MMM'),
               })}
-              value={formatCurrency(installment?.loanRepayment)}
+              value={formatCurrency(installment?.totalRepayment)}
             />
           ))}
           <Closure
@@ -68,17 +77,24 @@ const PaymentSummary = () => {
               value={formatCurrency(overdueFees)}
             />
           )}
+          {children}
         </ScrollView>
-        <View style={[common.divider, layout.fullWidth]} />
-        <View
-          style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
-          <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-            {t('make_payment.total_amount')}
-          </BaseText>
-          <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-            {formatCurrency(totalAmount)}
-          </BaseText>
-        </View>
+        {displayAmount && <View style={[common.divider, layout.fullWidth]} />}
+        {displayAmount && (
+          <View
+            style={[
+              layout.rowHCenter,
+              layout.fullWidth,
+              layout.justifyBetween,
+            ]}>
+            <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
+              {t('make_payment.total_amount')}
+            </BaseText>
+            <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
+              {formatCurrency(totalAmount)}
+            </BaseText>
+          </View>
+        )}
       </Accordion>
     </View>
   );

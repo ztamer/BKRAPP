@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import LoanAccordionDetails from './LoanAcordionDetails';
+import { CURRENCY } from '@/enums/Currencies';
 
 const LoanDetails = ({
   navigation,
@@ -89,7 +90,7 @@ const LoanDetails = ({
           ]}>
           <View
             style={[
-              gutters.marginHorizontal_40,
+              gutters.marginHorizontal_20,
               borders.rounded_20,
               backgrounds.light,
               styles.boxShadow,
@@ -99,7 +100,7 @@ const LoanDetails = ({
               gutters.negative_marginTop_80,
               layout.crop,
             ]}>
-            <View style={[layout.shrink, gutters.rowGap_10]}>
+            <View style={[layout.shrink, gutters.rowGap_20]}>
               <View style={[gutters.rowGap_10]}>
                 <View
                   style={[
@@ -111,7 +112,7 @@ const LoanDetails = ({
                     <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
                       {formatCurrency(selectedLoanItem?.totalRequestedAmount)}
                     </BaseText>
-                    <BaseText variant={TextVariant.M} color={'gray200'}>
+                    <BaseText variant={TextVariant.M} color={'gray500'}>
                       {t('loan_details.total_amount')}
                     </BaseText>
                   </View>
@@ -123,7 +124,7 @@ const LoanDetails = ({
                       style={[fonts.textRight]}>
                       {formatCurrency(selectedLoanItem?.totalOwing)}
                     </BaseText>
-                    <BaseText variant={TextVariant.M} color={'gray200'}>
+                    <BaseText variant={TextVariant.M} color={'gray500'}>
                       {t('loan_details.total_remaining')}
                     </BaseText>
                   </View>
@@ -133,9 +134,10 @@ const LoanDetails = ({
                   <Text
                     style={[
                       gutters.paddingTop_5,
-                      { textAlign: 'left', color: '#565656' },
+                      fonts.textLeft,
+                      fonts.gray500,
                     ]}>
-                    <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
+                    <Text style={[fonts.bold, fonts.dark]}>
                       {selectedLoanItem?.paidInstallments} of{' '}
                       {selectedLoanItem?.totalInstallments}
                     </Text>{' '}
@@ -153,15 +155,30 @@ const LoanDetails = ({
                     )}
                     )
                   </BaseText>
-                  <Text
-                    style={[
-                      fonts.dark,
-                      fonts.size_24,
-                      fonts.bold,
-                      fonts.textLeft,
-                    ]}>
-                    {formatCurrency(selectedLoanItem?.nextRepaymentAmount)}
-                  </Text>
+                  <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                    <BaseText
+                      variant={TextVariant.XL}
+                      style={[
+                        fonts.bold,
+                        fonts.textLeft,
+                        layout.selfStart,
+                        fonts.size_40,
+                      ]}>
+                      {formatCurrency(
+                        selectedLoanItem?.nextRepaymentAmount,
+                        true,
+                      )}
+                    </BaseText>
+                    <Text
+                      style={[
+                        fonts.size_14,
+                        fonts.bold,
+                        layout.selfEnd,
+                        { lineHeight: moderateScale(35) },
+                      ]}>
+                      {CURRENCY.EGP}
+                    </Text>
+                  </View>
                 </View>
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
@@ -175,7 +192,7 @@ const LoanDetails = ({
                 style={[
                   layout.rowHCenter,
                   layout.justifyStart,
-                  gutters.padding_5,
+                  gutters.padding_10,
                   borders.rounded_12,
                   gutters.columnGap_5,
                   {
@@ -270,7 +287,7 @@ const LoanDetails = ({
                 gutters.paddingHorizontal_20,
                 gutters.paddingTop_20,
               ]}>
-              <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
+              <BaseText variant={TextVariant.H1} weight={TextWeight.Bold}>
                 {t('loan_installments')}
               </BaseText>
             </View>
@@ -283,7 +300,10 @@ const LoanDetails = ({
                   layout.itemsCenter,
                   gutters.marginTop_18,
                 ]}>
-                <BaseText variant={TextVariant.M} textAlign={'left'}>
+                <BaseText
+                  variant={TextVariant.M}
+                  textAlign={'left'}
+                  style={[fonts.gray500]}>
                   {t('upcoming')} (
                   {loanInstallments?.unpaidInstallments?.length})
                 </BaseText>

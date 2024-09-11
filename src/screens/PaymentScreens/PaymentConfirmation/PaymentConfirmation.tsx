@@ -3,18 +3,19 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
 import Closure from '@/components/molecules/Closure';
 import { SafeScreen } from '@/components/template';
+import { CURRENCY } from '@/enums/Currencies';
 import { Pages } from '@/enums/Pages';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { resetMakePaymentState } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import moment from 'moment-timezone';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
+import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 const PaymentConfirmation = ({
   navigation,
@@ -22,11 +23,7 @@ const PaymentConfirmation = ({
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
   const dispatch = useDispatch();
-  const {
-    loanId,
-    loanInstallmentsToBePaid: paidInstallments,
-    totalAmount,
-  } = useLoanInstallments();
+  const { loanId, totalAmount } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
 
   const goBackToLoan = () => {
@@ -60,11 +57,12 @@ const PaymentConfirmation = ({
           ]}>
           <CloseIcon />
         </TouchableOpacity>
+        <ImageVariant
+          style={[{ width: moderateScale(250), height: moderateScale(150) }]}
+          source={images.paymentMethods.paymentSuccessful}
+          resizeMode={'contain'}
+        />
       </View>
-      <ImageVariant
-        style={[{ width: moderateScale(200), height: moderateScale(150) }]}
-        source={images.paymentMethods.paymentSuccessful}
-      />
       <View
         style={[
           gutters.rowGap_20,
@@ -97,14 +95,44 @@ const PaymentConfirmation = ({
             </BaseText>
           </View>
 
-          <View style={[gutters.rowGap_5]}>
+          <View>
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'left'}
+              color={'gray500'}>
+              {t('make_payment.payment_confirmation.total_paid_amount')}
+            </BaseText>
+            <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+              <BaseText
+                variant={TextVariant.XL}
+                style={[
+                  fonts.bold,
+                  fonts.textLeft,
+                  layout.selfStart,
+                  fonts.size_40,
+                ]}>
+                {formatCurrency(totalAmount, true)}
+              </BaseText>
+              <Text
+                style={[
+                  fonts.size_14,
+                  fonts.bold,
+                  layout.selfEnd,
+                  { lineHeight: moderateScale(35) },
+                ]}>
+                {CURRENCY.EGP}
+              </Text>
+            </View>
+          </View>
+
+          {/* <View style={[gutters.rowGap_5]}>
             <BaseText variant={TextVariant.M}>
               {t('make_payment.payment_confirmation.total_paid_amount')}
             </BaseText>
             <BaseText variant={TextVariant.H1}>
               {formatCurrency(totalAmount)}
             </BaseText>
-          </View>
+          </View> */}
         </View>
         <View
           style={[common.dividerLarge, layout.fullWidth, gutters.marginTop_5]}
@@ -116,8 +144,15 @@ const PaymentConfirmation = ({
             layout.flex_1,
             layout.justifyBetween,
           ]}>
-          <View style={[gutters.rowGap_10]}>
-            <BaseText variant={TextVariant.H3} style={[fonts.gray500]}>
+          <PaymentSummary
+            title={t('make_payment.payment_confirmation.payment_breakdown')}
+            displayAmount={false}>
+            <Closure
+              label={t('make_payment.payment_method')}
+              value={'Bank card ****7899'}
+            />
+          </PaymentSummary>
+          {/* <BaseText variant={TextVariant.H3} style={[fonts.dark]}>
               {t('make_payment.payment_confirmation.payment_breakdown')}
             </BaseText>
             <ScrollView
@@ -132,7 +167,7 @@ const PaymentConfirmation = ({
                   label={t('make_payment.total_installments', {
                     date: moment(installment?.repaymentDate).format('DD MMM'),
                   })}
-                  value={formatCurrency(installment?.loanRepayment)}
+                  value={formatCurrency(installment?.totalRepayment)}
                 />
               ))}
               <Closure
@@ -143,8 +178,7 @@ const PaymentConfirmation = ({
                 label={t('make_payment.payment_method')}
                 value={'Bank card ****7899'}
               />
-            </ScrollView>
-          </View>
+            </ScrollView> */}
           <View style={[gutters.rowGap_10]}>
             <BaseButton
               onPress={goBackToLoan}

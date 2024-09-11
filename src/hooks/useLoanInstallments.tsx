@@ -67,7 +67,7 @@ const useLoanInstallments = () => {
   const totalAmount = useMemo(
     () =>
       loansToBePaid?.reduce(
-        (partialSum, installment) => partialSum + installment.loanRepayment,
+        (partialSum, installment) => partialSum + installment.totalRepayment,
         0,
       ),
     [loansToBePaid?.length],
