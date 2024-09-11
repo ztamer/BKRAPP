@@ -1,12 +1,18 @@
-import { StyledProps } from '@/components/molecules/Spacer';
 import { useInfinityAnimate } from '@/hooks/useInfinityAnimate';
 import { FC } from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import {
+  Animated,
+  DimensionValue,
+  StyleProp,
+  StyleSheet,
+  ViewStyle,
+} from 'react-native';
 
-export type SkeltonProps = StyledProps & {
-  width?: number | string;
-  height?: number | string;
+export type SkeltonProps = {
+  width?: DimensionValue;
+  height?: DimensionValue;
   color?: string;
+  style?: StyleProp<ViewStyle>;
 };
 
 export const SkeletonCard: FC<SkeltonProps> = ({ style, ...props }) => {

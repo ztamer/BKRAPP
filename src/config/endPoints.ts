@@ -137,7 +137,7 @@ export const APIS: any = {
       GET_UNIVERSITIES: {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/filter`,
         method: 'POST',
-        useMock: true,
+        useMock: false,
         mock: Mock.MerchantMock.MERCHANT_LIST,
       },
       GET_CATEGORIES: {

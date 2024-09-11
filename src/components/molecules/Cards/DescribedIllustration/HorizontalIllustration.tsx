@@ -101,6 +101,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
         layout.center,
         layout.justifyBetween,
         gutters.padding_16,
+        gutters.marginHorizontal_5,
       ]}>
       <View
         style={[
