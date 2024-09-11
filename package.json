@@ -47,6 +47,7 @@
     "@react-navigation/stack": "^6.3.20",
     "@retail/rise-frontend-business": "1.1.4",
     "@retail/rise-frontend-state-management": "1.1.4",
+    "@shopify/flash-list": "^1.7.1",
     "@tanstack/react-query": "^5.8.9",
     "@valifysolutions/react-native-vidvliveness": "1.4.1",
     "@valifysolutions/react-native-vidvocr": "3.0.2",
