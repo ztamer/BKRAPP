@@ -23,6 +23,7 @@ import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { useTranslation } from 'react-i18next';
+import { isIOS } from '@/helpers/utils';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -120,7 +121,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             />
           </View>
         </View>
-        <Spacer height={moderateScale(200)} />
+        <Spacer height={moderateScale(isIOS ? 100 : 200)} />
       </SafeAreaView>
     </BusinessProcessWrapper>
   );
