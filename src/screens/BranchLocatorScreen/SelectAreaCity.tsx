@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useMemo } from 'react';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
@@ -19,11 +19,14 @@ const SelectAreaCity: FC<ISelectLevelProps> = ({
 }) => {
   const { layout, gutters } = useTheme();
 
-  const optionsData = options?.map?.(option => ({
-    label: option?.value,
-    value: option?.value,
-  }));
-
+  const optionsData = useMemo(
+    () =>
+      options?.map?.(option => ({
+        label: option?.value,
+        value: option?.value,
+      })),
+    [options.length],
+  );
   return (
     <View
       style={[layout.fullHeight, layout.fullWidth, gutters.marginVertical_16]}>
