@@ -8,7 +8,7 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { isIOS, maskEmail } from '@/helpers/utils';
+import { maskEmail } from '@/helpers/utils';
 import { moderateScale } from '@/helpers/dim';
 
 interface GreetingProps {
@@ -34,7 +34,7 @@ const GreetingSection = ({
         style={[
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
-          !isHomeScreen && { paddingTop: moderateScale(isIOS ? 100 : 75) },
+          !isHomeScreen && { paddingTop: moderateScale(75) },
         ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>

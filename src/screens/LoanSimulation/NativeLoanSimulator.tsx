@@ -303,7 +303,8 @@ const NativeLoanSimulator = ({
                     fontSize: 32,
                     padding: 0,
                     lineHeight: 40,
-                    color: 'green',
+                    color: '#2C2C2C',
+                    fontWeight: '700',
                   },
                 }}
                 rightAccessory={() => (
