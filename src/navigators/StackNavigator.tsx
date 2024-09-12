@@ -141,9 +141,11 @@ function LoanStackNavigator() {
       initialRouteName={
         isUserAuthenticated ? Pages.LOANS_LIST : Pages.MY_LOANS
       }>
-      <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
-
-      <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+      {!isUserAuthenticated ? (
+        <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
+      ) : (
+        <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+      )}
       <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
       <Stack.Screen
         name={Pages.LOAN_REQUEST_DETAILS}

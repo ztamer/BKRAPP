@@ -168,9 +168,6 @@ const MerchantList = ({
           merchantType: merchantCategory?.key,
           statusList: [AccountStatus.PUBLISHED],
           ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
-          ...(selectedLetter === '#'
-            ? null
-            : { firstCharacter: selectedLetter }),
         },
         queryParams: {
           page: page ?? currentMerchantPage,
@@ -190,9 +187,6 @@ const MerchantList = ({
             merchantType: merchantCategory?.key,
             statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
             ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
-            ...(selectedLetter === '#'
-              ? null
-              : { firstCharacter: selectedLetter }),
           },
           queryParams: {
             page: currentMerchantPage,
@@ -201,7 +195,7 @@ const MerchantList = ({
         }),
       );
     }
-  }, [curuclim, currentMerchantPage, selectedLetter]);
+  }, [curuclim, currentMerchantPage]);
 
   useEffect(() => {
     handleQuery(0);

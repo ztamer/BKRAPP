@@ -212,7 +212,7 @@ function TipsScreen() {
             layout.row,
             layout.itemsEnd,
             gutters.paddingHorizontal_16,
-            { gap: 20 },
+            { gap: moderateScale(12) },
           ]}>
           {progressIndex !== 0 && (
             <BaseButton

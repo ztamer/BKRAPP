@@ -303,7 +303,8 @@ const NativeLoanSimulator = ({
                     fontSize: 32,
                     padding: 0,
                     lineHeight: 40,
-                    color: 'green',
+                    color: '#2C2C2C',
+                    fontWeight: '700',
                   },
                 }}
                 rightAccessory={() => (
@@ -568,7 +569,13 @@ const NativeLoanSimulator = ({
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(113) }]}
+                  style={[
+                    {
+                      width: moderateScale(110),
+                      position: 'absolute',
+                      right: 0,
+                    },
+                  ]}
                 />
               </View>
 

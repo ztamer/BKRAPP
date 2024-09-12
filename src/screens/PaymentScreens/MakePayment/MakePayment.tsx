@@ -43,14 +43,9 @@ const MakePayment = ({
   return (
     <SafeScreen title={t('make_payment.title')} displayBackIcon>
       <View
-        style={[
-          gutters.paddingHorizontal_20,
-          gutters.marginBottom_10,
-          layout.flex_1,
-          layout.justifyBetween,
-        ]}>
+        style={[gutters.marginBottom_10, layout.flex_1, layout.justifyBetween]}>
         <View style={[gutters.rowGap_20]}>
-          <View style={[gutters.rowGap_10]}>
+          <View style={[gutters.rowGap_10, gutters.paddingHorizontal_20]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
                 {t('loan', { defaultValue: 'loan' })} #{loanId}
@@ -79,9 +74,15 @@ const MakePayment = ({
             </View>
           </View>
           <View style={[common.dividerLarge, layout.fullWidth]} />
-          <PaymentSummary />
+          <PaymentSummary containerStyle={[gutters.paddingHorizontal_20]} />
         </View>
-        <View style={[layout.fullWidth, layout.itemsCenter, gutters.rowGap_10]}>
+        <View
+          style={[
+            layout.fullWidth,
+            layout.itemsCenter,
+            gutters.rowGap_10,
+            gutters.paddingHorizontal_20,
+          ]}>
           <BaseButton
             onPress={handlePayBtn}
             label={t('make_payment.pay_with_card')}
@@ -149,7 +150,7 @@ const MakePayment = ({
           partnersModalRef.current.close()
         }
         snapPoints={[SCREEN_HEIGHT / 2.5, '50%']}>
-        <PartnersModal />
+        <PartnersModal onClose={() => partnersModalRef?.current?.dismiss()} />
       </BottomSheetContainer>
     </SafeScreen>
   );
