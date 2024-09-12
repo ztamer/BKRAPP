@@ -31,7 +31,7 @@ type PinCodeProps = {
 const PinCodeInput = ({
   onFulfill,
   cellCount = CELL_COUNT,
-  timeToReach = 2,
+  timeToReach = 30,
   isBottomSheet,
   showTimer = true,
 }: PinCodeProps) => {

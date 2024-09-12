@@ -435,6 +435,16 @@ export const APIS = {
         mock: Mock.BusinessProcessMock.taskWizard,
       },
     },
+    ACTIVE_ONBOARDING: {
+      url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
+      method: 'GET',
+      useMock: false,
+    },
+    IS_USER_DEVICE: {
+      url: `${API_BASIC_URL.PUBLIC_API}check/is-user-device`,
+      method: 'GET',
+      useMock: false,
+    },
     TASK: {
       'credit-application-v2': {
         url: `${API_BASIC_URL.SECURED_API}api/workflow/task`,
