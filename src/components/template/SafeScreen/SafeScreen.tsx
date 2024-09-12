@@ -29,6 +29,7 @@ export type PropsType = {
   style?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   childrenStyle?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   displayLogo?: boolean;
+  onPressFilterIcon?: () => void;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
 } & PropsWithChildren;
@@ -46,6 +47,7 @@ function SafeScreen({
   style,
   childrenStyle,
   isDisplayingBottomSheet = true,
+  onPressFilterIcon,
   customBackAction,
 }: PropsType) {
   const { layout, gutters, backgrounds, images } = useTheme();
@@ -127,7 +129,11 @@ function SafeScreen({
             {displayFilterIcon ? (
               <FilterIcon
                 style={[gutters.marginRight_15]}
-                onPress={() => filterModalRef?.current?.present()}
+                onPress={() =>
+                  onPressFilterIcon
+                    ? onPressFilterIcon?.()
+                    : filterModalRef?.current?.present()
+                }
               />
             ) : (
               <View style={{ width: '10%' }} />

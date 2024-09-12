@@ -9,9 +9,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { FilterButton } from '@/components/molecules';
 import { DownArrowIcon } from '@/components/atoms/Icons';
 import RangeSlider from './RangeSlider';
-import { useDispatch } from 'react-redux';
-import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
-import { LookupModule } from '@/store/localStore';
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 
 export type Filter = {
   id: string;
@@ -33,112 +31,33 @@ const SortingCriteriaMock: Filter[] = [
     labelEn: 'From highest to lowest price',
   },
 ];
-const citiesInEgypt: Filter[] = [
-  {
-    id: 'cairo',
-    labelAr: 'القاهرة',
-    labelEn: 'Cairo',
-  },
-  {
-    id: 'alexandria',
-    labelAr: 'الإسكندرية',
-    labelEn: 'Alexandria',
-  },
-  {
-    id: 'giza',
-    labelAr: 'الجيزة',
-    labelEn: 'Giza',
-  },
-];
 
-const areas: Filter[] = [
-  {
-    id: 'nasrCity',
-    labelAr: 'مدينة نصر',
-    labelEn: 'Nasr City',
-  },
-  {
-    id: 'maadi',
-    labelAr: 'المعادي',
-    labelEn: 'Maadi',
-  },
-  {
-    id: 'heliopolis',
-    labelAr: 'مصر الجديدة',
-    labelEn: 'Heliopolis',
-  },
-  {
-    id: 'zamalek',
-    labelAr: 'الزمالك',
-    labelEn: 'Zamalek',
-  },
-  {
-    id: 'downtown',
-    labelAr: 'وسط البلد',
-    labelEn: 'Downtown',
-  },
-  {
-    id: 'mokattam',
-    labelAr: 'المقطم',
-    labelEn: 'Mokattam',
-  },
-  {
-    id: 'gardenCity',
-    labelAr: 'جاردن سيتي',
-    labelEn: 'Garden City',
-  },
-  {
-    id: 'shubra',
-    labelAr: 'شبرا',
-    labelEn: 'Shubra',
-  },
-  {
-    id: 'newCairo',
-    labelAr: 'القاهرة الجديدة',
-    labelEn: 'New Cairo',
-  },
-  {
-    id: 'fifthSettlement',
-    labelAr: 'التجمع الخامس',
-    labelEn: 'Fifth Settlement',
-  },
-];
+interface IFilterModal {
+  universitiesList?: MerchantBranchDto[];
+  handleFilter?: (data: MerchantBranchDto[] | never[]) => void;
+}
 
-const educationalSystem = [
-  {
-    id: 'american',
-    labelAr: 'الأمريكية',
-    labelEn: 'American',
-  },
-  {
-    id: 'british',
-    labelAr: 'البريطانية',
-    labelEn: 'British',
-  },
-  {
-    id: 'french',
-    labelAr: 'الفرنسية',
-    labelEn: 'French',
-  },
-  {
-    id: 'ib',
-    labelAr: 'البكالوريا الدولية',
-    labelEn: 'IB - International Baccalaureate',
-  },
-];
-
-const FilterModal = () => {
-  const { gutters, layout, fonts, backgrounds, common } = useTheme();
-  const dispatch = useDispatch();
+const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
+  const { gutters, layout, fonts, backgrounds } = useTheme();
   const [selectedCriteria, setSelectedCriteria] = useState<string>('');
-  const [selectedCities, setSelectedCities] = useState<Filter[]>([]);
-  const [minValue, setMinValue] = useState(20000);
-  const [maxValue, setMaxValue] = useState(110000);
+  const [selectedCities, setSelectedCities] = useState<string[]>([]);
+  const [minValue, setMinValue] = useState(() => {
+    const { minTuition } = extractMinMaxTuitionFees();
+    return minTuition;
+  });
+  const [maxValue, setMaxValue] = useState(() => {
+    const { maxTuition } = extractMinMaxTuitionFees();
+    return maxTuition;
+  });
 
+  const cities = extractDistinctGovernorates();
+  const areas = extractDistinctArea();
+  const educationalSystems = extractDistinctEducationalSystems();
+  const { maxTuition, minTuition } = extractMinMaxTuitionFees();
   const [selectedEducationalSystem, setSelectedEducationalSystem] = useState<
-    Filter[]
+    string[]
   >([]);
-  const [selectedAreas, setSelectedAreas] = useState<Filter[]>([]);
+  const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [showMoreLength, setShowMoreLength] = useState(3);
   const modalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {
@@ -146,22 +65,104 @@ const FilterModal = () => {
       modalRef.current.close();
     }
   };
+
+  const result = filterBranches();
+
   useEffect(() => {
     if (modalRef.current) {
       modalRef.current.present();
     }
   }, []);
 
-  useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
-    dispatch(
-      LookupModule.actions.getGovernorateAction({
-        category: 'governorate_list',
-        name: 'governorates',
-        depth: 1,
-      }),
-    );
-  }, []);
+  function extractDistinctGovernorates() {
+    const governorates = universitiesList?.map(item => item.governorate);
+    const distinctGovernorates = [...new Set(governorates)];
+    return distinctGovernorates;
+  }
+
+  function extractDistinctArea() {
+    // eslint-disable-next-line @typescript-eslint/no-shadow
+    const areas = universitiesList?.map(item => item.area);
+    const distinctAreas = [...new Set(areas)];
+    return distinctAreas;
+  }
+
+  function extractDistinctEducationalSystems() {
+    const educationalSystemsSet = new Set();
+
+    universitiesList?.forEach(item => {
+      if (item.merchantBranchAcademicYears) {
+        item.merchantBranchAcademicYears.forEach(year => {
+          if (year.academicYear && year.academicYear.curriculum) {
+            educationalSystemsSet.add(year.academicYear.curriculum.nameEn);
+          }
+        });
+      }
+    });
+
+    // eslint-disable-next-line @typescript-eslint/no-shadow
+    const educationalSystems = [...educationalSystemsSet];
+
+    return educationalSystems;
+  }
+
+  function extractMinMaxTuitionFees() {
+    let minTuitionFee = Number.POSITIVE_INFINITY;
+    let maxTuitionFee = Number.NEGATIVE_INFINITY;
+
+    universitiesList?.forEach(item => {
+      if (item.merchantBranchAcademicYears) {
+        item.merchantBranchAcademicYears.forEach(year => {
+          //@typescript-eslint/no-shadow
+          if (year.minTuition !== undefined && year.maxTuition !== undefined) {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            minTuitionFee = Math.min(minTuitionFee, year.minTuition);
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            maxTuitionFee = Math.max(maxTuitionFee, year.maxTuition);
+          }
+        });
+      }
+    });
+
+    if (minTuitionFee === Number.POSITIVE_INFINITY) minTuitionFee = null;
+    if (maxTuitionFee === Number.NEGATIVE_INFINITY) maxTuitionFee = null;
+
+    return {
+      minTuition: minTuitionFee,
+      maxTuition: maxTuitionFee,
+    };
+  }
+
+  function filterBranches(callback?: (data: any) => void) {
+    const filteredBranches = universitiesList?.filter(branch => {
+      const areaMatch =
+        selectedAreas.length === 0 || selectedAreas.includes(branch.area);
+
+      const cityMatch =
+        selectedCities.length === 0 ||
+        selectedCities.includes(branch.governorate);
+
+      const educationMatch = branch.merchantBranchAcademicYears.some(
+        year =>
+          selectedEducationalSystem.length === 0 ||
+          selectedEducationalSystem.includes(
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            year.academicYear.curriculum.nameEn,
+          ),
+      );
+
+      const tuitionMatch = branch.merchantBranchAcademicYears.some(
+        year =>
+          (minValue === null || year.minTuition >= minValue) &&
+          (maxValue === null || year.maxTuition <= maxValue),
+      );
+
+      return areaMatch && cityMatch && educationMatch && tuitionMatch;
+    });
+
+    callback?.(filteredBranches);
+    return filteredBranches?.length ?? 0;
+  }
 
   return (
     <CombinedHeaderLayout
@@ -202,23 +203,23 @@ const FilterModal = () => {
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
             City
           </BaseText>
-          {citiesInEgypt &&
-            citiesInEgypt.map(city => (
+          {cities &&
+            cities.map(city => (
               <FilterButton
-                key={city.id}
-                label={city.labelEn}
+                key={city}
+                label={city}
                 isSelected={selectedCities.some(
-                  selectedCity => selectedCity.id === city.id,
+                  selectedCity => selectedCity === city,
                 )}
                 type={'checkBox'}
                 onSelect={() => {
                   const isCitySelected = selectedCities.some(
-                    selectedCity => selectedCity.id === city.id,
+                    selectedCity => selectedCity === city,
                   );
                   if (isCitySelected) {
                     setSelectedCities(
                       selectedCities.filter(
-                        selectedCity => selectedCity.id !== city.id,
+                        selectedCity => selectedCity !== city,
                       ),
                     );
                   } else {
@@ -246,20 +247,20 @@ const FilterModal = () => {
             if (index + 1 <= showMoreLength)
               return (
                 <FilterButton
-                  key={area.id}
-                  label={area.labelEn}
+                  key={area}
+                  label={area}
                   isSelected={selectedAreas.some(
-                    selectedCity => selectedCity.id === area.id,
+                    selectedCity => selectedCity === area,
                   )}
                   type={'checkBox'}
                   onSelect={() => {
                     const isAreaSelected = selectedAreas.some(
-                      selectedCity => selectedCity.id === area.id,
+                      selectedCity => selectedCity === area,
                     );
                     if (isAreaSelected) {
                       setSelectedAreas(
                         selectedAreas.filter(
-                          selectedCity => selectedCity.id !== area.id,
+                          selectedCity => selectedCity !== area,
                         ),
                       );
                     } else {
@@ -304,24 +305,24 @@ const FilterModal = () => {
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
             Educational system
           </BaseText>
-          {educationalSystem &&
-            educationalSystem.map(system => (
+          {educationalSystems &&
+            educationalSystems.map(system => (
               <FilterButton
-                key={system.id}
-                label={system.labelEn}
+                key={system}
+                label={system}
                 isSelected={selectedEducationalSystem.some(
-                  selectedCity => selectedCity.id === system.id,
+                  selectedSystem => selectedSystem === system,
                 )}
                 type={'checkBox'}
                 onSelect={() => {
                   const isEducationSYstemSelected =
                     selectedEducationalSystem.some(
-                      educationSYstem => educationSYstem.id === system.id,
+                      educationSYstem => educationSYstem === system,
                     );
                   if (isEducationSYstemSelected) {
                     setSelectedEducationalSystem(
                       selectedEducationalSystem.filter(
-                        educationSYstem => educationSYstem.id !== system.id,
+                        educationSYstem => educationSYstem !== system,
                       ),
                     );
                   } else {
@@ -356,12 +357,11 @@ const FilterModal = () => {
             {maxValue.toLocaleString('en-US')} EGP
           </BaseText>
 
-          <View
-            style={[gutters.marginVertical_10, gutters.marginHorizontal_20]}>
+          <View style={[gutters.marginVertical_5, gutters.marginHorizontal_20]}>
             <RangeSlider
               sliderWidth={moderateScale(300)}
-              min={20000}
-              max={110000}
+              min={minTuition}
+              max={maxTuition}
               step={1}
               onValueChange={({ min, max }) => {
                 setMinValue(min);
@@ -372,7 +372,13 @@ const FilterModal = () => {
         </View>
       </BottomSheetScrollView>
       <BaseButton
-        onPress={closeBottomSheet}
+        onPress={() => {
+          closeBottomSheet();
+          filterBranches(data => {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            handleFilter?.(data);
+          });
+        }}
         type={'primary'}
         style={[
           layout.center,
@@ -380,7 +386,7 @@ const FilterModal = () => {
           gutters.marginVertical_10,
           layout.fullWidth,
         ]}
-        label={'Apply Filters (32)'}
+        label={`Apply Filters (${result})`}
         labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
         width={moderateScale(350)}
         height={moderateScale(60)}

@@ -5,11 +5,12 @@ import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { AlphabetButton } from '@/components/molecules';
 import HorizontalIllustration from '@/components/molecules/Cards/DescribedIllustration/HorizontalIllustration';
 import QuestionCard from '@/components/organism/QuestionCard';
+import { BottomSheetContainer } from '@/components/template';
 import SafeScreen, {
   EmptyViewComponent,
 } from '@/components/template/SafeScreen/SafeScreen';
 import { Languages } from '@/enums/Languages';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { ALPHABETS } from '@/helpers/constants';
 import { moderateScale } from '@/helpers/dim';
 import {
@@ -51,9 +52,12 @@ import {
   View,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import FilterModal from '../Modals/FilterModal';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 const MerchantsLoader = () => {
   const { layout, gutters, borders } = useTheme();
+
   return (
     <View style={[gutters.rowGap_10]}>
       <View
@@ -108,6 +112,7 @@ const MerchantList = ({
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
   const { common, colors, layout, gutters, borders, backgrounds } = useTheme();
+  const filterModalRef = useRef<BottomSheetModal>(null);
 
   const scrollRef = useRef<FlashList<any>>(null);
 
@@ -128,7 +133,9 @@ const MerchantList = ({
   const [universitiesListState, setUniversitiesListListState] = useState<
     MerchantBranchDto[] | never[]
   >([]);
-
+  const [merchantFilterState, setMerchantFilterState] = useState<
+    MerchantBranchDto[] | never[]
+  >([]);
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
   const currentMerchantPage = useSelector(selectMerchantPage);
@@ -221,6 +228,10 @@ const MerchantList = ({
         ...previousState,
         ...universitiesList,
       ]);
+      setMerchantFilterState(previousState => [
+        ...previousState,
+        ...universitiesList,
+      ]);
     } else {
       setUniversitiesListListState([]);
     }
@@ -299,6 +310,7 @@ const MerchantList = ({
       title={t(title, title) ?? t('MerchantList')}
       displayBackIcon
       displayFilterIcon
+      onPressFilterIcon={() => filterModalRef?.current?.present()}
       customBackAction={() => {
         navigation.canGoBack()
           ? navigation.goBack()
@@ -503,6 +515,25 @@ const MerchantList = ({
           />
         )}
       </View>
+      <BottomSheetContainer
+        name={Modals.FILTER_MODAL}
+        ref={filterModalRef}
+        handleComponent={EmptyViewComponent}
+        enableDismissOnClose
+        onDismiss={() =>
+          filterModalRef &&
+          filterModalRef.current &&
+          filterModalRef.current.close()
+        }
+        snapPoints={['100%', '100%']}>
+        <FilterModal
+          universitiesList={merchantFilterState}
+          handleFilter={data => {
+            setUniversitiesListListState(data);
+            filterModalRef?.current.close();
+          }}
+        />
+      </BottomSheetContainer>
     </SafeScreen>
   );
 };
