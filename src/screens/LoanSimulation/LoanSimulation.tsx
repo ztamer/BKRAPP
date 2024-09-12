@@ -5,7 +5,7 @@ import {
   SafeScreen,
   TaskScreen,
 } from '@/components/template';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { Modals, Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
@@ -23,7 +23,7 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { Platform, StatusBar, View, StyleSheet } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -44,7 +44,7 @@ import EditAddress from './BottomSheetsContent/EditAddress';
 
 const LoanSimulationScreen = ({
   navigation,
-}: ApplicationScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const { layout, common } = useTheme();
   const dispatch = useDispatch();
   const { backgrounds, colors } = useTheme();
@@ -61,7 +61,6 @@ const LoanSimulationScreen = ({
   const [addressData, setAddressData] = useState(null);
   const [userData, setUserData] = useState<Record<string, any> | null>(null);
   const [newRecievedData, setNewReceivedData] = useState<any>();
-  const [blockGoingBack, setBlockGoingBack] = useState(true);
   const [finalLoader, setFinalLoader] = useState(false);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
@@ -73,10 +72,9 @@ const LoanSimulationScreen = ({
   );
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  useBlockNavigation(
+  const { blockNavigation, releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
-      blockGoingBack,
+      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
@@ -88,7 +86,14 @@ const LoanSimulationScreen = ({
         const taskObject = JSON.parse(task.form as string);
         setStepperObj(taskObject.name as string);
         if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-          setFinalLoader(false);
+          finalLoader && setFinalLoader(false);
+          releaseNavigation();
+          setTimeout(() => {
+            navigation.navigate(Pages.CONGRATS, {
+              task,
+            });
+          }, 300);
+          blockNavigation();
         }
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
@@ -102,18 +107,13 @@ const LoanSimulationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      setBlockGoingBack(false);
       navigation.navigate(Pages.HOME_SCREEN);
-      setTimeout(() => {
-        setBlockGoingBack(true);
-      }, 300);
+      blockNavigation();
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-        setBlockGoingBack(false);
+        releaseNavigation();
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        setTimeout(() => {
-          setBlockGoingBack(true);
-        }, 300);
+        blockNavigation();
         return;
       }
       if (task.status !== 'OPENED') {
@@ -132,18 +132,13 @@ const LoanSimulationScreen = ({
             message: 'Process Submitted Successfully',
           }),
         );
-        setBlockGoingBack(false);
+        releaseNavigation();
         navigation.navigate(Pages.HOME_SCREEN);
-        setTimeout(() => {
-          setBlockGoingBack(true);
-        }, 300);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      setBlockGoingBack(false);
+      releaseNavigation();
       navigation.navigate(Pages.HOME_SCREEN);
-      setTimeout(() => {
-        setBlockGoingBack(true);
-      }, 300);
+      blockNavigation();
       // TODO should navigate on alert hide action
       dispatch(BusinessProcessModule.actions.clearTask());
       if (
@@ -180,18 +175,14 @@ const LoanSimulationScreen = ({
       (currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS)
     ) {
-      setBlockGoingBack(false);
-      setTimeout(() => {
-        navigation.replace(Pages.SCANNER_SCREEN);
-      }, 300);
+      releaseNavigation();
+      navigation.navigate(Pages.SCANNER_SCREEN);
     }
     setTitle(
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
         'Loan calculator',
     );
-    setTimeout(() => {
-      setBlockGoingBack(true);
-    }, 300);
+    blockNavigation();
   }, [currentOnboardingStep]);
 
   useEffect(() => {
@@ -375,12 +366,7 @@ const LoanSimulationScreen = ({
   }, []);
 
   const children = (
-    <View
-      style={
-        currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-          ? styles.congratulationScreenStyle
-          : undefined
-      }>
+    <View>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}
@@ -557,10 +543,7 @@ const LoanSimulationScreen = ({
     </View>
   );
 
-  return currentOnboardingStep ===
-    OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
-    children
-  ) : (
+  return (
     <SafeScreen
       title={title}
       displayBackIcon={
@@ -600,15 +583,5 @@ const LoanSimulationScreen = ({
     </SafeScreen>
   );
 };
-
-const styles = StyleSheet.create({
-  congratulationScreenStyle: {
-    height: '100%',
-    width: '100%',
-    position: 'absolute',
-    left: 0,
-    top: -(StatusBar.currentHeight || 0),
-  },
-});
 
 export default LoanSimulationScreen;

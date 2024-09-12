@@ -98,7 +98,9 @@ function SafeScreen({
                     width: moderateScale(30),
                   },
                 ]}
-                onPress={() => customBackAction?.() ?? navigation.goBack()}>
+                onPress={() =>
+                  customBackAction ? customBackAction() : navigation.goBack()
+                }>
                 <BackIcon
                   height={moderateScale(20)}
                   width={moderateScale(20)}
