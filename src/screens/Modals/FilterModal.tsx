@@ -38,7 +38,7 @@ interface IFilterModal {
 }
 
 const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
-  const { gutters, layout, fonts, backgrounds } = useTheme();
+  const { gutters, layout, fonts, backgrounds, common } = useTheme();
   const [selectedCriteria, setSelectedCriteria] = useState<string>('');
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [minValue, setMinValue] = useState(() => {
