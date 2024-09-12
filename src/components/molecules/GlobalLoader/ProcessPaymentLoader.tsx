@@ -9,7 +9,13 @@ import LottieView from 'lottie-react-native';
 import { useTranslation } from 'react-i18next';
 import Modal from 'react-native-modal';
 
-export const ProcessPaymentLoader = ({ isVisible }: { isVisible: boolean }) => {
+export const ProcessPaymentLoader = ({
+  isVisible,
+  title,
+}: {
+  isVisible: boolean;
+  title?: string;
+}) => {
   const { images, layout, colors, backgrounds } = useTheme();
   const { t } = useTranslation(['loan']);
 
@@ -27,7 +33,7 @@ export const ProcessPaymentLoader = ({ isVisible }: { isVisible: boolean }) => {
           speed={1.5}
         />
         <BaseText variant={TextVariant.H2}>
-          {t('make_payment.processing_payment')}
+          {title || t('make_payment.processing_payment')}
         </BaseText>
       </View>
 
