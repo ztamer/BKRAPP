@@ -13,4 +13,8 @@ export enum IllustrationName {
   NO_INTERNET = 'NoInternet',
   OTP = 'otp',
   PASS_CODE = 'passcode',
+  ENHANCEMENT_SUCCESS = 'enhancementSuccess',
+  ONBOARDING_SUCCESS = 'onboardingSuccessIllustration',
+  SUPPORTING_DOCUMENTS_NEEDED = 'supportingDocumentsNeeded',
+  PROCESS_ERROR = 'processError',
 }
