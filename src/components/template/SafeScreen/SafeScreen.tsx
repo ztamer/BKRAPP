@@ -27,6 +27,7 @@ export type PropsType = {
   displayBackIcon?: boolean;
   displayFilterIcon?: boolean;
   style?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
+  childrenStyle?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   displayLogo?: boolean;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
@@ -43,6 +44,7 @@ function SafeScreen({
   displayLogo = false,
   children,
   style,
+  childrenStyle,
   isDisplayingBottomSheet = true,
   customBackAction,
 }: PropsType) {
@@ -75,9 +77,21 @@ function SafeScreen({
             ]}>
             {displayBackIcon ? (
               <TouchableWithoutFeedback
-                style={[gutters.marginTop_5, gutters.marginLeft_20]}
+                style={[
+                  gutters.marginTop_5,
+                  gutters.marginLeft_20,
+                  layout.justifyCenter,
+                  layout.itemsCenter,
+                  {
+                    height: moderateScale(30),
+                    width: moderateScale(30),
+                  },
+                ]}
                 onPress={() => customBackAction?.() ?? navigation.goBack()}>
-                <BackIcon />
+                <BackIcon
+                  height={moderateScale(20)}
+                  width={moderateScale(20)}
+                />
               </TouchableWithoutFeedback>
             ) : (
               <View style={{ width: '10%' }} />
@@ -112,7 +126,8 @@ function SafeScreen({
           </View>
         )}
       </View>
-      <View style={[layout.flex_1, centerChildren && layout.center]}>
+      <View
+        style={[layout.flex_1, centerChildren && layout.center, childrenStyle]}>
         {children}
       </View>
 

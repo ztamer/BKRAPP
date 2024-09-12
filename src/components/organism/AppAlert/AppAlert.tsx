@@ -121,8 +121,8 @@ const AppAlert = () => {
                   layout.justifyCenter,
                   layout.itemsCenter,
                   {
-                    width: moderateScale(25),
-                    height: moderateScale(25),
+                    width: moderateScale(35),
+                    height: moderateScale(35),
                   },
                 ]}
                 onPress={() => onCancel()}>
@@ -135,7 +135,7 @@ const AppAlert = () => {
                   <ErrorIcon style={layout.selfCenter} />
                 )}
                 {type.title === ErrorMsgTypes.Info && (
-                  <InfoIcon style={layout.selfCenter} />
+                  <InfoIcon style={layout.selfCenter} height={50} width={50} />
                 )}
                 {type.title === ErrorMsgTypes.Success && (
                   <SuccessIcon style={layout.selfCenter} />

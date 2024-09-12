@@ -139,7 +139,7 @@ export function BaseText({
   }, [textAlign]);
 
   return (
-    <View style={{ position: 'relative' }}>
+    <>
       {line && (
         <View
           style={{
@@ -167,7 +167,7 @@ export function BaseText({
         ]}>
         {children}
       </Text>
-    </View>
+    </>
   );
 }
 
