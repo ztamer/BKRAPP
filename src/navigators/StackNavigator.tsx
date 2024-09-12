@@ -55,8 +55,10 @@ import { navigationRef } from '@/navigators/utils';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import useAutoNavigation from '@/hooks/useAutoNavigation';
 
 function MainStackNavigator() {
+  useAutoNavigation();
   const Stack = createStackNavigator<ApplicationStackParamList>();
   const screenOptionStyle: StackNavigationOptions = {
     headerShown: false,
@@ -65,6 +67,7 @@ function MainStackNavigator() {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+
   return (
     <Stack.Navigator
       key={variant}

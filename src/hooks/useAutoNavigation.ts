@@ -1,0 +1,57 @@
+import { Pages } from '@/enums/Pages';
+import { OnboardingForms } from '@/enums/Workflows';
+import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
+import { LoaderModule } from '@/store/localStore';
+import { useNavigation } from '@react-navigation/native';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { useEffect, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+const useAutoNavigation = () => {
+  const navigation = useNavigation();
+  const dispatch = useDispatch();
+
+  const hasNavigated = useRef(false);
+
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
+  const getActiveLoanForm = async () => {
+    try {
+      const taskForm = await CustomBusinessProcessModule.getActiveOnboarding();
+      dispatch(
+        BusinessProcessModule.actions.getProcessFormSuccessAction(taskForm),
+      );
+    } catch (error) {
+      dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
+    }
+  };
+
+  useEffect(() => {
+    if (hasNavigated.current) {
+      return;
+    }
+
+    dispatch(LoaderModule.actions.showLoaderAction());
+
+    getActiveLoanForm();
+  }, []);
+
+  useEffect(() => {
+    if (task && task.form && !hasNavigated.current) {
+      //has process in progress
+      const parsedForm = JSON.parse(task.form as string);
+      if (
+        parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
+        parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
+        parsedForm.key !== OnboardingForms.FINISH
+      ) {
+        //@ts-ignore
+        navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      }
+      hasNavigated.current = true;
+      dispatch(LoaderModule.actions.hideLoaderAction());
+    }
+  }, [task]);
+};
+
+export default useAutoNavigation;
