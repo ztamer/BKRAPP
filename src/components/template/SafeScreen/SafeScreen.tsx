@@ -1,11 +1,3 @@
-import { useTheme } from '@/theme';
-import {
-  SafeAreaView,
-  StyleProp,
-  StyleSheet,
-  View,
-  ViewStyle,
-} from 'react-native';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
@@ -13,10 +5,18 @@ import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useNavigation } from '@react-navigation/native';
 import type { PropsWithChildren } from 'react';
 import React, { useRef } from 'react';
+import {
+  SafeAreaView,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
 
@@ -65,7 +65,6 @@ function SafeScreen({
               {
                 width: moderateScale(95),
                 height: moderateScale(60),
-                resizeMode: 'contain',
               },
 
               layout.absolute,

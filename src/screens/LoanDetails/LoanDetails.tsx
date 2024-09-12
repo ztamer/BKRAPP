@@ -5,6 +5,7 @@ import { Spacer } from '@/components/molecules';
 import Stepper from '@/components/molecules/Stepper';
 import { InstallmentItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
+import { CURRENCY } from '@/enums/Currencies';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
@@ -19,7 +20,6 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import LoanAccordionDetails from './LoanAcordionDetails';
-import { CURRENCY } from '@/enums/Currencies';
 
 const LoanDetails = ({
   navigation,
@@ -318,7 +318,10 @@ const LoanDetails = ({
                 loanInstallments?.unpaidInstallments.map((item, index) => (
                   <InstallmentItem
                     key={`unpaid-installment-${index}`}
-                    item={item}
+                    item={{
+                      ...item,
+                      dueDays: selectedLoanItem?.dueDays,
+                    }}
                     index={index}
                     isActive
                   />

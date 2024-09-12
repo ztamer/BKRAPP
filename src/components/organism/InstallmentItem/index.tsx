@@ -17,7 +17,7 @@ import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
-  item: LoanSchedule;
+  item: LoanSchedule & { dueDays?: number };
   isActive: boolean;
 };
 
@@ -38,9 +38,9 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const getDueStatus = () => {
     switch (item?.status) {
       case InstallmentStatus.OVERDUE:
-        return `${t('overdue')} ${Math.abs(item?.lateDays ?? 0)} ago`;
+        return `${t('overdue')} ${Math.abs(item?.dueDays ?? 0)} ago`;
       case InstallmentStatus.DUE:
-        return `${t('due')} ${t('in')} ${Math.abs(item?.lateDays ?? 0)}d`;
+        return `${t('due')} ${t('in')} ${Math.abs(item?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');
       case InstallmentStatus.PAID:
