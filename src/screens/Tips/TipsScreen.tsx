@@ -18,7 +18,7 @@ import i18next from 'i18next/index';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';
-import { BaseHeader, Spacer } from '@/components/molecules';
+import { BaseHeader } from '@/components/molecules';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -85,15 +85,9 @@ function TipsScreen() {
     },
   ];
 
-  const renderText: TCarouselProps<number>['renderItem'] = ({ item }) => {
+  const RenderText = ({ item }: { item: number }) => {
     return (
-      <View
-        style={[
-          layout.fullWidth,
-          layout.center,
-          gutters.paddingHorizontal_20,
-          layout.flex_1,
-        ]}>
+      <View style={[layout.center, gutters.paddingHorizontal_20]}>
         <View>
           <Text
             key={`tip-title-${item}`}
@@ -178,7 +172,7 @@ function TipsScreen() {
         />
       </View>
       <View style={[layout.center, layout.flex_1, backgrounds.light]}>
-        <View style={[layout.flex_1, gutters.paddingBottom_20]}>
+        <View style={[layout.flex_1, layout.col]}>
           <Carousel
             ref={carouselRef}
             loop={false}
@@ -208,26 +202,8 @@ function TipsScreen() {
               textCarouselRef?.current?.scrollTo({ index: currentIndex });
             }}
           />
-          <Spacer style={{ marginTop: Dim.getDimension(250) }} />
           {!!progressValue && <Pagination progressIndex={progressIndex} />}
-          <Carousel
-            ref={textCarouselRef}
-            loop={false}
-            width={SCREEN_WIDTH}
-            height={Dim.getDimension(200)}
-            defaultIndex={0}
-            autoPlay={false}
-            data={arrayOfNumbers(TIPS_DATA?.length ?? 0)}
-            scrollAnimationDuration={300}
-            renderItem={renderText}
-            snapEnabled
-            enabled={false}
-            mode={'parallax'}
-            modeConfig={{
-              parallaxScrollingScale: 1,
-              parallaxScrollingOffset: 1,
-            }}
-          />
+          <RenderText item={progressIndex} />
         </View>
 
         <View
@@ -236,7 +212,7 @@ function TipsScreen() {
             layout.row,
             layout.itemsEnd,
             gutters.paddingHorizontal_16,
-            { gap: 20 },
+            { gap: moderateScale(12) },
           ]}>
           {progressIndex !== 0 && (
             <BaseButton

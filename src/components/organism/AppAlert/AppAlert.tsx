@@ -5,13 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import Modal from 'react-native-modal';
 import { Pressable, View } from 'react-native';
-import {
-  CloseIcon,
-  ErrorIcon,
-  InfoIcon,
-  SuccessIcon,
-} from '@/components/atoms/Icons';
-import { BaseText } from '@/components/atoms';
+import { CloseIcon, InfoIcon, SuccessIcon } from '@/components/atoms/Icons';
+import { BaseText, ImageVariant } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -132,7 +127,13 @@ const AppAlert = () => {
             {alert && (
               <>
                 {type.title === ErrorMsgTypes.Error && (
-                  <ErrorIcon style={layout.selfCenter} />
+                  <ImageVariant
+                    source={require('@/__mocks__/images/home/ErrorImage.png')}
+                    style={[
+                      layout.selfCenter,
+                      { height: moderateScale(70), width: moderateScale(70) },
+                    ]}
+                  />
                 )}
                 {type.title === ErrorMsgTypes.Info && (
                   <InfoIcon style={layout.selfCenter} height={50} width={50} />

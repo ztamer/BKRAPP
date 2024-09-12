@@ -7,7 +7,7 @@ import { Pages } from '@/enums/Pages';
 import i18next from 'i18next/index';
 import { useTheme } from '@/theme';
 import { ScrollView } from 'react-native-gesture-handler';
-import { IllustratedCardItem } from '@/components/organism';
+import { IllustratedCardItemCustom } from '@/components/organism';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
@@ -15,47 +15,41 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
   const HOW_IT_WORKS_LIST_MOCK = [
     {
       id: 1,
-      illustration: images.howItWorksdefaultImage,
-      titleEn: 'Choose your desired entity ',
-      titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
+      illustration: images.HowItWorks.howItWorks_1,
+      titleEn: 'Choose your desired entity',
+      titleAr:
+        'اختر من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',
       descriptionEn: `Select a wide range of schools and universities with a diverse educational systems`,
       descriptionAr:
-        'اختيار مجموعة واسعة من المدارس والجامعات ذات الأنظمة التعليمية المتنوعة',
+        'اختر من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',
     },
     {
       id: 2,
-      illustration: images.howItWorksdefaultImage,
-      titleEn: 'Follow the steps',
-      titleAr: 'اتبع الخطوات',
+      illustration: images.HowItWorks.howItWorks_2,
+      titleEn: 'Follow the loan application steps',
+      titleAr: 'اتبع خطوات طلب القرض',
       descriptionEn:
-        'Fill the form required and upload all the required documents',
-      descriptionAr: 'املأ النموذج المطلوب وقم بتحميل جميع المستندات المطلوبة',
+        'Complete the simple loan application on the app and provide all required documents.',
+      descriptionAr:
+        'أكمل طلب القرض البسيط على التطبيق وقم بتقديم جميع المستندات المطلوبة.',
     },
     {
       id: 3,
-      illustration: images.howItWorksdefaultImage,
-      titleEn: 'Get response through the app',
+      illustration: images.HowItWorks.howItWorks_3,
+      titleEn: 'Get feedback in minutes',
       titleAr: 'احصل على الرد من خلال التطبيق',
-      descriptionEn: 'Receive primary response and view through the app',
-      descriptionAr: 'تلقي الاستجابة الأولية وعرضها من خلال التطبيق',
+      descriptionEn:
+        'Receive an initial response to your application and view all details through the app.',
+      descriptionAr:
+        'احصل على رد أولي على طلبك واعرض كافة التفاصيل عبر التطبيق.',
     },
     {
       id: 4,
-      illustration: images.howItWorksdefaultImage,
-      titleEn: 'Visit branch, start installing',
+      illustration: images.HowItWorks.howItWorks_4,
+      titleEn: 'Visit a Lime branch and get loan',
       titleAr: 'قم بزيارة الفرع وابدأ بالتثبيت',
       descriptionEn:
-        'Just submit the proof of registration at the nearest branch, we pay the tuition and you start installing right away!',
-      descriptionAr:
-        'فقط قم بتقديم إثبات التسجيل في أقرب فرع، ونحن ندفع الرسوم الدراسية وأنت تبدأ في التثبيت على الفور!',
-    },
-    {
-      id: 5,
-      illustration: images.howItWorksdefaultImage,
-      titleEn: 'Choose the entity you’d like to apply to ',
-      titleAr: 'اختر الجهة التي ترغب بالتقديم عليها',
-      descriptionEn:
-        'Just submit the proof of registration at the nearest branch, we pay the tuition and you start installing right away!',
+        'Simply bring your National ID and original proof of school registration along with any other documents which you shared with us.  Loan is booked instantly and funds are transferred to the entity.',
       descriptionAr:
         'فقط قم بتقديم إثبات التسجيل في أقرب فرع، ونحن ندفع الرسوم الدراسية وأنت تبدأ في التثبيت على الفور!',
     },
@@ -66,11 +60,11 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
         <View
           style={[
             gutters.marginBottom_80,
-            gutters.paddingHorizontal_20,
+            gutters.paddingHorizontal_18,
             gutters.paddingTop_15,
           ]}>
           {HOW_IT_WORKS_LIST_MOCK.map((item, index) => (
-            <IllustratedCardItem
+            <IllustratedCardItemCustom
               imgHeight={200}
               key={item.id}
               title={

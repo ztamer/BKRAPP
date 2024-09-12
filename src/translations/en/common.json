@@ -24,7 +24,7 @@
   "Utilities": "Utilities",
   "Content": "Content",
   "LegalNotice": "Legal Notice",
-  "SCHOOL": "schools",
+  "SCHOOL": "Schools",
   "UNIVERSITY": "universities",
   "NURSERY": "nurseries",
   "Credits": "Credits",
@@ -160,5 +160,6 @@
       "section4": "Car license",
       "section5": "Club membership ID"
     }
-  }
+  },
+  "list_end": "You've reached the end of the list"
 }

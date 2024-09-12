@@ -14,7 +14,6 @@ const images = () => {
     translate: require('./assets/images/translate.png'),
     defaultIllustration: require('./assets/images/default-illustration.png'),
     defaultImage: require('./assets/images/no-image.png'),
-    howItWorksdefaultImage: require('./assets/images/illustration/how-it-works-default-illustration.png'),
     welcome: {
       illustration: require('./assets/images/welcome/welcome-1.png'),
       headerBg: require('./assets/images/welcome/welcomeHeader.png'),
@@ -92,6 +91,13 @@ const images = () => {
       wobblingLemon: require('./assets/animations/wobbling-lemon-sms.json'),
     },
     emptyNotification: require('./assets/images/illustration/empty_notification_illustration.png'),
+    HowItWorks: {
+      howItWorksdefaultImage: require('./assets/images/howItWorks/how-it-works-default-illustration.png'),
+      howItWorks_1: require('./assets/images/howItWorks/how-it-works-default-illustration.png'),
+      howItWorks_2: require('./assets/images/howItWorks/how-it-works-2.png'),
+      howItWorks_3: require('./assets/images/howItWorks/how-it-works-3.png'),
+      howItWorks_4: require('./assets/images/howItWorks/how-it-works-4.png'),
+    },
   };
 };
 export default images;

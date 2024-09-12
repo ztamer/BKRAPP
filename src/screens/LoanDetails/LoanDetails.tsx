@@ -8,16 +8,18 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import LoanAccordionDetails from './LoanAcordionDetails';
+import { CURRENCY } from '@/enums/Currencies';
 
 const LoanDetails = ({
   navigation,
@@ -25,12 +27,8 @@ const LoanDetails = ({
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
+  const { loanInstallments, isLoanActive } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
-
-  const isActive = useMemo(
-    () => selectedLoanItem?.loans[0]?.active,
-    [selectedLoanItem?.loans[0]?.active],
-  );
 
   const statusColor = {
     DUE: colors.alertingOrange,
@@ -60,34 +58,17 @@ const LoanDetails = ({
     }
   };
 
-  const loanInstallments = useMemo(() => {
-    const unpaid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status !== InstallmentStatus?.PAID,
-    );
-
-    const paid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
-      installment => installment.status === InstallmentStatus?.PAID,
-    );
-    return {
-      unpaidInstallments: unpaid,
-      paidInstallments: paid,
-    };
-  }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
-
   if (!selectedLoanItem) return <View />;
 
-  const handlePayBtn = (loanId: number | undefined) => () => {
-    if (!loanId) return;
-    if (!selectedLoanItem) return;
-    navigation.navigate(Pages.MAKE_PAYMENT, {
-      loanId,
-      installmentsToBePaid: loanInstallments?.unpaidInstallments?.filter(
-        installment =>
-          installment?.status === InstallmentStatus.DUE ||
-          installment?.status === InstallmentStatus.OVERDUE,
-      ),
-    });
-  };
+  const handlePayBtn =
+    (loanId: number | undefined, earlySettlement = false) =>
+    () => {
+      if (!loanId) return;
+      if (!selectedLoanItem) return;
+      navigation.navigate(Pages.MAKE_PAYMENT, {
+        isEarlySettlement: earlySettlement,
+      });
+    };
 
   return (
     <SafeScreen
@@ -109,7 +90,7 @@ const LoanDetails = ({
           ]}>
           <View
             style={[
-              gutters.marginHorizontal_40,
+              gutters.marginHorizontal_20,
               borders.rounded_20,
               backgrounds.light,
               styles.boxShadow,
@@ -119,7 +100,7 @@ const LoanDetails = ({
               gutters.negative_marginTop_80,
               layout.crop,
             ]}>
-            <View style={[layout.shrink, gutters.rowGap_10]}>
+            <View style={[layout.shrink, gutters.rowGap_20]}>
               <View style={[gutters.rowGap_10]}>
                 <View
                   style={[
@@ -131,7 +112,7 @@ const LoanDetails = ({
                     <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
                       {formatCurrency(selectedLoanItem?.totalRequestedAmount)}
                     </BaseText>
-                    <BaseText variant={TextVariant.M} color={'gray200'}>
+                    <BaseText variant={TextVariant.M} color={'gray500'}>
                       {t('loan_details.total_amount')}
                     </BaseText>
                   </View>
@@ -143,19 +124,20 @@ const LoanDetails = ({
                       style={[fonts.textRight]}>
                       {formatCurrency(selectedLoanItem?.totalOwing)}
                     </BaseText>
-                    <BaseText variant={TextVariant.M} color={'gray200'}>
+                    <BaseText variant={TextVariant.M} color={'gray500'}>
                       {t('loan_details.total_remaining')}
                     </BaseText>
                   </View>
                 </View>
                 <View>
-                  <Stepper steps={selectedLoanItem?.loansSteps} />
+                  <Stepper steps={selectedLoanItem?.loansSteps} isLoanCard />
                   <Text
                     style={[
                       gutters.paddingTop_5,
-                      { textAlign: 'left', color: '#565656' },
+                      fonts.textLeft,
+                      fonts.gray500,
                     ]}>
-                    <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
+                    <Text style={[fonts.bold, fonts.dark]}>
                       {selectedLoanItem?.paidInstallments} of{' '}
                       {selectedLoanItem?.totalInstallments}
                     </Text>{' '}
@@ -173,71 +155,96 @@ const LoanDetails = ({
                     )}
                     )
                   </BaseText>
-                  <Text
-                    style={[
-                      fonts.dark,
-                      fonts.size_24,
-                      fonts.bold,
-                      fonts.textLeft,
-                    ]}>
-                    {formatCurrency(selectedLoanItem?.nextRepaymentAmount)}
-                  </Text>
+                  <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                    <BaseText
+                      variant={TextVariant.XL}
+                      style={[
+                        fonts.bold,
+                        fonts.textLeft,
+                        layout.selfStart,
+                        fonts.size_40,
+                      ]}>
+                      {formatCurrency(
+                        selectedLoanItem?.nextRepaymentAmount,
+                        true,
+                      )}
+                    </BaseText>
+                    <Text
+                      style={[
+                        fonts.size_14,
+                        fonts.bold,
+                        layout.selfEnd,
+                        { lineHeight: moderateScale(35) },
+                      ]}>
+                      {CURRENCY.EGP}
+                    </Text>
+                  </View>
                 </View>
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(100) }]}
+                  style={[
+                    { width: moderateScale(100), marginRight: -20 },
+                    layout.absolute,
+                    layout.right0,
+                  ]}
                 />
               </View>
-            </View>
-            <View style={[layout.colVCenter, gutters.rowGap_10]}>
-              <View
-                style={[
-                  layout.rowHCenter,
-                  layout.justifyStart,
-                  gutters.padding_5,
-                  borders.rounded_12,
-                  gutters.columnGap_5,
-                  {
-                    backgroundColor: colors.darkOrange,
-                    width: moderateScale(280),
-                  },
-                ]}>
-                <InstallmentStatusIcon
-                  size={20}
-                  status={selectedLoanItem?.currentStatus}
-                />
-                <View style={[layout.rowHCenter]}>
-                  <BaseText variant={TextVariant.M}>
-                    {t('loan_details.installment_due')}{' '}
-                  </BaseText>
-                  <BaseText
-                    variant={TextVariant.M}
-                    style={[
-                      fonts.bold,
-                      {
-                        color: isActive
-                          ? statusColor[selectedLoanItem?.currentStatus]
-                          : colors.primary,
-                      },
-                    ]}>
-                    {isActive ? getDueStatus() : 'Fully Settled'}
-                  </BaseText>
+              <View style={[layout.colVCenter, gutters.rowGap_10]}>
+                <View
+                  style={[
+                    layout.rowHCenter,
+                    layout.justifyStart,
+                    gutters.padding_10,
+                    borders.rounded_12,
+                    gutters.columnGap_5,
+                    {
+                      backgroundColor: colors.darkOrange,
+                      width: moderateScale(280),
+                    },
+                  ]}>
+                  <InstallmentStatusIcon
+                    size={20}
+                    status={selectedLoanItem?.currentStatus}
+                  />
+                  <View style={[layout.rowHCenter]}>
+                    <BaseText variant={TextVariant.M}>
+                      {t('loan_details.installment_due')}{' '}
+                    </BaseText>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={[
+                        fonts.bold,
+                        {
+                          color: isLoanActive
+                            ? statusColor[selectedLoanItem?.currentStatus]
+                            : colors.primary,
+                        },
+                      ]}>
+                      {isLoanActive ? getDueStatus() : 'Fully Settled'}
+                    </BaseText>
+                  </View>
                 </View>
-              </View>
-              {isActive && selectedLoanItem?.currentStatus !== 'PAID' && (
-                <BaseButton
-                  onPress={handlePayBtn(
-                    selectedLoanItem?.loans[0]?.financeReqId,
+                {isLoanActive &&
+                  selectedLoanItem?.currentStatus !==
+                    InstallmentStatus.PAID && (
+                    <BaseButton
+                      onPress={handlePayBtn(
+                        selectedLoanItem?.loans[0]?.financeReqId,
+                        selectedLoanItem?.earlySettlementEnabled,
+                      )}
+                      width={moderateScale(270)}
+                      label={t(
+                        selectedLoanItem?.earlySettlementEnabled
+                          ? 'make_payment.early_settlement'
+                          : 'make_payment.title',
+                      )}
+                      type={'darkPrimary'}
+                      labelStyle={[{ color: '#C3D72D' }]}
+                      withShadow
+                    />
                   )}
-                  width={moderateScale(270)}
-                  label={t('make_payment.title')}
-                  type={'darkPrimary'}
-                  labelStyle={[{ color: '#C3D72D' }]}
-                  withShadow
-                />
-              )}
-              {/* <View
+                {/* <View
                 style={[
                   layout.row,
                   layout.fullWidth,
@@ -273,6 +280,7 @@ const LoanDetails = ({
                   }}
                 />
               </View> */}
+              </View>
             </View>
           </View>
           <View>
@@ -284,7 +292,7 @@ const LoanDetails = ({
                 gutters.paddingHorizontal_20,
                 gutters.paddingTop_20,
               ]}>
-              <BaseText variant={TextVariant.H3} weight={TextWeight.Bold}>
+              <BaseText variant={TextVariant.H1} weight={TextWeight.Bold}>
                 {t('loan_installments')}
               </BaseText>
             </View>
@@ -297,7 +305,10 @@ const LoanDetails = ({
                   layout.itemsCenter,
                   gutters.marginTop_18,
                 ]}>
-                <BaseText variant={TextVariant.M} textAlign={'left'}>
+                <BaseText
+                  variant={TextVariant.M}
+                  textAlign={'left'}
+                  style={[fonts.gray500]}>
                   {t('upcoming')} (
                   {loanInstallments?.unpaidInstallments?.length})
                 </BaseText>

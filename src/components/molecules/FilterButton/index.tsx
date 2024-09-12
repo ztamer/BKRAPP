@@ -41,10 +41,10 @@ const FilterButton: React.FC<FilterButtonProps> = ({
             layout.center,
             layout.justifyCenter,
             {
-              height: moderateScale(20),
-              width: moderateScale(20),
-              borderRadius: moderateScale(10),
-              borderWidth: isSelected ? moderateScale(4) : moderateScale(2),
+              height: moderateScale(23),
+              width: moderateScale(23),
+              borderRadius: moderateScale(50),
+              borderWidth: isSelected ? moderateScale(5) : moderateScale(2),
               borderColor: isSelected
                 ? backgrounds.primary.backgroundColor
                 : colors.gray100,
@@ -69,8 +69,8 @@ const FilterButton: React.FC<FilterButtonProps> = ({
             layout.center,
             layout.justifyCenter,
             {
-              height: moderateScale(32),
-              width: moderateScale(32),
+              height: moderateScale(25),
+              width: moderateScale(25),
               borderRadius: moderateScale(5),
               borderWidth: moderateScale(2),
               borderColor: isSelected

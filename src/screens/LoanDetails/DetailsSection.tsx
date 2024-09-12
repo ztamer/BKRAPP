@@ -16,7 +16,7 @@ const DetailsSection = ({
   const { layout, colors } = useTheme();
   return (
     <View style={[layout.rowHCenter, layout.justifyBetween]}>
-      <BaseText variant={TextVariant.H2}>{title}</BaseText>
+      <BaseText variant={TextVariant.H1}>{title}</BaseText>
       <FilledArrowIcon
         color={colors.dark}
         width={moderateScale(10)}

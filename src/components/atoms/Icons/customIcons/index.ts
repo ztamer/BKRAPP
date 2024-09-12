@@ -30,3 +30,8 @@ export { default as TimeIcon } from './ClockIcon.svg';
 export { default as FabBadgeIcon } from './badge-1.svg';
 export { default as FabFileIcon } from './file-1.svg';
 export { default as PositionPinIcon } from './PositionPinIcon.svg';
+export { default as PendingIcon } from './PendingIcon.svg';
+export { default as ScheduledIcon } from './ScheduledIcon.svg';
+export { default as AlertInfoIcon } from './InfoIcon.svg';
+export { default as ExpiredIcon } from './ExpiredIcon.svg';
+export { default as CustomUploadIcon } from './UploadIcon.svg';

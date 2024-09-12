@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -31,8 +31,9 @@ import { ImageVariant } from '@/components/atoms';
 import ToggleSwitch from 'toggle-switch-react-native';
 import { LookupModule } from '@/store/localStore';
 import { useDispatch, useSelector } from 'react-redux';
-import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectAreaCity from './SelectAreaCity';
+import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 
 export interface BranchsDataItem {
   key: string;
@@ -47,8 +48,8 @@ const BranchLocatorScreen =
     const dispatch = useDispatch();
     const { layout, gutters, fonts, common, images, borders } = useTheme();
     const { t } = useTranslation(['loan']);
-    const selectCityRef = useRef<BottomSheetModal>();
-    const selectAreaRef = useRef<BottomSheetModal>();
+    const selectCityRef = useRef<BottomSheetModalMethods>(null);
+    const selectAreaRef = useRef<BottomSheetModalMethods>(null);
 
     const governorateList = useSelector(
       LookupModule.selectors.governorateListSelector,
@@ -126,28 +127,35 @@ const BranchLocatorScreen =
       );
     }, []);
 
-    const citiesList = governorateList?.values?.map((gov: any) => {
-      return {
-        key: gov?.key,
-        value: gov?.value,
-        /* eslint-disable @typescript-eslint/no-shadow */
-        areas: gov?.children?.content?.map((area: any) => {
+    const citiesList = useMemo(
+      () =>
+        governorateList?.values?.map((gov: any) => {
           return {
-            key: area?.key,
-            value: area?.value,
+            key: gov?.key,
+            value: gov?.value,
+            /* eslint-disable @typescript-eslint/no-shadow */
+            areas: gov?.children?.content?.map((area: any) => {
+              return {
+                key: area?.key,
+                value: area?.value,
+              };
+            }),
           };
         }),
-      };
-    });
+      [JSON.stringify(governorateList?.length)],
+    );
 
-    const selectedAreaS =
-      citiesList?.find((city: any) => {
-        if (governorate) {
-          return city?.value === governorate;
-        }
+    const selectedAreaS = useMemo(
+      () =>
+        citiesList?.find((city: any) => {
+          if (governorate) {
+            return city?.value === governorate;
+          }
 
-        return false;
-      })?.areas ?? [];
+          return false;
+        })?.areas ?? [],
+      [JSON.stringify(citiesList), governorate],
+    );
 
     return (
       <SafeScreen title={'Branch locator'} displayBackIcon>
@@ -336,78 +344,76 @@ const BranchLocatorScreen =
                     <SendIcon width={18} height={18} />
                   </TouchableOpacity>
                 </View>
-
-                <BottomSheetContainer
-                  name={Modals.SELECT_CITY}
-                  ref={selectCityRef}
-                  handleComponent={() => null}
-                  enableDismissOnClose
-                  onDismiss={() =>
-                    selectCityRef &&
-                    selectCityRef.current &&
-                    selectCityRef.current.close()
-                  }
-                  snapPoints={['50%']}>
-                  <BottomSheetScrollView
-                    style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-                    <CombinedHeaderLayout
-                      isLoading={false}
-                      handleClose={() => {
-                        selectCityRef.current?.close();
-                      }}
-                      actionText={t('LocatorScreen.City')}>
-                      {isLoading ? (
-                        <ActivityIndicator size={'large'} />
-                      ) : (
-                        <SelectAreaCity
-                          onChange={value => {
-                            setGovernorate(value);
-                            setTimeout(() => {
-                              selectCityRef.current?.close();
-                            }, 2000);
-                          }}
-                          options={citiesList ?? []}
-                        />
-                      )}
-                    </CombinedHeaderLayout>
-                  </BottomSheetScrollView>
-                </BottomSheetContainer>
-
-                <BottomSheetContainer
-                  name={Modals.SELECT_AREA}
-                  ref={selectAreaRef}
-                  handleComponent={() => null}
-                  enableDismissOnClose
-                  onDismiss={() =>
-                    selectAreaRef &&
-                    selectAreaRef.current &&
-                    selectAreaRef.current.close()
-                  }
-                  snapPoints={['50%']}>
-                  <BottomSheetScrollView
-                    style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-                    <CombinedHeaderLayout
-                      isLoading={false}
-                      handleClose={() => {
-                        selectAreaRef.current?.close();
-                      }}
-                      actionText={t('LocatorScreen.Area')}>
-                      <SelectAreaCity
-                        onChange={value => {
-                          setArea(value);
-                          setTimeout(() => {
-                            selectAreaRef.current?.close();
-                          }, 2000);
-                        }}
-                        options={selectedAreaS ?? []}
-                      />
-                    </CombinedHeaderLayout>
-                  </BottomSheetScrollView>
-                </BottomSheetContainer>
               </View>
             ))}
           </View>
         </ScrollView>
+        <BottomSheetContainer
+          name={Modals.SELECT_CITY}
+          ref={selectCityRef}
+          enableDismissOnClose
+          onDismiss={() =>
+            selectCityRef &&
+            selectCityRef.current &&
+            selectCityRef.current.close()
+          }
+          snapPoints={['50%']}>
+          <BottomSheetScrollView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                selectCityRef.current?.close();
+              }}
+              actionText={t('LocatorScreen.City')}>
+              {isLoading ? (
+                <ActivityIndicator size={'large'} />
+              ) : (
+                <SelectAreaCity
+                  onChange={value => {
+                    setGovernorate(value);
+                    setTimeout(() => {
+                      selectCityRef.current?.close();
+                    }, 1300);
+                  }}
+                  options={citiesList ?? []}
+                />
+              )}
+            </CombinedHeaderLayout>
+          </BottomSheetScrollView>
+        </BottomSheetContainer>
+
+        <BottomSheetContainer
+          name={Modals.SELECT_AREA}
+          ref={selectAreaRef}
+          handleComponent={() => null}
+          enableDismissOnClose
+          onDismiss={() =>
+            selectAreaRef &&
+            selectAreaRef.current &&
+            selectAreaRef.current.close()
+          }
+          snapPoints={['50%']}>
+          <BottomSheetScrollView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                selectAreaRef.current?.close();
+              }}
+              actionText={t('LocatorScreen.Area')}>
+              <SelectAreaCity
+                onChange={value => {
+                  setArea(value);
+                  setTimeout(() => {
+                    selectAreaRef.current?.close();
+                  }, 1300);
+                }}
+                options={selectedAreaS ?? []}
+              />
+            </CombinedHeaderLayout>
+          </BottomSheetScrollView>
+        </BottomSheetContainer>
       </SafeScreen>
     );
   };

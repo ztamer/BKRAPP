@@ -58,7 +58,16 @@ function SafeScreen({
       <View
         style={[layout.rowHCenter, displayLogo && gutters.marginHorizontal_20]}>
         {displayLogo && (
-          <View style={[layout.absolute, { top: 5 }]}>
+          <View
+            style={[
+              {
+                width: moderateScale(95),
+                height: moderateScale(60),
+                resizeMode: 'contain',
+              },
+
+              layout.absolute,
+            ]}>
             <ImageVariant
               style={[layout.fullWidth, layout.fullHeight, styles.topImage]}
               source={images.completeLogo}

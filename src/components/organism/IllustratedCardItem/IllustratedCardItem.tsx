@@ -20,6 +20,7 @@ interface IllustratedCardItemProps {
   imgHeight?: number;
   imgWidth?: number;
   textVariant?: TextVariant;
+  textAlign?: 'left' | 'right' | 'justify';
 }
 
 const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
@@ -36,6 +37,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   imgWidth,
   badgeText,
   textVariant = TextVariant.H3,
+  textAlign,
 }) => {
   const { images, layout, gutters, borders, backgrounds } = useTheme();
 
@@ -70,7 +72,6 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         style={[
           layout.fullWidth,
           isHorizontal ? layout.width75 : layout.fullWidth,
-          gutters.marginVertical_10,
         ]}>
         <View
           style={[
@@ -96,7 +97,10 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
                 gutters.marginTop_10,
                 gutters.marginBottom_10,
               ]}>
-              <BaseText variant={TextVariant.M} color={'primaryLime'}>
+              <BaseText
+                variant={TextVariant.M}
+                color={'primaryLime'}
+                weight={TextWeight.Medium}>
                 {badgeText}
               </BaseText>
             </View>
@@ -106,9 +110,9 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             baseStyle={{
               color: '#565656',
               fontSize: moderateScale(15),
-              textAlign: 'justify',
               lineHeight: 21,
               fontFamily: 'IBMPlexSans-Regular',
+              textAlign,
             }}
           />
         </View>

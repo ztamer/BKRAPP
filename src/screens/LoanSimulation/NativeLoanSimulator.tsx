@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
@@ -10,9 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
-import { LoanSimulatorScreenProps } from '@/types/navigation';
-import { CommonActions } from '@react-navigation/native';
-import { InfoIcon } from '@/components/atoms/Icons';
+import { AppScreenProps } from '@/types/navigation';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
@@ -28,10 +26,11 @@ import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { Spacer } from '@/components/molecules';
 import LinearGradient from 'react-native-linear-gradient';
+import { InfoIcon } from '@/components/atoms/Icons';
 
 const NativeLoanSimulator = ({
   navigation,
-}: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
   const { fonts, layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
@@ -105,12 +104,7 @@ const NativeLoanSimulator = ({
     setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
   };
   const backToHome = () => {
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0,
-        routes: [{ name: Pages.HOME_SCREEN }],
-      }),
-    );
+    navigation.navigate(Pages.HOME_SCREEN);
   };
   const closeBottomSheet = () => {
     if (infoModalRef.current) {
@@ -276,7 +270,7 @@ const NativeLoanSimulator = ({
       displayLogo
       style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[layout.colVCenter]}>
+        <View style={[gutters.paddingHorizontal_20]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -291,11 +285,6 @@ const NativeLoanSimulator = ({
               </Text>
               <TextInputField
                 customStyle={{
-                  text: {
-                    fontSize: Dim.getHorizontalDimension(32),
-                    backgroundColor: '#F9FBEA',
-                    padding: 0,
-                  },
                   textContainer: {
                     backgroundColor: '#F9FBEA',
                     borderBottomWidth: 1,
@@ -310,12 +299,19 @@ const NativeLoanSimulator = ({
                     backgroundColor: '#F9FBEA',
                     padding: 0,
                   },
+                  text: {
+                    fontSize: 32,
+                    padding: 0,
+                    lineHeight: 40,
+                    color: '#2C2C2C',
+                    fontWeight: '700',
+                  },
                 }}
                 rightAccessory={() => (
                   <Text
                     style={[
                       {
-                        color: 'black',
+                        color: '#2C2C2C',
                         fontWeight: 'bold',
                         marginTop: 15,
                       },
@@ -343,10 +339,10 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                width={moderateScale(330)}
+                width={moderateScale(343)}
                 label={'months'}
                 displayInterval
-                labelStyle={{ color: '#565656' }}
+                labelStyle={{ color: '#2C2C2C' }}
                 onChange={newVal => setTenur(newVal.value)}
               />
             </View>
@@ -359,7 +355,6 @@ const NativeLoanSimulator = ({
                 gutters.marginTop_24,
                 gutters.paddingBottom_16,
                 borders.rounded_20,
-                styles.container,
               ]}>
               <View
                 style={[
@@ -478,7 +473,7 @@ const NativeLoanSimulator = ({
                   <Text
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
-                    style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                    style={[fonts.size_16, { color: '#2C2C2C' }, fonts.bold]}>
                     {Number.isNaN(
                       requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
                     )
@@ -576,7 +571,13 @@ const NativeLoanSimulator = ({
                 <ImageVariant
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
-                  style={[{ width: moderateScale(92) }]}
+                  style={[
+                    {
+                      width: moderateScale(110),
+                      position: 'absolute',
+                      right: 0,
+                    },
+                  ]}
                 />
               </View>
 
@@ -643,20 +644,27 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
-        handleComponent={() => <View />}
         enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['35%']}>
+        snapPoints={['43%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
+          closeIconDimension={moderateScale(24)}
+          closeIconStyle={[gutters.paddingHorizontal_30]}
           handleClose={closeBottomSheet}>
           <View style={gutters.marginHorizontal_16}>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               The actual interest rate for your loan will be determined at the
               time of loan booking, depending on your profile.{'\n'}
             </BaseText>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               This rate is applied to the total loan amount, including the
               desired disbursed amount and the 2.5% admin fee.
             </BaseText>
@@ -666,20 +674,30 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
-        handleComponent={() => <View />}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
         enableDismissOnClose
+        backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['43%']}>
+        snapPoints={['50%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
+          closeIconDimension={moderateScale(24)}
+          closeIconStyle={[gutters.paddingHorizontal_30]}
           isLoading={false}
           handleClose={() => TotalAmountModalRef?.current?.close()}>
           <View style={gutters.marginHorizontal_16}>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               This is the amount adjusted to cover both your desired disbursed
-              amount and the 2.5% admin fee.{'\n'}
+              amount and the{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text> admin
+              fee.
+              {'\n'}
             </BaseText>
-            <BaseText style={[fonts.size_16, fonts.gray500]} textAlign={'left'}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
+              textAlign={'justify'}>
               For example, if you need EGP 10,000 disbursed to you, your total
               loan amount is adjusted to approximately EGP 10,256.41. After the
               2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
@@ -691,8 +709,9 @@ const NativeLoanSimulator = ({
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={FeesModalRef}
-        handleComponent={() => <View />}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
         enableDismissOnClose
+        backDropColor={'black'}
         snapPoints={['80%']}>
         <IntrestRateContent
           handleClose={() => FeesModalRef?.current?.close()}
@@ -701,18 +720,4 @@ const NativeLoanSimulator = ({
     </SafeScreen>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    margin: 5,
-    backgroundColor: '#fff',
-    shadowColor: '#003A3F',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.15,
-    shadowRadius: 32,
-  },
-  background: {
-    height: '100%',
-    width: '100%',
-  },
-});
 export default NativeLoanSimulator;

@@ -61,6 +61,8 @@ const PaymentMethodsScreen =
                 withBadge
                 imgHeight={200}
                 badgeText={'Quickest'}
+                textVariant={TextVariant.H1}
+                textAlign={'justify'}
               />
               {isUserAuthenticated && (
                 <BaseButton

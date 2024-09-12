@@ -3,14 +3,14 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
-import { makeOldCardPaymentAction } from '@/store/localStore/loanStore/action';
+import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { Alert, TouchableOpacity, View } from 'react-native';
+import { useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 export interface ICard {
@@ -21,18 +21,17 @@ export interface ICard {
 }
 
 const SelectPaymentCard = ({
-  route,
   navigation,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
-  const { loanId, totalAmount, installmentsToBePaid } = route.params;
+  const { loanId } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
   const savedCardsMock: ICard[] = [
     {
       cardNumber: 'xxxx 8456',
       name: 'Visa card',
       default: true,
-      token: 'azertyuikjhgsdfghjkl',
+      token: 'azertyuikjhgsdfdghjkl',
     },
     {
       cardNumber: 'xxxx 1024',
@@ -42,23 +41,27 @@ const SelectPaymentCard = ({
     },
   ];
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const handlePayBtn = () => {
-    if (intObjPayment) {
-      const paymentPayload = {
-        apiOperation: 'PAY',
-        order: {
-          amount: '93',
-          currency: 'EGP',
-          reference: '554354454646',
-        },
-        sourceOfFunds: {
-          token: '5123458983702346',
-        },
-      };
-      dispatch(makeOldCardPaymentAction(paymentPayload));
-    }
+    Alert.alert(
+      'Not available',
+      'Payment with saved cards is not yet implemented, use Pay with another card option instead.',
+    );
+    // if (intObjPayment) {
+    //   const paymentPayload = {
+    //     apiOperation: 'PAY',
+    //     order: {
+    //       amount: '93',
+    //       currency: 'EGP',
+    //       reference: '554354454646',
+    //     },
+    //     sourceOfFunds: {
+    //       token: '5123458983702346',
+    //     },
+    //   };
+    //   dispatch(makeOldCardPaymentAction(paymentPayload));
+    // }
   };
 
   const handlePayWithNewCard = () => {
@@ -86,7 +89,7 @@ const SelectPaymentCard = ({
               </BaseText>
             </View>
           </View>
-          <View style={[gutters.rowGap_10]}>
+          <View style={[gutters.rowGap_20]}>
             <AnimatedSelect<string>
               defaultValue={savedCardsMock[0]?.cardNumber}
               renderCustomComponent={({ label, value }) => {
@@ -104,8 +107,8 @@ const SelectPaymentCard = ({
                           style={[
                             backgrounds.primaryLimeDark,
                             borders.rounded_24,
-                            gutters.paddingHorizontal_20,
-                            gutters.paddingVertical_0,
+                            gutters.paddingVertical_1,
+                            gutters.paddingHorizontal_10,
                           ]}>
                           <BaseText
                             variant={TextVariant.M}
@@ -153,16 +156,13 @@ const SelectPaymentCard = ({
             layout.flex_1,
             gutters.paddingHorizontal_20,
           ]}>
-          <PaymentSummary
-            totalAmount={totalAmount}
-            installmentsToBePaid={installmentsToBePaid}
-          />
+          <PaymentSummary />
           <BaseButton
             onPress={handlePayBtn}
             label={t('make_payment.confirm_payment')}
             type={'darkPrimary'}
             width={'100%'}
-            labelStyle={[{ color: '#C3D72D' }]}
+            labelStyle={[fonts.primaryLime]}
             withShadow
           />
         </View>

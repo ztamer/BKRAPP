@@ -14,6 +14,7 @@ import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/s
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
+import { useIsFocused } from '@react-navigation/native';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -32,13 +33,14 @@ const MerchantGroupsSection = ({
     IMerchantType[] | undefined
   >();
   const dispatch = useDispatch();
+  const isFocused = useIsFocused();
   useEffect(() => {
     if (!merchantCategories) {
       dispatch(getMerchantCategoriesAction());
     } else {
       setMerchantTypes(merchantCategories);
     }
-  }, [merchantCategories]);
+  }, [merchantCategories, isFocused]);
   const handleSelectCategory = (id: IMerchantType) => {
     onPress(id);
   };
@@ -94,7 +96,12 @@ const MerchantGroupsSection = ({
             ]}>
             <View style={[layout.flex_1, layout.justifyBetween]}>
               <View
-                style={[layout.row, layout.justifyBetween, gutters.padding_10]}>
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  gutters.padding_10,
+                  { alignItems: 'center' },
+                ]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                     item?.title?.[Languages.AR]}
