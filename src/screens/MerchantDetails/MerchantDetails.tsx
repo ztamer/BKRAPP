@@ -21,7 +21,6 @@ import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isIOS, isRTL } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
-import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import {
   getMerchantBranchDetailsSelector,
@@ -91,7 +90,6 @@ function MerchantDetailsScreen({
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const currentLoanRequest = useSelector(getLoanRequestSelector);
   const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
     getMerchantBranchDetailsSelector,
   );
@@ -241,14 +239,8 @@ function MerchantDetailsScreen({
       },
     };
 
-    if (isUserDeviceActive) {
-      if (isUserAuthenticated) {
-        getSimulatorForm();
-        dispatch(setSelectedMerchantAction(selectedMerchantAction));
-        navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
-      } else {
-        startKeyClockLogin();
-      }
+    if (isUserDeviceActive && !isUserAuthenticated) {
+      startKeyClockLogin();
     } else {
       getSimulatorForm();
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
@@ -734,31 +726,21 @@ function MerchantDetailsScreen({
             justifyContent: 'flex-end',
             alignItems: 'center',
           }}>
-          {!currentLoanRequest || !isUserAuthenticated ? (
-            <BaseButton
-              label={t('Apply_btn')}
-              disabled={!selectedAcademicYear}
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              onPress={handleLoanSimulatorRequest}
-              style={[
-                gutters.marginBottom_80,
-                layout.center,
-                backgrounds.primary,
-              ]}
-              labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
-              width={Dim.getFullWidth() * 0.8}
-              height={moderateScale(56)}
-              withShadow
-            />
-          ) : (
-            <BaseText
-              textAlign={'center'}
-              color={'gray200'}
-              variant={TextVariant.M}>
-              You have a lone request Under process! you are not allowed to
-              proceed for another
-            </BaseText>
-          )}
+          <BaseButton
+            label={t('Apply_btn')}
+            disabled={!selectedAcademicYear}
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onPress={handleLoanSimulatorRequest}
+            style={[
+              gutters.marginBottom_80,
+              layout.center,
+              backgrounds.primary,
+            ]}
+            labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
+            width={Dim.getFullWidth() * 0.8}
+            height={moderateScale(56)}
+            withShadow
+          />
         </View>
       </ScrollView>
       <BottomSheetContainer

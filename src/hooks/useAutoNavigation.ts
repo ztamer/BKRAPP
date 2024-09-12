@@ -1,5 +1,5 @@
 import { Pages } from '@/enums/Pages';
-import { OnboardingForms } from '@/enums/Workflows';
+import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
 import { LoaderModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
@@ -48,12 +48,20 @@ const useAutoNavigation = () => {
         parsedForm.key !== OnboardingForms.EDIT_PAYMENT_PLAN &&
         parsedForm.key !== OnboardingForms.ENHANCE_LOAN
       ) {
+        dispatch(
+          BusinessProcessModule.actions.startProcessAction({
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            request: {
+              additionalData: {},
+            },
+          }),
+        );
         //@ts-ignore
         navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
       }
       hasNavigated.current = true;
-      dispatch(LoaderModule.actions.hideLoaderAction());
     }
+    dispatch(LoaderModule.actions.hideLoaderAction());
   }, [task]);
 };
 
