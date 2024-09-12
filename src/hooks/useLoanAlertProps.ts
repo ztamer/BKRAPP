@@ -83,7 +83,7 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () =>
-          navigationRef?.current?.navigate(Pages.UPLOADED_DOCUMENTS);
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
         break;
       }
       default:

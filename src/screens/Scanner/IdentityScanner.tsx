@@ -45,7 +45,7 @@ function IdentityScanner({
       navigation.getParent()?.setOptions({
         tabBarStyle: undefined,
       });
-  }, [navigation]);
+  }, []);
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {

@@ -566,6 +566,25 @@ const LoanSimulationScreen = ({
       displayBackIcon={
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       }
+      customBackAction={() => {
+        dispatch(
+          BusinessProcessModule.actions.continueProcessAction({
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            request: {
+              additionalData: {
+                ...loanRequestAdditionalData,
+                ...userData,
+                back: true,
+              },
+            },
+            queryParams: {
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              taskId: task && task?.taskId,
+            },
+            id: task && task?.taskId,
+          }),
+        );
+      }}
       isDisplayingBottomSheet
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM

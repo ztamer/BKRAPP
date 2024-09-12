@@ -12,6 +12,9 @@ export enum OnboardingForms {
   LOAN_ENHANCEMENT_DOCUMENTS = 'LOAN_ENHANCEMENT_DOCUMENTS',
   APPLICANT_DETAILS_V0 = 'APPLICANT_DETAILS_V0',
   CONGRATULATION_SCREEN_MOBILE = 'CONGRATULATION_SCREEN_MOBILE',
+  PAYMENT_PLAN = 'PAYMENT_PLAN',
+  EDIT_PAYMENT_PLAN = 'EDIT_PAYMENT_PLAN',
+  ENHANCE_LOAN = 'ENHANCE_LOAN',
 }
 
 export const OnboardingFormTitles: Record<OnboardingForms, string> = {
@@ -24,4 +27,7 @@ export const OnboardingFormTitles: Record<OnboardingForms, string> = {
   [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: 'Loan Enhancement Documents',
   [OnboardingForms.APPLICANT_DETAILS_V0]: 'Loan request',
   [OnboardingForms.CONGRATULATION_SCREEN_MOBILE]: '',
+  [OnboardingForms.PAYMENT_PLAN]: '',
+  [OnboardingForms.EDIT_PAYMENT_PLAN]: '',
+  [OnboardingForms.ENHANCE_LOAN]: '',
 };

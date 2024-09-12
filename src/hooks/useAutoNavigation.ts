@@ -43,7 +43,10 @@ const useAutoNavigation = () => {
       if (
         parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
         parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
-        parsedForm.key !== OnboardingForms.FINISH
+        parsedForm.key !== OnboardingForms.FINISH &&
+        parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
+        parsedForm.key !== OnboardingForms.EDIT_PAYMENT_PLAN &&
+        parsedForm.key !== OnboardingForms.ENHANCE_LOAN
       ) {
         //@ts-ignore
         navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
