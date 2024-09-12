@@ -32,7 +32,7 @@ import LinearGradient from 'react-native-linear-gradient';
 const NativeLoanSimulator = ({
   navigation,
 }: LoanSimulatorScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
+  const { fonts, layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const [resultSet, setResultSet] = useState<any>(null);
@@ -462,8 +462,10 @@ const NativeLoanSimulator = ({
                     Total loan amount
                   </Text>
                   <InfoIcon
-                    fill={colors.primaryLimeDark}
                     onPress={() => TotalAmountModalRef?.current?.present()}
+                    style={{ alignSelf: 'center' }}
+                    height={15}
+                    width={15}
                   />
                 </View>
 
@@ -511,8 +513,10 @@ const NativeLoanSimulator = ({
                     {t('SimulatorScreen.Indicative_Interest_Rate')}
                   </Text>
                   <InfoIcon
-                    fill={colors.primaryLimeDark}
                     onPress={() => infoModalRef?.current?.present()}
+                    style={{ alignSelf: 'center' }}
+                    height={15}
+                    width={15}
                   />
                 </View>
                 <View style={[layout.row, gutters.marginRight_16]}>
