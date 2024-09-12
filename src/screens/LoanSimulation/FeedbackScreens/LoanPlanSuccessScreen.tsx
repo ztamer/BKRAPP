@@ -43,7 +43,7 @@ const LoanPlanSuccessScreen = ({
   return (
     <>
       <FeedbackScreen
-        title={t('loan_success_screen.title')}
+        title={t('loan_plan_success_screen.title')}
         image={images.illustration[IllustrationName.ONBOARDING_SUCCESS]}
         actions={
           <View
@@ -54,7 +54,7 @@ const LoanPlanSuccessScreen = ({
               gutters.rowGap_10,
             ]}>
             <BaseButton
-              label={t('loan_success_screen.action1')}
+              label={t('loan_plan_success_screen.action1')}
               withShadow
               leftIcon={
                 <PositionPinIcon
@@ -70,7 +70,7 @@ const LoanPlanSuccessScreen = ({
             />
             <BaseButton
               type={'primaryLight'}
-              label={t('loan_success_screen.action2')}
+              label={t('loan_plan_success_screen.action2')}
               width={'100%'}
               onPress={navigateToHome}
             />
@@ -85,14 +85,14 @@ const LoanPlanSuccessScreen = ({
             gutters.rowGap_15,
           ]}>
           <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
-            {`${t('loan_success_screen.body.section1')} `}
+            {`${t('loan_plan_success_screen.body.section1')} `}
             <BaseText
               variant={TextVariant.M}
               weight={TextWeight.Bold}
               style={fonts.alignCenter}>
-              {`${t('loan_success_screen.body.section2')} `}
+              {`${t('loan_plan_success_screen.body.section2')} `}
             </BaseText>
-            {t('loan_success_screen.body.section3')}
+            {t('loan_plan_success_screen.body.section3')}
           </BaseText>
           <View
             style={[
@@ -103,13 +103,13 @@ const LoanPlanSuccessScreen = ({
             <View style={[layout.row, layout.fullWidth]}>
               <FabBadgeIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
-                {t('loan_success_screen.body.section4')}
+                {t('loan_plan_success_screen.body.section4')}
               </BaseText>
             </View>
             <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
               <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
-                {t('loan_success_screen.body.section5')}
+                {t('loan_plan_success_screen.body.section5')}
               </BaseText>
 
               <Pressable
@@ -143,10 +143,10 @@ const LoanPlanSuccessScreen = ({
             handleClose={() => {
               originalSchoolPaymentRef.current?.close();
             }}
-            actionText={t('loan_success_screen.modal.title')}>
+            actionText={t('loan_plan_success_screen.modal.title')}>
             <View style={[gutters.paddingVertical_10]}>
               <BaseText color={'gray500'} style={fonts.size_16}>
-                {t('loan_success_screen.modal.body')}
+                {t('loan_plan_success_screen.modal.body')}
               </BaseText>
             </View>
           </CombinedHeaderLayout>

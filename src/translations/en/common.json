@@ -91,7 +91,14 @@
   "terms_description": "Welcome to Lime! Before you begin using our services, please take a moment to read through our terms and conditions.",
   "HomeScreen": "Home",
   "processing_infos": "Processing your information.",
-  "loan_success_screen": {
+  "loan_request_success_screen": {
+    "title": "Loan request submitted successfully!",
+    "action1": "View Request Details",
+    "body": {
+      "section1": "Thank you for applying with Lime. Your supporting documents have been successfully uploaded and our team is now reviewing them. You can expect a response on your loan request soon."
+    }
+  },
+  "loan_plan_success_screen": {
     "title": "Loan plan selected successfully!",
     "action1": "Find Nearest Branch",
     "action2": "Back to Home",
