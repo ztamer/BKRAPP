@@ -57,6 +57,9 @@ export enum Modals {
   SCAN_CONFIRM = 'ScanConfirm',
   SELECT_CITY = 'SELECT_CITY',
   SELECT_AREA = 'SELECT_AREA',
+  ORIGINAL_SCHOOL_PAYMENT = 'originalSchoolPayment',
+  LOAN_SUPPORTING_DOCUMENTS = 'loanSupportingDocuments',
+  SUPPORTING_DOCUMENTS = 'supportingDocuments',
 }
 export enum Navigator {
   ONBOARDING = 'Onboarding',
