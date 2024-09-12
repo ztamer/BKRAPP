@@ -1,9 +1,16 @@
-import React, { FunctionComponent, useEffect, useState } from 'react';
+import React, {
+  Dispatch,
+  FunctionComponent,
+  SetStateAction,
+  useEffect,
+  useState,
+} from 'react';
 import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { TaskHeader, TaskView } from '@/components/molecules';
 import { useTheme } from '@/theme';
+import { OnboardingForms } from '@/enums/Workflows';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -16,6 +23,7 @@ interface DetailsProps {
   setWebViewHeight?: any;
   submissionData?: any;
   bgColor?: string;
+  setFinalLoader?: Dispatch<SetStateAction<boolean>>;
 }
 const TaskContainer: FunctionComponent<DetailsProps> = ({
   task,
@@ -28,6 +36,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   setWebViewHeight,
   bgColor,
   submissionData = {},
+  setFinalLoader,
 }) => {
   const { layout } = useTheme();
   const dispatch = useDispatch();
@@ -72,7 +81,8 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           id: task && task?.taskId,
         }),
       );
-    } else if (!startProcess && !getProcessTaskSelector) {
+    }
+    if (!startProcess && !getProcessTaskSelector) {
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
           processKey: name,
@@ -90,7 +100,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           // id: task.processInstanceId,
         }),
       );
-      dispatch(BusinessProcessModule.actions.clearGetProcessTask());
     } else if (task && task?.taskId === undefined) {
       dispatch(
         BusinessProcessModule.actions.startProcessAction({
@@ -106,6 +115,13 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     // check if we are coming from a continue process task or an already started process and is OPENED
     // if (continueProcessSelector || getProcessTaskSelector)
     else {
+      if (task && task.form) {
+        const parsedForm = JSON.parse(task.form);
+        if (parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0) {
+          setFinalLoader?.(true);
+        }
+      }
+
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: name,
@@ -116,6 +132,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       );
     }
   };
+
   return (
     <View style={[layout.fullWidth, layout.fullHeight, layout.center]}>
       <TaskHeader data={details} />

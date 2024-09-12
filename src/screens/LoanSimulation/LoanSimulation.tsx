@@ -23,25 +23,24 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import {
-  Dimensions,
-  Platform,
-  StatusBar,
-  View,
-  StyleSheet,
-} from 'react-native';
+import { Platform, StatusBar, View, StyleSheet } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import EditMartialStatus from './EditMartialStatus';
-import EditAddress from './EditAddress';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { FactorType } from '@/store/localStore/loanStore/types';
-import TermsAndConditions from './TermsAndConditions';
 import { useTranslation } from 'react-i18next';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
+import useBlockNavigation from '@/hooks/useBlockNavigation';
+import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
+import { Stepper } from '@/components/molecules';
+import { StepsProp } from '@/components/molecules/Stepper';
+import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
+import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
+import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
+import EditAddress from './BottomSheetsContent/EditAddress';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -56,30 +55,41 @@ const LoanSimulationScreen = ({
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const scanConfirmRef = useRef<BottomSheetModal>(null);
-  const governorateList = useSelector(
-    LookupModule.selectors.governorateListSelector,
-  );
-
-  const termsAndConditions = useSelector(
-    UserIdentityModule.selectors.getTermsConditionByNameSelector,
-  );
-
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
-    getSelectedMerchantSelector,
-  );
 
   const [title, setTitle] = useState<string>('Loan calculator');
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState(null);
   const [userData, setUserData] = useState<Record<string, any> | null>(null);
   const [newRecievedData, setNewReceivedData] = useState<any>();
+  const [blockGoingBack, setBlockGoingBack] = useState(true);
+  const [finalLoader, setFinalLoader] = useState(false);
+  const [stepper, setStepper] = useState<StepsProp | null>(null);
+
+  const governorateList = useSelector(
+    LookupModule.selectors.governorateListSelector,
+  );
+  const termsAndConditions = useSelector(
+    UserIdentityModule.selectors.getTermsConditionByNameSelector,
+  );
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  useBlockNavigation(
+    currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
+      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
+      blockGoingBack,
+  );
+  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
+    getSelectedMerchantSelector,
+  );
 
   useEffect(() => {
     if (task && task.form) {
       if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
+        setStepperObj(taskObject.name as string);
+        if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+          setFinalLoader(false);
+        }
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
@@ -92,10 +102,18 @@ const LoanSimulationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
+      setBlockGoingBack(false);
       navigation.navigate(Pages.HOME_SCREEN);
+      setTimeout(() => {
+        setBlockGoingBack(true);
+      }, 300);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
+        setBlockGoingBack(false);
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
+        setTimeout(() => {
+          setBlockGoingBack(true);
+        }, 300);
         return;
       }
       if (task.status !== 'OPENED') {
@@ -114,11 +132,18 @@ const LoanSimulationScreen = ({
             message: 'Process Submitted Successfully',
           }),
         );
+        setBlockGoingBack(false);
         navigation.navigate(Pages.HOME_SCREEN);
-
+        setTimeout(() => {
+          setBlockGoingBack(true);
+        }, 300);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
+      setBlockGoingBack(false);
       navigation.navigate(Pages.HOME_SCREEN);
+      setTimeout(() => {
+        setBlockGoingBack(true);
+      }, 300);
       // TODO should navigate on alert hide action
       dispatch(BusinessProcessModule.actions.clearTask());
       if (
@@ -155,18 +180,22 @@ const LoanSimulationScreen = ({
       (currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS)
     ) {
-      navigation.replace(Pages.SCANNER_SCREEN);
+      setBlockGoingBack(false);
+      setTimeout(() => {
+        navigation.replace(Pages.SCANNER_SCREEN);
+      }, 300);
     }
     setTitle(
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
         'Loan calculator',
     );
+    setTimeout(() => {
+      setBlockGoingBack(true);
+    }, 300);
   }, [currentOnboardingStep]);
 
   useEffect(() => {
-    if (
-      currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-    ) {
+    if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
       navigation.getParent()?.setOptions({
         tabBarStyle: {
           display: 'none',
@@ -179,14 +208,6 @@ const LoanSimulationScreen = ({
       });
   }, [navigation, currentOnboardingStep]);
 
-  // const startOnboardingProcess = () => {
-  //   dispatch(
-  //     BusinessProcessModule.actions.startProcessAction({
-  //       processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-  //     }),
-  //   );
-  // };
-
   const updateAddressData = (values: any) => {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     setAddressData(values);
@@ -198,8 +219,8 @@ const LoanSimulationScreen = ({
       os_type: Platform.OS,
       form_school_name: levelDetails?.merchantName,
       form_school_year: levelDetails?.academicYear?.nameEn,
-      academic_year_id: levelDetails.tuitionFees.id,
-      merchant_branch_id: levelDetails.id,
+      academic_year_id: levelDetails?.tuitionFees?.id,
+      merchant_branch_id: levelDetails?.id,
       form_marital_status: task?.data?.form_marital_status || '',
       ...(maritalStatus ? { form_updated_marital_status: maritalStatus } : {}),
       form_email: task?.data?.form_email || '',
@@ -262,6 +283,46 @@ const LoanSimulationScreen = ({
     {},
   );
 
+  const setStepperObj = (taskName: string) => {
+    switch (taskName) {
+      case OnboardingForms.VALIFY_FORM:
+        setStepper([
+          { label: 'National ID', status: 'current' },
+          { label: 'Personal info', status: 'future' },
+          { label: 'Applicant info', status: 'future' },
+        ]);
+        break;
+      case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
+        setStepper([
+          { label: 'National ID', status: 'done' },
+          { label: 'Personal info', status: 'current' },
+          { label: 'Applicant info', status: 'future' },
+        ]);
+        break;
+      case OnboardingForms.APPLICANT_DETAILS_V0:
+        setStepper([
+          { label: 'National ID', status: 'done' },
+          { label: 'Personal info', status: 'done' },
+          { label: 'Applicant info', status: 'current' },
+        ]);
+        break;
+      case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+        setStepper([
+          { label: 'National ID', status: 'done' },
+          { label: 'Personal info', status: 'done' },
+          { label: 'Applicant info', status: 'done' },
+        ]);
+        break;
+      default:
+        setStepper([
+          { label: 'National ID', status: 'done' },
+          { label: 'Personal info', status: 'current' },
+          { label: 'Applicant info', status: 'future' },
+        ]);
+        break;
+    }
+  };
+
   useEffect(() => {
     if (calculatorConfigSelecor) {
       setUserData(prev => {
@@ -283,13 +344,27 @@ const LoanSimulationScreen = ({
       return {
         ...prev,
         form_email: newRecievedData?.data?.form_email,
+        requested_amount: newRecievedData?.data?.requested_amount,
+        ...(newRecievedData?.data?.form_employment_type
+          ? {
+              form_employment_type: newRecievedData?.data?.form_employment_type,
+            }
+          : {}),
+        nbr_dependents: newRecievedData?.data?.nbr_dependents || 0,
+        tenor: newRecievedData?.data?.tenor,
         ...(maritalStatus
           ? { form_updated_marital_status: maritalStatus }
           : {}),
         ...(addressData || {}),
+        ...(newRecievedData?.data?.form_mobile_number
+          ? newRecievedData.data.form_mobile_number
+          : {}),
+        ...(newRecievedData?.data?.form_password
+          ? newRecievedData.data.form_password
+          : {}),
       };
     });
-  }, [maritalStatus, addressData]);
+  }, [maritalStatus, addressData, newRecievedData]);
 
   useEffect(() => {
     dispatch(
@@ -299,17 +374,21 @@ const LoanSimulationScreen = ({
     );
   }, []);
 
-  const children = task ? (
+  const children = (
     <View
       style={
         currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
           ? styles.congratulationScreenStyle
           : undefined
       }>
+      {stepper && task && checkTaskNameToEnableStepper(task) && (
+        <Stepper steps={stepper} />
+      )}
       <TaskScreen
         taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
         task={task}
         ocrUser={loanRequestAdditionalData}
+        setFinalLoader={setFinalLoader}
         onCustomEvent={(type: string, receivedData: any) => {
           receivedData && setNewReceivedData(receivedData);
           if (type === 'applyLoan') {
@@ -345,6 +424,7 @@ const LoanSimulationScreen = ({
           ...userData,
         }}
       />
+
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -469,8 +549,13 @@ const LoanSimulationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
+
+      <ProcessPaymentLoader
+        isVisible={finalLoader}
+        title={t('common:processing_infos')}
+      />
     </View>
-  ) : null;
+  );
 
   return currentOnboardingStep ===
     OnboardingForms.CONGRATULATION_SCREEN_MOBILE ? (
@@ -478,12 +563,19 @@ const LoanSimulationScreen = ({
   ) : (
     <SafeScreen
       title={title}
-      displayBackIcon
+      displayBackIcon={
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+      }
       isDisplayingBottomSheet
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
           ? backgrounds.surfaceLime
           : undefined
+      }
+      childrenStyle={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? undefined
+          : { paddingHorizontal: 10 }
       }>
       {children}
     </SafeScreen>
@@ -492,12 +584,11 @@ const LoanSimulationScreen = ({
 
 const styles = StyleSheet.create({
   congratulationScreenStyle: {
+    height: '100%',
+    width: '100%',
     position: 'absolute',
     left: 0,
     top: -(StatusBar.currentHeight || 0),
-    width: Dimensions.get('screen').width,
-    height:
-      Dimensions.get('screen').height + (StatusBar.currentHeight || 0) + 20,
   },
 });
 

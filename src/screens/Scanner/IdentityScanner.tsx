@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
@@ -19,6 +19,7 @@ import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { Mock } from '@/__mocks__';
 import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
+import useBlockNavigation from '@/hooks/useBlockNavigation';
 
 function IdentityScanner({
   navigation,
@@ -27,9 +28,24 @@ function IdentityScanner({
   const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
+  useBlockNavigation(true);
+
   const token = useSelector(getValifyTokenSelector);
 
   const { launchOCR } = useValifyOCR(navigation);
+
+  useEffect(() => {
+    navigation.getParent()?.setOptions({
+      tabBarStyle: {
+        display: 'none',
+      },
+    });
+
+    return () =>
+      navigation.getParent()?.setOptions({
+        tabBarStyle: undefined,
+      });
+  }, [navigation]);
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
@@ -42,10 +58,10 @@ function IdentityScanner({
   const steps: StepsProp = [
     { label: 'National ID', status: 'current' },
     { label: 'Personal info', status: 'future' },
-    { label: 'Student info', status: 'future' },
+    { label: 'Applicant info', status: 'future' },
   ];
   return (
-    <SafeScreen title={'Loan request'} displayBackIcon>
+    <SafeScreen title={'Loan request'}>
       {isLoading ? (
         <View style={[layout.flex_1, layout.center]}>
           <ActivityIndicator size={'large'} />
