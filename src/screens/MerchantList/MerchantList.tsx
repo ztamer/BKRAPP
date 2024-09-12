@@ -55,6 +55,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import FilterModal from '../Modals/FilterModal';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
+export enum SortingCriteria {
+  AtoZ = 'AtoZ',
+  ZtoA = 'ZtoA',
+  LowToHigh = 'lowToHight',
+  HighToLow = 'hightToLow',
+}
+
 const MerchantsLoader = () => {
   const { layout, gutters, borders } = useTheme();
 
@@ -111,6 +118,9 @@ const MerchantList = ({
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
+  const [selectedCriteria, setSelectedCriteria] = useState<string>(
+    SortingCriteria.AtoZ,
+  );
   const { common, colors, layout, gutters, borders, backgrounds } = useTheme();
   const filterModalRef = useRef<BottomSheetModal>(null);
 
@@ -234,8 +244,9 @@ const MerchantList = ({
       ]);
     } else {
       setUniversitiesListListState([]);
+      setMerchantFilterState([]);
     }
-  }, [universitiesList]);
+  }, [universitiesList?.length]);
 
   const handleApplyLoanBtn = (item: MerchantBranchDto) => {
     navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
@@ -268,29 +279,37 @@ const MerchantList = ({
       index,
     });
   };
+  const ALPHABET_STATE = useMemo(
+    () =>
+      selectedCriteria === SortingCriteria.ZtoA
+        ? [...ALPHABETS].reverse()
+        : ALPHABETS,
+    [selectedCriteria],
+  );
 
   const groupMerchantsByAlphabet = useMemo(() => {
     const groupedMerchants: (string | MerchantBranchDto)[] = [];
     const merchants = universitiesListState;
     if (!merchants?.length) return [];
-    ALPHABETS.forEach(letter => {
+    ALPHABET_STATE.forEach(letter => {
       // Add the letter to the result first
       groupedMerchants.push(letter.toUpperCase());
 
       // Find all merchants whose names start with this letter (case-insensitive)
-      const merchantsForLetter = merchants.filter(
-        merchant =>
+      const merchantsForLetter = merchants.filter(merchant => {
+        return (
           merchant?.displayNameEn &&
           merchant?.displayNameEn.charAt(0).toLowerCase() ===
-            letter.toLowerCase(),
-      );
+            letter.toLowerCase()
+        );
+      });
 
       // Add the merchants for that letter
       groupedMerchants.push(...merchantsForLetter);
     });
 
     return groupedMerchants;
-  }, [universitiesListState?.length]);
+  }, [universitiesListState?.length, ALPHABET_STATE, selectedCriteria]);
 
   const stickyHeaderIndices = useMemo(
     () =>
@@ -444,7 +463,7 @@ const MerchantList = ({
                       fadingEdgeLength={300}
                       scrollEventThrottle={400}
                       horizontal
-                      data={ALPHABETS}
+                      data={ALPHABET_STATE}
                       renderItem={({ item }) => (
                         <AlphabetButton
                           letter={item}
@@ -530,8 +549,10 @@ const MerchantList = ({
           universitiesList={merchantFilterState}
           handleFilter={data => {
             setUniversitiesListListState(data);
-            filterModalRef?.current.close();
+            filterModalRef.current?.close();
           }}
+          selectedCriteria={selectedCriteria}
+          handleCriteria={setSelectedCriteria}
         />
       </BottomSheetContainer>
     </SafeScreen>
