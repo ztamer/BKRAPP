@@ -1,4 +1,3 @@
-import { StyleSheet, View, Text } from 'react-native';
 import React from 'react';
 import Animated, {
   useSharedValue,
@@ -7,6 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
+import { StyleSheet, Text, View } from 'react-native';
 
 interface RangeSliderProps {
   sliderWidth: number;
@@ -139,12 +139,20 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
           gutters.marginTop_15,
           { width: sliderWidth },
         ]}>
-        <Text style={[fonts.size_16, { color: '#565656' }]}>
-          {`${label ? `${label} ` : ''}min. ${min.toLocaleString('en-US')}`}
-        </Text>
-        <Text style={[fonts.size_16, { color: '#565656' }]}>
-          {`${label ? `${label} ` : ''}max. ${max.toLocaleString('en-US')}`}
-        </Text>
+        {min && max && (
+          <>
+            <Text style={[fonts.size_16, { color: '#565656' }]}>
+              {`${label ? `${label} ` : ''}min. ${min?.toLocaleString(
+                'en-US',
+              )}`}
+            </Text>
+            <Text style={[fonts.size_16, { color: '#565656' }]}>
+              {`${label ? `${label} ` : ''}max. ${max?.toLocaleString(
+                'en-US',
+              )}`}
+            </Text>
+          </>
+        )}
       </View>
     </View>
   );

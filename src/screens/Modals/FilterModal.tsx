@@ -1,8 +1,18 @@
 import { TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { CombinedHeaderLayout } from '@/components/template';
-import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import {
+  BottomSheetModal,
+  BottomSheetScrollView,
+  useBottomSheet,
+} from '@gorhom/bottom-sheet';
 import { BaseButton, BaseText } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -10,6 +20,7 @@ import { FilterButton } from '@/components/molecules';
 import { DownArrowIcon } from '@/components/atoms/Icons';
 import RangeSlider from './RangeSlider';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
+import { SortingCriteria } from '../MerchantList/MerchantList';
 
 export type Filter = {
   id: string;
@@ -35,11 +46,23 @@ const SortingCriteriaMock: Filter[] = [
 interface IFilterModal {
   universitiesList?: MerchantBranchDto[];
   handleFilter?: (data: MerchantBranchDto[] | never[]) => void;
+  handleCriteria?: Dispatch<SetStateAction<string>>;
+  selectedCriteria?: string;
 }
 
-const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
-  const { gutters, layout, fonts, backgrounds } = useTheme();
-  const [selectedCriteria, setSelectedCriteria] = useState<string>('');
+const FilterModal = ({
+  universitiesList,
+  handleFilter,
+  handleCriteria,
+  selectedCriteria,
+}: IFilterModal) => {
+  const { forceClose } = useBottomSheet();
+  const { gutters, layout, fonts, backgrounds, common } = useTheme();
+  const [selectedCriteriaLocalState, setSelectedCriteriaLocalState] =
+    useState<string>(() => {
+      return selectedCriteria ?? SortingCriteria.AtoZ;
+    });
+  const [isRangeChanged, setIsRangeChanged] = useState(false);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [minValue, setMinValue] = useState(() => {
     const { minTuition } = extractMinMaxTuitionFees();
@@ -59,6 +82,9 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
   >([]);
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [showMoreLength, setShowMoreLength] = useState(3);
+  const [showMoreLengthCity, setShowMoreLengthCity] = useState(3);
+  const [showMoreLengthEducationalSystem, setShowMoreLengthEducationalSystem] =
+    useState(3);
   const modalRef = useRef<BottomSheetModal>(null);
   const closeBottomSheet = () => {
     if (modalRef.current) {
@@ -73,6 +99,18 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
       modalRef.current.present();
     }
   }, []);
+  useEffect(() => {
+    if (selectedCriteria) setSelectedCriteriaLocalState(selectedCriteria);
+  }, [selectedCriteria]);
+
+  const isFilterSelected = () => {
+    return (
+      selectedAreas.length === 0 &&
+      selectedCities.length === 0 &&
+      selectedEducationalSystem.length === 0 &&
+      !isRangeChanged
+    );
+  };
 
   function extractDistinctGovernorates() {
     const governorates = universitiesList?.map(item => item.governorate);
@@ -184,8 +222,8 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
               <FilterButton
                 key={criteria.id}
                 label={criteria.labelEn}
-                isSelected={selectedCriteria === criteria.id}
-                onSelect={() => setSelectedCriteria(criteria.id)}
+                isSelected={selectedCriteriaLocalState === criteria.id}
+                onSelect={() => setSelectedCriteriaLocalState(criteria.id)}
               />
             ))}
           <View
@@ -204,30 +242,56 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
             City
           </BaseText>
           {cities &&
-            cities.map(city => (
-              <FilterButton
-                key={city}
-                label={city}
-                isSelected={selectedCities.some(
-                  selectedCity => selectedCity === city,
-                )}
-                type={'checkBox'}
-                onSelect={() => {
-                  const isCitySelected = selectedCities.some(
-                    selectedCity => selectedCity === city,
-                  );
-                  if (isCitySelected) {
-                    setSelectedCities(
-                      selectedCities.filter(
-                        selectedCity => selectedCity !== city,
-                      ),
-                    );
-                  } else {
-                    setSelectedCities([...selectedCities, city]);
-                  }
-                }}
-              />
-            ))}
+            cities.map((city, index) => {
+              if (index + 1 <= showMoreLengthCity) {
+                return (
+                  <FilterButton
+                    key={city}
+                    label={city}
+                    isSelected={selectedCities.some(
+                      selectedCity => selectedCity === city,
+                    )}
+                    type={'checkBox'}
+                    onSelect={() => {
+                      const isCitySelected = selectedCities.some(
+                        selectedCity => selectedCity === city,
+                      );
+                      if (isCitySelected) {
+                        setSelectedCities(
+                          selectedCities.filter(
+                            selectedCity => selectedCity !== city,
+                          ),
+                        );
+                      } else {
+                        setSelectedCities([...selectedCities, city]);
+                      }
+                    }}
+                  />
+                );
+              }
+              return null;
+            })}
+
+          {showMoreLengthCity <= areas.length ? (
+            <TouchableOpacity
+              style={[
+                gutters.marginHorizontal_14,
+                layout.row,
+                { gap: 10, alignItems: 'center' },
+              ]}
+              onPress={() =>
+                setShowMoreLengthCity(previousState => previousState + 3)
+              }>
+              <BaseText
+                variant={TextVariant.M}
+                weight={TextWeight.Bold}
+                color={'primary'}
+                style={[{ fontSize: moderateScale(16) }]}>
+                View More
+              </BaseText>
+              <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
+            </TouchableOpacity>
+          ) : null}
           <View
             style={[
               common.dividerLarge,
@@ -306,35 +370,61 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
             Educational system
           </BaseText>
           {educationalSystems &&
-            educationalSystems.map(system => (
-              <FilterButton
-                key={system}
-                label={system}
-                isSelected={selectedEducationalSystem.some(
-                  selectedSystem => selectedSystem === system,
-                )}
-                type={'checkBox'}
-                onSelect={() => {
-                  const isEducationSYstemSelected =
-                    selectedEducationalSystem.some(
-                      educationSYstem => educationSYstem === system,
-                    );
-                  if (isEducationSYstemSelected) {
-                    setSelectedEducationalSystem(
-                      selectedEducationalSystem.filter(
-                        educationSYstem => educationSYstem !== system,
-                      ),
-                    );
-                  } else {
-                    setSelectedEducationalSystem([
-                      ...selectedEducationalSystem,
-                      system,
-                    ]);
-                  }
-                }}
-              />
-            ))}
-
+            educationalSystems.map((system, index) => {
+              if (index + 1 <= showMoreLengthEducationalSystem) {
+                return (
+                  <FilterButton
+                    key={system}
+                    label={system}
+                    isSelected={selectedEducationalSystem.some(
+                      selectedSystem => selectedSystem === system,
+                    )}
+                    type={'checkBox'}
+                    onSelect={() => {
+                      const isEducationSYstemSelected =
+                        selectedEducationalSystem.some(
+                          educationSYstem => educationSYstem === system,
+                        );
+                      if (isEducationSYstemSelected) {
+                        setSelectedEducationalSystem(
+                          selectedEducationalSystem.filter(
+                            educationSYstem => educationSYstem !== system,
+                          ),
+                        );
+                      } else {
+                        setSelectedEducationalSystem([
+                          ...selectedEducationalSystem,
+                          system,
+                        ]);
+                      }
+                    }}
+                  />
+                );
+              }
+              return null;
+            })}
+          {showMoreLengthEducationalSystem <= areas.length ? (
+            <TouchableOpacity
+              style={[
+                gutters.marginHorizontal_14,
+                layout.row,
+                { gap: 10, alignItems: 'center' },
+              ]}
+              onPress={() =>
+                setShowMoreLengthEducationalSystem(
+                  previousState => previousState + 3,
+                )
+              }>
+              <BaseText
+                variant={TextVariant.M}
+                weight={TextWeight.Bold}
+                color={'primary'}
+                style={[{ fontSize: moderateScale(16) }]}>
+                View More
+              </BaseText>
+              <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
+            </TouchableOpacity>
+          ) : null}
           <View
             style={[
               common.dividerLarge,
@@ -349,14 +439,15 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
             Tuition fee range
           </BaseText>
 
-          <BaseText
-            variant={TextVariant.H3}
-            weight={TextWeight.Bold}
-            style={[gutters.marginHorizontal_14, gutters.marginVertical_10]}>
-            {minValue.toLocaleString('en-US')} ~{' '}
-            {maxValue.toLocaleString('en-US')} EGP
-          </BaseText>
-
+          {maxValue && minValue && (
+            <BaseText
+              variant={TextVariant.H3}
+              weight={TextWeight.Bold}
+              style={[gutters.marginHorizontal_14, gutters.marginVertical_10]}>
+              {minValue?.toLocaleString('en-US')} ~{' '}
+              {maxValue?.toLocaleString('en-US')} EGP
+            </BaseText>
+          )}
           <View style={[gutters.marginVertical_5, gutters.marginHorizontal_20]}>
             <RangeSlider
               sliderWidth={moderateScale(300)}
@@ -366,6 +457,7 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
               onValueChange={({ min, max }) => {
                 setMinValue(min);
                 setMaxValue(max);
+                setIsRangeChanged(true);
               }}
             />
           </View>
@@ -374,10 +466,12 @@ const FilterModal = ({ universitiesList, handleFilter }: IFilterModal) => {
       <BaseButton
         onPress={() => {
           closeBottomSheet();
+          handleCriteria?.(selectedCriteriaLocalState);
           filterBranches(data => {
             // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-            handleFilter?.(data);
+            !isFilterSelected() && handleFilter?.(data);
           });
+          forceClose();
         }}
         type={'primary'}
         style={[
