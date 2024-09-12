@@ -73,5 +73,77 @@
   "under_construction_subtitle": "Discover our categories, apply for a loan, and effortlessly track your installments from here!",
   "proceed": "Proceed",
   "or": "أو",
-  "terms_description": "مرحبًا بك في ! قبل أن تبدأ في استخدام خدماتنا، يُرجى قضاء بعض الوقت في قراءة الشروط والأحكام الخاصة بنا."
+  "terms_description": "مرحبًا بك في ! قبل أن تبدأ في استخدام خدماتنا، يُرجى قضاء بعض الوقت في قراءة الشروط والأحكام الخاصة بنا.",
+  "HomeScreen": "Home",
+  "processing_infos": "Processing your information.",
+  "loan_success_screen": {
+    "title": "Loan plan selected successfully!",
+    "action1": "Find Nearest Branch",
+    "action2": "Back to Home",
+    "body": {
+      "section1": "Congrats, Ali! Please visit the nearest Lime branch",
+      "section2": "within 30 days",
+      "section3": "with the following documents:",
+      "section4": "Valid personal National ID",
+      "section5": "Original school payment request",
+      "section6": "Loan supporting documents"
+    },
+    "modal": {
+      "title": "Original school payment req.",
+      "body": "Original school payment request is the proof of student enrollment in school."
+    },
+    "modal_documents": {
+      "title": "Loan supporting documents",
+      "body": "Please ensure to bring the originals of any loan supporting documents which you uploaded. (i.e. Property contract, car license, club membership, etc.)"
+    }
+  },
+  "enhancement_success_screen": {
+    "title": "Loan enhancement request submitted successfully!",
+    "action1": "View Loan Details",
+    "body": {
+      "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
+    }
+  },
+  "enhancement_needed_screen": {
+    "close": "Upload Later",
+    "title": "Supporting documents needed to complete your loan approval",
+    "action1": "Review & Upload Now",
+    "body": {
+      "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
+    },
+    "modal": {
+      "title": "Supporting documents",
+      "action1": "Upload Documents",
+      "body": {
+        "section1": "Kindly submit the required documents for us to proceed with your loan application.",
+        "section2": "Upload one or all of the following:",
+        "section3": "Property contract",
+        "section4": "Car license"
+      }
+    }
+  },
+  "process_error_screen": {
+    "criteria": {
+      "title": "Sorry we are unable to approve your loan at present.",
+      "body": {
+        "section1": "You have not met all required criteria. Please reapply within 6 months."
+      }
+    },
+    "age": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You are currently below the minimum age required to apply for a loan. You can re-apply once you are 30 years old!"
+      }
+    }
+  },
+  "enhance_bottom_sheet": {
+    "title": "Enhance loan amount",
+    "body": {
+      "section1": "Take advantage of enhancing your loan now, or you can always do it when you stop by a Lime branch.",
+      "section2": "Upload one or all of the following:",
+      "section3": "Property contract",
+      "section4": "Car license",
+      "section5": "Club membership ID"
+    }
+  }
 }
