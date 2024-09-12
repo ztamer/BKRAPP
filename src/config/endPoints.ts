@@ -14,7 +14,7 @@ export const API_BASIC_URL = {
   UNSECURED_API: `${GATEWAY_URL}/`,
 };
 
-export const APIS: any = {
+export const APIS = {
   AUTH: {
     LOGIN: {
       url: `${API_BASIC_URL.UNSECURED_API}login/oauth2/code/fabmisr-front-client`,
@@ -73,27 +73,35 @@ export const APIS: any = {
         url: `${API_BASIC_URL.SECURED_API}biometric/validate`,
         method: 'POST',
       },
-      VALIDATE_OTP: {
-        url: `${API_BASIC_URL.SECURED_API}/otp/challenge/validate`,
-        method: 'POST',
-      },
-      RESEND_OTP: {
-        url: `${API_BASIC_URL.SECURED_API}/otp/challenge/resend`,
-        method: 'GET',
-      },
     },
     PUBLIC: {
       BIOMETRIC_VALIDATION: {
         url: `${API_BASIC_URL.PUBLIC_API}biometric/validate`,
         method: 'POST',
       },
-      VALIDATE_OTP: {
-        url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/validate`,
+    },
+    OTP: {
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}otp/challenge/validate`,
         method: 'POST',
+        useMock: false,
       },
-      RESEND_OTP: {
-        url: `${API_BASIC_URL.PUBLIC_API}/otp/challenge/resend`,
-        method: 'GET',
+      SECURE: {
+        url: `${API_BASIC_URL.SECURED_API}otp/challenge/validate`,
+        method: 'POST',
+        useMock: false,
+      },
+      RE_SEND: {
+        PUBLIC: {
+          url: `${API_BASIC_URL.PUBLIC_API}otp/challenge/resend`,
+          method: 'GET',
+          useMock: false,
+        },
+        SECURE: {
+          url: `${API_BASIC_URL.SECURED_API}otp/challenge/resend`,
+          method: 'GET',
+          useMock: false,
+        },
       },
     },
   },
@@ -427,6 +435,16 @@ export const APIS: any = {
         useMock: false,
         mock: Mock.BusinessProcessMock.taskWizard,
       },
+    },
+    ACTIVE_ONBOARDING: {
+      url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
+      method: 'GET',
+      useMock: false,
+    },
+    IS_USER_DEVICE: {
+      url: `${API_BASIC_URL.PUBLIC_API}check/is-user-device`,
+      method: 'GET',
+      useMock: false,
     },
     TASK: {
       'credit-application-v2': {

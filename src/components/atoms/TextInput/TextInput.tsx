@@ -183,7 +183,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
                   : null
               }
               onChangeValue={text =>
-                handleTextChange(text ? text?.toString() : '')
+                handleTextChange(text ? text.toString() : '')
               }
               keyboardType={'numeric'}
               {...NUMBER_MASK}

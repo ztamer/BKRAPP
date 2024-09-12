@@ -1,14 +1,14 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react';
+import React, { FunctionComponent, useEffect, useRef, memo } from 'react';
 import WebView from 'react-native-webview';
 import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
+import * as _ from 'lodash';
 
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { formio as formioAr } from '@/translations/ar';
 import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
-import { useTheme } from '@/theme';
 import * as env from '../../../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 
@@ -31,7 +31,6 @@ const FormIo: FunctionComponent<Props> = ({
   setWebViewHeight,
   bgColor = '#fff',
 }) => {
-  const { layout } = useTheme();
   const runFirst = `
   window.formIoPluginProperties = ${
     // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/unbound-method
@@ -145,11 +144,7 @@ const FormIo: FunctionComponent<Props> = ({
               LoggerService.log('received msg from formIO webView', eventType);
           }
         }}
-        style={[
-          layout.fullHeight,
-          layout.fullWidth,
-          { backgroundColor: bgColor },
-        ]}
+        style={[{ backgroundColor: bgColor }]}
         scalesPageToFit
         startInLoadingState
         injectedJavaScriptBeforeContentLoaded={runFirst}
@@ -180,4 +175,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FormIo;
+export default memo(
+  FormIo,
+  (prev, curr) =>
+    _.isEqual(prev.taskForm, curr.taskForm) &&
+    _.isEqual(prev.submission, curr.submission),
+);

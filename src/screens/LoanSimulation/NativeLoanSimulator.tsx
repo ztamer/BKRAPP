@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
@@ -11,7 +11,6 @@ import { Slider } from '@/components/organism';
 import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
-import { InfoIcon } from '@/components/atoms/Icons';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
@@ -27,11 +26,12 @@ import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { Spacer } from '@/components/molecules';
 import LinearGradient from 'react-native-linear-gradient';
+import { InfoIcon } from '@/components/atoms/Icons';
 
 const NativeLoanSimulator = ({
   navigation,
 }: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, colors, backgrounds } = useTheme();
+  const { fonts, layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const [resultSet, setResultSet] = useState<any>(null);
@@ -456,11 +456,12 @@ const NativeLoanSimulator = ({
                     ]}>
                     Total loan amount
                   </Text>
-                  <Pressable
+                  <InfoIcon
                     onPress={() => TotalAmountModalRef?.current?.present()}
-                    hitSlop={10}>
-                    <InfoIcon fill={colors.primaryLimeDark} />
-                  </Pressable>
+                    style={{ alignSelf: 'center' }}
+                    height={15}
+                    width={15}
+                  />
                 </View>
 
                 <View
@@ -506,11 +507,12 @@ const NativeLoanSimulator = ({
                     ]}>
                     {t('SimulatorScreen.Indicative_Interest_Rate')}
                   </Text>
-                  <Pressable
+                  <InfoIcon
                     onPress={() => infoModalRef?.current?.present()}
-                    hitSlop={10}>
-                    <InfoIcon fill={colors.primaryLimeDark} />
-                  </Pressable>
+                    style={{ alignSelf: 'center' }}
+                    height={15}
+                    width={15}
+                  />
                 </View>
                 <View style={[layout.row, gutters.marginRight_16]}>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>

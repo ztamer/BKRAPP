@@ -8,6 +8,7 @@ import {
   OffersModule,
   SecretQuestionModule,
   TransferModule,
+  ChallengesModule,
 } from '@retail/rise-frontend-state-management';
 import {
   AlertModule,
@@ -25,6 +26,7 @@ import {
 const activeModules = [
   AuthModule.moduleInstance,
   ChallengeModule.ChallengemoduleInstance,
+  ChallengesModule.moduleInstance,
   AlertModule.AlertModuleInstance,
   LoaderModule.LoaderModuleInstance,
   LoanModule.LoanModuleInstance,

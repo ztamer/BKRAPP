@@ -102,21 +102,25 @@ const AppAlert = () => {
               gutters.paddingVertical_16,
               backgrounds.light,
               gutters.rowGap_12,
-              { width: moderateScale(300) },
+              { width: moderateScale(300), height: moderateScale(180) },
             ]}>
-            <View
-              style={[
-                layout.row,
-                gutters.marginHorizontal_20,
-                layout.justifyBetween,
-              ]}>
+            <View style={[layout.row, layout.justifyBetween, layout.fullWidth]}>
               <BaseText
                 variant={TextVariant.L}
                 textAlign={'center'}
                 weight={TextWeight.Bold}>
                 {type.title}
               </BaseText>
-              <Pressable onPress={() => onCancel()}>
+              <Pressable
+                style={[
+                  layout.justifyCenter,
+                  layout.itemsCenter,
+                  {
+                    width: moderateScale(35),
+                    height: moderateScale(35),
+                  },
+                ]}
+                onPress={() => onCancel()}>
                 <CloseIcon width={12} height={12} />
               </Pressable>
             </View>
@@ -132,11 +136,12 @@ const AppAlert = () => {
                   />
                 )}
                 {type.title === ErrorMsgTypes.Info && (
-                  <InfoIcon style={layout.selfCenter} />
+                  <InfoIcon style={layout.selfCenter} height={50} width={50} />
                 )}
                 {type.title === ErrorMsgTypes.Success && (
                   <SuccessIcon style={layout.selfCenter} />
                 )}
+
                 <BaseText variant={TextVariant.M} textAlign={'center'}>
                   {getAlertMsg()}
                 </BaseText>

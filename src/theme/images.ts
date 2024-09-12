@@ -54,6 +54,10 @@ const images = () => {
       [IllustrationName.Cards]: require('./assets/images/illustration/cards.png'),
       [IllustrationName.NO_INTERNET]: require('./assets/images/illustration/no-internet.png'),
       [IllustrationName.NO_DATA_FOUND]: require('./assets/images/illustration/no-data-found.png'),
+      [IllustrationName.ENHANCEMENT_SUCCESS]: require('./assets/images/illustration/enhancement-success.png'),
+      [IllustrationName.ONBOARDING_SUCCESS]: require('./assets/images/illustration/onboarding-success.png'),
+      [IllustrationName.SUPPORTING_DOCUMENTS_NEEDED]: require('./assets/images/illustration/support-docs-needed.png'),
+      [IllustrationName.PROCESS_ERROR]: require('./assets/images/illustration/process-error.png'),
     },
     common: {
       slider_dot: require('./assets/images/slider-dot.png'),

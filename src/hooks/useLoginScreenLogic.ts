@@ -24,7 +24,7 @@ export function useLoginScreenLogic() {
 
   useEffect(() => {
     if (logoutUrl?.redirectUrl) {
-      void WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
+      WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
       globalApplicationContext.setIsLoggedIn(false);
     }
   }, [logoutUrl]);

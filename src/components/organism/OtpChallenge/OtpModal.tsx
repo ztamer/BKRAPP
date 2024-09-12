@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Modal, TouchableWithoutFeedback, View } from 'react-native';
+import { Modal, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { CommonModule } from '@retail/rise-frontend-state-management';
 import { useTheme } from '@/theme';
@@ -26,14 +26,6 @@ const OtpModal = (): JSX.Element => {
   useEffect(() => {
     otp ? setOpen(true) : setOpen(false);
   }, [otp]);
-
-  // const handleResendOtp = (): void => {
-  //   const request = {
-  //     key: otp?.encryptionKey,
-  //     uuid: otp?.uuid,
-  //   };
-  //   dispatch(ChallengesModule.actions.resendOtp(request));
-  // };
 
   const handleFulfill = (code: string) => {
     try {
@@ -97,7 +89,9 @@ const OtpModal = (): JSX.Element => {
               style={{ width: moderateScale(200), height: moderateScale(100) }}
             />
             <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
-              {t('OTPScreen.CheckSMS')}
+              {isMobileEdit
+                ? t('OTPScreen.CheckSMS')
+                : t('OTPScreen.CheckEmail')}
             </BaseText>
           </View>
 
@@ -114,8 +108,27 @@ const OtpModal = (): JSX.Element => {
               </>
             ) : (
               <>
-                We’ve sent you a message with an OTP to your email address
-                <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                <BaseText
+                  variant={TextVariant.M}
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    fontSize: 12,
+                    justifyContent: 'flex-end',
+                    textAlign: 'auto',
+                  }}>
+                  We’ve sent you a message with an OTP to your email address
+                </BaseText>{' '}
+                <BaseText
+                  variant={TextVariant.M}
+                  weight={TextWeight.Bold}
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    fontSize: 12,
+                    justifyContent: 'flex-end',
+                    textAlign: 'auto',
+                  }}>
                   {email ?? ''}
                 </BaseText>
               </>
@@ -124,7 +137,17 @@ const OtpModal = (): JSX.Element => {
           <BaseText variant={TextVariant.M} textAlign={'center'}>
             {isMobileEdit ? (
               <>
-                Incorrect phone number?
+                <BaseText
+                  variant={TextVariant.M}
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    fontSize: 12,
+                    justifyContent: 'flex-end',
+                    textAlign: 'auto',
+                  }}>
+                  Incorrect phone number?
+                </BaseText>{' '}
                 <BaseText
                   style={[
                     fonts.textUnderLine,
@@ -138,11 +161,14 @@ const OtpModal = (): JSX.Element => {
               </>
             ) : (
               <>
-                Incorrect email address?
-                <BaseText variant={TextVariant.M}>Change Email</BaseText>
+                Incorrect email address?{' '}
+                <Text style={[fonts.bold, fonts.textUnderLine, fonts.primary]}>
+                  Change Email
+                </Text>
               </>
             )}
           </BaseText>
+
           <BaseText variant={TextVariant.M} textAlign={'center'}>
             Enter code
           </BaseText>

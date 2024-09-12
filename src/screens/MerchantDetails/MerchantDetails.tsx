@@ -18,7 +18,6 @@ import {
 import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
-import { Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isIOS, isRTL } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
@@ -61,6 +60,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
+import { BusinessProcessService } from '@/store/localStore/businessProcessStore/service';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+
+export const CustomBusinessProcessModule = new BusinessProcessService(
+  globalApplicationContext,
+);
 
 function MerchantDetailsScreen({
   navigation,
@@ -74,12 +80,11 @@ function MerchantDetailsScreen({
   const [logoData, setLogoData] = useState<ImageResult | null>(null);
   const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
   const [selectedAcademicYear, setSelectedAcademicYear] = useState<string>();
-  const scrollViewRef = React.useRef<ScrollView>(null);
 
+  const scrollViewRef = React.useRef<ScrollView>(null);
   const educationLevelSheetRef = useRef<BottomSheetModal>(null);
   const gradeBottomSheetRef = useRef<BottomSheetModal>(null);
 
@@ -90,6 +95,7 @@ function MerchantDetailsScreen({
   const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
     getMerchantBranchDetailsSelector,
   );
+  const { startKeyClockLogin } = useLoginScreenLogic();
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
@@ -194,35 +200,59 @@ function MerchantDetailsScreen({
     setIsExpanded(!isExpanded);
   };
 
-  const getSimulatorForm = () => {
-    dispatch(
-      BusinessProcessModule.actions.getProcessFormAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-      }),
-    );
+  const getSimulatorForm = async () => {
+    try {
+      const task = await CustomBusinessProcessModule.getActiveOnboarding();
+      dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
+    } catch (error) {
+      dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
+    }
   };
 
-  const handleLoanSimulatorRequest = () => {
-    if (selectedAcademicLevel) {
+  const getIsUserDevice = async () => {
+    try {
+      const isUserDevice = await CustomBusinessProcessModule.getIsUserDevice();
+      return isUserDevice;
+    } catch (error) {
+      console.error('error getIsUserDevice: ', error);
+      return false;
+    }
+  };
+
+  const handleLoanSimulatorRequest = async () => {
+    if (!selectedAcademicLevel) {
+      console.error('Invalid selectedAcademicLevel:');
+      return;
+    }
+
+    const isUserDeviceActive = await getIsUserDevice();
+    const selectedMerchantAction: MerchantBranchAcademicYearDto = {
+      id: orgDetails.id,
+      merchantName: orgDetails.displayNameEn,
+      merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
+        curriculum =>
+          selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+      )?.id,
+      academicYear: selectedAcademicLevel.academicYear,
+      tuitionFees: {
+        id: selectedAcademicLevel?.academicYear?.id,
+        minAmount: selectedAcademicLevel.minTuition,
+        maxAmount: selectedAcademicLevel.maxTuition,
+      },
+    };
+
+    if (isUserDeviceActive) {
+      if (isUserAuthenticated) {
+        getSimulatorForm();
+        dispatch(setSelectedMerchantAction(selectedMerchantAction));
+        navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      } else {
+        startKeyClockLogin();
+      }
+    } else {
       getSimulatorForm();
-      const selectedMerchantAction: MerchantBranchAcademicYearDto = {
-        id: orgDetails.id,
-        merchantName: orgDetails.displayNameEn,
-        merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
-          curriculum =>
-            selectedCurriculum && curriculum.nameEn === selectedCurriculum,
-        )?.id,
-        academicYear: selectedAcademicLevel.academicYear,
-        tuitionFees: {
-          id: selectedAcademicLevel?.academicYear?.id,
-          minAmount: selectedAcademicLevel.minTuition,
-          maxAmount: selectedAcademicLevel.maxTuition,
-        },
-      };
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
-    } else {
-      console.error('Invalid selectedAcademicLevel:');
     }
   };
 
@@ -708,6 +738,7 @@ function MerchantDetailsScreen({
             <BaseButton
               label={t('Apply_btn')}
               disabled={!selectedAcademicYear}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
               onPress={handleLoanSimulatorRequest}
               style={[
                 gutters.marginBottom_80,

@@ -66,20 +66,33 @@ class GlobalApplicationContext
     return AppInfoService.getDeviceUUIDAsString();
   }
 
-  handleError(response: any): any {
+  handleError(response: Record<string, any>): any {
     LoggerService.log('response Error', response);
 
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message;
+    const otpRemainingAttempts: number | undefined =
+      response?.data?.remainingAttempts;
 
     const data: ErrorMessagePayload = {
       status: alertStatus,
       businessCode,
       type: ErrorMsgTypes.Error,
-      message:
-        responseMessage ?? 'Something went wrong, please try again later',
+      message: '',
     };
+
+    if (response?.data && 'remainingAttempts' in (response.data as object)) {
+      if (otpRemainingAttempts) {
+        data.message = `Invalid OTP. Remaining attempts: ${otpRemainingAttempts}`;
+      } else {
+        data.message = 'Please resend OTP';
+      }
+    } else {
+      data.message =
+        responseMessage || 'Something went wrong, please try again later';
+    }
+
     this.globalState.getStore().dispatch(showAlertAction(data));
   }
 

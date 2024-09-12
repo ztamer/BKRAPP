@@ -65,6 +65,7 @@
     "otp_description": "We Will send you a one time password on this Mobile Number",
     "SendOTP": "Resend Code",
     "DontHaveOTP": "Didn't receive an OTP ?",
-    "CheckSMS": "Check your SMS"
+    "CheckSMS": "Check your SMS",
+    "CheckEmail": "Check your e-mail"
   }
 }
