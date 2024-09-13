@@ -102,7 +102,7 @@ const AppAlert = () => {
               gutters.paddingVertical_16,
               backgrounds.light,
               gutters.rowGap_12,
-              { width: moderateScale(300), height: moderateScale(180) },
+              { width: moderateScale(300) },
             ]}>
             <View style={[layout.row, layout.justifyBetween, layout.fullWidth]}>
               <BaseText

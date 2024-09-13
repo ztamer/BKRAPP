@@ -1,7 +1,7 @@
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { AlertModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 //in case of needing to block other navigaor, use store
@@ -9,9 +9,11 @@ const useBlockNavigation = (condition: boolean) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
 
+  const [blockGoingBack, setBlockGoingBack] = useState(true);
+
   useEffect(() => {
     const unsubscribe = navigation.addListener('beforeRemove', e => {
-      if (!condition) {
+      if (!(condition && blockGoingBack)) {
         return;
       }
 
@@ -27,6 +29,21 @@ const useBlockNavigation = (condition: boolean) => {
       unsubscribe();
     };
   }, [navigation, condition]);
+
+  const blockNavigation = () => {
+    setBlockGoingBack(true);
+  };
+
+  const releaseNavigation = () => {
+    setTimeout(() => {
+      setBlockGoingBack(false);
+    }, 1000);
+  };
+
+  return {
+    blockNavigation,
+    releaseNavigation,
+  };
 };
 
 export default useBlockNavigation;

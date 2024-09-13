@@ -9,6 +9,7 @@ import { ErrorMsgTypes } from '@/enums/CustomToast';
 import globalState from '@/store';
 import { showAlertAction } from '@/store/localStore/alertStore/action';
 import globalApplicationContext from '@/store/globalApplicationContext';
+import { Pages } from '@/enums/Pages';
 
 const dispatch = globalState.getDispatch();
 
@@ -58,6 +59,11 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
 
         if (url.includes('code') && url.includes('state')) {
           const queryParams = globalApplicationContext.parseUrlQueryParams(url);
+
+          //needed in case of login from continue process
+          if (navigationRef.current?.isReady()) {
+            navigateAndSimpleReset(Pages.HOME_SCREEN);
+          }
 
           dispatch(
             AuthModule.actions.authLoginRequestAction({

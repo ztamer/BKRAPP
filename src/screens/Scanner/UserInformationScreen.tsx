@@ -93,7 +93,6 @@ const UserInformationScreen = ({
   const [userData, setUserData] = useState<Record<string, any> | null>(null);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [addressData, setAddressData] = useState(null);
-  const [blockGoingBack, setBlockGoingBack] = useState(true);
   const [finalLoader, setFinalLoader] = useState(false);
 
   const OCRData = useSelector(getValifyUserObjectSelector);
@@ -105,10 +104,9 @@ const UserInformationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
-  useBlockNavigation(
+  const { blockNavigation, releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
-      blockGoingBack,
+      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
@@ -164,18 +162,13 @@ const UserInformationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      setBlockGoingBack(false);
       navigation.navigate(Pages.HOME_SCREEN);
-      setTimeout(() => {
-        setBlockGoingBack(true);
-      }, 300);
+      blockNavigation();
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-        setBlockGoingBack(false);
+        releaseNavigation();
         navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        setTimeout(() => {
-          setBlockGoingBack(true);
-        }, 300);
+        blockNavigation();
         return;
       }
       if (task.status !== 'OPENED') {
@@ -194,17 +187,11 @@ const UserInformationScreen = ({
           }),
         );
         dispatch(BusinessProcessModule.actions.clearTask());
-        setBlockGoingBack(false);
         navigation.navigate(Pages.HOME_SCREEN);
-        setTimeout(() => {
-          setBlockGoingBack(true);
-        }, 300);
+        blockNavigation();
       }
-      setBlockGoingBack(false);
+      releaseNavigation();
       navigation.navigate(Pages.HOME_SCREEN);
-      setTimeout(() => {
-        setBlockGoingBack(true);
-      }, 300);
       dispatch(BusinessProcessModule.actions.clearTask());
     }
     if (
@@ -527,13 +514,32 @@ const UserInformationScreen = ({
     </View>
   );
 
-  return currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM ? (
-    children
-  ) : (
+  return (
     <SafeScreen
       title={'Loan request'}
-      displayBackIcon
       isDisplayingBottomSheet
+      displayBackIcon={
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+      }
+      customBackAction={() => {
+        dispatch(
+          BusinessProcessModule.actions.continueProcessAction({
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            request: {
+              additionalData: {
+                ...userData,
+                ...(newRecievedData?.data || {}),
+                back: true,
+              },
+            },
+            queryParams: {
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              taskId: task && task?.taskId,
+            },
+            id: task && task?.taskId,
+          }),
+        );
+      }}
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
           ? backgrounds.surfaceLime

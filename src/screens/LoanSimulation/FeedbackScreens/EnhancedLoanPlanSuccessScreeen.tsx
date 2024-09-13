@@ -89,12 +89,12 @@ const EnhancedLoanPlanSuccessScreeen = ({
             gutters.rowGap_15,
           ]}>
           <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
-            {`${t('loan_success_screen.body.section1')} `}
+            {t('loan_success_screen.body.section1')}
             <BaseText
               variant={TextVariant.M}
               weight={TextWeight.Bold}
               style={fonts.alignCenter}>
-              {`${t('loan_success_screen.body.section2')} `}
+              {t('loan_success_screen.body.section2')}
             </BaseText>
             {t('loan_success_screen.body.section3')}
           </BaseText>

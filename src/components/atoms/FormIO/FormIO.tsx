@@ -1,4 +1,10 @@
-import React, { FunctionComponent, useEffect, useRef, memo } from 'react';
+import React, {
+  FunctionComponent,
+  useEffect,
+  useRef,
+  memo,
+  useCallback,
+} from 'react';
 import WebView from 'react-native-webview';
 import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
 import i18n from 'i18next';
@@ -45,8 +51,15 @@ const FormIo: FunctionComponent<Props> = ({
   window.bgColor= ${JSON.stringify(bgColor)}
   `;
 
+  const reload = useCallback(() => {
+    if (Platform.OS === 'android') {
+      return webViewRef.current?.injectJavaScript('window.location.reload()');
+    }
+    return webViewRef.current?.reload();
+  }, []);
+
   useEffect(() => {
-    webViewRef.current?.reload();
+    reload();
   }, [submission]);
 
   const selectFile = async (event: any) => {
