@@ -41,6 +41,9 @@ import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
+import TaskLoading, {
+  TaskLoadingFallback,
+} from '@/components/template/TaskScreen/TaskLoadingScreen';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -370,46 +373,48 @@ const LoanSimulationScreen = ({
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}
-      <TaskScreen
-        taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-        task={task}
-        ocrUser={loanRequestAdditionalData}
-        setFinalLoader={setFinalLoader}
-        onCustomEvent={(type: string, receivedData: any) => {
-          receivedData && setNewReceivedData(receivedData);
-          if (type === 'applyLoan') {
-            scanConfirmRef?.current?.present();
-          } else if (type === 'editMaritalStatus') {
-            editMartialStatusRef?.current?.present();
-          } else if (type === 'editAddress') {
-            editAddressRef?.current?.present();
-          } else if (type === 'triggerInterestRateEvent') {
-            triggerInterestRate?.current?.present();
-          } else if (type === 'triggerTermsAndConditions') {
-            termsAndConditionsRef?.current?.present();
-          } else if (type === 'recalculatePaymentPlan') {
-            setUserData((prev: any) => {
-              return {
-                ...prev,
-                selectPayload: {
-                  processInstanceId: task?.processInstanceId || '',
-                  requestAmount: Number(receivedData?.data?.school_fees),
-                },
-                school_fees: Number(receivedData?.data?.school_fees),
-              };
-            });
+      <TaskLoading fallback={<TaskLoadingFallback />}>
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          ocrUser={loanRequestAdditionalData}
+          setFinalLoader={setFinalLoader}
+          onCustomEvent={(type: string, receivedData: any) => {
+            receivedData && setNewReceivedData(receivedData);
+            if (type === 'applyLoan') {
+              scanConfirmRef?.current?.present();
+            } else if (type === 'editMaritalStatus') {
+              editMartialStatusRef?.current?.present();
+            } else if (type === 'editAddress') {
+              editAddressRef?.current?.present();
+            } else if (type === 'triggerInterestRateEvent') {
+              triggerInterestRate?.current?.present();
+            } else if (type === 'triggerTermsAndConditions') {
+              termsAndConditionsRef?.current?.present();
+            } else if (type === 'recalculatePaymentPlan') {
+              setUserData((prev: any) => {
+                return {
+                  ...prev,
+                  selectPayload: {
+                    processInstanceId: task?.processInstanceId || '',
+                    requestAmount: Number(receivedData?.data?.school_fees),
+                  },
+                  school_fees: Number(receivedData?.data?.school_fees),
+                };
+              });
+            }
+          }}
+          bgColor={
+            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              ? colors.surfaceLime
+              : undefined
           }
-        }}
-        bgColor={
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? colors.surfaceLime
-            : undefined
-        }
-        submissionData={{
-          ...loanRequestAdditionalData,
-          ...userData,
-        }}
-      />
+          submissionData={{
+            ...loanRequestAdditionalData,
+            ...userData,
+          }}
+        />
+      </TaskLoading>
 
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}

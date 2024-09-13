@@ -43,6 +43,9 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import EditMartialStatus from '../LoanSimulation/BottomSheetsContent/EditMaritalStatus';
 import EditAddress from '../LoanSimulation/BottomSheetsContent/EditAddress';
 import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndConditions';
+import TaskLoading, {
+  TaskLoadingFallback,
+} from '@/components/template/TaskScreen/TaskLoadingScreen';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -386,7 +389,7 @@ const UserInformationScreen = ({
         {stepper && task && checkTaskNameToEnableStepper(task) && (
           <Stepper steps={stepper} />
         )}
-        {task ? (
+        <TaskLoading fallback={<TaskLoadingFallback />}>
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
@@ -431,9 +434,9 @@ const UserInformationScreen = ({
               ...userData,
             }}
           />
-        ) : null}
+        </TaskLoading>
       </View>
-
+      x
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -461,7 +464,6 @@ const UserInformationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
@@ -485,7 +487,6 @@ const UserInformationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-
       <BottomSheetContainer
         name={Modals.TERMS_AND_CONDITIONS}
         ref={termsAndConditionsRef}
@@ -509,7 +510,6 @@ const UserInformationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-
       <ProcessPaymentLoader
         isVisible={finalLoader}
         title={t('common:processing_infos')}
