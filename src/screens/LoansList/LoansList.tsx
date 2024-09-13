@@ -12,6 +12,8 @@ import { getLoansListSelector } from '@/store/localStore/loanStore/selectors';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
+import { CurrentUser } from '@/types/schemas/types';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -29,28 +31,32 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { t } = useTranslation(['loan', 'common']);
   const dispatch = useDispatch();
   const loansList = useSelector(getLoansListSelector);
-  const data = loansList?.detailedFinanceRequests;
   const [refreshing, setRefreshing] = useState(false);
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
 
   useEffect(() => {
-    dispatch(
-      getLoansListAction({
-        nid: '2277904231',
-      }),
-    );
-  }, []);
+    if (currentUser && currentUser.userApp.user.identityNumber) {
+      dispatch(
+        getLoansListAction({
+          nid: currentUser.userApp.user.identityNumber,
+        }),
+      );
+    }
+  }, [currentUser?.userApp?.user?.identityNumber]);
 
   const pastLoans = useMemo(
-    () => data?.filter(loan => !loan?.loans[0]?.active),
-    [data?.length],
+    () => loansList?.filter(loan => !loan?.loans[0]?.active),
+    [loansList?.length],
   );
 
   const activeLoans = useMemo(
-    () => data?.filter(loan => loan?.loans[0]?.active),
-    [data?.length],
+    () => loansList?.filter(loan => loan?.loans[0]?.active),
+    [loansList?.length],
   );
 
-  if (!data) return null;
+  if (!loansList) return null;
   const renderLoanItem: ListRenderItem<DetailedFinanceRequest> = ({ item }) => {
     const loansSteps: StepsProp = Array.from({
       length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,

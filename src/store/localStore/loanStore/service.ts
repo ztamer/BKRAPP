@@ -1,10 +1,10 @@
 import { getTimezone } from '@/helpers/utils';
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
+  DetailedFinanceRequest,
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
-  ILoanRequest,
 } from './types';
 
 /**
@@ -35,7 +35,7 @@ export class LoanServices {
     });
   }
 
-  getLoansList(payload: IGetLoansPayload): ILoanRequest {
+  getLoansList(payload: IGetLoansPayload): DetailedFinanceRequest[] {
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.LOANS.GET_LOANS_LIST;
 

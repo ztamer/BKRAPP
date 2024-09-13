@@ -74,7 +74,7 @@ export type LoanConfiguration = {
 //? Loans Screen | Installments | Loan Details
 
 export interface ILoanInitialState {
-  loansList: ILoanRequest | null;
+  loansList: DetailedFinanceRequest[] | null;
   loanItem: DetailedFinanceRequest | null;
   loanDetails: ILoanDetails | null;
   loading: boolean;
@@ -88,9 +88,6 @@ export interface ILoanInitialState {
   error: null | any;
 }
 
-export interface ILoanRequest {
-  detailedFinanceRequests: DetailedFinanceRequest[];
-}
 export interface DetailedFinanceRequest {
   totalOwing: number;
   nextRepaymentAmount: number;

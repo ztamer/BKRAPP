@@ -33,10 +33,10 @@ import {
 import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
 import {
+  DetailedFinanceRequest,
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
-  ILoanRequest,
   IPaymentResponse,
   IStartPaymentSession,
 } from './types';
@@ -49,7 +49,9 @@ function* getLoansListSaga({
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const response: ILoanRequest = yield loanServices.getLoansList(payload);
+    const response: DetailedFinanceRequest[] = yield loanServices.getLoansList(
+      payload,
+    );
     yield put(getLoansListSuccessAction(response));
   } catch (e) {
     yield put(getLoansListFailed(e));
