@@ -87,7 +87,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
   };
   return (
     <SafeScreen title={t('FAQ')} displayBackIcon>
-      <View style={[gutters.paddingHorizontal_12]}>
+      <View style={[gutters.paddingHorizontal_14]}>
         <FlatList
           horizontal
           data={removeDuplicates(faqTopicsList)}

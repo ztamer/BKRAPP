@@ -657,14 +657,12 @@ const NativeLoanSimulator = ({
           handleClose={closeBottomSheet}>
           <View style={gutters.marginHorizontal_16}>
             <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
-              textAlign={'justify'}>
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               The actual interest rate for your loan will be determined at the
               time of loan booking, depending on your profile.{'\n'}
             </BaseText>
             <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
-              textAlign={'justify'}>
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               This rate is applied to the total loan amount, including the
               desired disbursed amount and the 2.5% admin fee.
             </BaseText>
@@ -681,14 +679,13 @@ const NativeLoanSimulator = ({
         snapPoints={['50%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
-          closeIconDimension={moderateScale(24)}
+          closeIconDimension={moderateScale(20)}
           closeIconStyle={[gutters.paddingHorizontal_30]}
           isLoading={false}
           handleClose={() => TotalAmountModalRef?.current?.close()}>
           <View style={gutters.marginHorizontal_16}>
             <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
-              textAlign={'justify'}>
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               This is the amount adjusted to cover both your desired disbursed
               amount and the{' '}
               <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text> admin
@@ -696,8 +693,7 @@ const NativeLoanSimulator = ({
               {'\n'}
             </BaseText>
             <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}
-              textAlign={'justify'}>
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               For example, if you need EGP 10,000 disbursed to you, your total
               loan amount is adjusted to approximately EGP 10,256.41. After the
               2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
