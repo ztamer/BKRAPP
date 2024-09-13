@@ -48,6 +48,9 @@ interface IFilterModal {
   handleFilter?: (data: MerchantBranchDto[] | never[]) => void;
   handleCriteria?: Dispatch<SetStateAction<string>>;
   selectedCriteria?: string;
+  areasRef?: any;
+  citiesRef?: any;
+  educationalSystemRef?: any;
 }
 
 const FilterModal = ({
@@ -55,15 +58,22 @@ const FilterModal = ({
   handleFilter,
   handleCriteria,
   selectedCriteria,
+  areasRef,
+  citiesRef,
+  educationalSystemRef,
 }: IFilterModal) => {
   const { forceClose } = useBottomSheet();
   const { gutters, layout, fonts, backgrounds, common } = useTheme();
+
   const [selectedCriteriaLocalState, setSelectedCriteriaLocalState] =
     useState<string>(() => {
       return selectedCriteria ?? SortingCriteria.AtoZ;
     });
   const [isRangeChanged, setIsRangeChanged] = useState(false);
-  const [selectedCities, setSelectedCities] = useState<string[]>([]);
+  const [selectedCities, setSelectedCities] = useState<string[]>(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    citiesRef?.current ?? [],
+  );
   const [minValue, setMinValue] = useState(() => {
     const { minTuition } = extractMinMaxTuitionFees();
     return minTuition;
@@ -79,8 +89,14 @@ const FilterModal = ({
   const { maxTuition, minTuition } = extractMinMaxTuitionFees();
   const [selectedEducationalSystem, setSelectedEducationalSystem] = useState<
     string[]
-  >([]);
-  const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
+  >(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    educationalSystemRef?.current ?? [],
+  );
+  const [selectedAreas, setSelectedAreas] = useState<string[]>(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    areasRef?.current ?? [],
+  );
   const [showMoreLength, setShowMoreLength] = useState(3);
   const [showMoreLengthCity, setShowMoreLengthCity] = useState(3);
   const [showMoreLengthEducationalSystem, setShowMoreLengthEducationalSystem] =
@@ -90,6 +106,7 @@ const FilterModal = ({
     if (modalRef.current) {
       modalRef.current.close();
     }
+    forceClose();
   };
 
   const result = filterBranches();
@@ -204,11 +221,21 @@ const FilterModal = ({
     return filteredBranches?.length ?? 0;
   }
 
+  useEffect(() => {
+    // eslint-disable-next-line no-param-reassign
+    areasRef.current = selectedAreas;
+    // eslint-disable-next-line no-param-reassign
+    citiesRef.current = selectedCities;
+    // eslint-disable-next-line no-param-reassign
+    educationalSystemRef.current = selectedEducationalSystem;
+  }, [selectedAreas, selectedCities, selectedEducationalSystem]);
+
   return (
     <CombinedHeaderLayout
       containerStyle={layout.flex_1}
       actionText={'Filter'}
       isLoading={false}
+      closeIconDimension={moderateScale(20)}
       textAlign={'center'}
       handleClose={closeBottomSheet}>
       <BottomSheetScrollView style={[layout.flex_1]}>
@@ -216,7 +243,7 @@ const FilterModal = ({
           <BaseText
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
-            style={[gutters.marginHorizontal_14]}>
+            style={[gutters.marginHorizontal_14, gutters.marginVertical_12]}>
             Sort by
           </BaseText>
           {SortingCriteriaMock &&
@@ -450,7 +477,11 @@ const FilterModal = ({
               {maxValue?.toLocaleString('en-US')} EGP
             </BaseText>
           )}
-          <View style={[gutters.marginVertical_5, gutters.marginHorizontal_30]}>
+          <View
+            style={[
+              gutters.marginVertical_5,
+              { marginHorizontal: moderateScale(30) },
+            ]}>
             <RangeSlider
               sliderWidth={moderateScale(300)}
               min={minTuition}
