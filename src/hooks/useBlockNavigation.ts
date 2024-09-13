@@ -31,13 +31,15 @@ const useBlockNavigation = (condition: boolean) => {
   }, [navigation, condition]);
 
   const blockNavigation = () => {
-    setBlockGoingBack(true);
+    setTimeout(() => {
+      setBlockGoingBack(true);
+    }, 1500);
   };
 
   const releaseNavigation = () => {
     setTimeout(() => {
       setBlockGoingBack(false);
-    }, 1000);
+    }, 500);
   };
 
   return {
