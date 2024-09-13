@@ -158,6 +158,7 @@ const UserInformationScreen = ({
           : task.form;
       setStepperObj(formObj.name as string);
     } else if (task && task.businessCode === 'FAB.ONBOARDING.1' && !task.form) {
+      releaseNavigation();
       dispatch(
         AlertModule.actions.showAlertAction({
           type: ErrorMsgTypes.Error,
@@ -183,6 +184,7 @@ const UserInformationScreen = ({
         );
       }
       if (task.status === 'OPENED') {
+        releaseNavigation();
         dispatch(
           AlertModule.actions.showAlertAction({
             type: ErrorMsgTypes.Success,
@@ -196,6 +198,7 @@ const UserInformationScreen = ({
       releaseNavigation();
       navigation.navigate(Pages.HOME_SCREEN);
       dispatch(BusinessProcessModule.actions.clearTask());
+      blockNavigation();
     }
     if (
       task?.data?.approved_amount &&

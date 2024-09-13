@@ -185,7 +185,6 @@ const LoanSimulationScreen = ({
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
         'Loan calculator',
     );
-    blockNavigation();
   }, [currentOnboardingStep]);
 
   useEffect(() => {
