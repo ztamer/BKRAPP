@@ -75,6 +75,7 @@ export type LoanConfiguration = {
 
 export interface ILoanInitialState {
   loansList: DetailedFinanceRequest[] | null;
+  isLoanListLoading: boolean;
   loanItem: DetailedFinanceRequest | null;
   loanDetails: ILoanDetails | null;
   loading: boolean;

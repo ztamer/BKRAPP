@@ -1,9 +1,11 @@
 import { BaseText } from '@/components/atoms';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { NoDataFound, Spacer } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { LoanModule } from '@/store/localStore';
 import {
   getLoanItemAction,
   getLoansListAction,
@@ -14,7 +16,7 @@ import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -26,23 +28,43 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import LoanItem from './LoanItem';
 
+const LoansListLoader = () => {
+  const { gutters } = useTheme();
+  return (
+    <View style={[gutters.rowGap_10, gutters.marginHorizontal_20]}>
+      <SkeletonCard height={moderateScale(10)} width={Dim.getFullWidth() / 2} />
+      <View style={[gutters.rowGap_10]}>
+        {Array.from({ length: 2 }).map((_, index) => (
+          <SkeletonCard key={index} height={moderateScale(100)} />
+        ))}
+      </View>
+    </View>
+  );
+};
+
 const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { layout, gutters, colors, fonts, common } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
   const dispatch = useDispatch();
   const loansList = useSelector(getLoansListSelector);
-  const [refreshing, setRefreshing] = useState(false);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+  const isLoanListLoading = useSelector(
+    LoanModule.selectors.getLoansListLoaderSelector,
+  );
+
+  const triggerGetLoansList = (nid: string) => {
+    dispatch(
+      getLoansListAction({
+        nid,
+      }),
+    );
+  };
 
   useEffect(() => {
     if (currentUser && currentUser.userApp.user.identityNumber) {
-      dispatch(
-        getLoansListAction({
-          nid: currentUser.userApp.user.identityNumber,
-        }),
-      );
+      triggerGetLoansList(currentUser.userApp.user.identityNumber);
     }
   }, [currentUser?.userApp?.user?.identityNumber]);
 
@@ -56,7 +78,6 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     [loansList?.length],
   );
 
-  if (!loansList) return null;
   const renderLoanItem: ListRenderItem<DetailedFinanceRequest> = ({ item }) => {
     const loansSteps: StepsProp = Array.from({
       length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,
@@ -91,65 +112,70 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     );
   };
   const handleRefresh = () => {
-    setRefreshing(true);
-    // re-invoke API ;²
-    setRefreshing(false);
-  };
-  const handleEndReached = () => {
-    // get next page of the list
+    if (currentUser && currentUser.userApp.user.identityNumber) {
+      triggerGetLoansList(currentUser.userApp.user.identityNumber);
+    }
   };
 
   return (
     <SafeScreen displayLogo title={t('Loan_List_Title')}>
-      <ScrollView contentContainerStyle={[gutters.rowGap_20]}>
-        <View style={[layout.fullWidth, gutters.rowGap_10]}>
-          <BaseText style={[fonts.bold, gutters.paddingHorizontal_20]}>
-            {t('due_installments', { x: activeLoans?.length })}
-          </BaseText>
-          <FlatList
-            scrollEnabled
-            data={activeLoans}
-            renderItem={renderLoanItem}
-            contentContainerStyle={[gutters.rowGap_5]}
-            keyExtractor={item =>
-              `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
-            }
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={() => handleRefresh()}
-                colors={[colors.primary]}
-                tintColor={'#0034AF'}
-              />
-            }
-            showsVerticalScrollIndicator={false}
-            onEndReached={handleEndReached}
-            ListEmptyComponent={() => (
-              <NoDataFound message={t('common:NO_DATA_FOUND')} />
-            )}
-          />
+      {isLoanListLoading ? (
+        <View style={[gutters.rowGap_10]}>
+          <LoansListLoader />
+          <LoansListLoader />
         </View>
-        <View
-          style={[common.dividerLarge, layout.fullWidth, gutters.marginTop_5]}
-        />
-        <View style={[layout.fullWidth, gutters.rowGap_10]}>
-          <BaseText style={[fonts.bold, gutters.paddingHorizontal_15]}>
-            {t('past_loans', { x: pastLoans?.length })}
-          </BaseText>
-          <FlatList
-            scrollEnabled
-            data={pastLoans}
-            renderItem={renderLoanItem}
-            contentContainerStyle={[gutters.rowGap_5]}
-            keyExtractor={item =>
-              `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
-            }
-            showsVerticalScrollIndicator={false}
-            onEndReached={handleEndReached}
-            ListFooterComponent={() => <Spacer height={moderateScale(80)} />}
+      ) : (
+        <ScrollView contentContainerStyle={[gutters.rowGap_20]}>
+          <View style={[layout.fullWidth, gutters.rowGap_10]}>
+            <BaseText style={[fonts.bold, gutters.paddingHorizontal_20]}>
+              {t('due_installments', { x: activeLoans?.length ?? 0 })}
+            </BaseText>
+            <FlatList
+              scrollEnabled
+              data={activeLoans}
+              renderItem={renderLoanItem}
+              contentContainerStyle={[gutters.rowGap_5]}
+              keyExtractor={item =>
+                `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
+              }
+              refreshControl={
+                <RefreshControl
+                  refreshing={isLoanListLoading}
+                  onRefresh={() => handleRefresh()}
+                  colors={[colors.primary]}
+                  tintColor={'#0034AF'}
+                />
+              }
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={() => (
+                <NoDataFound message={t('common:NO_DATA_FOUND')} />
+              )}
+            />
+          </View>
+          <View
+            style={[common.dividerLarge, layout.fullWidth, gutters.marginTop_5]}
           />
-        </View>
-      </ScrollView>
+          <View style={[layout.fullWidth, gutters.rowGap_10]}>
+            <BaseText style={[fonts.bold, gutters.paddingHorizontal_15]}>
+              {t('past_loans', { x: pastLoans?.length ?? 0 })}
+            </BaseText>
+            <FlatList
+              scrollEnabled
+              data={pastLoans}
+              renderItem={renderLoanItem}
+              contentContainerStyle={[gutters.rowGap_5]}
+              keyExtractor={item =>
+                `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
+              }
+              showsVerticalScrollIndicator={false}
+              ListFooterComponent={() => <Spacer height={moderateScale(80)} />}
+              ListEmptyComponent={() => (
+                <NoDataFound message={t('common:NO_DATA_FOUND')} />
+              )}
+            />
+          </View>
+        </ScrollView>
+      )}
     </SafeScreen>
   );
 };

@@ -28,6 +28,12 @@ export const getLoansListSelector = (state: {
   return state[LOAN_KEY_IN_STORE]?.loansList;
 };
 
+export const getLoansListLoaderSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isLoanListLoading;
+};
+
 export const getLoanDetailsSelector = (state: {
   [LOAN_KEY_IN_STORE]: ILoanInitialState;
 }) => {
