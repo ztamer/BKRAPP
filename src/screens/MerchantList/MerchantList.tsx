@@ -54,6 +54,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import FilterModal from '../Modals/FilterModal';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import MerchantListSortedByFees from './MerchantListSortedByFees';
 
 export enum SortingCriteria {
   AtoZ = 'AtoZ',
@@ -292,10 +293,8 @@ const MerchantList = ({
     const merchants = universitiesListState;
     if (!merchants?.length) return [];
     ALPHABET_STATE.forEach(letter => {
-      // Add the letter to the result first
       groupedMerchants.push(letter.toUpperCase());
 
-      // Find all merchants whose names start with this letter (case-insensitive)
       const merchantsForLetter = merchants.filter(merchant => {
         return (
           merchant?.displayNameEn &&
@@ -304,7 +303,6 @@ const MerchantList = ({
         );
       });
 
-      // Add the merchants for that letter
       groupedMerchants.push(...merchantsForLetter);
     });
 
@@ -336,8 +334,17 @@ const MerchantList = ({
           : navigation.navigate(Pages.HOME_SCREEN);
       }}>
       <View style={[layout.flex_1, gutters.padding_20]}>
+        {/* eslint-disable-next-line no-nested-ternary */}
         {merchantDetailsLoading ? (
           <MerchantsLoader />
+        ) : selectedCriteria === SortingCriteria.HighToLow ||
+          selectedCriteria === SortingCriteria.LowToHigh ? (
+          <MerchantListSortedByFees
+            navigation={navigation}
+            route={route}
+            universitiesList={universitiesListState}
+            sortCriteria={selectedCriteria}
+          />
         ) : (
           <FlashList
             ref={scrollRef}
