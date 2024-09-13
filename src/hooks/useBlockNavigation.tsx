@@ -3,11 +3,13 @@ import { AlertModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import useTimeout from './useTimeout';
 
 //in case of needing to block other navigaor, use store
 const useBlockNavigation = (condition: boolean) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const setTimeout = useTimeout();
 
   const [blockGoingBack, setBlockGoingBack] = useState(true);
 

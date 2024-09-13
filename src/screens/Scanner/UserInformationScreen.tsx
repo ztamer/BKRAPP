@@ -436,7 +436,7 @@ const UserInformationScreen = ({
           />
         </TaskLoading>
       </View>
-      x
+
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
