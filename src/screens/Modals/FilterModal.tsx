@@ -121,7 +121,9 @@ const FilterModal = ({
   function extractDistinctArea() {
     // eslint-disable-next-line @typescript-eslint/no-shadow
     const areas = universitiesList?.map(item => item.area);
-    const distinctAreas = [...new Set(areas)];
+    const distinctAreas = [...new Set(areas)].filter(
+      area => area !== undefined && area !== '',
+    );
     return distinctAreas;
   }
 
@@ -448,7 +450,7 @@ const FilterModal = ({
               {maxValue?.toLocaleString('en-US')} EGP
             </BaseText>
           )}
-          <View style={[gutters.marginVertical_5, gutters.marginHorizontal_20]}>
+          <View style={[gutters.marginVertical_5, gutters.marginHorizontal_30]}>
             <RangeSlider
               sliderWidth={moderateScale(300)}
               min={minTuition}
