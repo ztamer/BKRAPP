@@ -87,13 +87,13 @@ const LoanSimulationScreen = ({
         setStepperObj(taskObject.name as string);
         if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
           finalLoader && setFinalLoader(false);
-          releaseNavigation();
-          setTimeout(() => {
-            navigation.navigate(Pages.CONGRATS, {
-              task,
-            });
-          }, 300);
-          blockNavigation();
+          // releaseNavigation();
+          // setTimeout(() => {
+          //   navigation.navigate(Pages.CONGRATS, {
+          //     task,
+          //   });
+          // }, 300);
+          // blockNavigation();
         }
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
@@ -547,27 +547,32 @@ const LoanSimulationScreen = ({
     <SafeScreen
       title={title}
       displayBackIcon={
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
-      customBackAction={() => {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {
-                ...loanRequestAdditionalData,
-                ...userData,
-                back: true,
-              },
-            },
-            queryParams: {
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task && task?.taskId,
-            },
-            id: task && task?.taskId,
-          }),
-        );
-      }}
+      customBackAction={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? undefined
+          : () => {
+              dispatch(
+                BusinessProcessModule.actions.continueProcessAction({
+                  processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                  request: {
+                    additionalData: {
+                      ...loanRequestAdditionalData,
+                      ...userData,
+                      back: true,
+                    },
+                  },
+                  queryParams: {
+                    processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                    taskId: task && task?.taskId,
+                  },
+                  id: task && task?.taskId,
+                }),
+              );
+            }
+      }
       isDisplayingBottomSheet
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM

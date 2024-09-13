@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StatusBar, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
@@ -94,6 +94,8 @@ const UserInformationScreen = ({
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [addressData, setAddressData] = useState(null);
   const [finalLoader, setFinalLoader] = useState(false);
+  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
+  const [newRecievedData, setNewReceivedData] = useState<any>();
 
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -111,8 +113,6 @@ const UserInformationScreen = ({
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
-  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
-  const [newRecievedData, setNewReceivedData] = useState<any>();
 
   useEffect(() => {
     let userOCRData;
@@ -220,14 +220,17 @@ const UserInformationScreen = ({
       }),
     );
   }, []);
-
   useEffect(() => {
     setUserData(prev => {
       return {
         ...prev,
         form_email: newRecievedData?.data?.form_email,
         requested_amount: newRecievedData?.data?.requested_amount,
-        form_employment_type: newRecievedData?.data?.form_employment_type,
+        ...(newRecievedData?.data?.form_employment_type
+          ? {
+              form_employment_type: newRecievedData?.data?.form_employment_type,
+            }
+          : {}),
         nbr_dependents: newRecievedData?.data?.nbr_dependents || 0,
         tenor: newRecievedData?.data?.tenor,
         ...(maritalStatus
@@ -354,7 +357,7 @@ const UserInformationScreen = ({
         // academic_year_id: levelDetails.academicYear?.id,
         school_fees: Number(task?.data?.principal_approved_amount),
         requested_amount: task?.data?.requested_amount,
-        academic_year_id: levelDetails.tuitionFees.id,
+        academic_year_id: levelDetails?.tuitionFees.id,
         admin_fees: factorMapper?.FEES_PERCENTAGE,
         interest_rate: factorMapper?.TI,
         requested_min_value: factorIntervalMapper?.LA.startValue,
@@ -375,8 +378,8 @@ const UserInformationScreen = ({
   const children = (
     <View
       style={
-        currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-          ? styles.congratulationScreenStyle
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? backgrounds.surfaceLime
           : undefined
       }>
       <View style={[gutters.paddingHorizontal_15, gutters.marginTop_20]}>
@@ -424,8 +427,8 @@ const UserInformationScreen = ({
             ocrUser={{ ...userData }}
             setFinalLoader={setFinalLoader}
             submissionData={{
-              ...userData,
               ...(newRecievedData?.data || {}),
+              ...userData,
             }}
           />
         ) : null}
@@ -519,27 +522,32 @@ const UserInformationScreen = ({
       title={'Loan request'}
       isDisplayingBottomSheet
       displayBackIcon={
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
-      customBackAction={() => {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {
-                ...userData,
-                ...(newRecievedData?.data || {}),
-                back: true,
-              },
-            },
-            queryParams: {
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task && task?.taskId,
-            },
-            id: task && task?.taskId,
-          }),
-        );
-      }}
+      customBackAction={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? undefined
+          : () => {
+              dispatch(
+                BusinessProcessModule.actions.continueProcessAction({
+                  processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                  request: {
+                    additionalData: {
+                      ...userData,
+                      ...(newRecievedData?.data || {}),
+                      back: true,
+                    },
+                  },
+                  queryParams: {
+                    processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                    taskId: task && task?.taskId,
+                  },
+                  id: task && task?.taskId,
+                }),
+              );
+            }
+      }
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
           ? backgrounds.surfaceLime
@@ -549,15 +557,5 @@ const UserInformationScreen = ({
     </SafeScreen>
   );
 };
-
-const styles = StyleSheet.create({
-  congratulationScreenStyle: {
-    height: '100%',
-    width: '100%',
-    position: 'absolute',
-    left: 0,
-    top: -(StatusBar.currentHeight || 0),
-  },
-});
 
 export default UserInformationScreen;

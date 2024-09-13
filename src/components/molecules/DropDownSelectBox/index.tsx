@@ -103,6 +103,8 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
     right: number;
   }>({ top: 0, left: 0, right: 0 });
   const [modalVisible, setModalVisible] = useState(dropdownShown);
+  const [isPositionCalculated, setIsPositionCalculated] = useState(false);
+
   const viewRef = React.useRef<View | null>(null);
 
   React.useEffect(() => {
@@ -146,7 +148,9 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
 
   const hideDropDown = () => {
     setModalVisible(false);
+    setIsPositionCalculated(false);
   };
+
   const calculateModalPosition = () => {
     if (viewRef.current) {
       viewRef.current.measure(
@@ -154,13 +158,18 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
           const screenWidth = Dimensions.get('window').width;
           const maxModalWidth = screenWidth - pageX;
           const maxModalHeight = itemHeight * visibleItemCount;
+
           setModalPosition({
             top: pageY + modalHeight + 10,
             left: pageX,
             right: maxModalWidth,
           });
+
           setWidth(modalWidth);
           setHeight(maxModalHeight + 20);
+
+          setIsPositionCalculated(true);
+          setModalVisible(true);
         },
       );
     }
@@ -171,11 +180,113 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
       calculateModalPosition();
     }
   }, [modalVisible]);
+
+  const renderOptions =
+    filteredData.length >= 1 ? (
+      filteredData.map((item: DataType, index: number) => {
+        const key = item.key ?? item.value ?? item;
+        const value = item.value ?? item;
+        const disabled = item.disabled ?? false;
+        const isSelected = selectedValue === value;
+        if (disabled) {
+          return (
+            <TouchableOpacity
+              style={[
+                layout.rowHCenter,
+                common.backgroundTertiaryReset10,
+                gutters.paddingHorizontal_10,
+                { height: itemHeight },
+                disabledItemStyles,
+              ]}
+              key={index}
+              onPress={() => {}}>
+              <Text style={[{ fontFamily }, disabledTextStyles]}>
+                {String(value)}
+              </Text>
+            </TouchableOpacity>
+          );
+        }
+        if (isSelected) {
+          return (
+            <TouchableOpacity
+              style={[
+                gutters.paddingHorizontal_10,
+                gutters.paddingVertical_10,
+                common.backgroundTertiaryReset10,
+                borders.rounded_8,
+                { height: itemHeight },
+                dropdownSelectedItemStyles,
+              ]}
+              key={index}>
+              <Text
+                style={[
+                  { fontFamily },
+                  gutters.paddingVertical_10,
+                  dropdownSelectedTextStyles,
+                ]}>
+                {String(value)}
+              </Text>
+            </TouchableOpacity>
+          );
+        }
+        return (
+          <TouchableOpacity
+            style={[
+              gutters.paddingHorizontal_10,
+              gutters.paddingVertical_5,
+              { height: itemHeight },
+              dropdownItemStyles,
+            ]}
+            key={index}
+            onPress={() => {
+              if (save === 'value') {
+                setSelected(value);
+              } else {
+                setSelected(key);
+              }
+
+              setSelectedValue(value);
+              hideDropDown();
+              setTimeout(() => {
+                setFilteredData(data);
+              }, 20);
+            }}>
+            <Text
+              style={[
+                { fontFamily },
+                gutters.marginVertical_10,
+                dropdownTextStyles,
+              ]}>
+              {String(value)}
+            </Text>
+          </TouchableOpacity>
+        );
+      })
+    ) : (
+      <TouchableOpacity
+        style={[
+          gutters.paddingHorizontal_10,
+          gutters.paddingVertical_5,
+          dropdownItemStyles,
+        ]}
+        onPress={() => {
+          setSelected(undefined);
+          setSelectedValue('');
+          hideDropDown();
+          setTimeout(() => setFilteredData(data), 20);
+        }}>
+        <Text style={[{ fontFamily }, dropdownTextStyles]}>
+          {String(notFoundText)}
+        </Text>
+      </TouchableOpacity>
+    );
+
   return (
     <View style={layout.relative}>
       {modalVisible && search ? (
         <View
           testID={TestIDs.SEARCH_ICON}
+          ref={viewRef}
           style={[
             gutters.paddingHorizontal_18,
             gutters.paddingVertical_10,
@@ -190,7 +301,15 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
               width: maxWidth ?? Dim.getHorizontalDimension(220),
             },
             boxStyles,
-          ]}>
+          ]}
+          onTouchEnd={() => {
+            if (!modalVisible && !isPositionCalculated) {
+              Keyboard.dismiss();
+              showDropDown();
+            } else {
+              hideDropDown();
+            }
+          }}>
           <View style={[layout.row, layout.center, layout.itemsCenter]}>
             {!searchIcon ? (
               <View
@@ -295,141 +414,37 @@ const DropDownSelectBox: React.FC<SelectListProps> = props => {
           )}
         </View>
       )}
-      <Modal
-        testID={TestIDs.DROPDOWN_MODAL}
-        animationType={'fade'}
-        transparent
-        visible={modalVisible}
-        onRequestClose={hideDropDown}
-        onShow={calculateModalPosition}
-        style={{
-          top: modalPosition.top,
-          left: modalPosition.left,
-          right: modalPosition.right,
-          height,
-          width,
-        }}>
-        <TouchableOpacity onPress={hideDropDown} style={layout.flex_1}>
-          <View
-            style={[
-              borders.rounded_8,
-              common.borderSecondaryReset,
-              borders.w_1,
-              backgrounds.light,
-              layout.absolute,
-              gutters.padding_5,
-              {
-                top: modalPosition.top,
-                left: modalPosition.left,
-                right: modalPosition.right,
-                height,
-                width,
-              },
-              dropdownStyles,
-            ]}>
-            <ScrollView nestedScrollEnabled>
-              {filteredData.length >= 1 ? (
-                filteredData.map((item: DataType, index: number) => {
-                  const key = item.key ?? item.value ?? item;
-                  const value = item.value ?? item;
-                  const disabled = item.disabled ?? false;
-                  const isSelected = selectedValue === value;
-                  if (disabled) {
-                    return (
-                      <TouchableOpacity
-                        style={[
-                          layout.rowHCenter,
-                          common.backgroundTertiaryReset10,
-                          gutters.paddingHorizontal_10,
-                          { height: itemHeight },
-                          disabledItemStyles,
-                        ]}
-                        key={index}
-                        onPress={() => {}}>
-                        <Text style={[{ fontFamily }, disabledTextStyles]}>
-                          {String(value)}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  }
-                  if (isSelected) {
-                    return (
-                      <TouchableOpacity
-                        style={[
-                          gutters.paddingHorizontal_10,
-                          gutters.paddingVertical_10,
-                          common.backgroundTertiaryReset10,
-                          borders.rounded_8,
-                          { height: itemHeight },
-                          dropdownSelectedItemStyles,
-                        ]}
-                        key={index}>
-                        <Text
-                          style={[
-                            { fontFamily },
-                            gutters.paddingVertical_10,
-                            dropdownSelectedTextStyles,
-                          ]}>
-                          {String(value)}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  }
-                  return (
-                    <TouchableOpacity
-                      style={[
-                        gutters.paddingHorizontal_10,
-                        gutters.paddingVertical_5,
-                        { height: itemHeight },
-                        dropdownItemStyles,
-                      ]}
-                      key={index}
-                      onPress={() => {
-                        if (save === 'value') {
-                          setSelected(value);
-                        } else {
-                          setSelected(key);
-                        }
 
-                        setSelectedValue(value);
-                        hideDropDown();
-                        setTimeout(() => {
-                          setFilteredData(data);
-                        }, 20);
-                      }}>
-                      <Text
-                        style={[
-                          { fontFamily },
-                          gutters.marginVertical_10,
-                          dropdownTextStyles,
-                        ]}>
-                        {String(value)}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })
-              ) : (
-                <TouchableOpacity
-                  style={[
-                    gutters.paddingHorizontal_10,
-                    gutters.paddingVertical_5,
-                    dropdownItemStyles,
-                  ]}
-                  onPress={() => {
-                    setSelected(undefined);
-                    setSelectedValue('');
-                    hideDropDown();
-                    setTimeout(() => setFilteredData(data), 20);
-                  }}>
-                  <Text style={[{ fontFamily }, dropdownTextStyles]}>
-                    {String(notFoundText)}
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </ScrollView>
-          </View>
-        </TouchableOpacity>
-      </Modal>
+      {/* Only show the modal if the position is calculated */}
+      {isPositionCalculated && (
+        <Modal
+          animationType={'fade'}
+          transparent
+          visible={modalVisible}
+          onRequestClose={hideDropDown}>
+          <TouchableOpacity onPress={hideDropDown} style={layout.flex_1}>
+            <View
+              style={[
+                borders.rounded_8,
+                common.borderSecondaryReset,
+                borders.w_1,
+                backgrounds.light,
+                layout.absolute,
+                gutters.padding_5,
+                {
+                  top: modalPosition.top,
+                  left: modalPosition.left,
+                  right: modalPosition.right,
+                  height,
+                  width,
+                },
+                dropdownStyles,
+              ]}>
+              <ScrollView nestedScrollEnabled>{renderOptions}</ScrollView>
+            </View>
+          </TouchableOpacity>
+        </Modal>
+      )}
     </View>
   );
 };
