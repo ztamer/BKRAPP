@@ -45,6 +45,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { SortingCriteria } from './MerchantList';
+import { Spacer } from '@/components/molecules';
 
 const MerchantListSortedByFees = ({
   navigation,
@@ -333,6 +334,7 @@ const MerchantListSortedByFees = ({
                     // eslint-disable-next-line @typescript-eslint/no-misused-promises
                     onButtonPress={() => Linking.openURL(`tel:${999999}`)}
                   />
+                  <Spacer height={moderateScale(100)} />
                 </View>
               </View>
             );
