@@ -226,8 +226,9 @@ const LoanDetails = ({
                   </View>
                 </View>
                 {isLoanActive &&
+                  selectedLoanItem?.currentStatus !== InstallmentStatus.PAID &&
                   selectedLoanItem?.currentStatus !==
-                    InstallmentStatus.PAID && (
+                    InstallmentStatus.UPCOMING && (
                     <BaseButton
                       onPress={handlePayBtn(
                         selectedLoanItem?.loans[0]?.financeReqId,
