@@ -25,6 +25,7 @@ interface TaskProps {
   setWebViewHeight?: any;
   bgColor?: string;
   submissionData?: any;
+  paddingTop?: string;
 }
 export const Task: FunctionComponent<TaskProps> = ({
   task,
@@ -33,6 +34,7 @@ export const Task: FunctionComponent<TaskProps> = ({
   onProcessEnd,
   processName,
   bgColor,
+  paddingTop,
   submissionData = {},
   ...props
 }) => {
