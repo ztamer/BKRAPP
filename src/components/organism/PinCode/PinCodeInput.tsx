@@ -21,6 +21,7 @@ import {
 } from '@retail/rise-frontend-state-management';
 
 const CELL_COUNT = 6;
+
 type PinCodeProps = {
   onFulfill: (code: string) => void;
   cellCount?: number;
@@ -28,6 +29,7 @@ type PinCodeProps = {
   isBottomSheet?: boolean;
   showTimer?: boolean;
 };
+
 const PinCodeInput = ({
   onFulfill,
   cellCount = CELL_COUNT,
@@ -51,21 +53,23 @@ const PinCodeInput = ({
     }, 1000);
     return () => clearInterval(intervalId);
   }, []);
+
   const codeDigitsArray = new Array(cellCount).fill(0);
   const ref = useRef<TextInput>(null);
+
   useEffect(() => {
-    void InteractionManager.runAfterInteractions(() => {
-      setContainerIsFocused(true);
-      ref?.current?.focus();
+    InteractionManager.runAfterInteractions(() => {
+      handleOnPress();
     });
   }, []);
+
   const toDigitInput = (_value: number, idx: number) => {
     const emptyInputChar = '__';
     const digit = code?.[idx] || emptyInputChar;
-
     const isCurrentDigit = idx === code?.length;
     const isLastDigit = idx === cellCount - 1;
     const isCodeFull = code?.length === cellCount;
+
     const getStyle = (): ViewStyle => {
       return {
         width: CELL_COUNT > 4 ? moderateScale(46) : moderateScale(66),
@@ -78,6 +82,7 @@ const PinCodeInput = ({
         borderRadius: 0,
       };
     };
+
     const isFocused = isCurrentDigit || (isLastDigit && isCodeFull);
 
     return (
@@ -121,31 +126,15 @@ const PinCodeInput = ({
   const handleOnBlur = () => {
     setContainerIsFocused(false);
   };
-  const handleChange = (val: string) => {
-    // Remove any non-digit characters from the input
-    const cleanedValue = val.replace(/[^0-9]/g, '');
 
+  const handleChange = (val: string) => {
+    const cleanedValue = val.replace(/[^0-9]/g, '');
     setCode(cleanedValue);
 
     if (cleanedValue.length === cellCount) {
       onFulfill(cleanedValue);
     }
   };
-
-  useEffect(() => {
-    const interactionPromise = InteractionManager.runAfterInteractions(() => {
-      setContainerIsFocused(true);
-      ref?.current?.focus();
-    });
-
-    interactionPromise
-      .then(() => {
-        // Your code to execute after interactions
-      })
-      .catch(error => {
-        console.error('InteractionManager.runAfterInteractions error:', error);
-      });
-  }, []);
 
   return (
     <View
