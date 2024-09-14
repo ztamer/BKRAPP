@@ -46,6 +46,7 @@ import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndCo
 import TaskLoading, {
   TaskLoadingFallback,
 } from '@/components/template/TaskScreen/TaskLoadingScreen';
+import useTimeout from '@/hooks/useTimeout';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -84,6 +85,7 @@ const UserInformationScreen = ({
   const { layout, common, gutters, backgrounds } = useTheme();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const setTimeout = useTimeout();
 
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
@@ -109,7 +111,7 @@ const UserInformationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
-  const { blockNavigation, releaseNavigation } = useBlockNavigation(
+  const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
@@ -166,13 +168,15 @@ const UserInformationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.navigate(Pages.HOME_SCREEN);
-      blockNavigation();
+      setTimeout(() => {
+        navigation.navigate(Pages.HOME_SCREEN);
+      }, 500);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         releaseNavigation();
-        navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        blockNavigation();
+        setTimeout(() => {
+          navigation.replace(Pages.USER_INFORMATION_SCREEN);
+        }, 500);
         return;
       }
       if (task.status !== 'OPENED') {
@@ -192,13 +196,15 @@ const UserInformationScreen = ({
           }),
         );
         dispatch(BusinessProcessModule.actions.clearTask());
-        navigation.navigate(Pages.HOME_SCREEN);
-        blockNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.HOME_SCREEN);
+        }, 500);
       }
       releaseNavigation();
-      navigation.navigate(Pages.HOME_SCREEN);
+      setTimeout(() => {
+        navigation.navigate(Pages.HOME_SCREEN);
+      }, 500);
       dispatch(BusinessProcessModule.actions.clearTask());
-      blockNavigation();
     }
     if (
       task?.data?.approved_amount &&

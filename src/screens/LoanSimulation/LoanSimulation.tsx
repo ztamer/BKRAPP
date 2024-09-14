@@ -44,6 +44,7 @@ import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading, {
   TaskLoadingFallback,
 } from '@/components/template/TaskScreen/TaskLoadingScreen';
+import useTimeout from '@/hooks/useTimeout';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -52,6 +53,7 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const { backgrounds, colors } = useTheme();
   const { t } = useTranslation();
+  const setTimeout = useTimeout();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -75,7 +77,7 @@ const LoanSimulationScreen = ({
   );
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const { blockNavigation, releaseNavigation } = useBlockNavigation(
+  const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
@@ -95,14 +97,15 @@ const LoanSimulationScreen = ({
           //   navigation.navigate(Pages.CONGRATS, {
           //     task,
           //   });
-          // }, 300);
-          // blockNavigation();
+          // }, 500);
+          //congrats should block nav
         }
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
     } else if (task && task.businessCode === 'FAB.ONBOARDING.1' && !task.form) {
+      releaseNavigation();
       dispatch(
         AlertModule.actions.showAlertAction({
           type: ErrorMsgTypes.Error,
@@ -110,13 +113,15 @@ const LoanSimulationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.navigate(Pages.HOME_SCREEN);
-      blockNavigation();
+      setTimeout(() => {
+        navigation.navigate(Pages.HOME_SCREEN);
+      }, 500);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         releaseNavigation();
-        navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        blockNavigation();
+        setTimeout(() => {
+          navigation.replace(Pages.USER_INFORMATION_SCREEN);
+        }, 500);
         return;
       }
       if (task.status !== 'OPENED') {
@@ -129,19 +134,22 @@ const LoanSimulationScreen = ({
         dispatch(BusinessProcessModule.actions.clearTask());
       }
       if (task.status === 'OPENED') {
+        releaseNavigation();
         dispatch(
           AlertModule.actions.showAlertAction({
             type: ErrorMsgTypes.Success,
             message: 'Process Submitted Successfully',
           }),
         );
-        releaseNavigation();
-        navigation.navigate(Pages.HOME_SCREEN);
+        setTimeout(() => {
+          navigation.navigate(Pages.HOME_SCREEN);
+        }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
       releaseNavigation();
-      navigation.navigate(Pages.HOME_SCREEN);
-      blockNavigation();
+      setTimeout(() => {
+        navigation.navigate(Pages.HOME_SCREEN);
+      }, 500);
       // TODO should navigate on alert hide action
       dispatch(BusinessProcessModule.actions.clearTask());
       if (
@@ -179,7 +187,9 @@ const LoanSimulationScreen = ({
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS)
     ) {
       releaseNavigation();
-      navigation.navigate(Pages.SCANNER_SCREEN);
+      setTimeout(() => {
+        navigation.navigate(Pages.SCANNER_SCREEN);
+      }, 1000);
     }
     setTitle(
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
