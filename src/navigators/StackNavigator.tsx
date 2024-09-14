@@ -58,7 +58,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 
 function MainStackNavigator() {
-  useAutoNavigation();
+  const { shouldNavigateToHome } = useAutoNavigation();
   const Stack = createStackNavigator<ApplicationStackParamList>();
   const screenOptionStyle: StackNavigationOptions = {
     headerShown: false,
@@ -72,8 +72,10 @@ function MainStackNavigator() {
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.HOME_SCREEN}>
-      <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      initialRouteName={Pages.LOADING}>
+      {shouldNavigateToHome && (
+        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      )}
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}
         component={NotificationScreen}

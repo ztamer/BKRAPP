@@ -43,10 +43,9 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import EditMartialStatus from '../LoanSimulation/BottomSheetsContent/EditMaritalStatus';
 import EditAddress from '../LoanSimulation/BottomSheetsContent/EditAddress';
 import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndConditions';
-import TaskLoading, {
-  TaskLoadingFallback,
-} from '@/components/template/TaskScreen/TaskLoadingScreen';
+import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
+import LoadingScreen from '../LoadingScreen/LoadingScreen';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -398,7 +397,7 @@ const UserInformationScreen = ({
         {stepper && task && checkTaskNameToEnableStepper(task) && (
           <Stepper steps={stepper} />
         )}
-        <TaskLoading fallback={<TaskLoadingFallback />}>
+        <TaskLoading fallback={<LoadingScreen />}>
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}

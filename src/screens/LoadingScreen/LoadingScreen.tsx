@@ -11,7 +11,7 @@ const LoadingScreen = () => {
   return (
     <View style={[layout.flex_1, layout.center]}>
       <ActivityIndicator size={'large'} color={colors.light as ColorValue} />
-      <Text style={[fonts.textLight]}>...loading</Text>
+      <Text style={[fonts.textLight]}>loading...</Text>
     </View>
   );
 };

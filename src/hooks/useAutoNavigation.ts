@@ -4,7 +4,7 @@ import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantD
 import { LoaderModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 const useAutoNavigation = () => {
@@ -12,6 +12,8 @@ const useAutoNavigation = () => {
   const dispatch = useDispatch();
 
   const hasNavigated = useRef(false);
+
+  const [shouldNavigateToHome, setShouldNavigateToHome] = useState(false);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
@@ -40,6 +42,7 @@ const useAutoNavigation = () => {
     if (task && task.form && !hasNavigated.current) {
       //has process in progress
       const parsedForm = JSON.parse(task.form as string);
+
       if (
         parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
         parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
@@ -58,11 +61,19 @@ const useAutoNavigation = () => {
         );
         //@ts-ignore
         navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      } else {
+        setShouldNavigateToHome(true);
       }
       hasNavigated.current = true;
+    } else {
+      setShouldNavigateToHome(true);
     }
     dispatch(LoaderModule.actions.hideLoaderAction());
   }, [task]);
+
+  return {
+    shouldNavigateToHome,
+  };
 };
 
 export default useAutoNavigation;

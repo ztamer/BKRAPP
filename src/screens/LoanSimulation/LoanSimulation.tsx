@@ -41,10 +41,9 @@ import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
-import TaskLoading, {
-  TaskLoadingFallback,
-} from '@/components/template/TaskScreen/TaskLoadingScreen';
+import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
+import LoadingScreen from '../LoadingScreen/LoadingScreen';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -382,7 +381,7 @@ const LoanSimulationScreen = ({
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}
-      <TaskLoading fallback={<TaskLoadingFallback />}>
+      <TaskLoading fallback={<LoadingScreen />}>
         <TaskScreen
           taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
           task={task}
