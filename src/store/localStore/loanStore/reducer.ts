@@ -33,7 +33,6 @@ import {
 import { ILoanInitialState } from './types';
 
 const initialState: ILoanInitialState = {
-  loansList: null,
   loanItem: null,
   loading: false,
   isPaymentLoading: false,
@@ -42,6 +41,10 @@ const initialState: ILoanInitialState = {
   activeLoanRequest: null,
   initiatePaymentObj: null,
   calculatorConfig: null,
+
+  //? Loans list selectors
+  isLoanListLoading: false,
+  loansList: null,
 
   //? Loan Details selectors
 
@@ -128,19 +131,19 @@ export const loanReducer = produce(
         break;
       //? Loans Screen | Installments | Loan Details
       case GET_LOANS_LIST:
-        draft.loading = true;
+        draft.isLoanListLoading = true;
         draft.loansList = null;
         break;
       case GET_LOANS_LIST_SUCCESS:
-        draft.loading = false;
+        draft.isLoanListLoading = false;
         draft.loansList = action.payload;
         break;
       case GET_LOANS_LIST_FAILED:
-        draft.loading = false;
+        draft.isLoanListLoading = false;
         draft.error = action.payload;
         break;
       case GET_LOANS_LIST_RESET:
-        draft.loading = false;
+        draft.isLoanListLoading = false;
         draft.loansList = null;
         break;
 

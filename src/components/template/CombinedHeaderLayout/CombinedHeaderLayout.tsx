@@ -3,7 +3,8 @@ import { View, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
 import { ModalHeader } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { moderateScale } from '@/helpers/dim';
 
 type CombinedHeaderLayoutProp = {
   actionText: string;
@@ -36,10 +37,13 @@ const CombinedHeaderLayout = ({
         closeIconDimension={closeIconDimension}
         customTitle={
           <BaseText
-            variant={TextVariant.L}
             weight={TextWeight.Bold}
             textAlign={textAlign ?? 'left'}
-            style={[headerTextStyle, isLoading ? layout.hide : null]}>
+            style={[
+              headerTextStyle,
+              isLoading ? layout.hide : null,
+              { fontSize: moderateScale(24) },
+            ]}>
             {actionText}
           </BaseText>
         }

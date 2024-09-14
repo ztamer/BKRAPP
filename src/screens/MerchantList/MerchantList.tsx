@@ -2,7 +2,7 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
-import { AlphabetButton } from '@/components/molecules';
+import { AlphabetButton, Spacer } from '@/components/molecules';
 import HorizontalIllustration from '@/components/molecules/Cards/DescribedIllustration/HorizontalIllustration';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { BottomSheetContainer } from '@/components/template';
@@ -119,6 +119,9 @@ const MerchantList = ({
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
+  const areasRef = useRef();
+  const citiesRef = useRef();
+  const educationalSystemRef = useRef();
   const [selectedCriteria, setSelectedCriteria] = useState<string>(
     SortingCriteria.AtoZ,
   );
@@ -523,6 +526,7 @@ const MerchantList = ({
                         // eslint-disable-next-line @typescript-eslint/no-misused-promises
                         onButtonPress={() => Linking.openURL(`tel:${999999}`)}
                       />
+                      <Spacer height={moderateScale(100)} />
                     </View>
                   </View>
                 );
@@ -558,6 +562,9 @@ const MerchantList = ({
             setUniversitiesListListState(data);
             filterModalRef.current?.close();
           }}
+          areasRef={areasRef}
+          citiesRef={citiesRef}
+          educationalSystemRef={educationalSystemRef}
           selectedCriteria={selectedCriteria}
           handleCriteria={setSelectedCriteria}
         />

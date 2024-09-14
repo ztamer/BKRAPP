@@ -70,7 +70,7 @@ const Header: React.FC<HeaderProps> = ({
         layout.justifyBetween,
         gutters.paddingHorizontal_16,
         gutters.paddingVertical_10,
-        isRTL && layout.rowReverse,
+        isRTL() && layout.rowReverse,
       ]}>
       {isLoading ? (
         <View style={[layout.flex_1, layout.justifyCenter]}>

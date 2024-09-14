@@ -74,7 +74,8 @@ export type LoanConfiguration = {
 //? Loans Screen | Installments | Loan Details
 
 export interface ILoanInitialState {
-  loansList: ILoanRequest | null;
+  loansList: DetailedFinanceRequest[] | null;
+  isLoanListLoading: boolean;
   loanItem: DetailedFinanceRequest | null;
   loanDetails: ILoanDetails | null;
   loading: boolean;
@@ -88,99 +89,30 @@ export interface ILoanInitialState {
   error: null | any;
 }
 
-export interface ILoanRequest {
-  detailedFinanceRequests: DetailedFinanceRequest[];
-}
 export interface DetailedFinanceRequest {
   totalOwing: number;
-  totalOwingWithProfit: number;
   nextRepaymentAmount: number;
-  nextRepaymentLateAmount: number;
-  nextRepaymentLateAmountWithoutPenalty: number;
   nextRepaymentDate: string;
   monthsRemaining: number;
-  monthsRemainingLate: number;
-  partialPayment: number;
-  latePaymentAmount: number;
-  product: string;
-  productTitle: string;
   totalPaid: number;
   totalRequestedAmount: number;
-  totalProfitAmount: number;
-  totalDueAmount: number;
-  requestDate: string;
   dueDays: number;
   currentStatus: InstallmentStatus;
-  loanSchedules: LoanSchedule[];
-  loanSchedulesPaid: any[];
-  loanSchedulesUnpaid: LoanSchedule[];
-  loanSchedulesPartiallypaid: any[];
-  loanSchedulesLateUnpaid: any[];
-  loanSchedulesOwning: LoanSchedule[];
   loans: ILoan[];
   earlySettlementEnabled: boolean;
   serviceFee: number;
 }
 interface ILoan {
   financeReqId: number;
-  profit: number;
-  accountNumber: string;
-  cuAccountID: number;
-  product: string;
-  date: string;
-  balance: string;
   active: boolean;
-  loanSchedule: LoanSchedule2[];
+  loanSchedule: LoanSchedule[];
 }
-export interface LoanSchedule2 {
-  cuAccountID: number;
-  period: number;
+export interface LoanSchedule {
   repaymentDate: string;
   totalRepayment: number;
-  totalRepaymentPaid: string;
-  feeRepayment: number;
-  interestRepayment: number;
-  interestAmtPaid: string;
-  loanRepayment: number;
-  loanRepaymentPaid: string;
   penaltyDue: number | null;
-  penaltyDuePaid: string;
-  outstandingFeeDue: string;
-  outstandingFeeDuePaid: string;
-  writtenOffAmount: string;
-  balance: number;
   status: InstallmentStatus;
-  repaidDate: string;
-  repaymentAmount: number;
-  lateDays: number;
-  totalRepaymentString: string;
-  feeRepaymentString: string;
-  interestRepaymentString: string;
-  loanRepaymentString: string;
-  balanceString: string;
-  dateChanged: boolean;
-  nbrPurchase: number;
-  nbrNotPaidPurchase: number;
-}
-interface LoanSchedule {
-  period: number;
-  repaymentDate: string;
-  totalRepayment: number;
-  totalRepaymentPaid: string;
-  feeRepayment: number;
-  interestRepayment: number;
-  interestAmtPaid: string;
-  loanRepayment: number;
-  loanRepaymentPaid: string;
-  penaltyDue: string;
-  penaltyDuePaid: string;
-  balance: number;
-  status: string;
-  repaymentAmount: number;
-  lateDays: number;
-  dateChanged: boolean;
-  nbrPurchase: number;
-  nbrNotPaidPurchase: number;
+  dueDays?: number; //? To be added (Absolute int)
 }
 
 export interface ILoanDetails {
