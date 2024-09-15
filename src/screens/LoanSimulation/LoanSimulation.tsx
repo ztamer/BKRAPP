@@ -48,11 +48,10 @@ import LoadingScreen from '../LoadingScreen/LoadingScreen';
 const LoanSimulationScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
-  const { layout, common } = useTheme();
   const dispatch = useDispatch();
-  const { backgrounds, colors } = useTheme();
-  const { t } = useTranslation();
   const setTimeout = useTimeout();
+  const { t } = useTranslation();
+  const { layout, common, backgrounds, colors } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -91,13 +90,10 @@ const LoanSimulationScreen = ({
         setStepperObj(taskObject.name as string);
         if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
           finalLoader && setFinalLoader(false);
-          // releaseNavigation();
-          // setTimeout(() => {
-          //   navigation.navigate(Pages.CONGRATS, {
-          //     task,
-          //   });
-          // }, 500);
-          //congrats should block nav
+          releaseNavigation();
+          setTimeout(() => {
+            navigation.navigate(Pages.CONGRATS);
+          }, 500);
         }
         dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
       } else {
@@ -134,23 +130,11 @@ const LoanSimulationScreen = ({
       }
       if (task.status === 'OPENED') {
         releaseNavigation();
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Success,
-            message: 'Process Submitted Successfully',
-          }),
-        );
         setTimeout(() => {
-          navigation.navigate(Pages.HOME_SCREEN);
+          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      releaseNavigation();
-      setTimeout(() => {
-        navigation.navigate(Pages.HOME_SCREEN);
-      }, 500);
-      // TODO should navigate on alert hide action
-      dispatch(BusinessProcessModule.actions.clearTask());
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0
@@ -188,7 +172,7 @@ const LoanSimulationScreen = ({
       releaseNavigation();
       setTimeout(() => {
         navigation.navigate(Pages.SCANNER_SCREEN);
-      }, 1000);
+      }, 500);
     }
     setTitle(
       OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
@@ -445,7 +429,7 @@ const LoanSimulationScreen = ({
                 setMaritalStatus(newMaritalStatus);
                 setTimeout(() => {
                   editMartialStatusRef.current?.close();
-                }, 1000);
+                }, 500);
               }}
             />
           </CombinedHeaderLayout>
@@ -564,9 +548,8 @@ const LoanSimulationScreen = ({
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
       customBackAction={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? undefined
-          : () => {
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+          ? () => {
               dispatch(
                 BusinessProcessModule.actions.continueProcessAction({
                   processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -585,17 +568,13 @@ const LoanSimulationScreen = ({
                 }),
               );
             }
+          : undefined
       }
       isDisplayingBottomSheet
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
           ? backgrounds.surfaceLime
           : undefined
-      }
-      childrenStyle={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? undefined
-          : { paddingHorizontal: 10 }
       }>
       {children}
     </SafeScreen>
