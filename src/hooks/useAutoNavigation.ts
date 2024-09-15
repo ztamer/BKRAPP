@@ -49,7 +49,8 @@ const useAutoNavigation = () => {
         parsedForm.key !== OnboardingForms.FINISH &&
         parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
         parsedForm.key !== OnboardingForms.EDIT_PAYMENT_PLAN &&
-        parsedForm.key !== OnboardingForms.ENHANCE_LOAN
+        parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
+        task?.status !== 'OPENED'
       ) {
         dispatch(
           BusinessProcessModule.actions.startProcessAction({
