@@ -39,12 +39,16 @@ import {
   VerifyMobileNumberOrEmail,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
+import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
+import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
+import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useTheme } from '@/theme';
 import {
   ApplicationStackParamList,
   LoanSimulatorStackParamList,
+  OnboardingFeedbackStackParamList,
   OnboardingStackParamList,
   UserLoansStackParamList,
   UserProfileStackParamList,
@@ -59,7 +63,9 @@ import { useSelector } from 'react-redux';
 
 function MainStackNavigator() {
   const { shouldNavigateToHome } = useAutoNavigation();
-  const Stack = createStackNavigator<ApplicationStackParamList>();
+  const Stack = createStackNavigator<
+    ApplicationStackParamList & OnboardingFeedbackStackParamList
+  >();
   const screenOptionStyle: StackNavigationOptions = {
     headerShown: false,
   };
@@ -126,6 +132,17 @@ function MainStackNavigator() {
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
         <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
+      </Stack.Group>
+      <Stack.Group>
+        <Stack.Screen name={Pages.CONGRATS} component={CongratsScreen} />
+        <Stack.Screen
+          name={Pages.LOAN_ONBOARDING_REQUEST_DETAILS}
+          component={RequestDetailsScreen}
+        />
+        <Stack.Screen
+          name={Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS}
+          component={SubmitSuccessScreen}
+        />
       </Stack.Group>
     </Stack.Navigator>
   );

@@ -3,6 +3,7 @@ import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { Loan } from '@retail/rise-frontend-state-management/lib/modules/simulator/types';
 
 export type ApplicationStackParamList = {
   [Navigator.ONBOARDING]: NavigatorScreenParams<OnboardingStackParamList>;
@@ -29,6 +30,11 @@ export type ApplicationStackParamList = {
     email?: string;
     isMobileEdit: boolean;
   };
+};
+export type OnboardingFeedbackStackParamList = {
+  [Pages.CONGRATS]: undefined;
+  [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: { loan: Loan };
+  [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
 };
 export type OnboardingStackParamList = {
   [Pages.WELCOME_SCREEN]: undefined;
@@ -79,6 +85,7 @@ export type LoanSimulatorScreenProps<
 export type AppParamList = UserLoansStackParamList &
   ApplicationStackParamList &
   OnboardingStackParamList &
+  OnboardingFeedbackStackParamList &
   UserProfileStackParamList &
   LoanSimulatorStackParamList;
 export type AppScreenProps<T extends keyof AppParamList> = StackScreenProps<
