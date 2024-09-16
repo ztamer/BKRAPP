@@ -6,7 +6,7 @@ import React, {
   useCallback,
 } from 'react';
 import WebView from 'react-native-webview';
-import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
+import { Platform, View, PermissionsAndroid, Dimensions } from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
@@ -98,7 +98,12 @@ const FormIo: FunctionComponent<Props> = ({
   const webViewRef = useRef<WebView>(null);
 
   return (
-    <View style={styles.containerForm}>
+    <View
+      style={{
+        height: Dimensions.get('window').height * 0.9,
+        width: Dimensions.get('window').width,
+        marginBottom: '38%',
+      }}>
       <WebView
         ref={webViewRef}
         originWhitelist={['*']}
@@ -179,14 +184,6 @@ const FormIo: FunctionComponent<Props> = ({
     </View>
   );
 };
-const styles = StyleSheet.create({
-  containerForm: {
-    width: '100%',
-    height: '100%',
-    zIndex: 10,
-    backgroundColor: 'rgba(249, 251, 234, 1)',
-  },
-});
 
 export default memo(
   FormIo,

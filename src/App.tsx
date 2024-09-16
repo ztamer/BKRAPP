@@ -23,7 +23,6 @@ if (__DEV__) {
 
 function App() {
   const store = globalState.getStore();
-  // const dispatch = globalState.getDispatch();
 
   useEffect(() => {
     Instana.setup(INSTANA_KEY, INSTANA_URL, null);
