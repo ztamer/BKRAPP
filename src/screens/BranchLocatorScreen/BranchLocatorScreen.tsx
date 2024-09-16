@@ -248,7 +248,7 @@ const BranchLocatorScreen =
                 gutters.marginVertical_20,
               ]}>
               <View style={[layout.width75]}>
-                <BaseText variant={TextVariant.M} color={'gray200'}>
+                <BaseText variant={TextVariant.M} color={'gray500'}>
                   {t('LocatorScreen.ViewBranches')}
                 </BaseText>
               </View>
@@ -274,7 +274,7 @@ const BranchLocatorScreen =
               <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
               <BaseText
                 variant={TextVariant.M}
-                color={'gray200'}
+                color={'gray500'}
                 textAlign={'left'}>
                 {t('LocatorScreen.Help')}
               </BaseText>
@@ -294,7 +294,7 @@ const BranchLocatorScreen =
                   layout.row,
                   layout.justifyBetween,
                   layout.fullWidth,
-                  gutters.marginVertical_12,
+                  gutters.marginBottom_15,
                   gutters.paddingBottom_16,
                 ]}>
                 <ImageVariant source={item.branchImg} resizeMode={'contain'} />

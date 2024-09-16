@@ -89,7 +89,7 @@ function SafeScreen({
               <TouchableWithoutFeedback
                 style={[
                   gutters.marginTop_5,
-                  gutters.marginLeft_20,
+                  gutters.marginLeft_10,
                   layout.justifyCenter,
                   layout.itemsCenter,
                   {

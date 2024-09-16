@@ -29,7 +29,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
-        height: clamp(scroll.value - (isIOS ? 80 : 100), 0, 80),
+        height: clamp(scroll.value - (isIOS ? 80 : 90), 0, 80),
       }) ||
       {}
     );

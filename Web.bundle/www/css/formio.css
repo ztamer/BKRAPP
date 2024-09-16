@@ -37,7 +37,12 @@ body {
 .input-group .input-group-append {
     position: absolute;
     right: 0;
-    top: 5px;
+}
+.input-custom-suffix label{
+    padding: 0 !important;
+}
+.input-custom-suffix div .input-group .form-control{
+    padding: 0 !important;
 }
 .input-group .input-group-append .input-group-text {
     background: none;
@@ -46,7 +51,7 @@ body {
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
-    padding-left: 0 ;
+    padding: 0 ;
 }
 .input-bottom-border input.form-control{
     border: 0 !important;
@@ -155,7 +160,7 @@ body {
     margin-bottom: 20px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
-    background-size: 35% !important;
+    background-size: 32% !important;
     background-repeat: no-repeat !important;
     align-items: baseline;
     margin-top: -9px !important;
@@ -498,6 +503,21 @@ button.recalculate-button {
     color: #565656 !important;
 }
 #evzgh09-LOAN_SIMULATION_FORM {
-    margin-top: -27px;
+    margin-top: -27px !important;
+}
+.formio-component-LOAN_SIMULATION_FORM .card-body{
+    padding: 0.7rem 0.7rem 1rem 0.8rem !important
+}
+.admin-fees-container .card-body{
+    padding: 0 !important;
+}
+.input-custom-suffix input, .form-group .form-control{
+    height: 49px !important;
+}
+.formio-component-LOAN_SIMULATION_FORM .card-widget {
+    padding-bottom: 0 !important;
+}
+.formio-component-LOAN_SIMULATION_FORM .borderless-input .form-control{
+    padding-right: 0 !important;
 }
 

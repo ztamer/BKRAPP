@@ -75,7 +75,8 @@ const MerchantGroupsSection = ({
         style={{
           display: 'flex',
           flexDirection: 'row',
-          gap: 10,
+          columnGap: moderateScale(11),
+          rowGap: moderateScale(12),
           flexWrap: 'wrap',
           marginTop: 20,
         }}>
