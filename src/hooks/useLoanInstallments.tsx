@@ -49,10 +49,15 @@ const useLoanInstallments = () => {
 
   const overdueFees = useMemo(
     () =>
-      loanInstallments?.unpaidInstallments?.reduce(
-        (partialSum, installment) => partialSum + (installment.penaltyDue ?? 0),
-        0,
-      ),
+      loanInstallments?.unpaidInstallments
+        ?.filter(
+          installment => installment?.status === InstallmentStatus?.OVERDUE,
+        )
+        ?.reduce(
+          (partialSum, installment) =>
+            partialSum + (installment.penaltyDue ?? 0),
+          0,
+        ),
     [loanInstallments?.unpaidInstallments?.length],
   );
 

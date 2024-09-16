@@ -1,9 +1,6 @@
-import { type FC, type PropsWithChildren } from 'react';
+import { type PropsWithChildren } from 'react';
 import { useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { Loader } from '@/components/molecules';
-import { View } from 'react-native';
-import { useTheme } from '@/theme';
 
 interface ITaskLoadingProps {
   fallback: JSX.Element;
@@ -35,22 +32,6 @@ const TaskLoading = ({
     return fallback;
   }
   return children as JSX.Element;
-};
-
-export const TaskLoadingFallback: FC = () => {
-  const { layout } = useTheme();
-
-  return (
-    <View
-      style={[
-        layout.fullHeight,
-        layout.fullWidth,
-        layout.justifyCenter,
-        layout.itemsCenter,
-      ]}>
-      <Loader />
-    </View>
-  );
 };
 
 export default TaskLoading;

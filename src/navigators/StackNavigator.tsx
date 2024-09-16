@@ -1,17 +1,17 @@
-import React from 'react';
-import {
-  StackNavigationOptions,
-  createStackNavigator,
-} from '@react-navigation/stack';
 import { Modals, Navigator, Pages } from '@/enums/Pages';
+import useAutoNavigation from '@/hooks/useAutoNavigation';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { navigationRef } from '@/navigators/utils';
 import {
   AdvancePayment,
   BranchLocatorScreen,
   DependentDetails,
   EditEmailMobile,
   EditPassword,
+  FAQsScreen,
   HomeScreen,
   LoadingScreen,
+  LoanRequestDetails,
   LoansDetailsScreen,
   LoanSimulationScreen,
   LoansListScreen,
@@ -20,6 +20,7 @@ import {
   ManageSavedCards,
   MerchantDetailsScreen,
   MerchantListScreen,
+  MyLoansScreen,
   NativeLoanSimulator,
   NotificationScreen,
   PaymentMethodsScreen,
@@ -32,34 +33,39 @@ import {
   SelectPaymentCard,
   TermsAndConditionsScreen,
   TipsScreen,
+  UploadedDocuments,
   UserInformationScreen,
   UserProfileDetails,
   VerifyMobileNumberOrEmail,
-  FAQsScreen,
-  LoanRequestDetails,
-  UploadedDocuments,
-  MyLoansScreen,
 } from '@/screens';
+import HowItWorks from '@/screens/HowItWorks/HowItWorks';
+import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
+import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
+import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
+import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useTheme } from '@/theme';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import {
   ApplicationStackParamList,
   LoanSimulatorStackParamList,
+  OnboardingFeedbackStackParamList,
   OnboardingStackParamList,
   UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
-import { navigationRef } from '@/navigators/utils';
-import HowItWorks from '@/screens/HowItWorks/HowItWorks';
-import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
-import { useCurrentUser } from '@/hooks/useCurrentUser';
-import useAutoNavigation from '@/hooks/useAutoNavigation';
+import {
+  createStackNavigator,
+  StackNavigationOptions,
+} from '@react-navigation/stack';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import React from 'react';
+import { useSelector } from 'react-redux';
 
 function MainStackNavigator() {
-  useAutoNavigation();
-  const Stack = createStackNavigator<ApplicationStackParamList>();
+  const { shouldNavigateToHome } = useAutoNavigation();
+  const Stack = createStackNavigator<
+    ApplicationStackParamList & OnboardingFeedbackStackParamList
+  >();
   const screenOptionStyle: StackNavigationOptions = {
     headerShown: false,
   };
@@ -72,8 +78,10 @@ function MainStackNavigator() {
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.HOME_SCREEN}>
-      <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      initialRouteName={Pages.LOADING}>
+      {shouldNavigateToHome && (
+        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      )}
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}
         component={NotificationScreen}
@@ -125,6 +133,17 @@ function MainStackNavigator() {
         <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
         <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
       </Stack.Group>
+      <Stack.Group>
+        <Stack.Screen name={Pages.CONGRATS} component={CongratsScreen} />
+        <Stack.Screen
+          name={Pages.LOAN_ONBOARDING_REQUEST_DETAILS}
+          component={RequestDetailsScreen}
+        />
+        <Stack.Screen
+          name={Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS}
+          component={SubmitSuccessScreen}
+        />
+      </Stack.Group>
     </Stack.Navigator>
   );
 }
@@ -138,33 +157,36 @@ function LoanStackNavigator() {
   };
   const { variant } = useTheme();
   return (
-    <Stack.Navigator
-      key={variant}
-      screenOptions={screenOptionStyle}
-      initialRouteName={
-        isUserAuthenticated ? Pages.LOANS_LIST : Pages.MY_LOANS
-      }>
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
       {!isUserAuthenticated ? (
         <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
       ) : (
-        <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+        <Stack.Group>
+          <Stack.Screen name={Pages.LOANS_LIST} component={LoansListScreen} />
+          <Stack.Screen
+            name={Pages.LOAN_DETAILS}
+            component={LoansDetailsScreen}
+          />
+          <Stack.Screen
+            name={Pages.LOAN_REQUEST_DETAILS}
+            component={LoanRequestDetails}
+          />
+          <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
+          <Stack.Screen
+            name={Pages.SELECT_PAYMENT_CARD}
+            component={SelectPaymentCard}
+          />
+          <Stack.Screen
+            name={Pages.ADVANCE_PAYMENT}
+            component={AdvancePayment}
+          />
+          <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
+          <Stack.Screen
+            name={Pages.PAYMENT_CONFIRMATION}
+            component={PaymentScreen}
+          />
+        </Stack.Group>
       )}
-      <Stack.Screen name={Pages.LOAN_DETAILS} component={LoansDetailsScreen} />
-      <Stack.Screen
-        name={Pages.LOAN_REQUEST_DETAILS}
-        component={LoanRequestDetails}
-      />
-      <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
-      <Stack.Screen
-        name={Pages.SELECT_PAYMENT_CARD}
-        component={SelectPaymentCard}
-      />
-      <Stack.Screen name={Pages.ADVANCE_PAYMENT} component={AdvancePayment} />
-      <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
-      <Stack.Screen
-        name={Pages.PAYMENT_CONFIRMATION}
-        component={PaymentScreen}
-      />
     </Stack.Navigator>
   );
 }
@@ -253,9 +275,9 @@ function ProfileStackNavigator() {
 }
 
 export {
+  LoanStackNavigator,
   MainStackNavigator,
   OnboardingStackNavigator,
-  SimulatorStackNavigator,
   ProfileStackNavigator,
-  LoanStackNavigator,
+  SimulatorStackNavigator,
 };

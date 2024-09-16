@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { moderateScale } from '@/helpers/dim';
 
 interface IndexProps {
   message: string;
@@ -14,15 +15,18 @@ const Index = ({ message }: IndexProps) => {
   const { layout, images } = useTheme();
 
   return (
-    <View>
+    <View style={[layout.colVCenter]}>
       <ImageVariant
-        source={images.noDataFound}
+        source={images.illustration.NoDataFound}
         resizeMode={'contain'}
-        style={[layout.itemsCenter]}
+        style={[
+          layout.itemsCenter,
+          { width: moderateScale(100), height: moderateScale(100) },
+        ]}
       />
       <BaseText
-        variant={TextVariant.L}
-        color={'accentDark'}
+        variant={TextVariant.H2}
+        color={'primaryLimeDark'}
         weight={TextWeight.Bold}>
         {message ?? t('NO_DATA_FOUND', { ns: 'common' })}
       </BaseText>

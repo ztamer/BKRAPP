@@ -1,5 +1,4 @@
 import {
-  InteractionManager,
   Pressable,
   StyleSheet,
   Text,
@@ -58,9 +57,9 @@ const PinCodeInput = ({
   const ref = useRef<TextInput>(null);
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
+    setTimeout(() => {
       handleOnPress();
-    });
+    }, 300);
   }, []);
 
   const toDigitInput = (_value: number, idx: number) => {

@@ -12,7 +12,7 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 .formio {
-    padding: 10px 10px 100px 10px;
+    padding: 10px;
 }
 .input-group input,.form-group .form-control, .form-group .student-form-control {
     border: 1px solid #8ABABF;
@@ -37,14 +37,16 @@ body {
 .input-group .input-group-append {
     position: absolute;
     right: 0;
+    top: 5px;
 }
 .input-group .input-group-append .input-group-text {
     background: none;
     border: none;
-    height: 56px;
+    height: 69px;
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    padding-left: 0 ;
 }
 .input-bottom-border input.form-control{
     border: 0 !important;
@@ -150,7 +152,7 @@ body {
     flex: unset !important;
 }
 .total-section-value {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
     background-size: 35% !important;
@@ -192,7 +194,7 @@ body {
 }
 
 .formio-component-fabMobileSlider{
-    margin-top: 20px;
+    margin-top: 17px;
 }
 
 /*  password rules checkbox  */
@@ -494,5 +496,8 @@ button.recalculate-button {
 }
 .formio-component-school_fees label {
     color: #565656 !important;
+}
+#evzgh09-LOAN_SIMULATION_FORM {
+    margin-top: -27px;
 }
 

@@ -21,7 +21,11 @@ export const useTimeoutWithClear = (): [
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
   }, []);
 
-  useEffect(() => _clearTimeout, []);
+  useEffect(() => {
+    return () => {
+      _clearTimeout();
+    };
+  }, []);
 
   return [_setTimeout, _clearTimeout];
 };

@@ -9,11 +9,13 @@ import { View } from 'react-native';
 
 const SubmitSuccessScreen = ({
   navigation,
-}: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
 
-  const openRequestDetails = () => {};
+  const openRequestDetails = () => {
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS);
+  };
 
   const navigateToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
@@ -21,7 +23,7 @@ const SubmitSuccessScreen = ({
 
   return (
     <FeedbackScreen
-      title={t('loan_request_success.title')}
+      title={t('loan_request_success_screen.title')}
       image={images.common.offerImg}
       actions={
         <View
@@ -32,7 +34,7 @@ const SubmitSuccessScreen = ({
             gutters.rowGap_10,
           ]}>
           <BaseButton
-            label={t('loan_request_success.action1')}
+            label={t('loan_request_success_screen.action1')}
             withShadow
             labelStyle={{ color: colors.primaryLight }}
             width={'100%'}
@@ -56,7 +58,7 @@ const SubmitSuccessScreen = ({
           gutters.rowGap_15,
         ]}>
         <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
-          {t('loan_request_success.body.section1')}
+          {t('loan_request_success_screen.body.section1')}
         </BaseText>
       </View>
     </FeedbackScreen>

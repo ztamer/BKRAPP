@@ -27,7 +27,7 @@ import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import {
@@ -43,9 +43,9 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import EditMartialStatus from '../LoanSimulation/BottomSheetsContent/EditMaritalStatus';
 import EditAddress from '../LoanSimulation/BottomSheetsContent/EditAddress';
 import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndConditions';
-import TaskLoading, {
-  TaskLoadingFallback,
-} from '@/components/template/TaskScreen/TaskLoadingScreen';
+import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
+import useTimeout from '@/hooks/useTimeout';
+import LoadingScreen from '../LoadingScreen/LoadingScreen';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -55,22 +55,14 @@ export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const taskName = formObj?.name;
   switch (taskName) {
     case OnboardingForms.VALIFY_FORM:
-      return true;
-      break;
     case OnboardingForms.APPLICANT_DETAILS:
-      return true;
-      break;
     case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
-      return true;
-      break;
     case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+    case OnboardingForms.APPLICANT_DETAILS_V0:
       return true;
       break;
     case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
       return false;
-      break;
-    case OnboardingForms.APPLICANT_DETAILS_V0:
-      return true;
       break;
     default:
       return false;
@@ -80,14 +72,11 @@ export const checkTaskNameToEnableStepper = (taskFn: any) => {
 
 const UserInformationScreen = ({
   navigation,
-}: ApplicationScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
+}: AppScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
   const { layout, common, gutters, backgrounds } = useTheme();
   const { t } = useTranslation();
   const dispatch = useDispatch();
-
-  const termsAndConditions = useSelector(
-    UserIdentityModule.selectors.getTermsConditionByNameSelector,
-  );
+  const setTimeout = useTimeout();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -109,12 +98,15 @@ const UserInformationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
-  const { blockNavigation, releaseNavigation } = useBlockNavigation(
+  const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
+  );
+  const termsAndConditions = useSelector(
+    UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
 
   useEffect(() => {
@@ -157,6 +149,13 @@ const UserInformationScreen = ({
           ? JSON.parse(task.form as string)
           : task.form;
       setStepperObj(formObj.name as string);
+      if (formObj.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+        finalLoader && setFinalLoader(false);
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.CONGRATS);
+        }, 500);
+      }
     } else if (task && task.businessCode === 'FAB.ONBOARDING.1' && !task.form) {
       releaseNavigation();
       dispatch(
@@ -166,13 +165,15 @@ const UserInformationScreen = ({
         }),
       );
       dispatch(BusinessProcessModule.actions.clearTask());
-      navigation.navigate(Pages.HOME_SCREEN);
-      blockNavigation();
+      setTimeout(() => {
+        navigation.navigate(Pages.HOME_SCREEN);
+      }, 500);
     } else if (task && task.status) {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         releaseNavigation();
-        navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        blockNavigation();
+        setTimeout(() => {
+          navigation.replace(Pages.USER_INFORMATION_SCREEN);
+        }, 500);
         return;
       }
       if (task.status !== 'OPENED') {
@@ -185,20 +186,11 @@ const UserInformationScreen = ({
       }
       if (task.status === 'OPENED') {
         releaseNavigation();
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Success,
-            message: 'Process Submitted Successfully',
-          }),
-        );
         dispatch(BusinessProcessModule.actions.clearTask());
-        navigation.navigate(Pages.HOME_SCREEN);
-        blockNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
+        }, 500);
       }
-      releaseNavigation();
-      navigation.navigate(Pages.HOME_SCREEN);
-      dispatch(BusinessProcessModule.actions.clearTask());
-      blockNavigation();
     }
     if (
       task?.data?.approved_amount &&
@@ -392,7 +384,7 @@ const UserInformationScreen = ({
         {stepper && task && checkTaskNameToEnableStepper(task) && (
           <Stepper steps={stepper} />
         )}
-        <TaskLoading fallback={<TaskLoadingFallback />}>
+        <TaskLoading fallback={<LoadingScreen />}>
           <TaskScreen
             taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
             task={task}
@@ -529,9 +521,8 @@ const UserInformationScreen = ({
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
       customBackAction={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? undefined
-          : () => {
+        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+          ? () => {
               dispatch(
                 BusinessProcessModule.actions.continueProcessAction({
                   processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -550,6 +541,7 @@ const UserInformationScreen = ({
                 }),
               );
             }
+          : undefined
       }
       style={
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM

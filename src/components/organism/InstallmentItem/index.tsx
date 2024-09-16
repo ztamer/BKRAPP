@@ -6,7 +6,7 @@ import {
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
-import { LoanSchedule2 } from '@/store/localStore/loanStore/types';
+import { LoanSchedule } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
@@ -17,7 +17,7 @@ import { StyleSheet, View } from 'react-native';
 
 type InstallmentItemProps = {
   index: number;
-  item: LoanSchedule2;
+  item: LoanSchedule & { dueDays?: number };
   isActive: boolean;
 };
 
@@ -38,9 +38,9 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const getDueStatus = () => {
     switch (item?.status) {
       case InstallmentStatus.OVERDUE:
-        return `${t('overdue')} ${Math.abs(item?.lateDays ?? 0)} ago`;
+        return `${t('overdue')} ${Math.abs(item?.dueDays ?? 0)} ago`;
       case InstallmentStatus.DUE:
-        return `${t('due')} ${t('in')} ${Math.abs(item?.lateDays ?? 0)}d`;
+        return `${t('due')} ${t('in')} ${Math.abs(item?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');
       case InstallmentStatus.PAID:

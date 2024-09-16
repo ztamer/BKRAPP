@@ -1,25 +1,31 @@
 import produce from 'immer';
-import { AnyAction } from 'redux';
+import { UnknownAction } from 'redux-saga';
 import { HIDE_LOADER, SHOW_LOADER } from './constant';
+import { GlobalLoaderInitialState } from './types';
 
-const initialState = {
+const initialState: GlobalLoaderInitialState = {
   showLoader: false,
 };
 
 export const LoaderReducer = produce(
-  // eslint-disable-next-line @typescript-eslint/default-param-last
-  (draft = initialState, action: AnyAction) => {
-    let { showLoader } = draft;
+  (
+    state: GlobalLoaderInitialState = initialState,
+    action: UnknownAction = { type: '' },
+  ) => {
     switch (action.type) {
       case SHOW_LOADER:
-        showLoader = true;
-        break;
+        return {
+          ...state,
+          showLoader: true,
+        };
       case HIDE_LOADER:
-        showLoader = false;
-        break;
+        return {
+          ...state,
+          showLoader: false,
+          withBackdrop: false,
+        };
       default:
-        return draft;
+        return state;
     }
-    return { ...draft, showLoader };
   },
 );

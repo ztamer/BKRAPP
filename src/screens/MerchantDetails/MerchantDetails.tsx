@@ -62,6 +62,7 @@ import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { BusinessProcessService } from '@/store/localStore/businessProcessStore/service';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
+import { Workflows } from '@/enums/Workflows';
 
 export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
@@ -198,10 +199,23 @@ function MerchantDetailsScreen({
     setIsExpanded(!isExpanded);
   };
 
-  const getSimulatorForm = async () => {
+  const getInactiveLoanForm = async () => {
     try {
       const task = await CustomBusinessProcessModule.getActiveOnboarding();
       dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
+      if (!task) {
+        throw new Error('getInactiveLoanForm: no task found');
+      }
+      if (task.status && task.status !== 'OPENED') {
+        dispatch(
+          BusinessProcessModule.actions.startProcessAction({
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            request: {
+              additionalData: {},
+            },
+          }),
+        );
+      }
     } catch (error) {
       dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
     }
@@ -242,7 +256,7 @@ function MerchantDetailsScreen({
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
     } else {
-      getSimulatorForm();
+      getInactiveLoanForm();
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     }

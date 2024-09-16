@@ -155,7 +155,7 @@ const LoanItem = ({
             onPress={() => {
               if (itemData) showDetails(itemData);
             }}
-            style={[layout.row, gutters.columnGap_5]}>
+            style={[layout.rowHCenter, gutters.columnGap_5]}>
             <BaseText
               variant={TextVariant.M}
               style={[fonts.bold, { color: fonts.textPrimary.color }]}>
