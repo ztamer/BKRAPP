@@ -74,6 +74,9 @@ const LoanSimulationScreen = ({
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const continueError = useSelector(
+    BusinessProcessModule.selectors.continueProcessErrorSelector,
+  );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
@@ -82,6 +85,10 @@ const LoanSimulationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
+
+  useEffect(() => {
+    finalLoader && setFinalLoader(false);
+  }, [continueError]);
 
   useEffect(() => {
     if (task && task.form) {

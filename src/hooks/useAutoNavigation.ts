@@ -16,6 +16,14 @@ const useAutoNavigation = () => {
   const [shouldNavigateToHome, setShouldNavigateToHome] = useState(false);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const getFormError = useSelector(
+    BusinessProcessModule.selectors.getProcessFormErrorSelector,
+  );
+
+  useEffect(() => {
+    dispatch(LoaderModule.actions.hideLoaderAction());
+    hasNavigated.current = true;
+  }, [getFormError]);
 
   const getActiveLoanForm = async () => {
     try {
@@ -23,6 +31,7 @@ const useAutoNavigation = () => {
       dispatch(
         BusinessProcessModule.actions.getProcessFormSuccessAction(taskForm),
       );
+      dispatch(LoaderModule.actions.hideLoaderAction());
     } catch (error) {
       dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
     }
@@ -69,7 +78,6 @@ const useAutoNavigation = () => {
     } else {
       setShouldNavigateToHome(true);
     }
-    dispatch(LoaderModule.actions.hideLoaderAction());
   }, [task]);
 
   return {

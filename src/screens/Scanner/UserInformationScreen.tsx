@@ -91,6 +91,9 @@ const UserInformationScreen = ({
 
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const continueError = useSelector(
+    BusinessProcessModule.selectors.continueProcessErrorSelector,
+  );
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -108,6 +111,10 @@ const UserInformationScreen = ({
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
+
+  useEffect(() => {
+    finalLoader && setFinalLoader(false);
+  }, [continueError]);
 
   useEffect(() => {
     let userOCRData;
