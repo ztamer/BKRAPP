@@ -79,7 +79,7 @@ const PaymentSummary = ({
             label={t('make_payment.fees.service_fee')}
             value={formatCurrency(selectedLoanItem?.serviceFee)}
           />
-          {overdueFees && (
+          {overdueFees !== null && (
             <Closure
               label={t('make_payment.fees.penalty_fee')}
               value={formatCurrency(overdueFees)}

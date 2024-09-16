@@ -1,5 +1,4 @@
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/theme';
 import ApplicationNavigator from '@/navigators/Application';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -16,8 +15,6 @@ import { BiometricProvider } from '@/contexts/BiometricContext';
 import { GlobalLoader } from '@/components/molecules';
 import { OtpModal } from './components/organism';
 import { defaultDeeplinkHandle } from './navigators/utils';
-
-const queryClient = new QueryClient();
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -45,9 +42,7 @@ function App() {
           <ThemeProvider storage={storage}>
             <Provider store={store}>
               <BottomSheetModalProvider>
-                <QueryClientProvider client={queryClient}>
-                  <ApplicationNavigator />
-                </QueryClientProvider>
+                <ApplicationNavigator />
                 <GlobalLoader />
                 <OtpModal />
               </BottomSheetModalProvider>

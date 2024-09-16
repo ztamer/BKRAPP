@@ -32,7 +32,6 @@ import {
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
-  ILoanRequest,
   IPaymentResponse,
   IStartPaymentSession,
   IStartPaymentSessionResponse,
@@ -127,7 +126,9 @@ export const getLoansListAction = (payload: IGetLoansPayload) => ({
   payload,
 });
 
-export const getLoansListSuccessAction = (payload: ILoanRequest) => ({
+export const getLoansListSuccessAction = (
+  payload: DetailedFinanceRequest[],
+) => ({
   type: GET_LOANS_LIST_SUCCESS,
   payload,
 });

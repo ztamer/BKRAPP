@@ -39,6 +39,9 @@ export enum Pages {
   PAYMENT_CARDS_SCREEN = 'PaymentCardsScreen',
   CALCULATOR = 'Calculator',
   LOANS = 'Loans',
+  CONGRATS = 'Congrats',
+  LOAN_ONBOARDING_FEEDBACK_SUCCESS = 'LoanOnboardingFeedbackSuccess',
+  LOAN_ONBOARDING_REQUEST_DETAILS = 'LoanOnboardingRequestDetails',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',

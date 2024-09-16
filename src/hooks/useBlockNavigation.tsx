@@ -30,7 +30,7 @@ const useBlockNavigation = (condition: boolean) => {
     return () => {
       unsubscribe();
     };
-  }, [navigation, condition]);
+  }, [navigation, condition, blockGoingBack]);
 
   const blockNavigation = () => {
     setTimeout(() => {
@@ -41,7 +41,7 @@ const useBlockNavigation = (condition: boolean) => {
   const releaseNavigation = () => {
     setTimeout(() => {
       setBlockGoingBack(false);
-    }, 500);
+    }, 300);
   };
 
   return {

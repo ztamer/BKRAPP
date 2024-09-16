@@ -110,17 +110,16 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
                   <Text
                     style={[
                       fonts.size_14,
-                      gutters.marginTop_5,
+                      gutters.marginTop_14,
                       { color: '#565656' },
                     ]}>
                     {item.subtext}
                   </Text>
                 )}
                 <Spacer
-                  height={1}
                   style={{
                     borderWidth:
-                      data.length - 1 !== index ? moderateScale(1) : 0,
+                      data.length - 1 !== index ? moderateScale(0.5) : 0,
                     borderColor: '#DEEBED',
                     marginVertical: moderateScale(17),
                   }}

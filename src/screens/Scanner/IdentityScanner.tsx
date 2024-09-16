@@ -28,13 +28,15 @@ function IdentityScanner({
   const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
-  useBlockNavigation(true);
+  const { blockNavigation } = useBlockNavigation();
 
   const token = useSelector(getValifyTokenSelector);
 
   const { launchOCR } = useValifyOCR(navigation);
 
   useEffect(() => {
+    blockNavigation();
+
     navigation.getParent()?.setOptions({
       tabBarStyle: {
         display: 'none',

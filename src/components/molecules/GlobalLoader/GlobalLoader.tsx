@@ -1,6 +1,6 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import { Modal, View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 import { moderateScale } from '@/helpers/dim';
 import {
@@ -11,7 +11,11 @@ import {
 import { useTheme } from '@/theme';
 import LottieView from 'lottie-react-native';
 
-export const GlobalLoader = () => {
+export const GlobalLoader = ({
+  withBackdrop = true,
+}: {
+  withBackdrop?: boolean;
+}) => {
   const { images, layout } = useTheme();
   const globalLoader = useSelector(
     LoaderModule.selectors.getshowLoaderSelector,
@@ -24,7 +28,12 @@ export const GlobalLoader = () => {
 
   return (
     <Modal visible={showLoader} animationType={'none'} transparent>
-      <View style={[layout.fullHeight, layout.center]}>
+      <View
+        style={[
+          layout.fullHeight,
+          layout.center,
+          withBackdrop && { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+        ]}>
         <LottieView
           autoPlay
           source={images.animations.wobblingLemon}
