@@ -272,7 +272,7 @@ const FilterModal = ({
           </BaseText>
           {cities &&
             cities.map((city, index) => {
-              if (index + 1 <= showMoreLengthCity) {
+              if (index <= showMoreLengthCity) {
                 return (
                   <FilterButton
                     key={city}
@@ -337,7 +337,7 @@ const FilterModal = ({
         </BaseText>
         {areas &&
           areas.map((area, index) => {
-            if (index + 1 <= showMoreLength)
+            if (index <= showMoreLength)
               return (
                 <FilterButton
                   key={area}
@@ -400,7 +400,7 @@ const FilterModal = ({
           </BaseText>
           {educationalSystems &&
             educationalSystems.map((system, index) => {
-              if (index + 1 <= showMoreLengthEducationalSystem) {
+              if (index <= showMoreLengthEducationalSystem) {
                 return (
                   <FilterButton
                     key={system}
