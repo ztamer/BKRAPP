@@ -153,7 +153,13 @@
       "section5": "Club membership ID"
     }
   },
-  "list_end": "You've reached the end of the list",
+  "congrats_screen": {
+    "full_loan_amount": "لم تحصل على كامل مبلغ القرض الذي تريده؟",
+    "full_loan_amount_description": "يسعدنا أن نخبرك أنه قد تمت الموافقة المسبقة على قرضك. اتخذ الخطوة التالية من خلال اختيار الخطة المناسبة!",
+    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
+    "pre_approved_amount_success": "تهانينا، علي!\nتم الموافقة المسبقة على طلب القرض.",
+    "list_end": "You've reached the end of the list"
+  },
   "no_internet_screen": {
     "title": "No internet connection",
     "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",

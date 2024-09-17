@@ -8,7 +8,7 @@ import { moderateScale } from '@/helpers/dim';
 
 type CombinedHeaderLayoutProp = {
   actionText: string;
-  headerTextStyle?: any;
+  headerTextStyle?: ViewStyle;
   isLoading?: any;
   handleClose: () => void;
   children?: any;
