@@ -157,7 +157,7 @@
     "full_loan_amount": "لم تحصل على كامل مبلغ القرض الذي تريده؟",
     "full_loan_amount_description": "يسعدنا أن نخبرك أنه قد تمت الموافقة المسبقة على قرضك. اتخذ الخطوة التالية من خلال اختيار الخطة المناسبة!",
     "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
-    "pre_approved_amount_success": "تهانينا، علي!\nتم الموافقة المسبقة على طلب القرض.",
+    "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "You've reached the end of the list"
   },
   "no_internet_screen": {
