@@ -159,11 +159,11 @@ body {
     margin-bottom: 20px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
-    background-size: 32% !important;
+    background-size: 31% !important;
     background-repeat: no-repeat !important;
     align-items: baseline;
     margin-top: -9px !important;
-    padding-top: 8px !important;
+    padding-top: 11px !important;
 
 }
 .total-section p.field-label{
@@ -392,9 +392,9 @@ button.recalculate-button {
 .view_fees .card {
     border: 0 !important;
     background: transparent !important;
-    padding: 0 !important;
-    padding-bottom: 17px !important;
-    margin-top: 13px !important;
+    padding: 14px 0 !important;
+    padding-bottom: 15px !important;
+
 }
 .view_fees .card > div:first-child {
     display: flex !important;

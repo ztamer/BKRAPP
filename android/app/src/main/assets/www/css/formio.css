@@ -159,11 +159,11 @@ body {
     margin-bottom: 20px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
     background-position: right !important;
-    background-size: 32% !important;
+    background-size: 31% !important;
     background-repeat: no-repeat !important;
     align-items: baseline;
     margin-top: -9px !important;
-    padding-top: 8px !important;
+    padding-top: 11px !important;
 
 }
 .total-section p.field-label{
@@ -392,8 +392,9 @@ button.recalculate-button {
 .view_fees .card {
     border: 0 !important;
     background: transparent !important;
-    padding: 0 !important;
-    margin-top: 6px;
+    padding: 14px 0 !important;
+    padding-bottom: 15px !important;
+
 }
 .view_fees .card > div:first-child {
     display: flex !important;
@@ -512,7 +513,7 @@ button.recalculate-button {
     margin-top: -27px !important;
 }
 .formio-component-LOAN_SIMULATION_FORM .card-body{
-    padding-top: 0 !important
+    padding: 0 1.3rem 2rem 1.3rem !important
 }
 .admin-fees-container .card-body{
     padding: 0 !important;
@@ -531,4 +532,3 @@ button.recalculate-button {
 .view_fees .btn{
     height: auto !important;
 }
-
