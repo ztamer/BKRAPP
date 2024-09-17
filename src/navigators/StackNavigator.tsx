@@ -54,12 +54,14 @@ import {
   UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
+import { useNavigation } from '@react-navigation/native';
 import {
   createStackNavigator,
   StackNavigationOptions,
+  StackNavigationProp,
 } from '@react-navigation/stack';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 function MainStackNavigator() {
@@ -74,18 +76,28 @@ function MainStackNavigator() {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+  const navigation =
+    useNavigation<StackNavigationProp<ApplicationStackParamList>>();
+
+  const hasNavigated = useRef(false);
+
+  useEffect(() => {
+    if (shouldNavigateToHome && !hasNavigated.current) {
+      navigation.navigate(Pages.HOME_SCREEN);
+      hasNavigated.current = true;
+    }
+  }, [shouldNavigateToHome, navigation]);
 
   return (
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.LOADING}>
-      {shouldNavigateToHome ? (
-        <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
-      ) : (
-        !navigationRef.current?.isReady() && (
-          <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
-        )
+      initialRouteName={
+        shouldNavigateToHome ? Pages.HOME_SCREEN : Pages.LOADING
+      }>
+      <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      {!navigationRef.current?.isReady() && (
+        <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
       )}
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}

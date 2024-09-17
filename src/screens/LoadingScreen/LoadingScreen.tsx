@@ -2,9 +2,9 @@ import { View } from 'react-native';
 import { useTheme } from '@/theme';
 
 const LoadingScreen = () => {
-  const { layout } = useTheme();
+  const { layout, backgrounds } = useTheme();
 
-  return <View style={[layout.flex_1, layout.center]} />;
+  return <View style={[layout.flex_1, layout.center, backgrounds.light]} />;
 };
 
 export default LoadingScreen;
