@@ -16,7 +16,6 @@ import {
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
-
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { formio as formioAr } from '@/translations/ar';
 import { formio as formioEn } from '@/translations/en';

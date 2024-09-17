@@ -12,6 +12,10 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 
+.formio {
+    padding: 10px;
+}
+
 .input-group input,.form-group .form-control, .form-group .student-form-control {
     border: 1px solid #8ABABF;
     border-radius: 12px !important;
@@ -191,8 +195,8 @@ body {
 /* Slider styles */
 
 .chakra-slider {
-    width: 90% !important;
-    left: 5%;
+    width: 92% !important;
+    left: 4%;
 }
 .chakra-slider__track {
     width: calc(100% + 30px) !important;
@@ -393,7 +397,8 @@ button.recalculate-button {
     border: 0 !important;
     background: transparent !important;
     padding: 0 !important;
-    margin-top: 6px;
+    padding-bottom: 17px !important;
+    margin-top: 13px !important;
 }
 .view_fees .card > div:first-child {
     display: flex !important;
@@ -511,9 +516,7 @@ button.recalculate-button {
 #evzgh09-LOAN_SIMULATION_FORM {
     margin-top: -27px !important;
 }
-.formio-component-LOAN_SIMULATION_FORM .card-body{
-    padding-top: 0 !important
-}
+
 .admin-fees-container .card-body{
     padding: 0 !important;
 }
@@ -531,4 +534,3 @@ button.recalculate-button {
 .view_fees .btn{
     height: auto !important;
 }
-
