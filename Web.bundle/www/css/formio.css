@@ -532,3 +532,13 @@ button.recalculate-button {
 .view_fees .btn{
     height: auto !important;
 }
+.formio-component-FabPassword .chakra-input__group .chakra-input:focus, .formio-component-form_mobile_number .form-control:focus{
+    box-shadow: 0px 20px 20px -20px #006A7366 !important;
+    border: 2px solid #006A73;
+}
+.formio-component-form_mobile_number .form-control {
+    margin-bottom: 8px;
+}
+.formio-component-FabPassword .css-199gcrh{
+    padding-left: 0 !important;
+}
