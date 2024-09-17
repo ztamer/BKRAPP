@@ -368,7 +368,13 @@ const LoanSimulationScreen = ({
   }, []);
 
   const children = (
-    <View style={{ marginTop: moderateScale(-27) }}>
+    <View
+      style={{
+        marginTop:
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? moderateScale(-27)
+            : undefined,
+      }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}
