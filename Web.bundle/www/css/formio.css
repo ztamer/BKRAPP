@@ -40,6 +40,7 @@ body {
 }
 .input-custom-suffix label{
     padding: 0 !important;
+    color: #565656 !important;
 }
 .input-custom-suffix div .input-group .form-control{
     padding: 0 !important;
@@ -184,6 +185,8 @@ body {
 .total-section-value .input-group-append{
     position: relative !important;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    padding-left: 10px !important;
+    font-weight: bold;
 }
 
 
@@ -200,6 +203,10 @@ body {
 
 .formio-component-fabMobileSlider{
     margin-top: 17px;
+}
+.formio-component-fabMobileSlider label{
+    color: #565656 !important;
+    padding-bottom: 4px !important;
 }
 
 /*  password rules checkbox  */
@@ -388,6 +395,7 @@ button.recalculate-button {
     border: 0 !important;
     background: transparent !important;
     padding: 0 !important;
+    margin-top: 6px;
 }
 .view_fees .card > div:first-child {
     display: flex !important;
@@ -511,13 +519,18 @@ button.recalculate-button {
 .admin-fees-container .card-body{
     padding: 0 !important;
 }
-.input-custom-suffix input, .form-group .form-control{
+.input-custom-suffix div .input-group .form-control{
     height: 49px !important;
 }
 .formio-component-LOAN_SIMULATION_FORM .card-widget {
     padding-bottom: 0 !important;
+    margin-right: 0;
+    margin-left: 0;
 }
 .formio-component-LOAN_SIMULATION_FORM .borderless-input .form-control{
     padding-right: 0 !important;
+}
+.view_fees .btn{
+    height: auto !important;
 }
 
