@@ -43,6 +43,7 @@ import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
 import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
+import NoNeworkScreen from '@/screens/NoNeworkScreen/NoNeworkScreen';
 import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useTheme } from '@/theme';
 import {
@@ -79,16 +80,18 @@ function MainStackNavigator() {
       key={variant}
       screenOptions={screenOptionStyle}
       initialRouteName={Pages.LOADING}>
-      {shouldNavigateToHome && (
+      {shouldNavigateToHome ? (
         <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      ) : (
+        !navigationRef.current?.isReady() && (
+          <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
+        )
       )}
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}
         component={NotificationScreen}
       />
-      {!navigationRef.current?.isReady() && (
-        <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
-      )}
+
       {!isUserAuthenticated && (
         <>
           <Stack.Screen
@@ -144,6 +147,7 @@ function MainStackNavigator() {
           component={SubmitSuccessScreen}
         />
       </Stack.Group>
+      <Stack.Screen name={Pages.NO_NETWORK} component={NoNeworkScreen} />
     </Stack.Navigator>
   );
 }

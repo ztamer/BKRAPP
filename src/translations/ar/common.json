@@ -152,5 +152,11 @@
       "section4": "Car license",
       "section5": "Club membership ID"
     }
+  },
+  "list_end": "You've reached the end of the list",
+  "no_internet_screen": {
+    "title": "No internet connection",
+    "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",
+    "action": "Retry Connecting"
   }
 }

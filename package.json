@@ -40,6 +40,7 @@
     "@instana/react-native-agent": "^2.0.4",
     "@platform/rise-frontend-core": "4.2.1",
     "@react-native-clipboard/clipboard": "^1.12.1",
+    "@react-native-community/netinfo": "^11.4.0",
     "@react-native-masked-view/masked-view": "^0.3.0",
     "@react-navigation/bottom-tabs": "^6.5.11",
     "@react-navigation/drawer": "^6.6.6",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Pages } from '@/enums/Pages';
@@ -24,19 +24,27 @@ import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { useTranslation } from 'react-i18next';
 import { isIOS } from '@/helpers/utils';
+import NetInfo from '@react-native-community/netinfo';
+import { ConnectivityService } from '@/store/localStore/connectivity/service';
+import globalApplicationContext from '@/store/globalApplicationContext';
+
+const connectivityService = new ConnectivityService(globalApplicationContext);
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
+  const dispatch = useDispatch();
+  const { t } = useTranslation(['home']);
+
+  const [loanRequest, setLoanRequest] = useState<any>(null);
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const [loanRequest, setLoanRequest] = useState<any>(null);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const dispatch = useDispatch();
-  const { t } = useTranslation(['home']);
+
   useEffect(() => {
     if (
       isUserAuthenticated &&
@@ -54,6 +62,32 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       }
     }
   }, [currentLoanRequest, currentUser, isUserAuthenticated]);
+
+  useEffect(
+    useCallback(() => {
+      const unsubscribe = NetInfo.addEventListener(state => {
+        if (state.isConnected && state.isInternetReachable) {
+          checkServerConnection();
+        } else {
+          navigation.navigate(Pages.NO_NETWORK);
+        }
+      });
+
+      return () => unsubscribe();
+    }, []),
+  );
+
+  const checkServerConnection = async () => {
+    try {
+      const response = await connectivityService.checkConnectivity();
+      if (!(typeof response === 'boolean')) {
+        navigation.navigate(Pages.NO_NETWORK);
+      }
+    } catch (error) {
+      navigation.navigate(Pages.NO_NETWORK);
+    }
+  };
+
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };

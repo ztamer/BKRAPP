@@ -2223,6 +2223,11 @@
     prompts "^2.4.0"
     semver "^7.5.2"
 
+"@react-native-community/netinfo@^11.4.0":
+  version "11.4.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/netinfo/-/netinfo-11.4.0.tgz#de0930db98e3618d74693d84d3ef956eabbeb0b6"
+  integrity sha512-EGJByXkYebOfbflwcgdUO6hgUmVsE6RnRPHJ2Pp6M1mZX3YQkfotS7i1/TwTk4LpioyOePvEQwmy8PfW942Upg==
+
 "@react-native-masked-view/masked-view@^0.3.0":
   version "0.3.1"
   resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-masked-view/masked-view/-/masked-view-0.3.1.tgz"
