@@ -6,7 +6,13 @@ import React, {
   useCallback,
 } from 'react';
 import WebView from 'react-native-webview';
-import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
+import {
+  Platform,
+  View,
+  PermissionsAndroid,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
@@ -17,6 +23,7 @@ import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
 import * as env from '../../../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { moderateScale } from '@/helpers/dim';
 
 interface Props {
   taskForm?: any;
@@ -179,11 +186,11 @@ const FormIo: FunctionComponent<Props> = ({
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   containerForm: {
-    width: '100%',
-    height: '100%',
-    zIndex: 10,
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height - moderateScale(120),
     backgroundColor: 'rgba(249, 251, 234, 1)',
   },
 });

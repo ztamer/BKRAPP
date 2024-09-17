@@ -18,7 +18,7 @@ import {
   getValifyUserObjectSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
 import { formatDate, generateRandomString } from '@/helpers/utils';
-import { Stepper } from '@/components/molecules';
+import { Loader, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
@@ -45,7 +45,6 @@ import EditAddress from '../LoanSimulation/BottomSheetsContent/EditAddress';
 import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndConditions';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
-import LoadingScreen from '../LoadingScreen/LoadingScreen';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -73,7 +72,7 @@ export const checkTaskNameToEnableStepper = (taskFn: any) => {
 const UserInformationScreen = ({
   navigation,
 }: AppScreenProps<Pages.USER_INFORMATION_SCREEN>) => {
-  const { layout, common, gutters, backgrounds } = useTheme();
+  const { layout, common, backgrounds } = useTheme();
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
@@ -91,6 +90,9 @@ const UserInformationScreen = ({
 
   const OCRData = useSelector(getValifyUserObjectSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const continueError = useSelector(
+    BusinessProcessModule.selectors.continueProcessErrorSelector,
+  );
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -108,6 +110,10 @@ const UserInformationScreen = ({
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
+
+  useEffect(() => {
+    finalLoader && setFinalLoader(false);
+  }, [continueError]);
 
   useEffect(() => {
     let userOCRData;
@@ -380,57 +386,66 @@ const UserInformationScreen = ({
           ? backgrounds.surfaceLime
           : undefined
       }>
-      <View style={[gutters.paddingHorizontal_15, gutters.marginTop_20]}>
-        {stepper && task && checkTaskNameToEnableStepper(task) && (
-          <Stepper steps={stepper} />
-        )}
-        <TaskLoading fallback={<LoadingScreen />}>
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            change={event => {
-              if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
-                dispatch(
-                  uploadDocumentAction({
-                    file: event?.data?.data.propertyContract
-                      .form_documentation_number,
-                  }),
-                );
-              }
-              if (task.name === OnboardingForms.APPLICANT_DETAILS) {
-                setUserData(null);
-              }
-            }}
-            onCustomEvent={(type: string, receivedData: any) => {
-              receivedData && setNewReceivedData(receivedData);
-              if (type === 'editMaritalStatus') {
-                editMartialStatusRef?.current?.present();
-              } else if (type === 'editAddress') {
-                editAddressRef?.current?.present();
-              } else if (type === 'recalculatePaymentPlan') {
-                setUserData((prev: any) => {
-                  return {
-                    ...prev,
-                    selectPayload: {
-                      processInstanceId: task?.processInstanceId || '',
-                      requestAmount: Number(receivedData?.data?.school_fees),
-                    },
-                    school_fees: Number(receivedData?.data?.school_fees),
-                  };
-                });
-              } else if (type === 'triggerTermsAndConditions') {
-                termsAndConditionsRef?.current?.present();
-              }
-            }}
-            ocrUser={{ ...userData }}
-            setFinalLoader={setFinalLoader}
-            submissionData={{
-              ...(newRecievedData?.data || {}),
-              ...userData,
-            }}
-          />
-        </TaskLoading>
-      </View>
+      {stepper && task && checkTaskNameToEnableStepper(task) && (
+        <Stepper steps={stepper} />
+      )}
+      <TaskLoading
+        fallback={
+          <View
+            style={[
+              layout.fullHeight,
+              layout.fullWidth,
+              layout.justifyCenter,
+              layout.itemsCenter,
+            ]}>
+            <Loader />
+          </View>
+        }>
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          change={event => {
+            if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
+              dispatch(
+                uploadDocumentAction({
+                  file: event?.data?.data.propertyContract
+                    .form_documentation_number,
+                }),
+              );
+            }
+            if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+              setUserData(null);
+            }
+          }}
+          onCustomEvent={(type: string, receivedData: any) => {
+            receivedData && setNewReceivedData(receivedData);
+            if (type === 'editMaritalStatus') {
+              editMartialStatusRef?.current?.present();
+            } else if (type === 'editAddress') {
+              editAddressRef?.current?.present();
+            } else if (type === 'recalculatePaymentPlan') {
+              setUserData((prev: any) => {
+                return {
+                  ...prev,
+                  selectPayload: {
+                    processInstanceId: task?.processInstanceId || '',
+                    requestAmount: Number(receivedData?.data?.school_fees),
+                  },
+                  school_fees: Number(receivedData?.data?.school_fees),
+                };
+              });
+            } else if (type === 'triggerTermsAndConditions') {
+              termsAndConditionsRef?.current?.present();
+            }
+          }}
+          ocrUser={{ ...userData }}
+          setFinalLoader={setFinalLoader}
+          submissionData={{
+            ...(newRecievedData?.data || {}),
+            ...userData,
+          }}
+        />
+      </TaskLoading>
 
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}

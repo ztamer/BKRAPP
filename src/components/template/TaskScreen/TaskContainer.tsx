@@ -9,7 +9,6 @@ import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { TaskHeader, TaskView } from '@/components/molecules';
-import { useTheme } from '@/theme';
 import { OnboardingForms } from '@/enums/Workflows';
 
 interface DetailsProps {
@@ -38,7 +37,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   submissionData = {},
   setFinalLoader,
 }) => {
-  const { layout } = useTheme();
   const dispatch = useDispatch();
 
   const [submitListener, setSubmitListener] = useState<any>(false);
@@ -134,7 +132,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   };
 
   return (
-    <View style={[layout.fullWidth, layout.fullHeight, layout.center]}>
+    <View>
       <TaskHeader data={details} />
       <TaskView
         setWebViewHeight={setWebViewHeight}

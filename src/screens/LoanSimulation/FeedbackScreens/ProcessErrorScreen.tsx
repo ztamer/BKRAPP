@@ -42,7 +42,7 @@ const ProcessErrorScreen = ({
             gutters.rowGap_10,
           ]}>
           <BaseButton
-            label={t('loan_success_screen.action2')}
+            label={t('loan_plan_success_screen.action2')}
             withShadow
             labelStyle={{ color: colors.primaryLight }}
             width={'100%'}

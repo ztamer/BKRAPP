@@ -35,7 +35,7 @@ import { useTranslation } from 'react-i18next';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
-import { Stepper } from '@/components/molecules';
+import { Loader, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
@@ -43,7 +43,6 @@ import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
-import LoadingScreen from '../LoadingScreen/LoadingScreen';
 import { moderateScale } from '@/helpers/dim';
 
 const LoanSimulationScreen = ({
@@ -75,6 +74,9 @@ const LoanSimulationScreen = ({
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const continueError = useSelector(
+    BusinessProcessModule.selectors.continueProcessErrorSelector,
+  );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
@@ -83,6 +85,10 @@ const LoanSimulationScreen = ({
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
+
+  useEffect(() => {
+    finalLoader && setFinalLoader(false);
+  }, [continueError]);
 
   useEffect(() => {
     if (task && task.form) {
@@ -366,7 +372,18 @@ const LoanSimulationScreen = ({
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}
-      <TaskLoading fallback={<LoadingScreen />}>
+      <TaskLoading
+        fallback={
+          <View
+            style={[
+              layout.fullHeight,
+              layout.fullWidth,
+              layout.justifyCenter,
+              layout.itemsCenter,
+            ]}>
+            <Loader />
+          </View>
+        }>
         <TaskScreen
           taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
           task={task}

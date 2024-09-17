@@ -1,7 +1,6 @@
 import { Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
-import { LoaderModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useEffect, useRef, useState } from 'react';
@@ -16,6 +15,18 @@ const useAutoNavigation = () => {
   const [shouldNavigateToHome, setShouldNavigateToHome] = useState(false);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const getFormError = useSelector(
+    BusinessProcessModule.selectors.getProcessFormErrorSelector,
+  );
+
+  useEffect(() => {
+    if (!getFormError) {
+      return;
+    }
+
+    hasNavigated.current = true;
+    setShouldNavigateToHome(true);
+  }, [getFormError]);
 
   const getActiveLoanForm = async () => {
     try {
@@ -32,9 +43,6 @@ const useAutoNavigation = () => {
     if (hasNavigated.current) {
       return;
     }
-
-    dispatch(LoaderModule.actions.showLoaderAction());
-
     getActiveLoanForm();
   }, []);
 
@@ -66,10 +74,7 @@ const useAutoNavigation = () => {
         setShouldNavigateToHome(true);
       }
       hasNavigated.current = true;
-    } else {
-      setShouldNavigateToHome(true);
     }
-    dispatch(LoaderModule.actions.hideLoaderAction());
   }, [task]);
 
   return {
