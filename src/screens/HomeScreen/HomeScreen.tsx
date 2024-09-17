@@ -24,19 +24,23 @@ import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { useTranslation } from 'react-i18next';
 import { isIOS } from '@/helpers/utils';
+import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
+  const dispatch = useDispatch();
+  const { t } = useTranslation(['home']);
+  useNetworkConnectivity();
+
+  const [loanRequest, setLoanRequest] = useState<any>(null);
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const [loanRequest, setLoanRequest] = useState<any>(null);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const dispatch = useDispatch();
-  const { t } = useTranslation(['home']);
 
   useEffect(() => {
     if (
@@ -55,6 +59,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       }
     }
   }, [currentLoanRequest, currentUser, isUserAuthenticated]);
+
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };

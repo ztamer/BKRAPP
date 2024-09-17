@@ -17,4 +17,5 @@ export enum IllustrationName {
   ONBOARDING_SUCCESS = 'onboardingSuccessIllustration',
   SUPPORTING_DOCUMENTS_NEEDED = 'supportingDocumentsNeeded',
   PROCESS_ERROR = 'processError',
+  NO_NETWORK = 'noNetwork',
 }

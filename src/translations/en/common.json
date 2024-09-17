@@ -174,5 +174,10 @@
     "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for a loan. Take the next step by selecting a suitable plan!",
     "pre_approved_amount": "Pre-approved loan amount",
     "pre_approved_amount_success": "Congratulations, Ali!\nLoan request pre-approved."
+  },
+  "no_internet_screen": {
+    "title": "No internet connection",
+    "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",
+    "action": "Retry Connecting"
   }
 }

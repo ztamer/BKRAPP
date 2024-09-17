@@ -545,7 +545,6 @@ export const APIS = {
       method: 'POST',
     },
   },
-
   CUSTOM: {
     DISABLE_PUSH_TOKEN: {
       url: `${API_BASIC_URL.SECURED_API}remove`,
@@ -588,5 +587,10 @@ export const APIS = {
       method: 'POST',
       useMock: false,
     },
+  },
+  CONNECTIVITY: {
+    url: `${API_BASIC_URL.PUBLIC_API}check/is-user-device`,
+    method: 'GET',
+    useMock: false,
   },
 };

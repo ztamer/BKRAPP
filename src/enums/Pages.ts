@@ -1,4 +1,5 @@
 export enum Pages {
+  NO_NETWORK = 'NoNetwork',
   WELCOME_SCREEN = 'WelcomeScreen',
   SCANNER_SCREEN = 'ScannerScreen',
   SEARCH_SCREEN = 'SearchMerchant',

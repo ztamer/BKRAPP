@@ -6,7 +6,13 @@ import React, {
   useCallback,
 } from 'react';
 import WebView from 'react-native-webview';
-import { Platform, View, PermissionsAndroid, Dimensions } from 'react-native';
+import {
+  Platform,
+  View,
+  PermissionsAndroid,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
 import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
@@ -17,6 +23,7 @@ import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
 import * as env from '../../../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { moderateScale } from '@/helpers/dim';
 
 interface Props {
   taskForm?: any;
@@ -98,12 +105,7 @@ const FormIo: FunctionComponent<Props> = ({
   const webViewRef = useRef<WebView>(null);
 
   return (
-    <View
-      style={{
-        height: Dimensions.get('window').height * 0.9,
-        width: Dimensions.get('window').width,
-        marginBottom: '38%',
-      }}>
+    <View style={styles.containerForm}>
       <WebView
         ref={webViewRef}
         originWhitelist={['*']}
@@ -184,6 +186,14 @@ const FormIo: FunctionComponent<Props> = ({
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  containerForm: {
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height - moderateScale(120),
+    backgroundColor: 'rgba(249, 251, 234, 1)',
+  },
+});
 
 export default memo(
   FormIo,

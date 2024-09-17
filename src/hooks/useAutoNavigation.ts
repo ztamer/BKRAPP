@@ -1,7 +1,6 @@
 import { Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
-import { LoaderModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useEffect, useRef, useState } from 'react';
@@ -21,8 +20,12 @@ const useAutoNavigation = () => {
   );
 
   useEffect(() => {
-    dispatch(LoaderModule.actions.hideLoaderAction());
+    if (!getFormError) {
+      return;
+    }
+
     hasNavigated.current = true;
+    setShouldNavigateToHome(true);
   }, [getFormError]);
 
   const getActiveLoanForm = async () => {
@@ -31,7 +34,6 @@ const useAutoNavigation = () => {
       dispatch(
         BusinessProcessModule.actions.getProcessFormSuccessAction(taskForm),
       );
-      dispatch(LoaderModule.actions.hideLoaderAction());
     } catch (error) {
       dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
     }
@@ -41,9 +43,6 @@ const useAutoNavigation = () => {
     if (hasNavigated.current) {
       return;
     }
-
-    dispatch(LoaderModule.actions.showLoaderAction());
-
     getActiveLoanForm();
   }, []);
 
@@ -75,8 +74,6 @@ const useAutoNavigation = () => {
         setShouldNavigateToHome(true);
       }
       hasNavigated.current = true;
-    } else {
-      setShouldNavigateToHome(true);
     }
   }, [task]);
 
