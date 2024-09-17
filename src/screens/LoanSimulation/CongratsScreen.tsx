@@ -20,7 +20,7 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import LottieView from 'lottie-react-native';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Modal,
@@ -36,6 +36,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
+  const [isVisible, setIsVisible] = useState(true);
   const { layout, common, gutters, fonts, images } = useTheme();
   const ref = useRef<BottomSheetModal>(null);
 
@@ -126,9 +127,9 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         },
         queryParams: {
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId: task.taskId,
+          taskId: task?.taskId,
         },
-        id: task.taskId,
+        id: task?.taskId,
       }),
     );
 
@@ -170,6 +171,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     setTimeout(() => {
       ref.current?.present();
     }, 500);
+
+    setTimeout(() => {
+      setIsVisible(false);
+    }, 2000);
   }, []);
 
   return (
@@ -192,7 +197,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           speed={1.5}
         />
       </View>
-      <Modal visible animationType={'none'} transparent>
+      <Modal visible={isVisible} animationType={'none'} transparent>
         <LottieView
           autoPlay
           source={images.animations.confetti}
