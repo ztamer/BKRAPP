@@ -20,7 +20,6 @@ interface TaskProps {
   titleStyle?: StyleProp<TextStyle>;
   subTitleStyle?: StyleProp<TextStyle>;
   bgColor?: string;
-  paddingTop?: string;
   submissionData?: any;
   setFinalLoader?: Dispatch<SetStateAction<boolean>>;
 }
@@ -63,7 +62,6 @@ const TaskScreen = (props: TaskProps) => {
           setWebViewHeight={props?.setWebViewHeight}
           submissionData={props?.submissionData}
           bgColor={props?.bgColor}
-          paddingTop={props?.paddingTop}
           setFinalLoader={props?.setFinalLoader}
         />
       </View>

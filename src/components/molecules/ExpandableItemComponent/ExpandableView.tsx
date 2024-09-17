@@ -75,6 +75,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
           layout.itemsCenter,
           gutters.paddingLeft_10,
           gutters.paddingVertical_10,
+          gutters.paddingHorizontal_5,
         ]}>
         <BaseText
           weight={TextWeight.Bold}

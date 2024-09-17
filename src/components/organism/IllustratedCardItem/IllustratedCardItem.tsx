@@ -93,12 +93,12 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
                 borders.rounded_20,
                 backgrounds.primary,
                 gutters.paddingHorizontal_12,
-                gutters.paddingVertical_5,
+                gutters.paddingVertical_3,
                 gutters.marginTop_10,
-                gutters.marginBottom_10,
+                gutters.marginBottom_12,
               ]}>
               <BaseText
-                variant={TextVariant.M}
+                variant={TextVariant.S}
                 color={'primaryLime'}
                 weight={TextWeight.Medium}>
                 {badgeText}

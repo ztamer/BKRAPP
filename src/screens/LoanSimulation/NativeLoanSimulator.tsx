@@ -339,7 +339,7 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                width={moderateScale(343)}
+                width={moderateScale(324)}
                 label={'months'}
                 displayInterval
                 labelStyle={{ color: '#2C2C2C' }}

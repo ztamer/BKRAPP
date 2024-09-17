@@ -43,6 +43,7 @@ import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
+import { moderateScale } from '@/helpers/dim';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -367,7 +368,13 @@ const LoanSimulationScreen = ({
   }, []);
 
   const children = (
-    <View>
+    <View
+      style={{
+        marginTop:
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? moderateScale(-27)
+            : undefined,
+      }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
       )}

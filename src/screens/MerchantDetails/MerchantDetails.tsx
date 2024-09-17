@@ -1,10 +1,10 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
-  DownArrowIcon,
   DropDownArrowIcon,
   NetworkIcon,
   SendIcon,
+  SmallerDownArrowIcon,
 } from '@/components/atoms/Icons';
 import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyledIcon';
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
@@ -388,7 +388,6 @@ function MerchantDetailsScreen({
                 gutters.marginTop_24,
                 layout.justifyBetween,
                 layout.fullWidth,
-                gutters.paddingHorizontal_10,
               ]}>
               <View style={[layout.width80]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
@@ -409,6 +408,7 @@ function MerchantDetailsScreen({
                 layout.rowHCenter,
                 layout.justifyAround,
                 gutters.paddingTop_20,
+                gutters.columnGap_12,
               ]}>
               <BaseButton
                 type={'primary'}
@@ -527,6 +527,7 @@ function MerchantDetailsScreen({
                           display: isExpanded ? 'flex' : 'none',
                           flexDirection: 'row',
                           justifyContent: 'space-between',
+                          alignItems: 'center',
                         },
                       ]}>
                       <View style={{ flex: 1 }}>
@@ -579,6 +580,8 @@ function MerchantDetailsScreen({
                           layout.itemsCenter,
                           gutters.paddingTop_16,
                           common.borderSecondaryReset,
+                          gutters.columnGap_5,
+
                           {
                             width: Dim.getHorizontalDimension(90),
                           },
@@ -590,8 +593,7 @@ function MerchantDetailsScreen({
                           style={{ fontSize: moderateScale(16) }}>
                           {isExpanded ? 'View Less' : 'View More'}
                         </BaseText>
-
-                        <DownArrowIcon
+                        <SmallerDownArrowIcon
                           style={[
                             isExpanded &&
                               (layout.rotate180 as StyleProp<ViewStyle>),
@@ -608,7 +610,8 @@ function MerchantDetailsScreen({
             <View
               style={[
                 common.dividerLarge,
-                gutters.marginBottom_14,
+                gutters.marginBottom_18,
+                gutters.marginTop_10,
                 { width: Dim.getHorizontalDimension(400) },
               ]}
             />
@@ -634,8 +637,7 @@ function MerchantDetailsScreen({
                         borderWidth: 1,
                         borderColor: '#8ABABF',
                         borderRadius: 12,
-                        padding: 10,
-                        paddingHorizontal: 20,
+                        paddingHorizontal: 17,
                         height: moderateScale(56),
                         justifyContent: 'center',
                       }}>
@@ -645,7 +647,9 @@ function MerchantDetailsScreen({
                           layout.center,
                           layout.justifyBetween,
                         ]}>
-                        <BaseText variant={TextVariant.M}>
+                        <BaseText
+                          weight={TextWeight.SemiBold}
+                          variant={TextVariant.M}>
                           {selectedCurriculum ?? 'Education Level'}
                         </BaseText>
 
@@ -674,8 +678,7 @@ function MerchantDetailsScreen({
                           borderWidth: 1,
                           borderColor: '#8ABABF',
                           borderRadius: 12,
-                          padding: 10,
-                          paddingHorizontal: 20,
+                          paddingHorizontal: 17,
                           height: moderateScale(56),
                           justifyContent: 'center',
                         }}>
@@ -685,7 +688,9 @@ function MerchantDetailsScreen({
                             layout.center,
                             layout.justifyBetween,
                           ]}>
-                          <BaseText variant={TextVariant.M}>
+                          <BaseText
+                            weight={TextWeight.SemiBold}
+                            variant={TextVariant.M}>
                             {selectedAcademicYear ?? 'School year'}
                           </BaseText>
 
@@ -722,12 +727,23 @@ function MerchantDetailsScreen({
                     gutters.marginTop_12,
                   ]}>
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.minTuition || 0} EGP
+                    {selectedAcademicLevel.minTuition || 0}
                   </BaseText>
+
                   <BaseText> ~ </BaseText>
-                  <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.maxTuition || 0} EGP
-                  </BaseText>
+                  <View
+                    style={[layout.row, gutters.columnGap_5, layout.itemsEnd]}>
+                    <BaseText
+                      weight={TextWeight.Bold}
+                      style={{ fontSize: moderateScale(20) }}>
+                      {selectedAcademicLevel.maxTuition || 0}
+                    </BaseText>
+                    <BaseText
+                      weight={TextWeight.Bold}
+                      style={{ fontSize: moderateScale(16), paddingBottom: 1 }}>
+                      EGP
+                    </BaseText>
+                  </View>
                 </View>
               </>
             )}
@@ -751,7 +767,7 @@ function MerchantDetailsScreen({
               backgrounds.primary,
             ]}
             labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
-            width={Dim.getFullWidth() * 0.8}
+            width={Dim.getFullWidth() * 0.9}
             height={moderateScale(56)}
             withShadow
           />
