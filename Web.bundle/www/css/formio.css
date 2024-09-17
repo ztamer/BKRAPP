@@ -512,7 +512,7 @@ button.recalculate-button {
     margin-top: -27px !important;
 }
 .formio-component-LOAN_SIMULATION_FORM .card-body{
-    padding: 0.7rem 0.7rem 1rem 0.8rem !important
+    padding-top: 0 !important
 }
 .admin-fees-container .card-body{
     padding: 0 !important;

@@ -11,9 +11,7 @@ body {
 * {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
-.formio {
-    padding: 10px;
-}
+
 .input-group input,.form-group .form-control, .form-group .student-form-control {
     border: 1px solid #8ABABF;
     border-radius: 12px !important;
@@ -124,7 +122,7 @@ body {
 }
 
 /* Setting the formio background to transparent  */
-.formio div:not(.formio-component-fabMobileSlider div){
+.formio div:not(.formio-component-fabMobileSlider div):not(.choices__list):not(.choices__list--dropdown) {
     background: transparent;
 }
 
@@ -206,7 +204,7 @@ body {
 }
 .formio-component-fabMobileSlider label{
     color: #565656 !important;
-    padding-bottom: 0 !important;
+    padding-bottom: 4px !important;
 }
 
 /*  password rules checkbox  */
@@ -514,7 +512,7 @@ button.recalculate-button {
     margin-top: -27px !important;
 }
 .formio-component-LOAN_SIMULATION_FORM .card-body{
-    padding: 0.7rem 0.7rem 1rem 0.8rem !important
+    padding-top: 0 !important
 }
 .admin-fees-container .card-body{
     padding: 0 !important;
