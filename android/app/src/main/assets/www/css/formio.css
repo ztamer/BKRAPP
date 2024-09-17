@@ -11,9 +11,7 @@ body {
 * {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
-.formio {
-    padding: 10px;
-}
+
 .input-group input,.form-group .form-control, .form-group .student-form-control {
     border: 1px solid #8ABABF;
     border-radius: 12px !important;
@@ -118,7 +116,7 @@ body {
 }
 
 /* Setting the formio background to transparent  */
-.formio div:not(.formio-component-fabMobileSlider div){
+.formio div:not(.formio-component-fabMobileSlider div):not(.choices__list):not(.choices__list--dropdown) {
     background: transparent;
 }
 
