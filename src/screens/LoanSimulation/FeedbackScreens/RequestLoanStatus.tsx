@@ -1,0 +1,88 @@
+import {
+  BankIconRequest,
+  RequestLoanDetailsIcon,
+  WaitingIcon,
+} from '@/components/atoms/Icons';
+import { moderateScale } from '@/helpers/dim';
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export enum RequestLoanStatusEnum {
+  INFO = 'info',
+  INSTALL_PAYMENT = 'install_payment',
+  NEAREST_BRANCH = 'nearest_branch',
+}
+
+type StatusType = {
+  status?: RequestLoanStatusEnum;
+};
+
+export type RequestLoanStatusType = {
+  backgroundColor: string;
+  label: string;
+  icon: React.FC<any>;
+};
+
+const RequestLoanStatus = ({ status }: StatusType) => {
+  const getStyle = (): RequestLoanStatusType => {
+    switch (status) {
+      case RequestLoanStatusEnum.INFO:
+        return {
+          backgroundColor: '#DEEBED',
+          label:
+            'Your uploaded documents are currently being reviewed to help us enhance your loan amount.',
+          icon: WaitingIcon,
+        };
+      case RequestLoanStatusEnum.NEAREST_BRANCH:
+        return {
+          backgroundColor: '#FCEAD8',
+          label: 'Visit nearest Lime branch within 30 days.',
+          icon: BankIconRequest,
+        };
+
+      default:
+        return {
+          backgroundColor: '#FCEAD8',
+          label: 'Select your installment plan below.',
+          icon: RequestLoanDetailsIcon,
+        };
+    }
+  };
+
+  const customStyle = getStyle();
+
+  return (
+    <View
+      style={[
+        styles.buttonContainer,
+        { backgroundColor: customStyle.backgroundColor },
+      ]}>
+      <customStyle.icon />
+      <Text style={styles.buttonText}>{customStyle.label}</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  buttonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FCEAD8',
+    padding: moderateScale(10),
+    gap: 10,
+    borderRadius: 15,
+    width: '90%',
+    alignSelf: 'center',
+    marginVertical: moderateScale(25),
+  },
+  icon: {
+    marginRight: 10,
+  },
+  buttonText: {
+    fontSize: 16,
+    color: '#333',
+    flex: 1,
+  },
+});
+
+export default RequestLoanStatus;

@@ -8,6 +8,7 @@ import {
 import { Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { moderateScale } from '@/helpers/dim';
+import { formatCurrency } from '@/helpers/utils';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
@@ -208,6 +209,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           speed={1.5}
         />
       </Modal>
+
       <BottomSheetContainer
         name={'CONGRATS_MODAL'}
         ref={ref}
@@ -235,7 +237,9 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             handleClose={() => {
               ref?.current?.close();
             }}
-            actionText={t('congrats_screen.pre_approved_amount_success')}>
+            actionText={t('congrats_screen.pre_approved_amount_success', {
+              username: task?.data?.form_first_name ?? '',
+            })}>
             <View style={{ marginLeft: moderateScale(40), width: '100%' }}>
               <Text style={[gutters.marginTop_20, { color: '#565656' }]}>
                 {t('congrats_screen.pre_approved_amount')}
@@ -243,7 +247,12 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
               <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
                 <Text style={[fonts.bold, { fontSize: moderateScale(44) }]}>
-                  92,654
+                  {formatCurrency(
+                    parseFloat(
+                      (task?.data?.principal_approved_amount as string) ?? 0,
+                    ),
+                    true,
+                  )}
                 </Text>
                 <Text style={[fonts.bold, fonts.size_16, gutters.marginTop_20]}>
                   EGP

@@ -173,7 +173,7 @@
     "full_loan_amount": "Didn't get the full loan amount you wanted?",
     "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for a loan. Take the next step by selecting a suitable plan!",
     "pre_approved_amount": "Pre-approved loan amount",
-    "pre_approved_amount_success": "Congratulations, Ali!\nLoan request pre-approved."
+    "pre_approved_amount_success": "Congratulations, {{username}}!\nLoan request pre-approved."
   },
   "no_internet_screen": {
     "title": "No internet connection",

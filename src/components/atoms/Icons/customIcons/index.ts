@@ -38,3 +38,6 @@ export { default as CustomUploadIcon } from './UploadIcon.svg';
 export { default as CalendarIconYellow } from './calendar.svg';
 export { default as CancelIcon } from './CancelIcon.svg';
 export { default as RefreshIcon } from './refresh-icon.svg';
+export { default as RequestLoanDetailsIcon } from './RequestLoanDetailsCalendar.svg';
+export { default as WaitingIcon } from './WaitingIcon.svg';
+export { default as BankIconRequest } from './Bank.svg';
