@@ -152,5 +152,11 @@
       "section4": "Car license",
       "section5": "Club membership ID"
     }
+  },
+  "congrats_screen": {
+    "full_loan_amount": "لم تحصل على كامل مبلغ القرض الذي تريده؟",
+    "full_loan_amount_description": "يسعدنا أن نخبرك أنه قد تمت الموافقة المسبقة على قرضك. اتخذ الخطوة التالية من خلال اختيار الخطة المناسبة!",
+    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
+    "pre_approved_amount_success": "تهانينا، علي!\nتم الموافقة المسبقة على طلب القرض."
   }
 }

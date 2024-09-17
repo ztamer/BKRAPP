@@ -37,6 +37,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   );
   const dispatch = useDispatch();
   const { t } = useTranslation(['home']);
+
   useEffect(() => {
     if (
       isUserAuthenticated &&

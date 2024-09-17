@@ -21,6 +21,7 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import LottieView from 'lottie-react-native';
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Modal,
   Platform,
@@ -32,10 +33,11 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 
 const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const { layout, common, gutters, fonts, images } = useTheme();
-  const ref = useRef<BottomSheetModal>();
+  const ref = useRef<BottomSheetModal>(null);
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
@@ -165,8 +167,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   };
 
   useEffect(() => {
-    ref.current?.present();
-  });
+    setTimeout(() => {
+      ref.current?.present();
+    }, 500);
+  }, []);
 
   return (
     <View
@@ -221,15 +225,15 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             headerTextStyle={{
               flexWrap: 'nowrap',
               paddingTop: moderateScale(15),
-              width: moderateScale(350),
+              width: moderateScale(330),
             }}
             handleClose={() => {
               ref?.current?.close();
             }}
-            actionText={'Congratulations, Ali!\nLoan request pre-approved.'}>
+            actionText={t('congrats_screen.pre_approved_amount_success')}>
             <View style={{ marginLeft: moderateScale(40), width: '100%' }}>
               <Text style={[gutters.marginTop_20, { color: '#565656' }]}>
-                Pre-approved loan amount
+                {t('congrats_screen.pre_approved_amount')}
               </Text>
 
               <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
@@ -248,8 +252,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
                   gutters.marginTop_10,
                   { width: moderateScale(330) },
                 ]}>
-                We are pleased to inform you that you have been preapproved for
-                a loan. Take the next step by selecting a suitable plan!
+                {t('congrats_screen.full_loan_amount_description')}
               </Text>
             </View>
             <View
@@ -276,7 +279,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
                 },
                 fonts.size_16,
               ]}>
-              {`Didn't get the full loan amount you wanted?`}
+              {t('congrats_screen.full_loan_amount')}
             </Text>
 
             <BaseButton

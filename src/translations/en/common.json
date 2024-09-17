@@ -168,5 +168,11 @@
       "section5": "Club membership ID"
     }
   },
-  "list_end": "You've reached the end of the list"
+  "list_end": "You've reached the end of the list",
+  "congrats_screen": {
+    "full_loan_amount": "Didn't get the full loan amount you wanted?",
+    "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for a loan. Take the next step by selecting a suitable plan!",
+    "pre_approved_amount": "Pre-approved loan amount",
+    "pre_approved_amount_success": "Congratulations, Ali!\nLoan request pre-approved."
+  }
 }
