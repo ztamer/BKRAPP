@@ -20,7 +20,7 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import LottieView from 'lottie-react-native';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Modal,
@@ -167,10 +167,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     }, 500);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setTimeout(() => {
       ref.current?.present();
-    }, 500);
+    }, 50);
 
     setTimeout(() => {
       setIsVisible(false);
