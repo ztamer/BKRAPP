@@ -393,7 +393,8 @@ button.recalculate-button {
     border: 0 !important;
     background: transparent !important;
     padding: 0 !important;
-    margin-top: 6px;
+    padding-bottom: 17px !important;
+    margin-top: 13px !important;
 }
 .view_fees .card > div:first-child {
     display: flex !important;
@@ -512,7 +513,7 @@ button.recalculate-button {
     margin-top: -27px !important;
 }
 .formio-component-LOAN_SIMULATION_FORM .card-body{
-    padding-top: 0 !important
+    padding: 0 1.3rem 2rem 1.3rem !important
 }
 .admin-fees-container .card-body{
     padding: 0 !important;
@@ -531,4 +532,3 @@ button.recalculate-button {
 .view_fees .btn{
     height: auto !important;
 }
-
