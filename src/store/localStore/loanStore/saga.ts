@@ -121,13 +121,13 @@ function* initiatePayment({
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const currentActiveLoan: string = yield loanServices.initiateLoanPayment({
+    const sessionId: string = yield loanServices.initiateLoanPayment({
       amount: parseFloat(payload?.amount),
     });
     yield put(
       successInitiatePaymentAction({
         ...payload,
-        sessionId: currentActiveLoan,
+        sessionId,
       }),
     );
   } catch (e) {

@@ -46,7 +46,7 @@ const initialState = {
   currentStep: null,
   termsAndConditions: null,
   documentsList: [],
-  cardsList: null,
+  cardsList: [],
   biometricDetails: null,
   biometricSecret: null,
   faqList: null,

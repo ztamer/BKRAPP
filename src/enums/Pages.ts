@@ -50,6 +50,7 @@ export enum Modals {
   PIN_CODE_MODAL = 'PinCodeModal',
   FILTER_MODAL = 'FilterModal',
   PARTNERS_MODAL = 'PartnersModal',
+  SAVE_CARD_MODAL = 'SaveCardModal',
   INFORMATION_MODAL = 'InformationModal',
   ENHANCE_LOAN_MODAL = 'EnhanceLoanModal',
   EDIT_MARTIAL_STATUS = 'EditMartialStatus',

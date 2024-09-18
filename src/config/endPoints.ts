@@ -279,6 +279,8 @@ export const APIS = {
       INITIATE_PAYMENT: {
         url: `${API_BASIC_URL.SECURED_API}payment/session`,
         method: 'GET',
+        useMock: true,
+        mock: 'SESSION2K24',
       },
       MAKE_PAYMENT: {
         url: `${API_BASIC_URL.SECURED_API}payment/pay`,
@@ -301,7 +303,7 @@ export const APIS = {
       GET_LOANS_LIST: {
         url: `${API_BASIC_URL.SECURED_API}payment/allocations`,
         method: 'GET',
-        useMock: false,
+        useMock: true,
         mock: LoansMock.LoansRequests,
       },
       GET_LOAN_DETAILS: {
@@ -412,7 +414,7 @@ export const APIS = {
       LIST: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/get`,
         method: 'GET',
-        useMock: false,
+        useMock: true,
         mock: Mock.MockedPaymentCards,
       },
       DELETE: {

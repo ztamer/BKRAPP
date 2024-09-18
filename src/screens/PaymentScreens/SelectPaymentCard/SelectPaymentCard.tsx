@@ -1,17 +1,22 @@
 import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
-import { SafeScreen } from '@/components/template';
-import { Pages } from '@/enums/Pages';
+import { BottomSheetContainer, SafeScreen } from '@/components/template';
+import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen';
+import { Modals, Pages } from '@/enums/Pages';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
+import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
+import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import React from 'react';
+import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, TouchableOpacity, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
+import SaveCardConfirmationModal from './SaveCardConfirmationModal';
 
 export interface ICard {
   cardNumber: string;
@@ -22,27 +27,21 @@ export interface ICard {
 
 const SelectPaymentCard = ({
   navigation,
+  route,
 }: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
   const { loanId } = useLoanInstallments();
+  const { enteredPaymentAmount } = route.params;
   const { t } = useTranslation(['loan', 'common']);
-  const savedCardsMock: ICard[] = [
-    {
-      cardNumber: 'xxxx 8456',
-      name: 'Visa card',
-      default: true,
-      token: 'azertyuikjhgsdfdghjkl',
-    },
-    {
-      cardNumber: 'xxxx 1024',
-      token: 'azertyuikjhgsdfghjkl',
-      name: 'Personal expenses card',
-      default: false,
-    },
-  ];
-
-  // const dispatch = useDispatch();
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
+  const savedUserMasterCards = useSelector(getCardsSelector);
+  const dispatch = useDispatch();
+  const saveCardModalRef = useRef<BottomSheetModal>(null);
+
+  useEffect(() => {
+    dispatch(getSavedCardsAction({ customerId: 123 }));
+  }, []);
+
   const handlePayBtn = () => {
     Alert.alert(
       'Not available',
@@ -65,10 +64,17 @@ const SelectPaymentCard = ({
   };
 
   const handlePayWithNewCard = () => {
-    if (intObjPayment) {
-      navigation.navigate(Pages.PAYMENT_PAGE);
-    }
+    saveCardModalRef.current?.present();
   };
+
+  useEffect(() => {
+    if (intObjPayment?.sessionId) {
+      saveCardModalRef?.current?.close();
+      setTimeout(() => {
+        navigation.navigate(Pages.PAYMENT_PAGE);
+      }, 1000);
+    }
+  }, [intObjPayment?.sessionId]);
 
   return (
     <SafeScreen title={t('make_payment.pay_with_card')} displayBackIcon>
@@ -91,18 +97,18 @@ const SelectPaymentCard = ({
           </View>
           <View style={[gutters.rowGap_20]}>
             <AnimatedSelect<string>
-              defaultValue={savedCardsMock[0]?.cardNumber}
+              defaultValue={savedUserMasterCards?.[0]?.id?.toString()}
               renderCustomComponent={({ label, value }) => {
-                const isDefault = savedCardsMock?.find(
-                  item => item?.cardNumber === value,
-                )?.default;
+                const savedCard = savedUserMasterCards?.find(
+                  item => item?.id?.toString() === value,
+                );
                 return (
                   <View>
                     <View style={[layout.rowHCenter, gutters.columnGap_5]}>
                       <BaseText variant={TextVariant.M} style={[fonts.bold]}>
                         {label}
                       </BaseText>
-                      {isDefault && (
+                      {savedCard?.isDefault && (
                         <View
                           style={[
                             backgrounds.primaryLimeDark,
@@ -119,14 +125,18 @@ const SelectPaymentCard = ({
                       )}
                     </View>
                     <BaseText variant={TextVariant.M}>
-                      {t('make_payment.ends_with', { cardNumber: value })}
+                      {t('make_payment.ends_with', {
+                        cardNumber: `****${
+                          savedCard?.mastercardHashedNumber?.slice(-4) ?? 'N/A'
+                        }`,
+                      })}
                     </BaseText>
                   </View>
                 );
               }}
-              options={savedCardsMock?.map(item => ({
-                label: item?.name,
-                value: item?.cardNumber,
+              options={savedUserMasterCards?.map(item => ({
+                label: item?.holderName,
+                value: item?.id?.toString(),
               }))}
               onChange={selectedValue => {
                 console.info('selectedValue', selectedValue);
@@ -167,6 +177,23 @@ const SelectPaymentCard = ({
           />
         </View>
       </View>
+
+      <BottomSheetContainer
+        name={Modals.SAVE_CARD_MODAL}
+        ref={saveCardModalRef}
+        handleComponent={EmptyViewComponent}
+        enableDismissOnClose
+        onDismiss={() =>
+          saveCardModalRef &&
+          saveCardModalRef.current &&
+          saveCardModalRef.current.close()
+        }
+        snapPoints={[SCREEN_HEIGHT / 3.5, '50%']}>
+        <SaveCardConfirmationModal
+          enteredPaymentAmount={enteredPaymentAmount}
+          onClose={() => saveCardModalRef?.current?.close()}
+        />
+      </BottomSheetContainer>
     </SafeScreen>
   );
 };

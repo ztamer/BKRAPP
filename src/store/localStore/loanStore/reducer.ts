@@ -21,6 +21,7 @@ import {
   GET_LOANS_LIST_SUCCESS,
   INITIATE_LOAN_PAYMENT,
   INITIATE_LOAN_PAYMENT_ERROR,
+  INITIATE_LOAN_PAYMENT_RESET,
   INITIATE_LOAN_PAYMENT_SUCCESS,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
@@ -96,6 +97,10 @@ export const loanReducer = produce(
       case INITIATE_LOAN_PAYMENT_SUCCESS:
         draft.loading = false;
         draft.initiatePaymentObj = action.payload;
+        break;
+      case INITIATE_LOAN_PAYMENT_RESET:
+        draft.loading = false;
+        draft.initiatePaymentObj = null;
         break;
       case MAKE_LOAN_PAYMENT_NEW_CARD:
         draft.isPaymentLoading = true;

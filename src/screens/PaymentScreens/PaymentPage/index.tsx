@@ -3,7 +3,10 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
-import { makeNewCardPaymentAction } from '@/store/localStore/loanStore/action';
+import {
+  makeNewCardPaymentAction,
+  resetInitiatePaymentAction,
+} from '@/store/localStore/loanStore/action';
 import {
   getPaymentFailureSelector,
   getPaymentInitiatorSelector,
@@ -54,6 +57,9 @@ const PaymentPage = ({
         }
       });
     }
+    return () => {
+      dispatch(resetInitiatePaymentAction());
+    };
   }, [payloadSuccessPayload?.paymentStatus, paymentProcessStatus]);
 
   return (
