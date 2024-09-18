@@ -174,7 +174,7 @@ function LoanStackNavigator() {
   const { variant } = useTheme();
   return (
     <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
-      {isUserAuthenticated ? (
+      {!isUserAuthenticated ? (
         <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
       ) : (
         <Stack.Group>
