@@ -31,6 +31,16 @@ class GlobalApplicationContext
 {
   globalState = MainModule.GlobalState.getInstance(this, activeModules);
 
+  private disableOtpChallengeErrorInternal = false;
+
+  get disableOtpChallengeError(): boolean {
+    return this.disableOtpChallengeErrorInternal;
+  }
+
+  set disableOtpChallengeError(value: boolean) {
+    this.disableOtpChallengeErrorInternal = value;
+  }
+
   setCurrentLanguage(language: string): void {
     // Implementation of setCurrentLanguage method
     void getI18n().changeLanguage(language);
@@ -91,6 +101,11 @@ class GlobalApplicationContext
     } else {
       data.message =
         responseMessage || 'Something went wrong, please try again later';
+    }
+
+    if (response?.statusCode === 'OTP.300' && this.disableOtpChallengeError) {
+      this.disableOtpChallengeError = false;
+      return;
     }
 
     this.globalState.getStore().dispatch(showAlertAction(data));

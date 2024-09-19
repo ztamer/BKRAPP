@@ -1,0 +1,100 @@
+import { Workflows } from '@/enums/Workflows';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { UserIdentityModule } from '@/store/localStore';
+import { setOtpTypeAction } from '@/store/localStore/userIdentityStore/action';
+import { OtpType } from '@/store/localStore/userIdentityStore/types';
+import {
+  BusinessProcessModule,
+  ChallengesModule,
+  CommonModule,
+} from '@retail/rise-frontend-state-management';
+import { useDispatch, useSelector } from 'react-redux';
+
+const useOTPChallengeMethods = () => {
+  const dispatch = useDispatch();
+
+  const taskData = useSelector(
+    UserIdentityModule.selectors.getTaskDataSelector,
+  );
+
+  // OTP Challenge selectors
+  const otpChallenge = useSelector(CommonModule.selectors.getOtpSelector);
+  const isOTPResendLoading = useSelector(
+    ChallengesModule.selectors.getIsLoadings,
+  );
+  const isResendOTP = useSelector(ChallengesModule.selectors.getResendOtp);
+  const isOTPValidationLoading = useSelector(
+    CommonModule.selectors.getValidateChallengeLoader,
+  );
+
+  // Task selectors
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const otpType = useSelector(UserIdentityModule.selectors.getOtpTypeSelector);
+  const otpEmail: string | null = useSelector(
+    UserIdentityModule.selectors.getOtpEmailSelector,
+  );
+  const otpPhone: string | null = useSelector(
+    UserIdentityModule.selectors.getOtpPhoneSelector,
+  );
+
+  // actions
+  const submitOTPChallenge = (code: string, action?: () => void) => {
+    otpChallenge?.customSubmitChallengeAnswer(code, action);
+  };
+
+  const resendOtp = () => {
+    dispatch(
+      ChallengesModule.actions.resendOtp({
+        uuid: otpChallenge?.initialResponse?.uuid,
+        key: otpChallenge?.initialResponse?.encryptionKey,
+      }),
+    );
+  };
+
+  const handleChangeEmailOrPhone = (type: OtpType, value: string) => {
+    globalApplicationContext.disableOtpChallengeError = true;
+    dispatch(setOtpTypeAction(type));
+    dispatch(
+      type === 'email'
+        ? UserIdentityModule.actions.setOtpEmailAction(value)
+        : UserIdentityModule.actions.setOtpPhoneAction(value),
+    );
+  };
+
+  const handleRecipientChange = () => {
+    dispatch(
+      BusinessProcessModule.actions.continueProcessAction({
+        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+        request: {
+          additionalData: {
+            ...taskData,
+            form_mobile_number: otpType === 'phone' ? otpPhone : undefined,
+            form_email: otpType === 'email' ? otpEmail : undefined,
+          },
+        },
+        queryParams: {
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          taskId: task && task?.taskId,
+        },
+        id: task && task?.taskId,
+      }),
+    );
+  };
+
+  return {
+    resendOtp,
+    isResendOTP,
+    isOTPResendLoading,
+    isOTPValidationLoading,
+    otpChallenge,
+    submitOTPChallenge,
+    handleChangeEmailOrPhone,
+    otpType,
+    otpEmail,
+    otpPhone,
+    taskData,
+    handleRecipientChange,
+  };
+};
+
+export default useOTPChallengeMethods;

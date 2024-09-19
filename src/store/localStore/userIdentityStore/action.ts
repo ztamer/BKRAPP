@@ -28,6 +28,10 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  SET_OTP_EMAIL,
+  SET_OTP_PHONE,
+  SET_OTP_TYPE,
+  SET_TASK_DATA_TO_BE_SUBMITTED,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -38,7 +42,7 @@ import {
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
-import { ValifyConfigResponse } from './types';
+import { OtpType, ValifyConfigResponse } from './types';
 
 export const getTermsConditionsByNameAction = (payload: { name: string }) => ({
   type: GET_TERMS_CONDITIONS_BY_NAME,
@@ -214,4 +218,24 @@ export const successGetFAQsAction = (response: any) => ({
 export const errorGetFAQsAction = (error: any) => ({
   type: GET_FAQS_ERROR,
   payload: error,
+});
+
+export const setOtpEmailAction = (email: string) => ({
+  type: SET_OTP_EMAIL,
+  payload: email,
+});
+
+export const setOtpPhoneAction = (phone: string) => ({
+  type: SET_OTP_PHONE,
+  payload: phone,
+});
+
+export const setOtpTypeAction = (type: OtpType) => ({
+  type: SET_OTP_TYPE,
+  payload: type,
+});
+
+export const setTaskDataToBeSubmittedAction = (data: any) => ({
+  type: SET_TASK_DATA_TO_BE_SUBMITTED,
+  payload: data,
 });

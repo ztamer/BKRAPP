@@ -22,7 +22,7 @@ export enum Pages {
   MANAGE_SAVED_CARDS = 'ManageSavedCards',
   EDIT_MOBILE_OR_EMAIL = 'EditEmailMobile',
   EDIT_PASSWORD = 'EditPassword',
-  VERIFY_MOBILE_OR_EMAIL = 'VerifyMobileNumberOrEmail',
+  CHANGE_MOBILE_OR_EMAIL = 'ChangeMobileNumberOrEmail',
   TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
   LOADING = 'LoadingScreen',

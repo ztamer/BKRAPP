@@ -13,7 +13,6 @@ import Instana from '@instana/react-native-agent';
 import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
 import { GlobalLoader } from '@/components/molecules';
-import { OtpModal } from './components/organism';
 import { defaultDeeplinkHandle } from './navigators/utils';
 
 export const storage = sharedLocalStorage;
@@ -43,7 +42,6 @@ function App() {
               <BottomSheetModalProvider>
                 <ApplicationNavigator />
                 <GlobalLoader />
-                <OtpModal />
               </BottomSheetModalProvider>
             </Provider>
           </ThemeProvider>

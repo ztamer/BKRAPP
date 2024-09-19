@@ -2,6 +2,7 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  CLEAR_OTP_DATA,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -30,6 +31,10 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  SET_OTP_EMAIL,
+  SET_OTP_PHONE,
+  SET_OTP_TYPE,
+  SET_TASK_DATA_TO_BE_SUBMITTED,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -52,6 +57,10 @@ const initialState = {
   faqList: null,
   valifyConfig: null,
   termsAndConditionsByName: null,
+  otpEmail: null,
+  otpPhone: null,
+  otpType: 'email',
+  taskData: null,
 };
 
 export const UserIdentityReducer = produce(
@@ -178,6 +187,28 @@ export const UserIdentityReducer = produce(
       case GET_TERMS_CONDITIONS_BY_NAME_ERROR:
         draft.loading = false;
         draft.error = action.payload;
+        break;
+
+      case SET_OTP_TYPE:
+        draft.otpType = action.payload;
+        break;
+
+      case SET_OTP_EMAIL:
+        draft.otpEmail = action.payload;
+        break;
+      case SET_OTP_PHONE:
+        draft.otpPhone = action.payload;
+        break;
+
+      case SET_TASK_DATA_TO_BE_SUBMITTED:
+        draft.taskData = action.payload;
+        break;
+
+      case CLEAR_OTP_DATA:
+        draft.otpEmail = null;
+        draft.otpPhone = null;
+        draft.otpType = 'email';
+        draft.taskData = null;
         break;
 
       default:

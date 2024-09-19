@@ -59,13 +59,23 @@
     "EnterOTP": "Enter your OTP code"
   },
   "OTPScreen": {
+    "phone_title": "Verify number",
+    "email_title": "Verify email",
     "phone_verification_title": "Phone Verification",
     "pass_code_title": "Add passcode",
-    "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next times.",
+    "pass_code_description": "You will use this code in case of reopen the app instead of OTP, next time.",
     "otp_description": "We Will send you a one time password on this Mobile Number",
     "SendOTP": "Resend Code",
-    "DontHaveOTP": "Didn't receive an OTP ?",
+    "ResendCode": "Resend Code in",
+    "DontHaveOTP": "Didn't receive an OTP?",
     "CheckSMS": "Check your SMS",
-    "CheckEmail": "Check your e-mail"
+    "CheckEmail": "Check your inobx",
+    "email_description": "We’ve sent you a message with an OTP to your email address ",
+    "phone_description": "We’ve sent you an OTP message to your number ending in ",
+    "incorrect_email_question": "Incorrect email address? ",
+    "incorrect_phone_question": "Incorrect phone number?",
+    "change_email": "Change Email",
+    "change_phone": "Change Number",
+    "enter_code": "Enter code"
   }
 }

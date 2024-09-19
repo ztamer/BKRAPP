@@ -6,6 +6,8 @@ import {
 } from '@retail/rise-frontend-state-management';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import activeModules from '@/store/modules';
+import { navigationRef } from '@/navigators/utils';
+import { Modals } from '@/enums/Pages';
 
 export class OtpChallengeHandler extends CoreChallengeHandler {
   globalState = MainModule.GlobalState.getInstance(
@@ -24,6 +26,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
     this.globalState
       .getStore()
       .dispatch(CommonModule.actions.commonStartOtpChallengeAction(this));
+    navigationRef?.current?.navigate(Modals.OTP_MODAL);
   }
 
   cancelChallenge() {

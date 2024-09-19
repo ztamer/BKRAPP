@@ -66,7 +66,9 @@
     "SendOTP": "إعادة إرسال OTP",
     "CheckSMS": "Check your SMS",
     "CheckEmail": "Check your e-mail",
-    "DontHaveOTP": "ليس لديك OTP"
+    "DontHaveOTP": "ليس لديك OTP",
+    "email_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى عنوان بريدك الإلكتروني",
+    "phone_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى رقم هاتفك"
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW​": {

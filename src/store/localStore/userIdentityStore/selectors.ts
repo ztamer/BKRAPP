@@ -1,6 +1,6 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import { VALIFY_KEY_IN_STORE } from './constant';
-import { Term } from './types';
+import { OtpType, Term } from './types';
 
 export const getCurrentStepSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.currentStep;
@@ -36,4 +36,20 @@ export const getValifyConfigSelector = (state: any) => {
 
 export const getTermsConditionByNameSelector = (state: any): Term => {
   return state[VALIFY_KEY_IN_STORE]?.termsAndConditionsByName;
+};
+
+export const getOtpPhoneSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.otpPhone;
+};
+
+export const getOtpEmailSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.otpEmail;
+};
+
+export const getOtpTypeSelector = (state: any): OtpType => {
+  return state[VALIFY_KEY_IN_STORE]?.otpType;
+};
+
+export const getTaskDataSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.taskData;
 };

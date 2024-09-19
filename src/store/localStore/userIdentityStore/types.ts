@@ -15,3 +15,5 @@ export interface Term {
     en: string;
   };
 }
+
+export type OtpType = 'email' | 'phone';

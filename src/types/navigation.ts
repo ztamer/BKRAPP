@@ -26,11 +26,7 @@ export type ApplicationStackParamList = {
   [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
   [Pages.NOTIFICATION_SCREEN]: undefined;
-  [Pages.VERIFY_MOBILE_OR_EMAIL]: {
-    mobileNumber?: string;
-    email?: string;
-    isMobileEdit: boolean;
-  };
+  [Pages.CHANGE_MOBILE_OR_EMAIL]: undefined;
 };
 export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;

@@ -1,67 +1,213 @@
-import React, { useEffect, useRef } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Modal, TouchableWithoutFeedback, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Modals, Pages } from '@/enums/Pages';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import { ApplicationStackParamList } from '@/types/navigation';
-import { moderateScale } from '@/helpers/dim';
-import { BaseButton } from '@/components/atoms';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import { BottomSheetContainer } from '@/components/template';
-import { PINCodeInput } from '@/components/organism';
-import { LoggerService } from '@platform/rise-frontend-core';
+import { BackIcon, CloseIcon } from '@/components/atoms/Icons';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import LottieView from 'lottie-react-native';
+import { Spacer } from '@/components/molecules';
+import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
+import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
   Modals.OTP_MODAL
 >;
-const EmptyViewComponent = () => <View />;
 const OTPModal = () => {
-  const { layout, common, gutters } = useTheme();
+  const { gutters, layout, fonts, images } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
-  const { t } = useTranslation(['login', 'common']);
-  const handleButtonPress = () => {
-    navigation.navigate(Pages.LOAN_VALIDATION_SCREEN, {
-      requestedAmount: '3000000',
-    });
-  };
-  const modalRef = useRef<BottomSheetModal>(null);
-  const closeBottomSheet = () => {
-    if (modalRef.current) {
-      modalRef.current.close();
-    }
-  };
+  const { t } = useTranslation(['login']);
+  const [isOpen, setOpen] = useState<boolean>(false);
+
+  const modalRef = useRef<Modal>(null);
+
   useEffect(() => {
     if (modalRef.current) {
-      modalRef.current.present();
+      setOpen(true);
     }
   }, [modalRef]);
+
+  const {
+    otpEmail: email,
+    otpPhone: mobileNumber,
+    otpType,
+    otpChallenge,
+    submitOTPChallenge,
+  } = useOTPChallengeMethods();
+
+  const isMobileEdit = otpType === 'phone';
+
+  useEffect(() => {
+    otpChallenge ? setOpen(true) : setOpen(false);
+  }, [otpChallenge]);
+
   const handleFulfill = (code: string) => {
-    LoggerService.log('pin code ===', code);
+    submitOTPChallenge(code);
   };
+
+  const handleClose = () => {
+    otpChallenge?.cancelChallenge?.();
+    setOpen(false);
+  };
+
+  const formatMobileNumber = (phoneNumber: string | null) => {
+    return phoneNumber ? `****${phoneNumber.slice(-4)}` : '';
+  };
+
+  const formatEmail = (emailAddress: string | null) => {
+    if (!emailAddress) return '';
+    const [localPart, domain] = emailAddress.split('@');
+    return `${localPart[0]}****${localPart[localPart.length - 1]}@${domain}`;
+  };
+
   return (
-    <BottomSheetContainer
-      name={Modals.OTP_MODAL}
-      backDropColor={'#F8F8F8'}
-      ref={modalRef}
-      handleComponent={EmptyViewComponent}
-      enableDismissOnClose
-      onDismiss={closeBottomSheet}
-      snapPoints={['90%']}>
-      <BottomSheetView
-        style={[layout.colCenter, common.roundTopBox20, layout.flex_1]}>
-        <PINCodeInput onFulfill={handleFulfill} isBottomSheet showTimer />
-        <BaseButton
-          onPress={handleButtonPress}
-          label={t('common:Submit')}
-          style={[gutters.marginVertical_80]}
-          width={moderateScale(250)}
-          height={moderateScale(48)}
-        />
-      </BottomSheetView>
-    </BottomSheetContainer>
+    <Modal visible={isOpen}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: '#F9FBEA',
+        }}>
+        <View
+          style={[
+            {
+              paddingHorizontal: Dim.getHorizontalDimension(20),
+              height: Dim.getFullHeight() * 0.7,
+              width: Dim.getFullWidth(),
+            },
+          ]}>
+          {/* Title Section */}
+          <View
+            style={[
+              layout.row,
+              layout.justifyBetween,
+              layout.itemsCenter,
+              {
+                marginVertical: Dim.getDimension(20),
+              },
+            ]}>
+            {isMobileEdit && (
+              <TouchableWithoutFeedback
+                style={[layout.flex_1]}
+                onPress={handleClose}>
+                <BackIcon />
+              </TouchableWithoutFeedback>
+            )}
+            <View
+              style={[layout.flex_1, layout.center, { alignSelf: 'center' }]}>
+              <BaseText
+                weight={TextWeight.Bold}
+                textAlign={'center'}
+                ellipsizeMode={'tail'}
+                style={{ alignSelf: 'center' }}
+                numberOfLines={1}>
+                {isMobileEdit
+                  ? t('OTPScreen.phone_title')
+                  : t('OTPScreen.email_title')}
+              </BaseText>
+            </View>
+            {!isMobileEdit && (
+              <TouchableWithoutFeedback
+                style={[layout.flex_1]}
+                onPress={handleClose}>
+                <CloseIcon />
+              </TouchableWithoutFeedback>
+            )}
+          </View>
+          {/* Body section */}
+          <View
+            style={[
+              layout.justifyBetween,
+              gutters.rowGap_14,
+              {
+                flex: 1,
+                marginTop: Dim.getDimension(30),
+              },
+            ]}>
+            <View style={[layout.center]}>
+              <LottieView
+                autoPlay
+                source={images.animations.wobblingLemon}
+                style={{ width: moderateScale(180), height: moderateScale(80) }}
+              />
+              <Spacer height={Dim.getDimension(16)} />
+              <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+                {isMobileEdit
+                  ? t('OTPScreen.CheckSMS')
+                  : t('OTPScreen.CheckEmail')}
+              </BaseText>
+            </View>
+            {/* Small description section */}
+            <BaseText textAlign={'center'}>
+              <BaseText
+                style={{ lineHeight: 24 }}
+                variant={TextVariant.XM}
+                weight={TextWeight.Regular}
+                textAlign={'center'}>
+                {t('OTPScreen.phone_description')}
+                <BaseText
+                  style={{ marginTop: Dim.getDimension(5) }}
+                  weight={TextWeight.Bold}
+                  variant={TextVariant.XM}
+                  textAlign={'center'}>
+                  {isMobileEdit
+                    ? formatMobileNumber(mobileNumber)
+                    : formatEmail(email)}
+                  .
+                </BaseText>
+              </BaseText>
+            </BaseText>
+            {/* Incorrect phone or email section */}
+            <View
+              style={[
+                layout.row,
+                layout.justifyBetween,
+                gutters.paddingHorizontal_30,
+              ]}>
+              <BaseText
+                variant={TextVariant.XM}
+                weight={TextWeight.Regular}
+                textAlign={'center'}>
+                {isMobileEdit
+                  ? t('OTPScreen.incorrect_phone_question')
+                  : t('OTPScreen.incorrect_email_question')}{' '}
+              </BaseText>
+              <BaseText
+                style={[
+                  fonts.textUnderLine,
+                  fonts.primary,
+                  gutters.marginLeft_5,
+                ]}
+                onPress={() => {
+                  handleClose();
+                  navigation.navigate(Pages.CHANGE_MOBILE_OR_EMAIL);
+                }}
+                weight={TextWeight.Bold}
+                variant={TextVariant.XM}>
+                {isMobileEdit
+                  ? t('OTPScreen.change_phone')
+                  : t('OTPScreen.change_email')}
+              </BaseText>
+            </View>
+
+            <BaseText
+              variant={TextVariant.XM}
+              style={{ lineHeight: 24 }}
+              textAlign={'center'}>
+              {t('OTPScreen.enter_code')}
+            </BaseText>
+          </View>
+          <View style={{ flex: 1 }}>
+            <PinCodeInput onFulfill={handleFulfill} showTimer />
+          </View>
+        </View>
+      </View>
+    </Modal>
   );
 };
 export default OTPModal;

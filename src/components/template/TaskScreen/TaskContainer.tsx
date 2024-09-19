@@ -10,6 +10,8 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { TaskHeader, TaskView } from '@/components/molecules';
 import { OnboardingForms } from '@/enums/Workflows';
+import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
+import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -50,6 +52,9 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   const getProcessTaskSelector: any = useSelector(
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
+
+  const { handleChangeEmailOrPhone } = useOTPChallengeMethods();
+
   //TODO: remove this
   useEffect(() => {
     if (submitListener) {
@@ -117,6 +122,23 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         const parsedForm = JSON.parse(task.form);
         if (parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0) {
           setFinalLoader?.(true);
+        }
+        if (
+          parsedForm.name === OnboardingForms.REGISTRATION_FORM ||
+          parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
+        ) {
+          const field =
+            parsedForm.name === OnboardingForms.REGISTRATION_FORM
+              ? 'phone'
+              : 'email';
+
+          const value: string =
+            parsedForm.name === OnboardingForms.REGISTRATION_FORM
+              ? data.form_mobile_number
+              : data.form_email;
+
+          handleChangeEmailOrPhone(field, value);
+          dispatch(setTaskDataToBeSubmittedAction(data));
         }
       }
 

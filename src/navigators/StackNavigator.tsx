@@ -5,6 +5,7 @@ import { navigationRef } from '@/navigators/utils';
 import {
   AdvancePayment,
   BranchLocatorScreen,
+  ChangeMobileNumberOrEmail,
   DependentDetails,
   EditEmailMobile,
   EditPassword,
@@ -36,7 +37,6 @@ import {
   UploadedDocuments,
   UserInformationScreen,
   UserProfileDetails,
-  VerifyMobileNumberOrEmail,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
@@ -140,8 +140,8 @@ function MainStackNavigator() {
         component={SimulatorStackNavigator}
       />
       <Stack.Screen
-        name={Pages.VERIFY_MOBILE_OR_EMAIL}
-        component={VerifyMobileNumberOrEmail}
+        name={Pages.CHANGE_MOBILE_OR_EMAIL}
+        component={ChangeMobileNumberOrEmail}
       />
       <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
