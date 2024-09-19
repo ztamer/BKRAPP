@@ -1,4 +1,3 @@
-import { ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -6,7 +5,8 @@ import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { ImageResult } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -24,11 +24,14 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   direction,
   item,
 }) => {
+  const { fonts, layout, borders, backgrounds, gutters } = useTheme();
+
   const [logoData, setLogoData] = useState<ImageResult | null>(null);
   const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
   const isHorizontal = direction === Direction.HORIZONTAL;
+
   useEffect(() => {
     if (item && item?.merchant?.logo !== null) {
       const fetchLogo = async () => {
@@ -66,26 +69,31 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         );
       }
       return (
-        <Image
-          source={{ uri: `data:image/png;base64,${logoData.content}` }}
+        <FastImage
+          source={{
+            uri: `data:image/png;base64,${logoData.content}`,
+            priority: FastImage.priority.normal,
+          }}
           style={[styles.image, borders.rounded_8]}
-          onError={e => {
-            console.error('Error loading image:', e);
+          onError={() => {
+            console.error(
+              'Error loading image: ',
+              item.merchant.logo as string,
+            );
             setErrorLoadingLogo(true);
           }}
-          resizeMode={'contain'}
+          resizeMode={FastImage.resizeMode.contain}
         />
       );
     }
     return (
-      <ImageVariant
+      <FastImage
         source={require('@/__mocks__/images/home/BIS.png')}
         style={[styles.image, borders.rounded_8]}
       />
     );
   };
 
-  const { fonts, layout, borders, backgrounds, gutters } = useTheme();
   return (
     <TouchableOpacity
       onPress={navigateToDetails}
@@ -147,6 +155,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
     </TouchableOpacity>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',

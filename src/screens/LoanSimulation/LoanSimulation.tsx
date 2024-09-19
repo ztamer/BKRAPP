@@ -294,7 +294,7 @@ const LoanSimulationScreen = ({
     }, 500);
   };
 
-  const updateAddressData = (values: any) => {
+  const updateAddressData = (values: Record<string, string>) => {
     setAddressData(values);
     editAddressRef?.current?.close();
   };

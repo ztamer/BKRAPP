@@ -6,12 +6,16 @@ import EnhanceLoanBottomSheet from '../BottomSheets/EnhanceLoanBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
+import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
+import { useDispatch } from 'react-redux';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: Loan;
 }
 
 const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
+  const dispatch = useDispatch();
+
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const presentEnhanceToast = () => {
@@ -32,6 +36,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
         openEnhance={() => {
+          getInactiveLoanForm(dispatch);
           navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
           closeEnhanceToast();
         }}
