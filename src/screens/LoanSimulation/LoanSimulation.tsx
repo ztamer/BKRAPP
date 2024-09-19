@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import {
   BottomSheetContainer,
   CombinedHeaderLayout,
@@ -16,21 +16,17 @@ import {
 } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
-import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
-import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import {
   AlertModule,
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { Platform, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
-import { FactorType } from '@/store/localStore/loanStore/types';
 import { useTranslation } from 'react-i18next';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
@@ -44,6 +40,56 @@ import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import { moderateScale } from '@/helpers/dim';
+import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
+
+//TODO: move to constants
+export const stepperMappings: {
+  [key: string]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) => void;
+} = {
+  [OnboardingForms.VALIFY_FORM]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'current' },
+      { label: 'Personal info', status: 'future' },
+      { label: 'Applicant info', status: 'future' },
+    ]),
+  [OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'current' },
+      { label: 'Applicant info', status: 'future' },
+    ]),
+  [OnboardingForms.APPLICANT_DETAILS_V0]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'done' },
+      { label: 'Applicant info', status: 'current' },
+    ]),
+  [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'done' },
+      { label: 'Applicant info', status: 'done' },
+    ]),
+};
+//TODO: move to constants
+export const defaultStepper = (
+  setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+) =>
+  setStepper([
+    { label: 'National ID', status: 'done' },
+    { label: 'Personal info', status: 'current' },
+    { label: 'Applicant info', status: 'future' },
+  ]);
 
 const LoanSimulationScreen = ({
   navigation,
@@ -60,10 +106,6 @@ const LoanSimulationScreen = ({
   const scanConfirmRef = useRef<BottomSheetModal>(null);
 
   const [title, setTitle] = useState<string>('Loan calculator');
-  const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
-  const [addressData, setAddressData] = useState(null);
-  const [userData, setUserData] = useState<Record<string, any> | null>(null);
-  const [newRecievedData, setNewReceivedData] = useState<any>();
   const [finalLoader, setFinalLoader] = useState(false);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
@@ -82,9 +124,43 @@ const LoanSimulationScreen = ({
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
   );
-  const levelDetails: MerchantBranchAcademicYearDto = useSelector(
-    getSelectedMerchantSelector,
-  );
+
+  const customEvents: { [key: string]: (receivedData: any) => void } = {
+    applyLoan: () => scanConfirmRef?.current?.present(),
+    editMaritalStatus: () => editMartialStatusRef?.current?.present(),
+    editAddress: () => editAddressRef?.current?.present(),
+    triggerInterestRateEvent: () => triggerInterestRate?.current?.present(),
+    triggerTermsAndConditions: () => termsAndConditionsRef?.current?.present(),
+    recalculatePaymentPlan: (receivedData: any) => {
+      setUserData((prev: any) => ({
+        ...prev,
+        selectPayload: {
+          processInstanceId: task?.processInstanceId || '',
+          requestAmount: Number(receivedData?.data?.school_fees),
+        },
+        school_fees: Number(receivedData?.data?.school_fees),
+      }));
+    },
+  };
+
+  const {
+    loanRequestMapper: loanRequestAdditionalData,
+    userData,
+    setUserData,
+    maritalStatus,
+    setAddressData,
+    setMaritalStatus,
+    newRecievedData,
+    handleCustomEvent,
+  } = useOnboardingDataMapper(customEvents);
+
+  useEffect(() => {
+    dispatch(
+      UserIdentityModule.actions.getTermsConditionsByNameAction({
+        name: 'ACCOUNT REGISTRATION AND USE',
+      }),
+    );
+  }, []);
 
   useEffect(() => {
     finalLoader && setFinalLoader(false);
@@ -94,7 +170,7 @@ const LoanSimulationScreen = ({
     if (task && task.form) {
       if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
-        setStepperObj(taskObject.name as string);
+        setStepperObj(taskObject.name as string, setStepper);
         if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
           finalLoader && setFinalLoader(false);
           releaseNavigation();
@@ -201,237 +277,53 @@ const LoanSimulationScreen = ({
       });
   }, [navigation, currentOnboardingStep]);
 
-  const updateAddressData = (values: any) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  const setStepperObj = (
+    taskName: string,
+    stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
+  ) => {
+    const updateStepper = stepperMappings[taskName] || defaultStepper;
+    updateStepper(stepperSetter);
+  };
+
+  const updateMaritalStatus = (
+    newMaritalStatus: MARITAL_STATUSES | undefined,
+  ) => {
+    setMaritalStatus(newMaritalStatus);
+    setTimeout(() => {
+      editMartialStatusRef.current?.close();
+    }, 500);
+  };
+
+  const updateAddressData = (values: Record<string, string>) => {
     setAddressData(values);
     editAddressRef?.current?.close();
   };
-  const loanRequestMapper = () => {
-    const payload = {
-      os_version: Platform.Version,
-      os_type: Platform.OS,
-      form_school_name: levelDetails?.merchantName,
-      form_school_year: levelDetails?.academicYear?.nameEn,
-      academic_year_id: levelDetails?.tuitionFees?.id,
-      merchant_branch_id: levelDetails?.id,
-      form_marital_status: task?.data?.form_marital_status || '',
-      ...(maritalStatus ? { form_updated_marital_status: maritalStatus } : {}),
-      form_email: task?.data?.form_email || '',
-      form_age: task?.data?.form_age?.toString() || '',
-      form_employment_type: task?.data?.form_employment_type || 'S',
-      form_first_name: task?.data?.form_first_name || '',
-      approved_amount: task?.data?.approved_amount,
-      plan: task?.data?.plan || false,
-      form_street: task?.data?.form_street || '',
-      form_governorate: task?.data?.form_governorate || '',
-      form_police_station: task?.data?.form_police_station || '',
-      ...(addressData || {}),
-      school_fees: Number(task?.data?.principal_approved_amount),
-      requested_amount: task?.data?.requested_amount,
-      processInstanceId: task?.processInstanceId || '',
-      selectPayload: {
-        processInstanceId: task?.processInstanceId || '',
-        requestAmount: Number(task?.data?.school_fees),
-      },
-      admin_fees: factorMapper?.FEES_PERCENTAGE,
-      requested_min_value: factorIntervalMapper?.LA.startValue,
-      interest_rate: factorMapper?.TI,
-      formula: formulasMapper && formulasMapper['Education Simulator'],
-      principal_approved_amount: task?.data?.principal_approved_amount,
-    };
 
-    return payload;
-  };
+  const customBackAction =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
+      ? () => {
+          dispatch(
+            BusinessProcessModule.actions.continueProcessAction({
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              request: {
+                additionalData: {
+                  ...loanRequestAdditionalData,
+                  ...userData,
+                  back: true,
+                },
+              },
+              queryParams: {
+                processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                taskId: task && task?.taskId,
+              },
+              id: task && task?.taskId,
+            }),
+          );
+        }
+      : undefined;
 
-  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
-
-  const formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
-    (map: any, formula: any) => {
-      return {
-        ...map,
-        [formula.name]: formula.value,
-      };
-    },
-    {},
-  );
-
-  const factorMapper: { [key: string]: string } =
-    calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
-      if (factor.type === FactorType.UniqueValueFactor) {
-        return {
-          ...map,
-          [factor.name]: factor?.value,
-        };
-      }
-      return map;
-    }, {});
-
-  const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
-    (map: any, factor: any) => {
-      return {
-        ...map,
-        [factor.name]: factor,
-      };
-    },
-    {},
-  );
-
-  const setStepperObj = (taskName: string) => {
-    switch (taskName) {
-      case OnboardingForms.VALIFY_FORM:
-        setStepper([
-          { label: 'National ID', status: 'current' },
-          { label: 'Personal info', status: 'future' },
-          { label: 'Applicant info', status: 'future' },
-        ]);
-        break;
-      case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'current' },
-          { label: 'Applicant info', status: 'future' },
-        ]);
-        break;
-      case OnboardingForms.APPLICANT_DETAILS_V0:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'done' },
-          { label: 'Applicant info', status: 'current' },
-        ]);
-        break;
-      case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'done' },
-          { label: 'Applicant info', status: 'done' },
-        ]);
-        break;
-      default:
-        setStepper([
-          { label: 'National ID', status: 'done' },
-          { label: 'Personal info', status: 'current' },
-          { label: 'Applicant info', status: 'future' },
-        ]);
-        break;
-    }
-  };
-
-  useEffect(() => {
-    if (calculatorConfigSelecor) {
-      setUserData(prev => {
-        return {
-          ...prev,
-          admin_fees: factorMapper?.FEES_PERCENTAGE,
-          requested_min_value: factorIntervalMapper?.LA.startValue,
-          interest_rate: factorMapper?.TI,
-          formula: formulasMapper && formulasMapper['Education Simulator'],
-        };
-      });
-    }
-  }, [calculatorConfigSelecor]);
-
-  const loanRequestAdditionalData = loanRequestMapper();
-
-  useEffect(() => {
-    setUserData(prev => {
-      return {
-        ...prev,
-        form_email: newRecievedData?.data?.form_email,
-        requested_amount: newRecievedData?.data?.requested_amount,
-        ...(newRecievedData?.data?.form_employment_type
-          ? {
-              form_employment_type: newRecievedData?.data?.form_employment_type,
-            }
-          : {}),
-        nbr_dependents: newRecievedData?.data?.nbr_dependents || 0,
-        tenor: newRecievedData?.data?.tenor,
-        ...(maritalStatus
-          ? { form_updated_marital_status: maritalStatus }
-          : {}),
-        ...(addressData || {}),
-        ...(newRecievedData?.data?.form_mobile_number
-          ? newRecievedData.data.form_mobile_number
-          : {}),
-        ...(newRecievedData?.data?.form_password
-          ? newRecievedData.data.form_password
-          : {}),
-      };
-    });
-  }, [maritalStatus, addressData, newRecievedData]);
-
-  useEffect(() => {
-    dispatch(
-      UserIdentityModule.actions.getTermsConditionsByNameAction({
-        name: 'ACCOUNT REGISTRATION AND USE',
-      }),
-    );
-  }, []);
-
-  const children = (
-    <View
-      style={{
-        marginTop:
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? moderateScale(-27)
-            : undefined,
-      }}>
-      {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <Stepper steps={stepper} />
-      )}
-      <TaskLoading
-        fallback={
-          <View
-            style={[
-              layout.fullHeight,
-              layout.fullWidth,
-              layout.justifyCenter,
-              layout.itemsCenter,
-            ]}>
-            <Loader />
-          </View>
-        }>
-        <TaskScreen
-          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-          task={task}
-          ocrUser={loanRequestAdditionalData}
-          setFinalLoader={setFinalLoader}
-          onCustomEvent={(type: string, receivedData: any) => {
-            receivedData && setNewReceivedData(receivedData);
-            if (type === 'applyLoan') {
-              scanConfirmRef?.current?.present();
-            } else if (type === 'editMaritalStatus') {
-              editMartialStatusRef?.current?.present();
-            } else if (type === 'editAddress') {
-              editAddressRef?.current?.present();
-            } else if (type === 'triggerInterestRateEvent') {
-              triggerInterestRate?.current?.present();
-            } else if (type === 'triggerTermsAndConditions') {
-              termsAndConditionsRef?.current?.present();
-            } else if (type === 'recalculatePaymentPlan') {
-              setUserData((prev: any) => {
-                return {
-                  ...prev,
-                  selectPayload: {
-                    processInstanceId: task?.processInstanceId || '',
-                    requestAmount: Number(receivedData?.data?.school_fees),
-                  },
-                  school_fees: Number(receivedData?.data?.school_fees),
-                };
-              });
-            }
-          }}
-          bgColor={
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? colors.surfaceLime
-              : undefined
-          }
-          submissionData={{
-            ...loanRequestAdditionalData,
-            ...userData,
-          }}
-        />
-      </TaskLoading>
-
+  const renderBottomSheets = (
+    <>
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -449,12 +341,7 @@ const LoanSimulationScreen = ({
             actionText={'Edit marital status'}>
             <EditMartialStatus
               defaultValue={maritalStatus ?? task?.data?.form_marital_status}
-              onChange={newMaritalStatus => {
-                setMaritalStatus(newMaritalStatus);
-                setTimeout(() => {
-                  editMartialStatusRef.current?.close();
-                }, 500);
-              }}
+              onChange={updateMaritalStatus}
             />
           </CombinedHeaderLayout>
         </BottomSheetView>
@@ -545,7 +432,7 @@ const LoanSimulationScreen = ({
                       processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
                       request: {
                         additionalData: {
-                          ...newRecievedData.data,
+                          ...(newRecievedData?.data ?? {}),
                         },
                       },
                     }),
@@ -556,6 +443,51 @@ const LoanSimulationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
+    </>
+  );
+
+  const children = (
+    <View
+      style={{
+        marginTop:
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? moderateScale(-27)
+            : undefined,
+      }}>
+      {stepper && task && checkTaskNameToEnableStepper(task) && (
+        <Stepper steps={stepper} />
+      )}
+      <TaskLoading
+        fallback={
+          <View
+            style={[
+              layout.fullHeight,
+              layout.fullWidth,
+              layout.justifyCenter,
+              layout.itemsCenter,
+            ]}>
+            <Loader />
+          </View>
+        }>
+        <TaskScreen
+          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+          task={task}
+          ocrUser={loanRequestAdditionalData}
+          setFinalLoader={setFinalLoader}
+          onCustomEvent={handleCustomEvent}
+          bgColor={
+            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              ? colors.surfaceLime
+              : undefined
+          }
+          submissionData={{
+            ...loanRequestAdditionalData,
+            ...userData,
+          }}
+        />
+      </TaskLoading>
+
+      {renderBottomSheets}
 
       <ProcessPaymentLoader
         isVisible={finalLoader}
@@ -566,40 +498,18 @@ const LoanSimulationScreen = ({
 
   return (
     <SafeScreen
+      style={
+        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+          ? backgrounds.surfaceLime
+          : undefined
+      }
       title={title}
       displayBackIcon={
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
-      customBackAction={
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
-          ? () => {
-              dispatch(
-                BusinessProcessModule.actions.continueProcessAction({
-                  processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-                  request: {
-                    additionalData: {
-                      ...loanRequestAdditionalData,
-                      ...userData,
-                      back: true,
-                    },
-                  },
-                  queryParams: {
-                    processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-                    taskId: task && task?.taskId,
-                  },
-                  id: task && task?.taskId,
-                }),
-              );
-            }
-          : undefined
-      }
-      isDisplayingBottomSheet
-      style={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? backgrounds.surfaceLime
-          : undefined
-      }>
+      customBackAction={customBackAction}
+      isDisplayingBottomSheet>
       {children}
     </SafeScreen>
   );
