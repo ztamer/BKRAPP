@@ -74,6 +74,10 @@ export type UserLoansStackParamList = {
   };
   [Pages.PAYMENT_PAGE]: undefined;
   [Pages.PAYMENT_CONFIRMATION]: undefined;
+  [Pages.CARD_VERIFICATION_PAGE]: {
+    token: string;
+    amount: number;
+  };
   [Pages.MY_LOANS]: undefined;
 };
 

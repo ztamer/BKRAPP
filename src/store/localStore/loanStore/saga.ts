@@ -3,7 +3,6 @@ import {
   errorGetCalculatorConfigAction,
   errorInitiatePaymentAction,
   errorMakeNewCardPaymentAction,
-  errorPayWithSavedCardAction,
   getLoanDetailsFailed,
   getLoanDetailsSuccessAction,
   getLoansListFailed,
@@ -12,7 +11,6 @@ import {
   successGetCalculatorConfigAction,
   successInitiatePaymentAction,
   successMakeNewCardPaymentAction,
-  successPayWithSavedCardAction,
 } from '@/store/localStore/loanStore/action';
 import {
   GET_ACTIVE_LOAN_REQUEST,
@@ -21,7 +19,6 @@ import {
   GET_LOANS_LIST,
   INITIATE_LOAN_PAYMENT,
   MAKE_LOAN_PAYMENT_NEW_CARD,
-  MAKE_LOAN_PAYMENT_SAVED_CARD,
 } from '@/store/localStore/loanStore/constant';
 import { LoanServices } from '@/store/localStore/loanStore/service';
 import { Response } from '@/types/schemas/merchant';
@@ -38,7 +35,6 @@ import {
   IGetLoansPayload,
   ILoanDetails,
   IPaymentResponse,
-  IPayWithSavedCardPayload,
   IStartPaymentSession,
 } from './types';
 
@@ -150,28 +146,10 @@ function* lancePayment(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* payWithSavedCard({
-  payload,
-}: SagaPayload<IPayWithSavedCardPayload>): Generator<any, any, any> {
-  try {
-    const globalApplicationContext = yield getContext('applicationContext');
-    const loanServices = new LoanServices(
-      globalApplicationContext as IApplicationContext,
-    );
-    const htmlResponse: string = yield loanServices.makeLoanPaymentWithToken(
-      payload,
-    );
-    yield put(successPayWithSavedCardAction(htmlResponse));
-  } catch (e) {
-    yield put(errorPayWithSavedCardAction(e));
-    LoggerService.error(e);
-  }
-}
 export function* LoanSagas() {
   yield takeEvery(GET_ACTIVE_LOAN_REQUEST, fetchLoanRequest);
   yield takeEvery(INITIATE_LOAN_PAYMENT, initiatePayment);
   yield takeEvery(MAKE_LOAN_PAYMENT_NEW_CARD, lancePayment);
-  yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, payWithSavedCard);
   yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
   yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
   yield takeEvery(GET_LOAN_DETAILS, getLoanDetails);

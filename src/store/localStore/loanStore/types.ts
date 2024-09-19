@@ -83,6 +83,7 @@ export interface ILoanInitialState {
   isPaymentLoading: boolean;
   paymentResponsePayload: null | IPaymentResponse;
   isLoanDetailsLoading: boolean;
+
   activeLoanRequest: null | any;
   initiatePaymentObj: IStartPaymentSessionResponse | null;
   calculatorConfig: LoanConfiguration | null;

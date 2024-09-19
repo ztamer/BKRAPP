@@ -28,7 +28,9 @@ const AdvancePayment = ({
   } = useTheme();
   const loanId = route.params?.paymentDetails;
   const handlePayBtn = () => {
-    navigation.navigate(Pages.SELECT_PAYMENT_CARD);
+    navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
+      enteredPaymentAmount: '0',
+    });
   };
   const advancedInstallmentMock: Installment[] = [
     {

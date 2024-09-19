@@ -26,9 +26,6 @@ import {
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
-  MAKE_LOAN_PAYMENT_SAVED_CARD,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
   RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import { ILoanInitialState } from './types';
@@ -115,18 +112,6 @@ export const loanReducer = produce(
       case MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS:
         draft.isPaymentLoading = false;
         draft.isPaymentFailed = false;
-        draft.paymentResponsePayload = action?.payload;
-        break;
-      case MAKE_LOAN_PAYMENT_SAVED_CARD:
-        draft.isPaymentLoading = true;
-        draft.paymentResponsePayload = null;
-        break;
-      case MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR:
-        draft.isPaymentLoading = false;
-        draft.paymentResponsePayload = null;
-        break;
-      case MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS:
-        draft.isPaymentLoading = false;
         draft.paymentResponsePayload = action?.payload;
         break;
       case RESET_MAKE_PAYMENT_STATE:

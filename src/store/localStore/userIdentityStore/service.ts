@@ -287,9 +287,7 @@ export class UserIdentityServices {
   getSavedCards() {
     const endpoint = this.applicationContext.getApiConfig().PRIVATE.CARDS.LIST;
 
-    return this.apiService.invoke(endpoint, null, {
-      pathVariable: '01080808088',
-    });
+    return this.apiService.invoke(endpoint, null);
   }
   /**
    * GET FAQ list

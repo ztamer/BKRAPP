@@ -15,11 +15,10 @@ import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View } from 'react-native';
+import { Alert, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import SaveCardConfirmationModal from './SaveCardConfirmationModal';
-import { payWithSavedCardAction } from '@/store/localStore/loanStore/action';
 
 export interface ICard {
   cardNumber: string;
@@ -63,11 +62,21 @@ const SelectPaymentCard = ({
       card => card?.id === +selectedCard,
     )?.token;
     if (!cardToken) return;
-    dispatch(
-      payWithSavedCardAction({
-        token: cardToken,
-        amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),
-      }),
+    Alert.alert(
+      'Under development',
+      'Payment with saved cards is not yet fully implemented, use Pay with another/new card option instead.',
+      [
+        {
+          text: 'Continue',
+          onPress: () => {
+            navigation.navigate(Pages.CARD_VERIFICATION_PAGE, {
+              token: cardToken,
+              amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),
+            });
+          },
+        },
+        { text: 'Cancel' },
+      ],
     );
   };
 

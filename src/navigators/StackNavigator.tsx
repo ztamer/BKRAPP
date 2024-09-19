@@ -37,6 +37,7 @@ import {
   UserInformationScreen,
   UserProfileDetails,
   VerifyMobileNumberOrEmail,
+  CardVerificationScreen,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
@@ -197,6 +198,10 @@ function LoanStackNavigator() {
             component={AdvancePayment}
           />
           <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
+          <Stack.Screen
+            name={Pages.CARD_VERIFICATION_PAGE}
+            component={CardVerificationScreen}
+          />
           <Stack.Screen
             name={Pages.PAYMENT_CONFIRMATION}
             component={PaymentScreen}

@@ -23,9 +23,6 @@ import {
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
-  MAKE_LOAN_PAYMENT_SAVED_CARD,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
   RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import {
@@ -34,7 +31,6 @@ import {
   IGetLoansPayload,
   ILoanDetails,
   IPaymentResponse,
-  IPayWithSavedCardPayload,
   IStartPaymentSession,
   IStartPaymentSessionResponse,
 } from './types';
@@ -105,20 +101,6 @@ export const successMakeNewCardPaymentAction = (
 
 export const errorMakeNewCardPaymentAction = (error: any) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
-  payload: error,
-});
-export const payWithSavedCardAction = (payload: IPayWithSavedCardPayload) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD,
-  payload,
-});
-
-export const successPayWithSavedCardAction = (payload: string) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
-  payload,
-});
-
-export const errorPayWithSavedCardAction = (error: any) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   payload: error,
 });
 

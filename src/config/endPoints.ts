@@ -279,15 +279,11 @@ export const APIS = {
       INITIATE_PAYMENT: {
         url: `${API_BASIC_URL.SECURED_API}payment/session`,
         method: 'GET',
-        useMock: true,
+        useMock: false,
         mock: 'SESSION2K24',
       },
       MAKE_PAYMENT: {
         url: `${API_BASIC_URL.SECURED_API}payment/pay`,
-        method: 'PUT',
-      },
-      VERIFY_SAVED_CARD: {
-        url: `${API_BASIC_URL.SECURED_API}payment/verify`,
         method: 'PUT',
       },
     },
@@ -408,7 +404,7 @@ export const APIS = {
     },
     CARDS: {
       LIST: {
-        url: `${API_BASIC_URL.UNSECURED_API}mastercard/get`,
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/user/cards`,
         method: 'GET',
         useMock: false,
         mock: Mock.MockedPaymentCards,

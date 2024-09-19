@@ -5,7 +5,6 @@ import {
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
-  IPayWithSavedCardPayload,
 } from './types';
 
 /**
@@ -135,25 +134,5 @@ export class LoanServices {
           reject(error);
         });
     });
-  }
-  /**
-   * make  payment with saved card (token)
-   * @returns {Promise}
-   */
-
-  makeLoanPaymentWithToken(payload: IPayWithSavedCardPayload) {
-    const endpoint =
-      this.applicationContext.getApiConfig().PRIVATE.PAYMENT.VERIFY_SAVED_CARD;
-
-    const preparedBody = {
-      sourceOfFunds: {
-        token: payload?.token,
-      },
-      order: {
-        amount: payload?.amount,
-      },
-    };
-
-    return this.apiService.invoke(endpoint, preparedBody);
   }
 }

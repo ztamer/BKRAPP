@@ -23,6 +23,7 @@ export { default as SelectPaymentCard } from '@/screens/PaymentScreens/SelectPay
 export { default as MakePayment } from '@/screens/PaymentScreens/MakePayment/MakePayment';
 export { default as AdvancePayment } from '@/screens/PaymentScreens/AdvancePayment/AdvancePayment';
 export { default as PaymentPage } from '@/screens/PaymentScreens/PaymentPage';
+export { default as CardVerificationScreen } from '@/screens/PaymentScreens/CardVerificationScreen';
 export { default as UserProfileDetails } from '@/screens/ProfileScreen/UserProfileDetails';
 export { default as BranchLocatorScreen } from '@/screens/BranchLocatorScreen/BranchLocatorScreen';
 export { default as PaymentMethodsScreen } from '@/screens/PaymentMethods/PaymentMethods';

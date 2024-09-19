@@ -31,6 +31,7 @@ export enum Pages {
   LOAN_REQUEST_DETAILS = 'LoanRequestDetails',
   MAKE_PAYMENT = 'MakePayment',
   PAYMENT_PAGE = 'PaymentPage',
+  CARD_VERIFICATION_PAGE = 'CardVerification',
   PAYMENT_METHODS = 'PaymentMethodsScreen',
   PAYMENT_CONFIRMATION = 'PaymentConfirmation',
   NOTIFICATION_SCREEN = 'NotificationScreen',
