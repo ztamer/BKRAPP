@@ -43,11 +43,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   );
 
   useEffect(() => {
-    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS);
-    console.log('qsd');
-  }, []);
-
-  useEffect(() => {
     if (
       isUserAuthenticated &&
       currentUser &&
