@@ -154,3 +154,8 @@ export interface IPaymentResponse {
 export interface IGetLoansPayload {
   nid: string;
 }
+
+export interface IPayWithSavedCardPayload {
+  token: string;
+  amount: number;
+}

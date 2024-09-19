@@ -13,12 +13,13 @@ import { UserLoansScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import SaveCardConfirmationModal from './SaveCardConfirmationModal';
+import { payWithSavedCardAction } from '@/store/localStore/loanStore/action';
 
 export interface ICard {
   cardNumber: string;
@@ -37,6 +38,7 @@ const SelectPaymentCard = ({
   const { t } = useTranslation(['loan', 'common']);
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const savedUserMasterCards = useSelector(getCardsSelector);
+  const [selectedCard, setSelectedCard] = useState<string | null>();
   const dispatch = useDispatch();
   const saveCardModalRef = useRef<BottomSheetModal>(null);
   const currentUser: CurrentUser | undefined = useSelector(
@@ -44,16 +46,28 @@ const SelectPaymentCard = ({
   );
   useEffect(() => {
     if (currentUser?.userApp?.user?.id) {
-      dispatch(
-        getSavedCardsAction({ customerId: currentUser?.userApp?.user?.id }),
-      );
+      dispatch(getSavedCardsAction());
     }
   }, [currentUser?.userApp?.user?.id]);
 
+  useEffect(() => {
+    const defaultCard = savedUserMasterCards?.find(item => item?.isDefault)?.id;
+    if (defaultCard) {
+      setSelectedCard(defaultCard?.toString());
+    }
+  }, [savedUserMasterCards?.length]);
+
   const handlePayBtn = () => {
-    Alert.alert(
-      'Not available',
-      'Payment with saved cards is not yet implemented, use Pay with another card option instead.',
+    if (!selectedCard) return;
+    const cardToken = savedUserMasterCards?.find(
+      card => card?.id === +selectedCard,
+    )?.token;
+    if (!cardToken) return;
+    dispatch(
+      payWithSavedCardAction({
+        token: cardToken,
+        amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),
+      }),
     );
   };
 
@@ -139,7 +153,7 @@ const SelectPaymentCard = ({
                   value: item?.id?.toString(),
                 }))}
                 onChange={selectedValue => {
-                  console.info('selectedValue', selectedValue);
+                  setSelectedCard(selectedValue);
                 }}
               />
             ) : (

@@ -3,7 +3,7 @@ import {
   errorGetCalculatorConfigAction,
   errorInitiatePaymentAction,
   errorMakeNewCardPaymentAction,
-  errorMakeOldCardPaymentAction,
+  errorPayWithSavedCardAction,
   getLoanDetailsFailed,
   getLoanDetailsSuccessAction,
   getLoansListFailed,
@@ -12,7 +12,7 @@ import {
   successGetCalculatorConfigAction,
   successInitiatePaymentAction,
   successMakeNewCardPaymentAction,
-  successMakeOldCardPaymentAction,
+  successPayWithSavedCardAction,
 } from '@/store/localStore/loanStore/action';
 import {
   GET_ACTIVE_LOAN_REQUEST,
@@ -38,6 +38,7 @@ import {
   IGetLoansPayload,
   ILoanDetails,
   IPaymentResponse,
+  IPayWithSavedCardPayload,
   IStartPaymentSession,
 } from './types';
 
@@ -149,17 +150,20 @@ function* lancePayment(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* lanceSavedCardPayment(data: AnyAction): Generator<any, any, any> {
+function* payWithSavedCard({
+  payload,
+}: SagaPayload<IPayWithSavedCardPayload>): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const currentActiveLoan: Response =
-      yield loanServices.makeLoanPaymentWithToken(data);
-    yield put(successMakeOldCardPaymentAction(currentActiveLoan));
+    const htmlResponse: string = yield loanServices.makeLoanPaymentWithToken(
+      payload,
+    );
+    yield put(successPayWithSavedCardAction(htmlResponse));
   } catch (e) {
-    yield put(errorMakeOldCardPaymentAction(e));
+    yield put(errorPayWithSavedCardAction(e));
     LoggerService.error(e);
   }
 }
@@ -167,7 +171,7 @@ export function* LoanSagas() {
   yield takeEvery(GET_ACTIVE_LOAN_REQUEST, fetchLoanRequest);
   yield takeEvery(INITIATE_LOAN_PAYMENT, initiatePayment);
   yield takeEvery(MAKE_LOAN_PAYMENT_NEW_CARD, lancePayment);
-  yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, lanceSavedCardPayment);
+  yield takeEvery(MAKE_LOAN_PAYMENT_SAVED_CARD, payWithSavedCard);
   yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
   yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
   yield takeEvery(GET_LOAN_DETAILS, getLoanDetails);

@@ -1,5 +1,6 @@
 export enum InstallmentStatus {
   DUE = 'DUE',
+  GRACE_PERIOD = 'GRACE_PERIOD',
   OVERDUE = 'OVERDUE',
   PAID = 'PAID',
   PARTIALLY_PAID = 'PARTIALLY_PAID',

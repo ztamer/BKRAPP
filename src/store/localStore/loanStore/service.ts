@@ -5,6 +5,7 @@ import {
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
+  IPayWithSavedCardPayload,
 } from './types';
 
 /**
@@ -140,27 +141,19 @@ export class LoanServices {
    * @returns {Promise}
    */
 
-  makeLoanPaymentWithToken(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().PRIVATE.PAYMENT
-            .MAKE_TOKEN_PAYMENT,
-          {
-            ...value,
-          },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
-        )
-        .then((data: any) => {
-          resolve(data);
-        })
-        .catch((error: any) => {
-          reject(error);
-        });
-    });
+  makeLoanPaymentWithToken(payload: IPayWithSavedCardPayload) {
+    const endpoint =
+      this.applicationContext.getApiConfig().PRIVATE.PAYMENT.VERIFY_SAVED_CARD;
+
+    const preparedBody = {
+      sourceOfFunds: {
+        token: payload?.token,
+      },
+      order: {
+        amount: payload?.amount,
+      },
+    };
+
+    return this.apiService.invoke(endpoint, preparedBody);
   }
 }

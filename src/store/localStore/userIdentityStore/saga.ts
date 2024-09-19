@@ -36,7 +36,6 @@ import {
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
 import { ISavedUserMasterCard } from '@/types/schemas/card';
-import { SagaPayload } from '@/types/schemas/sagaPayload';
 import {
   IApplicationContext,
   LoggerService,
@@ -177,17 +176,14 @@ function* updateProfile(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* fetchSavedCards({
-  payload,
-}: SagaPayload<{ customerId: number }>): Generator<any, any, any> {
+function* fetchSavedCards(): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const identityServices = new UserIdentityServices(
       globalApplicationContext as IApplicationContext,
     );
-    const cards: ISavedUserMasterCard[] = yield identityServices.getSavedCards(
-      payload,
-    );
+    const cards: ISavedUserMasterCard[] =
+      yield identityServices.getSavedCards();
     yield put(successGetSavedCardsAction(cards));
   } catch (e) {
     yield put(errorGetSavedCardsAction(e));

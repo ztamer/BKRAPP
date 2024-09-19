@@ -7,7 +7,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 
 interface IndexProps {
-  message: string;
+  message?: string;
 }
 
 const Index = ({ message }: IndexProps) => {

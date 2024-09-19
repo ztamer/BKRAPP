@@ -1,0 +1,75 @@
+import Pagination from '@/components/molecules/Pagination/pagination';
+import { TestIDs } from '@/enums/TestIDs';
+import { Dim, moderateScale } from '@/helpers/dim';
+import layout from '@/theme/layout';
+import React, { useRef, useState } from 'react';
+import { View } from 'react-native';
+import { useSharedValue } from 'react-native-reanimated';
+import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
+import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
+import { RenderLoanItem } from '../LoansList/LoanItem';
+
+const CARD_HEIGHT = moderateScale(180);
+
+const LoansListCarousel = ({
+  onPressViewDetails,
+}: {
+  onPressViewDetails: () => void;
+}) => {
+  const carouselRef = useRef<ICarouselInstance | null>(null);
+  const { activeLoans } = useGetLoansMethods();
+  const [progressIndex, setProgressIndex] = useState(0);
+  const progressValue = useSharedValue<number>(0);
+
+  return (
+    <View>
+      <View>
+        <Carousel
+          style={{ padding: 0, margin: 0 }}
+          testID={TestIDs.CAROUSEL}
+          ref={carouselRef}
+          loop={false}
+          width={Dim.getFullWidth()}
+          height={CARD_HEIGHT + 20}
+          defaultIndex={0}
+          autoPlay={false}
+          data={activeLoans ?? []}
+          scrollAnimationDuration={50}
+          renderItem={({ item }) => {
+            return (
+              <RenderLoanItem
+                item={item}
+                onPressViewDetails={onPressViewDetails}
+              />
+            );
+          }}
+          mode={'parallax'}
+          modeConfig={{
+            parallaxScrollingScale: 1,
+            parallaxScrollingOffset: 1,
+          }}
+          onScrollEnd={index => {
+            if (!activeLoans) return;
+            setProgressIndex(index);
+          }}
+          onProgressChange={(_, absoluteProgress) => {
+            progressValue.value = absoluteProgress;
+          }}
+        />
+      </View>
+
+      {!!progressValue && (
+        <View style={[layout.row, layout.center]}>
+          <Pagination
+            progressIndex={progressIndex}
+            paginationLength={
+              (activeLoans?.length === 1 ? 0 : activeLoans?.length) ?? 0
+            }
+          />
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default LoansListCarousel;

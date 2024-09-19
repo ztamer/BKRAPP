@@ -119,9 +119,8 @@ export const errorUpdateProfileAction = (error: any) => ({
   type: UPDATE_PROFILE_ERROR,
   payload: error,
 });
-export const getSavedCardsAction = (payload: { customerId: number }) => ({
+export const getSavedCardsAction = () => ({
   type: GET_SAVED_CARDS,
-  payload,
 });
 
 export const successGetSavedCardsAction = (response: any) => ({

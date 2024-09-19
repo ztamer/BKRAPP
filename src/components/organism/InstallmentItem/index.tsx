@@ -28,6 +28,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
 
   const statusColor = {
     DUE: colors.alertingOrange,
+    GRACE_PERIOD: colors.alertingOrange,
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primaryLime,
@@ -40,6 +41,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
       case InstallmentStatus.OVERDUE:
         return `${t('overdue')} ${Math.abs(item?.dueDays ?? 0)} ago`;
       case InstallmentStatus.DUE:
+      case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in')} ${Math.abs(item?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');

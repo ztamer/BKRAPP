@@ -284,11 +284,11 @@ export class UserIdentityServices {
    * @returns {Promise}
    */
 
-  getSavedCards({ customerId }: { customerId: number }) {
+  getSavedCards() {
     const endpoint = this.applicationContext.getApiConfig().PRIVATE.CARDS.LIST;
 
     return this.apiService.invoke(endpoint, null, {
-      pathVariable: customerId,
+      pathVariable: '01080808088',
     });
   }
   /**

@@ -32,6 +32,7 @@ const LoanDetails = ({
 
   const statusColor = {
     DUE: colors.alertingOrange,
+    GRACE_PERIOD: colors.alertingOrange,
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
@@ -46,6 +47,7 @@ const LoanDetails = ({
           selectedLoanItem?.dueDays ?? 0,
         )} ago`;
       case InstallmentStatus.DUE:
+      case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in')} ${Math.abs(
           selectedLoanItem?.dueDays ?? 0,
         )}d`;
@@ -245,42 +247,6 @@ const LoanDetails = ({
                       withShadow
                     />
                   )}
-                {/* <View
-                style={[
-                  layout.row,
-                  layout.fullWidth,
-                  gutters.paddingVertical_16,
-                  layout.justifyBetween,
-                ]}>
-                <BaseText variant={TextVariant.M}>
-                  {t('setup_automatic_payment')}
-                </BaseText>
-                <ToggleSwitch
-                  isOn={openPayment}
-                  // onColor={colors.light}
-                  // offColor={'#DEEBED'}
-                  trackOffStyle={[
-                    backgrounds.light,
-                    borders.primaryLight500,
-                    borders.rounded_50,
-                    {
-                      borderWidth: 1,
-                    },
-                  ]}
-                  trackOnStyle={[
-                    backgrounds.primaryLight500,
-                    borders.primaryLight500,
-                    borders.rounded_50,
-                    {
-                      borderWidth: 1,
-                    },
-                  ]}
-                  circleColor={openPayment ? '#f4f3f4' : '#006A73'}
-                  onToggle={isOn => {
-                    setOpenPayment(isOn);
-                  }}
-                />
-              </View> */}
               </View>
             </View>
           </View>
