@@ -10,9 +10,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { TextInput } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import { BaseText, TextInputField } from '@/components/atoms';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   ChallengesModule,
@@ -63,7 +63,7 @@ const PinCodeInput = ({
   }, []);
 
   const toDigitInput = (_value: number, idx: number) => {
-    const emptyInputChar = '__';
+    const emptyInputChar = '';
     const digit = code?.[idx] || emptyInputChar;
     const isCurrentDigit = idx === code?.length;
     const isLastDigit = idx === cellCount - 1;
@@ -71,8 +71,8 @@ const PinCodeInput = ({
 
     const getStyle = (): ViewStyle => {
       return {
-        width: CELL_COUNT > 4 ? moderateScale(46) : moderateScale(66),
-        height: CELL_COUNT > 4 ? moderateScale(50) : moderateScale(70),
+        width: CELL_COUNT > 4 ? moderateScale(50) : moderateScale(66),
+        height: CELL_COUNT > 4 ? moderateScale(60) : moderateScale(70),
         backgroundColor: 'transparent',
         borderColor: timer > 0 || code || !showTimer ? '#B0D1D4' : 'red',
         borderTopWidth: 0,
@@ -98,7 +98,10 @@ const PinCodeInput = ({
           borders.rounded_20,
           getStyle(),
         ]}>
-        <BaseText variant={TextVariant.L} color={'gray200'}>
+        <BaseText
+          weight={TextWeight.Bold}
+          style={{ fontSize: 36 }}
+          color={'dark'}>
           {digit}
         </BaseText>
       </View>
@@ -141,14 +144,10 @@ const PinCodeInput = ({
         layout.flex_1,
         layout.itemsCenter,
         layout.fullWidth,
-        gutters.margin_5,
+        { marginTop: Dim.getDimension(30) },
       ]}>
       <Pressable
-        style={[
-          layout.row,
-          layout.justifyBetween,
-          gutters.paddingHorizontal_10,
-        ]}
+        style={[layout.row, layout.justifyBetween]}
         onPress={handleOnPress}>
         {codeDigitsArray.map(toDigitInput)}
       </Pressable>
@@ -171,7 +170,7 @@ const PinCodeInput = ({
           {timer ? (
             <>
               <Text style={[gutters.marginBottom_5, gutters.marginTop_24]}>
-                Resend code in
+                {t('OTPScreen.ResendCode')}{' '}
               </Text>
               <Text
                 style={[gutters.marginVertical_5, fonts.primary, fonts.bold]}>

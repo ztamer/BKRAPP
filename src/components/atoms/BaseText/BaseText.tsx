@@ -11,6 +11,7 @@ export enum TextVariant {
   L = 'L',
   XL = 'XL',
   M = 'M',
+  XM = 'XM',
   S = 'S',
   XS = 'XS',
 }
@@ -93,6 +94,10 @@ export function BaseText({
       case TextVariant.M:
         return {
           fontSize: fonts.size_14.fontSize,
+        };
+      case TextVariant.XM:
+        return {
+          fontSize: fonts.size_16.fontSize,
         };
       case TextVariant.S:
         return {
