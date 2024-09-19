@@ -1,7 +1,7 @@
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
-import RequestDetailsLimeBranch from './RequestDetailsLimeBranch';
+import RequestDetailsDocumented from './RequestDetailsDocumented';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -19,7 +19,7 @@ const RequestDetailsScreen = ({
 
   return (
     <SafeScreen title={'Loan details'} displayBackIcon>
-      <RequestDetailsLimeBranch navigation={navigation} />
+      <RequestDetailsDocumented navigation={navigation} />
     </SafeScreen>
   );
 };

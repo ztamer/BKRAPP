@@ -43,3 +43,4 @@ export { default as WaitingIcon } from './WaitingIcon.svg';
 export { default as BankIconRequest } from './Bank.svg';
 export { default as LocationRequest } from './Location.svg';
 export { default as DropDownArrowIconRequestDetails } from './dropdownarrow.svg';
+export { default as PropertyIcon } from './Property.svg';
