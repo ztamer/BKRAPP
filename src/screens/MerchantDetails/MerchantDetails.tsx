@@ -63,6 +63,29 @@ import { BusinessProcessService } from '@/store/localStore/businessProcessStore/
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
+import { type Dispatch } from 'redux';
+
+export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
+  try {
+    const task = await CustomBusinessProcessModule.getActiveOnboarding();
+    dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
+    if (!task) {
+      throw new Error('getInactiveLoanForm: no task found');
+    }
+    if (task.status && task.status !== 'OPENED') {
+      dispatch(
+        BusinessProcessModule.actions.startProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: {},
+          },
+        }),
+      );
+    }
+  } catch (error) {
+    dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
+  }
+};
 
 export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
@@ -199,28 +222,6 @@ function MerchantDetailsScreen({
     setIsExpanded(!isExpanded);
   };
 
-  const getInactiveLoanForm = async () => {
-    try {
-      const task = await CustomBusinessProcessModule.getActiveOnboarding();
-      dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
-      if (!task) {
-        throw new Error('getInactiveLoanForm: no task found');
-      }
-      if (task.status && task.status !== 'OPENED') {
-        dispatch(
-          BusinessProcessModule.actions.startProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {},
-            },
-          }),
-        );
-      }
-    } catch (error) {
-      dispatch(BusinessProcessModule.actions.getProcessFormFailedAction(error));
-    }
-  };
-
   const getIsUserDevice = async () => {
     try {
       const isUserDevice = await CustomBusinessProcessModule.getIsUserDevice();
@@ -256,7 +257,7 @@ function MerchantDetailsScreen({
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
     } else {
-      getInactiveLoanForm();
+      getInactiveLoanForm(dispatch);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     }
