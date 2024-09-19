@@ -41,3 +41,5 @@ export { default as RefreshIcon } from './refresh-icon.svg';
 export { default as RequestLoanDetailsIcon } from './RequestLoanDetailsCalendar.svg';
 export { default as WaitingIcon } from './WaitingIcon.svg';
 export { default as BankIconRequest } from './Bank.svg';
+export { default as LocationRequest } from './Location.svg';
+export { default as DropDownArrowIconRequestDetails } from './dropdownarrow.svg';
