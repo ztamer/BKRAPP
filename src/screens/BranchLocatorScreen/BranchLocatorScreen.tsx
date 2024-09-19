@@ -252,12 +252,20 @@ const BranchLocatorScreen =
                   {t('LocatorScreen.ViewBranches')}
                 </BaseText>
               </View>
-
               <ToggleSwitch
                 isOn={openBranchesStatus}
-                onColor={'#f4f3f4'}
-                offColor={'#FFFF'}
                 circleColor={openBranchesStatus ? '#f4f3f4' : '#006A73'}
+                size={'medium'}
+                trackOnStyle={{
+                  backgroundColor: 'white',
+                  borderWidth: 1,
+                  borderColor: '#f4f3f4',
+                }}
+                trackOffStyle={{
+                  backgroundColor: 'white',
+                  borderWidth: 1,
+                  borderColor: '#006A73',
+                }}
                 onToggle={isOn => {
                   setOpenBranchesStatus(isOn);
                 }}
