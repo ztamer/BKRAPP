@@ -16,7 +16,7 @@ export const useNetworkConnectivity = () => {
   const checkServerConnection = async () => {
     try {
       const response = await connectivityService.checkConnectivity();
-      if (!(typeof response === 'boolean')) {
+      if (typeof response !== 'boolean') {
         navigation.navigate(Pages.NO_NETWORK);
       }
     } catch (error) {
