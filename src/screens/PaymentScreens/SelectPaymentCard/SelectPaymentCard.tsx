@@ -10,7 +10,9 @@ import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action
 import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
+import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, TouchableOpacity, View } from 'react-native';
@@ -37,30 +39,22 @@ const SelectPaymentCard = ({
   const savedUserMasterCards = useSelector(getCardsSelector);
   const dispatch = useDispatch();
   const saveCardModalRef = useRef<BottomSheetModal>(null);
-
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
   useEffect(() => {
-    dispatch(getSavedCardsAction({ customerId: 123 }));
-  }, []);
+    if (currentUser?.userApp?.user?.id) {
+      dispatch(
+        getSavedCardsAction({ customerId: currentUser?.userApp?.user?.id }),
+      );
+    }
+  }, [currentUser?.userApp?.user?.id]);
 
   const handlePayBtn = () => {
     Alert.alert(
       'Not available',
       'Payment with saved cards is not yet implemented, use Pay with another card option instead.',
     );
-    // if (intObjPayment) {
-    //   const paymentPayload = {
-    //     apiOperation: 'PAY',
-    //     order: {
-    //       amount: '93',
-    //       currency: 'EGP',
-    //       reference: '554354454646',
-    //     },
-    //     sourceOfFunds: {
-    //       token: '5123458983702346',
-    //     },
-    //   };
-    //   dispatch(makeOldCardPaymentAction(paymentPayload));
-    // }
   };
 
   const handlePayWithNewCard = () => {
@@ -91,69 +85,88 @@ const SelectPaymentCard = ({
                 {t('loan', { defaultValue: 'loan' })} #{loanId}
               </BaseText>
               <BaseText variant={TextVariant.H3}>
-                {t('make_payment.select_card')}
+                {t(
+                  savedUserMasterCards?.length > 0
+                    ? 'make_payment.select_card'
+                    : 'make_payment.pay_with_new_card',
+                )}
               </BaseText>
             </View>
           </View>
           <View style={[gutters.rowGap_20]}>
-            <AnimatedSelect<string>
-              defaultValue={savedUserMasterCards?.[0]?.id?.toString()}
-              renderCustomComponent={({ label, value }) => {
-                const savedCard = savedUserMasterCards?.find(
-                  item => item?.id?.toString() === value,
-                );
-                return (
-                  <View>
-                    <View style={[layout.rowHCenter, gutters.columnGap_5]}>
-                      <BaseText variant={TextVariant.M} style={[fonts.bold]}>
-                        {label}
+            {savedUserMasterCards?.length > 0 ? (
+              <AnimatedSelect<string>
+                defaultValue={savedUserMasterCards?.[0]?.id?.toString()}
+                renderCustomComponent={({ label, value }) => {
+                  const savedCard = savedUserMasterCards?.find(
+                    item => item?.id?.toString() === value,
+                  );
+                  return (
+                    <View>
+                      <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                        <BaseText variant={TextVariant.M} style={[fonts.bold]}>
+                          {label}
+                        </BaseText>
+                        {savedCard?.isDefault && (
+                          <View
+                            style={[
+                              backgrounds.primaryLimeDark,
+                              borders.rounded_24,
+                              gutters.paddingVertical_1,
+                              gutters.paddingHorizontal_10,
+                            ]}>
+                            <BaseText
+                              variant={TextVariant.M}
+                              style={[fonts.primaryLime]}>
+                              Default
+                            </BaseText>
+                          </View>
+                        )}
+                      </View>
+                      <BaseText variant={TextVariant.M}>
+                        {t('make_payment.ends_with', {
+                          cardNumber: `****${
+                            savedCard?.mastercardHashedNumber?.slice(-4) ??
+                            'N/A'
+                          }`,
+                        })}
                       </BaseText>
-                      {savedCard?.isDefault && (
-                        <View
-                          style={[
-                            backgrounds.primaryLimeDark,
-                            borders.rounded_24,
-                            gutters.paddingVertical_1,
-                            gutters.paddingHorizontal_10,
-                          ]}>
-                          <BaseText
-                            variant={TextVariant.M}
-                            style={[fonts.primaryLime]}>
-                            Default
-                          </BaseText>
-                        </View>
-                      )}
                     </View>
-                    <BaseText variant={TextVariant.M}>
-                      {t('make_payment.ends_with', {
-                        cardNumber: `****${
-                          savedCard?.mastercardHashedNumber?.slice(-4) ?? 'N/A'
-                        }`,
-                      })}
-                    </BaseText>
-                  </View>
-                );
-              }}
-              options={savedUserMasterCards?.map(item => ({
-                label: item?.holderName,
-                value: item?.id?.toString(),
-              }))}
-              onChange={selectedValue => {
-                console.info('selectedValue', selectedValue);
-              }}
-            />
+                  );
+                }}
+                options={savedUserMasterCards?.map(item => ({
+                  label: item?.holderName,
+                  value: item?.id?.toString(),
+                }))}
+                onChange={selectedValue => {
+                  console.info('selectedValue', selectedValue);
+                }}
+              />
+            ) : (
+              <BaseText
+                variant={TextVariant.M}
+                style={[gutters.paddingHorizontal_20]}>
+                {t('make_payment.no_saved_cards_description')}
+              </BaseText>
+            )}
             <TouchableOpacity
               onPress={handlePayWithNewCard}
               style={[gutters.paddingHorizontal_20]}>
               <View style={[layout.rowHCenter, gutters.columnGap_5]}>
-                <BaseText variant={TextVariant.M}>
-                  {t('or', { ns: 'common' })}
-                </BaseText>
+                {savedUserMasterCards?.length > 0 && (
+                  <BaseText variant={TextVariant.M}>
+                    {t('or', { ns: 'common' })}
+                  </BaseText>
+                )}
                 <BaseText
                   variant={TextVariant.M}
                   textAlign={'left'}
                   style={[fonts.textUnderLine, fonts.primary, fonts.bold]}>
-                  {t('make_payment.pay_with_another_card')}
+                  {t(
+                    savedUserMasterCards?.length > 0
+                      ? 'make_payment.pay_with_another_card'
+                      : 'make_payment.pay_with_new_card',
+                  )}
                 </BaseText>
               </View>
             </TouchableOpacity>

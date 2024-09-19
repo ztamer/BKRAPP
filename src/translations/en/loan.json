@@ -117,6 +117,9 @@
       "back_to_loan": "Back to Loan",
       "download_receipt": "Download Receipt PDF"
     },
+    "pay_with_new_card": "Pay with new card",
+    "no_saved_cards_title": "No saved cards",
+    "no_saved_cards_description": "It looks like you don't have any saved cards. You can still proceed by paying with a new card.",
     "save_card_confirmation_title": "Save Card for Future Payments?",
     "save_card_confirmation_description": "Would you like to save this card for quicker checkouts in the future? You can manage your saved cards in your account settings?"
   },

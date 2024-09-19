@@ -63,9 +63,9 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   };
 
   useEffect(() => {
-    // if (currentUser && currentUser.userApp.user.identityNumber) {
-    triggerGetLoansList('dsq');
-    // }
+    if (currentUser && currentUser.userApp.user.identityNumber) {
+      triggerGetLoansList(currentUser.userApp.user.identityNumber);
+    }
   }, [currentUser?.userApp?.user?.identityNumber]);
 
   const pastLoans = useMemo(

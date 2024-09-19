@@ -118,7 +118,10 @@
       "download_receipt": "تحميل الإيصال PDF"
     },
     "save_card_confirmation_title": "هل تريد حفظ البطاقة للمدفوعات المستقبلية؟",
-    "save_card_confirmation_description": "هل ترغب في حفظ هذه البطاقة لإجراء عمليات دفع أسرع في المستقبل؟ "
+    "save_card_confirmation_description": "هل ترغب في حفظ هذه البطاقة لإجراء عمليات دفع أسرع في المستقبل؟ ",
+    "pay_with_new_card": "الدفع ببطاقة جديدة",
+    "no_saved_cards_title": "لا توجد بطاقات محفوظة",
+    "no_saved_cards_description": "يبدو أنه ليس لديك أي بطاقات محفوظة. لا يزال بإمكانك متابعة الدفع باستخدام بطاقة جديدة."
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {

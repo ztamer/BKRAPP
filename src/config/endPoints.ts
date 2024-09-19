@@ -414,7 +414,7 @@ export const APIS = {
       LIST: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/get`,
         method: 'GET',
-        useMock: true,
+        useMock: false,
         mock: Mock.MockedPaymentCards,
       },
       DELETE: {
