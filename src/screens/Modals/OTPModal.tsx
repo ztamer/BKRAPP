@@ -39,6 +39,7 @@ const OTPModal = () => {
     otpType,
     otpChallenge,
     submitOTPChallenge,
+    expiryPeriod,
   } = useOTPChallengeMethods();
 
   const isMobileEdit = otpType === 'phone';
@@ -167,7 +168,8 @@ const OTPModal = () => {
               style={[
                 layout.row,
                 layout.justifyBetween,
-                gutters.paddingHorizontal_30,
+                gutters.marginHorizontal_5,
+                gutters.paddingHorizontal_10,
               ]}>
               <BaseText
                 variant={TextVariant.XM}
@@ -178,11 +180,7 @@ const OTPModal = () => {
                   : t('OTPScreen.incorrect_email_question')}{' '}
               </BaseText>
               <BaseText
-                style={[
-                  fonts.textUnderLine,
-                  fonts.primary,
-                  gutters.marginLeft_5,
-                ]}
+                style={[fonts.textUnderLine, fonts.primary]}
                 onPress={() => {
                   handleClose();
                   navigation.navigate(Pages.CHANGE_MOBILE_OR_EMAIL);
@@ -202,8 +200,12 @@ const OTPModal = () => {
               {t('OTPScreen.enter_code')}
             </BaseText>
           </View>
-          <View style={{ flex: 1 }}>
-            <PinCodeInput onFulfill={handleFulfill} showTimer />
+          <View style={{ flex: 1, marginTop: moderateScale(30) }}>
+            <PinCodeInput
+              onFulfill={handleFulfill}
+              showTimer
+              timeToReach={expiryPeriod ? Number(expiryPeriod) : 30}
+            />
           </View>
         </View>
       </View>

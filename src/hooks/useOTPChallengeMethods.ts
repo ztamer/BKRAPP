@@ -27,19 +27,22 @@ const useOTPChallengeMethods = () => {
     CommonModule.selectors.getValidateChallengeLoader,
   );
 
+  const expiryPeriod = otpChallenge?.initialResponse?.expiryPeriod;
+
   // Task selectors
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const otpType = useSelector(UserIdentityModule.selectors.getOtpTypeSelector);
   const otpEmail: string | null = useSelector(
     UserIdentityModule.selectors.getOtpEmailSelector,
   );
+
   const otpPhone: string | null = useSelector(
     UserIdentityModule.selectors.getOtpPhoneSelector,
   );
 
   // actions
-  const submitOTPChallenge = (code: string, action?: () => void) => {
-    otpChallenge?.customSubmitChallengeAnswer(code, action);
+  const submitOTPChallenge = (code: string) => {
+    otpChallenge?.submitChallengeAnswer(code);
   };
 
   const resendOtp = () => {
@@ -94,6 +97,7 @@ const useOTPChallengeMethods = () => {
     otpPhone,
     taskData,
     handleRecipientChange,
+    expiryPeriod,
   };
 };
 

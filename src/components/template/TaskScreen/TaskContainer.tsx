@@ -125,7 +125,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         }
         if (
           parsedForm.name === OnboardingForms.REGISTRATION_FORM ||
-          parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
+          parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0
         ) {
           const field =
             parsedForm.name === OnboardingForms.REGISTRATION_FORM
@@ -133,9 +133,12 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
               : 'email';
 
           const value: string =
+            // eslint-disable-next-line no-nested-ternary
             parsedForm.name === OnboardingForms.REGISTRATION_FORM
               ? data.form_mobile_number
-              : data.form_email;
+              : data?.form_email
+              ? data?.form_email
+              : task?.data?.form_email;
 
           handleChangeEmailOrPhone(field, value);
           dispatch(setTaskDataToBeSubmittedAction(data));

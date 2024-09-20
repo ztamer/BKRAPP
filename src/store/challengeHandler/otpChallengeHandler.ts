@@ -31,6 +31,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
 
   cancelChallenge() {
     this.initialReject(this.initialResponse);
+    navigationRef?.current?.goBack();
   }
 
   submitChallengeAnswer(answer: any): any {
