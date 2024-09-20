@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Modal, TouchableWithoutFeedback, View } from 'react-native';
+import React from 'react';
+import { TouchableWithoutFeedback, View, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Modals, Pages } from '@/enums/Pages';
@@ -23,38 +23,20 @@ const OTPModal = () => {
   const { gutters, layout, fonts, images } = useTheme();
   const navigation = useNavigation<OTPModalNavigationProp>();
   const { t } = useTranslation(['login']);
-  const [isOpen, setOpen] = useState<boolean>(false);
-
-  const modalRef = useRef<Modal>(null);
-
-  useEffect(() => {
-    if (modalRef.current) {
-      setOpen(true);
-    }
-  }, [modalRef]);
 
   const {
     otpEmail: email,
     otpPhone: mobileNumber,
     otpType,
-    otpChallenge,
     submitOTPChallenge,
     expiryPeriod,
+    handleCancel,
   } = useOTPChallengeMethods();
 
   const isMobileEdit = otpType === 'phone';
 
-  useEffect(() => {
-    otpChallenge ? setOpen(true) : setOpen(false);
-  }, [otpChallenge]);
-
   const handleFulfill = (code: string) => {
     submitOTPChallenge(code);
-  };
-
-  const handleClose = () => {
-    otpChallenge?.cancelChallenge?.();
-    setOpen(false);
   };
 
   const formatMobileNumber = (phoneNumber: string | null) => {
@@ -68,7 +50,7 @@ const OTPModal = () => {
   };
 
   return (
-    <Modal visible={isOpen}>
+    <SafeAreaView style={[layout.flex_1, layout.fullHeight]}>
       <View
         style={{
           flex: 1,
@@ -95,7 +77,7 @@ const OTPModal = () => {
             {isMobileEdit && (
               <TouchableWithoutFeedback
                 style={[layout.flex_1]}
-                onPress={handleClose}>
+                onPress={handleCancel}>
                 <BackIcon />
               </TouchableWithoutFeedback>
             )}
@@ -115,7 +97,7 @@ const OTPModal = () => {
             {!isMobileEdit && (
               <TouchableWithoutFeedback
                 style={[layout.flex_1]}
-                onPress={handleClose}>
+                onPress={handleCancel}>
                 <CloseIcon />
               </TouchableWithoutFeedback>
             )}
@@ -182,7 +164,6 @@ const OTPModal = () => {
               <BaseText
                 style={[fonts.textUnderLine, fonts.primary]}
                 onPress={() => {
-                  handleClose();
                   navigation.navigate(Pages.CHANGE_MOBILE_OR_EMAIL);
                 }}
                 weight={TextWeight.Bold}
@@ -209,7 +190,7 @@ const OTPModal = () => {
           </View>
         </View>
       </View>
-    </Modal>
+    </SafeAreaView>
   );
 };
 export default OTPModal;

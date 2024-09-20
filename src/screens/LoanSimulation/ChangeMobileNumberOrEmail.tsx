@@ -103,7 +103,7 @@ const ChangeMobileNumberOrEmail = ({
                     text: [
                       fonts.size_16,
                       {
-                        fontWeight: '100',
+                        fontWeight: '700',
                       },
                     ],
                   }}
@@ -144,7 +144,13 @@ const ChangeMobileNumberOrEmail = ({
             </View>
           </View>
         </View>
-        <View style={(layout.center, layout.fullWidth)}>
+        <View
+          style={[
+            layout.fullWidth,
+            {
+              justifyContent: 'flex-end',
+            },
+          ]}>
           <BaseButton
             onPress={() => {
               handleRecipientChange();
@@ -160,7 +166,6 @@ const ChangeMobileNumberOrEmail = ({
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
             disabled={!isValidInput()}
-            style={[gutters.marginBottom_24]}
           />
         </View>
       </View>

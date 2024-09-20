@@ -45,6 +45,10 @@ const useOTPChallengeMethods = () => {
     otpChallenge?.submitChallengeAnswer(code);
   };
 
+  const handleCancel = () => {
+    otpChallenge?.cancelChallenge?.();
+  };
+
   const resendOtp = () => {
     dispatch(
       ChallengesModule.actions.resendOtp({
@@ -65,6 +69,7 @@ const useOTPChallengeMethods = () => {
   };
 
   const handleRecipientChange = () => {
+    handleCancel();
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -98,6 +103,7 @@ const useOTPChallengeMethods = () => {
     taskData,
     handleRecipientChange,
     expiryPeriod,
+    handleCancel,
   };
 };
 
