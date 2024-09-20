@@ -69,7 +69,6 @@ const useOTPChallengeMethods = () => {
   };
 
   const handleRecipientChange = () => {
-    handleCancel();
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,

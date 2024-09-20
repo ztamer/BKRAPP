@@ -12,8 +12,8 @@ import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 const ChangeMobileNumberOrEmail = ({
   navigation,
 }: ApplicationScreenProps<Pages.CHANGE_MOBILE_OR_EMAIL>) => {
-  const { gutters, layout, borders, fonts, colors } = useTheme();
-  const { t } = useTranslation(['profile']);
+  const { gutters, layout, colors } = useTheme();
+  const { t } = useTranslation(['profile', 'login']);
 
   const {
     otpType,
@@ -44,124 +44,80 @@ const ChangeMobileNumberOrEmail = ({
     <SafeScreen
       title={
         isMobileEdit
-          ? t('edit_phone_number_title')
-          : t('edit_email_address_title')
+          ? t('login:ChangeRecipient.change_number')
+          : t('login:ChangeRecipient.change_email')
       }
       displayBackIcon>
       <View
         style={[
+          layout.flex_1,
           layout.col,
           layout.justifyBetween,
-          layout.height90,
           gutters.paddingHorizontal_20,
         ]}>
-        <View>
-          <View
-            style={[
-              gutters.marginVertical_16,
-              layout.justifyBetween,
-              gutters.rowGap_14,
-            ]}>
-            <BaseText
-              textAlign={'left'}
-              style={{
-                color: colors.gray500,
-                fontWeight: '400',
-                fontSize: moderateScale(16),
-              }}>
-              {isMobileEdit
-                ? t('phone_number_label')
-                : t('email_address_label')}
-            </BaseText>
-            <View style={[layout.row, gutters.columnGap_14]}>
-              {isMobileEdit ? (
-                <TextInputField
-                  key={'new-mobile'}
-                  keyboardType={'phone-pad'}
-                  onChangeText={(newMob: string) => {
-                    setMobileNumber(newMob);
-                    if (newMob.length === 11) {
-                      handleChangeEmailOrPhone(otpType, newMob);
-                    }
-                  }}
-                  value={mobileNumber}
-                  customStyle={{
-                    textContainer: [
-                      borders.rounded_12,
-                      gutters.paddingHorizontal_16,
-                      {
-                        borderWidth: 2,
-                        borderColor: 'rgba(0, 106, 115, 1)',
-                        shadowColor: '#006A73',
-                        backgroundColor: '#fff',
-                        shadowOffset: { width: 1, height: 1 },
-                        shadowOpacity: 0.4,
-                        shadowRadius: 20,
-                        elevation: 5,
-                      },
-                    ],
-                    text: [
-                      fonts.size_16,
-                      {
-                        fontWeight: '700',
-                      },
-                    ],
-                  }}
-                />
-              ) : (
-                <TextInputField
-                  key={'new-email'}
-                  keyboardType={'email-address'}
-                  onChangeText={(e: string) => {
-                    setEmail(e);
-                    handleChangeEmailOrPhone(otpType, email);
-                  }}
-                  value={email}
-                  customStyle={{
-                    textContainer: [
-                      borders.rounded_12,
-                      gutters.paddingHorizontal_16,
-                      {
-                        borderWidth: 2,
-                        borderColor: 'rgba(0, 106, 115, 1)',
-                        shadowColor: '#006A73',
-                        backgroundColor: '#fff',
-                        shadowOffset: { width: 1, height: 1 },
-                        shadowOpacity: 0.4,
-                        shadowRadius: 20,
-                        elevation: 5,
-                      },
-                    ],
-                    text: [
-                      fonts.size_16,
-                      {
-                        fontWeight: '100',
-                      },
-                    ],
-                  }}
-                />
-              )}
-            </View>
-          </View>
-        </View>
         <View
           style={[
-            layout.fullWidth,
-            {
-              justifyContent: 'flex-end',
-            },
+            gutters.marginVertical_16,
+            layout.justifyBetween,
+            gutters.rowGap_14,
           ]}>
+          <BaseText
+            textAlign={'left'}
+            style={{
+              color: colors.gray500,
+              fontWeight: '400',
+              fontSize: moderateScale(16),
+            }}>
+            {isMobileEdit
+              ? t('login:ChangeRecipient.change_number_title')
+              : t('login:ChangeRecipient.change_email_title')}
+          </BaseText>
+
+          <View style={[layout.row, gutters.columnGap_14]}>
+            {isMobileEdit ? (
+              <TextInputField
+                key={'new-mobile'}
+                keyboardType={'phone-pad'}
+                onChangeText={(newMob: string) => {
+                  setMobileNumber(newMob);
+                  if (newMob.length === 11) {
+                    handleChangeEmailOrPhone(otpType, newMob);
+                  }
+                }}
+                value={mobileNumber}
+              />
+            ) : (
+              <TextInputField
+                key={'new-email'}
+                keyboardType={'email-address'}
+                onChangeText={(e: string) => {
+                  setEmail(e);
+                  handleChangeEmailOrPhone(otpType, email);
+                }}
+                value={email}
+              />
+            )}
+          </View>
+          <BaseText
+            textAlign={'left'}
+            style={{
+              color: colors.gray500,
+              fontWeight: '400',
+              fontSize: moderateScale(16),
+            }}>
+            {isMobileEdit
+              ? t('login:ChangeRecipient.change_number_description')
+              : t('login:ChangeRecipient.change_email_description')}
+          </BaseText>
+        </View>
+        <View style={[layout.fullWidth, gutters.marginBottom_10]}>
           <BaseButton
             onPress={() => {
               handleRecipientChange();
               navigation.pop();
             }}
             width={layout.fullWidth}
-            label={
-              isMobileEdit
-                ? t('verify_number_action_label')
-                : t('verify_email_action_label')
-            }
+            label={t('login:ChangeRecipient.send_otp')}
             type={'darkPrimary'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow

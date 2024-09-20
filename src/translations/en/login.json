@@ -76,6 +76,16 @@
     "incorrect_phone_question": "Incorrect phone number?",
     "change_email": "Change Email",
     "change_phone": "Change Number",
-    "enter_code": "Enter code"
+    "enter_code": "Enter code",
+    "send_otp": "Send OTP"
+  },
+  "ChangeRecipient": {
+    "send_otp": "Send OTP",
+    "change_number": "Change Number",
+    "change_email": "Change Email",
+    "change_number_title": "Change phone number",
+    "change_email_title": "Change email address",
+    "change_number_description": "Enter the correct mobile number to receive an OTP.",
+    "change_email_description": "You’ll receive an OTP on entered email to verify your new email address."
   }
 }
