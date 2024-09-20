@@ -2,10 +2,10 @@ import { Dimensions, DimensionValue } from 'react-native';
 
 export const Dim = {
   getDimension(dim: number) {
-    return (dim * Dimensions.get('window').height) / 896;
+    return (dim * Dimensions.get('window').height) / 812;
   },
   getHorizontalDimension(dim: number) {
-    return (dim * Dimensions.get('window').width) / 414;
+    return (dim * Dimensions.get('window').width) / 375;
   },
   getFullWidth() {
     return Dimensions.get('window').width;
