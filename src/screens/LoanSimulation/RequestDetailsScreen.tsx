@@ -1,11 +1,16 @@
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
-import RequestDetailsDocumented from './RequestDetailsDocumented';
+import RequestDetailsDocumented from './RequestDetailsStatus/RequestDetailsDocumented';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
+import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
 
 const RequestDetailsScreen = ({
   navigation,
+  route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
+  const { type } = route.params;
+
   const loan = {
     adminFeesAmount: 1500, // Example amount in EGP
     interestRate: 7.5, // Example interest rate in percentage
@@ -19,7 +24,12 @@ const RequestDetailsScreen = ({
 
   return (
     <SafeScreen title={'Loan details'} displayBackIcon>
-      <RequestDetailsDocumented navigation={navigation} />
+      {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
+        <RequestDetailsDocumented navigation={navigation} />
+      )}
+      {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION && (
+        <RequestDetailsInstallPayment navigation={navigation} />
+      )}
     </SafeScreen>
   );
 };

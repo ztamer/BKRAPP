@@ -4,7 +4,7 @@ import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import EnhanceLoanBottomSheet from '@/components/organism/BottomSheets/EnhanceLoanBottomSheet';
 import { useTheme } from '@/theme';
-import RequestLoanStatus from './FeedbackScreens/RequestLoanStatus';
+import RequestLoanStatus from '../FeedbackScreens/RequestLoanStatus';
 import { CalendarIconYellow } from '@/components/atoms/Icons';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Workflows } from '@/enums/Workflows';

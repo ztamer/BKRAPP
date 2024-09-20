@@ -1,4 +1,5 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
@@ -34,7 +35,10 @@ export type ApplicationStackParamList = {
 };
 export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
-  [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: { loan: Loan };
+  [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
+    loan: Loan;
+    type?: LoanStatusEnum;
+  };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
 };
 export type OnboardingStackParamList = {

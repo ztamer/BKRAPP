@@ -23,7 +23,7 @@ import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import RequestLoanStatus, {
   RequestLoanStatusEnum,
-} from './FeedbackScreens/RequestLoanStatus';
+} from '../FeedbackScreens/RequestLoanStatus';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Workflows } from '@/enums/Workflows';
