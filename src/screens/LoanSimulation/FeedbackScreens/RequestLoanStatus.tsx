@@ -55,7 +55,10 @@ const RequestLoanStatus = ({ status }: StatusType) => {
     <View
       style={[
         styles.buttonContainer,
-        { backgroundColor: customStyle.backgroundColor },
+        {
+          backgroundColor: customStyle.backgroundColor,
+          marginHorizontal: moderateScale(15),
+        },
       ]}>
       <customStyle.icon />
       <Text style={styles.buttonText}>{customStyle.label}</Text>
@@ -68,10 +71,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FCEAD8',
-    padding: moderateScale(10),
+    padding: moderateScale(7),
     gap: 10,
     borderRadius: 15,
-    width: '90%',
     alignSelf: 'center',
     marginVertical: moderateScale(25),
   },

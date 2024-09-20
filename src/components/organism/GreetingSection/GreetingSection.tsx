@@ -62,17 +62,17 @@ const GreetingSection = ({
       ]}>
       <View>
         <Text>
-          {currentUser?.userApp.user.firstNameAr && (
+          {currentUser?.userApp?.user?.firstNameAr && (
             <BaseText weight={TextWeight.Bold}>
               {isProfileScreen
-                ? currentUser?.userApp.user.fullName
-                : `Hello, ${currentUser?.userApp.user.firstNameAr}`}
+                ? currentUser?.userApp?.user?.fullName
+                : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
             </BaseText>
           )}
         </Text>
         <Text style={[fonts.textDark, fonts.size_16]}>
           {isProfileScreen
-            ? maskEmail(currentUser?.userApp.user.email)
+            ? maskEmail(currentUser?.userApp?.user?.email)
             : t('HomeDescrip')}
         </Text>
       </View>

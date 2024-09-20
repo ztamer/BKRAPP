@@ -83,6 +83,7 @@ export interface ILoanInitialState {
   isPaymentLoading: boolean;
   paymentResponsePayload: null | IPaymentResponse;
   isLoanDetailsLoading: boolean;
+
   activeLoanRequest: null | any;
   initiatePaymentObj: IStartPaymentSessionResponse | null;
   calculatorConfig: LoanConfiguration | null;
@@ -153,4 +154,9 @@ export interface IPaymentResponse {
 
 export interface IGetLoansPayload {
   nid: string;
+}
+
+export interface IPayWithSavedCardPayload {
+  token: string;
+  amount: number;
 }

@@ -4,6 +4,7 @@ import { ArrowLineIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
 import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
+import { getLoanItemAction } from '@/store/localStore/loanStore/action';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
@@ -18,6 +19,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
+import { useDispatch } from 'react-redux';
 
 type LoanItemProps = {
   showDetails: (loanItem?: DetailedFinanceRequest) => void;
@@ -31,6 +33,48 @@ type LoanItemProps = {
   };
 };
 export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
+
+export const RenderLoanItem = ({
+  item,
+  onPressViewDetails,
+}: {
+  item: DetailedFinanceRequest;
+  onPressViewDetails: () => void;
+}) => {
+  const dispatch = useDispatch();
+  const { gutters } = useTheme();
+  const loansSteps: StepsProp = Array.from({
+    length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,
+  }).map((_, index) => ({
+    status:
+      index + 1 <=
+      (item?.loans[0]?.loanSchedule?.length ?? 0) - (item?.monthsRemaining ?? 0)
+        ? 'current'
+        : 'future',
+  }));
+
+  return (
+    <LoanItem
+      key={item?.loans[0]?.financeReqId}
+      itemData={{
+        ...item,
+        paidInstallments:
+          (item?.loans[0]?.loanSchedule?.length ?? 0) -
+          (item?.monthsRemaining ?? 0),
+        totalInstallments: item?.loans[0]?.loanSchedule?.length,
+        loansSteps,
+      }}
+      showDetails={itemData => {
+        if (!itemData) return;
+        dispatch(getLoanItemAction(itemData));
+        onPressViewDetails();
+      }}
+      stepper={loansSteps}
+      itemStyle={[gutters.marginHorizontal_0]}
+    />
+  );
+};
+
 const LoanItem = ({
   disableDetails,
   showDetails,
@@ -56,6 +100,7 @@ const LoanItem = ({
 
   const statusColor = {
     DUE: colors.alertingOrange,
+    GRACE_PERIOD: colors.alertingOrange,
     OVERDUE: colors.red600,
     PARTIALLY_PAID: colors.alertingOrange,
     PAID: colors.primary,
@@ -68,6 +113,7 @@ const LoanItem = ({
       case InstallmentStatus.OVERDUE:
         return `${t('overdue')} ${Math.abs(itemData?.dueDays ?? 0)} ago`;
       case InstallmentStatus.DUE:
+      case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in')} ${Math.abs(itemData?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');

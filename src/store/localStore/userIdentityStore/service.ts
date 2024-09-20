@@ -1,11 +1,10 @@
+import { getTimezone } from '@/helpers/utils';
+import { Document, ErrorResponse } from '@/types/schemas/types';
 import {
   ApiService,
   IApplicationContext,
   LoggerService,
 } from '@platform/rise-frontend-core';
-import { getTimezone } from '@/helpers/utils';
-import { Document, ErrorResponse } from '@/types/schemas/types';
-import { CardObject } from '@/types/schemas/card';
 
 /**
  * Effects core service business
@@ -285,30 +284,10 @@ export class UserIdentityServices {
    * @returns {Promise}
    */
 
-  getSavedCards(value: any) {
-    return new Promise((resolve, reject) => {
-      this.apiService
-        .invoke(
-          this.applicationContext.getApiConfig().PRIVATE.CARDS.LIST,
-          {
-            ...value,
-          },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-            pathVariable: value.customerId,
-            showLoader: true,
-          },
-        )
-        .then((data: CardObject[]) => {
-          LoggerService.log('response getSavedCards --', data);
-          resolve(data);
-        })
-        .catch((error: ErrorResponse) => {
-          reject(error);
-        });
-    });
+  getSavedCards() {
+    const endpoint = this.applicationContext.getApiConfig().PRIVATE.CARDS.LIST;
+
+    return this.apiService.invoke(endpoint, null);
   }
   /**
    * GET FAQ list

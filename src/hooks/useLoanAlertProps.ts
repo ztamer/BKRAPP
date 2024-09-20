@@ -45,7 +45,10 @@ export const useLoanAlertProps = (
         statusProps.onButtonPress = () =>
           navigationRef?.current?.navigate(
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-            { loan },
+            {
+              loan,
+              type: LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION,
+            },
           );
         break;
       }
@@ -54,7 +57,7 @@ export const useLoanAlertProps = (
         statusProps.onButtonPress = () =>
           navigationRef?.current?.navigate(
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-            { loan },
+            { loan, type: LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW },
           );
         break;
       }

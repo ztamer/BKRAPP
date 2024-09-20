@@ -111,11 +111,15 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         position: 'relative',
         alignItems: 'center',
       }}>
-      <TouchableOpacity style={styles.circleButton}>
+      <TouchableOpacity
+        style={styles.circleButton}
+        onPress={() => {
+          navigation?.navigate(Pages.HOME_SCREEN);
+        }}>
         <CancelIcon />
       </TouchableOpacity>
 
-      <View style={[layout.center, gutters.marginTop_50]}>
+      <View style={[layout.center]}>
         <LottieView
           autoPlay
           source={images.animations.successPlant}
@@ -144,13 +148,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         handleComponent={() => null}
         onDismiss={() => ref?.current?.close()}
         snapPoints={['70%']}>
-        <BottomSheetView
-          style={[
-            layout.crop,
-            common.roundTopBox20,
-            layout.flex_1,
-            { zIndex: 1 },
-          ]}>
+        <BottomSheetView style={[layout.crop, common.roundTopBox20]}>
           <CombinedHeaderLayout
             closeIconStyle={{ display: 'none' }}
             isLoading={false}
@@ -260,9 +258,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.8,
     shadowRadius: 2,
     elevation: 15,
-    position: 'absolute',
     top: 20,
     right: 20,
+    zIndex: 9,
   },
   closeText: {
     fontSize: 30,

@@ -123,9 +123,8 @@ export const errorUpdateProfileAction = (error: any) => ({
   type: UPDATE_PROFILE_ERROR,
   payload: error,
 });
-export const getSavedCardsAction = (req?: any) => ({
+export const getSavedCardsAction = () => ({
   type: GET_SAVED_CARDS,
-  payload: req,
 });
 
 export const successGetSavedCardsAction = (response: any) => ({

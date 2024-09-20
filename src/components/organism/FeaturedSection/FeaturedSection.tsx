@@ -52,7 +52,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   );
 
   return (
-    <View style={[gutters.marginBottom_12]}>
+    <View>
       <View style={[style]}>
         <BaseText
           variant={TextVariant.XL}

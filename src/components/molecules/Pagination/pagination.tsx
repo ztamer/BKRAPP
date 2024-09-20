@@ -7,14 +7,18 @@ import { moderateScale } from '@/helpers/dim';
 
 interface PaginationProps {
   progressIndex: number;
+  paginationLength?: number;
 }
 
-const Pagination: React.FC<PaginationProps> = ({ progressIndex }) => {
+const Pagination: React.FC<PaginationProps> = ({
+  progressIndex,
+  paginationLength = 3,
+}) => {
   const { layout, images } = useTheme();
 
   return (
     <View style={[layout.row, layout.center, { gap: 10 }]}>
-      {arrayOfNumbers(3).map(value => (
+      {arrayOfNumbers(paginationLength).map(value => (
         <View
           style={[layout.relative, { width: moderateScale(32) }]}
           key={value}>

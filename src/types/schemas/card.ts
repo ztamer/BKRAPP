@@ -1,4 +1,4 @@
-export type CardObject = {
+export type ISavedUserMasterCard = {
   id: number;
   customerId: string;
   token: string;

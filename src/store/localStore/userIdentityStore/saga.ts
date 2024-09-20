@@ -1,9 +1,3 @@
-import { AnyAction } from 'redux';
-import { takeEvery, put, getContext } from 'redux-saga/effects';
-import {
-  IApplicationContext,
-  LoggerService,
-} from '@platform/rise-frontend-core';
 import {
   errorFetchDocumentsAction,
   errorGetDocumentByIdAction,
@@ -41,7 +35,13 @@ import {
   UPLOAD_DOCUMENT,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
-import { CardObject } from '@/types/schemas/card';
+import { ISavedUserMasterCard } from '@/types/schemas/card';
+import {
+  IApplicationContext,
+  LoggerService,
+} from '@platform/rise-frontend-core';
+import { AnyAction } from 'redux';
+import { getContext, put, takeEvery } from 'redux-saga/effects';
 import { ValifyConfigResponse } from './types';
 
 function* getIdentityVerificationToken(
@@ -176,15 +176,14 @@ function* updateProfile(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* fetchSavedCards(data: AnyAction): Generator<any, any, any> {
+function* fetchSavedCards(): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const identityServices = new UserIdentityServices(
       globalApplicationContext as IApplicationContext,
     );
-    const cards: CardObject[] = yield identityServices.getSavedCards(
-      data.payload,
-    );
+    const cards: ISavedUserMasterCard[] =
+      yield identityServices.getSavedCards();
     yield put(successGetSavedCardsAction(cards));
   } catch (e) {
     yield put(errorGetSavedCardsAction(e));

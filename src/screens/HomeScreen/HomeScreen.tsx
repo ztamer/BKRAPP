@@ -1,36 +1,39 @@
+import { Navigator, Pages } from '@/enums/Pages';
+import { useTheme } from '@/theme';
+import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
-import { useTheme } from '@/theme';
-import { Pages } from '@/enums/Pages';
-import { AppScreenProps } from '@/types/navigation';
 
-import { moderateScale } from '@/helpers/dim';
+import { Spacer } from '@/components/molecules';
+import LoginCard from '@/components/molecules/LoginCard';
 import {
   BestDealsSection,
   FeaturedSection,
   LoanCard,
   MerchantGroupsSection,
 } from '@/components/organism';
-import { useDispatch, useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { BusinessProcessWrapper } from '@/components/template';
-import { IMerchantType } from '@/types/schemas/merchant';
-import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
-import { CurrentUser } from '@/types/schemas/types';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Spacer } from '@/components/molecules';
-import LoginCard from '@/components/molecules/LoginCard';
 import QuestionCard from '@/components/organism/QuestionCard';
-import { useTranslation } from 'react-i18next';
+import { BusinessProcessWrapper } from '@/components/template';
+import { moderateScale } from '@/helpers/dim';
 import { isIOS } from '@/helpers/utils';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
+import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { IMerchantType } from '@/types/schemas/merchant';
+import { CurrentUser } from '@/types/schemas/types';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useTranslation } from 'react-i18next';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useDispatch, useSelector } from 'react-redux';
+import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
+import LoansListCarousel from './LoansListCarousel';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['home']);
   useNetworkConnectivity();
+  const { activeLoans } = useGetLoansMethods();
 
   const [loanRequest, setLoanRequest] = useState<any>(null);
 
@@ -73,6 +76,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             borders.rounded_24,
             gutters.marginBottom_24,
             gutters.paddingVertical_14,
+            gutters.rowGap_20,
           ]}>
           {!isUserAuthenticated && (
             <LoginCard
@@ -86,14 +90,19 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
               customStyle={[gutters.marginHorizontal_20]}
             />
           )}
+          {isUserAuthenticated && activeLoans?.length && (
+            <LoansListCarousel
+              onPressViewDetails={() => {
+                navigation.navigate(Navigator.LOANS, {
+                  screen: Pages.LOAN_DETAILS,
+                });
+              }}
+            />
+          )}
 
-          <BestDealsSection
-            style={[gutters.marginBottom_30]}
-            showPagination
-            onPress={() => {}}
-          />
+          <BestDealsSection showPagination onPress={() => {}} />
           <FeaturedSection
-            style={[gutters.marginHorizontal_20, gutters.marginBottom_20]}
+            style={[gutters.marginHorizontal_20]}
             onPress={(item: any) => {
               navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
                 orgDetails: item,
@@ -102,20 +111,18 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           />
           <MerchantGroupsSection
             onPress={id => handleMerchantSelected(id)}
-            style={[
-              gutters.marginHorizontal_20,
-              gutters.marginTop_10,
-              gutters.marginBottom_40,
-            ]}
+            style={[gutters.marginHorizontal_20]}
           />
-          <View style={[gutters.marginHorizontal_20, gutters.rowGap_40]}>
+          <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
             <QuestionCard
               title={t('home:try_loan_title')}
               description={t('home:try_loan_description')}
               buttonText={t('home:try_loan_button_text')}
               buttonStyle={{ width: moderateScale(165) }}
               onButtonPress={() =>
-                navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
+                navigation.navigate(Navigator.SIMULATOR, {
+                  screen: Pages.NATIVE_LOAN_SIMULATION_SCREEN,
+                })
               }
             />
             <QuestionCard

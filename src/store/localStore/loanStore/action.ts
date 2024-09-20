@@ -18,13 +18,11 @@ import {
   GET_LOANS_LIST_SUCCESS,
   INITIATE_LOAN_PAYMENT,
   INITIATE_LOAN_PAYMENT_ERROR,
+  INITIATE_LOAN_PAYMENT_RESET,
   INITIATE_LOAN_PAYMENT_SUCCESS,
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
-  MAKE_LOAN_PAYMENT_SAVED_CARD,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
-  MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
   RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import {
@@ -85,6 +83,11 @@ export const errorInitiatePaymentAction = (error: any) => ({
   type: INITIATE_LOAN_PAYMENT_ERROR,
   payload: error,
 });
+
+export const resetInitiatePaymentAction = () => ({
+  type: INITIATE_LOAN_PAYMENT_RESET,
+});
+
 export const makeNewCardPaymentAction = (req?: any) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD,
   payload: req,
@@ -98,20 +101,6 @@ export const successMakeNewCardPaymentAction = (
 
 export const errorMakeNewCardPaymentAction = (error: any) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
-  payload: error,
-});
-export const makeOldCardPaymentAction = (req?: any) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD,
-  payload: req,
-});
-
-export const successMakeOldCardPaymentAction = (req?: any) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD_SUCCESS,
-  payload: req,
-});
-
-export const errorMakeOldCardPaymentAction = (error: any) => ({
-  type: MAKE_LOAN_PAYMENT_SAVED_CARD_ERROR,
   payload: error,
 });
 

@@ -1,32 +1,16 @@
 import { BaseText } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { NoDataFound, Spacer } from '@/components/molecules';
-import { StepsProp } from '@/components/molecules/Stepper';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { LoanModule } from '@/store/localStore';
-import {
-  getLoanItemAction,
-  getLoansListAction,
-} from '@/store/localStore/loanStore/action';
-import { getLoansListSelector } from '@/store/localStore/loanStore/selectors';
-import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import React, { useEffect, useMemo } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  FlatList,
-  ListRenderItem,
-  RefreshControl,
-  ScrollView,
-  View,
-} from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import LoanItem from './LoanItem';
+import { FlatList, RefreshControl, ScrollView, View } from 'react-native';
+import { RenderLoanItem } from './LoanItem';
+import useGetLoansMethods from './hooks/useGetLoansMethods';
 
 const LoansListLoader = () => {
   const { gutters } = useTheme();
@@ -45,77 +29,8 @@ const LoansListLoader = () => {
 const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { layout, gutters, colors, fonts, common } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
-  const dispatch = useDispatch();
-  const loansList = useSelector(getLoansListSelector);
-  const currentUser: CurrentUser | undefined = useSelector(
-    AuthModule.selectors.getAuthUserSelector,
-  );
-  const isLoanListLoading = useSelector(
-    LoanModule.selectors.getLoansListLoaderSelector,
-  );
-
-  const triggerGetLoansList = (nid: string) => {
-    dispatch(
-      getLoansListAction({
-        nid,
-      }),
-    );
-  };
-
-  useEffect(() => {
-    if (currentUser && currentUser.userApp.user.identityNumber) {
-      triggerGetLoansList(currentUser.userApp.user.identityNumber);
-    }
-  }, [currentUser?.userApp?.user?.identityNumber]);
-
-  const pastLoans = useMemo(
-    () => loansList?.filter(loan => !loan?.loans[0]?.active),
-    [loansList?.length],
-  );
-
-  const activeLoans = useMemo(
-    () => loansList?.filter(loan => loan?.loans[0]?.active),
-    [loansList?.length],
-  );
-
-  const renderLoanItem: ListRenderItem<DetailedFinanceRequest> = ({ item }) => {
-    const loansSteps: StepsProp = Array.from({
-      length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,
-    }).map((_, index) => ({
-      status:
-        index + 1 <=
-        (item?.loans[0]?.loanSchedule?.length ?? 0) -
-          (item?.monthsRemaining ?? 0)
-          ? 'current'
-          : 'future',
-    }));
-
-    return (
-      <LoanItem
-        key={item?.loans[0]?.financeReqId}
-        itemData={{
-          ...item,
-          paidInstallments:
-            (item?.loans[0]?.loanSchedule?.length ?? 0) -
-            (item?.monthsRemaining ?? 0),
-          totalInstallments: item?.loans[0]?.loanSchedule?.length,
-          loansSteps,
-        }}
-        showDetails={itemData => {
-          if (!itemData) return;
-          dispatch(getLoanItemAction(itemData));
-          navigation.navigate(Pages.LOAN_DETAILS);
-        }}
-        stepper={loansSteps}
-        itemStyle={[gutters.marginHorizontal_0]}
-      />
-    );
-  };
-  const handleRefresh = () => {
-    if (currentUser && currentUser.userApp.user.identityNumber) {
-      triggerGetLoansList(currentUser.userApp.user.identityNumber);
-    }
-  };
+  const { isLoanListLoading, activeLoans, pastLoans, handleRefresh } =
+    useGetLoansMethods();
 
   return (
     <SafeScreen displayLogo title={t('Loan_List_Title')}>
@@ -133,7 +48,16 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             <FlatList
               scrollEnabled
               data={activeLoans}
-              renderItem={renderLoanItem}
+              renderItem={({ item }) => {
+                return (
+                  <RenderLoanItem
+                    item={item}
+                    onPressViewDetails={() => {
+                      navigation.navigate(Pages.LOAN_DETAILS);
+                    }}
+                  />
+                );
+              }}
               contentContainerStyle={[gutters.rowGap_5]}
               keyExtractor={item =>
                 `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
@@ -141,7 +65,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
               refreshControl={
                 <RefreshControl
                   refreshing={isLoanListLoading}
-                  onRefresh={() => handleRefresh()}
+                  onRefresh={handleRefresh}
                   colors={[colors.primary]}
                   tintColor={'#0034AF'}
                 />
@@ -162,7 +86,16 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             <FlatList
               scrollEnabled
               data={pastLoans}
-              renderItem={renderLoanItem}
+              renderItem={({ item }) => {
+                return (
+                  <RenderLoanItem
+                    item={item}
+                    onPressViewDetails={() => {
+                      navigation.navigate(Pages.LOAN_DETAILS);
+                    }}
+                  />
+                );
+              }}
               contentContainerStyle={[gutters.rowGap_5]}
               keyExtractor={item =>
                 `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`

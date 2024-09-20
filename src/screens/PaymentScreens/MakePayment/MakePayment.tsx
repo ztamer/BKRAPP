@@ -6,14 +6,12 @@ import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen'
 import { Modals, Pages } from '@/enums/Pages';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
-import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
-import { useDispatch } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import PartnersModal from './PartnersModal';
 
@@ -23,22 +21,17 @@ const MakePayment = ({
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);
-  const { loanId, loanInstallmentsToBePaid, totalAmount } =
-    useLoanInstallments();
+  const { loanId, totalAmount } = useLoanInstallments();
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmount?.toString(),
   );
-  const dispatch = useDispatch();
 
   const handlePayBtn = () => {
     if (!paymentAmount) return;
-    const initPaymentPayload = {
-      amount: parseFloat(paymentAmount)?.toFixed(2),
-      loanId,
-      installmentsToBePaid: loanInstallmentsToBePaid,
-    };
-    dispatch(initiatePaymentAction(initPaymentPayload));
-    navigation.navigate(Pages.SELECT_PAYMENT_CARD);
+
+    navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
+      enteredPaymentAmount: paymentAmount,
+    });
   };
   return (
     <SafeScreen title={t('make_payment.title')} displayBackIcon>
