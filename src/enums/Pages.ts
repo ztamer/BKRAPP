@@ -44,6 +44,7 @@ export enum Pages {
   CONGRATS = 'Congrats',
   LOAN_ONBOARDING_FEEDBACK_SUCCESS = 'LoanOnboardingFeedbackSuccess',
   LOAN_ONBOARDING_REQUEST_DETAILS = 'LoanOnboardingRequestDetails',
+  PROCESS_ERROR = 'PROCESS_ERROR',
 }
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',

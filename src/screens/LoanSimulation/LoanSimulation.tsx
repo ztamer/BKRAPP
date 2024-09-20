@@ -41,6 +41,11 @@ import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import { moderateScale } from '@/helpers/dim';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
+import {
+  ProcessErrorBusinessCode,
+  ProcessErrorExitReason,
+  exceptionProcessErrorEnum,
+} from './FeedbackScreens/ProcessErrorScreen';
 
 //TODO: move to constants
 export const stepperMappings: {
@@ -182,19 +187,50 @@ const LoanSimulationScreen = ({
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
-    } else if (task && task.businessCode === 'FAB.ONBOARDING.1' && !task.form) {
+    } else if (
+      task &&
+      [
+        'FAB.ONBOARDING.1',
+        'FAB.ONBOARDING.3',
+        'FAB.ONBOARDING.4',
+        'FAB.ONBOARDING.7',
+      ].includes(task.businessCode as string) &&
+      !task.form
+    ) {
       releaseNavigation();
-      dispatch(
-        AlertModule.actions.showAlertAction({
-          type: ErrorMsgTypes.Error,
-          message: task.message,
-        }),
-      );
+
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.navigate(Pages.HOME_SCREEN);
+        navigation.navigate(Pages.PROCESS_ERROR, {
+          errorType:
+            exceptionProcessErrorEnum[
+              task.businessCode as ProcessErrorBusinessCode
+            ],
+        });
       }, 500);
     } else if (task && task.status) {
+      if (
+        task.status === 'FINISHED' &&
+        task?.exitReason &&
+        [
+          'governorate_blacklist',
+          'nid_not_valid',
+          'user_already_exist',
+          'aml_blacklist',
+        ].includes(task?.exitReason as string)
+      ) {
+        releaseNavigation();
+
+        dispatch(BusinessProcessModule.actions.clearTask());
+        setTimeout(() => {
+          navigation.navigate(Pages.PROCESS_ERROR, {
+            errorType:
+              exceptionProcessErrorEnum[
+                task?.exitReason as ProcessErrorExitReason
+              ],
+          });
+        }, 500);
+      }
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
         releaseNavigation();
         setTimeout(() => {

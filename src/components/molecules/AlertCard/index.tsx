@@ -11,15 +11,16 @@ import {
 import { Dim } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import React, { ReactNode, useMemo } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { View, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 
 export enum AlertCardStatusEnum {
-  SUCCESS,
-  INFO,
-  SCHEDULED,
-  EXPIRED,
-  PENDING,
-  UPLOAD,
+  SUCCESS = 'SUCCESS',
+  INFO = 'INFO',
+  SCHEDULED = 'SCHEDULED',
+  EXPIRED = 'EXPIRED',
+  PENDING = 'PENDING',
+  UPLOAD = 'UPLOAD',
 }
 
 export interface AlertCardProps {
@@ -27,9 +28,11 @@ export interface AlertCardProps {
   customStyle?: StyleProp<ViewStyle>[];
   title: string;
   description: string | ReactNode;
+  descriptionValues?: { [x: string]: any };
   buttonText?: string;
   onButtonPress?: () => void;
   status: AlertCardStatusEnum;
+  bottomTipComonent?: React.ReactNode;
 }
 
 const AlertCard: React.FC<AlertCardProps> = ({
@@ -37,19 +40,28 @@ const AlertCard: React.FC<AlertCardProps> = ({
   customStyle,
   title,
   description,
+  descriptionValues,
   buttonText,
   onButtonPress,
   status,
+  bottomTipComonent,
 }) => {
-  const { gutters, layout, borders, backgrounds } = useTheme();
-  const AlertConfig = {
+  const { gutters, layout, borders, backgrounds, colors } = useTheme();
+  const { t } = useTranslation(['loan']);
+  const AlertConfig: {
+    [x: string]: {
+      Icon: any;
+      bgColor: any;
+      iconColor?: string;
+    };
+  } = {
     [AlertCardStatusEnum.SUCCESS]: {
       Icon: CheckRoundedIcon,
       bgColor: backgrounds.primaryLight400,
     },
     [AlertCardStatusEnum.INFO]: {
       Icon: AlertInfoIcon,
-      bgColor: { backgroundColor: '#ECF3BF' },
+      bgColor: { backgroundColor: colors.primaryLight100 },
     },
     [AlertCardStatusEnum.SCHEDULED]: {
       Icon: ScheduledIcon,
@@ -61,6 +73,7 @@ const AlertCard: React.FC<AlertCardProps> = ({
     },
     [AlertCardStatusEnum.EXPIRED]: {
       Icon: ExpiredIcon,
+      iconColor: colors.red600,
       bgColor: { backgroundColor: '#F1E0D9' },
     },
     [AlertCardStatusEnum.UPLOAD]: {
@@ -68,7 +81,10 @@ const AlertCard: React.FC<AlertCardProps> = ({
       bgColor: { backgroundColor: '#F8EBDB' },
     },
   };
-  const { Icon, bgColor } = useMemo(() => AlertConfig[status], [status]);
+  const { Icon, bgColor, iconColor } = useMemo(
+    () => AlertConfig[status],
+    [status],
+  );
   return (
     <TouchableOpacity
       style={[layout.fullWidth]}
@@ -83,10 +99,29 @@ const AlertCard: React.FC<AlertCardProps> = ({
           customStyle,
         ]}>
         <View style={[layout.rowHCenter, gutters.columnGap_5]}>
-          <Icon width={Dim.getDimension(20)} height={Dim.getDimension(20)} />
+          <Icon
+            width={Dim.getDimension(20)}
+            height={Dim.getDimension(20)}
+            color={iconColor}
+          />
           <BaseText variant={TextVariant.H3}>{title}</BaseText>
         </View>
-        <BaseText variant={TextVariant.M}>{description}</BaseText>
+        <BaseText variant={TextVariant.M}>
+          <Trans
+            t={t}
+            i18nKey={description as any}
+            values={descriptionValues}
+            components={{
+              strong: (
+                <BaseText
+                  variant={TextVariant.M}
+                  style={{ fontWeight: 'bold' }}
+                />
+              ),
+            }}
+          />
+        </BaseText>
+        {bottomTipComonent && bottomTipComonent}
         {buttonText && (
           <TouchableOpacity
             style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
