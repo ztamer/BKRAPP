@@ -8,29 +8,41 @@ import { useTranslation } from 'react-i18next';
 import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
 import { useCurrentUser } from './useCurrentUser';
+import { View } from 'react-native';
+import { BaseText } from '@/components/atoms';
+import { ExpiredIcon } from '@/components/atoms/Icons';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useTheme } from '@/theme';
+import { moderateScale } from '@/helpers/dim';
 
 export enum LoanStatusEnum {
+  BLOCKED = 'BLOCKED',
+  EXPIRED = 'EXPIRED',
+  PRE_APPROVED_AMOUNT = 'PRE_APPROVED_AMOUNT',
+  RETURNED_TO_CUSTOMER = 'RETURNED_TO_CUSTOMER',
   ENHANCEMENT_REQUEST_UNDER_REVIEW = 'ENHANCEMENT_REQUEST_UNDER_REVIEW',
   ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION = 'ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION',
-
+  ENHANCE_UNDER_REVIEW = 'ENHANCE_UNDER_REVIEW',
+  REJECTED_ENHANCE_REQUEST = 'REJECTED_ENHANCE_REQUEST',
   ENHANCED_PRE_APPROVED_AMOUNT = 'ENHANCED_PRE_APPROVED_AMOUNT',
   INITIAL_PRE_APPROVED_AMOUNT = 'INITIAL_PRE_APPROVED_AMOUNT',
   BOOKING_IN_TRANSIT = 'BOOKING_IN_TRANSIT',
-
+  GENERATE_CONTRACT = 'GENERATE_CONTRACT',
+  UPLOAD_CONTRACT = 'UPLOAD_CONTRACT',
   SIGN_CONTRACT = 'SIGN_CONTRACT',
-
-  BLOCKED = 'BLOCKED',
-
-  EXPIRED = 'EXPIRED',
-
+  DOWNLOAD_CONTRACT = 'DOWNLOAD_CONTRACT',
+  DOCUMENT_REQUIRED = 'DOCUMENT_REQUIRED',
   DOCUMENT_REQUESTED = 'DOCUMENT_REQUESTED',
+  RISK_AGENT_REVIEW = 'RISK_AGENT_REVIEW',
+  OPS_REVIEW = 'OPS_REVIEW',
+  SCHOOL_CODING = 'SCHOOL_CODING',
 }
 export const useLoanAlertProps = (
   loan: Loan,
   presentEnhanceToast?: () => void,
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
-
+  const { layout, gutters, colors } = useTheme();
   const { user } = useCurrentUser();
   const alertProps = useMemo(() => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
@@ -40,6 +52,38 @@ export const useLoanAlertProps = (
       status: AlertCardStatusEnum.INFO, // default
     };
     switch (loan.status) {
+      case LoanStatusEnum.BLOCKED: {
+        statusProps.status = AlertCardStatusEnum.INFO;
+        statusProps.bottomTipComonent = (
+          <View
+            style={[
+              layout.row,
+              layout.justifyStart,
+              gutters.columnGap_3,
+              layout.rowHCenter,
+              layout.itemsCenter,
+            ]}>
+            <ExpiredIcon
+              color={colors.gray200}
+              height={moderateScale(14)}
+              width={moderateScale(14)}
+            />
+            <BaseText variant={TextVariant.S} color={'gray500'}>
+              {t(`status_card.${loan.status}.tip_text`)}
+            </BaseText>
+          </View>
+        );
+        break;
+      }
+
+      case LoanStatusEnum.EXPIRED: {
+        statusProps.status = AlertCardStatusEnum.EXPIRED;
+        statusProps.onButtonPress = () =>
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+        break;
+      }
+      case LoanStatusEnum.PRE_APPROVED_AMOUNT:
+      case LoanStatusEnum.ENHANCE_UNDER_REVIEW:
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION: {
         statusProps.status = AlertCardStatusEnum.PENDING;
         statusProps.onButtonPress = () =>
@@ -68,33 +112,56 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT:
       case LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT: {
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
-        statusProps.description = t(`status_card.${loan.status}.description`, {
+        statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['amountApplied'],
-        });
+          amount: loan?.['principalApprovedAmount'],
+        };
         break;
       }
       case LoanStatusEnum.SIGN_CONTRACT: {
         statusProps.status = AlertCardStatusEnum.INFO;
-        statusProps.description = t(`status_card.${loan.status}.description`, {
+        statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['amountApplied'],
-        });
+          amount: loan?.['principalApprovedAmount'],
+        };
         break;
       }
-      case LoanStatusEnum.EXPIRED: {
-        statusProps.status = AlertCardStatusEnum.EXPIRED;
-        statusProps.onButtonPress = () =>
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
-        break;
-      }
+      case LoanStatusEnum.RETURNED_TO_CUSTOMER:
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
           presentEnhanceToast?.();
         };
+        break;
+      }
+      case LoanStatusEnum.REJECTED_ENHANCE_REQUEST: {
+        statusProps.status = AlertCardStatusEnum.SCHEDULED;
+        statusProps.onButtonPress = () => {
+          navigationRef?.current?.navigate(Pages.PAYMENT_METHODS);
+        };
+        break;
+      }
+      case LoanStatusEnum.GENERATE_CONTRACT:
+      case LoanStatusEnum.DOCUMENT_REQUIRED:
+      case LoanStatusEnum.DOWNLOAD_CONTRACT:
+      case LoanStatusEnum.UPLOAD_CONTRACT: {
+        statusProps.status = AlertCardStatusEnum.SUCCESS;
+        statusProps.descriptionValues = {
+          userName:
+            user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
+          amount: loan?.['principalApprovedAmount'],
+        };
+        statusProps.onButtonPress = () => {
+          navigationRef?.current?.navigate(Pages.UPLOADED_DOCUMENTS);
+        };
+        break;
+      }
+      case LoanStatusEnum.RISK_AGENT_REVIEW:
+      case LoanStatusEnum.OPS_REVIEW:
+      case LoanStatusEnum.SCHOOL_CODING: {
+        statusProps.status = AlertCardStatusEnum.SCHEDULED;
         break;
       }
       default:

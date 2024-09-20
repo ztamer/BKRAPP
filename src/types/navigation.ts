@@ -1,5 +1,6 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
 import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
+import { IProcessErrorScreenProps } from '@/screens/LoanSimulation/FeedbackScreens/ProcessErrorScreen';
 import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
 import { NavigatorScreenParams } from '@react-navigation/native';
@@ -19,6 +20,7 @@ export type ApplicationStackParamList = {
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
   [Pages.NO_NETWORK]: undefined;
+  [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: undefined;

@@ -41,6 +41,7 @@ import {
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
+import ProcessErrorScreen from '@/screens/LoanSimulation/FeedbackScreens/ProcessErrorScreen';
 import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
@@ -161,6 +162,7 @@ function MainStackNavigator() {
         />
       </Stack.Group>
       <Stack.Screen name={Pages.NO_NETWORK} component={NoNeworkScreen} />
+      <Stack.Screen name={Pages.PROCESS_ERROR} component={ProcessErrorScreen} />
     </Stack.Navigator>
   );
 }

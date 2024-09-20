@@ -158,6 +158,60 @@
       "body": {
         "section1": "You are currently below the minimum age required to apply for a loan. You can re-apply once you are 30 years old!"
       }
+    },
+    "blocked": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You are currently blocked!"
+      }
+    },
+    "niid": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You national id number is already in use!"
+      }
+    },
+    "phone_number": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You phone number is already in use!"
+      }
+    },
+    "account_exist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You already have an account."
+      }
+    },
+    "governorate_blacklist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You governorate is blacklisted!"
+      }
+    },
+    "nid_not_valid": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You national id number is not valid!"
+      }
+    },
+    "user_already_exist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You already have an account!"
+      }
+    },
+    "aml_blacklist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You are blacklisted!"
+      }
+    },
+    "customer_blacklist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You are blacklisted!"
+      }
     }
   },
   "enhance_bottom_sheet": {

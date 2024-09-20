@@ -1,188 +1,310 @@
 export const Login = {
-  header: {
-    statusCode: '000',
-    errorMsg: '',
-    key: '',
-    description: 'Success',
-    providerCode: '03',
-    providerDescription: 'BankErise',
-    messageType: '',
-  },
-  body: {
-    type: 'OBJECT_RESPONSE',
-    result: {
-      lastName: 'Abbes',
-      officePhoneNumber: '92451452',
-      homePhoneNumber: '92451452',
-      cin: '11815467',
-      dateCreated: 1619516215000,
-      countryCode: '216',
-      photoUri:
-        '/downloadFile?path=/data/bank-resources/CUSTOMER_DATA/000303/PROFILE/diana_2022-01-21-16-55.png',
-      email: 'bassem.kortas@proxym-it.com',
-      dateOfBirth: 1619516369000,
-      customerNumber: '000303',
-      firstName: 'Mahmoud',
-      phoneNumber: '10 203 060',
-      removed: false,
-      nationality: 'Tunisian',
-      bankCustomer: {
-        role: {
-          name: 'VIP',
-          description: 'VIP',
-          rolesServices: [
+  userApp: {
+    id: 102,
+    user: {
+      id: 102,
+      name: '01123345678',
+      email: 'test@gmail.com',
+      phoneNumber: '01123345678',
+      audience: 'FRONT',
+      keycloakId: '770705db-0fd4-4abe-980b-3712ce07a1f5',
+      createdDate: 1713780927552,
+      identityNumber: '29912150400145',
+      fullName: 'هند محمد محمود الصعيدى',
+      firstNameAr: 'هند',
+      lastNameAr: 'محمد محمود الصعيدى',
+      dateOfBirth: 558748800000,
+      placeOfBirthAr: 'الاسكندرية',
+      religion: 'مسلمة',
+      fabGender: 'FEMALE',
+      maritalStatus: 'MARRIED',
+      nbrDependents: 1,
+      employedType: 'SALARIED',
+      occupation: 'بكالوريوس تجارة',
+      cbsId: 135930,
+      riskScore: 13,
+      riskCategory: 'HIGH_RISK',
+      customerAddList: [
+        {
+          id: 2,
+          governorate: 'الإسكندرية',
+          street: '١٣ ش محمود صدقى۔سيدى بشر',
+          policeStation: 'اول المنتزه',
+          negativeArea: false,
+          fullAddress: '١٣ ش محمود صدقى۔سيدى بشر اول المنتزه الإسكندرية',
+          govAbacusId: 1234,
+          addressType: 'ON_ID_ADDRESS',
+        },
+        {
+          id: 3,
+          governorate: ' ',
+          street: '',
+          policeStation: '',
+          negativeArea: true,
+          govAbacusId: 1234,
+          addressType: 'UPDATED_ON_ID_ADDRESS',
+        },
+      ],
+      customerContacts: [
+        {
+          id: 52,
+          contactWay: 'PHONE',
+          contactType: 'PERSONAL',
+          value: '01123345678',
+        },
+        {
+          id: 53,
+          contactWay: 'EMAIL',
+          contactType: 'PERSONAL',
+          value: 'test@gmail.com',
+        },
+      ],
+      fcn: 'IY7376919',
+      iscoreDetails: [
+        {
+          id: 2,
+          score: 0.0,
+          nbUnsecuredFacilities: 4.0,
+          nbSecuredFacilities: 1.0,
+          iscoreCustomerCategory: 'VERY_GOOD',
+          customerSecurityIndicator: 'MIX',
+          monthlyObligation: 47578.0,
+          liabilityAmount: 2115000.0,
+          isNotHit: false,
+          highestCreditCardAmount: 10000.0,
+          path: '7180cdaa-2b2e-4d66-8a13-ffcad86333d4',
+          createdDate: 1713780928727,
+          reportedDate: '2023-03-31',
+          facilities: [
             {
-              services: [
-                {
-                  processList: ['CREATE', 'DELETE'],
-                  serviceName: 'PERMANENT_TRANSFER',
-                },
-                {
-                  processList: ['CREATE'],
-                  serviceName: 'INTERNATIONAL_TRANSFER',
-                },
-                {
-                  processList: ['CREATE'],
-                  serviceName: 'OWN_ACCOUNT_TRANSFER',
-                },
-                {
-                  processList: ['CREATE'],
-                  serviceName: 'LOCAL_TRANSFER',
-                },
-                {
-                  processList: ['CREATE'],
-                  serviceName: 'MULTIPLE_TRANSFER',
-                },
-                {
-                  processList: ['CREATE'],
-                  serviceName: 'WITHIN_BANK_TRANSFER',
-                },
-              ],
-              category: 'TRANSFER',
+              id: 52,
+              amount: 625000.0,
+              term: 59,
+              installementAmount: 14176.0,
+              typeCode: '014',
+              typeDesc: 'Personal Loan',
+              outstandingAmount: '630387',
+              active: true,
+              secured: false,
+              delinquency: false,
+              dlqDays: 0,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
             },
             {
-              services: [
-                {
-                  processList: ['CREATE', 'DELETE', 'UPDATE'],
-                  serviceName: 'LOCAL_BENEFICIARIES',
-                },
-                {
-                  processList: ['CREATE', 'DELETE', 'UPDATE'],
-
-                  serviceName: 'INTERNATIONAL_BENEFICIARIES',
-                },
-
-                {
-                  processList: ['DELETE', 'CREATE', 'UPDATE'],
-
-                  serviceName: 'WITHIN_BANK_BENEFICIARIES',
-                },
-              ],
-
-              category: 'BENEFICIARIES',
+              id: 53,
+              amount: 1000000.0,
+              term: 65,
+              installementAmount: 22802.0,
+              typeCode: '014',
+              typeDesc: 'Personal Loan',
+              outstandingAmount: '574157',
+              active: true,
+              secured: false,
+              delinquency: true,
+              dlqDays: 10,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
             },
-
             {
-              services: [
-                {
-                  processList: ['VIEW'],
-
-                  serviceName: 'LOAN_MANAGEMENT',
-                },
-              ],
-
-              category: 'LOAN',
+              id: 54,
+              amount: 10000.0,
+              term: 0,
+              installementAmount: 0.0,
+              typeCode: '003',
+              typeDesc: 'Credit Card',
+              outstandingAmount: '8335',
+              active: true,
+              secured: true,
+              delinquency: true,
+              dlqDays: 20,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '001',
             },
-
             {
-              services: [
-                {
-                  processList: ['UPDATE', 'CREATE'],
-
-                  serviceName: 'ACCOUNT_MANAGEMENT',
-                },
-              ],
-
-              category: 'ACCOUNTS',
+              id: 55,
+              amount: 10000.0,
+              term: 0,
+              installementAmount: 0.0,
+              typeCode: '003',
+              typeDesc: 'Credit Card',
+              outstandingAmount: '1714',
+              active: true,
+              secured: false,
+              delinquency: true,
+              dlqDays: 30,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
             },
-
             {
-              services: [
-                {
-                  processList: ['UPDATE'],
-
-                  serviceName: 'UNBLOCK_CARD',
-                },
-
-                {
-                  processList: ['UPDATE'],
-
-                  serviceName: 'BLOCK_CARD',
-                },
-
-                {
-                  processList: ['UPDATE'],
-
-                  serviceName: 'UPDATE_LIMITS_CARD',
-                },
-              ],
-
-              category: 'CARDS',
+              id: 56,
+              amount: 480000.0,
+              term: 59,
+              installementAmount: 10600.0,
+              typeCode: '014',
+              typeDesc: 'Personal Loan',
+              outstandingAmount: '364986',
+              active: true,
+              secured: false,
+              delinquency: true,
+              dlqDays: 40,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
             },
           ],
-
-          id: 1616,
-
-          enabled: false,
         },
-
-        segment: {
-          code: 'DEFAULT',
-
-          createdDate: 1619444363068,
-
-          lastModifiedDate: 1623063536408,
-
-          name: 'DEFAULT',
-
-          description: 'DEFAULT',
-
-          id: 188,
-
-          clazz:
-            'com.proxym.bankerise.common.resources.core.dto.segment.SegmentDto',
-
-          masterSegment: {
-            createdDate: 1619444363063,
-
-            lastModifiedDate: 1619444363063,
-
-            name: 'DEFAULT_MASTER_SEGMENT',
-
-            id: 187,
-          },
+        {
+          id: 4702,
+          score: 769.0,
+          nbUnsecuredFacilities: 2.0,
+          nbSecuredFacilities: 1.0,
+          iscoreCustomerCategory: 'POOR',
+          customerSecurityIndicator: 'MIX',
+          monthlyObligation: 0.0,
+          liabilityAmount: 30000.0,
+          isNotHit: false,
+          highestCreditCardAmount: 0.0,
+          path: '4627319b-6a2b-4661-b0f4-6ea5c9e42bc9',
+          createdDate: 1724494398398,
+          reportedDate: '2024-07-31',
+          facilities: [
+            {
+              id: 4752,
+              amount: 14000.0,
+              term: 0,
+              installementAmount: 0.0,
+              typeCode: '040',
+              typeDesc: 'Purchases Card',
+              outstandingAmount: '8644',
+              active: true,
+              secured: false,
+              delinquency: false,
+              dlqDays: 0,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
+              reference: '5da5e6a8-4e5d-4346-9055-47b3ba67cc5c',
+            },
+            {
+              id: 4753,
+              amount: 16000.0,
+              term: 0,
+              installementAmount: 0.0,
+              typeCode: '040',
+              typeDesc: 'Purchases Card',
+              outstandingAmount: '5333',
+              active: true,
+              secured: false,
+              delinquency: false,
+              dlqDays: 0,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '003',
+              reference: '72a3d935-ea32-4d43-9e4d-1bf78413598e',
+            },
+            {
+              id: 4754,
+              amount: 1.0,
+              term: 0,
+              installementAmount: 0.0,
+              typeCode: '013',
+              typeDesc: 'Overdraft',
+              outstandingAmount: '0',
+              active: true,
+              secured: true,
+              delinquency: false,
+              dlqDays: 0,
+              dlqAmount: 0.0,
+              securityIndicatorCode: '001',
+              reference: '',
+            },
+          ],
         },
-
-        branchName: 'UIB Sahloul',
-
-        bankName: 'UIB',
-
-        id: 1,
-
-        customerNumber: '000303',
-      },
-
-      fullAddress: 'sousse sahloul 3',
-
-      countryName: 'Tunisia',
-
-      clazz: 'com.proxym.bankerise.backend.user.common.models.UserDto',
-
-      username: 'mahmoud',
-
-      status: 'ACTIVE',
+      ],
     },
+    devices: [],
+    role: {
+      id: 2,
+      name: 'default',
+      applicationId: 51,
+      applicationAudience: 'FRONT',
+      applicationName: 'Customer',
+    },
+    active: true,
+    preferredLanguage: 'fr_FR',
+    segmentAssignmentLevel: 'NONE',
   },
+  modules: [
+    {
+      name: 'customer_workflows',
+      features: [
+        { name: 'view_process' },
+        { name: 'save_status' },
+        { name: 'start_process' },
+        { name: 'continue_process' },
+      ],
+    },
+    { name: 'Payment', features: [{ name: 'payment-requests' }] },
+    { name: 'offers_management', features: [] },
+    { name: 'profile', features: [{ name: 'reset-password' }] },
+    { name: 'Nid', features: [{ name: 'verify' }] },
+    {
+      name: 'abacus',
+      features: [
+        { name: 'loanPayout' },
+        { name: 'calculateLoan' },
+        { name: 'addCustomer' },
+        { name: 'approveLoan' },
+        { name: 'loanPenalty' },
+        { name: 'updateLoan' },
+        { name: 'addJournal' },
+        { name: 'calculateEffectiveRate' },
+        { name: 'loanFeesInfo' },
+        { name: 'addLoanGuarantor' },
+        { name: 'cancelLoan' },
+        { name: 'checkCustomer' },
+        { name: 'updateCustomer' },
+        { name: 'postJournalEntries' },
+        { name: 'deposit' },
+        { name: 'addLoan' },
+        { name: 'getCustomer' },
+        { name: 'createSavings' },
+        { name: 'loanWriteOff' },
+        { name: 'deleteJournal' },
+        { name: 'transactionHistory' },
+        { name: 'searchCustomer' },
+        { name: 'loanIssue' },
+        { name: 'paymentAllocation' },
+        { name: 'getPayoutReceipt' },
+        { name: 'reversalApi' },
+      ],
+    },
+    { name: 'fund-transfer', features: [{ name: 'create_transaction' }] },
+    { name: 'Iscore', features: [{ name: 'calculateIscore' }] },
+    { name: 'faq_management', features: [] },
+    {
+      name: 'simulator_management',
+      features: [
+        { name: 'get_simulator_by_name' },
+        { name: 'get_savings' },
+        { name: 'get_loan_categories' },
+        { name: 'get_saving_categories' },
+        { name: 'get_loans' },
+      ],
+    },
+    {
+      name: 'Ocr',
+      features: [
+        { name: 'accessToken' },
+        { name: 'inquery' },
+        { name: 'scan' },
+        { name: 'search' },
+        { name: 'transliterate' },
+        { name: 'sanction' },
+        { name: 'fetchImage' },
+        { name: 'verif' },
+      ],
+    },
+    { name: 'Mastercard', features: [{ name: 'details' }] },
+  ],
 };
 
 export const Logout = {
