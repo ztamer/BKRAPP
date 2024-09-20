@@ -7,9 +7,7 @@ import {
 } from '@/__mocks__/businessProcess';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch } from 'react-redux';
-import { BaseText, FormIO } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { useTheme } from '@/theme';
+import { FormIO } from '@/components/atoms';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { OnboardingForms } from '@/enums/Workflows';
 
@@ -41,8 +39,6 @@ export const Task: FunctionComponent<TaskProps> = ({
   const dispatch = useDispatch();
   const [taskForm, setTaskForm] = useState<any>(undefined);
   const [submission, setSubmission] = useState<any>(undefined);
-  const [error, setError] = useState<any>(undefined);
-  const { gutters } = useTheme();
 
   const waitingTask = (form: any) => {
     if (form?.formMetaData) {
@@ -110,8 +106,6 @@ export const Task: FunctionComponent<TaskProps> = ({
     const form = task.form || null;
     const status = task?.status;
 
-    setError(task?.error);
-
     if (!form?.formMetaData) {
       // show success modal and goback if no errors
       if (!task.businessCode && !task.message) {
@@ -149,26 +143,18 @@ export const Task: FunctionComponent<TaskProps> = ({
   }, [submissionData]);
 
   return taskForm?.components?.length > 0 ? (
-    <>
-      <BaseText
-        style={gutters.margin_5}
-        variant={TextVariant.M}
-        color={'error'}>
-        {error?.message}
-      </BaseText>
-      <FormIO
-        taskForm={taskForm}
-        onCustomEvent={props.onCustomEvent}
-        submission={submission}
-        bgColor={bgColor}
-        onChange={change}
-        onSubmit={(data: any) => {
-          if (submit) {
-            submit(data);
-          }
-        }}
-        setWebViewHeight={props.setWebViewHeight}
-      />
-    </>
+    <FormIO
+      taskForm={taskForm}
+      onCustomEvent={props.onCustomEvent}
+      submission={submission}
+      bgColor={bgColor}
+      onChange={change}
+      onSubmit={(data: any) => {
+        if (submit) {
+          submit(data);
+        }
+      }}
+      setWebViewHeight={props.setWebViewHeight}
+    />
   ) : null;
 };

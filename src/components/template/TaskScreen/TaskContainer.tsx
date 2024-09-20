@@ -8,10 +8,10 @@ import React, {
 import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
-import { TaskHeader, TaskView } from '@/components/molecules';
 import { OnboardingForms } from '@/enums/Workflows';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
+import { TaskView } from '@/components/molecules';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -43,9 +43,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
 
   const [submitListener, setSubmitListener] = useState<any>(false);
 
-  const details: BusinessProcessModule.types.Process = useSelector(
-    BusinessProcessModule.selectors.getProcessDetailsSelector,
-  );
   const startProcess: any = useSelector(
     BusinessProcessModule.selectors.startProcessSelector,
   );
@@ -158,7 +155,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
 
   return (
     <View>
-      <TaskHeader data={details} />
       <TaskView
         setWebViewHeight={setWebViewHeight}
         ocrUser={ocrUser || null}
