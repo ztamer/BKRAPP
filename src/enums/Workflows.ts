@@ -1,3 +1,6 @@
+import { StepsProp } from '@/components/molecules/Stepper';
+import { Dispatch, SetStateAction } from 'react';
+
 export enum Workflows {
   // For QA keep it as V3
   FAB_ONBOARDING_WORKFLOW = 'FABFINANCEREQUESTV7',
@@ -13,7 +16,6 @@ export enum OnboardingForms {
   APPLICANT_DETAILS_V0 = 'APPLICANT_DETAILS_V0',
   CONGRATULATION_SCREEN_MOBILE = 'CONGRATULATION_SCREEN_MOBILE',
   PAYMENT_PLAN = 'PAYMENT_PLAN',
-  EDIT_PAYMENT_PLAN = 'EDIT_PAYMENT_PLAN',
   ENHANCE_LOAN = 'ENHANCE_LOAN',
 }
 
@@ -27,7 +29,54 @@ export const OnboardingFormTitles: Record<OnboardingForms, string> = {
   [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: 'Loan Enhancement Documents',
   [OnboardingForms.APPLICANT_DETAILS_V0]: 'Loan request',
   [OnboardingForms.CONGRATULATION_SCREEN_MOBILE]: '',
-  [OnboardingForms.PAYMENT_PLAN]: '',
-  [OnboardingForms.EDIT_PAYMENT_PLAN]: '',
-  [OnboardingForms.ENHANCE_LOAN]: '',
+  [OnboardingForms.PAYMENT_PLAN]: 'Select payment plan',
+  [OnboardingForms.ENHANCE_LOAN]: 'Enhance loan',
 };
+
+export const stepperMappings: {
+  [key: string]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) => void;
+} = {
+  [OnboardingForms.VALIFY_FORM]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'current' },
+      { label: 'Personal info', status: 'future' },
+      { label: 'Applicant info', status: 'future' },
+    ]),
+  [OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'current' },
+      { label: 'Applicant info', status: 'future' },
+    ]),
+  [OnboardingForms.APPLICANT_DETAILS_V0]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'done' },
+      { label: 'Applicant info', status: 'current' },
+    ]),
+  [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: (
+    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+  ) =>
+    setStepper([
+      { label: 'National ID', status: 'done' },
+      { label: 'Personal info', status: 'done' },
+      { label: 'Applicant info', status: 'done' },
+    ]),
+};
+
+export const defaultStepper = (
+  setStepper: Dispatch<SetStateAction<StepsProp | null>>,
+) =>
+  setStepper([
+    { label: 'National ID', status: 'done' },
+    { label: 'Personal info', status: 'current' },
+    { label: 'Applicant info', status: 'future' },
+  ]);

@@ -13,6 +13,8 @@ import {
   OnboardingForms,
   Workflows,
   OnboardingFormTitles,
+  stepperMappings,
+  defaultStepper,
 } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
@@ -39,62 +41,13 @@ import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import {
   ProcessErrorBusinessCode,
   ProcessErrorExitReason,
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
-
-//TODO: move to constants
-export const stepperMappings: {
-  [key: string]: (
-    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-  ) => void;
-} = {
-  [OnboardingForms.VALIFY_FORM]: (
-    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-  ) =>
-    setStepper([
-      { label: 'National ID', status: 'current' },
-      { label: 'Personal info', status: 'future' },
-      { label: 'Applicant info', status: 'future' },
-    ]),
-  [OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM]: (
-    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-  ) =>
-    setStepper([
-      { label: 'National ID', status: 'done' },
-      { label: 'Personal info', status: 'current' },
-      { label: 'Applicant info', status: 'future' },
-    ]),
-  [OnboardingForms.APPLICANT_DETAILS_V0]: (
-    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-  ) =>
-    setStepper([
-      { label: 'National ID', status: 'done' },
-      { label: 'Personal info', status: 'done' },
-      { label: 'Applicant info', status: 'current' },
-    ]),
-  [OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS]: (
-    setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-  ) =>
-    setStepper([
-      { label: 'National ID', status: 'done' },
-      { label: 'Personal info', status: 'done' },
-      { label: 'Applicant info', status: 'done' },
-    ]),
-};
-//TODO: move to constants
-export const defaultStepper = (
-  setStepper: Dispatch<SetStateAction<StepsProp | null>>,
-) =>
-  setStepper([
-    { label: 'National ID', status: 'done' },
-    { label: 'Personal info', status: 'current' },
-    { label: 'Applicant info', status: 'future' },
-  ]);
 
 const LoanSimulationScreen = ({
   navigation,
@@ -110,7 +63,6 @@ const LoanSimulationScreen = ({
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const scanConfirmRef = useRef<BottomSheetModal>(null);
 
-  const [title, setTitle] = useState<string>('Loan calculator');
   const [finalLoader, setFinalLoader] = useState(false);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
@@ -127,7 +79,8 @@ const LoanSimulationScreen = ({
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
+      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
+      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN,
   );
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
@@ -147,6 +100,9 @@ const LoanSimulationScreen = ({
       }));
     },
   };
+  const title =
+    OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
+    'Loan calculator';
 
   const {
     loanRequestMapper: loanRequestAdditionalData,
@@ -155,7 +111,7 @@ const LoanSimulationScreen = ({
     maritalStatus,
     setAddressData,
     setMaritalStatus,
-    newRecievedData,
+    newReceivedData,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
 
@@ -172,102 +128,98 @@ const LoanSimulationScreen = ({
   }, [continueError]);
 
   useEffect(() => {
-    if (task && task.form) {
-      if (typeof task.form === 'string') {
-        const taskObject = JSON.parse(task.form as string);
-        setStepperObj(taskObject.name as string, setStepper);
-        if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-          finalLoader && setFinalLoader(false);
-          releaseNavigation();
-          setTimeout(() => {
-            navigation.navigate(Pages.CONGRATS);
-          }, 500);
-        }
-        dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
-      } else {
-        dispatch(updateOnboardingProcessStepAction(task.form.name as string));
+    if (!task) return;
+
+    const handleApprovedAmount = () => {
+      if (
+        task?.data?.approved_amount &&
+        Number(task?.data?.approved_amount) > 0
+      ) {
+        setUserData((prev: any) => ({
+          ...prev,
+          approved_amount: task.data.approved_amount,
+          principal_approved_amount: task.data.principal_approved_amount,
+          school_fees: Number(task.data.principal_approved_amount),
+        }));
+      }
+    };
+
+    const handleNavigation = (page: string, errorType?: any) => {
+      releaseNavigation();
+      setTimeout(() => {
+        //@ts-ignore-next-line
+        navigation.navigate(page, errorType ? { errorType } : undefined);
+      }, 500);
+    };
+
+    const processErrorConditions = [
+      'governorate_blacklist',
+      'nid_not_valid',
+      'user_already_exist',
+      'aml_blacklist',
+    ];
+
+    if (task.form) {
+      const taskName =
+        typeof task.form === 'string'
+          ? (JSON.parse(task.form as string).name as string)
+          : (task.form.name as string);
+
+      setStepperObj(taskName, setStepper);
+      dispatch(updateOnboardingProcessStepAction(taskName));
+
+      if (taskName === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+        finalLoader && setFinalLoader(false);
+        handleNavigation(Pages.CONGRATS);
       }
     } else if (
-      task &&
       [
         'FAB.ONBOARDING.1',
         'FAB.ONBOARDING.3',
         'FAB.ONBOARDING.4',
         'FAB.ONBOARDING.7',
-      ].includes(task.businessCode as string) &&
-      !task.form
+      ].includes(task.businessCode as string)
     ) {
-      releaseNavigation();
-
       dispatch(BusinessProcessModule.actions.clearTask());
-      setTimeout(() => {
-        navigation.navigate(Pages.PROCESS_ERROR, {
-          errorType:
-            exceptionProcessErrorEnum[
-              task.businessCode as ProcessErrorBusinessCode
-            ],
-        });
-      }, 500);
-    } else if (task && task.status) {
-      if (
-        task.status === 'FINISHED' &&
-        task?.exitReason &&
-        [
-          'governorate_blacklist',
-          'nid_not_valid',
-          'user_already_exist',
-          'aml_blacklist',
-        ].includes(task?.exitReason as string)
-      ) {
-        releaseNavigation();
-
-        dispatch(BusinessProcessModule.actions.clearTask());
-        setTimeout(() => {
-          navigation.navigate(Pages.PROCESS_ERROR, {
-            errorType:
-              exceptionProcessErrorEnum[
-                task?.exitReason as ProcessErrorExitReason
-              ],
-          });
-        }, 500);
-      }
-      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        }, 500);
-        return;
-      }
-      if (task.status !== 'OPENED') {
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Process,
-            message: task.status ?? '',
-          }),
-        );
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
-      if (task.status === 'OPENED') {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
-        }, 500);
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
-      if (
-        task?.data?.approved_amount &&
-        Number(task?.data?.approved_amount) > 0
-      ) {
-        setUserData((prev: any) => {
-          return {
-            ...prev,
-            approved_amount: task?.data?.approved_amount,
-            principal_approved_amount: task?.data?.principal_approved_amount,
-            school_fees: Number(task?.data?.principal_approved_amount),
-          };
-        });
-      }
+      handleNavigation(Pages.PROCESS_ERROR, {
+        errorType:
+          exceptionProcessErrorEnum[
+            task.businessCode as ProcessErrorBusinessCode
+          ],
+      });
     }
+
+    if (
+      task.status === 'FINISHED' &&
+      task.exitReason &&
+      processErrorConditions.includes(task.exitReason as string)
+    ) {
+      dispatch(BusinessProcessModule.actions.clearTask());
+      handleNavigation(Pages.PROCESS_ERROR, {
+        errorType:
+          exceptionProcessErrorEnum[task.exitReason as ProcessErrorExitReason],
+      });
+    }
+
+    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
+      handleNavigation(Pages.USER_INFORMATION_SCREEN);
+      return;
+    }
+
+    if (task.status && task.status !== 'OPENED') {
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: ErrorMsgTypes.Process,
+          message: task.status,
+        }),
+      );
+      dispatch(BusinessProcessModule.actions.clearTask());
+    } else if (task.status === 'OPENED') {
+      handleNavigation(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
+      dispatch(BusinessProcessModule.actions.clearTask());
+    }
+
+    handleApprovedAmount();
   }, [task]);
 
   useEffect(() => {
@@ -293,10 +245,6 @@ const LoanSimulationScreen = ({
         navigation.navigate(Pages.SCANNER_SCREEN);
       }, 500);
     }
-    setTitle(
-      OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
-        'Loan calculator',
-    );
   }, [currentOnboardingStep]);
 
   useEffect(() => {
@@ -468,7 +416,7 @@ const LoanSimulationScreen = ({
                       processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
                       request: {
                         additionalData: {
-                          ...(newRecievedData?.data ?? {}),
+                          ...(newReceivedData?.data ?? {}),
                         },
                       },
                     }),
@@ -489,6 +437,11 @@ const LoanSimulationScreen = ({
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
             ? moderateScale(-27)
             : undefined,
+        width: Dim.getFullWidth(),
+        height:
+          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+            ? Dim.getFullHeight() - moderateScale(70)
+            : Dim.getFullHeight() - moderateScale(120),
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />
@@ -544,6 +497,7 @@ const LoanSimulationScreen = ({
         currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
         currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
       }
+      displayCloseIcon={currentOnboardingStep === OnboardingForms.ENHANCE_LOAN}
       customBackAction={customBackAction}
       isDisplayingBottomSheet>
       {children}
