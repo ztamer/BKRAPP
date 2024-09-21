@@ -7,7 +7,12 @@ import {
   TaskScreen,
 } from '@/components/template';
 import { Modals, Pages } from '@/enums/Pages';
-import { OnboardingForms, Workflows } from '@/enums/Workflows';
+import {
+  defaultStepper,
+  OnboardingForms,
+  stepperMappings,
+  Workflows,
+} from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
@@ -33,10 +38,6 @@ import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndCo
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
-import {
-  defaultStepper,
-  stepperMappings,
-} from '../LoanSimulation/LoanSimulation';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -83,7 +84,8 @@ const UserInformationScreen = ({
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0,
+      currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
+      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN,
   );
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
@@ -114,7 +116,7 @@ const UserInformationScreen = ({
     maritalStatus,
     setAddressData,
     setMaritalStatus,
-    newRecievedData,
+    newReceivedData,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
 
@@ -235,7 +237,7 @@ const UserInformationScreen = ({
               request: {
                 additionalData: {
                   ...userData,
-                  ...(newRecievedData?.data || {}),
+                  ...(newReceivedData?.data || {}),
                   back: true,
                 },
               },
@@ -369,7 +371,7 @@ const UserInformationScreen = ({
           ocrUser={{ ...userData }}
           setFinalLoader={setFinalLoader}
           submissionData={{
-            ...(newRecievedData?.data || {}),
+            ...(newReceivedData?.data || {}),
             ...userData,
           }}
         />
