@@ -1,6 +1,6 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { BackIcon, FilterIcon } from '@/components/atoms/Icons';
+import { BackIcon, CloseIcon, FilterIcon } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
@@ -25,6 +25,7 @@ export type PropsType = {
   loading?: boolean;
   centerChildren?: boolean;
   displayBackIcon?: boolean;
+  displayCloseIcon?: boolean;
   displayFilterIcon?: boolean;
   style?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   childrenStyle?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
@@ -41,6 +42,7 @@ function SafeScreen({
   loading = false,
   centerChildren = false,
   displayBackIcon = false,
+  displayCloseIcon = false,
   displayFilterIcon = false,
   displayLogo = false,
   children,
@@ -106,7 +108,7 @@ function SafeScreen({
                 />
               </TouchableWithoutFeedback>
             ) : (
-              <View style={{ width: '10%' }} />
+              <View style={{ width: '25%' }} />
             )}
             <View style={[layout.center]}>
               {!loading ? (
@@ -136,6 +138,27 @@ function SafeScreen({
                     : filterModalRef?.current?.present()
                 }
               />
+            ) : (
+              <View style={{ width: '10%' }} />
+            )}
+            {displayCloseIcon ? (
+              <TouchableWithoutFeedback
+                style={[
+                  gutters.marginTop_5,
+                  layout.justifyCenter,
+                  layout.itemsCenter,
+                  gutters.marginRight_15,
+                  {
+                    height: moderateScale(30),
+                    width: moderateScale(30),
+                  },
+                ]}
+                onPress={() => navigation.goBack()}>
+                <CloseIcon
+                  height={moderateScale(20)}
+                  width={moderateScale(20)}
+                />
+              </TouchableWithoutFeedback>
             ) : (
               <View style={{ width: '10%' }} />
             )}
