@@ -29,8 +29,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
   const { layout, common, gutters, fonts, images } = useTheme();
-  const ref = useRef<BottomSheetModal>(null);
 
+  const ref = useRef<BottomSheetModal>(null);
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -114,7 +114,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       <TouchableOpacity
         style={styles.circleButton}
         onPress={() => {
-          navigation?.navigate(Pages.HOME_SCREEN);
+          releaseNavigation();
+          setTimeout(() => {
+            navigation?.navigate(Pages.HOME_SCREEN);
+          }, 500);
         }}>
         <CancelIcon />
       </TouchableOpacity>
@@ -145,6 +148,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         index={0}
         backDropColor={''}
         disablePanDownToClose
+        disableDrop
         handleComponent={() => null}
         onDismiss={() => ref?.current?.close()}
         snapPoints={['70%']}>

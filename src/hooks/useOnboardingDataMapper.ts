@@ -15,7 +15,7 @@ import { useState, useEffect } from 'react';
 import { Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 
-const useOnbordingDataMapper = (customEvents: Record<string, any>) => {
+const useOnbordingDataMapper = (customEvents?: Record<string, any>) => {
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState<Record<string, string> | null>(
     null,
