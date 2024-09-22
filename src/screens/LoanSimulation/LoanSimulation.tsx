@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
-import { Loader, Stepper } from '@/components/molecules';
+import { Loader, Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
@@ -46,6 +46,12 @@ import {
   ProcessErrorExitReason,
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
+import {
+  BaseText,
+  TextVariant,
+  TextWeight,
+} from '@/components/atoms/BaseText/BaseText';
+import { CloseIcon } from '@/components/atoms/Icons';
 
 //TODO: move to constants
 export const stepperMappings: {
@@ -453,12 +459,36 @@ const LoanSimulationScreen = ({
         handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() => scanConfirmRef.current?.close()}
-        snapPoints={['50%', '50%']}>
-        <BottomSheetView>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => scanConfirmRef.current?.close()}
-            actionText={'For a faster process'}>
+        snapPoints={['60%']}>
+        <BottomSheetView
+          style={{
+            paddingHorizontal: moderateScale(20),
+            paddingVertical: moderateScale(10),
+          }}>
+          <View
+            style={{
+              height: '100%',
+              width: '100%',
+              paddingVertical: moderateScale(20),
+            }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+              <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+                For a faster process
+              </BaseText>
+              <CloseIcon
+                height={moderateScale(20)}
+                width={moderateScale(20)}
+                onPress={() => {
+                  scanConfirmRef.current?.close();
+                }}
+              />
+            </View>
+            <Spacer height={moderateScale(10)} />
             <ScanConfirm
               onPress={() => {
                 scanConfirmRef.current?.close();
@@ -476,7 +506,7 @@ const LoanSimulationScreen = ({
                 }, 300);
               }}
             />
-          </CombinedHeaderLayout>
+          </View>
         </BottomSheetView>
       </BottomSheetContainer>
     </>

@@ -8,6 +8,7 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import activeModules from '@/store/modules';
 import { navigationRef } from '@/navigators/utils';
 import { Modals } from '@/enums/Pages';
+import { LoaderModule } from '../localStore';
 
 export class OtpChallengeHandler extends CoreChallengeHandler {
   globalState = MainModule.GlobalState.getInstance(
@@ -35,6 +36,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   }
 
   submitChallengeAnswer(answer: any): any {
+    this.globalState
+      .getStore()
+      .dispatch(LoaderModule.actions.showLoaderAction());
     new ApiService(this.applicationContext)
       .invoke(this.getSubmitChallengeApiConfig(), {
         response: answer,
@@ -60,6 +64,11 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
               .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           }
         },
-      );
+      )
+      .finally(() => {
+        this.globalState
+          .getStore()
+          .dispatch(LoaderModule.actions.hideLoaderAction());
+      });
   }
 }

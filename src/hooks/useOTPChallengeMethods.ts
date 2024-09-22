@@ -69,6 +69,8 @@ const useOTPChallengeMethods = () => {
   };
 
   const handleRecipientChange = () => {
+    globalApplicationContext.disableOtpChallengeError = true;
+    handleCancel();
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,

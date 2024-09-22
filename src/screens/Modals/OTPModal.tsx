@@ -149,7 +149,7 @@ const OTPModal = () => {
             <View
               style={[
                 layout.row,
-                layout.justifyBetween,
+                layout.justifyAround,
                 gutters.marginHorizontal_5,
                 gutters.paddingHorizontal_10,
               ]}>
@@ -159,19 +159,21 @@ const OTPModal = () => {
                 textAlign={'center'}>
                 {isMobileEdit
                   ? t('OTPScreen.incorrect_phone_question')
-                  : t('OTPScreen.incorrect_email_question')}{' '}
+                  : t('OTPScreen.incorrect_email_question')}
               </BaseText>
-              <BaseText
-                style={[fonts.textUnderLine, fonts.primary]}
+              <TouchableWithoutFeedback
                 onPress={() => {
                   navigation.navigate(Pages.CHANGE_MOBILE_OR_EMAIL);
-                }}
-                weight={TextWeight.Bold}
-                variant={TextVariant.XM}>
-                {isMobileEdit
-                  ? t('OTPScreen.change_phone')
-                  : t('OTPScreen.change_email')}
-              </BaseText>
+                }}>
+                <BaseText
+                  style={[fonts.textUnderLine, fonts.primary]}
+                  weight={TextWeight.Bold}
+                  variant={TextVariant.XM}>
+                  {isMobileEdit
+                    ? t('OTPScreen.change_phone')
+                    : t('OTPScreen.change_email')}
+                </BaseText>
+              </TouchableWithoutFeedback>
             </View>
 
             <BaseText
