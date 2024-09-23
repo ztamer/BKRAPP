@@ -162,7 +162,7 @@ const OTPModal = () => {
                 textAlign={'center'}>
                 {isMobileEdit
                   ? t('OTPScreen.incorrect_phone_question')
-                  : t('OTPScreen.incorrect_email_question')} {' '}
+                  : t('OTPScreen.incorrect_email_question')}{' '}
               </BaseText>
               <TouchableWithoutFeedback
                 onPress={() => {
