@@ -181,8 +181,8 @@ const FormIo: FunctionComponent<Props> = ({
 
 const styles = StyleSheet.create({
   containerForm: {
-    height: '100%',
     width: '100%',
+    height: '100%',
     backgroundColor: 'rgba(249, 251, 234, 1)',
   },
 });

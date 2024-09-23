@@ -14,6 +14,8 @@ import { ExpiredIcon } from '@/components/atoms/Icons';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
+import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
+import { useDispatch } from 'react-redux';
 
 export enum LoanStatusEnum {
   BLOCKED = 'BLOCKED',
@@ -44,6 +46,8 @@ export const useLoanAlertProps = (
   const { t, i18n } = useTranslation(['loan']);
   const { layout, gutters, colors } = useTheme();
   const { user } = useCurrentUser();
+  const dispatch = useDispatch();
+
   const alertProps = useMemo(() => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
       title: t(`status_card.${loan.status}.title`, ''),
@@ -116,6 +120,10 @@ export const useLoanAlertProps = (
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
           amount: loan?.['principalApprovedAmount'],
+        };
+        statusProps.onButtonPress = () => {
+          getInactiveLoanForm(dispatch);
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
         };
         break;
       }
