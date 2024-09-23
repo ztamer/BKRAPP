@@ -2,7 +2,10 @@ import { Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
 import { showLoaderAction } from '@/store/localStore/globalLoader/action';
-import { setOtpTypeAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  setOtpTypeAction,
+  setTaskDataToBeSubmittedAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { OtpType } from '@/store/localStore/userIdentityStore/types';
 import {
   BusinessProcessModule,
@@ -72,16 +75,18 @@ const useOTPChallengeMethods = () => {
 
   const handleRecipientChange = () => {
     globalApplicationContext.disableOtpChallengeError = true;
+    const newData = {
+      ...taskData,
+      form_mobile_number: otpType === 'phone' ? otpPhone : undefined,
+      form_email: otpType === 'email' ? otpEmail : undefined,
+    };
+    dispatch(setTaskDataToBeSubmittedAction(newData));
     handleCancel();
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
         request: {
-          additionalData: {
-            ...taskData,
-            form_mobile_number: otpType === 'phone' ? otpPhone : undefined,
-            form_email: otpType === 'email' ? otpEmail : undefined,
-          },
+          additionalData: newData,
         },
         queryParams: {
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,

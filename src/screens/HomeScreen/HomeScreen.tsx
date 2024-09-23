@@ -45,6 +45,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     AuthModule.selectors.getAuthUserSelector,
   );
 
+  console.log('currentLoanRequest', currentLoanRequest);
   useEffect(() => {
     if (
       isUserAuthenticated &&
