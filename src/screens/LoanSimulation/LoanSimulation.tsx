@@ -35,7 +35,6 @@ import useBlockNavigation from '@/hooks/useBlockNavigation';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { Loader, Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
-import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
@@ -54,6 +53,7 @@ import {
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
+import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -137,15 +137,15 @@ const LoanSimulationScreen = ({
     if (task && task.form) {
       if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
-        setStepperObj(taskObject.name as string, setStepper);
-        if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+        setStepperObj(taskObject?.name as string, setStepper);
+        if (taskObject?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
           finalLoader && setFinalLoader(false);
           releaseNavigation();
           setTimeout(() => {
             navigation.navigate(Pages.CONGRATS);
           }, 500);
         }
-        dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
+        dispatch(updateOnboardingProcessStepAction(taskObject?.name as string));
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
@@ -231,7 +231,6 @@ const LoanSimulationScreen = ({
       }
     }
   }, [task]);
-
 
   useEffect(() => {
     dispatch(
@@ -474,7 +473,8 @@ const LoanSimulationScreen = ({
             : undefined,
         width: Dim.getFullWidth(),
         height:
-          (currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||  currentOnboardingStep === OnboardingForms.REGISTRATION_FORM )
+          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
+          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
             ? Dim.getFullHeight() - moderateScale(70)
             : Dim.getFullHeight() - moderateScale(120),
       }}>

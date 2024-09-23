@@ -388,7 +388,7 @@ const UserInformationScreen = ({
           taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
           task={task}
           change={event => {
-            if (task.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
+            if (task?.name === OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS) {
               dispatch(
                 uploadDocumentAction({
                   file: event?.data?.data.propertyContract
@@ -396,7 +396,7 @@ const UserInformationScreen = ({
                 }),
               );
             }
-            if (task.name === OnboardingForms.APPLICANT_DETAILS) {
+            if (task?.name === OnboardingForms.APPLICANT_DETAILS) {
               setUserData(null);
             }
           }}
