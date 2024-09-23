@@ -159,9 +159,7 @@ function SafeScreen({
                   width={moderateScale(20)}
                 />
               </TouchableWithoutFeedback>
-            ) : (
-              <View style={{ width: '10%' }} />
-            )}
+            ) : null}
           </View>
         )}
       </View>

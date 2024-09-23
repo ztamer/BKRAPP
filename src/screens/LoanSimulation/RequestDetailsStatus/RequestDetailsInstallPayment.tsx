@@ -15,6 +15,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
+import { Spacer } from '@/components/molecules';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
@@ -165,8 +166,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
               resizeMode={'contain'}
               style={[
                 {
-                  width: moderateScale(100),
-                  right: moderateScale(-25),
+                  right: 0,
                 },
               ]}
             />
@@ -241,11 +241,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           </View>
         </View>
 
-        <BaseButton
-          label={'Enhance loan amount'}
-          onPress={presentEnhanceBottomSheet}
-        />
-
+        <Spacer height={moderateScale(100)} />
         <EnhanceLoanBottomSheet
           ref={enhanceBottomSheetRef}
           openEnhance={openEnhance}

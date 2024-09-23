@@ -27,6 +27,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -45,7 +46,12 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     AuthModule.selectors.getAuthUserSelector,
   );
 
-  console.log('currentLoanRequest', currentLoanRequest);
+  useEffect(() => {
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
+      type: LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION,
+    });
+  }, []);
+
   useEffect(() => {
     if (
       isUserAuthenticated &&
