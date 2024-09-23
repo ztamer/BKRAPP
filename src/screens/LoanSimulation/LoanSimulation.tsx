@@ -134,99 +134,104 @@ const LoanSimulationScreen = ({
   }, [continueError]);
 
   useEffect(() => {
-    if (!task) return;
-
-    const handleApprovedAmount = () => {
-      if (
-        task?.data?.approved_amount &&
-        Number(task?.data?.approved_amount) > 0
-      ) {
-        setUserData((prev: any) => ({
-          ...prev,
-          approved_amount: task.data.approved_amount,
-          principal_approved_amount: task.data.principal_approved_amount,
-          school_fees: Number(task.data.principal_approved_amount),
-        }));
-      }
-    };
-
-    const handleNavigation = (page: string, errorType?: any) => {
-      releaseNavigation();
-      setTimeout(() => {
-        //@ts-ignore-next-line
-        navigation.navigate(page, errorType ? { errorType } : undefined);
-      }, 500);
-    };
-
-    const processErrorConditions = [
-      'governorate_blacklist',
-      'nid_not_valid',
-      'user_already_exist',
-      'aml_blacklist',
-    ];
-
-    if (task.form) {
-      const taskName =
-        typeof task.form === 'string'
-          ? (JSON.parse(task.form as string).name as string)
-          : (task.form.name as string);
-
-      setStepperObj(taskName, setStepper);
-      dispatch(updateOnboardingProcessStepAction(taskName));
-
-      if (taskName === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-        finalLoader && setFinalLoader(false);
-        handleNavigation(Pages.CONGRATS);
+    if (task && task.form) {
+      if (typeof task.form === 'string') {
+        const taskObject = JSON.parse(task.form as string);
+        setStepperObj(taskObject.name as string, setStepper);
+        if (taskObject.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+          finalLoader && setFinalLoader(false);
+          releaseNavigation();
+          setTimeout(() => {
+            navigation.navigate(Pages.CONGRATS);
+          }, 500);
+        }
+        dispatch(updateOnboardingProcessStepAction(taskObject.name as string));
+      } else {
+        dispatch(updateOnboardingProcessStepAction(task.form.name as string));
       }
     } else if (
+      task &&
       [
         'FAB.ONBOARDING.1',
         'FAB.ONBOARDING.3',
         'FAB.ONBOARDING.4',
         'FAB.ONBOARDING.7',
-      ].includes(task.businessCode as string)
+      ].includes(task.businessCode as string) &&
+      !task.form
     ) {
-      dispatch(BusinessProcessModule.actions.clearTask());
-      handleNavigation(Pages.PROCESS_ERROR, {
-        errorType:
-          exceptionProcessErrorEnum[
-            task.businessCode as ProcessErrorBusinessCode
-          ],
-      });
-    }
+      releaseNavigation();
 
-    if (
-      task.status === 'FINISHED' &&
-      task.exitReason &&
-      processErrorConditions.includes(task.exitReason as string)
-    ) {
       dispatch(BusinessProcessModule.actions.clearTask());
-      handleNavigation(Pages.PROCESS_ERROR, {
-        errorType:
-          exceptionProcessErrorEnum[task.exitReason as ProcessErrorExitReason],
-      });
-    }
+      setTimeout(() => {
+        navigation.navigate(Pages.PROCESS_ERROR, {
+          errorType:
+            exceptionProcessErrorEnum[
+              task.businessCode as ProcessErrorBusinessCode
+            ],
+        });
+      }, 500);
+    } else if (task && task.status) {
+      if (
+        task.status === 'FINISHED' &&
+        task?.exitReason &&
+        [
+          'governorate_blacklist',
+          'nid_not_valid',
+          'user_already_exist',
+          'aml_blacklist',
+        ].includes(task?.exitReason as string)
+      ) {
+        releaseNavigation();
 
-    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-      handleNavigation(Pages.USER_INFORMATION_SCREEN);
-      return;
+        dispatch(BusinessProcessModule.actions.clearTask());
+        setTimeout(() => {
+          navigation.navigate(Pages.PROCESS_ERROR, {
+            errorType:
+              exceptionProcessErrorEnum[
+                task?.exitReason as ProcessErrorExitReason
+              ],
+          });
+        }, 500);
+      }
+      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.replace(Pages.USER_INFORMATION_SCREEN);
+        }, 500);
+        return;
+      }
+      if (task.status !== 'OPENED') {
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Process,
+            message: task.status ?? '',
+          }),
+        );
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+      if (task.status === 'OPENED') {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
+        }, 500);
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+      if (
+        task?.data?.approved_amount &&
+        Number(task?.data?.approved_amount) > 0
+      ) {
+        setUserData((prev: any) => {
+          return {
+            ...prev,
+            approved_amount: task?.data?.approved_amount,
+            principal_approved_amount: task?.data?.principal_approved_amount,
+            school_fees: Number(task?.data?.principal_approved_amount),
+          };
+        });
+      }
     }
-
-    if (task.status && task.status !== 'OPENED') {
-      dispatch(
-        AlertModule.actions.showAlertAction({
-          type: ErrorMsgTypes.Process,
-          message: task.status,
-        }),
-      );
-      dispatch(BusinessProcessModule.actions.clearTask());
-    } else if (task.status === 'OPENED') {
-      handleNavigation(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
-      dispatch(BusinessProcessModule.actions.clearTask());
-    }
-
-    handleApprovedAmount();
   }, [task]);
+
 
   useEffect(() => {
     dispatch(
@@ -469,7 +474,7 @@ const LoanSimulationScreen = ({
             : undefined,
         width: Dim.getFullWidth(),
         height:
-          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+          (currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||  currentOnboardingStep === OnboardingForms.REGISTRATION_FORM )
             ? Dim.getFullHeight() - moderateScale(70)
             : Dim.getFullHeight() - moderateScale(120),
       }}>
