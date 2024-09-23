@@ -4,6 +4,7 @@ import { AppScreenProps } from '@/types/navigation';
 import RequestDetailsDocumented from './RequestDetailsStatus/RequestDetailsDocumented';
 import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
+import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -24,6 +25,9 @@ const RequestDetailsScreen = ({
 
   return (
     <SafeScreen title={'Loan details'} displayBackIcon>
+      {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
+        <SupportingDocumentsUnderReview />
+      )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />
       )}
