@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
@@ -26,7 +26,6 @@ const ChangeMobileNumberOrEmail = ({
   const [mobileNumber, setMobileNumber] = useState<string>(otpPhone ?? '');
   const [email, setEmail] = useState<string>(otpEmail ?? '');
 
-  // computed
   const isMobileEdit = otpType === 'phone';
 
   // Function to validate the mobile number or email
@@ -40,6 +39,13 @@ const ChangeMobileNumberOrEmail = ({
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return email !== '' && emailRegex.test(email);
   };
+  // computed
+  useEffect(() => {
+    if (isValidInput()) {
+      handleChangeEmailOrPhone(otpType, isMobileEdit ? mobileNumber : email);
+    }
+  }, [mobileNumber, email]);
+
   return (
     <SafeScreen
       title={
@@ -80,9 +86,6 @@ const ChangeMobileNumberOrEmail = ({
                 keyboardType={'phone-pad'}
                 onChangeText={(newMob: string) => {
                   setMobileNumber(newMob);
-                  if (newMob.length === 11) {
-                    handleChangeEmailOrPhone(otpType, newMob);
-                  }
                 }}
                 value={mobileNumber}
               />
@@ -92,7 +95,6 @@ const ChangeMobileNumberOrEmail = ({
                 keyboardType={'email-address'}
                 onChangeText={(e: string) => {
                   setEmail(e);
-                  handleChangeEmailOrPhone(otpType, email);
                 }}
                 value={email}
               />
@@ -114,7 +116,7 @@ const ChangeMobileNumberOrEmail = ({
           <BaseButton
             onPress={() => {
               handleRecipientChange();
-              navigation.pop();
+              navigation.goBack();
             }}
             width={layout.fullWidth}
             label={t('login:ChangeRecipient.send_otp')}

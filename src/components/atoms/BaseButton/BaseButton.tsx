@@ -65,12 +65,13 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         borders.rounded_24,
         getBackgroundColor(type),
         layout.center,
-        style,
         leftIcon || rightIcon ? layout.row : layout.col,
         {
           width: width ?? moderateScale(100),
           height: height ?? moderateScale(48),
         },
+        style,
+
         withShadow ? styles.container : {},
         disabled && {
           backgroundColor: '#E6F0F1',

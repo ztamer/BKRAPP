@@ -1,6 +1,6 @@
 import { BaseButton } from '@/components/atoms';
 import { NextArrowIcon } from '@/components/atoms/Icons';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,15 +15,20 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
   const { gutters, layout, images, fonts, backgrounds } = useTheme();
 
   return (
-    <View
-      style={[
-        layout.justifyBetween,
-        layout.fullWidth,
-        gutters.paddingHorizontal_10,
-        styles.container,
-      ]}>
-      <View style={[styles.firstSection]}>
-        <View style={[layout.height70, layout.row, layout.justifyBetween]}>
+    <View style={[layout.flex_1, { marginBottom: moderateScale(10) }]}>
+      <View
+        style={{
+          flex: 3,
+          gap: moderateScale(20),
+          marginBottom: moderateScale(10),
+        }}>
+        <View
+          style={[
+            layout.row,
+            layout.flex_1,
+            layout.justifyBetween,
+            layout.rowHCenter,
+          ]}>
           <View style={styles.logoContainer}>
             <Image source={images.scan.nid} style={[styles.logo, styles.nid]} />
           </View>
@@ -37,29 +42,51 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
           </View>
         </View>
 
-        <View style={[layout.row, layout.justifyBetween]}>
+        <View
+          style={[
+            layout.row,
+            layout.flex_1,
+            layout.justifyBetween,
+            layout.rowHCenter,
+          ]}>
           <View style={styles.logoContainer}>
             <Image source={images.scan.wellLit} style={styles.logo} />
           </View>
           <View style={[gutters.marginHorizontal_10, layout.width80]}>
-            <Text style={[fonts.bold, fonts.size_16]}>
+            <Text
+              style={[
+                fonts.bold,
+                {
+                  fontSize: moderateScale(16),
+                },
+              ]}>
               {t('confirm.lit.title')}
             </Text>
-            <Text style={[fonts.size_16, styles.text]}>
+            <Text
+              style={[
+                {
+                  fontSize: moderateScale(16),
+                },
+                styles.text,
+              ]}>
               {t('confirm.lit.text')}
             </Text>
           </View>
         </View>
       </View>
 
-      <View style={styles.buttonContainer}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'flex-end',
+          width: '100%',
+        }}>
         <BaseButton
           label={t('common:proceed')}
           onPress={onPress}
-          style={[gutters.marginBottom_80, layout.center, backgrounds.primary]}
+          style={[layout.fullWidth, layout.center, backgrounds.primary]}
           labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
-          width={Dim.getFullWidth() * 0.8}
-          height={moderateScale(56)}
           withShadow
           rightIcon={
             <NextArrowIcon
@@ -76,7 +103,6 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
 const styles = StyleSheet.create({
   container: {
     height: '100%',
-    paddingBottom: '50%',
     paddingTop: moderateScale(10),
   },
   firstSection: {
@@ -99,8 +125,8 @@ const styles = StyleSheet.create({
     width: moderateScale(62),
   },
   buttonContainer: {
-    height: '25%',
     alignItems: 'center',
+    justifyContent: 'flex-end',
   },
   text: {
     color: '#565656',
