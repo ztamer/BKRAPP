@@ -1,4 +1,5 @@
 import { BaseButton } from '@/components/atoms';
+import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { NextArrowIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -33,12 +34,12 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
             <Image source={images.scan.nid} style={[styles.logo, styles.nid]} />
           </View>
           <View style={[gutters.marginHorizontal_10, layout.width80]}>
-            <Text style={[fonts.bold, fonts.size_16]}>
+            <BaseText variant={TextVariant.XM}>
               {t('confirm.nid.title')}
-            </Text>
-            <Text style={[fonts.size_16, styles.text]}>
+            </BaseText>
+            <BaseText style={[fonts.size_16, styles.text]}>
               {t('confirm.nid.text')}
-            </Text>
+            </BaseText>
           </View>
         </View>
 

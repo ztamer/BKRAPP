@@ -141,6 +141,7 @@ const PinCodeInput = ({
 
     if (cleanedValue.length === cellCount) {
       onFulfill(cleanedValue);
+      setCode('');
     }
   };
 

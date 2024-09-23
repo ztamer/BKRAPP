@@ -159,7 +159,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   };
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
-    if (data) setNewReceivedData(data);
+    if (data && eventName !== 'triggerTermsAndConditions')
+      setNewReceivedData(data);
     if (customEvents?.[eventName]) customEvents[eventName](data);
     else throw new Error(`No event handler for: ${eventName}`);
   };

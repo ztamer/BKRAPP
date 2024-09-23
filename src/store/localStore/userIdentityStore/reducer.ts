@@ -31,6 +31,7 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  SET_FINAL_LOADER,
   SET_OTP_EMAIL,
   SET_OTP_PHONE,
   SET_OTP_TYPE,
@@ -61,6 +62,7 @@ const initialState = {
   otpPhone: null,
   otpType: 'email',
   taskData: null,
+  finalLoader: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -202,6 +204,10 @@ export const UserIdentityReducer = produce(
 
       case SET_TASK_DATA_TO_BE_SUBMITTED:
         draft.taskData = action.payload;
+        break;
+
+      case SET_FINAL_LOADER:
+        draft.finalLoader = action.payload;
         break;
 
       case CLEAR_OTP_DATA:

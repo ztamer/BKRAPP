@@ -10,8 +10,15 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
-import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  setFinalLoaderAction,
+  setTaskDataToBeSubmittedAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { TaskView } from '@/components/molecules';
+import {
+  hideLoaderAction,
+  showLoaderAction,
+} from '@/store/localStore/globalLoader/action';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -117,12 +124,11 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     else {
       if (task && task.form) {
         const parsedForm = JSON.parse(task.form);
-        if (parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0) {
-          setFinalLoader?.(true);
-        }
+
         if (
           parsedForm.name === OnboardingForms.REGISTRATION_FORM ||
-          parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0
+          parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0 ||
+          parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
         ) {
           const field =
             parsedForm.name === OnboardingForms.REGISTRATION_FORM

@@ -97,7 +97,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
       style: [
-        fonts.size_14,
+        fonts.size_16,
         layout.flex_1,
         fonts.bold,
         fonts.dark,

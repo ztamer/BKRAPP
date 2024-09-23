@@ -1,4 +1,4 @@
-import { Workflows } from '@/enums/Workflows';
+import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
 import { showLoaderAction } from '@/store/localStore/globalLoader/action';
@@ -6,6 +6,7 @@ import {
   setOtpTypeAction,
   setTaskDataToBeSubmittedAction,
 } from '@/store/localStore/userIdentityStore/action';
+import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { OtpType } from '@/store/localStore/userIdentityStore/types';
 import {
   BusinessProcessModule,
@@ -20,6 +21,12 @@ const useOTPChallengeMethods = () => {
   const taskData = useSelector(
     UserIdentityModule.selectors.getTaskDataSelector,
   );
+
+  const currentOnboardingStep = useSelector(getCurrentStepSelector);
+
+  const disableLoader =
+    currentOnboardingStep &&
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
 
   // OTP Challenge selectors
   const otpChallenge = useSelector(CommonModule.selectors.getOtpSelector);
@@ -47,7 +54,7 @@ const useOTPChallengeMethods = () => {
 
   // actions
   const submitOTPChallenge = (code: string) => {
-    otpChallenge?.submitChallengeAnswer(code);
+    otpChallenge?.customSubmitChallengeAnswer(code, undefined, disableLoader);
   };
 
   const handleCancel = () => {
