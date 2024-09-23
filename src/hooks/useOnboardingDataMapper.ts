@@ -15,114 +15,80 @@ import { useState, useEffect } from 'react';
 import { Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 
-const useOnbordingDataMapper = (customEvents?: Record<string, any>) => {
+const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState<Record<string, string> | null>(
     null,
   );
   const [userData, setUserData] = useState<Record<string, any> | null>(null);
-  const [newRecievedData, setNewReceivedData] = useState<any>();
+  const [newReceivedData, setNewReceivedData] = useState<any>();
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
-  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+  const calculatorConfigSelector = useSelector(getCalculatorSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
 
+  const formulasMapper = calculatorConfigSelector?.formulas?.reduce(
+    (map: any, formula: any) => ({ ...map, [formula.name]: formula.value }),
+    {},
+  );
+
+  const factorMapper = calculatorConfigSelector?.factors?.reduce(
+    (map: any, factor) =>
+      factor.type === FactorType.UniqueValueFactor
+        ? { ...map, [factor.name]: factor?.value }
+        : map,
+    {},
+  );
+
+  const factorIntervalMapper = calculatorConfigSelector?.factors?.reduce(
+    (map: any, factor: any) => ({ ...map, [factor.name]: factor }),
+    {},
+  );
+
   useEffect(() => {
-    let userOCRData;
-    if (
-      OCRData &&
-      OCRData.nameValuePairs.ocrResult &&
-      OCRData.nameValuePairs.ocrResult.ocrResult
-    ) {
-      setMaritalStatus(
-        mapMaritalStatus(
-          OCRData.nameValuePairs.ocrResult.ocrResult.maritalStatus,
-        ),
-      );
-      userOCRData = dataValifyMapper(
-        OCRData?.nameValuePairs?.ocrResult?.ocrResult,
-      );
+    if (OCRData?.nameValuePairs?.ocrResult?.ocrResult) {
+      const { ocrResult } = OCRData.nameValuePairs.ocrResult;
+      setMaritalStatus(mapMaritalStatus(ocrResult.maritalStatus));
+      setUserData({ ...dataValifyMapper(ocrResult) });
     }
-    setUserData({ ...userOCRData });
   }, [OCRData]);
 
   useEffect(() => {
-    if (calculatorConfigSelecor) {
-      setUserData(prev => {
-        return {
-          ...prev,
-          admin_fees: factorMapper?.FEES_PERCENTAGE,
-          requested_min_value: factorIntervalMapper?.LA.startValue,
-          interest_rate: factorMapper?.TI,
-          formula: formulasMapper && formulasMapper['Education Simulator'],
-        };
-      });
+    if (calculatorConfigSelector) {
+      setUserData(prev => ({
+        ...prev,
+        admin_fees: factorMapper?.FEES_PERCENTAGE,
+        requested_min_value: factorIntervalMapper?.LA.startValue,
+        interest_rate: factorMapper?.TI,
+        formula: formulasMapper?.['Education Simulator'],
+      }));
     }
-  }, [calculatorConfigSelecor]);
+  }, [calculatorConfigSelector]);
 
   useEffect(() => {
-    setUserData(prev => {
-      return {
-        ...prev,
-        form_email: newRecievedData?.data?.form_email,
-        requested_amount: newRecievedData?.data?.requested_amount,
-        ...(newRecievedData?.data?.form_employment_type
-          ? {
-              form_employment_type: newRecievedData?.data?.form_employment_type,
-            }
-          : {}),
-        nbr_dependents: newRecievedData?.data?.nbr_dependents || 0,
-        tenor: newRecievedData?.data?.tenor,
-        ...(maritalStatus
-          ? { form_updated_marital_status: maritalStatus }
-          : {}),
-        ...(addressData || {}),
-        ...(newRecievedData?.data?.form_mobile_number
-          ? newRecievedData.data.form_mobile_number
-          : {}),
-        ...(newRecievedData?.data?.form_password
-          ? newRecievedData.data.form_password
-          : {}),
-      };
-    });
-  }, [maritalStatus, addressData, newRecievedData]);
-
-  const formulasMapper = calculatorConfigSelecor?.formulas?.reduce?.(
-    (map: any, formula: any) => {
-      return {
-        ...map,
-        [formula.name]: formula.value,
-      };
-    },
-    {},
-  );
-
-  const factorMapper: { [key: string]: string } =
-    calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
-      if (factor.type === FactorType.UniqueValueFactor) {
-        return {
-          ...map,
-          [factor.name]: factor?.value,
-        };
-      }
-      return map;
-    }, {});
-
-  const factorIntervalMapper = calculatorConfigSelecor?.factors?.reduce?.(
-    (map: any, factor: any) => {
-      return {
-        ...map,
-        [factor.name]: factor,
-      };
-    },
-    {},
-  );
+    setUserData(prev => ({
+      ...prev,
+      form_email: newReceivedData?.data?.form_email,
+      requested_amount: newReceivedData?.data?.requested_amount,
+      form_employment_type: newReceivedData?.data?.form_employment_type || '',
+      nbr_dependents: newReceivedData?.data?.nbr_dependents || 0,
+      tenor: newReceivedData?.data?.tenor,
+      form_updated_marital_status: maritalStatus,
+      ...(addressData || {}),
+      ...(newReceivedData?.data?.form_mobile_number
+        ? { form_mobile_number: newReceivedData.data.form_mobile_number }
+        : {}),
+      ...(newReceivedData?.data?.form_password
+        ? { form_password: newReceivedData.data.form_password }
+        : {}),
+    }));
+  }, [maritalStatus, addressData, newReceivedData]);
 
   const loanRequestMapper = {
     os_version: Platform.Version,
@@ -151,58 +117,51 @@ const useOnbordingDataMapper = (customEvents?: Record<string, any>) => {
     admin_fees: factorMapper?.FEES_PERCENTAGE,
     requested_min_value: factorIntervalMapper?.LA.startValue,
     interest_rate: factorMapper?.TI,
-    formula: formulasMapper && formulasMapper['Education Simulator'],
+    formula: formulasMapper?.['Education Simulator'],
     principal_approved_amount: task?.data?.principal_approved_amount,
   };
 
   const dataValifyMapper = (ocrResponse: ValifyOcrResult) => {
-    let userDataObj = {};
-    if (!isUserAuthenticated) {
-      userDataObj = {
-        ...loanRequestMapper,
-        form_full_name:
-          `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
-        form_first_name: ocrResponse.firstName || '',
-        form_last_name: ocrResponse.fullName || '',
-        form_street: ocrResponse.street || '',
-        showAddressBlock: true,
-        form_police_station: ocrResponse.policeStation || '',
-        form_governorate: ocrResponse.governorate || '',
-        form_address_on_id: `${ocrResponse?.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
-        form_date_of_birth: moment(ocrResponse.dateOfBirth, [
-          'YYYY/MM/DD',
-        ]).format('MM/DD/YYYY'),
-        form_gender: ocrResponse.gender || '',
-        form_age: ocrResponse.age || '',
-        // TODO (MRM) : Remove the random generater in SIT env
-        form_national_id: generateRandomString(12) || '',
-        form_id_number: generateRandomString(12) || '',
-        form_expiration_date: moment(ocrResponse.expiryDate, [
-          'YYYY/MM/DD',
-        ]).format('MM/DD/YYYY'),
-        form_profession: ocrResponse.profession || '',
-        form_nationality: 'EGP',
-        form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
-        form_nid_fcn: ocrResponse.serialNumber || '',
-        form_place_of_birth: ocrResponse.birthGovernorate || '',
-        form_religion: ocrResponse.religion || '',
-        transactionIdFront: ocrResponse.transactionIdFront || '',
-        transactionIdBack: ocrResponse.transactionIdBack || '',
-        nbr_dependents: task?.data?.nbr_dependents || 0,
-        form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
-      };
-    }
-    return userDataObj;
+    return isUserAuthenticated
+      ? {}
+      : {
+          ...loanRequestMapper,
+          form_full_name:
+            `${ocrResponse.firstName} ${ocrResponse.fullName}` || '',
+          form_first_name: ocrResponse.firstName || '',
+          form_last_name: ocrResponse.fullName || '',
+          form_street: ocrResponse.street || '',
+          showAddressBlock: true,
+          form_police_station: ocrResponse.policeStation || '',
+          form_governorate: ocrResponse.governorate || '',
+          form_address_on_id: `${ocrResponse.street} ${ocrResponse.policeStation} ${ocrResponse.governorate}`,
+          form_date_of_birth: moment(ocrResponse.dateOfBirth, [
+            'YYYY/MM/DD',
+          ]).format('MM/DD/YYYY'),
+          form_gender: ocrResponse.gender || '',
+          form_age: ocrResponse.age || '',
+          form_national_id: generateRandomString(12) || '',
+          form_id_number: generateRandomString(12) || '',
+          form_expiration_date: moment(ocrResponse.expiryDate, [
+            'YYYY/MM/DD',
+          ]).format('MM/DD/YYYY'),
+          form_profession: ocrResponse.profession || '',
+          form_nationality: 'EGP',
+          form_release_date: formatDate(ocrResponse.releaseDate) || new Date(),
+          form_nid_fcn: ocrResponse.serialNumber || '',
+          form_place_of_birth: ocrResponse.birthGovernorate || '',
+          form_religion: ocrResponse.religion || '',
+          transactionIdFront: ocrResponse.transactionIdFront || '',
+          transactionIdBack: ocrResponse.transactionIdBack || '',
+          nbr_dependents: task?.data?.nbr_dependents || 0,
+          form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
+        };
   };
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
-    data && setNewReceivedData(data);
-
-    if (customEvents?.[eventName]) {
-      customEvents[eventName](data);
-    } else {
-      throw new Error(`No event handler for: ${eventName}`);
-    }
+    if (data) setNewReceivedData(data);
+    if (customEvents?.[eventName]) customEvents[eventName](data);
+    else throw new Error(`No event handler for: ${eventName}`);
   };
 
   return {
@@ -212,9 +171,9 @@ const useOnbordingDataMapper = (customEvents?: Record<string, any>) => {
     maritalStatus,
     setAddressData,
     setMaritalStatus,
-    newRecievedData,
+    newReceivedData,
     handleCustomEvent,
   };
 };
 
-export default useOnbordingDataMapper;
+export default useOnboardingDataMapper;
