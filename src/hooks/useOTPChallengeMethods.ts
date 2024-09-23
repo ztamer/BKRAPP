@@ -1,6 +1,7 @@
 import { Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
+import { showLoaderAction } from '@/store/localStore/globalLoader/action';
 import { setOtpTypeAction } from '@/store/localStore/userIdentityStore/action';
 import { OtpType } from '@/store/localStore/userIdentityStore/types';
 import {
@@ -31,6 +32,7 @@ const useOTPChallengeMethods = () => {
 
   // Task selectors
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
   const otpType = useSelector(UserIdentityModule.selectors.getOtpTypeSelector);
   const otpEmail: string | null = useSelector(
     UserIdentityModule.selectors.getOtpEmailSelector,
@@ -88,6 +90,7 @@ const useOTPChallengeMethods = () => {
         id: task && task?.taskId,
       }),
     );
+    dispatch(showLoaderAction());
   };
 
   return {
