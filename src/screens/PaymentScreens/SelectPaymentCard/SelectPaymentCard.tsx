@@ -88,7 +88,9 @@ const SelectPaymentCard = ({
     if (intObjPayment?.sessionId) {
       saveCardModalRef?.current?.close();
       setTimeout(() => {
-        navigation.navigate(Pages.PAYMENT_PAGE);
+        navigation.navigate(Pages.PAYMENT_PAGE, {
+          saveCard: intObjPayment?.saveCard,
+        });
       }, 1000);
     }
   }, [intObjPayment?.sessionId]);

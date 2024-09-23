@@ -25,9 +25,11 @@ type PaymentType = 'success' | 'cancel' | 'error';
 
 const PaymentPage = ({
   navigation,
+  route,
 }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const dispatch = useDispatch();
+  const { saveCard = false } = route.params;
   const webViewRef = useRef<WebView>(null);
   const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
   const hasPaymentFailed = useSelector(getPaymentFailureSelector);
@@ -49,18 +51,21 @@ const PaymentPage = ({
     if (payloadSuccessPayload && intObjPayment) {
       init().finally(() => {
         setIsLoading?.(false);
+
         if (
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
           (paymentProcessStatus === 'success' && hasPaymentFailed)
         ) {
+          dispatch(resetInitiatePaymentAction());
           navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
         }
       });
     }
-    return () => {
-      dispatch(resetInitiatePaymentAction());
-    };
-  }, [payloadSuccessPayload?.paymentStatus, paymentProcessStatus]);
+  }, [
+    payloadSuccessPayload?.paymentStatus,
+    paymentProcessStatus,
+    hasPaymentFailed,
+  ]);
 
   return (
     <SafeScreen>
@@ -94,7 +99,7 @@ const PaymentPage = ({
               setPaymentProcessStatus(message?.type as PaymentType);
               const paymentPayload = {
                 successIndicator: message?.data?.resultIndicator,
-                saveCard: false,
+                saveCard,
                 isDefault: false,
                 result: message?.type,
                 financeRequestId: loanId,

@@ -30,6 +30,7 @@ import {
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
+  IPaymentPayload,
   IPaymentResponse,
   IStartPaymentSession,
   IStartPaymentSessionResponse,
@@ -88,9 +89,9 @@ export const resetInitiatePaymentAction = () => ({
   type: INITIATE_LOAN_PAYMENT_RESET,
 });
 
-export const makeNewCardPaymentAction = (req?: any) => ({
+export const makeNewCardPaymentAction = (payload: IPaymentPayload) => ({
   type: MAKE_LOAN_PAYMENT_NEW_CARD,
-  payload: req,
+  payload,
 });
 export const successMakeNewCardPaymentAction = (
   payload?: IPaymentResponse,
