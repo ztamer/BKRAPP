@@ -31,6 +31,7 @@ const OTPModal = () => {
     submitOTPChallenge,
     expiryPeriod,
     handleCancel,
+    taskData,
   } = useOTPChallengeMethods();
 
   const isMobileEdit = otpType === 'phone';
@@ -139,8 +140,10 @@ const OTPModal = () => {
                   variant={TextVariant.XM}
                   textAlign={'center'}>
                   {isMobileEdit
-                    ? formatMobileNumber(mobileNumber)
-                    : formatEmail(email)}
+                    ? formatMobileNumber(
+                        taskData?.form_mobile_number ?? mobileNumber,
+                      )
+                    : formatEmail(taskData?.form_email ?? email)}
                   .
                 </BaseText>
               </BaseText>
