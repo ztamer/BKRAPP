@@ -31,6 +31,7 @@ const OTPModal = () => {
     submitOTPChallenge,
     expiryPeriod,
     handleCancel,
+    taskData,
   } = useOTPChallengeMethods();
 
   const isMobileEdit = otpType === 'phone';
@@ -139,8 +140,11 @@ const OTPModal = () => {
                   variant={TextVariant.XM}
                   textAlign={'center'}>
                   {isMobileEdit
-                    ? formatMobileNumber(mobileNumber)
-                    : formatEmail(email)}
+                    ? formatMobileNumber(
+                        (taskData?.form_mobile_number ??
+                          mobileNumber) as string,
+                      )
+                    : formatEmail((taskData?.form_email ?? email) as string)}
                   .
                 </BaseText>
               </BaseText>
@@ -149,7 +153,7 @@ const OTPModal = () => {
             <View
               style={[
                 layout.row,
-                layout.justifyAround,
+                layout.justifyBetween,
                 gutters.marginHorizontal_5,
                 gutters.paddingHorizontal_10,
               ]}>
@@ -159,7 +163,7 @@ const OTPModal = () => {
                 textAlign={'center'}>
                 {isMobileEdit
                   ? t('OTPScreen.incorrect_phone_question')
-                  : t('OTPScreen.incorrect_email_question')}
+                  : t('OTPScreen.incorrect_email_question')}{' '}
               </BaseText>
               <TouchableWithoutFeedback
                 onPress={() => {

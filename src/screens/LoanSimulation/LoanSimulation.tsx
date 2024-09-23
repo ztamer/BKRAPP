@@ -35,7 +35,6 @@ import useBlockNavigation from '@/hooks/useBlockNavigation';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { Loader, Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
-import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
@@ -54,6 +53,7 @@ import {
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
+import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -469,7 +469,8 @@ const LoanSimulationScreen = ({
             : undefined,
         width: Dim.getFullWidth(),
         height:
-          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
+          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
             ? Dim.getFullHeight() - moderateScale(70)
             : Dim.getFullHeight() - moderateScale(120),
       }}>

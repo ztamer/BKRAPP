@@ -38,6 +38,7 @@ import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndCo
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
+import { Dim, moderateScale } from '@/helpers/dim';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -332,9 +333,16 @@ const UserInformationScreen = ({
   const children = (
     <View
       style={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+        (currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
           ? backgrounds.surfaceLime
-          : undefined
+          : undefined,
+        {
+          height:
+            currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
+            currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
+              ? Dim.getFullHeight() - moderateScale(70)
+              : Dim.getFullHeight() - moderateScale(120),
+        })
       }>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <Stepper steps={stepper} />

@@ -9,6 +9,7 @@ import activeModules from '@/store/modules';
 import { navigationRef } from '@/navigators/utils';
 import { Modals } from '@/enums/Pages';
 import { LoaderModule } from '../localStore';
+import { hideLoaderAction } from '../localStore/globalLoader/action';
 
 export class OtpChallengeHandler extends CoreChallengeHandler {
   globalState = MainModule.GlobalState.getInstance(
@@ -24,6 +25,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   }
 
   showChallenge() {
+    this.globalState.getStore().dispatch(hideLoaderAction());
     this.globalState
       .getStore()
       .dispatch(CommonModule.actions.commonStartOtpChallengeAction(this));
