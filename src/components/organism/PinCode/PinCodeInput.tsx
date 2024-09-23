@@ -46,6 +46,12 @@ const PinCodeInput = ({
 
   const otp: any = useSelector(CommonModule.selectors.getOtpSelector);
 
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+  };
+
   useEffect(() => {
     const intervalId = setInterval(() => {
       setTimer(prevTimer => (prevTimer > 0 ? prevTimer - 1 : 0));
@@ -174,7 +180,7 @@ const PinCodeInput = ({
               </Text>
               <Text
                 style={[gutters.marginVertical_5, fonts.primary, fonts.bold]}>
-                {timer !== 0 ? timer : '00'}
+                {timer !== 0 ? formatTime(timer) : '00'}
               </Text>
             </>
           ) : null}
