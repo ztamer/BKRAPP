@@ -141,13 +141,10 @@ const OTPModal = () => {
                   textAlign={'center'}>
                   {isMobileEdit
                     ? formatMobileNumber(
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                        taskData?.form_mobile_number ?? mobileNumber,
+                        (taskData?.form_mobile_number ??
+                          mobileNumber) as string,
                       )
-                    : formatEmail(
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                        taskData?.form_email ?? email,
-                      )}
+                    : formatEmail((taskData?.form_email ?? email) as string)}
                   .
                 </BaseText>
               </BaseText>
