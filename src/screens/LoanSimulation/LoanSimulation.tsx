@@ -168,7 +168,7 @@ const LoanSimulationScreen = ({
     if (task.form) {
       const taskName =
         typeof task.form === 'string'
-          ? (JSON.parse(task.form as string).name as string)
+          ? (JSON.parse(task.form as string)?.name as string)
           : (task.form.name as string);
 
       setStepperObj(taskName, setStepper);
