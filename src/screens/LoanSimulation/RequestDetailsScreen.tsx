@@ -30,6 +30,9 @@ const RequestDetailsScreen = ({
       {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION && (
         <RequestDetailsInstallPayment navigation={navigation} />
       )}
+      {type === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT && (
+        <RequestDetailsInstallPayment navigation={navigation} />
+      )}
     </SafeScreen>
   );
 };
