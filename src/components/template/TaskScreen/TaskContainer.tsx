@@ -1,24 +1,11 @@
-import React, {
-  Dispatch,
-  FunctionComponent,
-  SetStateAction,
-  useEffect,
-  useState,
-} from 'react';
+import React, { FunctionComponent, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
-import {
-  setFinalLoaderAction,
-  setTaskDataToBeSubmittedAction,
-} from '@/store/localStore/userIdentityStore/action';
+import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
 import { TaskView } from '@/components/molecules';
-import {
-  hideLoaderAction,
-  showLoaderAction,
-} from '@/store/localStore/globalLoader/action';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -31,7 +18,6 @@ interface DetailsProps {
   setWebViewHeight?: any;
   submissionData?: any;
   bgColor?: string;
-  setFinalLoader?: Dispatch<SetStateAction<boolean>>;
 }
 const TaskContainer: FunctionComponent<DetailsProps> = ({
   task,
@@ -44,7 +30,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   setWebViewHeight,
   bgColor,
   submissionData = {},
-  setFinalLoader,
 }) => {
   const dispatch = useDispatch();
 

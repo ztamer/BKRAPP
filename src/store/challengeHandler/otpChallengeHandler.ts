@@ -83,6 +83,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
     successCallback?: () => void,
     disableLoader?: boolean,
   ): any {
+    // eslint-disable-next-line no-lone-blocks
     {
       !disableLoader &&
         this.globalState
