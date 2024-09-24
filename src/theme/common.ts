@@ -111,6 +111,9 @@ const common = () => {
       width90: {
         width: '80%',
       },
+      borderPrimary: {
+        borderColor: '#006A73',
+      },
       borderSecondary: {
         borderColor: '#0D4261',
       },
@@ -121,10 +124,10 @@ const common = () => {
         borderColor: rgba('#0D4261', 0.2),
       },
       textInputContainer: {
-        borderWidth: 1,
+        borderWidth: 2,
         borderColor: '#DFE5F1',
         backgroundColor: '#F4F4F4',
-        minHeight: Dim.getDimension(38),
+        minHeight: Dim.getDimension(56),
       },
       divider: {
         borderBottomWidth: 1,
