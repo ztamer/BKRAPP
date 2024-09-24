@@ -189,7 +189,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
                 {
                   position: 'absolute',
                   right: moderateScale(-15),
-                  top: -20,
+                  top: moderateScale(-20),
                   height: 80,
                   width: 100,
                 },
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   congratulationContainer: {
     backgroundColor: 'white',
     flexDirection: 'column',
-    marginHorizontal: moderateScale(10),
+    marginHorizontal: moderateScale(16),
     gap: moderateScale(15),
     padding: moderateScale(15),
     borderRadius: moderateScale(20),

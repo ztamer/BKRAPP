@@ -1,21 +1,11 @@
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  Platform,
-  TouchableOpacity,
-  Animated,
-} from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import React from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 
 import {
   BankIconRequest,
-  DropDownArrowIconRequestDetails,
-  EditIcon,
   FabBadgeIcon,
   FabFileIcon,
   InfoIcon,
@@ -24,24 +14,10 @@ import {
 
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
+import RequestDetailsItem from './RequestDetailsItem';
 
 export default function RequestDetailsLimeBranch({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const rotateAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(rotateAnim, {
-      toValue: isExpanded ? 1 : 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
-  }, [isExpanded, rotateAnim]);
-
-  const rotate = rotateAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
-  });
 
   return (
     <ScrollView>
@@ -123,10 +99,6 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
         <View style={styles.container}>
           <View style={styles.headerDetails}>
             <Text style={styles.headerText}>Loan details</Text>
-            <TouchableOpacity style={styles.editButton}>
-              <Text style={styles.editText}>Edit Plan</Text>
-              <EditIcon />
-            </TouchableOpacity>
           </View>
 
           <View style={styles.details}>
@@ -173,40 +145,9 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
             gutters.marginTop_15,
           ]}
         />
-        <View style={styles.boxContainer}>
-          <View style={styles.card}>
-            <View style={styles.headerDetails}>
-              <Text style={styles.header}>Request details</Text>
-              <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
-                <Animated.View style={{ transform: [{ rotate }] }}>
-                  <DropDownArrowIconRequestDetails />
-                </Animated.View>
-              </TouchableOpacity>
-            </View>
-
-            {isExpanded && (
-              <View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.label}>School name</Text>
-                  <Text style={styles.value}>AIS</Text>
-                </View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.label}>Student name</Text>
-                  <Text style={styles.value}>Youssef Ali</Text>
-                </View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.label}>Current student grade</Text>
-                  <Text style={styles.value}>Grade 6</Text>
-                </View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.label}>Application date</Text>
-                  <Text style={styles.value}>3 Feb 2024</Text>
-                </View>
-              </View>
-            )}
-          </View>
-        </View>
       </View>
+      <RequestDetailsItem isAccordion />
+
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
         <BaseButton
           labelStyle={{ color: '#C3D72D' }}
@@ -248,25 +189,7 @@ const styles = StyleSheet.create({
       },
     }),
   },
-  boxContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  card: {
-    width: '100%',
-    padding: moderateScale(10),
-  },
-  header: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 10,
-  },
+
   label: {
     fontSize: 16,
     color: '#666',
@@ -286,9 +209,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginVertical: moderateScale(25),
   },
-  icon: {
-    marginRight: 10,
-  },
+
   buttonText: {
     fontSize: 15,
     color: '#333',
@@ -317,7 +238,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 15,
   },
   headerText: {
     fontSize: 18,

@@ -1,13 +1,41 @@
-import { View, Text, StyleSheet } from 'react-native';
-import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Animated,
+} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { useSelector } from 'react-redux';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { DropDownArrowIconRequestDetails } from '@/components/atoms/Icons';
 
-const RequestDetailsItem = () => {
+const RequestDetailsItem = ({
+  isAccordion = false,
+}: {
+  isAccordion?: boolean;
+}) => {
   const { gutters } = useTheme();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const rotateAnimRequestDetails = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(rotateAnimRequestDetails, {
+      toValue: isExpanded ? 1 : 0,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+  }, [isExpanded, rotateAnimRequestDetails]);
+
+  const rotate = rotateAnimRequestDetails.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '180deg'],
+  });
+
   const formatDate = (date: any) => {
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const [month, day, year] = date.split('/').map(Number);
@@ -27,44 +55,59 @@ const RequestDetailsItem = () => {
   return (
     <View style={[styles.boxContainer, gutters.marginHorizontal_10]}>
       <View style={styles.card}>
-        <Text style={styles.header}>Request details</Text>
-        <View style={styles.detailRow}>
-          <Text style={styles.label}>School name</Text>
-          <Text style={styles.value}>
-            {
-              currentLoanRequest?.financeApplicants[0]?.academicLevel
-                ?.merchantBranch?.branchNameEn
-            }
+        <View style={[styles.headerDetails]}>
+          <Text style={[styles.header, gutters.marginVertical_16]}>
+            Request Details
           </Text>
+          {isAccordion && (
+            <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
+              <Animated.View style={{ transform: [{ rotate }] }}>
+                <DropDownArrowIconRequestDetails />
+              </Animated.View>
+            </TouchableOpacity>
+          )}
         </View>
-        <View style={styles.detailRow}>
-          <Text style={styles.label}>Student name</Text>
-          <Text style={styles.value}>
-            {
-              currentLoanRequest?.financeApplicants[0]?.applicant
-                ?.dependent_first_name
-            }
-            {
-              currentLoanRequest?.financeApplicants[0]?.applicant
-                ?.dependent_last_name
-            }
-          </Text>
-        </View>
-        <View style={styles.detailRow}>
-          <Text style={styles.label}>Current student grade</Text>
-          <Text style={styles.value}>
-            {
-              currentLoanRequest?.financeApplicants[0]?.academicLevel
-                ?.academicYear?.nameEn
-            }
-          </Text>
-        </View>
-        <View style={styles.detailRow}>
-          <Text style={styles.label}>Application date</Text>
-          <Text style={styles.value}>
-            {formatDate(currentLoanRequest?.createdDate)}
-          </Text>
-        </View>
+        {(isExpanded || !isAccordion) && (
+          <>
+            <View style={styles.detailRow}>
+              <Text style={styles.label}>School name</Text>
+              <Text style={styles.value}>
+                {
+                  currentLoanRequest?.financeApplicants[0]?.academicLevel
+                    ?.merchantBranch?.branchNameEn
+                }
+              </Text>
+            </View>
+            <View style={styles.detailRow}>
+              <Text style={styles.label}>Student name</Text>
+              <Text style={styles.value}>
+                {
+                  currentLoanRequest?.financeApplicants[0]?.applicant
+                    ?.dependent_first_name
+                }
+                {
+                  currentLoanRequest?.financeApplicants[0]?.applicant
+                    ?.dependent_last_name
+                }
+              </Text>
+            </View>
+            <View style={styles.detailRow}>
+              <Text style={styles.label}>Current student grade</Text>
+              <Text style={styles.value}>
+                {
+                  currentLoanRequest?.financeApplicants[0]?.academicLevel
+                    ?.academicYear?.nameEn
+                }
+              </Text>
+            </View>
+            <View style={styles.detailRow}>
+              <Text style={styles.label}>Application date</Text>
+              <Text style={styles.value}>
+                {formatDate(currentLoanRequest?.createdDate)}
+              </Text>
+            </View>
+          </>
+        )}
       </View>
     </View>
   );
@@ -75,6 +118,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  headerDetails: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
   },
   card: {
     width: '100%',
