@@ -5,6 +5,7 @@ import RequestDetailsDocumented from './RequestDetailsStatus/RequestDetailsDocum
 import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
+import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -24,18 +25,22 @@ const RequestDetailsScreen = ({
   }
 
   return (
-    <SafeScreen title={'Loan details'} displayBackIcon>
+    <SafeScreen
+      title={'Loan details'}
+      displayBackIcon
+      style={{ backgroundColor: '#F8FCFC' }}>
       {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
         <SupportingDocumentsUnderReview />
       )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />
       )}
-      {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION && (
+      {(type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION ||
+        type === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT) && (
         <RequestDetailsInstallPayment navigation={navigation} />
       )}
-      {type === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT && (
-        <RequestDetailsInstallPayment navigation={navigation} />
+      {type === LoanStatusEnum.DOCUMENT_REQUIRED && (
+        <RequestDetailsLimeBranch navigation={navigation} />
       )}
     </SafeScreen>
   );
