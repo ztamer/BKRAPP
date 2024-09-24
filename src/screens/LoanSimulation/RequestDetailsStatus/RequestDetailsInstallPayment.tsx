@@ -13,16 +13,21 @@ import { useDispatch, useSelector } from 'react-redux';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import {
+  getCalculatorSelector,
+  getLoanRequestSelector,
+} from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
+import { formatCurrency } from '@/helpers/utils';
+import RequestDetailsItem from './RequestDetailsItem';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
-
+  const currentLoanRequest = useSelector(getLoanRequestSelector);
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
@@ -145,7 +150,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
   return (
     <ScrollView>
       <RequestLoanStatus />
-      <View style={styles.container}>
+      <View style={[styles.container]}>
         <View style={styles.congratulationContainer}>
           <Text
             style={[
@@ -157,16 +162,36 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           </Text>
 
           <Text style={[fonts.size_16]}>Pre approved loan amount</Text>
-          <View style={[layout.row]}>
-            <Text style={[fonts.size_40, fonts.bold]}>
-              92,564 <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
-            </Text>
+          <View>
+            <View
+              style={{
+                flex: 1,
+                flexDirection: 'row',
+              }}>
+              <Text style={[fonts.size_40, fonts.bold]}>
+                {/*eslint-disable-next-line @typescript-eslint/no-unsafe-argument*/}
+                {formatCurrency(currentLoanRequest?.amountApplied, true)}
+              </Text>
+              <Text
+                style={[
+                  fonts.size_20,
+                  fonts.bold,
+                  { marginLeft: 5, alignSelf: 'flex-end', marginBottom: 5 },
+                ]}>
+                EGP
+              </Text>
+            </View>
+
             <ImageVariant
               source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
               resizeMode={'contain'}
               style={[
                 {
-                  right: 0,
+                  position: 'absolute',
+                  right: moderateScale(-15),
+                  top: -20,
+                  height: 80,
+                  width: 100,
                 },
               ]}
             />
@@ -177,7 +202,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           style={[
             fonts.size_16,
             { lineHeight: moderateScale(24), color: '#565656' },
-            gutters.marginHorizontal_10,
+            gutters.marginHorizontal_20,
           ]}>
           We are pleased to inform you that you have been pre-approved for a
           loan. Take the next step by selecting a suitable plan!
@@ -199,14 +224,20 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
 
-        <Text style={[fonts.bold, fonts.size_20, gutters.marginTop_12]}>
+        <Text
+          style={[
+            fonts.bold,
+            fonts.size_20,
+            gutters.marginTop_12,
+            gutters.marginHorizontal_16,
+          ]}>
           Want to enhance loan amount?
         </Text>
 
         <BaseButton
           type={'primaryLight'}
           width={moderateScale(216)}
-          style={[gutters.marginTop_10]}
+          style={[gutters.marginTop_10, gutters.marginHorizontal_16]}
           onPress={presentEnhanceBottomSheet}
           label={'Enhance Loan Amount'}
         />
@@ -218,28 +249,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             gutters.marginTop_15,
           ]}
         />
-
-        <View style={styles.boxContainer}>
-          <View style={styles.card}>
-            <Text style={styles.header}>Request details</Text>
-            <View style={styles.detailRow}>
-              <Text style={styles.label}>School name</Text>
-              <Text style={styles.value}>AIS</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.label}>Student name</Text>
-              <Text style={styles.value}>Youssef Ali</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.label}>Current student grade</Text>
-              <Text style={styles.value}>Grade 6</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.label}>Application date</Text>
-              <Text style={styles.value}>3 Feb 2024</Text>
-            </View>
-          </View>
-        </View>
+        <RequestDetailsItem />
 
         <Spacer height={moderateScale(100)} />
         <EnhanceLoanBottomSheet
@@ -252,7 +262,6 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
 }
 const styles = StyleSheet.create({
   container: {
-    padding: moderateScale(10),
     flexDirection: 'column',
     gap: moderateScale(15),
   },
@@ -274,29 +283,6 @@ const styles = StyleSheet.create({
         elevation: 5,
       },
     }),
-  },
-  boxContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  card: {
-    width: '100%',
-    padding: moderateScale(10),
-  },
-  header: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 10,
-  },
-  label: {
-    fontSize: 16,
-    color: '#666',
   },
   value: {
     fontSize: 16,

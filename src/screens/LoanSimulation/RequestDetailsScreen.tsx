@@ -24,7 +24,10 @@ const RequestDetailsScreen = ({
   }
 
   return (
-    <SafeScreen title={'Loan details'} displayBackIcon>
+    <SafeScreen
+      title={'Loan details'}
+      displayBackIcon
+      style={{ backgroundColor: '#F8FCFC' }}>
       {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
         <SupportingDocumentsUnderReview />
       )}
