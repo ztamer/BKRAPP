@@ -28,6 +28,7 @@ import {
   SCAN,
   SCAN_ERROR,
   SCAN_SUCCESS,
+  SET_FINAL_LOADER,
   SET_OTP_EMAIL,
   SET_OTP_PHONE,
   SET_OTP_TYPE,
@@ -236,5 +237,10 @@ export const setOtpTypeAction = (type: OtpType) => ({
 
 export const setTaskDataToBeSubmittedAction = (data: any) => ({
   type: SET_TASK_DATA_TO_BE_SUBMITTED,
+  payload: data,
+});
+
+export const setFinalLoaderAction = (data: boolean) => ({
+  type: SET_FINAL_LOADER,
   payload: data,
 });

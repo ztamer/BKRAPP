@@ -235,5 +235,11 @@
     "title": "No internet connection",
     "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",
     "action": "Retry Connecting"
+  },
+  "supporting_docs_bottom_sheet": {
+    "title": "Loan supporting documents",
+    "body": {
+      "section1": "Please ensure to bring the originals of any loan supporting documents which you uploaded. (i.e. Property contract, car license, club membership, etc.)"
+    }
   }
 }

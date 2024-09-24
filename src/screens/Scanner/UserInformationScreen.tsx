@@ -15,10 +15,16 @@ import {
 } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  getCurrentStepSelector,
+  getFinalLoaderSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
 import { Loader, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
-import { uploadDocumentAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  setFinalLoaderAction,
+  uploadDocumentAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -39,6 +45,10 @@ import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import { Dim, moderateScale } from '@/helpers/dim';
+import {
+  hideLoaderAction,
+  showLoaderAction,
+} from '@/store/localStore/globalLoader/action';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -76,13 +86,18 @@ const UserInformationScreen = ({
   const editAddressRef = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
-  const [finalLoader, setFinalLoader] = useState(false);
+
+  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const continueError = useSelector(
     BusinessProcessModule.selectors.continueProcessErrorSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+
+  const continueProcessLoader = useSelector(
+    BusinessProcessModule.selectors.continueProcessLoadingSelector,
+  );
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
@@ -94,6 +109,16 @@ const UserInformationScreen = ({
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
+
+  useEffect(() => {
+    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+      if (continueProcessLoader) {
+        dispatch(showLoaderAction());
+      } else {
+        dispatch(hideLoaderAction());
+      }
+    }
+  }, [continueProcessLoader, currentOnboardingStep]);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -122,7 +147,7 @@ const UserInformationScreen = ({
   } = useOnboardingDataMapper(customEvents);
 
   useEffect(() => {
-    finalLoader && setFinalLoader(false);
+    finalLoaderSelector && dispatch(setFinalLoaderAction(false));
   }, [continueError]);
 
   useEffect(() => {
@@ -145,9 +170,9 @@ const UserInformationScreen = ({
         typeof task.form === 'string'
           ? JSON.parse(task.form as string)
           : task.form;
-      setStepperObj(formObj?.name as string, setStepper);
-      if (formObj?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-        finalLoader && setFinalLoader(false);
+      setStepperObj(formObj.name as string, setStepper);
+      if (formObj.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+        finalLoaderSelector && dispatch(setFinalLoaderAction(false));
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(Pages.CONGRATS);
@@ -377,7 +402,6 @@ const UserInformationScreen = ({
           }}
           onCustomEvent={handleCustomEvent}
           ocrUser={{ ...userData }}
-          setFinalLoader={setFinalLoader}
           submissionData={{
             ...(newReceivedData?.data || {}),
             ...userData,
@@ -388,7 +412,7 @@ const UserInformationScreen = ({
       {renderBottomSheets}
 
       <ProcessPaymentLoader
-        isVisible={finalLoader}
+        isVisible={finalLoaderSelector}
         title={t('common:processing_infos')}
       />
     </View>

@@ -131,6 +131,7 @@ export interface IGetLoanDetailsRequest {
 
 export interface IStartPaymentSession {
   amount: string;
+  saveCard?: boolean;
 }
 
 export interface IStartPaymentSessionResponse extends IStartPaymentSession {
@@ -150,6 +151,14 @@ export interface IPaymentResponse {
   feeAmount: number;
   customerId: string;
   paymentStatus: PaymentStatus;
+}
+
+export interface IPaymentPayload {
+  successIndicator: string;
+  saveCard: boolean;
+  isDefault: boolean;
+  result: string;
+  financeRequestId: number;
 }
 
 export interface IGetLoansPayload {

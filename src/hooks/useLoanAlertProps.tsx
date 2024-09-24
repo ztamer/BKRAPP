@@ -41,7 +41,7 @@ export enum LoanStatusEnum {
 }
 export const useLoanAlertProps = (
   loan: Loan,
-  presentEnhanceToast?: () => void,
+  props: { presentEnhanceToast?: () => void; presentRequiredDocs?: () => void },
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
   const { layout, gutters, colors } = useTheme();
@@ -123,7 +123,10 @@ export const useLoanAlertProps = (
         };
         statusProps.onButtonPress = () => {
           getInactiveLoanForm(dispatch);
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+          navigationRef?.current?.navigate(
+            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+            { loan, type: LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT },
+          );
         };
         break;
       }
@@ -140,7 +143,7 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
-          presentEnhanceToast?.();
+          props?.presentEnhanceToast?.();
         };
         break;
       }
@@ -162,7 +165,7 @@ export const useLoanAlertProps = (
           amount: loan?.['principalApprovedAmount'],
         };
         statusProps.onButtonPress = () => {
-          navigationRef?.current?.navigate(Pages.UPLOADED_DOCUMENTS);
+          props?.presentRequiredDocs?.();
         };
         break;
       }

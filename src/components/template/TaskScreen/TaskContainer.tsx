@@ -1,10 +1,4 @@
-import React, {
-  Dispatch,
-  FunctionComponent,
-  SetStateAction,
-  useEffect,
-  useState,
-} from 'react';
+import React, { FunctionComponent, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
@@ -24,7 +18,6 @@ interface DetailsProps {
   setWebViewHeight?: any;
   submissionData?: any;
   bgColor?: string;
-  setFinalLoader?: Dispatch<SetStateAction<boolean>>;
 }
 const TaskContainer: FunctionComponent<DetailsProps> = ({
   task,
@@ -37,7 +30,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   setWebViewHeight,
   bgColor,
   submissionData = {},
-  setFinalLoader,
 }) => {
   const dispatch = useDispatch();
 
@@ -117,12 +109,11 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     else {
       if (task && task.form) {
         const parsedForm = JSON.parse(task.form);
-        if (parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0) {
-          setFinalLoader?.(true);
-        }
+
         if (
           parsedForm.name === OnboardingForms.REGISTRATION_FORM ||
-          parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0
+          parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0 ||
+          parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
         ) {
           const field =
             parsedForm.name === OnboardingForms.REGISTRATION_FORM

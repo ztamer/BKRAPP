@@ -54,3 +54,7 @@ export const getOtpTypeSelector = (state: any): OtpType => {
 export const getTaskDataSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.taskData;
 };
+
+export const getFinalLoaderSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.finalLoader;
+};

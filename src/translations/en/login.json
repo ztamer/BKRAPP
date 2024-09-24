@@ -81,8 +81,8 @@
   },
   "ChangeRecipient": {
     "send_otp": "Send OTP",
-    "change_number": "Change Number",
-    "change_email": "Change Email",
+    "change_number": "Change number",
+    "change_email": "Change email",
     "change_number_title": "Change phone number",
     "change_email_title": "Change email address",
     "change_number_description": "Enter the correct mobile number to receive an OTP.",

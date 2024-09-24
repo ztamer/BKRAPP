@@ -8,6 +8,7 @@ import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
 import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { useDispatch } from 'react-redux';
+import LoanSupportingDocsBottomSheet from '../BottomSheets/LoanSupportingDocuments';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: Loan;
@@ -17,14 +18,22 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const dispatch = useDispatch();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
+  const loanSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const presentEnhanceToast = () => {
     enhanceBottomSheetRef.current?.present();
   };
+  const presentRequiredDocs = () => {
+    loanSupportingDocsBottomSheetRef.current?.present();
+  };
   const closeEnhanceToast = () => {
     enhanceBottomSheetRef.current?.close();
   };
-  const alertProps = useLoanAlertProps(loan, presentEnhanceToast);
+
+  const alertProps = useLoanAlertProps(loan, {
+    presentEnhanceToast,
+    presentRequiredDocs,
+  });
 
   if (!alertProps?.status) {
     return null;
@@ -41,6 +50,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
           closeEnhanceToast();
         }}
       />
+      <LoanSupportingDocsBottomSheet ref={loanSupportingDocsBottomSheetRef} />
     </>
   );
 };

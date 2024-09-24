@@ -105,7 +105,7 @@ const ChangeMobileNumberOrEmail = ({
             style={{
               color: colors.gray500,
               fontWeight: '400',
-              fontSize: moderateScale(16),
+              fontSize: moderateScale(14),
             }}>
             {isMobileEdit
               ? t('login:ChangeRecipient.change_number_description')

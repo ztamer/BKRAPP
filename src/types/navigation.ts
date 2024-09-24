@@ -70,7 +70,9 @@ export type UserLoansStackParamList = {
   [Pages.SELECT_PAYMENT_CARD]: {
     enteredPaymentAmount: string;
   };
-  [Pages.PAYMENT_PAGE]: undefined;
+  [Pages.PAYMENT_PAGE]: {
+    saveCard?: boolean;
+  };
   [Pages.PAYMENT_CONFIRMATION]: undefined;
   [Pages.CARD_VERIFICATION_PAGE]: {
     token: string;
