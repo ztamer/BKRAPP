@@ -98,6 +98,13 @@ const UserInformationScreen = ({
   const continueProcessLoader = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
+  const taskProccessLoader = useSelector(
+    BusinessProcessModule.selectors.loadingSelector,
+  );
+  const startTaskProccessLoader = useSelector(
+    BusinessProcessModule.selectors.startProcessLoadingSelector,
+  );
+
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
@@ -111,14 +118,16 @@ const UserInformationScreen = ({
   );
 
   useEffect(() => {
-    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
-      if (continueProcessLoader) {
-        dispatch(showLoaderAction());
-      } else {
-        dispatch(hideLoaderAction());
-      }
+    if (
+      continueProcessLoader ||
+      taskProccessLoader ||
+      startTaskProccessLoader
+    ) {
+      dispatch(showLoaderAction());
+    } else {
+      dispatch(hideLoaderAction());
     }
-  }, [continueProcessLoader, currentOnboardingStep]);
+  }, [continueProcessLoader, taskProccessLoader, startTaskProccessLoader]);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),

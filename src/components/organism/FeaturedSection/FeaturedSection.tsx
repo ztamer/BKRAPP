@@ -3,7 +3,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { DescribedIllustration } from '@/components/molecules';
 import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import {
   getFeaturedSelector,
@@ -53,7 +53,13 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
 
   return (
     <View>
-      <View style={[style]}>
+      <View
+        style={[
+          style,
+          {
+            marginBottom: Dim.getDimension(20),
+          },
+        ]}>
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}

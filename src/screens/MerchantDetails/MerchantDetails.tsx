@@ -1,6 +1,7 @@
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
+  CloseIcon,
   DropDownArrowIcon,
   NetworkIcon,
   SendIcon,
@@ -10,11 +11,7 @@ import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyled
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Spacer } from '@/components/molecules';
-import {
-  BottomSheetContainer,
-  CombinedHeaderLayout,
-  SafeScreen,
-} from '@/components/template';
+import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
@@ -163,7 +160,7 @@ function MerchantDetailsScreen({
 
   // TODO (MRM): This should be removed an replaced with the custom hook
   useEffect(() => {
-    if (merchantBranchDetails && merchantBranchDetails?.logo !== null) {
+    if (merchantBranchDetails && merchantBranchDetails?.logo) {
       const fetchLogo = async () => {
         try {
           setLoadingLogo(true);
@@ -785,25 +782,39 @@ function MerchantDetailsScreen({
           educationLevelSheetRef.current.close()
         }
         snapPoints={['50%']}>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              educationLevelSheetRef.current?.close();
-            }}
-            actionText={t('merchant:select_edu_level')}>
-            <SelectMerchantLevel
-              defaultValue={selectedCurriculum}
-              onChange={value => {
-                setSelectedCurriculum(value);
-                setTimeout(() => {
-                  educationLevelSheetRef.current?.close();
-                }, 1000);
-              }}
-              options={curriculums ?? []}
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            gutters.paddingTop_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(24) }]}>
+            {t('merchant:select_edu_level')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => educationLevelSheetRef.current?.close()}
+              style={[layout.center]}
             />
-          </CombinedHeaderLayout>
+          </View>
+        </View>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
+          <SelectMerchantLevel
+            defaultValue={selectedCurriculum}
+            onChange={value => {
+              setSelectedCurriculum(value);
+              setTimeout(() => {
+                educationLevelSheetRef.current?.close();
+              }, 1000);
+            }}
+            options={curriculums ?? []}
+          />
         </BottomSheetScrollView>
       </BottomSheetContainer>
       <BottomSheetContainer
@@ -817,26 +828,41 @@ function MerchantDetailsScreen({
           gradeBottomSheetRef.current.close()
         }
         snapPoints={['50%']}>
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            gutters.paddingTop_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(24) }]}>
+            {t('merchant:select_grade')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => gradeBottomSheetRef.current?.close()}
+              style={[layout.center]}
+            />
+          </View>
+        </View>
         <BottomSheetScrollView
           style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              gradeBottomSheetRef.current?.close();
+          <SelectMerchantLevel
+            defaultValue={selectedAcademicYear}
+            onChange={value => {
+              setSelectedAcademicYear(value);
+              setTimeout(() => {
+                gradeBottomSheetRef.current?.close();
+                scrollViewRef.current?.scrollToEnd({ animated: true });
+              }, 1000);
             }}
-            actionText={t('merchant:select_grade')}>
-            <SelectMerchantLevel
-              defaultValue={selectedAcademicYear}
-              onChange={value => {
-                setSelectedAcademicYear(value);
-                setTimeout(() => {
-                  gradeBottomSheetRef.current?.close();
-                  scrollViewRef.current?.scrollToEnd({ animated: true });
-                }, 1000);
-              }}
-              options={academicYears ?? []}
-            />
-          </CombinedHeaderLayout>
+            options={academicYears ?? []}
+          />
         </BottomSheetScrollView>
       </BottomSheetContainer>
     </SafeScreen>

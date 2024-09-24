@@ -1,13 +1,14 @@
 import React, { FC } from 'react';
-import { View, ScrollView, Text } from 'react-native';
-import { CombinedHeaderLayout } from '@/components/template';
-import { BottomSheetView } from '@gorhom/bottom-sheet';
+import { View, Text } from 'react-native';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { useTheme } from '@/theme';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { useSelector } from 'react-redux';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Spacer } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
+import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { CloseIcon } from '@/components/atoms/Icons';
 
 export type IntrestRateContentProps = {
   handleClose: () => void;
@@ -52,34 +53,43 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     { label: 'Liability letter', value: `EGP  ${factorMapper?.LL ?? 0}` },
   ];
   return (
-    <BottomSheetView
-      style={[
-        layout.crop,
-        layout.flex_1,
-        {
-          borderTopLeftRadius: 40,
-          borderTopRightRadius: 40,
-        },
-      ]}>
-      <CombinedHeaderLayout
-        isLoading={false}
-        handleClose={handleClose}
-        closeIconStyle={[gutters.paddingHorizontal_30]}
-        closeIconDimension={moderateScale(20)}
-        actionText={'Fees, interest & charges'}>
-        <ScrollView
+    <>
+      <View
+        style={[
+          gutters.paddingHorizontal_20,
+          layout.row,
+          layout.justifyBetween,
+        ]}>
+        <BaseText
+          weight={TextWeight.Bold}
+          textAlign={'left'}
+          style={[{ fontSize: moderateScale(24) }]}>
+          Fees, interest & charges
+        </BaseText>
+        <View style={[{ alignSelf: 'center' }]}>
+          <CloseIcon
+            height={moderateScale(20)}
+            width={moderateScale(20)}
+            onPress={handleClose}
+            style={[layout.center]}
+          />
+        </View>
+      </View>
+      <BottomSheetScrollView
+        style={[
+          layout.flex_1,
+          {
+            borderTopLeftRadius: 40,
+            borderTopRightRadius: 40,
+          },
+        ]}>
+        <View
           style={[
             layout.fullWidth,
             layout.fullHeight,
-            gutters.paddingHorizontal_15,
+            gutters.paddingHorizontal_20,
           ]}>
-          <View
-            style={[
-              layout.col,
-              layout.fullWidth,
-              layout.fullHeight,
-              gutters.marginTop_20,
-            ]}>
+          <View style={[layout.col, layout.fullHeight, gutters.marginTop_20]}>
             {data.map((item, index) => (
               <View key={index} style={[layout.flex_1]}>
                 <View style={[layout.row]}>
@@ -127,9 +137,9 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
               </View>
             ))}
           </View>
-        </ScrollView>
-      </CombinedHeaderLayout>
-    </BottomSheetView>
+        </View>
+      </BottomSheetScrollView>
+    </>
   );
 };
 

@@ -4,7 +4,7 @@ import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
-import { ImageResult } from '@/types/schemas/merchant';
+import { ImageResult, MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -16,7 +16,7 @@ export enum Direction {
 interface ClauseProps {
   navigateToDetails?: () => void;
   // fullName?: boolean;
-  item?: any;
+  item?: MerchantBranchDto;
 }
 const HorizontalIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
@@ -27,14 +27,12 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
   useEffect(() => {
-    if (item && item?.merchant?.logo !== null) {
+    if (item && item?.logo?.uuid !== undefined) {
       const fetchLogo = async () => {
         try {
           setLoadingLogo(true);
           const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(
-            `${endpoint}/${item?.merchant?.logo as string}`,
-          );
+          const response = await fetch(`${endpoint}/${item?.logo?.uuid}`);
           if (response.status === 200) {
             const result: ImageResult = await response.json();
             setLogoData(result);
@@ -148,6 +146,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
     </TouchableOpacity>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
