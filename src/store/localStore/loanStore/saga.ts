@@ -34,6 +34,7 @@ import {
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   ILoanDetails,
+  IPaymentPayload,
   IPaymentResponse,
   IStartPaymentSession,
 } from './types';
@@ -125,6 +126,7 @@ function* initiatePayment({
       successInitiatePaymentAction({
         ...payload,
         sessionId,
+        saveCard: payload?.saveCard,
       }),
     );
   } catch (e) {
@@ -132,14 +134,16 @@ function* initiatePayment({
     LoggerService.error(e);
   }
 }
-function* lancePayment(data: AnyAction): Generator<any, any, any> {
+function* lancePayment({
+  payload,
+}: SagaPayload<IPaymentPayload>): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
     const paymentResponse: IPaymentResponse =
-      yield loanServices.makeLoanPaymentWithCard(data?.payload);
+      yield loanServices.makeLoanPaymentWithCard(payload);
     yield put(successMakeNewCardPaymentAction(paymentResponse));
   } catch (e) {
     yield put(errorMakeNewCardPaymentAction(e));
