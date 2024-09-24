@@ -21,8 +21,6 @@ import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
 
-type PaymentType = 'success' | 'cancel' | 'error';
-
 const PaymentPage = ({
   navigation,
   route,
@@ -33,8 +31,8 @@ const PaymentPage = ({
   const webViewRef = useRef<WebView>(null);
   const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
   const hasPaymentFailed = useSelector(getPaymentFailureSelector);
-  const [paymentProcessStatus, setPaymentProcessStatus] =
-    useState<null | PaymentType>(null);
+  const [masterCardPaymentStatus, setMasterCardPaymentStatus] =
+    useState<null | PaymentStatus>(null);
   const isPaymentProcessing = useSelector(getPaymentLoadingSelector);
   const [isLoading, setIsLoading] = useState(false);
   const { loanId } = useLoanInstallments();
@@ -54,16 +52,19 @@ const PaymentPage = ({
 
         if (
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
-          (paymentProcessStatus === 'success' && hasPaymentFailed)
+          (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
+            hasPaymentFailed)
         ) {
           dispatch(resetInitiatePaymentAction());
           navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+        } else {
+          navigation.goBack();
         }
       });
     }
   }, [
     payloadSuccessPayload?.paymentStatus,
-    paymentProcessStatus,
+    masterCardPaymentStatus,
     hasPaymentFailed,
   ]);
 
@@ -94,18 +95,25 @@ const PaymentPage = ({
           renderLoading={() => <GlobalLoader />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
-            if (message?.type) {
+            const paymentStatus = (
+              message?.type as string
+            )?.toUpperCase() as PaymentStatus;
+            if (paymentStatus) {
               LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
-              setPaymentProcessStatus(message?.type as PaymentType);
-              const paymentPayload = {
-                successIndicator: message?.data?.resultIndicator,
-                saveCard,
-                isDefault: false,
-                result: message?.type,
-                financeRequestId: loanId,
-              };
-              setIsLoading(true);
-              dispatch(makeNewCardPaymentAction(paymentPayload));
+              setMasterCardPaymentStatus(paymentStatus);
+              if (paymentStatus === PaymentStatus.CANCELED) {
+                navigation.goBack();
+              } else {
+                const paymentPayload = {
+                  successIndicator: message?.data?.resultIndicator,
+                  saveCard,
+                  isDefault: saveCard,
+                  result: paymentStatus,
+                  financeRequestId: loanId,
+                };
+                setIsLoading(true);
+                dispatch(makeNewCardPaymentAction(paymentPayload));
+              }
             }
           }}
         />
