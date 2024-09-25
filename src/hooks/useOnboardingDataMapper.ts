@@ -119,6 +119,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     interest_rate: factorMapper?.TI,
     formula: formulasMapper?.['Education Simulator'],
     principal_approved_amount: task?.data?.principal_approved_amount,
+    ...(!task?.data?.back ? { back: 'false' } : { back: task.data.back }),
   };
 
   const dataValifyMapper = (ocrResponse: ValifyOcrResult) => {
