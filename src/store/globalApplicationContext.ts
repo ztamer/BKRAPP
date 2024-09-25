@@ -24,6 +24,8 @@ import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMappin
 import { showAlertAction } from './localStore/alertStore/action';
 import { ErrorMessagePayload } from './localStore/alertStore/types';
 import * as env from '../../env.json';
+import { navigationRef } from '@/navigators/utils';
+import { Pages } from '@/enums/Pages';
 
 class GlobalApplicationContext
   extends ApplicationContext
@@ -91,6 +93,11 @@ class GlobalApplicationContext
       type: ErrorMsgTypes.Error,
       message: '',
     };
+
+    if (response?.status === 502) {
+      navigationRef.current?.navigate(Pages.NO_NETWORK);
+      return;
+    }
 
     if (response?.data && 'remainingAttempts' in (response.data as object)) {
       if (otpRemainingAttempts) {
