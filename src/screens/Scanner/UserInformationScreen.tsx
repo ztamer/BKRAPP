@@ -374,6 +374,7 @@ const UserInformationScreen = ({
             currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
               ? Dim.getFullHeight() - moderateScale(70)
               : Dim.getFullHeight() - moderateScale(120),
+          paddingHorizontal: moderateScale(10),
         })
       }>
       {stepper && task && checkTaskNameToEnableStepper(task) && (

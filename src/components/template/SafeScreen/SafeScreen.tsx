@@ -59,16 +59,13 @@ function SafeScreen({
 
   return (
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
+      {/* title section */}
       <View
         style={[layout.rowHCenter, displayLogo && gutters.marginHorizontal_20]}>
         {displayLogo && (
           <View
             style={[
-              {
-                width: moderateScale(95),
-                height: moderateScale(60),
-              },
-
+              { width: moderateScale(95), height: moderateScale(60) },
               layout.absolute,
             ]}>
             <ImageVariant
@@ -87,30 +84,32 @@ function SafeScreen({
               layout.fullWidth,
               gutters.marginVertical_20,
             ]}>
-            {displayBackIcon ? (
-              <TouchableWithoutFeedback
-                style={[
-                  gutters.marginTop_5,
-                  gutters.marginLeft_10,
-                  layout.justifyCenter,
-                  layout.itemsCenter,
-                  {
-                    height: moderateScale(30),
-                    width: moderateScale(30),
-                  },
-                ]}
-                onPress={() =>
-                  customBackAction ? customBackAction() : navigation.goBack()
-                }>
-                <BackIcon
-                  height={moderateScale(20)}
-                  width={moderateScale(20)}
-                />
-              </TouchableWithoutFeedback>
-            ) : (
-              <View style={{ width: '25%' }} />
-            )}
-            <View style={[layout.center]}>
+            {/* Left section - Flex 1 */}
+            <View style={{ flex: 1 }}>
+              {displayBackIcon ? (
+                <TouchableWithoutFeedback
+                  style={[
+                    gutters.marginTop_5,
+                    gutters.marginLeft_10,
+                    layout.justifyCenter,
+                    layout.itemsCenter,
+                    { height: moderateScale(30), width: moderateScale(30) },
+                  ]}
+                  onPress={() =>
+                    customBackAction ? customBackAction() : navigation.goBack()
+                  }>
+                  <BackIcon
+                    height={moderateScale(20)}
+                    width={moderateScale(20)}
+                  />
+                </TouchableWithoutFeedback>
+              ) : (
+                <View style={{ width: '25%' }} />
+              )}
+            </View>
+
+            {/* Center section (title) - Flex 2 */}
+            <View style={{ flex: 2, alignItems: 'center' }}>
               {!loading ? (
                 <BaseText
                   weight={TextWeight.Bold}
@@ -123,43 +122,40 @@ function SafeScreen({
                 <SkeletonCard
                   width={Dim.getFullWidth() * 0.2}
                   height={Dim.getFullHeight() * 0.05}
-                  style={{
-                    borderRadius: 10,
-                  }}
+                  style={{ borderRadius: 10 }}
                 />
               )}
             </View>
-            {displayFilterIcon ? (
-              <FilterIcon
-                style={[gutters.marginRight_15]}
-                onPress={() =>
-                  onPressFilterIcon
-                    ? onPressFilterIcon?.()
-                    : filterModalRef?.current?.present()
-                }
-              />
-            ) : (
-              <View style={{ width: '10%' }} />
-            )}
-            {displayCloseIcon ? (
-              <TouchableWithoutFeedback
-                style={[
-                  gutters.marginTop_5,
-                  layout.justifyCenter,
-                  layout.itemsCenter,
-                  gutters.marginRight_15,
-                  {
-                    height: moderateScale(30),
-                    width: moderateScale(30),
-                  },
-                ]}
-                onPress={() => navigation.goBack()}>
-                <CloseIcon
-                  height={moderateScale(20)}
-                  width={moderateScale(20)}
+
+            {/* Right section - Flex 1 */}
+            <View style={[layout.row, { flex: 1, justifyContent: 'flex-end' }]}>
+              {displayFilterIcon && (
+                <FilterIcon
+                  style={[gutters.marginRight_15]}
+                  onPress={() =>
+                    onPressFilterIcon
+                      ? onPressFilterIcon?.()
+                      : filterModalRef?.current?.present()
+                  }
                 />
-              </TouchableWithoutFeedback>
-            ) : null}
+              )}
+              {displayCloseIcon && (
+                <TouchableWithoutFeedback
+                  style={[
+                    gutters.marginTop_5,
+                    layout.justifyCenter,
+                    layout.itemsCenter,
+                    gutters.marginRight_15,
+                    { height: moderateScale(30), width: moderateScale(30) },
+                  ]}
+                  onPress={() => navigation.goBack()}>
+                  <CloseIcon
+                    height={moderateScale(20)}
+                    width={moderateScale(20)}
+                  />
+                </TouchableWithoutFeedback>
+              )}
+            </View>
           </View>
         )}
       </View>
