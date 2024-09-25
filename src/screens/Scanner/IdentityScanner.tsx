@@ -1,38 +1,40 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
-import { SafeScreen } from '@/components/template';
+import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { ApplicationScreenProps } from '@/types/navigation';
-
 import { useDispatch, useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { LightIcon, ScanIcon } from '@/components/atoms/Icons';
-import { Stepper } from '@/components/molecules';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { CloseIcon, LightIcon, ScanIcon } from '@/components/atoms/Icons';
+import { Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { Mock } from '@/__mocks__';
 import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 
 function IdentityScanner({
   navigation,
 }: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, colors, borders } = useTheme();
-  const [isLoading] = useState<boolean>(false);
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
   const { blockNavigation } = useBlockNavigation();
-
   const token = useSelector(getValifyTokenSelector);
-
   const { launchOCR } = useValifyOCR(navigation);
+
+  const scanConfirmRef = useRef<BottomSheetModal>(null);
+
+  const [isLoading] = useState<boolean>(false);
 
   useEffect(() => {
     blockNavigation();
@@ -57,11 +59,13 @@ function IdentityScanner({
       void launchOCR();
     }
   };
+
   const steps: StepsProp = [
     { label: 'National ID', status: 'current' },
     { label: 'Personal info', status: 'future' },
     { label: 'Applicant info', status: 'future' },
   ];
+
   return (
     <SafeScreen title={'Loan request'}>
       {isLoading ? (
@@ -111,7 +115,9 @@ function IdentityScanner({
             <BaseButton
               type={'darkPrimary'}
               style={[borders.rounded_24, gutters.marginHorizontal_10]}
-              onPress={onScanHandle}
+              onPress={() => {
+                scanConfirmRef.current?.present();
+              }}
               label={t('scanner:scanBtn')}
               width={moderateScale(320)}
               height={moderateScale(55)}
@@ -127,7 +133,54 @@ function IdentityScanner({
           </View>
         </View>
       )}
+
+      <BottomSheetContainer
+        name={Modals.SCAN_CONFIRM}
+        ref={scanConfirmRef}
+        handleComponent={() => null}
+        enableDismissOnClose
+        onDismiss={() => scanConfirmRef.current?.close()}
+        snapPoints={['60%']}>
+        <BottomSheetView
+          style={{
+            paddingHorizontal: moderateScale(20),
+            paddingVertical: moderateScale(10),
+          }}>
+          <View
+            style={{
+              height: '100%',
+              width: '100%',
+              paddingVertical: moderateScale(20),
+            }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+              <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+                For a faster process
+              </BaseText>
+              <CloseIcon
+                height={moderateScale(20)}
+                width={moderateScale(20)}
+                onPress={() => {
+                  scanConfirmRef.current?.close();
+                }}
+              />
+            </View>
+            <Spacer height={moderateScale(10)} />
+            <ScanConfirm
+              onPress={() => {
+                scanConfirmRef.current?.close();
+                onScanHandle();
+              }}
+            />
+          </View>
+        </BottomSheetView>
+      </BottomSheetContainer>
     </SafeScreen>
   );
 }
+
 export default IdentityScanner;

@@ -262,9 +262,7 @@ const UserInformationScreen = ({
               processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
               request: {
                 additionalData: {
-                  ...userData,
-                  ...(newReceivedData?.data || {}),
-                  back: true,
+                  back: 'true',
                 },
               },
               queryParams: {
