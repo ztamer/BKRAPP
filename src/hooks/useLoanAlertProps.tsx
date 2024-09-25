@@ -14,8 +14,10 @@ import { ExpiredIcon } from '@/components/atoms/Icons';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
-import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { OnboardingForms } from '@/enums/Workflows';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 
 export enum LoanStatusEnum {
   BLOCKED = 'BLOCKED',
@@ -47,6 +49,8 @@ export const useLoanAlertProps = (
   const { layout, gutters, colors } = useTheme();
   const { user } = useCurrentUser();
   const dispatch = useDispatch();
+
+  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
   const alertProps = useMemo(() => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
@@ -122,11 +126,25 @@ export const useLoanAlertProps = (
           amount: loan?.['principalApprovedAmount'],
         };
         statusProps.onButtonPress = () => {
-          getInactiveLoanForm(dispatch);
-          navigationRef?.current?.navigate(
-            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-            { loan, type: LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT },
-          );
+          if (
+            task?.form &&
+            typeof task.form === 'string' &&
+            JSON.parse(task.form as string)?.name !==
+              OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+          ) {
+            dispatch(
+              BusinessProcessModule.actions.startProcessSuccessAction(
+                task as Task,
+              ),
+            );
+
+            navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+          } else {
+            navigationRef?.current?.navigate(
+              Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+              { loan, type: LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT },
+            );
+          }
         };
         break;
       }

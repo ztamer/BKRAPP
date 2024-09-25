@@ -42,7 +42,7 @@ const EnhancementSuccessScreen = ({
           />
           <BaseButton
             type={'primaryLight'}
-            label={t('loan_success_screen.action2')}
+            label={t('loan_plan_success_screen.action2')}
             width={'100%'}
             onPress={navigateToHome}
           />
