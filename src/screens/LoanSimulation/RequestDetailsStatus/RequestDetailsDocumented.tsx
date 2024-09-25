@@ -31,6 +31,7 @@ import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 const DOCUMENTS = [
   {
@@ -280,6 +281,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
           />
         </View>
       )}
+      <SupportingDocs />
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );

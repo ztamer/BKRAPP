@@ -119,7 +119,7 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalApprovedAmount'],
+          amount: loan?.['principalAccordedAmount'],
         };
         statusProps.onButtonPress = () => {
           getInactiveLoanForm(dispatch);
@@ -135,7 +135,7 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalApprovedAmount'],
+          amount: loan?.['principalAccordedAmount'],
         };
         break;
       }

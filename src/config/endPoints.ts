@@ -132,7 +132,7 @@ export const APIS = {
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
         method: 'POST',
-        useMock: false,
+        useMock: true,
         mock: Mock.ValifyMock.userData,
       },
     },
@@ -301,6 +301,12 @@ export const APIS = {
       GET_LOAN_DETAILS: {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/details`,
         method: 'GET',
+      },
+      GET_LOAN_SUPPORTING_DOCS: {
+        url: `${API_BASIC_URL.SECURED_API}application/enhancement/files`,
+        method: 'GET',
+        useMock: false,
+        mock: LoansMock.UploadedDocuments,
       },
     },
     ACCOUNT: {

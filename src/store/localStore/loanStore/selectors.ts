@@ -76,3 +76,22 @@ export const getPaymentFailureSelector = (state: {
 }) => {
   return state[LOAN_KEY_IN_STORE]?.isPaymentFailed;
 };
+
+//? Loan Supporting Docs selectors
+export const loanSupportingDocsSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.loanSupportingDocs;
+};
+
+export const isLoadingLoanSupportingDocsSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isLoadingLoanSupportingDocs;
+};
+
+export const isSuccessLoanSupportingDocsSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isSuccessLoanSupportingDocs;
+};

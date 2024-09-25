@@ -15,6 +15,7 @@ import {
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import RequestDetailsItem from './RequestDetailsItem';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 export default function RequestDetailsLimeBranch({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
@@ -159,6 +160,9 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           }}
           label={'Find Nearest Branch'}
         />
+      </View>
+      <View style={[gutters.marginHorizontal_15]}>
+        <SupportingDocs />
       </View>
       <Spacer height={moderateScale(100)} />
     </ScrollView>

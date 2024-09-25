@@ -1,3 +1,4 @@
+import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { InstallmentStatus } from './InstallmentStatus';
 
 export interface IncomeDetails {
@@ -109,6 +110,7 @@ export interface Loan {
   interestRate: number;
   expectedInstallment: number;
   status: string;
+  supportingDocs?: SupportingDocument[];
   termsAndConditions: {
     id: number;
     name: string;

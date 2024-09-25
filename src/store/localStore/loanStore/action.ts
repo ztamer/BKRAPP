@@ -12,6 +12,9 @@ import {
   GET_LOAN_DETAILS_SUCCESS,
   GET_LOAN_ITEM,
   GET_LOAN_ITEM_RESET,
+  GET_LOAN_SUPPORTING_DOCS,
+  GET_LOAN_SUPPORTING_DOCS_FAILED,
+  GET_LOAN_SUPPORTING_DOCS_SUCCESS,
   GET_LOANS_LIST,
   GET_LOANS_LIST_FAILED,
   GET_LOANS_LIST_RESET,
@@ -23,12 +26,15 @@ import {
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
+  RESET_LOAN_SUPPORTING_DOCS,
   RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import {
   DetailedFinanceRequest,
   IGetLoanDetailsRequest,
   IGetLoansPayload,
+  IGetLoanSupportingDocsPayload,
+  IGetLoanSupportingDocsResponse,
   ILoanDetails,
   IPaymentPayload,
   IPaymentResponse,
@@ -158,4 +164,27 @@ export const getLoanItemAction = (payload: DetailedFinanceRequest) => ({
 
 export const resetGetLoanItemState = () => ({
   type: GET_LOAN_ITEM_RESET,
+});
+
+export const getLoanSupportingDocs = (
+  payload: IGetLoanSupportingDocsPayload,
+) => ({
+  type: GET_LOAN_SUPPORTING_DOCS,
+  payload,
+});
+
+export const getLoanSupportingDocsSuccessAction = (
+  payload: IGetLoanSupportingDocsResponse,
+) => ({
+  type: GET_LOAN_SUPPORTING_DOCS_SUCCESS,
+  payload,
+});
+
+export const getLoanSupportingDocsFailedAction = (e: unknown) => ({
+  type: GET_LOAN_SUPPORTING_DOCS_FAILED,
+  payload: e,
+});
+
+export const resetGetLoanSupportingDocsState = () => ({
+  type: RESET_LOAN_SUPPORTING_DOCS,
 });
