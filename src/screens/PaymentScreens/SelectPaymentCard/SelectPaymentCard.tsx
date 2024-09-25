@@ -57,7 +57,20 @@ const SelectPaymentCard = ({
   }, [savedUserMasterCards?.length]);
 
   const handlePayBtn = () => {
-    if (!selectedCard) return;
+    if (!selectedCard) {
+      Alert.alert(
+        t('make_payment.no_saved_cards_title'),
+        t('make_payment.no_saved_cards_button_description'),
+        [
+          {
+            text: 'Continue',
+            onPress: handlePayWithNewCard,
+          },
+          { text: 'Cancel' },
+        ],
+      );
+      return;
+    }
     const cardToken = savedUserMasterCards?.find(
       card => card?.id === +selectedCard,
     )?.token;

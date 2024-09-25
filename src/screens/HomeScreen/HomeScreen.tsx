@@ -120,9 +120,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
               buttonText={t('home:try_loan_button_text')}
               buttonStyle={{ width: moderateScale(165) }}
               onButtonPress={() =>
-                navigation.navigate(Navigator.SIMULATOR, {
-                  screen: Pages.NATIVE_LOAN_SIMULATION_SCREEN,
-                })
+                navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
               }
             />
             <QuestionCard

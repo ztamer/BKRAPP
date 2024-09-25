@@ -121,7 +121,8 @@
     "save_card_confirmation_description": "هل ترغب في حفظ هذه البطاقة لإجراء عمليات دفع أسرع في المستقبل؟ ",
     "pay_with_new_card": "الدفع ببطاقة جديدة",
     "no_saved_cards_title": "لا توجد بطاقات محفوظة",
-    "no_saved_cards_description": "يبدو أنه ليس لديك أي بطاقات محفوظة. لا يزال بإمكانك متابعة الدفع باستخدام بطاقة جديدة."
+    "no_saved_cards_description": "يبدو أنه ليس لديك أي بطاقات محفوظة. لا يزال بإمكانك متابعة الدفع باستخدام بطاقة جديدة.",
+    "no_saved_cards_button_description": "ليس لديك بطاقة محفوظة لاستخدامها في عملية الدفع هذه. هل ترغب في المتابعة باستخدام بطاقة جديدة؟"
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {

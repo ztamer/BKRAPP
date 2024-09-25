@@ -137,7 +137,7 @@ function BottomTabNavigator() {
         position: 'absolute',
         backgroundColor: '#F8FCFC',
         borderColor: '#F8F8F8',
-        height: 60,
+        height: moderateScale(60),
         paddingBottom: 5,
         display:
           currentRoute && screensHiddenTabs.includes(currentRoute)

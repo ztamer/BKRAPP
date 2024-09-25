@@ -37,6 +37,7 @@ const ModalHeader = ({
         !whiteBackground && common.backgroundTertiaryReset10,
         styles.container,
         gutters.paddingHorizontal_20,
+        gutters.marginBottom_20,
       ]}>
       <TouchableOpacity
         style={[
@@ -49,11 +50,11 @@ const ModalHeader = ({
         onPress={onCustomClose ?? dismissAll}
         testID={TestIDs.CLOSE_ICON}>
         <CloseIcon
-          height={closeIconDimension ?? Dim.getDimension(12)}
-          width={closeIconDimension ?? Dim.getDimension(12)}
+          height={closeIconDimension ?? Dim.getDimension(20)}
+          width={closeIconDimension ?? Dim.getDimension(20)}
         />
       </TouchableOpacity>
-      <View style={styles.textContainer}>
+      <View style={[styles.textContainer]}>
         {customTitle || (
           <BaseText variant={TextVariant.H2} textAlign={'center'}>
             {title}
@@ -65,14 +66,13 @@ const ModalHeader = ({
 };
 const styles = StyleSheet.create({
   container: {
-    minHeight: Dim.getDimension(62),
+    minHeight: Dim.getDimension(40),
   },
   textContainer: {
     width: Dim.getHorizontalDimension(316),
   },
   closeIcon: {
     width: Dim.getDimension(32),
-    height: Dim.getDimension(32),
     right: Dim.getHorizontalDimension(10),
     top: Dim.getDimension(15),
   },

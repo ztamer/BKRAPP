@@ -66,14 +66,13 @@ const CardVerificationScreen = ({
           renderLoading={() => <GlobalLoader />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
-            // if (message?.type) {
             LoggerService.log(
               '🚀 ~ CardVerificationScreen ~ message:',
               message,
             );
-            //   setPaymentProcessStatus(message?.type as PaymentType);
-            //   setIsLoading(true);
-            // }
+          }}
+          onNavigationStateChange={state => {
+            LoggerService.log('🚀 ~ CardVerifPayment ~ callback:', state);
           }}
         />
       )}
