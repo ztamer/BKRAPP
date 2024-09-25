@@ -4,7 +4,6 @@ import { useTheme } from '@/theme';
 import { StyleProp, TextStyle, View } from 'react-native';
 
 import TaskContainer from './TaskContainer';
-import { Dispatch, SetStateAction } from 'react';
 
 interface TaskProps {
   taskName: string;
@@ -21,7 +20,6 @@ interface TaskProps {
   subTitleStyle?: StyleProp<TextStyle>;
   bgColor?: string;
   submissionData?: any;
-  setFinalLoader?: Dispatch<SetStateAction<boolean>>;
 }
 const TaskScreen = (props: TaskProps) => {
   const { layout, gutters } = useTheme();
@@ -62,7 +60,6 @@ const TaskScreen = (props: TaskProps) => {
           setWebViewHeight={props?.setWebViewHeight}
           submissionData={props?.submissionData}
           bgColor={props?.bgColor}
-          setFinalLoader={props?.setFinalLoader}
         />
       </View>
     </View>

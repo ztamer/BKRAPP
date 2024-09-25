@@ -17,7 +17,10 @@ import {
   defaultStepper,
 } from '@/enums/Workflows';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
-import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  setFinalLoaderAction,
+  updateOnboardingProcessStepAction,
+} from '@/store/localStore/userIdentityStore/action';
 import {
   AlertModule,
   LookupModule,
@@ -30,10 +33,8 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
-import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
-import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
-import { Loader, Spacer, Stepper } from '@/components/molecules';
+import { Loader, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
@@ -47,12 +48,6 @@ import {
   ProcessErrorExitReason,
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
-import {
-  BaseText,
-  TextVariant,
-  TextWeight,
-} from '@/components/atoms/BaseText/BaseText';
-import { CloseIcon } from '@/components/atoms/Icons';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
@@ -74,9 +69,7 @@ const LoanSimulationScreen = ({
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
-  const scanConfirmRef = useRef<BottomSheetModal>(null);
 
-  const [finalLoader, setFinalLoader] = useState(false);
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
   const governorateList = useSelector(
@@ -97,7 +90,6 @@ const LoanSimulationScreen = ({
   );
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
-    applyLoan: () => scanConfirmRef?.current?.present(),
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
     editAddress: () => editAddressRef?.current?.present(),
     triggerInterestRateEvent: () => triggerInterestRate?.current?.present(),
@@ -124,7 +116,6 @@ const LoanSimulationScreen = ({
     maritalStatus,
     setAddressData,
     setMaritalStatus,
-    newReceivedData,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
 
@@ -137,7 +128,7 @@ const LoanSimulationScreen = ({
   }, []);
 
   useEffect(() => {
-    finalLoader && setFinalLoader(false);
+    dispatch(setFinalLoaderAction(false));
   }, [continueError]);
 
   useEffect(() => {
@@ -146,7 +137,6 @@ const LoanSimulationScreen = ({
         const taskObject = JSON.parse(task.form as string);
         setStepperObj(taskObject?.name as string, setStepper);
         if (taskObject?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-          finalLoader && setFinalLoader(false);
           releaseNavigation();
           setTimeout(() => {
             navigation.navigate(Pages.CONGRATS);
@@ -323,9 +313,7 @@ const LoanSimulationScreen = ({
               processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
               request: {
                 additionalData: {
-                  ...loanRequestAdditionalData,
-                  ...userData,
-                  back: true,
+                  back: 'true',
                 },
               },
               queryParams: {
@@ -423,63 +411,6 @@ const LoanSimulationScreen = ({
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
-
-      <BottomSheetContainer
-        name={Modals.SCAN_CONFIRM}
-        ref={scanConfirmRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() => scanConfirmRef.current?.close()}
-        snapPoints={['60%']}>
-        <BottomSheetView
-          style={{
-            paddingHorizontal: moderateScale(20),
-            paddingVertical: moderateScale(10),
-          }}>
-          <View
-            style={{
-              height: '100%',
-              width: '100%',
-              paddingVertical: moderateScale(20),
-            }}>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}>
-              <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
-                For a faster process
-              </BaseText>
-              <CloseIcon
-                height={moderateScale(20)}
-                width={moderateScale(20)}
-                onPress={() => {
-                  scanConfirmRef.current?.close();
-                }}
-              />
-            </View>
-            <Spacer height={moderateScale(10)} />
-            <ScanConfirm
-              onPress={() => {
-                scanConfirmRef.current?.close();
-                setTimeout(() => {
-                  dispatch(
-                    BusinessProcessModule.actions.startProcessAction({
-                      processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-                      request: {
-                        additionalData: {
-                          ...(newReceivedData?.data ?? {}),
-                        },
-                      },
-                    }),
-                  );
-                }, 300);
-              }}
-            />
-          </View>
-        </BottomSheetView>
-      </BottomSheetContainer>
     </>
   );
 
@@ -516,7 +447,6 @@ const LoanSimulationScreen = ({
           taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
           task={task}
           ocrUser={loanRequestAdditionalData}
-          setFinalLoader={setFinalLoader}
           onCustomEvent={handleCustomEvent}
           bgColor={
             currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
@@ -531,11 +461,6 @@ const LoanSimulationScreen = ({
       </TaskLoading>
 
       {renderBottomSheets}
-
-      <ProcessPaymentLoader
-        isVisible={finalLoader}
-        title={t('common:processing_infos')}
-      />
     </View>
   );
 

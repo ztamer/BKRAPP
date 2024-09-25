@@ -4,6 +4,8 @@ import { RefreshIcon } from '@/components/atoms/Icons';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
+import useBlockNavigation from '@/hooks/useBlockNavigation';
+import useTimeout from '@/hooks/useTimeout';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
@@ -12,9 +14,15 @@ import { View } from 'react-native';
 const NoNeworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { t } = useTranslation('common');
   const { images, colors, gutters, layout, fonts } = useTheme();
+  const { releaseNavigation } = useBlockNavigation(false);
+  const setTimeout = useTimeout();
 
   const navigateToHome = () => {
-    navigation.navigate(Pages.HOME_SCREEN);
+    releaseNavigation();
+
+    setTimeout(() => {
+      navigation.navigate(Pages.HOME_SCREEN);
+    }, 500);
   };
 
   return (

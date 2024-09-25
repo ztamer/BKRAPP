@@ -10,7 +10,6 @@ import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
-import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import useTimeout from '@/hooks/useTimeout';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
@@ -38,26 +37,31 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
   );
-  const { loanRequestMapper: payload } = useOnboardingDataMapper();
 
   const selectPaymentPlan = () => {
     releaseNavigation();
-    dispatch(
-      BusinessProcessModule.actions.continueProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-        request: {
-          additionalData: {
-            ...payload,
-            plan: 'true',
-          },
-        },
-        queryParams: {
+    if (
+      task?.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form as string)?.name ===
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId: task?.taskId,
-        },
-        id: task?.taskId,
-      }),
-    );
+          request: {
+            additionalData: {
+              plan: 'true',
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId: task?.taskId,
+          },
+          id: task?.taskId,
+        }),
+      );
+    }
 
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
@@ -75,7 +79,6 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
         request: {
           additionalData: {
-            ...payload,
             plan: 'false',
           },
         },
