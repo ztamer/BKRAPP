@@ -2,6 +2,7 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { Pages } from '@/enums/Pages';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,9 @@ const SubmitSuccessScreen = ({
   const { images, gutters, layout, fonts, colors } = useTheme();
 
   const openRequestDetails = () => {
-    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS);
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
+      type: LoanStatusEnum.ENHANCE_UNDER_REVIEW,
+    });
   };
 
   const navigateToHome = () => {

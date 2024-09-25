@@ -73,29 +73,88 @@ export interface MerchantBranchAcademicYearDto {
   tuitionFees: TuitionFeesDto;
 }
 
-export interface MerchantBranchDto {
+export type MerchantBranchDto = {
   id: number;
+  keycloakId: string;
   name: string;
   phoneNumber: string;
-  displayNameEn: string;
   email: string;
   audience: string;
   governorate: string;
   area: string;
-  branchType: string;
+  address: string;
   contactNumber: string;
-  contactNumber2: string;
-  contactNumber3: string;
   branchNameEn: string;
   branchNameAr: string;
   website: string;
+  displayNameEn: string;
+  displayNameAr: string;
+  admissionStartDate: string;
+  numberOfStudents: string;
   merchantBranchType: string;
   descriptionEn: string;
   descriptionAr: string;
-  merchant: MerchantDto;
-  merchantBranchAcademicYears: MerchantBranchAcademicYearDto[];
+  featured: boolean;
+  merchant: {
+    id: number;
+    nameAr: string;
+    nameEn: string;
+    agreementType: boolean;
+    merchantCategory: string;
+  };
+  rebateType: string;
+  rebateValue: number;
+  repaymentCycleNbrDays: number;
+  status: string;
+  logo: {
+    uuid: string;
+  };
+  academicLevel: string;
+  merchantBranchAcademicYears: Array<{
+    id: number;
+    academicYear: {
+      id: number;
+      nameEn: string;
+      nameAr: string;
+      descriptionEn: string;
+      descriptionAr: string;
+      curriculum: {
+        id: number;
+        nameEn: string;
+        nameAr: string;
+        descriptionEn: string;
+        descriptionAr: string;
+      };
+    };
+    minTuition: number;
+    maxTuition: number;
+  }>;
+  referencePersons: Array<{
+    id: number;
+    firstName: string;
+    lastName: string;
+    mobile: string;
+    email: string;
+  }>;
+  bankDetails: Array<{
+    id: number;
+    bankName: string;
+    accountNumber: string;
+    iban: string;
+    accountName: string;
+    swiftCode: string;
+    defaultBank: boolean;
+    country: string;
+    city: string;
+    accountTitle: string;
+    branchName: string;
+  }>;
+  admissionDetails: Array<{
+    id: number;
+  }>;
+  agreementType: boolean;
   username: string;
-}
+};
 
 export interface BankDetailsDto {
   id: number;

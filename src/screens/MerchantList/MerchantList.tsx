@@ -336,10 +336,12 @@ const MerchantList = ({
           ? navigation.goBack()
           : navigation.navigate(Pages.HOME_SCREEN);
       }}>
-      <View style={[layout.flex_1, gutters.padding_20]}>
+      <View style={[layout.flex_1, gutters.paddingVertical_20]}>
         {/* eslint-disable-next-line no-nested-ternary */}
         {merchantDetailsLoading ? (
-          <MerchantsLoader />
+          <View style={gutters.paddingHorizontal_20}>
+            <MerchantsLoader />
+          </View>
         ) : selectedCriteria === SortingCriteria.HighToLow ||
           selectedCriteria === SortingCriteria.LowToHigh ? (
           <MerchantListSortedByFees
@@ -349,200 +351,206 @@ const MerchantList = ({
             sortCriteria={selectedCriteria}
           />
         ) : (
-          <FlashList
-            ref={scrollRef}
-            data={groupMerchantsByAlphabet}
-            keyExtractor={(item, index) =>
-              typeof item === 'string'
-                ? index?.toString()
-                : `${item?.id?.toString()}-${index?.toString()}`
-            }
-            nestedScrollEnabled
-            ItemSeparatorComponent={() => (
-              <View style={{ height: moderateScale(12) }} />
-            )}
-            numColumns={2}
-            contentContainerStyle={{ padding: 2 }}
-            collapsable
-            overrideItemLayout={(_layout, item, index, maxColumns) => {
-              if (typeof item === 'string') {
-                _layout.span = 2;
-              } else {
-                _layout.span = 1;
-              }
-              // _layout.size = 2;
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              maxColumns = 2;
-            }}
-            stickyHeaderIndices={stickyHeaderIndices}
-            getItemType={item => {
-              // To achieve better performance, specify the type based on the item
-              return typeof item === 'string' ? 'sectionHeader' : 'row';
-            }}
-            estimatedItemSize={100}
-            renderItem={({
-              item,
-              ...rest
-            }: ListRenderItemInfo<MerchantBranchDto | string>) => {
-              if (typeof item === 'string') {
-                return (
-                  <View
-                    style={[
-                      layout.rowHCenter,
-                      layout.fullWidth,
-                      gutters.columnGap_10,
-                      backgrounds.base,
-                    ]}>
-                    <View
+          <>
+            {/* The header is no longer set as the ListHeaderComponent bc of the padding , if there is any other solution for that please return everything as it was */}
+            <View
+              style={[
+                gutters.rowGap_10,
+                gutters.marginBottom_16,
+                gutters.paddingLeft_20,
+              ]}>
+              {educationalSystem && (
+                <FlatList
+                  horizontal
+                  data={educationalSystem}
+                  style={[{ maxHeight: moderateScale(40) }]}
+                  showsHorizontalScrollIndicator={false}
+                  renderItem={({ item }) => (
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedSystem(item.id);
+                        setCurculm(item?.nameEn);
+                      }}
                       style={[
-                        common.divider,
-                        {
-                          width: 'auto',
-                          flex: 0.8,
-                          borderBottomColor: colors.gray100,
-                        },
-                      ]}
-                    />
-                    <BaseText variant={TextVariant.H2}>{item}</BaseText>
-                    <View
-                      style={[
-                        common.divider,
-                        {
-                          width: 'auto',
-                          flex: 0.8,
-                          borderBottomColor: colors.gray100,
-                        },
-                      ]}
-                    />
-                  </View>
-                );
-              }
-              return renderListItem({ item, ...rest });
-            }}
-            showsVerticalScrollIndicator={false}
-            ListHeaderComponent={() => {
-              return (
-                <View style={[gutters.rowGap_10, gutters.marginBottom_16]}>
-                  {educationalSystem && (
-                    <FlatList
-                      horizontal
-                      data={educationalSystem}
-                      style={[{ maxHeight: moderateScale(40) }]}
-                      showsHorizontalScrollIndicator={false}
-                      renderItem={({ item }) => (
-                        <TouchableOpacity
-                          onPress={() => {
-                            setSelectedSystem(item.id);
-                            setCurculm(item?.nameEn);
-                          }}
-                          style={[
-                            layout.center,
-                            gutters.paddingVertical_5,
-                            gutters.paddingHorizontal_20,
-                            gutters.marginRight_5,
-                            borders.rounded_50,
-                            selectedSystem === item.id
-                              ? backgrounds.primary
-                              : backgrounds.primaryLight500,
-                          ]}>
-                          <BaseText
-                            variant={TextVariant.M}
-                            weight={TextWeight.Bold}
-                            color={
-                              selectedSystem === item.id
-                                ? 'primaryLight'
-                                : 'primary'
-                            }>
-                            {item.nameEn}
-                          </BaseText>
-                        </TouchableOpacity>
-                      )}
-                      keyExtractor={item => `edu-system-${item.id}`}
+                        layout.center,
+                        gutters.paddingVertical_5,
+                        gutters.paddingHorizontal_20,
+                        gutters.marginRight_5,
+                        borders.rounded_50,
+                        selectedSystem === item.id
+                          ? backgrounds.primary
+                          : backgrounds.primaryLight500,
+                      ]}>
+                      <BaseText
+                        variant={TextVariant.M}
+                        weight={TextWeight.Bold}
+                        color={
+                          selectedSystem === item.id
+                            ? 'primaryLight'
+                            : 'primary'
+                        }>
+                        {item.nameEn}
+                      </BaseText>
+                    </TouchableOpacity>
+                  )}
+                  keyExtractor={item => `edu-system-${item.id}`}
+                />
+              )}
+              <View>
+                <FlatList
+                  style={[
+                    layout.row,
+                    borders.rounded_16,
+                    gutters.padding_5,
+                    gutters.marginVertical_10,
+                    gutters.columnGap_5,
+                  ]}
+                  showsHorizontalScrollIndicator={false}
+                  fadingEdgeLength={300}
+                  scrollEventThrottle={400}
+                  horizontal
+                  data={ALPHABET_STATE}
+                  renderItem={({ item }) => (
+                    <AlphabetButton
+                      letter={item}
+                      scrollTo={letter => {
+                        const indexOfSection = groupMerchantsByAlphabet?.slice(
+                          0,
+                          groupMerchantsByAlphabet?.indexOf(
+                            letter?.toUpperCase(),
+                          ),
+                        )?.length;
+                        scrollToIndex(indexOfSection);
+                        setSelectedLetter(letter);
+                      }}
+                      selectedChar={selectedLetter ?? 'a'}
                     />
                   )}
-                  <View>
-                    <FlatList
-                      style={[
-                        layout.row,
-                        borders.rounded_16,
-                        gutters.padding_5,
-                        gutters.marginVertical_10,
-                        gutters.columnGap_5,
-                      ]}
-                      showsHorizontalScrollIndicator={false}
-                      fadingEdgeLength={300}
-                      scrollEventThrottle={400}
-                      horizontal
-                      data={ALPHABET_STATE}
-                      renderItem={({ item }) => (
-                        <AlphabetButton
-                          letter={item}
-                          scrollTo={letter => {
-                            const indexOfSection =
-                              groupMerchantsByAlphabet?.slice(
-                                0,
-                                groupMerchantsByAlphabet?.indexOf(
-                                  letter?.toUpperCase(),
-                                ),
-                              )?.length;
-                            scrollToIndex(indexOfSection);
-                            setSelectedLetter(letter);
-                          }}
-                          selectedChar={selectedLetter ?? 'a'}
-                        />
-                      )}
-                      keyExtractor={item => item}
-                    />
-                  </View>
-                  <View>
-                    <BaseText
-                      variant={TextVariant.S}
-                      color={'bodyGray2'}
-                      textAlign={'left'}>
-                      Showing {universitiesListState?.length ?? 0}{' '}
-                      {title ? t(title, title) : ''}
-                    </BaseText>
-                  </View>
-                </View>
-              );
-            }}
-            ListFooterComponent={() => {
-              if (!merchantDetailsLoading) {
-                return (
-                  <View style={[gutters.rowGap_20, gutters.marginTop_20]}>
-                    <View style={[styles.container]}>
-                      <BaseText color={'bodyGray2'} variant={TextVariant.S}>
-                        {t('common:list_end')}
-                      </BaseText>
-                    </View>
-                    <View style={[styles.container]}>
-                      <View style={styles.line} />
-                    </View>
-                    <View>
-                      <QuestionCard
-                        title={t('home:entity_not_found_title')}
-                        description={t('home:entity_not_found_description')}
-                        buttonText={t('home:entity_not_found_button_text')}
-                        // eslint-disable-next-line @typescript-eslint/no-misused-promises
-                        onButtonPress={() => Linking.openURL(`tel:${999999}`)}
-                      />
-                      <Spacer height={moderateScale(100)} />
-                    </View>
-                  </View>
-                );
+                  keyExtractor={item => item}
+                />
+              </View>
+              <View>
+                <BaseText
+                  variant={TextVariant.S}
+                  color={'bodyGray2'}
+                  textAlign={'left'}>
+                  Showing {universitiesListState?.length ?? 0}{' '}
+                  {title ? t(title, title) : ''}
+                </BaseText>
+              </View>
+            </View>
+            <FlashList
+              ref={scrollRef}
+              data={groupMerchantsByAlphabet}
+              keyExtractor={(item, index) =>
+                typeof item === 'string'
+                  ? index?.toString()
+                  : `${item?.id?.toString()}-${index?.toString()}`
               }
-              return null;
-            }}
-            ListEmptyComponent={EmptyViewComponent}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={handleRefresh}
-                colors={['#0034AF']}
-                tintColor={'#0034AF'}
-              />
-            }
-          />
+              nestedScrollEnabled
+              ItemSeparatorComponent={() => (
+                <View style={{ height: moderateScale(12) }} />
+              )}
+              numColumns={2}
+              contentContainerStyle={{
+                paddingHorizontal: 22,
+                paddingVertical: 2,
+              }}
+              collapsable
+              overrideItemLayout={(_layout, item, index, maxColumns) => {
+                if (typeof item === 'string') {
+                  _layout.span = 2;
+                } else {
+                  _layout.span = 1;
+                }
+                // _layout.size = 2;
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                maxColumns = 2;
+              }}
+              stickyHeaderIndices={stickyHeaderIndices}
+              getItemType={item => {
+                // To achieve better performance, specify the type based on the item
+                return typeof item === 'string' ? 'sectionHeader' : 'row';
+              }}
+              estimatedItemSize={100}
+              renderItem={({
+                item,
+                ...rest
+              }: ListRenderItemInfo<MerchantBranchDto | string>) => {
+                if (typeof item === 'string') {
+                  return (
+                    <View
+                      style={[
+                        layout.rowHCenter,
+                        layout.fullWidth,
+                        gutters.columnGap_10,
+                        backgrounds.base,
+                      ]}>
+                      <View
+                        style={[
+                          common.divider,
+                          {
+                            width: 'auto',
+                            flex: 0.8,
+                            borderBottomColor: colors.gray100,
+                          },
+                        ]}
+                      />
+                      <BaseText variant={TextVariant.H2}>{item}</BaseText>
+                      <View
+                        style={[
+                          common.divider,
+                          {
+                            width: 'auto',
+                            flex: 0.8,
+                            borderBottomColor: colors.gray100,
+                          },
+                        ]}
+                      />
+                    </View>
+                  );
+                }
+                return renderListItem({ item, ...rest });
+              }}
+              showsVerticalScrollIndicator={false}
+              ListFooterComponent={() => {
+                if (!merchantDetailsLoading) {
+                  return (
+                    <View style={[gutters.rowGap_20, gutters.marginTop_20]}>
+                      <View style={[styles.container]}>
+                        <BaseText color={'bodyGray2'} variant={TextVariant.S}>
+                          {t('common:list_end')}
+                        </BaseText>
+                      </View>
+                      <View style={[styles.container]}>
+                        <View style={styles.line} />
+                      </View>
+                      <View>
+                        <QuestionCard
+                          title={t('home:entity_not_found_title')}
+                          description={t('home:entity_not_found_description')}
+                          buttonText={t('home:entity_not_found_button_text')}
+                          // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                          onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+                        />
+                        <Spacer height={moderateScale(100)} />
+                      </View>
+                    </View>
+                  );
+                }
+                return null;
+              }}
+              ListEmptyComponent={EmptyViewComponent}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={handleRefresh}
+                  colors={['#0034AF']}
+                  tintColor={'#0034AF'}
+                />
+              }
+            />
+          </>
         )}
       </View>
       <BottomSheetContainer

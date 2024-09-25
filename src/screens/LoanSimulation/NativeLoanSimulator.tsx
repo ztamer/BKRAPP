@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
@@ -24,9 +24,8 @@ import { Parser } from 'expr-eval';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
-import { Spacer } from '@/components/molecules';
-import LinearGradient from 'react-native-linear-gradient';
 import { InfoIcon } from '@/components/atoms/Icons';
+import FontFamily from '@/enums/FontFamily';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -43,10 +42,16 @@ const NativeLoanSimulator = ({
 
   const formatAmount = useMemo(() => {
     return (amount: number) => {
-      const formatter = new Intl.NumberFormat('EGP');
+      const formatter = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'EGP',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      });
 
-      const value = formatter.format(amount).replaceAll(' ', ',');
-      return value;
+      const value = formatter.format(amount).replace('EGP', '').trim();
+      const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
+      return isAValidNumber;
     };
   }, []);
 
@@ -94,14 +99,14 @@ const NativeLoanSimulator = ({
   const feesPercentage = extractFactor?.('FEES_PERCENTAGE') || 0;
 
   const handleUpdateAmount = (val: string) => {
-    const removeCommas = val.replace(/,/g, '');
+    const removeCommas = val.replace(/^0+/, '').replace(/,/g, '');
     const amount = parseFloat(removeCommas);
 
-    if (val?.length >= 10) {
+    if (val?.length >= 7) {
       return;
     }
-    setDisplayedAmount(Number.isNaN(amount) ? 0 : amount);
-    setRequestedAmount(Number.isNaN(amount) ? 0 : amount);
+    setDisplayedAmount(amount);
+    setRequestedAmount(amount);
   };
   const backToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
@@ -268,9 +273,13 @@ const NativeLoanSimulator = ({
     <SafeScreen
       title={Pages.CALCULATOR}
       displayLogo
-      style={{ backgroundColor: '#F9FBEA', position: 'relative' }}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[gutters.paddingHorizontal_20]}>
+      style={{ backgroundColor: '#F9FBEA' }}>
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            { marginBottom: moderateScale(100) },
+          ]}>
           <View style={gutters.rowGap_24}>
             <View>
               <Text
@@ -293,6 +302,7 @@ const NativeLoanSimulator = ({
                     borderLeftWidth: 0,
                     borderRightWidth: 0,
                     marginLeft: 0,
+                    marginHorizontal: 0,
                     paddingHorizontal: 0,
                   },
                   container: {
@@ -304,7 +314,7 @@ const NativeLoanSimulator = ({
                     padding: 0,
                     lineHeight: 40,
                     color: '#2C2C2C',
-                    fontWeight: '700',
+                    fontFamily: FontFamily.primaryBold,
                   },
                 }}
                 rightAccessory={() => (
@@ -312,10 +322,11 @@ const NativeLoanSimulator = ({
                     style={[
                       {
                         color: '#2C2C2C',
-                        fontWeight: 'bold',
+                        fontFamily: FontFamily.primaryExtraBold,
+                        fontSize: 16,
                         marginTop: 15,
                       },
-                      gutters.marginHorizontal_10,
+                      gutters.marginHorizontal_5,
                     ]}>{`${CURRENCY.EGP}`}</Text>
                 )}
                 keyboardType={'numeric'}
@@ -324,6 +335,7 @@ const NativeLoanSimulator = ({
                 value={formatAmount(displayedAmount)}
               />
             </View>
+            {/* Slider section */}
             <View>
               <Text
                 style={[
@@ -339,8 +351,8 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                width={moderateScale(324)}
                 label={'months'}
+                width={Dim.getFullWidth() - 40}
                 displayInterval
                 labelStyle={{ color: '#2C2C2C' }}
                 onChange={newVal => setTenur(newVal.value)}
@@ -356,6 +368,7 @@ const NativeLoanSimulator = ({
                 gutters.paddingBottom_16,
                 borders.rounded_20,
               ]}>
+              {/* Requested Amount section */}
               <View
                 style={[
                   layout.row,
@@ -388,9 +401,11 @@ const NativeLoanSimulator = ({
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
                     style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {formatAmount(
-                      Number(Math.round(displayedAmount ?? 0).toFixed(2)),
-                    )}
+                    {displayedAmount
+                      ? formatAmount(
+                          Number(Math.round(displayedAmount ?? 0).toFixed(2)),
+                        )
+                      : 0}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {CURRENCY.EGP}
@@ -398,7 +413,7 @@ const NativeLoanSimulator = ({
                 </View>
               </View>
 
-              <View style={[layout.row, gutters.columnGap_80, { flex: 1 }]}>
+              <View style={[layout.row, layout.justifyBetween, { flex: 1 }]}>
                 <View
                   style={[
                     layout.row,
@@ -554,7 +569,11 @@ const NativeLoanSimulator = ({
                       ]}>
                       {formatAmount(
                         Math.round(
-                          toNumber(resultSet?.['Education Simulator']) ?? 0,
+                          Number.isNaN(
+                            toNumber(resultSet?.['Education Simulator']),
+                          )
+                            ? 0
+                            : toNumber(resultSet?.['Education Simulator']),
                         ),
                       )}
                     </Text>
@@ -626,19 +645,6 @@ const NativeLoanSimulator = ({
               </View>
             </View>
           </View>
-
-          <LinearGradient
-            colors={[
-              'rgba(195, 215, 45, 0.1)',
-              'rgba(195, 215, 45, 0)',
-              'rgba(0, 106, 115, 0)',
-              'rgba(0, 106, 115, 0.1)',
-            ]}
-            start={{ x: 0.0, y: 0.5 }}
-            end={{ x: 1.0, y: 0.5 }}
-            style={[layout.fullWidth, { marginTop: -30, zIndex: -99 }]}>
-            <Spacer height={moderateScale(120)} />
-          </LinearGradient>
         </View>
       </ScrollView>
       <BottomSheetContainer
@@ -648,12 +654,12 @@ const NativeLoanSimulator = ({
         indicatorStyle={{ backgroundColor: '#DEEBED' }}
         backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['43%']}>
+        snapPoints={['50%']}>
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
-          closeIconDimension={moderateScale(24)}
-          closeIconStyle={[gutters.paddingHorizontal_30]}
+          closeIconDimension={moderateScale(20)}
+          closeIconStyle={gutters.paddingHorizontal_30}
           handleClose={closeBottomSheet}>
           <View style={gutters.marginHorizontal_16}>
             <BaseText
@@ -680,7 +686,7 @@ const NativeLoanSimulator = ({
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
           closeIconDimension={moderateScale(20)}
-          closeIconStyle={[gutters.paddingHorizontal_30]}
+          closeIconStyle={gutters.paddingHorizontal_30}
           isLoading={false}
           handleClose={() => TotalAmountModalRef?.current?.close()}>
           <View style={gutters.marginHorizontal_16}>

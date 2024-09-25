@@ -13,7 +13,13 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { StyleSheet, Text, TextStyle, View } from 'react-native';
+import {
+  DimensionValue,
+  StyleSheet,
+  Text,
+  TextStyle,
+  View,
+} from 'react-native';
 import { clamp, isRTL } from '@/helpers/utils';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -33,7 +39,7 @@ export type SliderProps = {
   max: number;
   min: number;
   onChange: (value: Amount) => void;
-  width?: number;
+  width?: DimensionValue;
   pointer?: boolean;
   // displayTracker?: boolean;
   displayInterval?: boolean;
@@ -44,7 +50,7 @@ const Slider = ({
   max = 0,
   initialValue = min,
   onChange,
-  width = 300,
+  width,
   label = '',
   pointer = false,
   displayInterval = false,
@@ -52,20 +58,35 @@ const Slider = ({
 }: SliderProps) => {
   const { layout, fonts, gutters, common, borders, backgrounds } = useTheme();
 
+  let numericWidth: number;
+
+  if (typeof width === 'number') {
+    numericWidth = width;
+  } else if (typeof width === 'bigint') {
+    // Convert BigInt to number, though this may lose precision for very large BigInts
+    numericWidth = Number(width);
+  } else if (typeof width === 'string') {
+    // Parse string to number if necessary
+    numericWidth = parseFloat(width);
+  } else {
+    // Handle other cases or provide a fallback
+    numericWidth = 0; // Default or fallback value
+  }
+
   const SEGMENT_COUNT = useMemo(() => {
-    return Math.abs(max - min) + 1;
+    return min && max ? Math.abs(max - min) + 1 : 6;
   }, [max, min]);
 
   const segmentWidth = useMemo(
-    () => width / SEGMENT_COUNT,
-    [width, SEGMENT_COUNT],
+    () => numericWidth / SEGMENT_COUNT,
+    [numericWidth, SEGMENT_COUNT],
   );
 
   const translationX = useSharedValue(
     interpolate(
       initialValue,
       [min, max],
-      [0, width - BASE_MARKER_SIZE - segmentWidth],
+      [10, numericWidth - BASE_MARKER_SIZE - segmentWidth],
       Extrapolate.CLAMP,
     ),
   );
@@ -83,7 +104,7 @@ const Slider = ({
 
     const newValue = interpolate(
       translationX.value,
-      [0, width - BASE_MARKER_SIZE],
+      [0, numericWidth - BASE_MARKER_SIZE],
       [min, max],
       Extrapolate.CLAMP,
     );
@@ -104,8 +125,8 @@ const Slider = ({
           : event.translationX;
         const newX = interpolate(
           ctx.startX + invertedTranslation,
-          [0, width - BASE_MARKER_SIZE],
-          [0, width - BASE_MARKER_SIZE],
+          [0, numericWidth - BASE_MARKER_SIZE],
+          [0, numericWidth - BASE_MARKER_SIZE],
           Extrapolate.CLAMP,
         );
         const nearestSegment =
@@ -116,7 +137,7 @@ const Slider = ({
       onEnd: () => {
         const newValue = interpolate(
           translationX.value,
-          [0, width - BASE_MARKER_SIZE],
+          [0, numericWidth - BASE_MARKER_SIZE],
           [min, max],
           Extrapolate.CLAMP,
         );
@@ -124,7 +145,7 @@ const Slider = ({
           interpolate(
             newValue,
             [min, max],
-            [0, width - BASE_MARKER_SIZE],
+            [0, numericWidth - BASE_MARKER_SIZE],
             Extrapolate.CLAMP,
           ),
           { overshootClamping: false },
@@ -138,7 +159,7 @@ const Slider = ({
       onChange,
       BASE_MARKER_SIZE,
       translationX.value,
-      width,
+      numericWidth,
       segmentWidth,
     ],
   );
@@ -158,8 +179,19 @@ const Slider = ({
 
   // Create segments for the slider track
   const renderSegments = () => {
-    const segments = [];
-    for (let i = 1; i <= SEGMENT_COUNT; i += 1) {
+    const segments = [
+      <View
+        key={1}
+        style={[
+          styles.segment,
+          backgrounds.dark,
+          {
+            left: segmentWidth - BASE_MARKER_SIZE + 7,
+          },
+        ]}
+      />,
+    ];
+    for (let i = 2; i <= SEGMENT_COUNT; i += 1) {
       segments.push(
         <View
           key={i}
@@ -177,7 +209,7 @@ const Slider = ({
   };
 
   return (
-    <View style={{ width }}>
+    <View style={{ width: '100%' }}>
       {pointer && (
         <PanGestureHandler
           onGestureEvent={memoizedGestureHandler}
@@ -216,7 +248,6 @@ const Slider = ({
           layout.justifyCenter,
           common.backgroundTertiaryReset10,
           backgrounds.primaryLight,
-          { width },
         ]}>
         <Animated.View
           style={[layout.absolute, styles.SliderContainer, layout.center]}
@@ -244,10 +275,12 @@ const Slider = ({
       </View>
       {displayInterval && (
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
-          <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
+          <Text
+            style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
             {[min ?? '', label].join(' ')}
           </Text>
-          <Text style={[fonts.size_16, fonts.textLeft, labelStyle]}>
+          <Text
+            style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
             {[max ?? '', label].join(' ')}
           </Text>
         </View>

@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     gap: 10,
     borderRadius: 15,
     alignSelf: 'center',
-    marginVertical: moderateScale(25),
+    marginVertical: moderateScale(15),
   },
   icon: {
     marginRight: 10,

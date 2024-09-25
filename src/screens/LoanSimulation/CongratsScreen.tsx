@@ -119,7 +119,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         onPress={() => {
           releaseNavigation();
           setTimeout(() => {
-            navigation?.navigate(Pages.HOME_SCREEN);
+            ref?.current?.close();
+            navigation?.pop();
           }, 500);
         }}>
         <CancelIcon />
