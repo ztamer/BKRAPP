@@ -166,7 +166,7 @@
     },
     "DOCUMENT_REQUESTED": {
       "title": "Supporting documents needed!",
-      "description": "Lindly submit the required documennts for us to proceed with your loan application.",
+      "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
     "PRE_APPROVED_AMOUNT": {
@@ -176,8 +176,8 @@
     },
     "RETURNED_TO_CUSTOMER": {
       "title": "Supporting documents needed!",
-      "description": "Lindly submit the required documennts for us to proceed with your loan application.",
-      "button_text": "Upload Documents"
+      "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
+      "button_text": "Reupload Documents"
     },
     "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",

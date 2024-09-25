@@ -172,7 +172,6 @@ function SafeScreen({
         <BottomSheetContainer
           name={Modals.FILTER_MODAL}
           ref={filterModalRef}
-          handleComponent={EmptyViewComponent}
           enableDismissOnClose
           onDismiss={() =>
             filterModalRef &&

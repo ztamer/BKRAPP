@@ -1,7 +1,7 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -73,7 +73,10 @@ const PartnersModal = ({ onClose }: { onClose: () => void }) => {
           {t('make_payment.pay_with_our_partners')}
         </BaseText>
         <TouchableOpacity onPress={onClose}>
-          <CloseIcon width={moderateScale(20)} height={moderateScale(20)} />
+          <CloseIcon
+            width={Dim.getDimension(20)}
+            height={Dim.getDimension(20)}
+          />
         </TouchableOpacity>
       </View>
       <View style={[gutters.rowGap_10]}>

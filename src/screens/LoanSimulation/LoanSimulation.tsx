@@ -55,6 +55,13 @@ import {
 import { CloseIcon } from '@/components/atoms/Icons';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 
+type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
+
+type SuccessScreenPages =
+  | Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN
+  | Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS
+  | Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN;
+
 const LoanSimulationScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
@@ -209,13 +216,7 @@ const LoanSimulationScreen = ({
         );
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      if (task.status === 'OPENED') {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
-        }, 500);
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
+
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0
@@ -228,6 +229,27 @@ const LoanSimulationScreen = ({
             school_fees: Number(task?.data?.principal_approved_amount),
           };
         });
+      }
+      if (task.status === 'OPENED' && task?.data.successScreen) {
+        const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
+          enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
+          upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
+          payment_plan: Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN,
+        };
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(
+            successScreenMap[task.data.successScreen as SuccessScreenKey],
+          );
+        }, 500);
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+      if (task?.data?.form_name === 'POOR_UPLOAD_DOC') {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
+        }, 500);
+        dispatch(BusinessProcessModule.actions.clearTask());
       }
     }
   }, [task]);
@@ -321,7 +343,6 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() => editMartialStatusRef.current?.close()}
         snapPoints={['50%', '50%']}>
@@ -344,7 +365,6 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.TERMS_AND_CONDITIONS}
         ref={termsAndConditionsRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() =>
           termsAndConditionsRef &&
@@ -369,7 +389,6 @@ const LoanSimulationScreen = ({
         name={Modals.TRIGGER_INTEREST_RATE}
         ref={triggerInterestRate}
         enableDismissOnClose
-        handleComponent={() => null}
         onDismiss={() =>
           triggerInterestRate &&
           triggerInterestRate.current &&

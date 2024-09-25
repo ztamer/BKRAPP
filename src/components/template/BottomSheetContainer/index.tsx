@@ -108,7 +108,12 @@ const BottomSheetContainer = React.forwardRef<
           snapPoints={snapPoints}
           onAnimate={props.onAnimate}
           handleHeight={props.handleHeight}
-          handleIndicatorStyle={props.indicatorStyle}
+          handleIndicatorStyle={{
+            backgroundColor: '#DEEBED',
+            ...(props.indicatorStyle && {
+              ...(props.indicatorStyle as object),
+            }),
+          }}
           keyboardBehavior={'interactive'}
           keyboardBlurBehavior={'restore'}
           android_keyboardInputMode={'adjustResize'}
