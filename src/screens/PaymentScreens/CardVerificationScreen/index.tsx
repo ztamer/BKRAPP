@@ -72,7 +72,10 @@ const CardVerificationScreen = ({
             );
           }}
           onNavigationStateChange={state => {
-            LoggerService.log('🚀 ~ CardVerifPayment ~ callback:', state);
+            LoggerService.log(
+              '🚀 ~ CardVerificationScreen ~ state change:',
+              state,
+            );
           }}
         />
       )}

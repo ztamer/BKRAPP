@@ -53,6 +53,8 @@
   "setup_automatic_payment": "Setup automatic payment",
   "all_installments": "All installments",
   "loan_installments": "Loan installments",
+  "no_loans": "Tuition fee is being processed",
+  "no_loans_description": "All documents are verified. Please allow a few days for processing the transfer of your tuition fees to your chosen entity.",
   "loan_details": {
     "title": "Loan Details",
     "due_amount": "Due Amount",
