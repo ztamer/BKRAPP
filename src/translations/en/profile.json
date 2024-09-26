@@ -33,5 +33,21 @@
   "password_min_uppercase": "At least 1 uppercase letter",
   "password_min_lowercase": "At least 1 lowercase letter",
   "password_min_number": "At least 1 number",
-  "password_min_special_char": "At least 1 special character (!@#$%^&*_)"
+  "password_min_special_char": "At least 1 special character (!@#$%^&*_)",
+  "saved_cards": {
+    "empty_saved_cards": "No cards saved yet.",
+    "empty_saved_cards_description": "Make your payment process easier by adding a card through Lime!",
+    "setup_bank_card": "Set up a Bank Card",
+    "setup_bank_card_warning": "A test transaction of EGP 1 may be conducted to verify your card, with no funds being debited.",
+    "edit_card": {
+      "title": "Edit payment card",
+      "card_label": "Card label (Optional)",
+      "set_default": "Set as default payment card"
+    },
+    "delete_card": {
+      "title": "Delete card",
+      "description": "Are you sure you want to remove the card that ends with <strong>{{cardNumber}}</strong> from Lime? You may only add it back by paying installments.",
+      "confirm_delete": "Yes, Delete Card"
+    }
+  }
 }

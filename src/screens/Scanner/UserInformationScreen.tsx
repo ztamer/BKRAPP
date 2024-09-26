@@ -45,6 +45,7 @@ import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -143,7 +144,7 @@ const UserInformationScreen = ({
     }
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation, currentOnboardingStep]);
 

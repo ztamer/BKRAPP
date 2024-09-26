@@ -14,7 +14,7 @@ import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import { formatCurrency } from '@/helpers/utils';
-import RequestDetailsItem from './RequestDetailsItem';
+import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {

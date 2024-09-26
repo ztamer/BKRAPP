@@ -19,7 +19,7 @@ const RequestDetailsItem = ({
 }) => {
   const { gutters } = useTheme();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   const rotateAnimRequestDetails = useRef(new Animated.Value(0)).current;
 
@@ -37,7 +37,16 @@ const RequestDetailsItem = ({
   });
 
   const formatDate = (date: any) => {
-    const [month, day, year] = date.split('/').map(Number);
+    let finalDate;
+
+    if (date?.split(' ')?.length === 2) {
+      finalDate = date?.split(' ')[0];
+    } else {
+      finalDate = date;
+    }
+
+    //eslint-disable-next-line no-unsafe-optional-chaining
+    const [month, day, year] = finalDate?.split('/').map(Number);
 
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const dateObject = new Date(year, month - 1, day);
@@ -82,7 +91,7 @@ const RequestDetailsItem = ({
                 {
                   currentLoanRequest?.financeApplicants[0]?.applicant
                     ?.dependent_first_name
-                }
+                }{' '}
                 {
                   currentLoanRequest?.financeApplicants[0]?.applicant
                     ?.dependent_last_name

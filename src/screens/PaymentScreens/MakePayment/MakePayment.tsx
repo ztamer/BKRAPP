@@ -7,7 +7,7 @@ import { Modals, Pages } from '@/enums/Pages';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { useTheme } from '@/theme';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,9 +15,7 @@ import { TouchableOpacity, View } from 'react-native';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import PartnersModal from './PartnersModal';
 
-const MakePayment = ({
-  navigation,
-}: UserLoansScreenProps<Pages.MAKE_PAYMENT>) => {
+const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);

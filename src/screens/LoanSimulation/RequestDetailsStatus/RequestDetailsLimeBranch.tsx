@@ -1,6 +1,13 @@
-import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
-import React from 'react';
-import { BaseButton, ImageVariant } from '@/components/atoms';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  Platform,
+  TouchableOpacity,
+} from 'react-native';
+import React, { useRef } from 'react';
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 
@@ -14,11 +21,39 @@ import {
 
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import RequestDetailsItem from './RequestDetailsItem';
+import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
+import {
+  getLoanRequestSelector,
+  loanSupportingDocsSelector,
+} from '@/store/localStore/loanStore/selectors';
+import { useSelector } from 'react-redux';
+import LoanDetailsItem from './components/LoanDetails';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+} from '@/components/template';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { useTranslation } from 'react-i18next';
 
-export default function RequestDetailsLimeBranch({ navigation }: any) {
+export default function RequestDetailsLimeBranch({
+  navigation,
+}: {
+  navigation: any;
+}) {
   const { fonts, layout, gutters } = useTheme();
+  const loanRequest = useSelector(getLoanRequestSelector);
+  const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+  const ref = useRef<BottomSheetModal>();
+  const { t } = useTranslation();
+
+  const firstName: string =
+    loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
+  const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
+
+  const formatter = new Intl.NumberFormat('EGP');
+
+  const amount = formatter.format(amountApplied).replaceAll(' ', ',');
 
   return (
     <ScrollView>
@@ -37,6 +72,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           <Text style={[fonts.bold]}>within 30 days.</Text>
         </Text>
       </View>
+
       <View style={styles.container}>
         <View style={styles.congratulationContainer}>
           <Text
@@ -45,21 +81,28 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            Congratulations, Ali! Your loan has been approved!
+            {`Congratulations, ${firstName}! Your loan has been approved!`}
           </Text>
 
-          <Text style={[fonts.size_16]}>Approved loan amount</Text>
+          <Text style={[fonts.size_16, { color: '#565656' }]}>
+            Approved loan amount
+          </Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              92,564 <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
+              {amount}
+              <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
             </Text>
             <ImageVariant
               source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
               resizeMode={'contain'}
               style={[
                 {
-                  width: moderateScale(100),
-                  right: moderateScale(-25),
+                  position: 'absolute',
+                  right: moderateScale(-15),
+                  top: moderateScale(-20),
+                  height: 80,
+                  width: 100,
+                  zIndex: -99,
                 },
               ]}
             />
@@ -89,7 +132,13 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
             <Text style={[fonts.bold, fonts.size_16]}>
               Original school payment request
             </Text>
-            <InfoIcon style={{ alignSelf: 'center' }} height={15} width={15} />
+            <TouchableOpacity
+              onPress={() => {
+                ref?.current?.present();
+              }}
+              style={{ alignSelf: 'center' }}>
+              <InfoIcon height={15} width={15} />
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -97,47 +146,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
 
-        <View style={styles.container}>
-          <View style={styles.headerDetails}>
-            <Text style={styles.headerText}>Loan details</Text>
-          </View>
-
-          <View style={styles.details}>
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Requested loan amount</Text>
-              <Text style={styles.value}>90,000 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Admin fee (2.5%)</Text>
-              <Text style={styles.value}>2,564 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>
-                Total loan amount <InfoIcon />
-              </Text>
-              <Text style={styles.valueDetails}>92,564 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>
-                Interest rate <InfoIcon />
-              </Text>
-              <Text style={styles.valueDetails}>8%</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Loan duration</Text>
-              <Text style={styles.valueDetails}>6 months</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.label}>Monthly installment</Text>
-              <Text style={styles.valueDetails}>16,800 EGP</Text>
-            </View>
-          </View>
-        </View>
+        <LoanDetailsItem />
 
         <View
           style={[
@@ -147,8 +156,20 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           ]}
         />
       </View>
+
       <RequestDetailsItem isAccordion />
+
+      {loanSupportingDocs?.length !== 0 && (
+        <View
+          style={[
+            layout.fullWidth,
+            { height: 4, backgroundColor: '#DEEBED' },
+            gutters.marginTop_15,
+          ]}
+        />
+      )}
       <SupportingDocs />
+
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
         <BaseButton
           labelStyle={{ color: '#C3D72D' }}
@@ -163,9 +184,43 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
       </View>
 
       <Spacer height={moderateScale(100)} />
+
+      <BottomSheetContainer
+        name={'SCHOOL_REQUEST_PAYMENT'}
+        ref={ref}
+        enableDismissOnClose
+        onDismiss={() => ref?.current?.close()}
+        snapPoints={['25%']}>
+        <BottomSheetView>
+          <CombinedHeaderLayout
+            isLoading={false}
+            headerTextStyle={{ fontSize: moderateScale(20) }}
+            handleClose={() => {
+              ref?.current?.close();
+            }}
+            actionText={t('Original school payment req.')}>
+            <View
+              style={[
+                gutters.paddingHorizontal_10,
+                layout.justifyBetween,
+                gutters.rowGap_15,
+                { height: '85%' },
+              ]}>
+              <View>
+                <BaseText color={'gray500'} style={fonts.size_16}>
+                  {t(
+                    'Original school payment request is the proof of student enrollment in school.',
+                  )}
+                </BaseText>
+              </View>
+            </View>
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     padding: moderateScale(10),
@@ -209,7 +264,7 @@ const styles = StyleSheet.create({
     gap: 10,
     borderRadius: 15,
     alignSelf: 'center',
-    marginVertical: moderateScale(25),
+    marginVertical: moderateScale(15),
   },
 
   buttonText: {

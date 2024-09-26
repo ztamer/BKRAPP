@@ -49,6 +49,7 @@ import {
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -281,7 +282,7 @@ const LoanSimulationScreen = ({
     }
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation, currentOnboardingStep]);
 

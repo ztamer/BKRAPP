@@ -16,17 +16,22 @@ import {
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import { ParamListBase, RouteProp } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import {
   LoanStackNavigator,
   MainStackNavigator,
+  PaymentStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
-import { useTranslation } from 'react-i18next';
+
+import { isIOS } from '@/helpers/utils';
+import useTheme from '@/theme/hooks/useTheme';
+import { StyleSheet } from 'react-native';
 
 const Tab = createBottomTabNavigator();
-const TAB_ICON_WIDTH = moderateScale(35);
-const TAB_ICON_HEIGHT = moderateScale(30);
+const TAB_ICON_WIDTH = moderateScale(25);
+const TAB_ICON_HEIGHT = moderateScale(25);
 const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
@@ -41,63 +46,51 @@ function BottomTabNavigator() {
   }): BottomTabNavigationOptions => {
     return {
       tabBarIcon: ({ focused }) => {
-        let icon;
+        let Icon;
         switch (route.name) {
           case Navigator.HOME:
-            icon = focused ? (
-              <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? HomeFilledIcon : NavHomeIcon;
             break;
           case Navigator.CALCULATOR:
-            icon = focused ? (
-              <CalculatorFilledIcon
-                width={TAB_ICON_WIDTH}
-                height={TAB_ICON_HEIGHT}
-              />
-            ) : (
-              <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? CalculatorFilledIcon : CalculatorIcon;
             break;
           case Navigator.LOANS:
-            icon = focused ? (
-              <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <LoanIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? LoanFilledIcon : LoanIcon;
             break;
           case Navigator.PROFILE:
-            icon = focused ? (
-              <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? UserFilledIcon : UserIcon;
             break;
           default:
-            icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
+            Icon = UserIcon;
             break;
         }
-        return icon;
+        return <Icon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
       },
       tabBarActiveTintColor: ACTIVE_TAB_COLOR,
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
 
-      tabBarStyle: {
-        position: 'absolute',
-        backgroundColor: '#F8FCFC',
-        borderColor: '#F8F8F8',
-        height: moderateScale(60),
-        paddingBottom: 5,
+      tabBarStyle: tabNavigatorStyles.tabBarStyle,
+      tabBarItemStyle: {
         display: 'flex',
+        flexDirection: 'column',
+        rowGap: 4,
+        flex: 1,
+      },
+      tabBarLabelStyle: {
+        flex: 0.6,
+      },
+
+      tabBarIconStyle: {
+        flex: 0.4,
       },
       title: t(route.name, route.name),
     };
   };
-
+  const { variant } = useTheme();
   return (
     <Tab.Navigator
+      key={variant}
       screenOptions={tabScreenOptionStyle}
       initialRouteName={Navigator.HOME}>
       <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
@@ -107,8 +100,26 @@ function BottomTabNavigator() {
       />
       <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
       <Tab.Screen name={Navigator.PROFILE} component={ProfileStackNavigator} />
+      <Tab.Screen
+        name={Navigator.PAYMENT}
+        component={PaymentStackNavigator}
+        options={{
+          tabBarStyle: { display: 'none' },
+          tabBarItemStyle: { display: 'none' },
+        }}
+      />
     </Tab.Navigator>
   );
 }
 
 export default BottomTabNavigator;
+export const tabNavigatorStyles = StyleSheet.create({
+  tabBarStyle: {
+    backgroundColor: '#F8FCFC',
+    borderColor: '#F8F8F8',
+    paddingBottom: 0,
+    paddingTop: 8,
+    height: isIOS ? 75 : 50,
+    display: 'flex',
+  },
+});

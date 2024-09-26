@@ -8,6 +8,7 @@ import { useSharedValue } from 'react-native-reanimated';
 import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { RenderLoanItem } from '../LoansList/LoanItem';
+import { useTheme } from '@/theme';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -20,7 +21,7 @@ const LoansListCarousel = ({
   const { activeLoans } = useGetLoansMethods();
   const [progressIndex, setProgressIndex] = useState(0);
   const progressValue = useSharedValue<number>(0);
-
+  const { gutters } = useTheme();
   return (
     <View>
       <View>
@@ -40,6 +41,7 @@ const LoansListCarousel = ({
               <RenderLoanItem
                 item={item}
                 onPressViewDetails={onPressViewDetails}
+                itemStyle={[gutters.marginHorizontal_20]}
               />
             );
           }}
