@@ -15,6 +15,9 @@ import {
   GET_LOAN_DETAILS_SUCCESS,
   GET_LOAN_ITEM,
   GET_LOAN_ITEM_RESET,
+  GET_LOAN_SUPPORTING_DOCS,
+  GET_LOAN_SUPPORTING_DOCS_FAILED,
+  GET_LOAN_SUPPORTING_DOCS_SUCCESS,
   GET_LOANS_LIST,
   GET_LOANS_LIST_FAILED,
   GET_LOANS_LIST_RESET,
@@ -26,6 +29,7 @@ import {
   MAKE_LOAN_PAYMENT_NEW_CARD,
   MAKE_LOAN_PAYMENT_NEW_CARD_ERROR,
   MAKE_LOAN_PAYMENT_NEW_CARD_SUCCESS,
+  RESET_LOAN_SUPPORTING_DOCS,
   RESET_MAKE_PAYMENT_STATE,
 } from './constant';
 import { ILoanInitialState } from './types';
@@ -48,6 +52,11 @@ const initialState: ILoanInitialState = {
 
   loanDetails: null,
   isLoanDetailsLoading: false,
+
+  // Loan supporting docs
+  loanSupportingDocs: [],
+  isLoadingLoanSupportingDocs: false,
+  isSuccessLoanSupportingDocs: undefined,
 
   error: null,
 };
@@ -154,6 +163,29 @@ export const loanReducer = produce(
       case GET_LOAN_DETAILS_RESET:
         draft.isLoanDetailsLoading = false;
         draft.loanDetails = null;
+        break;
+
+      // Loan supporting docs
+      case GET_LOAN_SUPPORTING_DOCS:
+        draft.isLoadingLoanSupportingDocs = true;
+        draft.isSuccessLoanSupportingDocs = undefined;
+        break;
+      case GET_LOAN_SUPPORTING_DOCS_SUCCESS:
+        draft.isLoadingLoanSupportingDocs = false;
+        draft.isSuccessLoanSupportingDocs = true;
+        draft.loanSupportingDocs = action.payload;
+        break;
+      case GET_LOAN_SUPPORTING_DOCS_FAILED:
+        draft.isLoadingLoanSupportingDocs = false;
+        draft.isSuccessLoanSupportingDocs = false;
+        draft.error = action.payload;
+        break;
+      case RESET_LOAN_SUPPORTING_DOCS:
+        draft.isLoadingLoanSupportingDocs =
+          initialState.isLoadingLoanSupportingDocs;
+        draft.isSuccessLoanSupportingDocs =
+          initialState.isSuccessLoanSupportingDocs;
+        draft.loanSupportingDocs = initialState.loanSupportingDocs;
         break;
 
       case GET_LOAN_ITEM:

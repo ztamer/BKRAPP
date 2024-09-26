@@ -235,7 +235,6 @@ const FilterModal = ({
       containerStyle={layout.flex_1}
       actionText={'Filter'}
       isLoading={false}
-      closeIconDimension={moderateScale(20)}
       textAlign={'center'}
       handleClose={closeBottomSheet}>
       <BottomSheetScrollView style={[layout.flex_1]}>

@@ -14,6 +14,7 @@ body {
 
 .formio {
     padding: 10px;
+    background: white !important;
 }
 
 .input-group input,.form-group .form-control, .form-group .student-form-control {
@@ -417,7 +418,7 @@ button.recalculate-button {
 }
 .text-muted{
     text-align: center !important;
-    font-size: 0.7rem !important;
+    font-size: 12px !important;
 }
 .national-id-details-row .bg-light{
     background-color: transparent !important;

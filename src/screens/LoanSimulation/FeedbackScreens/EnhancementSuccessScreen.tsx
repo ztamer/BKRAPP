@@ -8,9 +8,9 @@ import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-const EnhancementSuccessScreen = ({
+const LoanEnhancementSuccessScreen = ({
   navigation,
-}: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
 
@@ -64,4 +64,4 @@ const EnhancementSuccessScreen = ({
   );
 };
 
-export default EnhancementSuccessScreen;
+export default LoanEnhancementSuccessScreen;

@@ -59,6 +59,7 @@ const images = () => {
       [IllustrationName.SUPPORTING_DOCUMENTS_NEEDED]: require('./assets/images/illustration/support-docs-needed.png'),
       [IllustrationName.PROCESS_ERROR]: require('./assets/images/illustration/process-error.png'),
       [IllustrationName.NO_NETWORK]: require('./assets/images/illustration/no-network.png'),
+      [IllustrationName.PROCESSING_TUITION]: require('./assets/images/illustration/tuition-processing.png'),
     },
     common: {
       slider_dot: require('./assets/images/slider-dot.png'),

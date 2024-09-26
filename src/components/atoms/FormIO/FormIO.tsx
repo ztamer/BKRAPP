@@ -166,6 +166,7 @@ const FormIo: FunctionComponent<Props> = ({
         allowsInlineMediaPlayback
         allowFileAccessFromFileURLs
         allowUniversalAccessFromFileURLs
+        showsVerticalScrollIndicator={false}
         mediaPlaybackRequiresUserAction
         mixedContentMode={'always'}
         onError={er => {

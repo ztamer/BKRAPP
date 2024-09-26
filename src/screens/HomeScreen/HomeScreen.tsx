@@ -1,7 +1,7 @@
 import { Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Linking, View } from 'react-native';
 
 import { Spacer } from '@/components/molecules';
@@ -27,6 +27,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
+import { useIsFocused } from '@react-navigation/native';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -35,33 +36,27 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   useNetworkConnectivity();
   const { activeLoans } = useGetLoansMethods();
 
-  const [loanRequest, setLoanRequest] = useState<any>(null);
-
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const loanRequest = useSelector(getLoanRequestSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-
+  const isFocused = useIsFocused();
   useEffect(() => {
     if (
       isUserAuthenticated &&
-      currentUser &&
-      currentUser.userApp?.user?.identityNumber
+      currentUser?.userApp?.user?.identityNumber &&
+      isFocused
     ) {
-      if (!currentLoanRequest) {
-        dispatch(
-          getLoanRequestsListAction({
-            nid: currentUser.userApp.user.identityNumber,
-          }),
-        );
-      } else {
-        setLoanRequest(currentLoanRequest);
-      }
+      dispatch(
+        getLoanRequestsListAction({
+          nid: currentUser.userApp.user.identityNumber,
+        }),
+      );
     }
-  }, [currentLoanRequest, currentUser, isUserAuthenticated]);
+  }, [currentUser, isUserAuthenticated, isFocused]);
 
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
@@ -90,7 +85,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
               customStyle={[gutters.marginHorizontal_20]}
             />
           )}
-          {isUserAuthenticated && activeLoans?.length && (
+          {isUserAuthenticated && !!activeLoans?.length && (
             <LoansListCarousel
               onPressViewDetails={() => {
                 navigation.navigate(Navigator.LOANS, {

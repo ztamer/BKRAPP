@@ -102,7 +102,7 @@ const NativeLoanSimulator = ({
     const removeCommas = val.replace(/^0+/, '').replace(/,/g, '');
     const amount = parseFloat(removeCommas);
 
-    if (val?.length >= 7) {
+    if (removeCommas.length >= 7) {
       return;
     }
     setDisplayedAmount(amount);
@@ -658,8 +658,6 @@ const NativeLoanSimulator = ({
         <CombinedHeaderLayout
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
-          closeIconDimension={moderateScale(20)}
-          closeIconStyle={gutters.paddingHorizontal_30}
           handleClose={closeBottomSheet}>
           <View style={gutters.marginHorizontal_16}>
             <BaseText
@@ -685,8 +683,6 @@ const NativeLoanSimulator = ({
         snapPoints={['50%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
-          closeIconDimension={moderateScale(20)}
-          closeIconStyle={gutters.paddingHorizontal_30}
           isLoading={false}
           handleClose={() => TotalAmountModalRef?.current?.close()}>
           <View style={gutters.marginHorizontal_16}>

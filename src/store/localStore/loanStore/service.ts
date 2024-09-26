@@ -3,6 +3,8 @@ import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
   DetailedFinanceRequest,
   IGetLoanDetailsRequest,
+  IGetLoanSupportingDocsPayload,
+  IGetLoanSupportingDocsResponse,
   IGetLoansPayload,
   ILoanDetails,
 } from './types';
@@ -133,6 +135,24 @@ export class LoanServices {
         .catch((error: any) => {
           reject(error);
         });
+    });
+  }
+
+  /**
+   * Get Loan Supporting Docs
+   * @returns {Promise}
+   */
+  getLoanSupportingDocs(
+    payload: IGetLoanSupportingDocsPayload,
+  ): IGetLoanSupportingDocsResponse {
+    const endpoint =
+      this.applicationContext.getApiConfig().PRIVATE.LOANS
+        .GET_LOAN_SUPPORTING_DOCS;
+
+    return this.apiService.invoke(endpoint, null, {
+      queryParams: {
+        ...payload,
+      },
     });
   }
 }

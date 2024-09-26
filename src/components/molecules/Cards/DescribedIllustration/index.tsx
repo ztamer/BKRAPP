@@ -3,7 +3,7 @@ import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
-import { ImageResult } from '@/types/schemas/merchant';
+import { ImageResult, MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
@@ -17,7 +17,7 @@ interface ClauseProps {
   navigateToDetails?: () => void;
   // fullName?: boolean;
   direction: Direction;
-  item?: any;
+  item?: MerchantBranchDto;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
@@ -33,14 +33,12 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   const isHorizontal = direction === Direction.HORIZONTAL;
 
   useEffect(() => {
-    if (item && item?.merchant?.logo !== null) {
+    if (item && item?.logo !== null) {
       const fetchLogo = async () => {
         try {
           setLoadingLogo(true);
           const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(
-            `${endpoint}/${item?.merchant?.logo as string}`,
-          );
+          const response = await fetch(`${endpoint}/${item?.logo?.uuid}`);
           if (response.status === 200) {
             const result: ImageResult = await response.json();
             setLogoData(result);
@@ -76,10 +74,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           }}
           style={[styles.image, borders.rounded_8]}
           onError={() => {
-            console.error(
-              'Error loading image: ',
-              item.merchant.logo as string,
-            );
+            console.error('Error loading image: ', item?.logo?.uuid);
             setErrorLoadingLogo(true);
           }}
           resizeMode={FastImage.resizeMode.contain}

@@ -20,9 +20,9 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-const LoanPlanSuccessScreen = ({
+const LoanPaymentPlanSuccessScreen = ({
   navigation,
-}: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
+}: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors, common } = useTheme();
 
@@ -156,4 +156,4 @@ const LoanPlanSuccessScreen = ({
   );
 };
 
-export default LoanPlanSuccessScreen;
+export default LoanPaymentPlanSuccessScreen;

@@ -50,13 +50,20 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 
+type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
+
+type SuccessScreenPages =
+  | Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN
+  | Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS
+  | Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN;
+
 const LoanSimulationScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const { t } = useTranslation();
-  const { layout, common, backgrounds, colors } = useTheme();
+  const { layout, common, backgrounds, colors, gutters } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -199,13 +206,7 @@ const LoanSimulationScreen = ({
         );
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      if (task.status === 'OPENED') {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.navigate(Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS);
-        }, 500);
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
+
       if (
         task?.data?.approved_amount &&
         Number(task?.data?.approved_amount) > 0
@@ -218,6 +219,27 @@ const LoanSimulationScreen = ({
             school_fees: Number(task?.data?.principal_approved_amount),
           };
         });
+      }
+      if (task.status === 'OPENED' && task?.data.successScreen) {
+        const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
+          enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
+          upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
+          payment_plan: Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN,
+        };
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(
+            successScreenMap[task.data.successScreen as SuccessScreenKey],
+          );
+        }, 500);
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+      if (task?.data?.form_name === 'POOR_UPLOAD_DOC') {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
+        }, 500);
+        dispatch(BusinessProcessModule.actions.clearTask());
       }
     }
   }, [task]);
@@ -309,7 +331,6 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() => editMartialStatusRef.current?.close()}
         snapPoints={['50%', '50%']}>
@@ -332,7 +353,6 @@ const LoanSimulationScreen = ({
       <BottomSheetContainer
         name={Modals.TERMS_AND_CONDITIONS}
         ref={termsAndConditionsRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() =>
           termsAndConditionsRef &&
@@ -357,7 +377,6 @@ const LoanSimulationScreen = ({
         name={Modals.TRIGGER_INTEREST_RATE}
         ref={triggerInterestRate}
         enableDismissOnClose
-        handleComponent={() => null}
         onDismiss={() =>
           triggerInterestRate &&
           triggerInterestRate.current &&
@@ -410,36 +429,48 @@ const LoanSimulationScreen = ({
             : Dim.getFullHeight() - moderateScale(120),
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <Stepper steps={stepper} />
+        <View style={gutters.paddingHorizontal_20}>
+          <Stepper steps={stepper} />
+        </View>
       )}
-      <TaskLoading
-        fallback={
-          <View
-            style={[
-              layout.fullHeight,
-              layout.fullWidth,
-              layout.justifyCenter,
-              layout.itemsCenter,
-            ]}>
-            <Loader />
-          </View>
-        }>
-        <TaskScreen
-          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-          task={task}
-          ocrUser={loanRequestAdditionalData}
-          onCustomEvent={handleCustomEvent}
-          bgColor={
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? colors.surfaceLime
-              : undefined
-          }
-          submissionData={{
-            ...loanRequestAdditionalData,
-            ...userData,
-          }}
-        />
-      </TaskLoading>
+      <View
+        style={{
+          paddingHorizontal:
+            currentOnboardingStep !==
+            (OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM ||
+              OnboardingForms.PAYMENT_PLAN)
+              ? 10
+              : 0,
+        }}>
+        <TaskLoading
+          fallback={
+            <View
+              style={[
+                layout.fullHeight,
+                layout.fullWidth,
+                layout.justifyCenter,
+                layout.itemsCenter,
+              ]}>
+              <Loader />
+            </View>
+          }>
+          <TaskScreen
+            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+            task={task}
+            ocrUser={loanRequestAdditionalData}
+            onCustomEvent={handleCustomEvent}
+            bgColor={
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                ? colors.surfaceLime
+                : undefined
+            }
+            submissionData={{
+              ...loanRequestAdditionalData,
+              ...userData,
+            }}
+          />
+        </TaskLoading>
+      </View>
 
       {renderBottomSheets}
     </View>
