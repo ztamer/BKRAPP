@@ -78,8 +78,10 @@ const useAutoNavigation = () => {
       } else {
         setShouldNavigateToHome(true);
       }
-      hasNavigated.current = true;
+    } else if (task?.status === 'OPENED') {
+      setShouldNavigateToHome(true);
     }
+    hasNavigated.current = true;
   }, [task]);
 
   return {
