@@ -1,6 +1,7 @@
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { useNavigation } from '@react-navigation/native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useEffect, useRef, useState } from 'react';
@@ -44,19 +45,18 @@ const useAutoNavigation = () => {
       return;
     }
     getActiveLoanForm();
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN', false));
   }, []);
 
   useEffect(() => {
     if (task && task.form && !hasNavigated.current) {
       //has process in progress
       const parsedForm = JSON.parse(task.form as string);
-
       if (
         parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
         parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
         parsedForm.key !== OnboardingForms.FINISH &&
         parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
-        parsedForm.key !== OnboardingForms.EDIT_PAYMENT_PLAN &&
         parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
         task?.status !== 'OPENED'
       ) {
@@ -69,7 +69,12 @@ const useAutoNavigation = () => {
           }),
         );
         //@ts-ignore
-        navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+        navigation.navigate(Navigator.APP, {
+          screen: Navigator.HOME,
+          params: {
+            screen: Pages.LOAN_SIMULATION_SCREEN,
+          },
+        });
       } else {
         setShouldNavigateToHome(true);
       }

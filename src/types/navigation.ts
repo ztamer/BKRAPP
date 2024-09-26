@@ -13,7 +13,6 @@ export type ApplicationStackParamList = {
   [Navigator.PROFILE]: NavigatorScreenParams<UserProfileStackParamList>;
   [Navigator.LOANS]: NavigatorScreenParams<UserLoansStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
-  [Pages.LOADING]: undefined;
   [Pages.SEARCH_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
   [Pages.PASSCODE_SCREEN]: undefined;
@@ -34,6 +33,7 @@ export type ApplicationStackParamList = {
   [Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN]: undefined;
 };
+
 export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
   [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
@@ -42,10 +42,13 @@ export type OnboardingFeedbackStackParamList = {
   };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
 };
+
 export type OnboardingStackParamList = {
-  [Pages.WELCOME_SCREEN]: undefined;
+  [Pages.SPLASH]: undefined;
   [Pages.TIPS_SCREEN]: undefined;
+  [Navigator.APP]: undefined;
 };
+
 export type UserProfileStackParamList = {
   [Pages.PROFILE_SCREEN]: undefined;
   [Pages.HOW_IT_WORKS]: undefined;
@@ -62,6 +65,7 @@ export type UserProfileStackParamList = {
     isMobileEdit: boolean;
   };
 };
+
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.LOAN_DETAILS]: undefined;
@@ -87,6 +91,7 @@ export type UserLoansStackParamList = {
 export type LoanSimulatorStackParamList = {
   [Pages.NATIVE_LOAN_SIMULATION_SCREEN]: undefined;
 };
+
 export type UserProfileScreenProps<T extends keyof UserProfileStackParamList> =
   StackScreenProps<UserProfileStackParamList, T>;
 
@@ -96,15 +101,18 @@ export type UserLoansScreenProps<T extends keyof UserLoansStackParamList> =
 export type LoanSimulatorScreenProps<
   T extends keyof LoanSimulatorStackParamList,
 > = StackScreenProps<LoanSimulatorStackParamList, T>;
+
 export type AppParamList = UserLoansStackParamList &
   ApplicationStackParamList &
   OnboardingStackParamList &
   OnboardingFeedbackStackParamList &
   UserProfileStackParamList &
   LoanSimulatorStackParamList;
+
 export type AppScreenProps<T extends keyof AppParamList> = StackScreenProps<
   AppParamList,
   T
 >;
+
 export type ApplicationScreenProps<T extends keyof ApplicationStackParamList> =
   StackScreenProps<ApplicationStackParamList, T>;

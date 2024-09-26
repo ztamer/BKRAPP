@@ -64,7 +64,7 @@ const NativeLoanSimulator = ({
   const [factors, setFactors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
   }, []);
 
   const extractFactor = (

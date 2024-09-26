@@ -148,7 +148,7 @@ function MerchantDetailsScreen({
     );
 
   useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
 
     dispatch(
       MerchantModule.actions.getMerchantBranchDetails({ id: orgDetails.id }),
