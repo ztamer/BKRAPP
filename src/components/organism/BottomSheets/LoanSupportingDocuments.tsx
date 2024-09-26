@@ -18,7 +18,6 @@ const LoanSupportingDocsBottomSheet = forwardRef<BottomSheetModal>((_, ref) => {
     <BottomSheetContainer
       name={Modals.SUPPORTING_DOCUMENTS}
       ref={ref}
-      handleComponent={() => null}
       enableDismissOnClose
       onDismiss={() => ref?.current?.close()}
       snapPoints={['30%']}>

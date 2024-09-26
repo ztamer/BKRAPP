@@ -394,7 +394,6 @@ const BranchLocatorScreen =
         <BottomSheetContainer
           name={Modals.SELECT_AREA}
           ref={selectAreaRef}
-          handleComponent={() => null}
           enableDismissOnClose
           onDismiss={() =>
             selectAreaRef &&

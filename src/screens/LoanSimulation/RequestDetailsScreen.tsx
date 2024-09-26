@@ -39,7 +39,7 @@ const RequestDetailsScreen = ({
         type === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT) && (
         <RequestDetailsInstallPayment navigation={navigation} />
       )}
-      {type === LoanStatusEnum.DOCUMENT_REQUIRED && (
+      {type === LoanStatusEnum.DOCUMENTS_REQUIRED && (
         <RequestDetailsLimeBranch navigation={navigation} />
       )}
     </SafeScreen>

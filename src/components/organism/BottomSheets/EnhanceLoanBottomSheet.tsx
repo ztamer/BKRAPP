@@ -27,10 +27,10 @@ const EnhanceLoanBottomSheet = forwardRef<
     <BottomSheetContainer
       name={Modals.SUPPORTING_DOCUMENTS}
       ref={ref}
-      handleComponent={() => null}
       enableDismissOnClose
       onDismiss={() => ref?.current?.close()}
-      snapPoints={['50%']}>
+      indicatorStyle={{ backgroundColor: '#DEEBED' }}
+      snapPoints={['53%']}>
       <BottomSheetView
         style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
         <CombinedHeaderLayout
@@ -38,13 +38,14 @@ const EnhanceLoanBottomSheet = forwardRef<
           handleClose={() => {
             ref?.current?.close();
           }}
-          actionText={t('enhance_bottom_sheet.title')}>
+          actionText={t('enhance_bottom_sheet.title')}
+          customModalHeaderStyle={[gutters.marginBottom_12]}>
           <View
             style={[
-              gutters.paddingHorizontal_10,
+              gutters.paddingHorizontal_20,
+              layout.fullWidth,
               layout.justifyBetween,
-              gutters.rowGap_15,
-              { height: '85%' },
+              gutters.rowGap_20,
             ]}>
             <View>
               <BaseText color={'gray500'} style={fonts.size_16}>
@@ -52,11 +53,13 @@ const EnhanceLoanBottomSheet = forwardRef<
               </BaseText>
             </View>
 
-            <View style={[gutters.rowGap_10]}>
-              <BaseText weight={TextWeight.Bold} style={fonts.size_16}>
+            <View style={[{ rowGap: 8 }]}>
+              <BaseText
+                weight={TextWeight.Bold}
+                style={[fonts.size_16, { lineHeight: 24 }]}>
                 {t('enhance_bottom_sheet.body.section2')}
               </BaseText>
-              <View style={[gutters.paddingHorizontal_10]}>
+              <View style={[gutters.paddingHorizontal_10, gutters.rowGap_0]}>
                 <View style={[layout.fullWidth, layout.row]}>
                   <BulletPoint />
                   <BaseText color={'gray500'} style={fonts.size_16}>

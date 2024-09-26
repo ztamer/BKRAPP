@@ -20,6 +20,7 @@ import {
 } from '@/components/atoms/Icons';
 
 import { Spacer } from '@/components/molecules';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 const DOCUMENTS = [
   {
@@ -206,6 +207,9 @@ export default function SupportingDocumentsUnderReview() {
           />
         </View>
       )}
+      <View style={[gutters.marginHorizontal_15]}>
+        <SupportingDocs />
+      </View>
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );

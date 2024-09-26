@@ -53,6 +53,8 @@
   "setup_automatic_payment": "Setup automatic payment",
   "all_installments": "All installments",
   "loan_installments": "Loan installments",
+  "no_loans": "Tuition fee is being processed",
+  "no_loans_description": "All documents are verified. Please allow a few days for processing the transfer of your tuition fees to your chosen entity.",
   "loan_details": {
     "title": "Loan Details",
     "due_amount": "Due Amount",
@@ -166,7 +168,7 @@
     },
     "DOCUMENT_REQUESTED": {
       "title": "Supporting documents needed!",
-      "description": "Lindly submit the required documennts for us to proceed with your loan application.",
+      "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
     "PRE_APPROVED_AMOUNT": {
@@ -176,8 +178,8 @@
     },
     "RETURNED_TO_CUSTOMER": {
       "title": "Supporting documents needed!",
-      "description": "Lindly submit the required documennts for us to proceed with your loan application.",
-      "button_text": "Upload Documents"
+      "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
+      "button_text": "Reupload Documents"
     },
     "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",
@@ -204,7 +206,7 @@
       "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "View Required Documents"
     },
-    "DOCUMENT_REQUIRED": {
+    "DOCUMENTS_REQUIRED": {
       "title": "Your loan is approved",
       "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "View Required Documents"
@@ -221,5 +223,6 @@
       "title": "Loan Booking in Transit!",
       "description": "You will be notified shortyly once the booking is done to check your installments schedule"
     }
-  }
+  },
+  "LOAN_SUPPORTING_DOCS": "Supporting Documents"
 }

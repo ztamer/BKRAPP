@@ -1,22 +1,9 @@
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  Platform,
-  TouchableOpacity,
-  Animated,
-  SectionList,
-} from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import React from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-import {
-  CalendarIconYellow,
-  DropDownArrowIconRequestDetails,
-  PropertyIcon,
-} from '@/components/atoms/Icons';
+import { CalendarIconYellow } from '@/components/atoms/Icons';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import RequestLoanStatus, {
@@ -24,38 +11,13 @@ import RequestLoanStatus, {
 } from '../FeedbackScreens/RequestLoanStatus';
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
-
-const DOCUMENTS = [
-  {
-    title: 'Property Details',
-    data: ['Property Deed', 'Purchase Agreement', 'Survey Report'],
-  },
-  {
-    title: 'License Cards',
-    data: ['Driver’s License', 'Business License', 'Health Permit'],
-  },
-];
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const rotateAnim = useRef(new Animated.Value(0)).current;
   const dispatch = useDispatch();
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-
-  useEffect(() => {
-    Animated.timing(rotateAnim, {
-      toValue: isExpanded ? 1 : 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
-  }, [isExpanded, rotateAnim]);
-
-  const rotate = rotateAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
-  });
 
   const selectPaymentPlan = () => {
     if (
@@ -179,40 +141,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
       />
 
-      <View
-        style={[
-          styles.headerDetails,
-          gutters.marginHorizontal_15,
-          gutters.marginTop_40,
-        ]}>
-        <Text style={styles.header}>Supporting documents</Text>
-        <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
-          <Animated.View style={{ transform: [{ rotate }] }}>
-            <DropDownArrowIconRequestDetails />
-          </Animated.View>
-        </TouchableOpacity>
-      </View>
-      {isExpanded && (
-        <View style={[gutters.marginHorizontal_15]}>
-          <SectionList
-            sections={DOCUMENTS}
-            keyExtractor={item => item}
-            renderItem={({ item }) => (
-              <View style={[styles.headerDetails]}>
-                <Text style={[fonts.size_16, { color: '#565656' }]}>
-                  {item}
-                </Text>
-                <PropertyIcon />
-              </View>
-            )}
-            renderSectionHeader={({ section: { title } }) => (
-              <View style={[gutters.marginVertical_20]}>
-                <Text style={[fonts.bold, fonts.size_16]}>{title}</Text>
-              </View>
-            )}
-          />
-        </View>
-      )}
+      <SupportingDocs />
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );

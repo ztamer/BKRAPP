@@ -5,6 +5,8 @@ import {
   errorMakeNewCardPaymentAction,
   getLoanDetailsFailed,
   getLoanDetailsSuccessAction,
+  getLoanSupportingDocsFailedAction,
+  getLoanSupportingDocsSuccessAction,
   getLoansListFailed,
   getLoansListSuccessAction,
   successGetActiveLoanRequestAction,
@@ -16,6 +18,7 @@ import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_LOAN_DETAILS,
+  GET_LOAN_SUPPORTING_DOCS,
   GET_LOANS_LIST,
   INITIATE_LOAN_PAYMENT,
   MAKE_LOAN_PAYMENT_NEW_CARD,
@@ -32,6 +35,8 @@ import { getContext, put, takeEvery } from 'redux-saga/effects';
 import {
   DetailedFinanceRequest,
   IGetLoanDetailsRequest,
+  IGetLoanSupportingDocsPayload,
+  IGetLoanSupportingDocsResponse,
   IGetLoansPayload,
   ILoanDetails,
   IPaymentPayload,
@@ -150,6 +155,22 @@ function* lancePayment({
     LoggerService.error(e);
   }
 }
+function* getLoanSupportingDocs({
+  payload,
+}: SagaPayload<IGetLoanSupportingDocsPayload>): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const loanServices = new LoanServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const paymentResponse: IGetLoanSupportingDocsResponse =
+      yield loanServices.getLoanSupportingDocs(payload);
+    yield put(getLoanSupportingDocsSuccessAction(paymentResponse));
+  } catch (e) {
+    yield put(getLoanSupportingDocsFailedAction(e));
+    LoggerService.error(e);
+  }
+}
 export function* LoanSagas() {
   yield takeEvery(GET_ACTIVE_LOAN_REQUEST, fetchLoanRequest);
   yield takeEvery(INITIATE_LOAN_PAYMENT, initiatePayment);
@@ -157,4 +178,5 @@ export function* LoanSagas() {
   yield takeEvery(GET_CALCULATOR_CONFIG_REQUEST, fetchCalculatorConfigSaga);
   yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
   yield takeEvery(GET_LOAN_DETAILS, getLoanDetails);
+  yield takeEvery(GET_LOAN_SUPPORTING_DOCS, getLoanSupportingDocs);
 }

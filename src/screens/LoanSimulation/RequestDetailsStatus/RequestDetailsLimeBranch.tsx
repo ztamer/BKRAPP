@@ -15,6 +15,7 @@ import {
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import RequestDetailsItem from './RequestDetailsItem';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 export default function RequestDetailsLimeBranch({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
@@ -147,7 +148,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
         />
       </View>
       <RequestDetailsItem isAccordion />
-
+      <SupportingDocs />
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
         <BaseButton
           labelStyle={{ color: '#C3D72D' }}
@@ -160,6 +161,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           label={'Find Nearest Branch'}
         />
       </View>
+
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );
