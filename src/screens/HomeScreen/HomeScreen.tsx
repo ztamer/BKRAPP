@@ -85,7 +85,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
               customStyle={[gutters.marginHorizontal_20]}
             />
           )}
-          {isUserAuthenticated && activeLoans?.length && (
+          {isUserAuthenticated && !!activeLoans?.length && (
             <LoansListCarousel
               onPressViewDetails={() => {
                 navigation.navigate(Navigator.LOANS, {
