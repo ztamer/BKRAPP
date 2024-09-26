@@ -6,6 +6,7 @@ import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
+import { useEffect } from 'react';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -19,6 +20,19 @@ const RequestDetailsScreen = ({
     tenorApplied: 24, // Example tenor in months
     installmentAmount: 5000, // Example installment amount in EGP
   };
+
+  useEffect(() => {
+    navigation.getParent()?.setOptions({
+      tabBarStyle: {
+        display: 'none',
+      },
+    });
+
+    return () =>
+      navigation.getParent()?.setOptions({
+        tabBarStyle: undefined,
+      });
+  }, [navigation]);
 
   if (!loan) {
     return null;
