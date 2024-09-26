@@ -38,7 +38,8 @@ const RequestDetailsItem = ({
 
   const formatDate = (date: any) => {
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const [month, day, year] = date.split('/').map(Number);
+    //eslint-disable-next-line no-unsafe-optional-chaining
+    const [month, day, year] = date?.split('/').map(Number);
 
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const dateObject = new Date(year, month - 1, day);

@@ -25,6 +25,7 @@ import RequestLoanStatus, {
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
+import RequestDetailsItem from './RequestDetailsItem';
 
 const DOCUMENTS = [
   {
@@ -147,33 +148,8 @@ export default function RequestDetailsDocumented({ navigation }: any) {
         <View
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
-        <View style={styles.boxContainer}>
-          <View style={styles.card}>
-            <Text style={[styles.header, gutters.marginBottom_20]}>
-              Request details
-            </Text>
-
-            <View>
-              <View style={styles.detailRow}>
-                <Text style={styles.label}>School name</Text>
-                <Text style={styles.value}>AIS</Text>
-              </View>
-              <View style={styles.detailRow}>
-                <Text style={styles.label}>Student name</Text>
-                <Text style={styles.value}>Youssef Ali</Text>
-              </View>
-              <View style={styles.detailRow}>
-                <Text style={styles.label}>Current student grade</Text>
-                <Text style={styles.value}>Grade 6</Text>
-              </View>
-              <View style={styles.detailRow}>
-                <Text style={styles.label}>Application date</Text>
-                <Text style={styles.value}>3 Feb 2024</Text>
-              </View>
-            </View>
-          </View>
-        </View>
       </View>
+      <RequestDetailsItem />
 
       <View
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
