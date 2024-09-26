@@ -221,7 +221,7 @@ const LoanSimulationScreen = ({
           };
         });
       }
-      if (task.status === 'OPENED' && task?.data.successScreen) {
+      if (task.status === 'OPENED' && task?.successScreen) {
         const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
           enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
           upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
@@ -230,12 +230,12 @@ const LoanSimulationScreen = ({
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(
-            successScreenMap[task?.data.successScreen as SuccessScreenKey],
+            successScreenMap[task?.successScreen as SuccessScreenKey],
           );
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      if (task?.data?.form_name === 'POOR_UPLOAD_DOC') {
+      if (task?.form_name === 'POOR_UPLOAD_DOC') {
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
