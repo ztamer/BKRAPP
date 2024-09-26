@@ -70,6 +70,7 @@ export enum Modals {
   ORIGINAL_SCHOOL_PAYMENT = 'originalSchoolPayment',
   LOAN_SUPPORTING_DOCUMENTS = 'loanSupportingDocuments',
   SUPPORTING_DOCUMENTS = 'supportingDocuments',
+  LOG_OUT = 'LOG_OUT',
 }
 export enum Navigator {
   APP = 'App',

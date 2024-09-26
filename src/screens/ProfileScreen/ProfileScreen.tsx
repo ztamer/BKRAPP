@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { BusinessProcessWrapper } from '@/components/template';
+import {
+  BottomSheetContainer,
+  BusinessProcessWrapper,
+  CombinedHeaderLayout,
+} from '@/components/template';
 import { AppScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { LabeledIcon, NavigationItem } from '@/components/molecules';
 import {
-  CloseIcon,
   LogoutIcon,
   WorksIcon,
   BranchIcon,
@@ -22,11 +25,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import Modal from 'react-native-modal';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 import LoginCard from '@/components/molecules/LoginCard';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 
 type ProfileSettingsItem = {
   id: number;
@@ -47,13 +50,21 @@ type BlocsItem = {
 const ProfileScreen = ({
   navigation,
 }: AppScreenProps<Pages.PROFILE_SCREEN>) => {
-  const { layout, gutters, borders, backgrounds, images, fonts, colors } =
-    useTheme();
+  const {
+    layout,
+    gutters,
+    borders,
+    backgrounds,
+    images,
+    fonts,
+    colors,
+    common,
+  } = useTheme();
   const { t } = useTranslation(['profile', 'login', 'common', 'loan']);
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const [isModalVisible, setIsModalVisible] = useState(false);
+  const logoutBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const WIDTH_ICON = moderateScale(20);
   const TopBlocs: BlocsItem[] = [
@@ -130,7 +141,7 @@ const ProfileScreen = ({
   const dispatch = useDispatch();
   const handleLogout = () => {
     dispatch(AuthModule.actions.authLogoutRequestAction());
-    setIsModalVisible(false);
+    logoutBottomSheetRef?.current?.close();
     navigation.navigate(Pages.HOME_SCREEN);
   };
   const handleNavigateToItem = (id: number) => {
@@ -273,74 +284,60 @@ const ProfileScreen = ({
               label={t('common:logout')}
               color={'red600'}
               onPress={() => {
-                setIsModalVisible(true);
+                logoutBottomSheetRef?.current?.present();
               }}
             />
           </View>
         )}
-        <Modal
-          isVisible={isModalVisible}
-          onSwipeComplete={() => setIsModalVisible(false)}
-          swipeDirection={'left'}>
-          <View
-            style={[
-              layout.selfCenter,
-              backgrounds.light,
-              borders.rounded_20,
-              { width: moderateScale(335), height: moderateScale(170) },
-            ]}>
-            <View
-              style={[
-                gutters.marginVertical_20,
-                gutters.marginHorizontal_12,
-                layout.row,
-                layout.justifyBetween,
-                gutters.columnGap_14,
-              ]}>
-              <BaseText
-                variant={TextVariant.L}
-                weight={TextWeight.Bold}
-                textAlign={'center'}>
-                {t('common:ask_logout')}
-              </BaseText>
-              <TouchableOpacity
-                style={[
-                  layout.selfCenter,
-                  gutters.paddingHorizontal_14,
-                  { width: moderateScale(15), height: moderateScale(10) },
-                ]}
-                onPress={() => setIsModalVisible(false)}>
-                <CloseIcon />
-              </TouchableOpacity>
-            </View>
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'left'}
-              style={[
-                gutters.marginHorizontal_12,
-                gutters.marginBottom_20,
-                fonts.gray500,
-              ]}>
-              {t('common:logout_confirm')}
-            </BaseText>
-            <View style={[layout.colVCenter, gutters.rowGap_20]}>
-              <BaseButton
-                onPress={() => handleLogout()}
-                label={t('common:logout_accept')}
-                labelStyle={[{ color: '#9E2E42' }]}
-                style={[borders.rounded_20, backgrounds.red400, borders.red400]}
-                width={moderateScale(295)}
-                height={moderateScale(42)}
-                leftIcon={
-                  <LogoutIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                  />
-                }
-              />
-            </View>
-          </View>
-        </Modal>
+        <BottomSheetContainer
+          name={Modals.LOG_OUT}
+          ref={logoutBottomSheetRef}
+          enableDismissOnClose
+          onDismiss={() => logoutBottomSheetRef?.current?.close()}
+          indicatorStyle={{ backgroundColor: '#DEEBED' }}
+          snapPoints={['28%']}>
+          <BottomSheetView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                logoutBottomSheetRef?.current?.close();
+              }}
+              actionText={t('common:ask_logout')}
+              customModalHeaderStyle={[gutters.marginBottom_12]}>
+              <View style={[layout.fullWidth, gutters.paddingHorizontal_20]}>
+                <BaseText
+                  variant={TextVariant.M}
+                  textAlign={'left'}
+                  style={[gutters.marginBottom_20, fonts.gray500]}>
+                  {t('common:logout_confirm')}
+                </BaseText>
+                <BaseButton
+                  onPress={() => handleLogout()}
+                  label={t('common:logout_accept')}
+                  labelStyle={[{ color: '#9E2E42', marginBottom: 2 }]}
+                  style={[
+                    borders.rounded_20,
+                    backgrounds.red400,
+                    borders.red400,
+                    layout.fullWidth,
+                    {},
+                  ]}
+                  height={moderateScale(42)}
+                  leftIcon={
+                    <LogoutIcon
+                      width={moderateScale(18)}
+                      height={moderateScale(18)}
+                    />
+                  }
+                  leftIconStyle={{
+                    marginRight: 6,
+                  }}
+                />
+              </View>
+            </CombinedHeaderLayout>
+          </BottomSheetView>
+        </BottomSheetContainer>
       </ScrollView>
     </BusinessProcessWrapper>
   );
