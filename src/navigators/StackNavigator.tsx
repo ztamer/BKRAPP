@@ -64,6 +64,9 @@ import {
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useSelector } from 'react-redux';
 import BottomTabNavigator from './TabNavigator';
+import { StorageKeys } from '@/enums/StorageKeys';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import useAutoNavigation from '@/hooks/useAutoNavigation';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<
@@ -215,14 +218,21 @@ function OnboardingStackNavigator() {
     headerShown: false,
   };
   const { variant } = useTheme();
+  const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
+
+  const { shouldNavigateToHome } = useAutoNavigation();
 
   return (
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
       initialRouteName={Pages.SPLASH}>
-      <Stack.Screen name={Pages.SPLASH} component={LoadingScreen} />
-      <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+      {!shouldNavigateToHome && (
+        <Stack.Screen name={Pages.SPLASH} component={LoadingScreen} />
+      )}
+      {!onBoarding && (
+        <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+      )}
       <Stack.Screen name={Navigator.APP} component={BottomTabNavigator} />
     </Stack.Navigator>
   );

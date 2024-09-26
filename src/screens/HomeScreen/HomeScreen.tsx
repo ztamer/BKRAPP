@@ -2,7 +2,7 @@ import { Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect } from 'react';
-import { Linking, View } from 'react-native';
+import { BackHandler, Linking, Platform, View } from 'react-native';
 
 import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
@@ -35,7 +35,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home']);
   useNetworkConnectivity();
   const { activeLoans } = useGetLoansMethods();
-
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -44,6 +43,23 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     AuthModule.selectors.getAuthUserSelector,
   );
   const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (Platform.OS === 'android') {
+      BackHandler.addEventListener('hardwareBackPress', () => {
+        return true;
+      });
+    }
+
+    return () => {
+      if (Platform.OS === 'android') {
+        BackHandler.removeEventListener('hardwareBackPress', () => {
+          return true;
+        });
+      }
+    };
+  }, [navigation]);
+
   useEffect(() => {
     if (
       isUserAuthenticated &&
