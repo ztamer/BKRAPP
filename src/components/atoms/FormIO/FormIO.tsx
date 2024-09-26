@@ -46,7 +46,7 @@ const FormIo: FunctionComponent<Props> = ({
   window.languageParam = '${i18n.language}'
   window.enParam = ${JSON.stringify(formioEn)}
   window.arParam = ${JSON.stringify(formioAr)}
-  window.formioBaseUrl = ${JSON.stringify(env.API_URL)};
+  window.formioBaseUrl = ${JSON.stringify(env.GATEWAY_URL)};
   window.bgColor= ${JSON.stringify(bgColor)}
   `;
 
@@ -103,10 +103,10 @@ const FormIo: FunctionComponent<Props> = ({
         originWhitelist={['*']}
         javaScriptEnabled
         source={{
-          uri: 'http://localhost:3000',
-          // Platform.OS === 'android'
-          //   ? 'file:///android_asset/www/index.html'
-          //   : 'Web.bundle/www/index.html',
+          uri:
+            Platform.OS === 'android'
+              ? 'file:///android_asset/www/index.html'
+              : 'Web.bundle/www/index.html',
         }}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
