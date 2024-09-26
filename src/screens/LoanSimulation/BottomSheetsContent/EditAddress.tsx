@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { BaseButton, BaseText } from '@/components/atoms';
 import DropDownSelectBox from '@/components/molecules/DropDownSelectBox';
 import { useTheme } from '@/theme';
@@ -13,7 +13,7 @@ const EditAddress = ({
   defaultGov,
   updateAddressData,
 }: any) => {
-  const { layout, gutters, backgrounds, colors } = useTheme();
+  const { layout, gutters, backgrounds, colors, fonts } = useTheme();
 
   const citiesList = governorateList?.values?.map((gov: any) => {
     return {
@@ -69,7 +69,7 @@ const EditAddress = ({
         isValid,
         dirty,
       }) => (
-        <View style={[{ width: '100%', padding: 15 }]}>
+        <View style={[{ width: '100%', height: '100%', padding: 15 }]}>
           <View style={[layout.col, gutters.paddingBottom_20]}>
             <View style={layout.row}>
               <BaseText variant={TextVariant.M}>Governorate</BaseText>
@@ -93,7 +93,7 @@ const EditAddress = ({
                 backgrounds.primary,
                 { color: colors.gray800 },
               ]}
-              inputStyles={[styles.textStyle]}
+              inputStyles={[colors.dark, fonts.medium]}
               dropdownTextStyles={{ color: colors.gray800 }}
               maxWidth={moderateScale(168)}
             />
@@ -126,7 +126,7 @@ const EditAddress = ({
               boxStyles={{
                 width: '100%',
               }}
-              inputStyles={[styles.textStyle]}
+              inputStyles={[colors.dark, fonts.medium]}
               placeholder={'Select...'}
               search={false}
               maxWidth={moderateScale(168)}
@@ -188,12 +188,5 @@ const EditAddress = ({
     </Formik>
   );
 };
-
-const styles = StyleSheet.create({
-  textStyle: {
-    fontWeight: '500',
-    color: '#2C2C2C',
-  },
-});
 
 export default EditAddress;

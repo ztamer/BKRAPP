@@ -115,7 +115,7 @@ const AnimatedSelect = <R extends string>({
     <ScrollView contentContainerStyle={[containerStyle]}>
       {selectOptions.map(option => (
         <Option
-          key={option.value}
+          key={option.value + Math.random().toString(36).substr(2, 9)}
           label={option.label}
           value={option.value}
           isSelected={
