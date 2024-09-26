@@ -66,26 +66,24 @@ function BottomTabNavigator() {
       headerShown: false,
 
       tabBarStyle: {
-        backgroundColor: 'red',
+        backgroundColor: '#F8FCFC',
         borderColor: '#F8F8F8',
         height: moderateScale(88),
         paddingBottom: 13,
+        paddingTop: 8,
         display: 'flex',
       },
       tabBarItemStyle: {
-        backgroundColor: 'green',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'flex-start',
-        padding: 0,
-        margin: 0,
-        rowGap: 0,
+        flex: 1,
       },
       tabBarLabelStyle: {
-        backgroundColor: 'yellow',
+        flex: 0.6,
       },
+
       tabBarIconStyle: {
-        backgroundColor: 'blue',
+        flex: 0.4,
       },
       title: t(route.name, route.name),
     };
