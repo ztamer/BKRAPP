@@ -60,6 +60,7 @@ const images = () => {
       [IllustrationName.PROCESS_ERROR]: require('./assets/images/illustration/process-error.png'),
       [IllustrationName.NO_NETWORK]: require('./assets/images/illustration/no-network.png'),
       [IllustrationName.PROCESSING_TUITION]: require('./assets/images/illustration/tuition-processing.png'),
+      [IllustrationName.NO_SAVED_CARDS]: require('./assets/images/illustration/no-saved-cards.png'),
     },
     common: {
       slider_dot: require('./assets/images/slider-dot.png'),
@@ -100,6 +101,7 @@ const images = () => {
       howItWorks_3: require('./assets/images/howItWorks/how-it-works-3.png'),
       howItWorks_4: require('./assets/images/howItWorks/how-it-works-4.png'),
     },
+    defaultCardGrainy: require('./assets/images/default-card-grainy.png'),
   };
 };
 export default images;

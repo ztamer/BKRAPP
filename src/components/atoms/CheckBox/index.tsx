@@ -1,28 +1,32 @@
+import { Dim } from '@/helpers/dim';
 import React, { memo } from 'react';
 import {
   Insets,
+  StyleProp,
   StyleSheet,
   Text,
   TextStyle,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
-import { Dim } from '@/helpers/dim';
 
 import { TickIcon } from '@/components/atoms/Icons';
-import { useTheme } from '@/theme';
-import { isRTL } from '@/helpers/utils';
 import { TestIDs } from '@/enums/TestIDs';
+import { isRTL } from '@/helpers/utils';
+import { useTheme } from '@/theme';
 
 type CheckBoxProps = {
   selected: boolean;
   label?: string;
   labelWidth?: number;
-  labelStyle?: TextStyle;
+  labelStyle?: StyleProp<TextStyle>;
   onPress: () => void;
   hitSlop?: Insets;
   showCheckBox?: boolean;
+  wrapperStyle?: StyleProp<ViewStyle>;
+  iconContainerStyle?: StyleProp<ViewStyle>;
 };
 
 const CheckBox = ({
@@ -33,20 +37,23 @@ const CheckBox = ({
   labelWidth,
   hitSlop,
   showCheckBox,
+  wrapperStyle,
+  iconContainerStyle,
 }: CheckBoxProps) => {
   const handlePress = () => {
     onPress();
   };
 
-  const { fonts, common, layout, gutters } = useTheme();
+  const { fonts, common, backgrounds, layout, gutters, colors } = useTheme();
   const styles = StyleSheet.create({
     label: {
       width: Dim.getHorizontalDimension(labelWidth || 200),
     },
     checkBoxBorder: {
       borderWidth: 1,
-      width: Dim.getDimension(23),
-      height: Dim.getDimension(23),
+      width: Dim.getDimension(35),
+      height: Dim.getDimension(35),
+      borderRadius: 8,
     },
   });
 
@@ -55,9 +62,9 @@ const CheckBox = ({
       <View
         style={[
           layout.row,
-          layout.itemsStart,
-          gutters.marginBottom_16,
+          layout.rowHCenter,
           isRTL && layout.rowReverse,
+          wrapperStyle,
         ]}>
         {showCheckBox && (
           <Animated.View
@@ -67,21 +74,24 @@ const CheckBox = ({
               styles.checkBoxBorder,
               layout.row,
               layout.center,
-              gutters.marginHorizontal_10,
+              gutters.margin_10,
+              backgrounds.light,
+              iconContainerStyle,
             ]}
             testID={TestIDs.CHECK_BOX_ICON}>
             {selected && (
               <TickIcon
                 style={[layout.center, layout.selfCenter]}
-                width={Dim.getDimension(14)}
-                height={Dim.getDimension(14)}
+                width={Dim.getDimension(20)}
+                height={Dim.getDimension(20)}
                 testID={TestIDs.TICK_ICON}
+                color={colors.primaryLime}
               />
             )}
           </Animated.View>
         )}
         <Text
-          style={[fonts.bold, styles.label, fonts.textSecondary, labelStyle]}
+          style={[styles.label, fonts.textSecondary, labelStyle]}
           testID={TestIDs.CHECK_BOX_TEXT_LABEL}>
           {label}
         </Text>

@@ -37,9 +37,11 @@ export const LIST_ITEM_HEIGHT = Dim.getDimension(200);
 export const RenderLoanItem = ({
   item,
   onPressViewDetails,
+  itemStyle,
 }: {
   item: DetailedFinanceRequest;
   onPressViewDetails: () => void;
+  itemStyle?: StyleProp<ViewStyle>;
 }) => {
   const dispatch = useDispatch();
   const { gutters } = useTheme();
@@ -70,7 +72,7 @@ export const RenderLoanItem = ({
         onPressViewDetails();
       }}
       stepper={loansSteps}
-      itemStyle={[gutters.marginHorizontal_0]}
+      itemStyle={[gutters.marginHorizontal_0, itemStyle]}
     />
   );
 };
@@ -127,94 +129,87 @@ const LoanItem = ({
   return (
     <View
       style={[
-        gutters.padding_5,
-        gutters.paddingHorizontal_20,
+        borders.rounded_20,
+        backgrounds.light,
+        styles.container,
+        { height: LIST_ITEM_HEIGHT },
+        layout.justifyBetween,
+        gutters.padding_15,
+        layout.crop,
         { overflow: 'hidden' },
+        itemStyle,
       ]}>
-      <View
-        style={[
-          borders.rounded_20,
-          backgrounds.light,
-          styles.container,
-          { height: LIST_ITEM_HEIGHT },
-          layout.justifyBetween,
-          gutters.padding_15,
-          layout.crop,
-          itemStyle,
-        ]}>
-        <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
+      <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
+        <View style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+          <BaseText variant={TextVariant.M}>
+            #{itemData?.loans[0]?.financeReqId}
+          </BaseText>
+          <View style={[layout.row, gutters.columnGap_5]}>
+            <BaseText
+              variant={TextVariant.M}
+              style={[
+                fonts.bold,
+                { color: isActive ? statusColor[status] : colors.primary },
+              ]}>
+              {isActive ? getDueStatus() : 'Fully Settled'}
+            </BaseText>
+            <InstallmentStatusIcon size={20} status={status} />
+          </View>
+        </View>
+        <View style={[layout.col, layout.justifyBetween]}>
+          <View
+            style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
+            <BaseText variant={TextVariant.H3}>
+              {formatCurrency(dueAmount)}
+            </BaseText>
+            <BaseText variant={TextVariant.H3}>
+              {moment(dueDate).format('DD MMM YYYY')}
+            </BaseText>
+          </View>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
             <BaseText variant={TextVariant.M}>
-              #{itemData?.loans[0]?.financeReqId}
+              {t('loan_details.due_amount')}
             </BaseText>
-            <View style={[layout.row, gutters.columnGap_5]}>
-              <BaseText
-                variant={TextVariant.M}
-                style={[
-                  fonts.bold,
-                  { color: isActive ? statusColor[status] : colors.primary },
-                ]}>
-                {isActive ? getDueStatus() : 'Fully Settled'}
-              </BaseText>
-              <InstallmentStatusIcon size={20} status={status} />
-            </View>
-          </View>
-          <View style={[layout.col, layout.justifyBetween]}>
-            <View
-              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-              <BaseText variant={TextVariant.H3}>
-                {formatCurrency(dueAmount)}
-              </BaseText>
-              <BaseText variant={TextVariant.H3}>
-                {moment(dueDate).format('DD MMM YYYY')}
-              </BaseText>
-            </View>
-            <View
-              style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-              <BaseText variant={TextVariant.M}>
-                {t('loan_details.due_amount')}
-              </BaseText>
-              <BaseText variant={TextVariant.M}>
-                {t('loan_details.due_date')}
-              </BaseText>
-            </View>
+            <BaseText variant={TextVariant.M}>
+              {t('loan_details.due_date')}
+            </BaseText>
           </View>
         </View>
-        <View>
-          <Stepper isLoanCard steps={stepper} />
-          <Text
-            style={[
-              gutters.paddingTop_5,
-              { textAlign: 'left', color: '#565656' },
-            ]}>
-            <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
-              {paidInstallments} of {totalInstallments}
-            </Text>{' '}
-            {t('loan_details.installments_paid')?.toLowerCase()} (
-            {formatCurrency(paidAmount, true)} EGP/mo.)
-          </Text>
-        </View>
-
-        {!disableDetails && (
-          <TouchableOpacity
-            onPress={() => {
-              if (itemData) showDetails(itemData);
-            }}
-            style={[layout.rowHCenter, gutters.columnGap_5]}>
-            <BaseText
-              variant={TextVariant.M}
-              style={[fonts.bold, { color: fonts.textPrimary.color }]}>
-              {t('loan_details.title')}
-            </BaseText>
-            <ArrowLineIcon
-              width={moderateScale(22)}
-              height={moderateScale(22)}
-              fill={fonts.textPrimary.color}
-            />
-          </TouchableOpacity>
-        )}
       </View>
+      <View>
+        <Stepper isLoanCard steps={stepper} />
+        <Text
+          style={[
+            gutters.paddingTop_5,
+            { textAlign: 'left', color: '#565656' },
+          ]}>
+          <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
+            {paidInstallments} of {totalInstallments}
+          </Text>{' '}
+          {t('loan_details.installments_paid')?.toLowerCase()} (
+          {formatCurrency(paidAmount, true)} EGP/mo.)
+        </Text>
+      </View>
+
+      {!disableDetails && (
+        <TouchableOpacity
+          onPress={() => {
+            if (itemData) showDetails(itemData);
+          }}
+          style={[layout.rowHCenter, gutters.columnGap_5]}>
+          <BaseText
+            variant={TextVariant.M}
+            style={[fonts.bold, { color: fonts.textPrimary.color }]}>
+            {t('loan_details.title')}
+          </BaseText>
+          <ArrowLineIcon
+            width={moderateScale(22)}
+            height={moderateScale(22)}
+            fill={fonts.textPrimary.color}
+          />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

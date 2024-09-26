@@ -13,6 +13,7 @@ import {
   getPaymentLoadingSelector,
   getPaymentResponsePayloadSelector,
 } from '@/store/localStore/loanStore/selectors';
+import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
@@ -27,7 +28,7 @@ const PaymentPage = ({
 }: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const dispatch = useDispatch();
-  const { saveCard = false } = route.params;
+  const { saveCard = false, isTestPayment = false } = route.params;
   const webViewRef = useRef<WebView>(null);
   const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
   const hasPaymentFailed = useSelector(getPaymentFailureSelector);
@@ -49,14 +50,18 @@ const PaymentPage = ({
     if (payloadSuccessPayload && intObjPayment) {
       init().finally(() => {
         setIsLoading?.(false);
-
         if (
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
           (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
             hasPaymentFailed)
         ) {
           dispatch(resetInitiatePaymentAction());
-          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+          navigation?.navigate(
+            isTestPayment
+              ? Pages.SAVED_CARDS_SCREEN
+              : Pages.PAYMENT_CONFIRMATION,
+          );
+          isTestPayment && dispatch(getSavedCardsAction());
         } else {
           navigation.goBack();
         }

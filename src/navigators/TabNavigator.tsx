@@ -16,16 +16,18 @@ import {
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import { ParamListBase, RouteProp } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import {
   LoanStackNavigator,
   MainStackNavigator,
+  PaymentStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
-import { useTranslation } from 'react-i18next';
+
+import { isIOS } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { StyleSheet } from 'react-native';
-import { isIOS } from '@/helpers/utils';
 
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(25);
@@ -98,6 +100,14 @@ function BottomTabNavigator() {
       />
       <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
       <Tab.Screen name={Navigator.PROFILE} component={ProfileStackNavigator} />
+      <Tab.Screen
+        name={Navigator.PAYMENT}
+        component={PaymentStackNavigator}
+        options={{
+          tabBarStyle: { display: 'none' },
+          tabBarItemStyle: { display: 'none' },
+        }}
+      />
     </Tab.Navigator>
   );
 }

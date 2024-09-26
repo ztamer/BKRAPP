@@ -85,6 +85,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           <LoansListCarousel
             onPressViewDetails={() => {
               navigation.navigate(Navigator.LOANS, {
+                initial: false,
                 screen: Pages.LOAN_DETAILS,
               });
             }}

@@ -38,7 +38,6 @@ const CardVerificationScreen = ({
       });
     }
   }, [paymentProcessStatus]);
-
   return (
     <SafeScreen>
       {userObject?.userApp?.user?.name && (

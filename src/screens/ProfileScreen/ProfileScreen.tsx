@@ -1,35 +1,35 @@
-import React, { useRef } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '@/theme';
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import {
+  BankIcon,
+  BranchIcon,
+  CardsIcon,
+  FAQIcon,
+  LanguageIcon,
+  LogoutIcon,
+  PersonIcon,
+  TermsIcon,
+  WorksIcon,
+} from '@/components/atoms/Icons';
+import { LabeledIcon, NavigationItem } from '@/components/molecules';
+import LoginCard from '@/components/molecules/LoginCard';
 import {
   BottomSheetContainer,
   BusinessProcessWrapper,
   CombinedHeaderLayout,
 } from '@/components/template';
-import { AppScreenProps } from '@/types/navigation';
-import { Modals, Pages } from '@/enums/Pages';
-import { LabeledIcon, NavigationItem } from '@/components/molecules';
-import {
-  LogoutIcon,
-  WorksIcon,
-  BranchIcon,
-  TermsIcon,
-  BankIcon,
-  FAQIcon,
-  PersonIcon,
-  LanguageIcon,
-  CardsIcon,
-} from '@/components/atoms/Icons';
-import { Dim, moderateScale } from '@/helpers/dim';
-import { useDispatch, useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
-import { useTranslation } from 'react-i18next';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
-import LoginCard from '@/components/molecules/LoginCard';
+import { Modals, Pages } from '@/enums/Pages';
+import { Dim, moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import i18next from 'i18next';
+import React, { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 type ProfileSettingsItem = {
   id: number;
