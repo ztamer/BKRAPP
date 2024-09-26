@@ -264,12 +264,12 @@ function MerchantDetailsScreen({
     <ImageDisplay fileName={item} />
   );
 
-  const handleOpenMethods = async (url: string) => {
+  const handleOpenMethods = (url: string, isWebSite = false) => {
     try {
-      const canOpen = await Linking.canOpenURL(url);
-      if (canOpen) {
-        Linking.openURL(url);
+      if (isWebSite) {
+        Linking.openURL(`http://${url}`);
       }
+      Linking.openURL(url);
     } catch (e) {
       console.error('Error opening methods:', e);
     }
@@ -437,7 +437,7 @@ function MerchantDetailsScreen({
                 label={t('Buttons.Web')}
                 onPress={() => {
                   if (merchantBranchDetails)
-                    handleOpenMethods(merchantBranchDetails?.website);
+                    handleOpenMethods(merchantBranchDetails?.website, true);
                 }}
                 leftIcon={
                   <NetworkIcon

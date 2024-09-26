@@ -110,6 +110,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
         (err: any) => {
           // OTP.304 represent OTP max attempts reached
           // OTP.302 represent OTP already used
+          this.globalState.getStore().dispatch(setFinalLoaderAction(false));
           if (
             err?.response?.data?.businessCode === 'OTP.304' ||
             err?.response?.data?.businessCode === 'OTP.302'

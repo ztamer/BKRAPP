@@ -61,8 +61,7 @@
       Formio.Components.setComponents(bankeriseCustom.default.components);
       Formio.Templates.current = bankeriseCustom.default.templates;
       Formio.setBaseUrl(window.formioBaseUrl);
-      document.body.style.backgroundColor = window.bgColor ?? 'transparent';
-      document.getElementById('formio').style.backgroundColor = window.bgColor;
+     
 
 
       Formio.createForm(document.getElementById('formio'), window.formioData, {
@@ -113,6 +112,8 @@
           }
         });
       });
+      document.body.style.backgroundColor = window.bgColor;
+      document.getElementById('formio').style.backgroundColor = window.bgColor;
     };
     //     window.addEventListener('load', (event) => {
     //     window.onload();

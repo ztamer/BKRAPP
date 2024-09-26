@@ -109,7 +109,7 @@ function SafeScreen({
             </View>
 
             {/* Center section (title) - Flex 2 */}
-            <View style={{ flex: 2, alignItems: 'center' }}>
+            <View style={{ flex: 4, alignItems: 'center' }}>
               {!loading ? (
                 <BaseText
                   weight={TextWeight.Bold}

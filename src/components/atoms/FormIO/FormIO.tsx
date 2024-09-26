@@ -108,9 +108,6 @@ const FormIo: FunctionComponent<Props> = ({
               ? 'file:///android_asset/www/index.html'
               : 'Web.bundle/www/index.html',
         }}
-        renderLoading={() => (
-          <View style={{ backgroundColor: 'trasnparent' }} />
-        )}
         onMessage={data => {
           const receivedData = JSON.parse(data.nativeEvent.data);
           const { eventType } = receivedData;
