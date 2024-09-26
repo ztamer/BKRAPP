@@ -1,4 +1,5 @@
 export enum Pages {
+  SPLASH = 'Splash',
   NO_NETWORK = 'NoNetwork',
   WELCOME_SCREEN = 'WelcomeScreen',
   SCANNER_SCREEN = 'ScannerScreen',
@@ -25,7 +26,6 @@ export enum Pages {
   CHANGE_MOBILE_OR_EMAIL = 'ChangeMobileNumberOrEmail',
   TERMS_CONDITIONS_SCREEN = 'TermsAndConditionsScreen',
   LOANS_LIST = 'LoansList',
-  LOADING = 'LoadingScreen',
   MERCHANT_LIST = 'MerchantList',
   LOAN_DETAILS = 'LoanDetails',
   LOAN_REQUEST_DETAILS = 'LoanRequestDetails',
@@ -69,6 +69,7 @@ export enum Modals {
   SUPPORTING_DOCUMENTS = 'supportingDocuments',
 }
 export enum Navigator {
+  APP = 'App',
   ONBOARDING = 'Onboarding',
   SIMULATOR = 'Simulator',
   PROFILE = 'Profile',

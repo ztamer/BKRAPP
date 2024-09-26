@@ -1,7 +1,5 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
-import useAutoNavigation from '@/hooks/useAutoNavigation';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { navigationRef } from '@/navigators/utils';
 import {
   AdvancePayment,
   BranchLocatorScreen,
@@ -56,18 +54,15 @@ import {
   UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
-import { useNavigation } from '@react-navigation/native';
 import {
   createStackNavigator,
   StackNavigationOptions,
-  StackNavigationProp,
 } from '@react-navigation/stack';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import BottomTabNavigator from './TabNavigator';
 
 function MainStackNavigator() {
-  const { shouldNavigateToHome } = useAutoNavigation();
   const Stack = createStackNavigator<
     ApplicationStackParamList & OnboardingFeedbackStackParamList
   >();
@@ -78,29 +73,13 @@ function MainStackNavigator() {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const navigation =
-    useNavigation<StackNavigationProp<ApplicationStackParamList>>();
-
-  const hasNavigated = useRef(false);
-
-  useEffect(() => {
-    if (shouldNavigateToHome && !hasNavigated.current) {
-      navigation.navigate(Pages.HOME_SCREEN);
-      hasNavigated.current = true;
-    }
-  }, [shouldNavigateToHome, navigation]);
 
   return (
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={
-        shouldNavigateToHome ? Pages.HOME_SCREEN : Pages.LOADING
-      }>
+      initialRouteName={Pages.HOME_SCREEN}>
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
-      {!navigationRef.current?.isReady() && (
-        <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
-      )}
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}
         component={NotificationScreen}
@@ -213,6 +192,7 @@ function LoanStackNavigator() {
     </Stack.Navigator>
   );
 }
+
 function OnboardingStackNavigator() {
   const Stack = createStackNavigator<OnboardingStackParamList>();
 
@@ -220,15 +200,19 @@ function OnboardingStackNavigator() {
     headerShown: false,
   };
   const { variant } = useTheme();
+
   return (
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={Pages.TIPS_SCREEN}>
+      initialRouteName={Pages.SPLASH}>
+      <Stack.Screen name={Pages.SPLASH} component={LoadingScreen} />
       <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
+      <Stack.Screen name={Navigator.APP} component={BottomTabNavigator} />
     </Stack.Navigator>
   );
 }
+
 function SimulatorStackNavigator() {
   const Stack = createStackNavigator<LoanSimulatorStackParamList>();
 
@@ -245,6 +229,7 @@ function SimulatorStackNavigator() {
     </Stack.Navigator>
   );
 }
+
 function ProfileStackNavigator() {
   const Stack = createStackNavigator<UserProfileStackParamList>();
 

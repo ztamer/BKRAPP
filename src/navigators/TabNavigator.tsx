@@ -8,29 +8,14 @@ import {
   UserFilledIcon,
   UserIcon,
 } from '@/components/atoms/Icons';
-import { Navigator, Pages } from '@/enums/Pages';
-import { StorageKeys } from '@/enums/StorageKeys';
+import { Navigator } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
-import { sharedLocalStorage } from '@/localStorage';
-import { navigateAndSimpleReset, navigationRef } from '@/navigators/utils';
-import { useTheme } from '@/theme';
+
 import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
-import {
-  NavigationContainer,
-  NavigationState,
-  ParamListBase,
-  RouteProp,
-} from '@react-navigation/native';
-import React, { useRef, useState } from 'react';
-import Animated, {
-  Layout as AnimatedLayout,
-  FadeIn,
-} from 'react-native-reanimated';
-
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ParamListBase, RouteProp } from '@react-navigation/native';
 import {
   LoanStackNavigator,
   MainStackNavigator,
@@ -45,44 +30,9 @@ const TAB_ICON_HEIGHT = moderateScale(30);
 const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
-const screensHiddenTabs = [
-  Pages.MAKE_PAYMENT,
-  Pages.CARD_VERIFICATION_PAGE,
-  Pages.SELECT_PAYMENT_CARD,
-  Pages.PAYMENT_CONFIRMATION,
-  Pages.PAYMENT_PAGE,
-] as string[];
-
 function BottomTabNavigator() {
-  const [currentRoute, setCurrentRoute] = useState<string | null>(null);
-  const { layout, navigationTheme, backgrounds } = useTheme();
-  const routeName = useRef<string>('');
-  const onNavigationContainerReady = (): void => {
-    routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
-    sharedLocalStorage.remove(StorageKeys.IS_RESTART);
-  };
   const { t } = useTranslation(['common']);
-  const getActiveRouteName = (
-    state: NavigationState | undefined,
-  ): string | undefined => {
-    if (!state) return undefined;
-    const route = state.routes[state?.index || 0];
 
-    if (route.state) {
-      //@ts-ignore
-      return getActiveRouteName(route.state);
-    }
-
-    return route.name;
-  };
-
-  const onStateChange = (state: NavigationState) => {
-    if (!state) return;
-    const currentRouteName = getActiveRouteName(state);
-    if (currentRouteName !== undefined) {
-      setCurrentRoute(currentRouteName);
-    }
-  };
   const tabScreenOptionStyle = ({
     route,
   }: {
@@ -133,54 +83,31 @@ function BottomTabNavigator() {
       tabBarActiveTintColor: ACTIVE_TAB_COLOR,
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
+
       tabBarStyle: {
         position: 'absolute',
         backgroundColor: '#F8FCFC',
         borderColor: '#F8F8F8',
         height: moderateScale(60),
         paddingBottom: 5,
-        display:
-          currentRoute && screensHiddenTabs.includes(currentRoute)
-            ? 'none'
-            : 'flex',
+        display: 'flex',
       },
       title: t(route.name, route.name),
     };
   };
 
   return (
-    <NavigationContainer
-      theme={navigationTheme}
-      ref={navigationRef}
-      onUnhandledAction={() => navigateAndSimpleReset(Pages.HOME_SCREEN)}
-      onReady={onNavigationContainerReady}
-      onStateChange={state => {
-        //@ts-ignore
-        onStateChange(state);
-      }}
-      independent>
-      <SafeAreaView>
-        <Animated.View
-          entering={FadeIn}
-          layout={AnimatedLayout.springify()}
-          style={[layout.fullHeight, backgrounds.base]}>
-          <Tab.Navigator
-            screenOptions={tabScreenOptionStyle}
-            initialRouteName={Navigator.HOME}>
-            <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
-            <Tab.Screen
-              name={Navigator.CALCULATOR}
-              component={SimulatorStackNavigator}
-            />
-            <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
-            <Tab.Screen
-              name={Navigator.PROFILE}
-              component={ProfileStackNavigator}
-            />
-          </Tab.Navigator>
-        </Animated.View>
-      </SafeAreaView>
-    </NavigationContainer>
+    <Tab.Navigator
+      screenOptions={tabScreenOptionStyle}
+      initialRouteName={Navigator.HOME}>
+      <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
+      <Tab.Screen
+        name={Navigator.CALCULATOR}
+        component={SimulatorStackNavigator}
+      />
+      <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
+      <Tab.Screen name={Navigator.PROFILE} component={ProfileStackNavigator} />
+    </Tab.Navigator>
   );
 }
 
