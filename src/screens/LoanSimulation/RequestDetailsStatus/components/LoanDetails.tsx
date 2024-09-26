@@ -9,11 +9,11 @@ import { InfoIcon } from '@/components/atoms/Icons';
 export default function LoanDetailsItem() {
   const loanRequest = useSelector(getLoanRequestSelector);
 
-  const amountApplied: number = loanRequest?.amountApplied ?? 0;
+  const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const adminFeesAmount: number = loanRequest?.adminFeesAmount ?? 0;
   const interestRate: number = loanRequest?.interestRate ?? 0;
-  const tenorApplied: number = loanRequest?.tenorApplied ?? 0;
-  const expectedInstallment: number = loanRequest?.expectedInstallment ?? 0;
+  const tenorApplied: number = loanRequest?.term ?? 0;
+  const expectedInstallment: number = loanRequest?.installmentAmount ?? 0;
 
   return (
     <View style={styles.container}>
@@ -50,7 +50,7 @@ export default function LoanDetailsItem() {
             Interest rate <InfoIcon />
           </Text>
           <Text style={styles.valueDetails}>
-            {(interestRate * 100).toFixed(2)}%
+            {(interestRate * 100).toFixed(0)}%
           </Text>
         </View>
 

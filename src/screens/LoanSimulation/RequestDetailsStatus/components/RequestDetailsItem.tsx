@@ -19,7 +19,7 @@ const RequestDetailsItem = ({
 }) => {
   const { gutters } = useTheme();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   const rotateAnimRequestDetails = useRef(new Animated.Value(0)).current;
 
@@ -92,7 +92,7 @@ const RequestDetailsItem = ({
                 {
                   currentLoanRequest?.financeApplicants[0]?.applicant
                     ?.dependent_first_name
-                }
+                }{' '}
                 {
                   currentLoanRequest?.financeApplicants[0]?.applicant
                     ?.dependent_last_name

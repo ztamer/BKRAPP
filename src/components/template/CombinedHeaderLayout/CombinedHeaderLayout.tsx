@@ -42,9 +42,9 @@ const CombinedHeaderLayout = ({
             weight={TextWeight.Bold}
             textAlign={textAlign ?? 'left'}
             style={[
-              headerTextStyle,
               isLoading ? layout.hide : null,
               { fontSize: moderateScale(24) },
+              headerTextStyle,
             ]}>
             {actionText}
           </BaseText>
