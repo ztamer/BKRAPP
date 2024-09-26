@@ -5,8 +5,7 @@ export const getBuildNumber = (): string => DeviceInfo.getBuildNumber();
 export const getDeviceID = (): string => DeviceInfo.getDeviceId();
 export const getDeviceUUIDAsString = (): string => {
   try {
-    return 'rachedtest100';
-    //return DeviceInfo.getUniqueIdSync();
+    return DeviceInfo.getUniqueIdSync();
   } catch (error) {
     console.error('Error getting device UUID:', error);
     return '';
