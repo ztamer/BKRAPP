@@ -36,9 +36,9 @@ import {
   IStartPaymentSessionResponse,
 } from './types';
 
-export const getCalculatorConfigAction = (name?: any) => ({
+export const getCalculatorConfigAction = (name?: any, loading = true) => ({
   type: GET_CALCULATOR_CONFIG_REQUEST,
-  payload: name,
+  payload: { name, loading },
 });
 
 export const successGetCalculatorConfigAction = (response?: any) => ({

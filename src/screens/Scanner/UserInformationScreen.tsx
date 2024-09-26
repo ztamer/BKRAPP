@@ -239,7 +239,7 @@ const UserInformationScreen = ({
   }, [task]);
 
   useEffect(() => {
-    dispatch(getCalculatorConfigAction({ name: 'EDUCATION_LOAN' }));
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
   }, []);
 
   useEffect(() => {

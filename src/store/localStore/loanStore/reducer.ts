@@ -70,7 +70,7 @@ export const loanReducer = produce(
         break;
 
       case GET_CALCULATOR_CONFIG_REQUEST:
-        draft.loading = true;
+        draft.loading = action.payload.loading;
         break;
       case GET_CALCULATOR_CONFIG_ERROR:
         draft.loading = false;
