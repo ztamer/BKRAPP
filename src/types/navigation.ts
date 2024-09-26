@@ -12,6 +12,7 @@ export type ApplicationStackParamList = {
   [Navigator.SIMULATOR]: NavigatorScreenParams<LoanSimulatorStackParamList>;
   [Navigator.PROFILE]: NavigatorScreenParams<UserProfileStackParamList>;
   [Navigator.LOANS]: NavigatorScreenParams<UserLoansStackParamList>;
+  [Navigator.PAYMENT]: NavigatorScreenParams<PaymentLoansStackParamList>;
   [Pages.SCANNER_SCREEN]: undefined;
   [Pages.SEARCH_SCREEN]: undefined;
   [Pages.REGISTRATION_SCREEN]: undefined;
@@ -54,22 +55,28 @@ export type UserProfileStackParamList = {
   [Pages.HOW_IT_WORKS]: undefined;
   [Pages.USER_PROFILE_DETAILS_SCREEN]: undefined;
   [Pages.PAYMENT_CARDS_SCREEN]: undefined;
+  [Pages.SAVED_CARDS_SCREEN]: undefined;
   [Pages.BRANCH_LOCATOR_SCREEN]: undefined;
-  [Pages.PAYMENT_METHODS]: undefined;
   [Pages.TERMS_CONDITIONS_SCREEN]: undefined;
-  [Pages.MANAGE_SAVED_CARDS]: undefined;
   [Pages.UPLOADED_DOCUMENTS]: undefined;
   [Pages.EDIT_PASSWORD]: undefined;
   [Pages.FAQ_SCREEN]: undefined;
   [Pages.EDIT_MOBILE_OR_EMAIL]: {
     isMobileEdit: boolean;
   };
+  [Pages.PAYMENT_METHODS]: undefined;
+  [Pages.SAVED_CARDS_SCREEN]: undefined;
 };
 
 export type UserLoansStackParamList = {
   [Pages.LOANS_LIST]: undefined;
   [Pages.LOAN_DETAILS]: undefined;
   [Pages.LOAN_REQUEST_DETAILS]: { item: LoanRequest };
+
+  [Pages.MY_LOANS]: undefined;
+};
+
+export type PaymentLoansStackParamList = {
   [Pages.MAKE_PAYMENT]: {
     isEarlySettlement: boolean;
   };
@@ -79,13 +86,13 @@ export type UserLoansStackParamList = {
   };
   [Pages.PAYMENT_PAGE]: {
     saveCard?: boolean;
+    isTestPayment?: boolean;
   };
   [Pages.PAYMENT_CONFIRMATION]: undefined;
   [Pages.CARD_VERIFICATION_PAGE]: {
     token: string;
     amount: number;
   };
-  [Pages.MY_LOANS]: undefined;
 };
 
 export type LoanSimulatorStackParamList = {
@@ -98,6 +105,9 @@ export type UserProfileScreenProps<T extends keyof UserProfileStackParamList> =
 export type UserLoansScreenProps<T extends keyof UserLoansStackParamList> =
   StackScreenProps<UserLoansStackParamList, T>;
 
+export type PaymentScreenProps<T extends keyof PaymentLoansStackParamList> =
+  StackScreenProps<PaymentLoansStackParamList, T>;
+
 export type LoanSimulatorScreenProps<
   T extends keyof LoanSimulatorStackParamList,
 > = StackScreenProps<LoanSimulatorStackParamList, T>;
@@ -107,7 +117,8 @@ export type AppParamList = UserLoansStackParamList &
   OnboardingStackParamList &
   OnboardingFeedbackStackParamList &
   UserProfileStackParamList &
-  LoanSimulatorStackParamList;
+  LoanSimulatorStackParamList &
+  PaymentLoansStackParamList;
 
 export type AppScreenProps<T extends keyof AppParamList> = StackScreenProps<
   AppParamList,

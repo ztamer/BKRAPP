@@ -10,7 +10,7 @@ import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { resetMakePaymentState } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -19,7 +19,7 @@ import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 const PaymentConfirmation = ({
   navigation,
-}: UserLoansScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
+}: AppScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
   const dispatch = useDispatch();

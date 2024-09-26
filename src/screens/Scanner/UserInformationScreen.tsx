@@ -49,6 +49,7 @@ import {
   hideLoaderAction,
   showLoaderAction,
 } from '@/store/localStore/globalLoader/action';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -169,7 +170,7 @@ const UserInformationScreen = ({
     }
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation, currentOnboardingStep]);
 

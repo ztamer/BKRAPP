@@ -89,7 +89,9 @@ const LoanAccordionDetails = ({
         />
         <LoanDetailInfo
           title={t('loan_details.interest_rate')}
-          content={loanDetails?.interestRate ?? 'N/A'}
+          content={
+            loanDetails?.interestRate ? `${loanDetails?.interestRate}%` : 'N/A'
+          }
         />
         <LoanDetailInfo
           title={t('loan_details.loan_duration')}

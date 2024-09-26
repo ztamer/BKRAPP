@@ -113,6 +113,7 @@ const common = () => {
       },
       borderSecondary: {
         borderColor: '#0D4261',
+        borderWidth: 2,
       },
       borderSecondaryReset: {
         borderColor: '#CCCCCC',

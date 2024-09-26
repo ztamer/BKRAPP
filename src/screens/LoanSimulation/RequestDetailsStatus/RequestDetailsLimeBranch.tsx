@@ -1,6 +1,13 @@
-import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
-import React from 'react';
-import { BaseButton, ImageVariant } from '@/components/atoms';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  Platform,
+  TouchableOpacity,
+} from 'react-native';
+import React, { useRef } from 'react';
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 
@@ -22,6 +29,12 @@ import {
 } from '@/store/localStore/loanStore/selectors';
 import { useSelector } from 'react-redux';
 import LoanDetailsItem from './components/LoanDetails';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+} from '@/components/template';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { useTranslation } from 'react-i18next';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -31,10 +44,12 @@ export default function RequestDetailsLimeBranch({
   const { fonts, layout, gutters } = useTheme();
   const loanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+  const ref = useRef<BottomSheetModal>();
+  const { t } = useTranslation();
 
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
-  const amountApplied: number = loanRequest?.amountApplied ?? 0;
+  const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
 
   const formatter = new Intl.NumberFormat('EGP');
 
@@ -69,7 +84,9 @@ export default function RequestDetailsLimeBranch({
             {`Congratulations, ${firstName}! Your loan has been approved!`}
           </Text>
 
-          <Text style={[fonts.size_16]}>Approved loan amount</Text>
+          <Text style={[fonts.size_16, { color: '#565656' }]}>
+            Approved loan amount
+          </Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
               {amount}
@@ -115,7 +132,13 @@ export default function RequestDetailsLimeBranch({
             <Text style={[fonts.bold, fonts.size_16]}>
               Original school payment request
             </Text>
-            <InfoIcon style={{ alignSelf: 'center' }} height={15} width={15} />
+            <TouchableOpacity
+              onPress={() => {
+                ref?.current?.present();
+              }}
+              style={{ alignSelf: 'center' }}>
+              <InfoIcon height={15} width={15} />
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -161,6 +184,39 @@ export default function RequestDetailsLimeBranch({
       </View>
 
       <Spacer height={moderateScale(100)} />
+
+      <BottomSheetContainer
+        name={'SCHOOL_REQUEST_PAYMENT'}
+        ref={ref}
+        enableDismissOnClose
+        onDismiss={() => ref?.current?.close()}
+        snapPoints={['25%']}>
+        <BottomSheetView>
+          <CombinedHeaderLayout
+            isLoading={false}
+            headerTextStyle={{ fontSize: moderateScale(20) }}
+            handleClose={() => {
+              ref?.current?.close();
+            }}
+            actionText={t('Original school payment req.')}>
+            <View
+              style={[
+                gutters.paddingHorizontal_10,
+                layout.justifyBetween,
+                gutters.rowGap_15,
+                { height: '85%' },
+              ]}>
+              <View>
+                <BaseText color={'gray500'} style={fonts.size_16}>
+                  {t(
+                    'Original school payment request is the proof of student enrollment in school.',
+                  )}
+                </BaseText>
+              </View>
+            </View>
+          </CombinedHeaderLayout>
+        </BottomSheetView>
+      </BottomSheetContainer>
     </ScrollView>
   );
 }
@@ -208,7 +264,7 @@ const styles = StyleSheet.create({
     gap: 10,
     borderRadius: 15,
     alignSelf: 'center',
-    marginVertical: moderateScale(25),
+    marginVertical: moderateScale(15),
   },
 
   buttonText: {

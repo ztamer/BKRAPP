@@ -4,7 +4,6 @@ import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect } from 'react';
 import { Linking, View } from 'react-native';
 
-import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import {
   BestDealsSection,
@@ -15,7 +14,6 @@ import {
 import QuestionCard from '@/components/organism/QuestionCard';
 import { BusinessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
-import { isIOS } from '@/helpers/utils';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
@@ -23,11 +21,11 @@ import { IMerchantType } from '@/types/schemas/merchant';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { useIsFocused } from '@react-navigation/native';
+import { Spacer } from '@/components/molecules';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -61,74 +59,72 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
-
   return (
     <BusinessProcessWrapper isHomeScreen withGreeting showSearchBtn>
-      <SafeAreaView>
-        <View
-          style={[
-            backgrounds.base,
-            borders.rounded_24,
-            gutters.marginBottom_24,
-            gutters.paddingVertical_14,
-            gutters.rowGap_20,
-          ]}>
-          {!isUserAuthenticated && (
-            <LoginCard
-              extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
-            />
-          )}
-          {isUserAuthenticated && loanRequest && (
-            <LoanCard
-              key={loanRequest.id}
-              loan={loanRequest}
-              customStyle={[gutters.marginHorizontal_20]}
-            />
-          )}
-          {isUserAuthenticated && !!activeLoans?.length && (
-            <LoansListCarousel
-              onPressViewDetails={() => {
-                navigation.navigate(Navigator.LOANS, {
-                  screen: Pages.LOAN_DETAILS,
-                });
-              }}
-            />
-          )}
-
-          <BestDealsSection showPagination onPress={() => {}} />
-          <FeaturedSection
-            style={[gutters.marginHorizontal_20]}
-            onPress={(item: any) => {
-              navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
-                orgDetails: item,
+      <View
+        style={[
+          backgrounds.base,
+          borders.rounded_24,
+          gutters.marginBottom_24,
+          gutters.paddingVertical_14,
+          gutters.rowGap_20,
+        ]}>
+        {!isUserAuthenticated && (
+          <LoginCard
+            extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
+          />
+        )}
+        {isUserAuthenticated && loanRequest && (
+          <LoanCard
+            key={loanRequest.id}
+            loan={loanRequest}
+            customStyle={[gutters.marginHorizontal_20]}
+          />
+        )}
+        {isUserAuthenticated && !!activeLoans?.length && (
+          <LoansListCarousel
+            onPressViewDetails={() => {
+              navigation.navigate(Navigator.LOANS, {
+                initial: false,
+                screen: Pages.LOAN_DETAILS,
               });
             }}
           />
-          <MerchantGroupsSection
-            onPress={id => handleMerchantSelected(id)}
-            style={[gutters.marginHorizontal_20]}
+        )}
+
+        <BestDealsSection showPagination onPress={() => {}} />
+        <FeaturedSection
+          style={[gutters.marginHorizontal_20]}
+          onPress={(item: any) => {
+            navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
+              orgDetails: item,
+            });
+          }}
+        />
+        <MerchantGroupsSection
+          onPress={id => handleMerchantSelected(id)}
+          style={[gutters.marginHorizontal_20]}
+        />
+        <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
+          <QuestionCard
+            title={t('home:try_loan_title')}
+            description={t('home:try_loan_description')}
+            buttonText={t('home:try_loan_button_text')}
+            buttonStyle={{ width: moderateScale(165) }}
+            onButtonPress={() =>
+              navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
+            }
           />
-          <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
-            <QuestionCard
-              title={t('home:try_loan_title')}
-              description={t('home:try_loan_description')}
-              buttonText={t('home:try_loan_button_text')}
-              buttonStyle={{ width: moderateScale(165) }}
-              onButtonPress={() =>
-                navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
-              }
-            />
-            <QuestionCard
-              title={t('home:entity_not_found_title')}
-              description={t('home:entity_not_found_description')}
-              buttonText={t('home:entity_not_found_button_text')}
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              onButtonPress={() => Linking.openURL(`tel:${999999}`)}
-            />
-          </View>
+          <QuestionCard
+            title={t('home:entity_not_found_title')}
+            description={t('home:entity_not_found_description')}
+            buttonText={t('home:entity_not_found_button_text')}
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+          />
+          <Spacer height={moderateScale(120)} />
         </View>
-        <Spacer height={moderateScale(isIOS ? 110 : 200)} />
-      </SafeAreaView>
+      </View>
     </BusinessProcessWrapper>
   );
 }

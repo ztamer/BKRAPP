@@ -1,4 +1,5 @@
 import {
+  errorDeleteSavedCard,
   errorFetchDocumentsAction,
   errorGetDocumentByIdAction,
   errorGetFAQsAction,
@@ -7,9 +8,11 @@ import {
   errorGetValifyTokenAction,
   errorUpdatePasswordAction,
   errorUpdateProfileAction,
+  errorUpdateSavedCard,
   errorUploadDocumentAction,
   getTermsConditionsByNameErrorAction,
   getTermsConditionsByNameSuccessAction,
+  successDeleteSavedCard,
   successFetchDocumentsAction,
   successGetDocumentByIdAction,
   successGetFAQsAction,
@@ -19,9 +22,11 @@ import {
   successGetValifyTokenAction,
   successUpdatePasswordAction,
   successUpdateProfileAction,
+  successUpdateSavedCard,
   successUploadDocumentAction,
 } from '@/store/localStore/userIdentityStore/action';
 import {
+  DELETE_SAVED_CARD,
   FETCH_DOCUMENT,
   GET_DOCUMENT_BY_ID,
   GET_FAQS,
@@ -32,17 +37,23 @@ import {
   GET_VALIFY_CONFIG,
   UPDATE_PASSWORD,
   UPDATE_PROFILE,
+  UPDATE_SAVED_CARD,
   UPLOAD_DOCUMENT,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
 import { ISavedUserMasterCard } from '@/types/schemas/card';
+import { SagaPayload } from '@/types/schemas/sagaPayload';
 import {
   IApplicationContext,
   LoggerService,
 } from '@platform/rise-frontend-core';
 import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
-import { ValifyConfigResponse } from './types';
+import {
+  IDeleteSavedCard,
+  IUpdateSavedCard,
+  ValifyConfigResponse,
+} from './types';
 
 function* getIdentityVerificationToken(
   data: AnyAction,
@@ -219,6 +230,28 @@ function* fetchValifyConfig(): Generator<any, any, any> {
   }
 }
 
+function* updateSavedCard({
+  payload,
+}: SagaPayload<IUpdateSavedCard>): Generator<any, any, any> {
+  try {
+    yield put(successUpdateSavedCard(payload));
+  } catch (e) {
+    yield put(errorUpdateSavedCard(e));
+    LoggerService.error(e);
+  }
+}
+
+function* deleteSavedCard({
+  payload,
+}: SagaPayload<IDeleteSavedCard>): Generator<any, any, any> {
+  try {
+    yield put(successDeleteSavedCard(payload));
+  } catch (e) {
+    yield put(errorDeleteSavedCard(e));
+    LoggerService.error(e);
+  }
+}
+
 export function* UserIdentitySagas() {
   yield takeEvery(GET_TOKEN, getIdentityVerificationToken);
   yield takeEvery(GET_FAQS, fetchFAQsList);
@@ -231,4 +264,6 @@ export function* UserIdentitySagas() {
   yield takeEvery(GET_DOCUMENT_BY_ID, fetchDocumentContent);
   yield takeEvery(GET_VALIFY_CONFIG, fetchValifyConfig);
   yield takeEvery(GET_TERMS_CONDITIONS_BY_NAME, fetchTermsAndConditionsByName);
+  yield takeEvery(UPDATE_SAVED_CARD, updateSavedCard);
+  yield takeEvery(DELETE_SAVED_CARD, deleteSavedCard);
 }

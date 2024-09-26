@@ -3,6 +3,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import {
   AdvancePayment,
   BranchLocatorScreen,
+  CardVerificationScreen,
   ChangeMobileNumberOrEmail,
   DependentDetails,
   EditEmailMobile,
@@ -12,10 +13,10 @@ import {
   LoadingScreen,
   LoanRequestDetails,
   LoansDetailsScreen,
+  LoanSimulationScreen,
   LoansListScreen,
   LoanValidationScreen,
   MakePayment,
-  ManageSavedCards,
   MerchantDetailsScreen,
   MerchantListScreen,
   MyLoansScreen,
@@ -26,6 +27,7 @@ import {
   PaymentScreen,
   ProfileScreen,
   RegistrationScreen,
+  SavedCardsScreen,
   Scanner,
   SearchMerchant,
   SelectPaymentCard,
@@ -34,8 +36,6 @@ import {
   UploadedDocuments,
   UserInformationScreen,
   UserProfileDetails,
-  CardVerificationScreen,
-  LoanSimulationScreen,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
@@ -54,6 +54,7 @@ import {
   LoanSimulatorStackParamList,
   OnboardingFeedbackStackParamList,
   OnboardingStackParamList,
+  PaymentLoansStackParamList,
   UserLoansStackParamList,
   UserProfileStackParamList,
 } from '@/types/navigation';
@@ -118,7 +119,6 @@ function MainStackNavigator() {
         name={Pages.USER_INFORMATION_SCREEN}
         component={UserInformationScreen}
       />
-      <Stack.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
       <Stack.Screen
         name={Navigator.SIMULATOR}
         component={SimulatorStackNavigator}
@@ -170,7 +170,12 @@ function LoanStackNavigator() {
   };
   const { variant } = useTheme();
   return (
-    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+    <Stack.Navigator
+      key={variant}
+      screenOptions={screenOptionStyle}
+      initialRouteName={
+        isUserAuthenticated ? Pages.LOANS_LIST : Pages.MY_LOANS
+      }>
       {!isUserAuthenticated ? (
         <Stack.Screen name={Pages.MY_LOANS} component={MyLoansScreen} />
       ) : (
@@ -183,24 +188,6 @@ function LoanStackNavigator() {
           <Stack.Screen
             name={Pages.LOAN_REQUEST_DETAILS}
             component={LoanRequestDetails}
-          />
-          <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
-          <Stack.Screen
-            name={Pages.SELECT_PAYMENT_CARD}
-            component={SelectPaymentCard}
-          />
-          <Stack.Screen
-            name={Pages.ADVANCE_PAYMENT}
-            component={AdvancePayment}
-          />
-          <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
-          <Stack.Screen
-            name={Pages.CARD_VERIFICATION_PAGE}
-            component={CardVerificationScreen}
-          />
-          <Stack.Screen
-            name={Pages.PAYMENT_CONFIRMATION}
-            component={PaymentScreen}
           />
         </Stack.Group>
       )}
@@ -271,10 +258,7 @@ function ProfileStackNavigator() {
         component={BranchLocatorScreen}
       />
       <Stack.Screen name={Pages.FAQ_SCREEN} component={FAQsScreen} />
-      <Stack.Screen
-        name={Pages.PAYMENT_METHODS}
-        component={PaymentMethodsScreen}
-      />
+
       <Stack.Screen
         name={Pages.TERMS_CONDITIONS_SCREEN}
         component={TermsAndConditionsScreen}
@@ -283,16 +267,51 @@ function ProfileStackNavigator() {
         name={Pages.UPLOADED_DOCUMENTS}
         component={UploadedDocuments}
       />
-      <Stack.Screen
-        name={Pages.MANAGE_SAVED_CARDS}
-        component={ManageSavedCards}
-      />
       <Stack.Screen name={Pages.HOW_IT_WORKS} component={HowItWorks} />
       <Stack.Screen
         name={Pages.EDIT_MOBILE_OR_EMAIL}
         component={EditEmailMobile}
       />
       <Stack.Screen name={Pages.EDIT_PASSWORD} component={EditPassword} />
+      <Stack.Screen
+        name={Pages.PAYMENT_METHODS}
+        component={PaymentMethodsScreen}
+      />
+      <Stack.Screen
+        name={Pages.SAVED_CARDS_SCREEN}
+        component={SavedCardsScreen}
+      />
+    </Stack.Navigator>
+  );
+}
+
+function PaymentStackNavigator() {
+  const Stack = createStackNavigator<PaymentLoansStackParamList>();
+
+  const screenOptionStyle = {
+    headerShown: false,
+  };
+  const { variant } = useTheme();
+
+  return (
+    <Stack.Navigator key={variant} screenOptions={screenOptionStyle}>
+      <Stack.Group>
+        <Stack.Screen name={Pages.MAKE_PAYMENT} component={MakePayment} />
+        <Stack.Screen
+          name={Pages.SELECT_PAYMENT_CARD}
+          component={SelectPaymentCard}
+        />
+        <Stack.Screen name={Pages.ADVANCE_PAYMENT} component={AdvancePayment} />
+        <Stack.Screen name={Pages.PAYMENT_PAGE} component={PaymentPage} />
+        <Stack.Screen
+          name={Pages.CARD_VERIFICATION_PAGE}
+          component={CardVerificationScreen}
+        />
+        <Stack.Screen
+          name={Pages.PAYMENT_CONFIRMATION}
+          component={PaymentScreen}
+        />
+      </Stack.Group>
     </Stack.Navigator>
   );
 }
@@ -301,6 +320,7 @@ export {
   LoanStackNavigator,
   MainStackNavigator,
   OnboardingStackNavigator,
+  PaymentStackNavigator,
   ProfileStackNavigator,
   SimulatorStackNavigator,
 };

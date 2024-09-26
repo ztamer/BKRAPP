@@ -6,13 +6,13 @@ import Stepper from '@/components/molecules/Stepper';
 import { InstallmentItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
 import { CURRENCY } from '@/enums/Currencies';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import React from 'react';
@@ -21,9 +21,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import LoanAccordionDetails from './LoanAcordionDetails';
 
-const LoanDetails = ({
-  navigation,
-}: UserLoansScreenProps<Pages.LOAN_DETAILS>) => {
+const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
@@ -65,10 +63,12 @@ const LoanDetails = ({
   const handlePayBtn =
     (loanId: number | undefined, earlySettlement = false) =>
     () => {
-      if (!loanId) return;
-      if (!selectedLoanItem) return;
-      navigation.navigate(Pages.MAKE_PAYMENT, {
-        isEarlySettlement: earlySettlement,
+      if (!loanId && !selectedLoanItem) return;
+      navigation.navigate(Navigator.PAYMENT, {
+        screen: Pages.MAKE_PAYMENT,
+        params: {
+          isEarlySettlement: earlySettlement,
+        },
       });
     };
 
