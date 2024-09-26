@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import { formatCurrency } from '@/helpers/utils';
 
 export enum LoanStatusEnum {
   BLOCKED = 'BLOCKED',
@@ -123,7 +124,10 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalAccordedAmount'],
+          amount: formatCurrency(
+            Number(loan?.['principalAccordedAmount']),
+            true,
+          ),
         };
         statusProps.onButtonPress = () => {
           if (
@@ -153,7 +157,10 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalAccordedAmount'],
+          amount: formatCurrency(
+            Number(loan?.['principalAccordedAmount']),
+            true,
+          ),
         };
         break;
       }
@@ -180,7 +187,10 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalApprovedAmount'],
+          amount: formatCurrency(
+            Number(loan?.['principalApprovedAmount']),
+            true,
+          ),
         };
         statusProps.onButtonPress = () =>
           navigationRef?.current?.navigate(

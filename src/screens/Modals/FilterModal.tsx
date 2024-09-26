@@ -170,7 +170,6 @@ const FilterModal = ({
     universitiesList?.forEach(item => {
       if (item.merchantBranchAcademicYears) {
         item.merchantBranchAcademicYears.forEach(year => {
-          //@typescript-eslint/no-shadow
           if (year.minTuition !== undefined && year.maxTuition !== undefined) {
             // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             minTuitionFee = Math.min(minTuitionFee, year.minTuition);
