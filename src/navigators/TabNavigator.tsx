@@ -25,8 +25,8 @@ import {
 import { useTranslation } from 'react-i18next';
 
 const Tab = createBottomTabNavigator();
-const TAB_ICON_WIDTH = moderateScale(35);
-const TAB_ICON_HEIGHT = moderateScale(30);
+const TAB_ICON_WIDTH = moderateScale(25);
+const TAB_ICON_HEIGHT = moderateScale(25);
 const ACTIVE_TAB_COLOR = '#006A73';
 const INACTIVE_TAB_COLOR = '#2D3648';
 
@@ -41,56 +41,51 @@ function BottomTabNavigator() {
   }): BottomTabNavigationOptions => {
     return {
       tabBarIcon: ({ focused }) => {
-        let icon;
+        let Icon;
         switch (route.name) {
           case Navigator.HOME:
-            icon = focused ? (
-              <HomeFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <NavHomeIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? HomeFilledIcon : NavHomeIcon;
             break;
           case Navigator.CALCULATOR:
-            icon = focused ? (
-              <CalculatorFilledIcon
-                width={TAB_ICON_WIDTH}
-                height={TAB_ICON_HEIGHT}
-              />
-            ) : (
-              <CalculatorIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? CalculatorFilledIcon : CalculatorIcon;
             break;
           case Navigator.LOANS:
-            icon = focused ? (
-              <LoanFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <LoanIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? LoanFilledIcon : LoanIcon;
             break;
           case Navigator.PROFILE:
-            icon = focused ? (
-              <UserFilledIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            ) : (
-              <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />
-            );
+            Icon = focused ? UserFilledIcon : UserIcon;
             break;
           default:
-            icon = <UserIcon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
+            Icon = UserIcon;
             break;
         }
-        return icon;
+        return <Icon width={TAB_ICON_WIDTH} height={TAB_ICON_HEIGHT} />;
       },
       tabBarActiveTintColor: ACTIVE_TAB_COLOR,
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
 
       tabBarStyle: {
-        position: 'absolute',
-        backgroundColor: '#F8FCFC',
+        backgroundColor: 'red',
         borderColor: '#F8F8F8',
-        height: moderateScale(60),
-        paddingBottom: 5,
+        height: moderateScale(88),
+        paddingBottom: 13,
         display: 'flex',
+      },
+      tabBarItemStyle: {
+        backgroundColor: 'green',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        padding: 0,
+        margin: 0,
+        rowGap: 0,
+      },
+      tabBarLabelStyle: {
+        backgroundColor: 'yellow',
+      },
+      tabBarIconStyle: {
+        backgroundColor: 'blue',
       },
       title: t(route.name, route.name),
     };

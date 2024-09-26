@@ -64,71 +64,68 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
 
   return (
     <BusinessProcessWrapper isHomeScreen withGreeting showSearchBtn>
-      <SafeAreaView>
-        <View
-          style={[
-            backgrounds.base,
-            borders.rounded_24,
-            gutters.marginBottom_24,
-            gutters.paddingVertical_14,
-            gutters.rowGap_20,
-          ]}>
-          {!isUserAuthenticated && (
-            <LoginCard
-              extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
-            />
-          )}
-          {isUserAuthenticated && loanRequest && (
-            <LoanCard
-              key={loanRequest.id}
-              loan={loanRequest}
-              customStyle={[gutters.marginHorizontal_20]}
-            />
-          )}
-          {isUserAuthenticated && !!activeLoans?.length && (
-            <LoansListCarousel
-              onPressViewDetails={() => {
-                navigation.navigate(Navigator.LOANS, {
-                  screen: Pages.LOAN_DETAILS,
-                });
-              }}
-            />
-          )}
-
-          <BestDealsSection showPagination onPress={() => {}} />
-          <FeaturedSection
-            style={[gutters.marginHorizontal_20]}
-            onPress={(item: any) => {
-              navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
-                orgDetails: item,
+      <View
+        style={[
+          backgrounds.base,
+          borders.rounded_24,
+          gutters.marginBottom_24,
+          gutters.paddingVertical_14,
+          gutters.rowGap_20,
+        ]}>
+        {!isUserAuthenticated && (
+          <LoginCard
+            extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
+          />
+        )}
+        {isUserAuthenticated && loanRequest && (
+          <LoanCard
+            key={loanRequest.id}
+            loan={loanRequest}
+            customStyle={[gutters.marginHorizontal_20]}
+          />
+        )}
+        {isUserAuthenticated && !!activeLoans?.length && (
+          <LoansListCarousel
+            onPressViewDetails={() => {
+              navigation.navigate(Navigator.LOANS, {
+                screen: Pages.LOAN_DETAILS,
               });
             }}
           />
-          <MerchantGroupsSection
-            onPress={id => handleMerchantSelected(id)}
-            style={[gutters.marginHorizontal_20]}
+        )}
+
+        <BestDealsSection showPagination onPress={() => {}} />
+        <FeaturedSection
+          style={[gutters.marginHorizontal_20]}
+          onPress={(item: any) => {
+            navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
+              orgDetails: item,
+            });
+          }}
+        />
+        <MerchantGroupsSection
+          onPress={id => handleMerchantSelected(id)}
+          style={[gutters.marginHorizontal_20]}
+        />
+        <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
+          <QuestionCard
+            title={t('home:try_loan_title')}
+            description={t('home:try_loan_description')}
+            buttonText={t('home:try_loan_button_text')}
+            buttonStyle={{ width: moderateScale(165) }}
+            onButtonPress={() =>
+              navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
+            }
           />
-          <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
-            <QuestionCard
-              title={t('home:try_loan_title')}
-              description={t('home:try_loan_description')}
-              buttonText={t('home:try_loan_button_text')}
-              buttonStyle={{ width: moderateScale(165) }}
-              onButtonPress={() =>
-                navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
-              }
-            />
-            <QuestionCard
-              title={t('home:entity_not_found_title')}
-              description={t('home:entity_not_found_description')}
-              buttonText={t('home:entity_not_found_button_text')}
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              onButtonPress={() => Linking.openURL(`tel:${999999}`)}
-            />
-          </View>
+          <QuestionCard
+            title={t('home:entity_not_found_title')}
+            description={t('home:entity_not_found_description')}
+            buttonText={t('home:entity_not_found_button_text')}
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+          />
         </View>
-        <Spacer height={moderateScale(isIOS ? 110 : 200)} />
-      </SafeAreaView>
+      </View>
     </BusinessProcessWrapper>
   );
 }
