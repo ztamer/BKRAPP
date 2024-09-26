@@ -63,7 +63,7 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const { t } = useTranslation();
-  const { layout, common, backgrounds, colors } = useTheme();
+  const { layout, common, backgrounds, colors, gutters } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -429,36 +429,48 @@ const LoanSimulationScreen = ({
             : Dim.getFullHeight() - moderateScale(120),
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <Stepper steps={stepper} />
+        <View style={gutters.paddingHorizontal_20}>
+          <Stepper steps={stepper} />
+        </View>
       )}
-      <TaskLoading
-        fallback={
-          <View
-            style={[
-              layout.fullHeight,
-              layout.fullWidth,
-              layout.justifyCenter,
-              layout.itemsCenter,
-            ]}>
-            <Loader />
-          </View>
-        }>
-        <TaskScreen
-          taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-          task={task}
-          ocrUser={loanRequestAdditionalData}
-          onCustomEvent={handleCustomEvent}
-          bgColor={
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? colors.surfaceLime
-              : undefined
-          }
-          submissionData={{
-            ...loanRequestAdditionalData,
-            ...userData,
-          }}
-        />
-      </TaskLoading>
+      <View
+        style={{
+          paddingHorizontal:
+            currentOnboardingStep !==
+            (OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM ||
+              OnboardingForms.PAYMENT_PLAN)
+              ? 10
+              : 0,
+        }}>
+        <TaskLoading
+          fallback={
+            <View
+              style={[
+                layout.fullHeight,
+                layout.fullWidth,
+                layout.justifyCenter,
+                layout.itemsCenter,
+              ]}>
+              <Loader />
+            </View>
+          }>
+          <TaskScreen
+            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+            task={task}
+            ocrUser={loanRequestAdditionalData}
+            onCustomEvent={handleCustomEvent}
+            bgColor={
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                ? colors.surfaceLime
+                : undefined
+            }
+            submissionData={{
+              ...loanRequestAdditionalData,
+              ...userData,
+            }}
+          />
+        </TaskLoading>
+      </View>
 
       {renderBottomSheets}
     </View>
