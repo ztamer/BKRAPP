@@ -23,6 +23,8 @@ import {
   SimulatorStackNavigator,
 } from './StackNavigator';
 import { useTranslation } from 'react-i18next';
+import useTheme from '@/theme/hooks/useTheme';
+import { StyleSheet } from 'react-native';
 
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(25);
@@ -65,17 +67,11 @@ function BottomTabNavigator() {
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
 
-      tabBarStyle: {
-        backgroundColor: '#F8FCFC',
-        borderColor: '#F8F8F8',
-        height: moderateScale(88),
-        paddingBottom: 13,
-        paddingTop: 8,
-        display: 'flex',
-      },
+      tabBarStyle: tabNavigatorStyles.tabBarStyle,
       tabBarItemStyle: {
         display: 'flex',
         flexDirection: 'column',
+        rowGap: 4,
         flex: 1,
       },
       tabBarLabelStyle: {
@@ -88,9 +84,10 @@ function BottomTabNavigator() {
       title: t(route.name, route.name),
     };
   };
-
+  const { variant } = useTheme();
   return (
     <Tab.Navigator
+      key={variant}
       screenOptions={tabScreenOptionStyle}
       initialRouteName={Navigator.HOME}>
       <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
@@ -105,3 +102,13 @@ function BottomTabNavigator() {
 }
 
 export default BottomTabNavigator;
+export const tabNavigatorStyles = StyleSheet.create({
+  tabBarStyle: {
+    backgroundColor: '#F8FCFC',
+    borderColor: '#F8F8F8',
+    paddingBottom: 0,
+    paddingTop: 8,
+    height: 75,
+    display: 'flex',
+  },
+});

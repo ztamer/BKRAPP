@@ -4,7 +4,6 @@ import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect } from 'react';
 import { Linking, View } from 'react-native';
 
-import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import {
   BestDealsSection,
@@ -15,7 +14,6 @@ import {
 import QuestionCard from '@/components/organism/QuestionCard';
 import { BusinessProcessWrapper } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
-import { isIOS } from '@/helpers/utils';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
@@ -23,7 +21,6 @@ import { IMerchantType } from '@/types/schemas/merchant';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
@@ -61,7 +58,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
-
   return (
     <BusinessProcessWrapper isHomeScreen withGreeting showSearchBtn>
       <View

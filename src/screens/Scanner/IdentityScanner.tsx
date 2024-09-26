@@ -21,6 +21,7 @@ import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/a
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 function IdentityScanner({
   navigation,
@@ -47,7 +48,7 @@ function IdentityScanner({
 
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, []);
 

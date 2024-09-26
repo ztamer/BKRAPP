@@ -79,9 +79,7 @@ function BusinessProcessWrapper({
               ? gutters.paddingTop_180
               : gutters.paddingTop_160,
             gutters.paddingBottom_40,
-            isHomeScreen && isIOS
-              ? gutters.negative_marginTop_80
-              : gutters.negative_marginTop_5,
+            gutters.negative_marginTop_5,
           ]}>
           <View>{children}</View>
         </Animated.ScrollView>
