@@ -148,7 +148,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
         />
       </View>
       <RequestDetailsItem isAccordion />
-
+      <SupportingDocs />
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
         <BaseButton
           labelStyle={{ color: '#C3D72D' }}
@@ -161,9 +161,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           label={'Find Nearest Branch'}
         />
       </View>
-      <View style={[gutters.marginHorizontal_15]}>
-        <SupportingDocs />
-      </View>
+
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );

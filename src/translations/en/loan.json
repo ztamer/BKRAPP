@@ -204,7 +204,7 @@
       "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "View Required Documents"
     },
-    "DOCUMENT_REQUIRED": {
+    "DOCUMENTS_REQUIRED": {
       "title": "Your loan is approved",
       "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "View Required Documents"

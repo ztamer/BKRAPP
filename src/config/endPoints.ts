@@ -305,7 +305,7 @@ export const APIS = {
       GET_LOAN_SUPPORTING_DOCS: {
         url: `${API_BASIC_URL.SECURED_API}application/enhancement/files`,
         method: 'GET',
-        useMock: false,
+        useMock: false, //
         mock: LoansMock.UploadedDocuments,
       },
     },

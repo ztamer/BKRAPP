@@ -1,8 +1,3 @@
-import {
-  BaseText,
-  TextVariant,
-  TextWeight,
-} from '@/components/atoms/BaseText/BaseText';
 import { getLoanSupportingDocs } from '@/store/localStore/loanStore/action';
 import {
   getLoanRequestSelector,
@@ -11,18 +6,27 @@ import {
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { Loan } from '@/types/schemas/loan';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import {
+  Animated,
+  SectionList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import SingleSupportingDocItem from './SingleSupportingDocItem';
+import { DropDownArrowIconRequestDetails } from '@/components/atoms/Icons';
 
 const SupportingDocs = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
-  const { gutters } = useTheme();
+  const { gutters, fonts } = useTheme();
   const currentLoanRequest: Loan = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     if (currentLoanRequest?.transactionRef)
@@ -49,32 +53,72 @@ const SupportingDocs = () => {
     );
 
     return Object.entries(grouped).map(([category, docs]) => ({
-      category,
-      docs,
+      title: category,
+      data: docs,
     }));
   }, [loanSupportingDocs]);
+  const rotateAnim = useRef(new Animated.Value(0)).current;
 
+  useEffect(() => {
+    Animated.timing(rotateAnim, {
+      toValue: isExpanded ? 1 : 0,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+  }, [isExpanded, rotateAnim]);
+
+  const rotate = rotateAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '180deg'],
+  });
   return (
     groupedSupportingDocs.length > 0 && (
       <View>
-        <BaseText
-          variant={TextVariant.L}
-          weight={TextWeight.Bold}
-          style={[gutters.marginBottom_20]}>
-          {t('LOAN_SUPPORTING_DOCS')}
-        </BaseText>
-        {groupedSupportingDocs.map((v, k) => (
-          <View key={k} style={[gutters.rowGap_12]}>
-            <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-              {v.category}
-            </BaseText>
-            {v.docs.map((doc: SupportingDocument, i: number) => (
-              <SingleSupportingDocItem supportingDoc={doc} key={i} />
-            ))}
+        <View
+          style={[
+            styles.headerDetails,
+            gutters.marginHorizontal_20,
+            gutters.marginTop_20,
+          ]}>
+          <Text style={styles.header}>{t('LOAN_SUPPORTING_DOCS')}</Text>
+          <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
+            <Animated.View style={{ transform: [{ rotate }] }}>
+              <DropDownArrowIconRequestDetails />
+            </Animated.View>
+          </TouchableOpacity>
+        </View>
+        {isExpanded && (
+          <View style={[gutters.marginHorizontal_20]}>
+            <SectionList
+              sections={groupedSupportingDocs}
+              keyExtractor={item => item.id}
+              renderItem={({ item, index }) => (
+                <SingleSupportingDocItem supportingDoc={item} key={index} />
+              )}
+              ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+              renderSectionHeader={({ section: { title } }) => (
+                <View style={[gutters.marginVertical_20]}>
+                  <Text style={[fonts.bold, fonts.size_16]}>{title}</Text>
+                </View>
+              )}
+            />
           </View>
-        ))}
+        )}
       </View>
     )
   );
 };
 export default SupportingDocs;
+
+const styles = StyleSheet.create({
+  header: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  headerDetails: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+});

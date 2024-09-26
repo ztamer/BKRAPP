@@ -182,9 +182,14 @@ export const useLoanAlertProps = (
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
           amount: loan?.['principalApprovedAmount'],
         };
-        statusProps.onButtonPress = () => {
-          props?.presentRequiredDocs?.();
-        };
+        statusProps.onButtonPress = () =>
+          navigationRef?.current?.navigate(
+            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+            {
+              loan,
+              type: loan.status,
+            },
+          );
         break;
       }
       case LoanStatusEnum.RISK_AGENT_REVIEW:
