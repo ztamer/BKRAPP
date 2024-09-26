@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import useTimeout from './useTimeout';
 
 //in case of needing to block other navigaor, use store
-const useBlockNavigation = (condition?: boolean) => {
+const useBlockNavigation = (condition = false) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();

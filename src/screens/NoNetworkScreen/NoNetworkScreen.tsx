@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-const NoNeworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
+const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { t } = useTranslation('common');
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
@@ -85,4 +85,4 @@ const NoNeworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   );
 };
 
-export default NoNeworkScreen;
+export default NoNetworkScreen;
