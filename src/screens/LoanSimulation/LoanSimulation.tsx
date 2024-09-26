@@ -229,7 +229,7 @@ const LoanSimulationScreen = ({
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(
-            successScreenMap[task.data.successScreen as SuccessScreenKey],
+            successScreenMap[task?.data.successScreen as SuccessScreenKey],
           );
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
@@ -328,6 +328,7 @@ const LoanSimulationScreen = ({
 
   const renderBottomSheets = (
     <>
+      {/* Marital status bottomsheet */}
       <BottomSheetContainer
         name={Modals.EDIT_MARTIAL_STATUS}
         ref={editMartialStatusRef}
@@ -350,6 +351,7 @@ const LoanSimulationScreen = ({
         </BottomSheetView>
       </BottomSheetContainer>
 
+      {/* Terms and conditions */}
       <BottomSheetContainer
         name={Modals.TERMS_AND_CONDITIONS}
         ref={termsAndConditionsRef}
@@ -373,6 +375,7 @@ const LoanSimulationScreen = ({
         </BottomSheetView>
       </BottomSheetContainer>
 
+      {/* Interest rate bottomsheet */}
       <BottomSheetContainer
         name={Modals.TRIGGER_INTEREST_RATE}
         ref={triggerInterestRate}
@@ -388,6 +391,7 @@ const LoanSimulationScreen = ({
         />
       </BottomSheetContainer>
 
+      {/* Edit address bottomsheet */}
       <BottomSheetContainer
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
@@ -403,11 +407,13 @@ const LoanSimulationScreen = ({
             isLoading={false}
             handleClose={() => editAddressRef?.current?.close()}
             actionText={'Edit Address'}>
-            <EditAddress
-              defaultGov={task?.data?.form_governorate}
-              governorateList={governorateList}
-              updateAddressData={updateAddressData}
-            />
+            <View style={layout.fullHeight}>
+              <EditAddress
+                defaultGov={task?.data?.form_governorate}
+                governorateList={governorateList}
+                updateAddressData={updateAddressData}
+              />
+            </View>
           </CombinedHeaderLayout>
         </BottomSheetView>
       </BottomSheetContainer>
@@ -438,6 +444,9 @@ const LoanSimulationScreen = ({
           paddingHorizontal:
             currentOnboardingStep !==
             (OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM ||
+              OnboardingForms.LOAN_SIMULATION_FORM ||
+              OnboardingForms.REGISTRATION_FORM ||
+              OnboardingForms.VALIFY_FORM ||
               OnboardingForms.PAYMENT_PLAN)
               ? 10
               : 0,
@@ -471,8 +480,6 @@ const LoanSimulationScreen = ({
           />
         </TaskLoading>
       </View>
-
-      {renderBottomSheets}
     </View>
   );
 
@@ -492,6 +499,7 @@ const LoanSimulationScreen = ({
       customBackAction={customBackAction}
       isDisplayingBottomSheet>
       {children}
+      {renderBottomSheets}
     </SafeScreen>
   );
 };

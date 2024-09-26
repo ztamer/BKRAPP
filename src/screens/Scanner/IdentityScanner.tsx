@@ -74,7 +74,9 @@ function IdentityScanner({
         </View>
       ) : (
         <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
-          <Stepper steps={steps} />
+          <View style={{ paddingHorizontal: 20 }}>
+            <Stepper steps={steps} />
+          </View>
           <View style={[gutters.marginVertical_20]}>
             <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
               <BaseText variant={TextVariant.H1} textAlign={'left'}>

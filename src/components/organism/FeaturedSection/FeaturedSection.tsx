@@ -51,6 +51,8 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
     />
   );
 
+  if (!features && !featuresLoading) return null;
+
   return (
     <View>
       <View

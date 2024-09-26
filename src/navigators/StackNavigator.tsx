@@ -46,7 +46,7 @@ import ProcessErrorScreen from '@/screens/LoanSimulation/FeedbackScreens/Process
 import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
-import NoNeworkScreen from '@/screens/NoNeworkScreen/NoNeworkScreen';
+import NoNetworkScreen from '@/screens/NoNetworkScreen/NoNetworkScreen';
 import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useTheme } from '@/theme';
 import {
@@ -143,7 +143,7 @@ function MainStackNavigator() {
           component={SubmitSuccessScreen}
         />
       </Stack.Group>
-      <Stack.Screen name={Pages.NO_NETWORK} component={NoNeworkScreen} />
+      <Stack.Screen name={Pages.NO_NETWORK} component={NoNetworkScreen} />
       <Stack.Screen name={Pages.PROCESS_ERROR} component={ProcessErrorScreen} />
       <Stack.Screen
         name={Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN}
