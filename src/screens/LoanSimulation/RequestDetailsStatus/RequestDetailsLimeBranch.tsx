@@ -21,7 +21,6 @@ import {
   loanSupportingDocsSelector,
 } from '@/store/localStore/loanStore/selectors';
 import { useSelector } from 'react-redux';
-import { formatCurrency } from '@/helpers/utils';
 import LoanDetailsItem from './components/LoanDetails';
 
 export default function RequestDetailsLimeBranch({
@@ -36,6 +35,10 @@ export default function RequestDetailsLimeBranch({
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number = loanRequest?.amountApplied ?? 0;
+
+  const formatter = new Intl.NumberFormat('EGP');
+
+  const amount = formatter.format(amountApplied).replaceAll(' ', ',');
 
   return (
     <ScrollView>
@@ -69,7 +72,7 @@ export default function RequestDetailsLimeBranch({
           <Text style={[fonts.size_16]}>Approved loan amount</Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              {formatCurrency(amountApplied, true)}
+              {amount}
               <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
             </Text>
             <ImageVariant
