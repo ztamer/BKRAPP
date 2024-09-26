@@ -25,6 +25,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import useTheme from '@/theme/hooks/useTheme';
 import { StyleSheet } from 'react-native';
+import { isIOS } from '@/helpers/utils';
 
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(25);
@@ -108,7 +109,7 @@ export const tabNavigatorStyles = StyleSheet.create({
     borderColor: '#F8F8F8',
     paddingBottom: 0,
     paddingTop: 8,
-    height: 75,
+    height: isIOS ? 75 : 50,
     display: 'flex',
   },
 });

@@ -25,6 +25,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { useIsFocused } from '@react-navigation/native';
+import { Spacer } from '@/components/molecules';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -120,6 +121,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onButtonPress={() => Linking.openURL(`tel:${999999}`)}
           />
+          <Spacer height={moderateScale(120)} />
         </View>
       </View>
     </BusinessProcessWrapper>
