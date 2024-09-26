@@ -14,8 +14,18 @@ body {
 
 .formio {
     padding: 10px;
-    background: white !important;
 }
+
+.card-body {
+    padding-right: 0 !important;
+    padding-left: 0 !important; 
+}
+
+.p .field-label {
+    margin-top: 10 !important;
+}
+
+
 
 .input-group input,.form-group .form-control, .form-group .student-form-control {
     border: 1px solid #8ABABF;
@@ -25,6 +35,11 @@ body {
     box-shadow: none !important;
     align-items: center;
     display: flex;
+    font-weight: 500;
+    font-size: 16;
+    color: #2C2C2C;
+    font-family: 'IBMPlexSans-Medium';
+
 }
 .form-group .student-form-control{
     border: 1px solid #8ABABF !important;
@@ -55,7 +70,8 @@ body {
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
-    padding: 0 ;
+    padding: 10 10 20 0;
+    color: #BEBEBE;
 }
 .input-bottom-border input.form-control{
     border: 0 !important;
@@ -126,9 +142,12 @@ body {
     justify-content: end;
 }
 
+
+
 /* Setting the formio background to transparent  */
 .formio div:not(.formio-component-fabMobileSlider div):not(.choices__list):not(.choices__list--dropdown) {
     background: transparent;
+
 }
 
 /* Removing the border */
@@ -362,7 +381,7 @@ button.recalculate-button {
     text-wrap: nowrap;
 }
 .payment-section .col-xs-12 {
-    padding: 0;
+    padding: 0 10px;
 }
 .payment-plan-container label.col-form-label {
     font-size: 20px;
@@ -417,7 +436,7 @@ button.recalculate-button {
     border: none !important;
 }
 .text-muted{
-    text-align: center !important;
+    text-align: left !important;
     font-size: 12px !important;
 }
 .national-id-details-row .bg-light{
