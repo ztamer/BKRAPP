@@ -14,11 +14,28 @@ import {
 
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import RequestDetailsItem from './RequestDetailsItem';
+import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
+import {
+  getLoanRequestSelector,
+  loanSupportingDocsSelector,
+} from '@/store/localStore/loanStore/selectors';
+import { useSelector } from 'react-redux';
+import { formatCurrency } from '@/helpers/utils';
+import LoanDetailsItem from './components/LoanDetails';
 
-export default function RequestDetailsLimeBranch({ navigation }: any) {
+export default function RequestDetailsLimeBranch({
+  navigation,
+}: {
+  navigation: any;
+}) {
   const { fonts, layout, gutters } = useTheme();
+  const loanRequest = useSelector(getLoanRequestSelector);
+  const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+
+  const firstName: string =
+    loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
+  const amountApplied: number = loanRequest?.amountApplied ?? 0;
 
   return (
     <ScrollView>
@@ -37,6 +54,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           <Text style={[fonts.bold]}>within 30 days.</Text>
         </Text>
       </View>
+
       <View style={styles.container}>
         <View style={styles.congratulationContainer}>
           <Text
@@ -45,21 +63,26 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            Congratulations, Ali! Your loan has been approved!
+            {`Congratulations, ${firstName}! Your loan has been approved!`}
           </Text>
 
           <Text style={[fonts.size_16]}>Approved loan amount</Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              92,564 <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
+              {formatCurrency(amountApplied, true)}
+              <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
             </Text>
             <ImageVariant
               source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
               resizeMode={'contain'}
               style={[
                 {
-                  width: moderateScale(100),
-                  right: moderateScale(-25),
+                  position: 'absolute',
+                  right: moderateScale(-15),
+                  top: moderateScale(-20),
+                  height: 80,
+                  width: 100,
+                  zIndex: -99,
                 },
               ]}
             />
@@ -97,47 +120,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
 
-        <View style={styles.container}>
-          <View style={styles.headerDetails}>
-            <Text style={styles.headerText}>Loan details</Text>
-          </View>
-
-          <View style={styles.details}>
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Requested loan amount</Text>
-              <Text style={styles.value}>90,000 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Admin fee (2.5%)</Text>
-              <Text style={styles.value}>2,564 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>
-                Total loan amount <InfoIcon />
-              </Text>
-              <Text style={styles.valueDetails}>92,564 EGP</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>
-                Interest rate <InfoIcon />
-              </Text>
-              <Text style={styles.valueDetails}>8%</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.labelDetails}>Loan duration</Text>
-              <Text style={styles.valueDetails}>6 months</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.label}>Monthly installment</Text>
-              <Text style={styles.valueDetails}>16,800 EGP</Text>
-            </View>
-          </View>
-        </View>
+        <LoanDetailsItem />
 
         <View
           style={[
@@ -147,8 +130,20 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
           ]}
         />
       </View>
+
       <RequestDetailsItem isAccordion />
+
+      {loanSupportingDocs?.length !== 0 && (
+        <View
+          style={[
+            layout.fullWidth,
+            { height: 4, backgroundColor: '#DEEBED' },
+            gutters.marginTop_15,
+          ]}
+        />
+      )}
       <SupportingDocs />
+
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
         <BaseButton
           labelStyle={{ color: '#C3D72D' }}
@@ -166,6 +161,7 @@ export default function RequestDetailsLimeBranch({ navigation }: any) {
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     padding: moderateScale(10),

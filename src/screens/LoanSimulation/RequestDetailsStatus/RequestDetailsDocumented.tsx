@@ -13,7 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
-import RequestDetailsItem from './RequestDetailsItem';
+import RequestDetailsItem from './components/RequestDetailsItem';
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
