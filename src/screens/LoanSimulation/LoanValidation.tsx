@@ -19,8 +19,6 @@ import { EnhanceLoanModal } from '@/screens/Modals';
 import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 
-const EmptyViewComponent = () => <View />;
-
 const LoanValidationScreen = ({
   navigation,
   route,
@@ -118,7 +116,6 @@ const LoanValidationScreen = ({
       <BottomSheetContainer
         name={Modals.ENHANCE_LOAN_MODAL}
         ref={enhanceLoanModalRef}
-        handleComponent={EmptyViewComponent}
         enableDismissOnClose
         onDismiss={() => {}}
         snapPoints={['50%']}>

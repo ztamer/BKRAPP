@@ -302,6 +302,12 @@ export const APIS = {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/details`,
         method: 'GET',
       },
+      GET_LOAN_SUPPORTING_DOCS: {
+        url: `${API_BASIC_URL.SECURED_API}application/enhancement/files`,
+        method: 'GET',
+        useMock: false, //
+        mock: LoansMock.UploadedDocuments,
+      },
     },
     ACCOUNT: {
       GET_CUSTOMER_ACCOUNTS: {

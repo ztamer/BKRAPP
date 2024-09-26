@@ -18,4 +18,5 @@ export enum IllustrationName {
   SUPPORTING_DOCUMENTS_NEEDED = 'supportingDocumentsNeeded',
   PROCESS_ERROR = 'processError',
   NO_NETWORK = 'noNetwork',
+  PROCESSING_TUITION = 'processingTuition',
 }

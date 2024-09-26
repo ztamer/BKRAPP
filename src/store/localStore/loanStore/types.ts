@@ -87,6 +87,11 @@ export interface ILoanInitialState {
   activeLoanRequest: null | any;
   initiatePaymentObj: IStartPaymentSessionResponse | null;
   calculatorConfig: LoanConfiguration | null;
+
+  loanSupportingDocs?: SupportingDocument[];
+  isLoadingLoanSupportingDocs: boolean;
+  isSuccessLoanSupportingDocs?: boolean;
+
   error: null | any;
 }
 
@@ -169,3 +174,29 @@ export interface IPayWithSavedCardPayload {
   token: string;
   amount: number;
 }
+
+export interface SupportingDocument {
+  id: string;
+  dateCreated: number;
+  lastModifiedDate: number;
+  size: number;
+  sourceApplicationId: number;
+  sourceApplicationName: string;
+  metaData: MetaData;
+  originalFileName: string;
+  category: string;
+  documentProviderId: string;
+  tempFile: boolean;
+}
+
+export interface MetaData {
+  attached_by: string;
+  process_instance_id: string;
+  username: string;
+  document_type: string;
+}
+
+export interface IGetLoanSupportingDocsPayload {
+  referenceNumber: string;
+}
+export type IGetLoanSupportingDocsResponse = SupportingDocument[];

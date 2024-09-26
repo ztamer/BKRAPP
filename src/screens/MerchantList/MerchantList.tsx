@@ -556,13 +556,13 @@ const MerchantList = ({
       <BottomSheetContainer
         name={Modals.FILTER_MODAL}
         ref={filterModalRef}
-        handleComponent={EmptyViewComponent}
         enableDismissOnClose
         onDismiss={() =>
           filterModalRef &&
           filterModalRef.current &&
           filterModalRef.current.close()
         }
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
         snapPoints={['100%', '100%']}>
         <FilterModal
           universitiesList={merchantFilterState}

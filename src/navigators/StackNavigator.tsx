@@ -14,7 +14,6 @@ import {
   LoadingScreen,
   LoanRequestDetails,
   LoansDetailsScreen,
-  LoanSimulationScreen,
   LoansListScreen,
   LoanValidationScreen,
   MakePayment,
@@ -38,9 +37,13 @@ import {
   UserInformationScreen,
   UserProfileDetails,
   CardVerificationScreen,
+  LoanSimulationScreen,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
 import CongratsScreen from '@/screens/LoanSimulation/CongratsScreen';
+import DocsNeededScreen from '@/screens/LoanSimulation/FeedbackScreens/DocsNeededScreen';
+import LoanEnhancementSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/EnhancementSuccessScreen';
+import LoanPaymentPlanSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/LoanPlanSuccessScreen';
 import ProcessErrorScreen from '@/screens/LoanSimulation/FeedbackScreens/ProcessErrorScreen';
 import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
@@ -94,9 +97,7 @@ function MainStackNavigator() {
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
-      initialRouteName={
-        shouldNavigateToHome ? Pages.HOME_SCREEN : Pages.LOADING
-      }>
+      initialRouteName={Pages.HOME_SCREEN}>
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
       {!navigationRef.current?.isReady() && (
         <Stack.Screen name={Pages.LOADING} component={LoadingScreen} />
@@ -163,6 +164,18 @@ function MainStackNavigator() {
       </Stack.Group>
       <Stack.Screen name={Pages.NO_NETWORK} component={NoNeworkScreen} />
       <Stack.Screen name={Pages.PROCESS_ERROR} component={ProcessErrorScreen} />
+      <Stack.Screen
+        name={Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN}
+        component={LoanPaymentPlanSuccessScreen}
+      />
+      <Stack.Screen
+        name={Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN}
+        component={LoanEnhancementSuccessScreen}
+      />
+      <Stack.Screen
+        name={Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN}
+        component={DocsNeededScreen}
+      />
     </Stack.Navigator>
   );
 }

@@ -35,11 +35,11 @@ export enum LoanStatusEnum {
   UPLOAD_CONTRACT = 'UPLOAD_CONTRACT',
   SIGN_CONTRACT = 'SIGN_CONTRACT',
   DOWNLOAD_CONTRACT = 'DOWNLOAD_CONTRACT',
-  DOCUMENT_REQUIRED = 'DOCUMENT_REQUIRED',
   DOCUMENT_REQUESTED = 'DOCUMENT_REQUESTED',
   RISK_AGENT_REVIEW = 'RISK_AGENT_REVIEW',
   OPS_REVIEW = 'OPS_REVIEW',
   SCHOOL_CODING = 'SCHOOL_CODING',
+  DOCUMENTS_REQUIRED = 'DOCUMENTS_REQUIRED',
 }
 export const useLoanAlertProps = (
   loan: Loan,
@@ -123,7 +123,7 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalApprovedAmount'],
+          amount: loan?.['principalAccordedAmount'],
         };
         statusProps.onButtonPress = () => {
           if (
@@ -153,7 +153,7 @@ export const useLoanAlertProps = (
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
-          amount: loan?.['principalApprovedAmount'],
+          amount: loan?.['principalAccordedAmount'],
         };
         break;
       }
@@ -173,7 +173,7 @@ export const useLoanAlertProps = (
         break;
       }
       case LoanStatusEnum.GENERATE_CONTRACT:
-      case LoanStatusEnum.DOCUMENT_REQUIRED:
+      case LoanStatusEnum.DOCUMENTS_REQUIRED:
       case LoanStatusEnum.DOWNLOAD_CONTRACT:
       case LoanStatusEnum.UPLOAD_CONTRACT: {
         statusProps.status = AlertCardStatusEnum.SUCCESS;
@@ -182,9 +182,14 @@ export const useLoanAlertProps = (
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
           amount: loan?.['principalApprovedAmount'],
         };
-        statusProps.onButtonPress = () => {
-          props?.presentRequiredDocs?.();
-        };
+        statusProps.onButtonPress = () =>
+          navigationRef?.current?.navigate(
+            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+            {
+              loan,
+              type: loan.status,
+            },
+          );
         break;
       }
       case LoanStatusEnum.RISK_AGENT_REVIEW:

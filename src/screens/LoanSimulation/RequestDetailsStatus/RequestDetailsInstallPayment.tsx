@@ -15,6 +15,7 @@ import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import { formatCurrency } from '@/helpers/utils';
 import RequestDetailsItem from './RequestDetailsItem';
+import SupportingDocs from '../SupportingDocs/SupportingDocs';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
@@ -186,7 +187,16 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           ]}
         />
         <RequestDetailsItem />
-
+        <View
+          style={[
+            layout.fullWidth,
+            { height: 4, backgroundColor: '#DEEBED' },
+            gutters.marginTop_15,
+          ]}
+        />
+        <View style={[gutters.marginHorizontal_15]}>
+          <SupportingDocs />
+        </View>
         <Spacer height={moderateScale(100)} />
         <EnhanceLoanBottomSheet
           ref={enhanceBottomSheetRef}

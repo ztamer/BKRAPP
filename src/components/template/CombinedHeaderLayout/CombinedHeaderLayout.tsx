@@ -16,6 +16,7 @@ type CombinedHeaderLayoutProp = {
   textAlign?: 'center' | 'auto' | 'left' | 'right' | 'justify' | undefined;
   closeIconDimension?: number;
   closeIconStyle?: ViewStyle;
+  customModalHeaderStyle?: ViewStyle[];
 };
 const CombinedHeaderLayout = ({
   actionText,
@@ -27,6 +28,7 @@ const CombinedHeaderLayout = ({
   textAlign,
   closeIconDimension,
   closeIconStyle,
+  customModalHeaderStyle,
 }: CombinedHeaderLayoutProp) => {
   const { layout } = useTheme();
   return (
@@ -48,6 +50,7 @@ const CombinedHeaderLayout = ({
           </BaseText>
         }
         onCustomClose={handleClose}
+        customStyle={customModalHeaderStyle}
         title={''}
       />
       <View style={[layout.center, containerStyle]}>{children}</View>
