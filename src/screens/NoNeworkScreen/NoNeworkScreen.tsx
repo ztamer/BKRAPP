@@ -8,6 +8,7 @@ import useBlockNavigation from '@/hooks/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -16,6 +17,19 @@ const NoNeworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
+
+  useEffect(() => {
+    navigation.getParent()?.setOptions({
+      tabBarStyle: {
+        display: 'none',
+      },
+    });
+
+    return () =>
+      navigation.getParent()?.setOptions({
+        tabBarStyle: undefined,
+      });
+  }, [navigation]);
 
   const navigateToHome = () => {
     releaseNavigation();
