@@ -23,7 +23,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number =
-    currentLoanRequest?.principalApprovedAmount ?? 0;
+    currentLoanRequest?.principalAccordedAmount ?? 0;
 
   const selectPaymentPlan = () => {
     if (
@@ -71,7 +71,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            {`Congratulations, ${firstName}! Your loan has been approved!`}
+            {`Congratulations, ${firstName}! Your loan request is pre-approved.`}
           </Text>
 
           <Text style={[fonts.size_16, { color: '#565656' }]}>
