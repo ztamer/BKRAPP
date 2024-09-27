@@ -6,7 +6,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -36,6 +36,8 @@ import {
 } from '@/components/template';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
+import DetailsSection from '@/screens/LoanDetails/DetailsSection';
+import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -48,6 +50,8 @@ export default function RequestDetailsLimeBranch({
   const ref = useRef<BottomSheetModal>();
   const { t } = useTranslation();
 
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
@@ -57,7 +61,16 @@ export default function RequestDetailsLimeBranch({
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const infoModalRef = useRef<BottomSheetModal>(null);
+  const loanDetailsAccordionRef = useRef<AccordionRef>();
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+
+  const handleToggleAccordion = () => {
+    if (!loanDetailsAccordionRef.current) return;
+
+    loanDetailsAccordionRef.current.toggleAccordion();
+    setIsAccordionOpen(prev => !prev);
+  };
+
   const fee = useMemo(
     () =>
       calculatorConfigSelecor?.factors.filter(
@@ -179,8 +192,22 @@ export default function RequestDetailsLimeBranch({
           ]}
         />
       </View>
-
-      <RequestDetailsItem isAccordion />
+      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+        <TouchableOpacity
+          onPress={handleToggleAccordion}
+          style={[gutters.marginBottom_30]}>
+          <DetailsSection
+            title={'Request details'}
+            isAccordionOpen={isAccordionOpen}
+          />
+        </TouchableOpacity>
+        <Accordion
+          ref={loanDetailsAccordionRef}
+          style={[gutters.rowGap_5]}
+          isLoading={false}>
+          <RequestDetailsItem />
+        </Accordion>
+      </View>
 
       {loanSupportingDocs?.length !== 0 && (
         <View

@@ -26,6 +26,9 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
 }) => {
   const { layout, fonts, gutters } = useTheme();
 
+  const minValue = min ?? 0;
+  const maxValue = max ?? 0;
+
   const position = useSharedValue(0);
   const position2 = useSharedValue(sliderWidth);
   const opacity = useSharedValue(0);
@@ -139,15 +142,15 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
           gutters.marginTop_15,
           { width: sliderWidth },
         ]}>
-        {min != null && max != null && (
+        {minValue && maxValue && (
           <>
             <Text style={[fonts.size_16, { color: '#565656' }]}>
-              {`${label ? `${label} ` : ''}min. ${min?.toLocaleString(
+              {`${label ? `${label} ` : ''}min. ${minValue?.toLocaleString(
                 'en-US',
               )}`}
             </Text>
             <Text style={[fonts.size_16, { color: '#565656' }]}>
-              {`${label ? `${label} ` : ''}max. ${max?.toLocaleString(
+              {`${label ? `${label} ` : ''}max. ${maxValue?.toLocaleString(
                 'en-US',
               )}`}
             </Text>

@@ -186,7 +186,15 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             gutters.marginTop_15,
           ]}
         />
-        <RequestDetailsItem />
+        <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+          <View style={styles.headerDetails}>
+            <Text style={[styles.headerText, gutters.marginBottom_30]}>
+              Request details
+            </Text>
+          </View>
+          <RequestDetailsItem />
+        </View>
+
         <View
           style={[
             layout.fullWidth,
@@ -211,6 +219,15 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
     gap: moderateScale(15),
+  },
+  headerDetails: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
   },
   congratulationContainer: {
     backgroundColor: 'white',
