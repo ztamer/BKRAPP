@@ -47,7 +47,7 @@ const RequestDetailsScreen = ({
         <SupportingDocumentsUnderReview />
       )}
       {type === LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW && (
-        <SupportingDocumentsUnderReview /> // to be changed with the screen
+        <RequestDetailsDocumented /> // to be changed with the screen
       )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />
