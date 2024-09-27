@@ -12,9 +12,7 @@ const LoanEnhancementSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts, colors } = useTheme();
-
-  const onpenLoanDetails = () => {};
+  const { images, gutters, layout, fonts } = useTheme();
 
   const navigateToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
@@ -33,16 +31,8 @@ const LoanEnhancementSuccessScreen = ({
             gutters.rowGap_10,
           ]}>
           <BaseButton
-            label={t('enhancement_success_screen.action1')}
-            withShadow
-            labelStyle={{ color: colors.primaryLight }}
-            width={'100%'}
-            type={'darkPrimary'}
-            onPress={onpenLoanDetails}
-          />
-          <BaseButton
             type={'primaryLight'}
-            label={t('loan_plan_success_screen.action2')}
+            label={'Back to home & login'}
             width={'100%'}
             onPress={navigateToHome}
           />

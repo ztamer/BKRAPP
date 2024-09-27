@@ -38,7 +38,6 @@ export enum Pages {
   ADVANCE_PAYMENT = 'AdvancePayment',
   SELECT_PAYMENT_CARD = 'SelectPaymentCard',
   MY_LOANS = 'Myloans',
-  PAYMENT_CARDS_SCREEN = 'PaymentCardsScreen',
   CALCULATOR = 'Calculator',
   LOANS = 'Loans',
   CONGRATS = 'Congrats',

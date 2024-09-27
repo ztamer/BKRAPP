@@ -3,26 +3,24 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { PaymentScreenProps } from '@/types/navigation';
+import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
 import React, { useEffect, useRef, useState } from 'react';
+import { Alert } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
-import { useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
-
-type PaymentType = 'success' | 'cancel' | 'error';
 
 const CardVerificationScreen = ({
   route,
-}: UserLoansScreenProps<Pages.CARD_VERIFICATION_PAGE>) => {
-  const intObjPayment = useSelector(getPaymentInitiatorSelector);
+  navigation,
+}: PaymentScreenProps<Pages.CARD_VERIFICATION_PAGE>) => {
   const webViewRef = useRef<WebView>(null);
   const { user: userObject } = useCurrentUser();
   const { amount, token } = route.params;
-  const [paymentProcessStatus] = useState<null | PaymentType>(null);
   const [isLoading, setIsLoading] = useState(false);
-
+  const [masterCardPaymentStatus, setMasterCardPaymentStatus] =
+    useState<null | PaymentStatus>(null);
   const init = async () => {
     await new Promise(resolve => {
       setTimeout(() => {
@@ -32,21 +30,43 @@ const CardVerificationScreen = ({
   };
 
   useEffect(() => {
-    if (intObjPayment) {
+    if (masterCardPaymentStatus) {
       init().finally(() => {
         setIsLoading?.(false);
+        if (masterCardPaymentStatus === PaymentStatus.SUCCESS) {
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+        } else {
+          navigation?.goBack();
+          Alert.alert('Payment Failed', 'Payment was not successful');
+        }
       });
     }
-  }, [paymentProcessStatus]);
+  }, [masterCardPaymentStatus]);
+
+  const injectedJS = `
+    (function() {
+      function checkPreTag() {
+      const iframe = document.getElementById('challengeFrame')
+      const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+      const preTag = iframeDocument.getElementsByTagName('pre')[0];
+      if (preTag) {
+          const response = JSON.parse(preTag.innerHTML);
+          window.ReactNativeWebView.postMessage(JSON.stringify({type: response?.paymentStatus}));
+        } else {
+          setTimeout(checkPreTag, 1000); // Retry after 500ms if the element is not yet available
+        }
+      }
+      checkPreTag();
+    })();
+  `;
+
   return (
     <SafeScreen>
       {userObject?.userApp?.user?.name && (
         <WebView
           ref={webViewRef}
           source={{
-            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${
-              userObject?.userApp?.user?.name
-            }&token=${token as string}&amount=${amount as string}`,
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}`,
           }}
           onError={(e: any) => {
             console.error(e);
@@ -64,19 +84,23 @@ const CardVerificationScreen = ({
           originWhitelist={['*']}
           incognito={false}
           mixedContentMode={'always'}
-          renderLoading={() => <GlobalLoader />}
+          renderLoading={() => <GlobalLoader displayLoader />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
+            const paymentStatus = (
+              message?.type as string
+            )?.toUpperCase() as PaymentStatus;
             LoggerService.log(
               '🚀 ~ CardVerificationScreen ~ message:',
               message,
             );
+            if (paymentStatus) {
+              setMasterCardPaymentStatus(paymentStatus);
+            }
           }}
-          onNavigationStateChange={state => {
-            LoggerService.log(
-              '🚀 ~ CardVerificationScreen ~ state change:',
-              state,
-            );
+          onNavigationStateChange={() => {
+            setIsLoading(true);
+            webViewRef.current?.injectJavaScript(injectedJS);
           }}
         />
       )}

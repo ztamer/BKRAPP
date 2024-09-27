@@ -1,4 +1,3 @@
-import { ISavedUserMasterCard } from '@/types/schemas/card';
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import { VALIFY_KEY_IN_STORE } from './constant';
 import { OtpType, Term } from './types';
@@ -8,9 +7,6 @@ export const getCurrentStepSelector = (state: any) => {
 };
 export const getFAQsList = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.faqList;
-};
-export const getCardsSelector = (state: any): ISavedUserMasterCard[] => {
-  return state[VALIFY_KEY_IN_STORE]?.cardsList;
 };
 export const getValifyTokenSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.token;

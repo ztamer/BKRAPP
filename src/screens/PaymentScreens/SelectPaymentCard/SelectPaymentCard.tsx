@@ -6,8 +6,8 @@ import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen'
 import { Modals, Pages } from '@/enums/Pages';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
-import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
+import { getCardsSelector } from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';

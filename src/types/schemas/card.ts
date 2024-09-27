@@ -8,5 +8,6 @@ export type ISavedUserMasterCard = {
   isDefault: boolean;
   brand: string;
   fundingMethod: string;
+  displayName: string;
   scheme: string;
 };
