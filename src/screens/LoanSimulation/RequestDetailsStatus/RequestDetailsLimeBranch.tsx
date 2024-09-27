@@ -6,7 +6,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -35,6 +35,8 @@ import {
 } from '@/components/template';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
+import DetailsSection from '@/screens/LoanDetails/DetailsSection';
+import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -44,8 +46,10 @@ export default function RequestDetailsLimeBranch({
   const { fonts, layout, gutters } = useTheme();
   const loanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
-  const ref = useRef<BottomSheetModal>(null);
+  const ref = useRef<BottomSheetModal>();
   const { t } = useTranslation();
+
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
@@ -54,6 +58,14 @@ export default function RequestDetailsLimeBranch({
   const formatter = new Intl.NumberFormat('EGP');
 
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
+  const loanDetailsAccordionRef = useRef<AccordionRef>();
+
+  const handleToggleAccordion = () => {
+    if (!loanDetailsAccordionRef.current) return;
+
+    loanDetailsAccordionRef.current.toggleAccordion();
+    setIsAccordionOpen(prev => !prev);
+  };
 
   return (
     <ScrollView>
@@ -143,6 +155,21 @@ export default function RequestDetailsLimeBranch({
               <InfoIcon height={15} width={15} />
             </TouchableOpacity>
           </View>
+          {loanSupportingDocs?.length !== 0 && (
+            <View style={styles.documentStyle}>
+              <FabFileIcon style={{ height: 24, width: 24 }} />
+              <Text style={[fonts.bold, fonts.size_16]}>
+                Loan supporting documents
+              </Text>
+              <TouchableOpacity
+                onPress={() => {
+                  ref?.current?.present();
+                }}
+                style={{ alignSelf: 'center' }}>
+                <InfoIcon height={15} width={15} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
 
         <View
@@ -159,8 +186,22 @@ export default function RequestDetailsLimeBranch({
           ]}
         />
       </View>
-
-      <RequestDetailsItem isAccordion />
+      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+        <TouchableOpacity
+          onPress={handleToggleAccordion}
+          style={[gutters.marginBottom_30]}>
+          <DetailsSection
+            title={'Request details'}
+            isAccordionOpen={isAccordionOpen}
+          />
+        </TouchableOpacity>
+        <Accordion
+          ref={loanDetailsAccordionRef}
+          style={[gutters.rowGap_5]}
+          isLoading={false}>
+          <RequestDetailsItem />
+        </Accordion>
+      </View>
 
       {loanSupportingDocs?.length !== 0 && (
         <View
