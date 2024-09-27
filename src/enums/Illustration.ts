@@ -19,4 +19,5 @@ export enum IllustrationName {
   PROCESS_ERROR = 'processError',
   NO_NETWORK = 'noNetwork',
   PROCESSING_TUITION = 'processingTuition',
+  NO_SAVED_CARDS = 'noSavedCards',
 }

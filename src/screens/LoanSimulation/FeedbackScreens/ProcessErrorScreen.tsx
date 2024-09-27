@@ -5,6 +5,7 @@ import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useEffect } from 'react';
@@ -76,7 +77,7 @@ const ProcessErrorScreen = ({
 
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
 

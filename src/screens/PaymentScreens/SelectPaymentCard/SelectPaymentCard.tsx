@@ -1,5 +1,5 @@
 import { BaseButton, BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen';
@@ -9,7 +9,7 @@ import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/select
 import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
 import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import { AuthModule } from '@retail/rise-frontend-state-management';
@@ -30,7 +30,7 @@ export interface ICard {
 const SelectPaymentCard = ({
   navigation,
   route,
-}: UserLoansScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
+}: AppScreenProps<Pages.SELECT_PAYMENT_CARD>) => {
   const { borders, layout, gutters, common, fonts, backgrounds } = useTheme();
   const { loanId } = useLoanInstallments();
   const { enteredPaymentAmount } = route.params;
@@ -155,7 +155,8 @@ const SelectPaymentCard = ({
                             ]}>
                             <BaseText
                               variant={TextVariant.M}
-                              style={[fonts.primaryLime]}>
+                              weight={TextWeight.Medium}
+                              style={[fonts.primaryLime, { lineHeight: 16 }]}>
                               Default
                             </BaseText>
                           </View>

@@ -33,5 +33,21 @@
   "password_min_uppercase": "على الأقل حرف كبير واحد",
   "password_min_lowercase": "على الأقل حرف صغير واحد",
   "password_min_number": "على الأقل رقم واحد",
-  "password_min_special_char": "على الأقل رمز خاص واحد"
+  "password_min_special_char": "على الأقل رمز خاص واحد",
+  "saved_cards": {
+    "empty_saved_cards": "لم يتم حفظ أي بطاقات حتى الآن.",
+    "empty_saved_cards_description": "اجعل عملية الدفع أسهل عن طريق إضافة بطاقة من خلال Lime!",
+    "setup_bank_card": "قم بإعداد بطاقة مصرفية",
+    "setup_bank_card_warning": "يمكن إجراء معاملة تجريبية بقيمة 1 جنيه مصري للتحقق من بطاقتك، دون خصم أي أموال.",
+    "edit_card": {
+      "title": "تحرير بطاقة الدفع",
+      "card_label": "تسمية البطاقة (اختياري)",
+      "set_default": "تعيين كبطاقة الدفع الافتراضية"
+    },
+    "delete_card": {
+      "title": "حذف البطاقة",
+      "description": "هل أنت متأكد أنك تريد إزالة البطاقة التي تنتهي بـ <strong>{{cardNumber}}</strong> من الجير؟ ",
+      "confirm_delete": "نعم، احذف البطاقة"
+    }
+  }
 }

@@ -45,10 +45,7 @@ import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import { Dim, moderateScale } from '@/helpers/dim';
-import {
-  hideLoaderAction,
-  showLoaderAction,
-} from '@/store/localStore/globalLoader/action';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
@@ -95,16 +92,6 @@ const UserInformationScreen = ({
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
-  const continueProcessLoader = useSelector(
-    BusinessProcessModule.selectors.continueProcessLoadingSelector,
-  );
-  const taskProccessLoader = useSelector(
-    BusinessProcessModule.selectors.loadingSelector,
-  );
-  const startTaskProccessLoader = useSelector(
-    BusinessProcessModule.selectors.startProcessLoadingSelector,
-  );
-
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
@@ -116,18 +103,6 @@ const UserInformationScreen = ({
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
-
-  useEffect(() => {
-    if (
-      continueProcessLoader ||
-      taskProccessLoader ||
-      startTaskProccessLoader
-    ) {
-      dispatch(showLoaderAction());
-    } else {
-      dispatch(hideLoaderAction());
-    }
-  }, [continueProcessLoader, taskProccessLoader, startTaskProccessLoader]);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -169,7 +144,7 @@ const UserInformationScreen = ({
     }
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation, currentOnboardingStep]);
 

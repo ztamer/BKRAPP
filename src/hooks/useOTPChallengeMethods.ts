@@ -53,8 +53,12 @@ const useOTPChallengeMethods = () => {
   );
 
   // actions
-  const submitOTPChallenge = (code: string) => {
-    otpChallenge?.customSubmitChallengeAnswer(code, undefined, disableLoader);
+  const submitOTPChallenge = (code: string, successCallback?: () => void) => {
+    otpChallenge?.customSubmitChallengeAnswer(
+      code,
+      successCallback,
+      disableLoader,
+    );
   };
 
   const handleCancel = () => {

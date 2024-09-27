@@ -49,6 +49,7 @@ import {
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -207,20 +208,7 @@ const LoanSimulationScreen = ({
         dispatch(BusinessProcessModule.actions.clearTask());
       }
 
-      if (
-        task?.data?.approved_amount &&
-        Number(task?.data?.approved_amount) > 0
-      ) {
-        setUserData((prev: any) => {
-          return {
-            ...prev,
-            approved_amount: task?.data?.approved_amount,
-            principal_approved_amount: task?.data?.principal_approved_amount,
-            school_fees: Number(task?.data?.principal_approved_amount),
-          };
-        });
-      }
-      if (task.status === 'OPENED' && task?.data.successScreen) {
+      if (task.status === 'OPENED' && task?.successScreen) {
         const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
           enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
           upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
@@ -229,12 +217,12 @@ const LoanSimulationScreen = ({
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(
-            successScreenMap[task?.data.successScreen as SuccessScreenKey],
+            successScreenMap[task?.successScreen as SuccessScreenKey],
           );
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
-      if (task?.data?.form_name === 'POOR_UPLOAD_DOC') {
+      if (task?.form_name === 'POOR_UPLOAD_DOC') {
         releaseNavigation();
         setTimeout(() => {
           navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
@@ -267,6 +255,21 @@ const LoanSimulationScreen = ({
         navigation.navigate(Pages.SCANNER_SCREEN);
       }, 500);
     }
+
+    if (
+      currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN &&
+      task?.data?.approved_amount &&
+      Number(task?.data?.approved_amount) > 0
+    ) {
+      setUserData((prev: any) => ({
+        ...prev,
+        selectPayload: {
+          processInstanceId: task?.processInstanceId || '',
+          requestAmount: Number(task?.data?.principal_approved_amount),
+        },
+        school_fees: Number(task?.data?.principal_approved_amount),
+      }));
+    }
   }, [currentOnboardingStep]);
 
   useEffect(() => {
@@ -279,7 +282,7 @@ const LoanSimulationScreen = ({
     }
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation, currentOnboardingStep]);
 

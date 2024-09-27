@@ -1,20 +1,30 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { formatCurrency } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { moderateScale } from '@/helpers/dim';
 import { InfoIcon } from '@/components/atoms/Icons';
+import { useTheme } from '@/theme';
 
-export default function LoanDetailsItem() {
+export default function LoanDetailsItem({
+  handleTotalAmountInfo,
+  handleIntersetRate,
+  interestRatePercentage,
+}: {
+  handleTotalAmountInfo: () => void;
+  handleIntersetRate: () => void;
+  interestRatePercentage: string;
+}) {
   const loanRequest = useSelector(getLoanRequestSelector);
 
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const adminFeesAmount: number = loanRequest?.adminFeesAmount ?? 0;
-  const interestRate: number = loanRequest?.interestRate ?? 0;
   const tenorApplied: number = loanRequest?.term ?? 0;
   const expectedInstallment: number = loanRequest?.installmentAmount ?? 0;
+  const interestRate: number = loanRequest?.interestRate ?? 0;
 
+  const { layout, gutters } = useTheme();
   return (
     <View style={styles.container}>
       <View style={styles.headerDetails}>
@@ -30,25 +40,41 @@ export default function LoanDetailsItem() {
         </View>
 
         <View style={styles.row}>
-          <Text style={styles.labelDetails}>Admin fee (2.5%)</Text>
+          <Text style={styles.labelDetails}>
+            Admin fee ({interestRatePercentage}%)
+          </Text>
           <Text style={styles.value}>
             {formatCurrency(adminFeesAmount, true)} EGP
           </Text>
         </View>
 
         <View style={styles.row}>
-          <Text style={styles.labelDetails}>
-            Total loan amount <InfoIcon />
-          </Text>
+          <View style={[layout.row, gutters.columnGap_5]}>
+            <Text style={styles.labelDetails}>Total loan amount</Text>
+            <TouchableOpacity
+              onPress={() => {
+                handleTotalAmountInfo();
+              }}
+              style={{ alignSelf: 'center' }}>
+              <InfoIcon height={15} width={15} />
+            </TouchableOpacity>
+          </View>
           <Text style={styles.valueDetails}>
             {formatCurrency(adminFeesAmount + amountApplied, true)} EGP
           </Text>
         </View>
 
         <View style={styles.row}>
-          <Text style={styles.labelDetails}>
-            Interest rate <InfoIcon />
-          </Text>
+          <View style={[layout.row, gutters.columnGap_5]}>
+            <Text style={styles.labelDetails}>Interest rate</Text>
+            <TouchableOpacity
+              onPress={() => {
+                handleIntersetRate();
+              }}
+              style={{ alignSelf: 'center' }}>
+              <InfoIcon height={15} width={15} />
+            </TouchableOpacity>
+          </View>
           <Text style={styles.valueDetails}>
             {(interestRate * 100).toFixed(0)}%
           </Text>

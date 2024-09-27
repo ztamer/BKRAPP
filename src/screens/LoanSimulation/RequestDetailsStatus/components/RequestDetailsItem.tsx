@@ -44,14 +44,13 @@ const RequestDetailsItem = ({
     } else {
       finalDate = date;
     }
-    //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     //eslint-disable-next-line no-unsafe-optional-chaining
     const [month, day, year] = finalDate?.split('/').map(Number);
 
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const dateObject = new Date(year, month - 1, day);
 
-    //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const options: any = { day: 'numeric', month: 'short', year: 'numeric' };
 
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument

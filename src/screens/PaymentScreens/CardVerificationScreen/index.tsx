@@ -38,14 +38,15 @@ const CardVerificationScreen = ({
       });
     }
   }, [paymentProcessStatus]);
-
   return (
     <SafeScreen>
       {userObject?.userApp?.user?.name && (
         <WebView
           ref={webViewRef}
           source={{
-            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}`,
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${
+              userObject?.userApp?.user?.name
+            }&token=${token as string}&amount=${amount as string}`,
           }}
           onError={(e: any) => {
             console.error(e);

@@ -40,9 +40,10 @@ const OTPModal = () => {
   const isMobileEdit = otpType === 'phone';
 
   const handleFulfill = (code: string) => {
-    submitOTPChallenge(code);
+    submitOTPChallenge(code, () => {
+      navigation.pop();
+    });
     dispatch(setFinalLoaderAction(true));
-    navigation?.pop();
   };
 
   const formatMobileNumber = (phoneNumber: string | null) => {

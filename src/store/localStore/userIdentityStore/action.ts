@@ -1,5 +1,8 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import {
+  DELETE_SAVED_CARD,
+  DELETE_SAVED_CARD_ERROR,
+  DELETE_SAVED_CARD_SUCCESS,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -39,11 +42,20 @@ import {
   UPDATE_PROFILE,
   UPDATE_PROFILE_ERROR,
   UPDATE_PROFILE_SUCCESS,
+  UPDATE_SAVED_CARD,
+  UPDATE_SAVED_CARD_ERROR,
+  UPDATE_SAVED_CARD_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
-import { OtpType, ValifyConfigResponse } from './types';
+import {
+  IDeleteSavedCard,
+  IUpdateSavedCard,
+  IUpdateSavedCardResponse,
+  OtpType,
+  ValifyConfigResponse,
+} from './types';
 
 export const getTermsConditionsByNameAction = (payload: { name: string }) => ({
   type: GET_TERMS_CONDITIONS_BY_NAME,
@@ -137,6 +149,39 @@ export const errorGetSavedCardsAction = (error: any) => ({
   type: GET_SAVED_CARDS_ERROR,
   payload: error,
 });
+
+// UPDATE SAVED CARD
+export const updateSavedCard = (payload: IUpdateSavedCard) => ({
+  type: UPDATE_SAVED_CARD,
+  payload,
+});
+
+export const successUpdateSavedCard = (payload: IUpdateSavedCardResponse) => ({
+  type: UPDATE_SAVED_CARD_SUCCESS,
+  payload,
+});
+
+export const errorUpdateSavedCard = (error: unknown) => ({
+  type: UPDATE_SAVED_CARD_ERROR,
+  payload: error,
+});
+
+// DELETE SAVED CARD
+export const deleteSavedCard = (payload: IDeleteSavedCard) => ({
+  type: DELETE_SAVED_CARD,
+  payload,
+});
+
+export const successDeleteSavedCard = (payload: IDeleteSavedCard) => ({
+  type: DELETE_SAVED_CARD_SUCCESS,
+  payload,
+});
+
+export const errorDeleteSavedCard = (error: unknown) => ({
+  type: DELETE_SAVED_CARD_ERROR,
+  payload: error,
+});
+
 export const successUploadDocumentAction = (response: any) => ({
   type: UPLOAD_DOCUMENT_SUCCESS,
   payload: response,

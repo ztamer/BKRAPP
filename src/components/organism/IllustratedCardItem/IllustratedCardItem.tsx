@@ -1,9 +1,9 @@
-import React from 'react';
-import { View, ImageSourcePropType, ViewStyle, StyleProp } from 'react-native';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
+import React from 'react';
+import { ImageSourcePropType, StyleProp, View, ViewStyle } from 'react-native';
 import RenderHTML from 'react-native-render-html';
 
 interface IllustratedCardItemProps {
@@ -39,7 +39,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   textVariant = TextVariant.H3,
   textAlign,
 }) => {
-  const { images, layout, gutters, borders, backgrounds } = useTheme();
+  const { images, layout, gutters, colors, borders, backgrounds } = useTheme();
 
   return (
     <View
@@ -85,7 +85,8 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             variant={textVariant}
             weight={TextWeight.Bold}
             style={[withBadge && gutters.marginBottom_10]}>
-            {showNumbering ? `${index + 1}. ` : ''} {title}
+            {showNumbering ? `${index + 1}. ` : ''}
+            {title}
           </BaseText>
           {withBadge && (
             <View
@@ -108,7 +109,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
           <RenderHTML
             source={{ html: description }}
             baseStyle={{
-              color: '#565656',
+              color: colors.gray500,
               fontSize: moderateScale(15),
               lineHeight: 21,
               fontFamily: 'IBMPlexSans-Regular',

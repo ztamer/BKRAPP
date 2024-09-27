@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
@@ -58,28 +58,33 @@ function BusinessProcessWrapper({
     );
   };
   return (
-    <View style={[layout.flex_1, backgrounds.base]}>
-      {renderHeader(withGreeting)}
-      <Animated.ScrollView
-        onScroll={scrollHandler}
-        showsVerticalScrollIndicator={false}
-        style={[
-          layout.fullHeight,
-          layout.absolute,
-          layout.top0,
-          layout.right0,
-          layout.left0,
-          isHomeScreen && isIOS
-            ? gutters.paddingTop_180
-            : gutters.paddingTop_160,
-          gutters.paddingBottom_40,
-          isHomeScreen && isIOS
-            ? gutters.negative_marginTop_80
-            : gutters.negative_marginTop_5,
-        ]}>
-        <View>{children}</View>
-      </Animated.ScrollView>
-    </View>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        overflow: 'hidden',
+        backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6',
+      }}>
+      <View style={[layout.flex_1, backgrounds.base]}>
+        {renderHeader(withGreeting)}
+        <Animated.ScrollView
+          onScroll={scrollHandler}
+          showsVerticalScrollIndicator={false}
+          style={[
+            layout.fullHeight,
+            layout.absolute,
+            layout.top0,
+            layout.right0,
+            layout.left0,
+            isHomeScreen && isIOS
+              ? gutters.paddingTop_180
+              : gutters.paddingTop_160,
+            gutters.paddingBottom_40,
+            gutters.negative_marginTop_5,
+          ]}>
+          <View>{children}</View>
+        </Animated.ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
 export default BusinessProcessWrapper;
