@@ -38,14 +38,16 @@ const RequestDetailsScreen = ({
   if (!loan) {
     return null;
   }
-
   return (
     <SafeScreen
       title={'Loan details'}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
-      {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
+      {type === LoanStatusEnum.ASSESSMENT_POOR_ISCORE && (
         <SupportingDocumentsUnderReview />
+      )}
+      {type === LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW && (
+        <RequestDetailsDocumented /> // to be changed with the screen
       )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />

@@ -82,33 +82,44 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           backgrounds.base,
           borders.rounded_24,
           gutters.marginBottom_24,
-          gutters.paddingVertical_14,
+          gutters.paddingVertical_20,
           gutters.rowGap_20,
         ]}>
         {!isUserAuthenticated && (
-          <LoginCard
-            extraStyle={[gutters.marginHorizontal_20, { marginBottom: 8 }]}
-          />
+          <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
-        {isUserAuthenticated && loanRequest && (
-          <LoanCard
-            key={loanRequest.id}
-            loan={loanRequest}
-            customStyle={[gutters.marginHorizontal_20]}
+        <View>
+          {isUserAuthenticated && loanRequest && (
+            <LoanCard
+              key={loanRequest.id}
+              loan={loanRequest}
+              customStyle={[
+                gutters.marginHorizontal_20,
+                gutters.marginBottom_20,
+              ]}
+            />
+          )}
+          {isUserAuthenticated && !!activeLoans?.length && (
+            <LoansListCarousel
+              onPressViewDetails={() => {
+                navigation.navigate(Navigator.LOANS, {
+                  initial: false,
+                  screen: Pages.LOAN_DETAILS,
+                });
+              }}
+            />
+          )}
+          <BestDealsSection
+            showPagination
+            onPress={() => {}}
+            style={
+              activeLoans?.length === 0 || !isUserAuthenticated
+                ? [gutters.negative_marginTop_10]
+                : undefined
+            }
           />
-        )}
-        {isUserAuthenticated && !!activeLoans?.length && (
-          <LoansListCarousel
-            onPressViewDetails={() => {
-              navigation.navigate(Navigator.LOANS, {
-                initial: false,
-                screen: Pages.LOAN_DETAILS,
-              });
-            }}
-          />
-        )}
+        </View>
 
-        <BestDealsSection showPagination onPress={() => {}} />
         <FeaturedSection
           style={[gutters.marginHorizontal_20]}
           onPress={(item: any) => {

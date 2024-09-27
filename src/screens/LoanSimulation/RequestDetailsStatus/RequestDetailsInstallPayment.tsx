@@ -23,7 +23,11 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const firstName: string =
+    currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const amountApplied: number =
+    currentLoanRequest?.principalApprovedAmount ?? 0;
 
   const selectPaymentPlan = () => {
     if (
@@ -95,7 +99,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            Congratulations, Ali! Your loan request is pre-approved
+            {`Congratulations, ${firstName}! Your loan has been approved!`}
           </Text>
 
           <Text style={[fonts.size_16]}>Pre approved loan amount</Text>
@@ -106,8 +110,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
                 flexDirection: 'row',
               }}>
               <Text style={[fonts.size_40, fonts.bold]}>
-                {/*eslint-disable-next-line @typescript-eslint/no-unsafe-argument*/}
-                {formatCurrency(currentLoanRequest?.amountApplied, true)}
+                {formatCurrency(amountApplied, true)}
               </Text>
               <Text
                 style={[

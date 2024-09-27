@@ -268,6 +268,7 @@ const LoanSimulationScreen = ({
           requestAmount: Number(task?.data?.principal_approved_amount),
         },
         school_fees: Number(task?.data?.principal_approved_amount),
+        principal_approved_amount: task?.data?.principal_approved_amount,
       }));
     }
   }, [currentOnboardingStep]);

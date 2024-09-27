@@ -198,19 +198,6 @@ const UserInformationScreen = ({
         }, 500);
       }
     }
-    if (
-      task?.data?.approved_amount &&
-      Number(task?.data?.approved_amount) > 0
-    ) {
-      setUserData((prev: any) => {
-        return {
-          ...prev,
-          approved_amount: task?.data?.approved_amount,
-          principal_approved_amount: task?.data?.principal_approved_amount,
-          school_fees: Number(task?.data?.principal_approved_amount),
-        };
-      });
-    }
   }, [task]);
 
   useEffect(() => {
@@ -224,6 +211,24 @@ const UserInformationScreen = ({
       }),
     );
   }, []);
+
+  useEffect(() => {
+    if (
+      currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN &&
+      task?.data?.approved_amount &&
+      Number(task?.data?.approved_amount) > 0
+    ) {
+      setUserData((prev: any) => ({
+        ...prev,
+        selectPayload: {
+          processInstanceId: task?.processInstanceId || '',
+          requestAmount: Number(task?.data?.principal_approved_amount),
+        },
+        school_fees: Number(task?.data?.principal_approved_amount),
+        principal_approved_amount: task?.data?.principal_approved_amount,
+      }));
+    }
+  }, [currentOnboardingStep]);
 
   const setStepperObj = (
     taskName: string,
