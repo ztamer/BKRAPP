@@ -8,6 +8,7 @@ import {
   LoanModule,
   UserIdentityModule,
 } from '@/store/localStore';
+import { getLoaderSelector } from '@/store/localStore/challengeStore/selectors';
 import { useTheme } from '@/theme';
 import LottieView from 'lottie-react-native';
 
@@ -26,7 +27,14 @@ export const GlobalLoader = ({
   const userLoader = useSelector(
     UserIdentityModule.selectors.getLoaderSelector,
   );
-  const showLoader = globalLoader || loanLoader || userLoader || displayLoader;
+  const isCardsListLoading = useSelector(getLoaderSelector);
+
+  const showLoader =
+    globalLoader ||
+    loanLoader ||
+    userLoader ||
+    isCardsListLoading ||
+    displayLoader;
 
   return (
     <Modal visible={showLoader} animationType={'none'} transparent>
