@@ -299,7 +299,7 @@ const FilterModal = ({
               return null;
             })}
 
-          {showMoreLengthCity <= areas.length ? (
+          {showMoreLengthCity < areas.length ? (
             <TouchableOpacity
               style={[
                 gutters.marginHorizontal_14,
@@ -362,7 +362,7 @@ const FilterModal = ({
               );
             return null;
           })}
-        {showMoreLength <= areas.length ? (
+        {showMoreLength < areas.length ? (
           <TouchableOpacity
             style={[
               gutters.marginHorizontal_14,
@@ -466,19 +466,23 @@ const FilterModal = ({
             Tuition fee range
           </BaseText>
 
-          {maxValue && minValue && (
+          {minValue !== null && maxValue !== null && (
             <BaseText
               variant={TextVariant.H3}
               weight={TextWeight.Bold}
               style={[gutters.marginHorizontal_14, gutters.marginVertical_10]}>
-              {minValue?.toLocaleString('en-US')} ~{' '}
-              {maxValue?.toLocaleString('en-US')} EGP
+              {`${minValue.toLocaleString('en-US')} ~ ${maxValue.toLocaleString(
+                'en-US',
+              )} EGP`}
             </BaseText>
           )}
           <View
             style={[
               gutters.marginVertical_5,
-              { marginHorizontal: moderateScale(30) },
+              {
+                width: '100%',
+                alignItems: 'center',
+              },
             ]}>
             <RangeSlider
               sliderWidth={moderateScale(300)}
