@@ -172,6 +172,21 @@ export default function RequestDetailsLimeBranch({
               <InfoIcon height={15} width={15} />
             </TouchableOpacity>
           </View>
+          {loanSupportingDocs?.length !== 0 && (
+            <View style={styles.documentStyle}>
+              <FabFileIcon style={{ height: 24, width: 24 }} />
+              <Text style={[fonts.bold, fonts.size_16]}>
+                Loan supporting documents
+              </Text>
+              <TouchableOpacity
+                onPress={() => {
+                  ref?.current?.present();
+                }}
+                style={{ alignSelf: 'center' }}>
+                <InfoIcon height={15} width={15} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
 
         <View
