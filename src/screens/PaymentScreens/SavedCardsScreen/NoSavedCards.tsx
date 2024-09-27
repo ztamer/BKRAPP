@@ -2,7 +2,7 @@ import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CardIcon } from '@/components/atoms/Icons';
 import { Spacer } from '@/components/molecules';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { navigationRef } from '@/navigators/utils';
 import { initiatePaymentAction } from '@/store/localStore/loanStore/action';
@@ -28,9 +28,12 @@ const NoSavedCards = () => {
 
   useEffect(() => {
     if (intObjPayment?.sessionId) {
-      navigationRef.current?.navigate(Pages.PAYMENT_PAGE, {
-        saveCard: true,
-        isTestPayment: true,
+      navigationRef.current?.navigate(Navigator.PAYMENT, {
+        screen: Pages.PAYMENT_PAGE,
+        params: {
+          saveCard: true,
+          isTestPayment: true,
+        },
       });
     }
   }, [intObjPayment?.sessionId]);

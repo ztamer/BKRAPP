@@ -171,7 +171,7 @@
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
-    "PRE_APPROVED_AMOUNT": {
+    "ASSESSMENT_POOR_ISCORE": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -181,7 +181,7 @@
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "Reupload Documents"
     },
-    "ENHANCE_UNDER_REVIEW": {
+    "ENHANCED_REQUEST_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"

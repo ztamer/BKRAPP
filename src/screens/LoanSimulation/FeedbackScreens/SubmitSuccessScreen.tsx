@@ -16,7 +16,7 @@ const SubmitSuccessScreen = ({
 
   const openRequestDetails = () => {
     navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
-      type: LoanStatusEnum.ENHANCE_UNDER_REVIEW,
+      type: LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW,
     });
   };
 

@@ -35,7 +35,14 @@ export default function SupportingDocumentsUnderReview() {
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
       </View>
-      <RequestDetailsItem />
+      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+        <View style={styles.headerDetails}>
+          <Text style={[styles.headerText, gutters.marginBottom_30]}>
+            Request details
+          </Text>
+        </View>
+        <RequestDetailsItem />
+      </View>
 
       <View
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}

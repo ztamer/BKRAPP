@@ -3,22 +3,27 @@ import React from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-import { CalendarIconYellow } from '@/components/atoms/Icons';
+import { CalendarIconYellow, WaitingIcon } from '@/components/atoms/Icons';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import RequestLoanStatus, {
-  RequestLoanStatusEnum,
-} from '../FeedbackScreens/RequestLoanStatus';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import RequestDetailsItem from './components/RequestDetailsItem';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { formatCurrency } from '@/helpers/utils';
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const currentLoanRequest = useSelector(getLoanRequestSelector);
+  const firstName: string =
+    currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
+  const amountApplied: number =
+    currentLoanRequest?.principalApprovedAmount ?? 0;
 
   const selectPaymentPlan = () => {
     if (
@@ -51,7 +56,13 @@ export default function RequestDetailsDocumented({ navigation }: any) {
 
   return (
     <ScrollView>
-      <RequestLoanStatus status={RequestLoanStatusEnum.INFO} />
+      <View style={[styles.containerStatus, gutters.marginHorizontal_20]}>
+        <WaitingIcon />
+        <Text style={styles.text}>
+          Your uploaded documents are currently being reviewed to help us
+          enhance your loan amount.
+        </Text>
+      </View>
       <View style={styles.container}>
         <View style={styles.congratulationContainer}>
           <Text
@@ -60,7 +71,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            Congratulations, Ali! Your loan request is pre-approved.
+            {`Congratulations, ${firstName}! Your loan has been approved!`}
           </Text>
 
           <Text style={[fonts.size_16, { color: '#565656' }]}>
@@ -68,15 +79,21 @@ export default function RequestDetailsDocumented({ navigation }: any) {
           </Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              92,564 <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
+              {/*eslint-disable-next-line @typescript-eslint/no-unsafe-argument*/}
+              {formatCurrency(amountApplied, true)}{' '}
+              <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
             </Text>
             <ImageVariant
               source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
               resizeMode={'contain'}
               style={[
                 {
-                  width: moderateScale(100),
-                  right: moderateScale(-25),
+                  position: 'absolute',
+                  right: moderateScale(-15),
+                  top: moderateScale(-20),
+                  height: 80,
+                  width: 100,
+                  zIndex: -99,
                 },
               ]}
             />
@@ -86,7 +103,11 @@ export default function RequestDetailsDocumented({ navigation }: any) {
         <Text
           style={[
             fonts.size_16,
-            { lineHeight: moderateScale(24), color: '#565656' },
+            {
+              lineHeight: moderateScale(24),
+              color: '#565656',
+              textAlign: 'justify',
+            },
             gutters.marginHorizontal_10,
             gutters.marginTop_20,
           ]}>
@@ -111,7 +132,14 @@ export default function RequestDetailsDocumented({ navigation }: any) {
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
       </View>
-      <RequestDetailsItem />
+      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+        <View style={styles.headerDetails}>
+          <Text style={[styles.headerText, gutters.marginBottom_30]}>
+            Request details
+          </Text>
+        </View>
+        <RequestDetailsItem />
+      </View>
 
       <View
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
@@ -246,5 +274,20 @@ const styles = StyleSheet.create({
   valueDetails: {
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  containerStatus: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#EAF4F4',
+    padding: 15,
+    borderRadius: 10,
+    gap: 7,
+    marginVertical: 10,
+  },
+
+  text: {
+    flex: 1,
+    color: '#333',
+    fontSize: 14,
   },
 });
