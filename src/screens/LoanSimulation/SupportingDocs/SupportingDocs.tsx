@@ -26,7 +26,7 @@ const SupportingDocs = () => {
   const { gutters, fonts } = useTheme();
   const currentLoanRequest: Loan = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   useEffect(() => {
     if (currentLoanRequest?.transactionRef)
@@ -71,6 +71,7 @@ const SupportingDocs = () => {
     inputRange: [0, 1],
     outputRange: ['0deg', '180deg'],
   });
+
   return (
     groupedSupportingDocs.length > 0 && (
       <View>
