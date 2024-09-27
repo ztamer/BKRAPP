@@ -23,11 +23,11 @@ import { formatCurrency } from '@/helpers/utils';
 export enum LoanStatusEnum {
   BLOCKED = 'BLOCKED',
   EXPIRED = 'EXPIRED',
-  PRE_APPROVED_AMOUNT = 'PRE_APPROVED_AMOUNT',
+  ASSESSMENT_POOR_ISCORE = 'ASSESSMENT_POOR_ISCORE',
   RETURNED_TO_CUSTOMER = 'RETURNED_TO_CUSTOMER',
   ENHANCEMENT_REQUEST_UNDER_REVIEW = 'ENHANCEMENT_REQUEST_UNDER_REVIEW',
   ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION = 'ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION',
-  ENHANCE_UNDER_REVIEW = 'ENHANCE_UNDER_REVIEW',
+  ENHANCED_REQUEST_UNDER_REVIEW = 'ENHANCED_REQUEST_UNDER_REVIEW',
   REJECTED_ENHANCE_REQUEST = 'REJECTED_ENHANCE_REQUEST',
   ENHANCED_PRE_APPROVED_AMOUNT = 'ENHANCED_PRE_APPROVED_AMOUNT',
   INITIAL_PRE_APPROVED_AMOUNT = 'INITIAL_PRE_APPROVED_AMOUNT',
@@ -91,8 +91,8 @@ export const useLoanAlertProps = (
           navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
         break;
       }
-      case LoanStatusEnum.PRE_APPROVED_AMOUNT:
-      case LoanStatusEnum.ENHANCE_UNDER_REVIEW:
+      case LoanStatusEnum.ASSESSMENT_POOR_ISCORE:
+      case LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW:
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION: {
         statusProps.status = AlertCardStatusEnum.PENDING;
         statusProps.onButtonPress = () =>
@@ -100,7 +100,7 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             {
               loan,
-              type: LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION,
+              type: loan.status,
             },
           );
         break;
@@ -110,7 +110,7 @@ export const useLoanAlertProps = (
         statusProps.onButtonPress = () =>
           navigationRef?.current?.navigate(
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-            { loan, type: LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW },
+            { loan, type: loan.status },
           );
         break;
       }
@@ -146,7 +146,7 @@ export const useLoanAlertProps = (
           } else {
             navigationRef?.current?.navigate(
               Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-              { loan, type: LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT },
+              { loan, type: loan.status },
             );
           }
         };

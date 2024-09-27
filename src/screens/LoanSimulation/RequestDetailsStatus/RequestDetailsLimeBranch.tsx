@@ -6,7 +6,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
-import React, { useMemo, useRef } from 'react';
+import React, { useRef } from 'react';
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -19,12 +19,11 @@ import {
   LocationRequest,
 } from '@/components/atoms/Icons';
 
-import { Modals, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import {
-  getCalculatorSelector,
   getLoanRequestSelector,
   loanSupportingDocsSelector,
 } from '@/store/localStore/loanStore/selectors';
@@ -55,22 +54,7 @@ export default function RequestDetailsLimeBranch({
   const formatter = new Intl.NumberFormat('EGP');
 
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
-  const TotalAmountModalRef = useRef<BottomSheetModal>(null);
-  const infoModalRef = useRef<BottomSheetModal>(null);
-  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
-  const fee = useMemo(
-    () =>
-      calculatorConfigSelecor?.factors.filter(
-        factor => factor?.name === 'FEES_PERCENTAGE',
-      )?.[0]?.value,
-    [calculatorConfigSelecor?.factors],
-  );
-  const parsedFee = useMemo(() => {
-    if (fee) {
-      return (Number.parseFloat(fee as string) * 100).toString();
-    }
-    return '0';
-  }, [fee]);
+
   return (
     <ScrollView>
       <View
@@ -165,11 +149,7 @@ export default function RequestDetailsLimeBranch({
           style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
         />
 
-        <LoanDetailsItem
-          handleIntersetRate={() => infoModalRef?.current?.present()}
-          handleTotalAmountInfo={() => TotalAmountModalRef?.current?.present()}
-          interestRatePercentage={parsedFee}
-        />
+        <LoanDetailsItem />
 
         <View
           style={[
@@ -236,63 +216,6 @@ export default function RequestDetailsLimeBranch({
             </View>
           </CombinedHeaderLayout>
         </BottomSheetView>
-      </BottomSheetContainer>
-      <BottomSheetContainer
-        name={Modals.INFORMATION_MODAL}
-        ref={infoModalRef}
-        enableDismissOnClose
-        indicatorStyle={{ backgroundColor: '#DEEBED' }}
-        backDropColor={'black'}
-        onDismiss={() => {}}
-        snapPoints={['50%']}>
-        <CombinedHeaderLayout
-          actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
-          isLoading={false}
-          handleClose={() => infoModalRef?.current?.close()}>
-          <View style={gutters.marginHorizontal_16}>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              The actual interest rate for your loan will be determined at the
-              time of loan booking, depending on your profile.{'\n'}
-            </BaseText>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This rate is applied to the total loan amount, including the
-              desired disbursed amount and the 2.5% admin fee.
-            </BaseText>
-          </View>
-        </CombinedHeaderLayout>
-      </BottomSheetContainer>
-      <BottomSheetContainer
-        name={Modals.INFORMATION_MODAL}
-        ref={TotalAmountModalRef}
-        indicatorStyle={{ backgroundColor: '#DEEBED' }}
-        enableDismissOnClose
-        backDropColor={'black'}
-        onDismiss={() => {}}
-        snapPoints={['50%']}>
-        <CombinedHeaderLayout
-          actionText={t('loan:SimulatorScreen.Total_Amount')}
-          isLoading={false}
-          handleClose={() => TotalAmountModalRef?.current?.close()}>
-          <View style={gutters.marginHorizontal_16}>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This is the amount adjusted to cover both your desired disbursed
-              amount and the{' '}
-              <Text style={[fonts.bold, { color: 'black' }]}>{parsedFee}%</Text>{' '}
-              admin fee.
-              {'\n'}
-            </BaseText>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              For example, if you need EGP 10,000 disbursed to you, your total
-              loan amount is adjusted to approximately EGP 10,256.41. After the
-              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
-              amount of EGP 10,000.
-            </BaseText>
-          </View>
-        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </ScrollView>
   );
