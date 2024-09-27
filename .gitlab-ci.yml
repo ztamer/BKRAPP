@@ -45,7 +45,7 @@ stages:
   tags:
     - docker
   artifacts:
-    expire_in: 4 hours
+    expire_in: 8 hours
     paths:
       - ./coverage
   script:
@@ -130,7 +130,7 @@ build:android:
     expose_as: "Android"
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: 8 hours
 
 build:android-qa:
   stage: build
@@ -151,7 +151,7 @@ build:android-qa:
     expose_as: "Android"
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: 8 hours
 
 build:android-sit:
   stage: build
@@ -182,7 +182,7 @@ build:android-sit:
     expose_as: "Android"
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-    expire_in: "3600"
+    expire_in: 8 hours
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
 
@@ -196,7 +196,7 @@ build:android-sit:
 #     expose_as: 'Huawei'
 #     paths:
 #       - android/app/build/outputs/apk/release/app-release.apk
-#     expire_in: '3600'
+#     expire_in: 8 hours
 
 .build-ios: &ios-build
   stage: build
@@ -378,7 +378,7 @@ deliver_android-sit:firebase:
       --release-notes "SIT release - ${CI_COMMIT_MESSAGE}"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
-      when: manual
+      when: always
 
 # deliver_huawei:firebase:
 #   <<: *deliver_android
