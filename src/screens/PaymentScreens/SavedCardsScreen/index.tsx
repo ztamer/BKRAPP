@@ -8,8 +8,8 @@ import { Modals, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { getLoaderSelector } from '@/store/localStore/challengeStore/selectors';
-import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
-import { getCardsSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
+import { getCardsSelector } from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -34,7 +34,7 @@ const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
   const [selectedCard, setSelectedCard] = useState<{
     cardLabel: string;
     hashedNumber: string;
-    cardToken: string;
+    cardId: number;
     isDefault: boolean;
   } | null>(null);
 
@@ -64,10 +64,10 @@ const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
             openUpdateSheetHandler={() => () => {
               updateCardModalRef?.current?.present();
               setSelectedCard({
-                cardLabel: item?.holderName,
+                cardLabel: item?.displayName || item?.holderName,
                 hashedNumber: item?.mastercardHashedNumber,
                 isDefault: item?.isDefault,
-                cardToken: item?.token,
+                cardId: item?.id,
               });
             }}
             {...item}
@@ -105,7 +105,7 @@ const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
             actionText={t('saved_cards.edit_card.title')}>
             <UpdatePaymentCard
               onCloseUpdate={() => updateCardModalRef?.current?.close()}
-              cardToken={selectedCard?.cardToken}
+              cardId={selectedCard?.cardId}
               isCardDefault={selectedCard?.isDefault ?? false}
               cardLabelPlaceholder={
                 selectedCard?.cardLabel ?? t('saved_cards.edit_card.card_label')
@@ -133,11 +133,10 @@ const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
           <CombinedHeaderLayout
             isLoading={false}
             handleClose={() => deleteCardModalRef?.current?.close()}
-            // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
             actionText={`${t('saved_cards.delete_card.title')}?`}>
             <DeletePaymentCard
               onCloseDelete={() => deleteCardModalRef?.current?.close()}
-              cardToken={selectedCard?.cardToken}
+              cardId={selectedCard?.cardId}
               goBack={() => {
                 deleteCardModalRef?.current?.close();
                 updateCardModalRef?.current?.present();

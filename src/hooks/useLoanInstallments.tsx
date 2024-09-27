@@ -79,9 +79,10 @@ const useLoanInstallments = () => {
   );
 
   const totalAmountIncludingFees = useMemo(() => {
-    let total = selectedLoanItem?.serviceFee
-      ? selectedLoanItem?.serviceFee
-      : 0 + totalAmount;
+    let total =
+      (selectedLoanItem?.serviceFee !== null
+        ? selectedLoanItem.serviceFee
+        : 0) + totalAmount;
     if (hasOverdueFees) {
       total += overdueFees;
     }

@@ -1,12 +1,8 @@
 import produce from 'immer';
 import { AnyAction } from 'redux';
 
-import { ISavedUserMasterCard } from '@/types/schemas/card';
 import {
   CLEAR_OTP_DATA,
-  DELETE_SAVED_CARD,
-  DELETE_SAVED_CARD_ERROR,
-  DELETE_SAVED_CARD_SUCCESS,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -16,9 +12,6 @@ import {
   GET_FAQS,
   GET_FAQS_ERROR,
   GET_FAQS_SUCCESS,
-  GET_SAVED_CARDS,
-  GET_SAVED_CARDS_ERROR,
-  GET_SAVED_CARDS_SUCCESS,
   GET_TERMS_CONDITIONS,
   GET_TERMS_CONDITIONS_BY_NAME,
   GET_TERMS_CONDITIONS_BY_NAME_ERROR,
@@ -43,14 +36,10 @@ import {
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
-  UPDATE_SAVED_CARD,
-  UPDATE_SAVED_CARD_ERROR,
-  UPDATE_SAVED_CARD_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
 } from './constant';
-import { IDeleteSavedCard, IUpdateSavedCardResponse } from './types';
 
 const initialState = {
   token: null,
@@ -60,7 +49,6 @@ const initialState = {
   currentStep: null,
   termsAndConditions: null,
   documentsList: [],
-  cardsList: [],
   biometricDetails: null,
   biometricSecret: null,
   faqList: null,
@@ -71,12 +59,6 @@ const initialState = {
   otpType: 'email',
   taskData: null,
   finalLoader: false,
-
-  isUpdatingSavedCardLoading: false,
-  isUpdatingSavedCardSuccess: false,
-
-  isDeleteSavedCardLoading: false,
-  isDeleteSavedCardSuccess: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -112,67 +94,6 @@ export const UserIdentityReducer = produce(
         draft.loading = false;
         draft.error = action.payload;
         break;
-      case GET_SAVED_CARDS:
-        draft.loading = true;
-        break;
-      case GET_SAVED_CARDS_SUCCESS:
-        draft.loading = false;
-        draft.cardsList = action.payload;
-        break;
-      case GET_SAVED_CARDS_ERROR:
-        draft.loading = false;
-        draft.error = action.payload;
-        break;
-      case UPDATE_SAVED_CARD:
-        draft.isUpdatingSavedCardLoading = true;
-        draft.isUpdatingSavedCardSuccess = false;
-        break;
-      case UPDATE_SAVED_CARD_SUCCESS: {
-        const cardList = draft.cardsList as ISavedUserMasterCard[];
-        const actionPayload = action.payload as IUpdateSavedCardResponse;
-        draft.isUpdateSavedCardLoading = false;
-        draft.isUpdatingSavedCardSuccess = true;
-        draft.cardsList = cardList?.map(card => {
-          if (card?.token === actionPayload?.cardToken) {
-            return {
-              ...card,
-              holderName: actionPayload?.cardLabel,
-              isDefault: actionPayload?.isDefault,
-            };
-          }
-          return card;
-        });
-        break;
-      }
-      case UPDATE_SAVED_CARD_ERROR:
-        draft.isUpdatingSavedCardSuccess = false;
-        draft.isUpdateSavedCardLoading = false;
-        draft.error = action.payload;
-        break;
-
-      // DELETE
-
-      case DELETE_SAVED_CARD:
-        draft.isDeleteSavedCardLoading = true;
-        draft.isDeleteSavedCardSuccess = false;
-        break;
-
-      case DELETE_SAVED_CARD_SUCCESS: {
-        const cardList = draft.cardsList as ISavedUserMasterCard[];
-        const actionPayload = action.payload as IDeleteSavedCard;
-        draft.isUpdateSavedCardLoading = false;
-        draft.isDeleteSavedCardSuccess = true;
-        draft.cardsList = cardList?.filter(card => {
-          return card?.token !== actionPayload?.cardToken;
-        });
-        break;
-      }
-      case DELETE_SAVED_CARD_ERROR:
-        draft.isDeleteSavedCardSuccess = false;
-        draft.isUpdateSavedCardLoading = false;
-        draft.error = action.payload;
-        break;
-
       case GET_TERMS_CONDITIONS:
         draft.loading = true;
         break;

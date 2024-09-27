@@ -17,15 +17,3 @@ export interface Term {
 }
 
 export type OtpType = 'email' | 'phone';
-
-export interface IUpdateSavedCard {
-  isDefault: boolean;
-  cardLabel: string;
-  cardToken: string;
-}
-
-export interface IDeleteSavedCard {
-  cardToken: string;
-}
-
-export type IUpdateSavedCardResponse = IUpdateSavedCard;

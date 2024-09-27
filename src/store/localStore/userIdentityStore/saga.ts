@@ -1,59 +1,44 @@
 import {
-  errorDeleteSavedCard,
   errorFetchDocumentsAction,
   errorGetDocumentByIdAction,
   errorGetFAQsAction,
-  errorGetSavedCardsAction,
   errorGetTermsAndConditionsAction,
   errorGetValifyTokenAction,
   errorUpdatePasswordAction,
   errorUpdateProfileAction,
-  errorUpdateSavedCard,
   errorUploadDocumentAction,
   getTermsConditionsByNameErrorAction,
   getTermsConditionsByNameSuccessAction,
-  successDeleteSavedCard,
   successFetchDocumentsAction,
   successGetDocumentByIdAction,
   successGetFAQsAction,
-  successGetSavedCardsAction,
   successGetTermsAndConditionsAction,
   successGetValifyConfigAction,
   successGetValifyTokenAction,
   successUpdatePasswordAction,
   successUpdateProfileAction,
-  successUpdateSavedCard,
   successUploadDocumentAction,
 } from '@/store/localStore/userIdentityStore/action';
 import {
-  DELETE_SAVED_CARD,
   FETCH_DOCUMENT,
   GET_DOCUMENT_BY_ID,
   GET_FAQS,
-  GET_SAVED_CARDS,
   GET_TERMS_CONDITIONS,
   GET_TERMS_CONDITIONS_BY_NAME,
   GET_TOKEN,
   GET_VALIFY_CONFIG,
   UPDATE_PASSWORD,
   UPDATE_PROFILE,
-  UPDATE_SAVED_CARD,
   UPLOAD_DOCUMENT,
 } from '@/store/localStore/userIdentityStore/constant';
 import { UserIdentityServices } from '@/store/localStore/userIdentityStore/service';
-import { ISavedUserMasterCard } from '@/types/schemas/card';
-import { SagaPayload } from '@/types/schemas/sagaPayload';
 import {
   IApplicationContext,
   LoggerService,
 } from '@platform/rise-frontend-core';
 import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
-import {
-  IDeleteSavedCard,
-  IUpdateSavedCard,
-  ValifyConfigResponse,
-} from './types';
+import { ValifyConfigResponse } from './types';
 
 function* getIdentityVerificationToken(
   data: AnyAction,
@@ -187,20 +172,6 @@ function* updateProfile(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* fetchSavedCards(): Generator<any, any, any> {
-  try {
-    const globalApplicationContext = yield getContext('applicationContext');
-    const identityServices = new UserIdentityServices(
-      globalApplicationContext as IApplicationContext,
-    );
-    const cards: ISavedUserMasterCard[] =
-      yield identityServices.getSavedCards();
-    yield put(successGetSavedCardsAction(cards));
-  } catch (e) {
-    yield put(errorGetSavedCardsAction(e));
-    LoggerService.error(e);
-  }
-}
 function* fetchFAQsList(): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
@@ -230,32 +201,9 @@ function* fetchValifyConfig(): Generator<any, any, any> {
   }
 }
 
-function* updateSavedCard({
-  payload,
-}: SagaPayload<IUpdateSavedCard>): Generator<any, any, any> {
-  try {
-    yield put(successUpdateSavedCard(payload));
-  } catch (e) {
-    yield put(errorUpdateSavedCard(e));
-    LoggerService.error(e);
-  }
-}
-
-function* deleteSavedCard({
-  payload,
-}: SagaPayload<IDeleteSavedCard>): Generator<any, any, any> {
-  try {
-    yield put(successDeleteSavedCard(payload));
-  } catch (e) {
-    yield put(errorDeleteSavedCard(e));
-    LoggerService.error(e);
-  }
-}
-
 export function* UserIdentitySagas() {
   yield takeEvery(GET_TOKEN, getIdentityVerificationToken);
   yield takeEvery(GET_FAQS, fetchFAQsList);
-  yield takeEvery(GET_SAVED_CARDS, fetchSavedCards);
   yield takeEvery(UPDATE_PASSWORD, updatePassword);
   yield takeEvery(GET_TERMS_CONDITIONS, fetchTermsAndConditions);
   yield takeEvery(UPLOAD_DOCUMENT, uploadDocument);
@@ -264,6 +212,4 @@ export function* UserIdentitySagas() {
   yield takeEvery(GET_DOCUMENT_BY_ID, fetchDocumentContent);
   yield takeEvery(GET_VALIFY_CONFIG, fetchValifyConfig);
   yield takeEvery(GET_TERMS_CONDITIONS_BY_NAME, fetchTermsAndConditionsByName);
-  yield takeEvery(UPDATE_SAVED_CARD, updateSavedCard);
-  yield takeEvery(DELETE_SAVED_CARD, deleteSavedCard);
 }

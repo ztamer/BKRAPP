@@ -279,16 +279,7 @@ export class UserIdentityServices {
         });
     });
   }
-  /**
-   * GET Saved Cards
-   * @returns {Promise}
-   */
 
-  getSavedCards() {
-    const endpoint = this.applicationContext.getApiConfig().PRIVATE.CARDS.LIST;
-
-    return this.apiService.invoke(endpoint, null);
-  }
   /**
    * GET FAQ list
    * @returns {Promise}

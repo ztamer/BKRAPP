@@ -103,7 +103,7 @@ const ProfileScreen = ({
       ),
       imgSource: images.ProfileScreen.paymentCard,
       bgColor: '#49499C',
-      onPress: () => navigation.navigate(Pages.PAYMENT_CARDS_SCREEN),
+      onPress: () => navigation.navigate(Pages.SAVED_CARDS_SCREEN),
     },
   ];
   const ProfileSettingsList: ProfileSettingsItem[] = [
