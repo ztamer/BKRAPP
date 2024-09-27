@@ -16,7 +16,10 @@ import {
   stepperMappings,
   defaultStepper,
 } from '@/enums/Workflows';
-import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  getCurrentStepSelector,
+  getFinalLoaderSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
 import {
   setFinalLoaderAction,
   updateOnboardingProcessStepAction,
@@ -50,6 +53,7 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -89,6 +93,7 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
       currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN,
   );
+  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -137,12 +142,15 @@ const LoanSimulationScreen = ({
       if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
         setStepperObj(taskObject?.name as string, setStepper);
+
         if (taskObject?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+          finalLoaderSelector && dispatch(setFinalLoaderAction(false));
           releaseNavigation();
           setTimeout(() => {
             navigation.navigate(Pages.CONGRATS);
           }, 500);
         }
+
         dispatch(updateOnboardingProcessStepAction(taskObject?.name as string));
       } else {
         dispatch(updateOnboardingProcessStepAction(task.form.name as string));
@@ -504,6 +512,11 @@ const LoanSimulationScreen = ({
       isDisplayingBottomSheet>
       {children}
       {renderBottomSheets}
+
+      <ProcessPaymentLoader
+        isVisible={finalLoaderSelector}
+        title={t('common:processing_infos')}
+      />
     </SafeScreen>
   );
 };
