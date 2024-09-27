@@ -10,7 +10,7 @@ export const getCardsSelector = (state: {
 export const getCardsLoader = (state: {
   [PAYMENT_CARDS_KEY_STORE]: IPaymentCardsInitialState;
 }) => {
-  return state[PAYMENT_CARDS_KEY_STORE]?.cardsList;
+  return state[PAYMENT_CARDS_KEY_STORE]?.isPaymentCardsLoading;
 };
 
 export const isSaveCardUpdatingLoadingSelector = (state: {

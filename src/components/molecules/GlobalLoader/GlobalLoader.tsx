@@ -6,9 +6,9 @@ import { moderateScale } from '@/helpers/dim';
 import {
   LoaderModule,
   LoanModule,
+  PaymentCardsModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { getLoaderSelector } from '@/store/localStore/challengeStore/selectors';
 import { useTheme } from '@/theme';
 import LottieView from 'lottie-react-native';
 
@@ -27,7 +27,9 @@ export const GlobalLoader = ({
   const userLoader = useSelector(
     UserIdentityModule.selectors.getLoaderSelector,
   );
-  const isCardsListLoading = useSelector(getLoaderSelector);
+  const isCardsListLoading = useSelector(
+    PaymentCardsModule.selectors.getCardsLoader,
+  );
 
   const showLoader =
     globalLoader ||

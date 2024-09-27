@@ -7,9 +7,11 @@ import {
 import { Modals, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getLoaderSelector } from '@/store/localStore/challengeStore/selectors';
 import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
-import { getCardsSelector } from '@/store/localStore/paymentCards/selectors';
+import {
+  getCardsLoader,
+  getCardsSelector,
+} from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -28,7 +30,7 @@ const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
   const dispatch = useDispatch();
   const { user: currentUser } = useCurrentUser();
   const savedUserCards = useSelector(getCardsSelector);
-  const isCardsListLoading = useSelector(getLoaderSelector);
+  const isCardsListLoading = useSelector(getCardsLoader);
   const updateCardModalRef = useRef<BottomSheetModal>(null);
   const deleteCardModalRef = useRef<BottomSheetModal>(null);
   const [selectedCard, setSelectedCard] = useState<{
