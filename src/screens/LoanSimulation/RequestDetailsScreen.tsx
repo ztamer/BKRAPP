@@ -7,6 +7,7 @@ import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsI
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
 import { useEffect } from 'react';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -30,7 +31,7 @@ const RequestDetailsScreen = ({
 
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
 

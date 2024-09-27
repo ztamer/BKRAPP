@@ -75,7 +75,8 @@ class GlobalApplicationContext
   }
 
   getDeviceDataAsString(): any {
-    return AppInfoService.getDeviceUUIDAsString();
+    return 'TEST_15';
+    // return AppInfoService.getDeviceUUIDAsString();
   }
 
   handleError(response: Record<string, any>): any {
