@@ -53,7 +53,6 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
-import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -512,11 +511,6 @@ const LoanSimulationScreen = ({
       isDisplayingBottomSheet>
       {children}
       {renderBottomSheets}
-
-      <ProcessPaymentLoader
-        isVisible={finalLoaderSelector}
-        title={t('common:processing_infos')}
-      />
     </SafeScreen>
   );
 };
