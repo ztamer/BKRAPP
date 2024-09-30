@@ -142,7 +142,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
           gutters.marginTop_15,
           { width: sliderWidth },
         ]}>
-        {minValue && maxValue && (
+        {minValue !== null && maxValue !== null && (
           <>
             <Text style={[fonts.size_16, { color: '#565656' }]}>
               {`${label ? `${label} ` : ''}min. ${minValue?.toLocaleString(

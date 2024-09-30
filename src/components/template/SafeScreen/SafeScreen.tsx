@@ -27,6 +27,12 @@ export type PropsType = {
   displayBackIcon?: boolean;
   displayCloseIcon?: boolean;
   displayFilterIcon?: boolean;
+  filterIconPointerEvents?:
+    | 'auto'
+    | 'none'
+    | 'box-none'
+    | 'box-only'
+    | undefined;
   style?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   childrenStyle?: StyleProp<ViewStyle> | StyleProp<ViewStyle>[];
   displayLogo?: boolean;
@@ -44,6 +50,7 @@ function SafeScreen({
   displayBackIcon = false,
   displayCloseIcon = false,
   displayFilterIcon = false,
+  filterIconPointerEvents = 'auto',
   displayLogo = false,
   children,
   style,
@@ -128,7 +135,9 @@ function SafeScreen({
             </View>
 
             {/* Right section - Flex 1 */}
-            <View style={[layout.row, { flex: 1, justifyContent: 'flex-end' }]}>
+            <View
+              pointerEvents={filterIconPointerEvents}
+              style={[layout.row, { flex: 1, justifyContent: 'flex-end' }]}>
               {displayFilterIcon && (
                 <FilterIcon
                   style={[gutters.marginRight_15]}

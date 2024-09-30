@@ -180,12 +180,12 @@ const FilterModal = ({
       }
     });
 
-    if (minTuitionFee === Number.POSITIVE_INFINITY) minTuitionFee = null;
-    if (maxTuitionFee === Number.NEGATIVE_INFINITY) maxTuitionFee = null;
+    if (minTuitionFee === Number.POSITIVE_INFINITY) minTuitionFee = 0;
+    if (maxTuitionFee === Number.NEGATIVE_INFINITY) maxTuitionFee = 0;
 
     return {
-      minTuition: minTuitionFee,
-      maxTuition: maxTuitionFee,
+      minTuition: minTuitionFee ?? 0,
+      maxTuition: maxTuitionFee ?? 0,
     };
   }
 
@@ -476,26 +476,28 @@ const FilterModal = ({
               )} EGP`}
             </BaseText>
           )}
-          <View
-            style={[
-              gutters.marginVertical_5,
-              {
-                width: '100%',
-                alignItems: 'center',
-              },
-            ]}>
-            <RangeSlider
-              sliderWidth={moderateScale(300)}
-              min={minTuition}
-              max={maxTuition}
-              step={1}
-              onValueChange={({ min, max }) => {
-                setMinValue(min);
-                setMaxValue(max);
-                setIsRangeChanged(true);
-              }}
-            />
-          </View>
+        </View>
+        <View
+          style={[
+            gutters.marginVertical_5,
+            {
+              width: '100%',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexDirection: 'row',
+            },
+          ]}>
+          <RangeSlider
+            sliderWidth={moderateScale(318)}
+            min={minTuition}
+            max={maxTuition}
+            step={1}
+            onValueChange={({ min, max }) => {
+              setMinValue(min);
+              setMaxValue(max);
+              setIsRangeChanged(true);
+            }}
+          />
         </View>
       </BottomSheetScrollView>
       <BaseButton

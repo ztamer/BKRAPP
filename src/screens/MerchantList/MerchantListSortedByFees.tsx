@@ -10,12 +10,12 @@ import { moderateScale } from '@/helpers/dim';
 import {
   getMerchantCurriculumAction,
   getUniversitiesAction,
-  resetUniversitiesAction,
   setSelectedMerchantTypeAction,
 } from '@/store/localStore/merchantStore/action';
 import {
   getMerchantLoaderSelector,
   selectMerchantCurriculumList,
+  selectMerchantList,
   selectMerchantPage,
   selectMerchantSelectedType,
 } from '@/store/localStore/merchantStore/selectors';
@@ -38,7 +38,6 @@ import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   Linking,
-  RefreshControl,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -52,9 +51,15 @@ const MerchantListSortedByFees = ({
   route,
   universitiesList,
   sortCriteria,
+  selectedSystemProp,
+  handleSystemChange,
+  handleUniversitiesListChange,
 }: ApplicationScreenProps<Pages.MERCHANT_LIST> & {
   universitiesList: MerchantBranchDto[];
   sortCriteria: string;
+  selectedSystemProp: number;
+  handleSystemChange: (circuilm: string, system: number) => void;
+  handleUniversitiesListChange: (universities: MerchantBranchDto[]) => void;
 }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
@@ -62,9 +67,12 @@ const MerchantListSortedByFees = ({
   const { layout, gutters, borders, backgrounds } = useTheme();
 
   const scrollRef = useRef<FlashList<any>>(null);
-  const [refreshing, setRefreshing] = useState(false);
   const merchantCategory: IMerchantType | undefined =
     route.params?.merchantCategory;
+
+  const universitiesListData: MerchantBranchDto[] =
+    useSelector(selectMerchantList);
+
   const [title, setTitle] = useState<string>('');
 
   const [curuclim, setCurculm] = useState<string | undefined>(undefined);
@@ -84,6 +92,12 @@ const MerchantListSortedByFees = ({
   const currentMerchantPage = useSelector(selectMerchantPage);
   const curriculumList = useSelector(selectMerchantCurriculumList);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
+
+  useEffect(() => {
+    if (selectedSystemProp) {
+      setSelectedSystem(selectedSystemProp);
+    }
+  }, [selectedSystemProp]);
 
   useEffect(() => {
     if (merchantCategory) {
@@ -110,7 +124,9 @@ const MerchantListSortedByFees = ({
         body: {
           merchantType: merchantCategory?.key,
           statusList: [AccountStatus.PUBLISHED],
-          ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
+          ...(curuclim?.toUpperCase() === 'ALL'
+            ? null
+            : { curriculum: curuclim }),
         },
         queryParams: {
           page: page ?? currentMerchantPage,
@@ -120,25 +136,32 @@ const MerchantListSortedByFees = ({
     );
   };
 
+  function filterByCurriculum(
+    branches: MerchantBranchDto[],
+    curriculumName: string,
+  ) {
+    return branches.filter(branch =>
+      branch.merchantBranchAcademicYears.some(
+        year => year.academicYear.curriculum.nameEn === curriculumName,
+      ),
+    );
+  }
+
   useEffect(() => {
-    if (curuclim) {
+    if (curuclim && universitiesListData?.length) {
       setUniversitiesListListState([]);
-      dispatch(
-        getUniversitiesAction({
-          //@ts-ignore
-          body: {
-            merchantType: merchantCategory?.key,
-            statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
-            ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
-          },
-          queryParams: {
-            page: currentMerchantPage,
-            size: 10,
-          },
-        }),
-      );
+      setUniversitiesListSorted([]);
+
+      if (curuclim.toUpperCase() === 'ALL') {
+        setUniversitiesListListState(universitiesListData);
+        setUniversitiesListSorted(universitiesListData);
+      } else {
+        const data = filterByCurriculum(universitiesListData, curuclim);
+        setUniversitiesListListState(data);
+        setUniversitiesListSorted(data);
+      }
     }
-  }, [curuclim, currentMerchantPage]);
+  }, [curuclim, universitiesListData]);
 
   useEffect(() => {
     if (!curriculumList) {
@@ -202,6 +225,10 @@ const MerchantListSortedByFees = ({
     }
   }, [universitiesList, sortCriteria]);
 
+  useEffect(() => {
+    handleUniversitiesListChange(universitiesListState);
+  }, [universitiesListState]);
+
   const handleApplyLoanBtn = (item: MerchantBranchDto) => {
     navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
       orgDetails: item,
@@ -220,17 +247,14 @@ const MerchantListSortedByFees = ({
     );
   };
 
-  const handleRefresh = () => {
-    setRefreshing(true);
-    dispatch(resetUniversitiesAction());
-    handleQuery(0);
-    setRefreshing(false);
-  };
-
   return (
     <View style={[layout.flex_1]}>
       <FlashList
         ref={scrollRef}
+        contentContainerStyle={{
+          paddingHorizontal: 22,
+          paddingVertical: 2,
+        }}
         data={universitiesListSorted}
         keyExtractor={(item, index) =>
           typeof item === 'string'
@@ -242,13 +266,7 @@ const MerchantListSortedByFees = ({
           <View style={{ height: moderateScale(12) }} />
         )}
         numColumns={2}
-        contentContainerStyle={{ padding: 2 }}
         collapsable
-        overrideItemLayout={(_layout, item, index, maxColumns) => {
-          _layout.span = 1;
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          maxColumns = 2;
-        }}
         /*eslint-disable-next-line @typescript-eslint/no-unused-vars*/
         getItemType={_ => {
           // To achieve better performance, specify the type based on the item
@@ -264,7 +282,7 @@ const MerchantListSortedByFees = ({
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={() => {
           return (
-            <View style={[gutters.rowGap_10, gutters.marginBottom_16]}>
+            <View style={[gutters.marginVertical_15]}>
               {educationalSystem && (
                 <FlatList
                   horizontal
@@ -276,6 +294,7 @@ const MerchantListSortedByFees = ({
                       onPress={() => {
                         setSelectedSystem(item.id);
                         setCurculm(item?.nameEn);
+                        handleSystemChange?.(item?.nameEn, item?.id);
                       }}
                       style={[
                         layout.center,
@@ -302,12 +321,16 @@ const MerchantListSortedByFees = ({
                   keyExtractor={item => `edu-system-${item.id}`}
                 />
               )}
-              <View>
+              <View
+                style={[
+                  gutters.marginHorizontal_10,
+                  gutters.marginVertical_10,
+                ]}>
                 <BaseText
                   variant={TextVariant.S}
                   color={'bodyGray2'}
                   textAlign={'left'}>
-                  Showing {universitiesListState?.length ?? 0}{' '}
+                  Showing {universitiesListSorted?.length ?? 0}{' '}
                   {title ? t(title, title) : ''}
                 </BaseText>
               </View>
@@ -342,14 +365,6 @@ const MerchantListSortedByFees = ({
           return null;
         }}
         ListEmptyComponent={EmptyViewComponent}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={handleRefresh}
-            colors={['#0034AF']}
-            tintColor={'#0034AF'}
-          />
-        }
       />
     </View>
   );
