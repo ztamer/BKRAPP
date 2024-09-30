@@ -46,7 +46,6 @@ import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   Linking,
-  RefreshControl,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -130,7 +129,6 @@ const MerchantList = ({
 
   const scrollRef = useRef<FlashList<any>>(null);
 
-  const [refreshing, setRefreshing] = useState(false);
   const merchantCategory: IMerchantType | undefined =
     route.params?.merchantCategory;
   const [title, setTitle] = useState<string>('');
@@ -181,7 +179,9 @@ const MerchantList = ({
         body: {
           merchantType: merchantCategory?.key,
           statusList: [AccountStatus.PUBLISHED],
-          ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
+          ...(curuclim?.toUpperCase() === 'ALL'
+            ? null
+            : { curriculum: curuclim }),
         },
         queryParams: {
           page: page ?? currentMerchantPage,
@@ -191,25 +191,28 @@ const MerchantList = ({
     );
   };
 
+  function filterByCurriculum(
+    branches: MerchantBranchDto[],
+    curriculumName: string,
+  ) {
+    return branches.filter(branch =>
+      branch.merchantBranchAcademicYears.some(
+        year => year.academicYear.curriculum.nameEn === curriculumName,
+      ),
+    );
+  }
   useEffect(() => {
-    if (curuclim) {
-      setUniversitiesListListState([]);
-      dispatch(
-        getUniversitiesAction({
-          //@ts-ignore
-          body: {
-            merchantType: merchantCategory?.key,
-            statusList: [AccountStatus.PUBLISHED, AccountStatus.UNPUBLISHED],
-            ...(curuclim === 'ALL' ? null : { curriculum: curuclim }),
-          },
-          queryParams: {
-            page: currentMerchantPage,
-            size: 10,
-          },
-        }),
-      );
+    if (curuclim && universitiesList?.length) {
+      if (curuclim.toUpperCase() === 'ALL') {
+        setUniversitiesListListState(universitiesList);
+        setMerchantFilterState(universitiesList);
+      } else {
+        const data = filterByCurriculum(universitiesList, curuclim);
+        setUniversitiesListListState(data);
+        setMerchantFilterState(data);
+      }
     }
-  }, [curuclim, currentMerchantPage]);
+  }, [curuclim, universitiesList]);
 
   useEffect(() => {
     handleQuery(0);
@@ -270,13 +273,6 @@ const MerchantList = ({
     );
   };
 
-  const handleRefresh = () => {
-    setRefreshing(true);
-    dispatch(resetUniversitiesAction());
-    handleQuery(0);
-    setRefreshing(false);
-  };
-
   const scrollToIndex = (index: number) => {
     scrollRef?.current?.scrollToIndex({
       animated: true,
@@ -329,6 +325,7 @@ const MerchantList = ({
     <SafeScreen
       title={t(title, title) ?? t('MerchantList')}
       displayBackIcon
+      filterIconPointerEvents={merchantDetailsLoading ? 'none' : 'auto'}
       displayFilterIcon
       onPressFilterIcon={() => filterModalRef?.current?.present()}
       customBackAction={() => {
@@ -346,6 +343,14 @@ const MerchantList = ({
           selectedCriteria === SortingCriteria.LowToHigh ? (
           <MerchantListSortedByFees
             navigation={navigation}
+            selectedSystemProp={selectedSystem}
+            handleUniversitiesListChange={universities => {
+              setMerchantFilterState(universities);
+            }}
+            handleSystemChange={(circuilm, system) => {
+              setCurculm(circuilm);
+              setSelectedSystem(system);
+            }}
             route={route}
             universitiesList={universitiesListState}
             sortCriteria={selectedCriteria}
@@ -429,7 +434,7 @@ const MerchantList = ({
                   keyExtractor={item => item}
                 />
               </View>
-              <View>
+              <View style={[gutters.marginHorizontal_10]}>
                 <BaseText
                   variant={TextVariant.S}
                   color={'bodyGray2'}
@@ -541,14 +546,6 @@ const MerchantList = ({
                 return null;
               }}
               ListEmptyComponent={EmptyViewComponent}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={handleRefresh}
-                  colors={['#0034AF']}
-                  tintColor={'#0034AF'}
-                />
-              }
             />
           </>
         )}
