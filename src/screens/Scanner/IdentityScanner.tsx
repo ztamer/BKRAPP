@@ -29,7 +29,7 @@ function IdentityScanner({
   const { gutters, layout, colors, borders } = useTheme();
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
-  const { blockNavigation } = useBlockNavigation();
+  const { blockNavigation } = useBlockNavigation(true);
   const token = useSelector(getValifyTokenSelector);
   const { launchOCR } = useValifyOCR(navigation);
 
