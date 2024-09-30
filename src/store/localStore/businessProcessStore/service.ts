@@ -1,4 +1,5 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import { UpdateProccessVariablesPayload } from './types';
 // import { getTimezone } from '@/helpers/utils';
 
 /**
@@ -31,6 +32,13 @@ export class BusinessProcessService {
     return this.apiService.invoke(
       this.applicationContext.getApiConfig().BUSINESS_PROCESS.IS_USER_DEVICE,
       {},
+    );
+  }
+
+  updateProcessVariables(payload: UpdateProccessVariablesPayload) {
+    return this.apiService.invoke(
+      this.applicationContext.getApiConfig().BUSINESS_PROCESS.UPDATE_VARIABLES,
+      { ...payload },
     );
   }
 }
