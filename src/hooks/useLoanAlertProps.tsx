@@ -2,7 +2,6 @@ import {
   AlertCardProps,
   AlertCardStatusEnum,
 } from '@/components/molecules/AlertCard';
-import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigationRef } from '@/navigators/utils';
@@ -19,6 +18,7 @@ import { OnboardingForms } from '@/enums/Workflows';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { formatCurrency } from '@/helpers/utils';
+import { LoanRequest } from '@/types/schemas/loan';
 
 export enum LoanStatusEnum {
   BLOCKED = 'BLOCKED',
@@ -43,7 +43,7 @@ export enum LoanStatusEnum {
   DOCUMENTS_REQUIRED = 'DOCUMENTS_REQUIRED',
 }
 export const useLoanAlertProps = (
-  loan: Loan,
+  loan: LoanRequest,
   props: { presentEnhanceToast?: () => void; presentRequiredDocs?: () => void },
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
@@ -52,6 +52,26 @@ export const useLoanAlertProps = (
   const dispatch = useDispatch();
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
+  const enhancementOnPress = () => {
+    if (
+      task?.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form as string)?.name !==
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      dispatch(
+        BusinessProcessModule.actions.startProcessSuccessAction(task as Task),
+      );
+
+      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+    } else {
+      navigationRef?.current?.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
+        loan,
+        type: loan.status,
+      });
+    }
+  };
 
   const alertProps = useMemo(() => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
@@ -118,7 +138,21 @@ export const useLoanAlertProps = (
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
         break;
       }
-      case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT:
+      case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT: {
+        console.log('task ', task);
+
+        statusProps.status = AlertCardStatusEnum.SCHEDULED;
+        const principalPreApprovedAmount = loan.incomes.find(
+          income => income.isEnhancedIncome,
+        )?.principalPreApprovedAmount;
+        statusProps.descriptionValues = {
+          userName:
+            user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
+          amount: formatCurrency(principalPreApprovedAmount ?? 0, true),
+        };
+        statusProps.onButtonPress = enhancementOnPress;
+        break;
+      }
       case LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT: {
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
         statusProps.descriptionValues = {
@@ -129,27 +163,7 @@ export const useLoanAlertProps = (
             true,
           ),
         };
-        statusProps.onButtonPress = () => {
-          if (
-            task?.form &&
-            typeof task.form === 'string' &&
-            JSON.parse(task.form as string)?.name !==
-              OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-          ) {
-            dispatch(
-              BusinessProcessModule.actions.startProcessSuccessAction(
-                task as Task,
-              ),
-            );
-
-            navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
-          } else {
-            navigationRef?.current?.navigate(
-              Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-              { loan, type: loan.status },
-            );
-          }
-        };
+        statusProps.onButtonPress = enhancementOnPress;
         break;
       }
       case LoanStatusEnum.SIGN_CONTRACT: {

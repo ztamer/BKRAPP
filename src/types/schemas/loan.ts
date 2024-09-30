@@ -96,6 +96,20 @@ export interface Installment {
   paymentAmount: number;
   status: 'PAID' | 'UNPAID';
   paymentMethod?: 'FAWRI' | 'PAYPAL';
+
+  adminFeesAmount: number;
+  availableDbrRoom: number;
+  dbr: number;
+  dbrAmount: number;
+  enhancementDoc: string;
+  id: number;
+  interestPreApprovedAmount: number;
+  isEnhancedIncome: boolean;
+  monthlyIncome: number;
+  preApprovedAmount: number;
+  principalPreApprovedAmount: number;
+  totalMonthlyObligation: number;
+  usedIncome: string;
 }
 
 export interface Loan {

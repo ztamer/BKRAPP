@@ -16,18 +16,24 @@ import { Spacer } from '@/components/molecules';
 import { formatCurrency } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
+import { LoanRequest } from '@/types/schemas/loan';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
-  const currentLoanRequest = useSelector(getLoanRequestSelector);
+
+  const currentLoanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
   const amountApplied: number =
-    currentLoanRequest?.principalAccordedAmount ?? 0;
+    currentLoanRequest?.incomes?.find(income => income.isEnhancedIncome)
+      ?.principalPreApprovedAmount ?? 0;
 
   const selectPaymentPlan = () => {
     if (
