@@ -418,7 +418,7 @@ deliver_ios_stg:firebase:
     #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}"
+      --release-notes "SIT release"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
-      when: manual
+      when: always
