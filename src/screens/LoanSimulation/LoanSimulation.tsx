@@ -19,6 +19,7 @@ import {
 import {
   getCurrentStepSelector,
   getFinalLoaderSelector,
+  getValifyUserObjectSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
 import {
   setFinalLoaderAction,
@@ -53,6 +54,7 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import { isIOS } from '@/helpers/utils';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -63,6 +65,7 @@ type SuccessScreenPages =
 
 const LoanSimulationScreen = ({
   navigation,
+  route,
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
@@ -73,6 +76,8 @@ const LoanSimulationScreen = ({
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
+
+  const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
@@ -198,13 +203,7 @@ const LoanSimulationScreen = ({
           });
         }, 500);
       }
-      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.replace(Pages.USER_INFORMATION_SCREEN);
-        }, 500);
-        return;
-      }
+
       if (task.status !== 'OPENED') {
         dispatch(
           AlertModule.actions.showAlertAction({
@@ -250,17 +249,13 @@ const LoanSimulationScreen = ({
   }, []);
 
   useEffect(() => {
-    if (
-      currentOnboardingStep &&
-      currentOnboardingStep !== OnboardingForms.REGISTRATION_FORM &&
-      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
-      (currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS)
-    ) {
-      releaseNavigation();
-      setTimeout(() => {
-        navigation.navigate(Pages.SCANNER_SCREEN);
-      }, 500);
+    if (currentOnboardingStep === OnboardingForms.VALIFY_FORM) {
+      if (valifySuccessResponse === null && !route?.params?.isDoneScanning) {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.replace(Pages.SCANNER_SCREEN);
+        }, 500);
+      }
     }
 
     if (
@@ -278,7 +273,11 @@ const LoanSimulationScreen = ({
         principal_approved_amount: task?.data?.principal_approved_amount,
       }));
     }
-  }, [currentOnboardingStep]);
+  }, [
+    currentOnboardingStep,
+    valifySuccessResponse,
+    route?.params?.isDoneScanning,
+  ]);
 
   useEffect(() => {
     if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
@@ -444,6 +443,7 @@ const LoanSimulationScreen = ({
           currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
             ? Dim.getFullHeight() - moderateScale(70)
             : Dim.getFullHeight() - moderateScale(120),
+        marginBottom: isIOS ? 75 : 50,
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
         <View style={gutters.paddingHorizontal_20}>

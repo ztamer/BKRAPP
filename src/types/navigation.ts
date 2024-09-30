@@ -23,7 +23,9 @@ export type ApplicationStackParamList = {
   [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.USER_INFORMATION_SCREEN]: undefined;
-  [Pages.LOAN_SIMULATION_SCREEN]: undefined;
+  [Pages.LOAN_SIMULATION_SCREEN]: {
+    isDoneScanning?: boolean;
+  };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
   [Modals.OTP_MODAL]: undefined;

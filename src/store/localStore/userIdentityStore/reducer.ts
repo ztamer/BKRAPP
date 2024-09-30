@@ -3,6 +3,7 @@ import { AnyAction } from 'redux';
 
 import {
   CLEAR_OTP_DATA,
+  CLEAR_USER_DATA,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -200,6 +201,10 @@ export const UserIdentityReducer = produce(
         draft.otpPhone = null;
         draft.otpType = 'email';
         draft.taskData = null;
+        break;
+
+      case CLEAR_USER_DATA:
+        draft.userData = null;
         break;
 
       default:

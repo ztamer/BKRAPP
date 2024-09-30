@@ -55,7 +55,6 @@ export const checkTaskNameToEnableStepper = (taskFn: any) => {
   const taskName = formObj?.name;
   switch (taskName) {
     case OnboardingForms.VALIFY_FORM:
-    case OnboardingForms.APPLICANT_DETAILS:
     case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
     case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
     case OnboardingForms.APPLICANT_DETAILS_V0:
@@ -175,7 +174,7 @@ const UserInformationScreen = ({
         navigation.navigate(Pages.HOME_SCREEN);
       }, 500);
     } else if (task && task.status) {
-      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS) {
+      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
         releaseNavigation();
         setTimeout(() => {
           navigation.replace(Pages.USER_INFORMATION_SCREEN);
@@ -384,7 +383,7 @@ const UserInformationScreen = ({
                 }),
               );
             }
-            if (task?.name === OnboardingForms.APPLICANT_DETAILS) {
+            if (task?.name === OnboardingForms.APPLICANT_DETAILS_V0) {
               setUserData(null);
             }
           }}

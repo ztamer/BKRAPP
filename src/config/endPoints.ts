@@ -506,6 +506,10 @@ export const APIS = {
         mock: Mock.BusinessProcessMock.continueWizard,
       },
     },
+    UPDATE_VARIABLES: {
+      url: `${API_BASIC_URL.PUBLIC_API}application/save/status`,
+      method: 'PUT',
+    },
   },
   NOTIFICATIONS: {
     SAVE_PUSH_TOKEN: {
