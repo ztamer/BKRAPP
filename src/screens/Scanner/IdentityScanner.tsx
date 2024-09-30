@@ -59,7 +59,9 @@ function IdentityScanner({
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
       dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
-      navigation.navigate(Pages.USER_INFORMATION_SCREEN);
+      navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
     } else if (token) {
       void launchOCR();
     }

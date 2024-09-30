@@ -1,5 +1,6 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import {
+  CLEAR_USER_DATA,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -228,4 +229,8 @@ export const setTaskDataToBeSubmittedAction = (data: any) => ({
 export const setFinalLoaderAction = (data: boolean) => ({
   type: SET_FINAL_LOADER,
   payload: data,
+});
+
+export const clearUserDataAction = () => ({
+  type: CLEAR_USER_DATA,
 });

@@ -3,6 +3,7 @@ import { generateRandomString, formatDate } from '@/helpers/utils';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
+import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
 import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
 import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
@@ -13,9 +14,11 @@ import {
 import moment from 'moment';
 import { useState, useEffect } from 'react';
 import { Platform } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
+  const dispatch = useDispatch();
+
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
   const [addressData, setAddressData] = useState<Record<string, string> | null>(
     null,
@@ -56,6 +59,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       const { ocrResult } = OCRData.nameValuePairs.ocrResult;
       setMaritalStatus(mapMaritalStatus(ocrResult.maritalStatus));
       setUserData({ ...dataValifyMapper(ocrResult) });
+      dispatch(clearUserDataAction());
     }
   }, [OCRData]);
 

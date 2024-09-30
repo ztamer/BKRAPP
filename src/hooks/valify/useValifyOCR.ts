@@ -25,7 +25,7 @@ import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const useValifyOCR = ({
-  navigate,
+  replace,
 }: StackNavigationProp<
   ApplicationStackParamList,
   Pages.SCANNER_SCREEN,
@@ -173,7 +173,10 @@ export const useValifyOCR = ({
           if (faceMatchValidityTest) {
             dispatch(successGetScanDataAction(response));
             // Add a loader here
-            navigate(Pages.USER_INFORMATION_SCREEN);
+
+            replace(Pages.LOAN_SIMULATION_SCREEN, {
+              isDoneScanning: true,
+            });
           }
           const { errorCode, errorMessage } =
             parsedFaceMatchResponse.nameValuePairs;
@@ -223,8 +226,9 @@ export const useValifyOCR = ({
               //   handleFaceMatchingAction(response);
               // }, delay);
               dispatch(successGetScanDataAction(response));
-              // Add a loader here
-              navigate(Pages.USER_INFORMATION_SCREEN);
+              replace(Pages.LOAN_SIMULATION_SCREEN, {
+                isDoneScanning: true,
+              });
             }
           } else {
             console.error('invalid ocr response ', response);

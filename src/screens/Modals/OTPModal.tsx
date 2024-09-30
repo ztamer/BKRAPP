@@ -14,8 +14,10 @@ import LottieView from 'lottie-react-native';
 import { Spacer } from '@/components/molecules';
 import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setFinalLoaderAction } from '@/store/localStore/userIdentityStore/action';
+import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { OnboardingForms } from '@/enums/Workflows';
 
 type OTPModalNavigationProp = StackNavigationProp<
   ApplicationStackParamList,
@@ -26,6 +28,7 @@ const OTPModal = () => {
   const navigation = useNavigation<OTPModalNavigationProp>();
   const { t } = useTranslation(['login']);
   const dispatch = useDispatch();
+  const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
   const {
     otpEmail: email,
@@ -41,9 +44,11 @@ const OTPModal = () => {
 
   const handleFulfill = (code: string) => {
     submitOTPChallenge(code, () => {
+      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+        dispatch(setFinalLoaderAction(true));
+      }
       navigation.pop();
     });
-    dispatch(setFinalLoaderAction(true));
   };
 
   const formatMobileNumber = (phoneNumber: string | null) => {
