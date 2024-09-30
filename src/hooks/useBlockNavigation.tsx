@@ -5,6 +5,10 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import useTimeout from './useTimeout';
 
+//TODO: use ref instead
+// eslint-disable-next-line no-var
+var lastEvent: () => void | undefined;
+
 //in case of needing to block other navigaor, use store
 const useBlockNavigation = (condition = false) => {
   const navigation = useNavigation();
@@ -14,6 +18,7 @@ const useBlockNavigation = (condition = false) => {
   const [blockGoingBack, setBlockGoingBack] = useState(true);
 
   useEffect(() => {
+    lastEvent?.();
     const unsubscribe = navigation.addListener('beforeRemove', e => {
       if (!(condition && blockGoingBack)) {
         return;
@@ -27,6 +32,7 @@ const useBlockNavigation = (condition = false) => {
         }),
       );
     });
+    lastEvent = unsubscribe;
     return () => {
       unsubscribe();
     };
