@@ -1,7 +1,7 @@
 import { Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BackHandler, Linking, Platform, View } from 'react-native';
 
 import LoginCard from '@/components/molecules/LoginCard';
@@ -26,13 +26,19 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { useIsFocused } from '@react-navigation/native';
 import { Spacer } from '@/components/molecules';
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
 
-function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
+function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['home']);
+  const isFocused = useIsFocused();
+
+  const scrollRef = useRef<AnimatedScrollView>(null);
+
   useNetworkConnectivity();
   const { activeLoans } = useGetLoansMethods();
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -40,23 +46,22 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const isFocused = useIsFocused();
 
   useEffect(() => {
-    if (Platform.OS === 'android') {
+    if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
       BackHandler.addEventListener('hardwareBackPress', () => {
         return true;
       });
     }
 
     return () => {
-      if (Platform.OS === 'android') {
+      if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
         BackHandler.removeEventListener('hardwareBackPress', () => {
           return true;
         });
       }
     };
-  }, [navigation]);
+  }, [navigation, route.name]);
 
   useEffect(() => {
     if (
@@ -72,11 +77,24 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     }
   }, [currentUser, isUserAuthenticated, isFocused]);
 
+  useEffect(() => {
+    if (isUserAuthenticated && loanRequest) {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
+    }
+  }, [isUserAuthenticated, loanRequest]);
+
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
   return (
-    <BusinessProcessWrapper isHomeScreen withGreeting showSearchBtn>
+    <BusinessProcessWrapper
+      ref={scrollRef}
+      isHomeScreen
+      withGreeting
+      showSearchBtn>
       <View
         style={[
           backgrounds.base,
