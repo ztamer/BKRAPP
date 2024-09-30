@@ -144,10 +144,9 @@ function IdentityScanner({
       <BottomSheetContainer
         name={Modals.SCAN_CONFIRM}
         ref={scanConfirmRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() => scanConfirmRef.current?.close()}
-        snapPoints={['60%']}>
+        snapPoints={['58%']}>
         <CombinedHeaderLayout
           actionText={'For a faster process'}
           isLoading={false}

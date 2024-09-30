@@ -446,22 +446,11 @@ const LoanSimulationScreen = ({
             : Dim.getFullHeight() - moderateScale(120),
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <View style={gutters.paddingHorizontal_20}>
+        <View style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
           <Stepper steps={stepper} />
         </View>
       )}
-      <View
-        style={{
-          paddingHorizontal:
-            currentOnboardingStep !==
-            (OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM ||
-              OnboardingForms.LOAN_SIMULATION_FORM ||
-              OnboardingForms.REGISTRATION_FORM ||
-              OnboardingForms.VALIFY_FORM ||
-              OnboardingForms.PAYMENT_PLAN)
-              ? 10
-              : 0,
-        }}>
+      <View style={{}}>
         <TaskLoading
           fallback={
             <View

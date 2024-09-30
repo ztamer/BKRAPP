@@ -760,7 +760,7 @@ function MerchantDetailsScreen({
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onPress={handleLoanSimulatorRequest}
             style={[
-              gutters.marginBottom_80,
+              gutters.marginBottom_40,
               layout.center,
               backgrounds.primary,
             ]}
