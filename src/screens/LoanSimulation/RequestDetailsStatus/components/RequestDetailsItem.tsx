@@ -36,7 +36,7 @@ const RequestDetailsItem = () => {
         <Text style={styles.value}>
           {
             currentLoanRequest?.financeApplicants[0]?.academicLevel
-              ?.merchantBranch?.branchNameEn
+              ?.merchantBranch?.displayNameEn
           }
         </Text>
       </View>

@@ -7,6 +7,7 @@ import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsI
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
 import { useEffect } from 'react';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -30,21 +31,23 @@ const RequestDetailsScreen = ({
 
     return () =>
       navigation.getParent()?.setOptions({
-        tabBarStyle: undefined,
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
 
   if (!loan) {
     return null;
   }
-
   return (
     <SafeScreen
       title={'Loan details'}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
-      {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
+      {type === LoanStatusEnum.ASSESSMENT_POOR_ISCORE && (
         <SupportingDocumentsUnderReview />
+      )}
+      {type === LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW && (
+        <RequestDetailsDocumented /> // to be changed with the screen
       )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />

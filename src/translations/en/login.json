@@ -69,7 +69,7 @@
     "ResendCode": "Resend Code in",
     "DontHaveOTP": "Didn't receive an OTP?",
     "CheckSMS": "Check your SMS",
-    "CheckEmail": "Check your inobx",
+    "CheckEmail": "Check your inbox",
     "email_description": "We’ve sent you a message with an OTP to your email address ",
     "phone_description": "We’ve sent you an OTP message to your number ending in ",
     "incorrect_email_question": "Incorrect email address? ",

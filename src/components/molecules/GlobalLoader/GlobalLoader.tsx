@@ -6,6 +6,7 @@ import { moderateScale } from '@/helpers/dim';
 import {
   LoaderModule,
   LoanModule,
+  PaymentCardsModule,
   UserIdentityModule,
 } from '@/store/localStore';
 import { useTheme } from '@/theme';
@@ -13,8 +14,10 @@ import LottieView from 'lottie-react-native';
 
 export const GlobalLoader = ({
   withBackdrop = true,
+  displayLoader = false,
 }: {
   withBackdrop?: boolean;
+  displayLoader?: boolean;
 }) => {
   const { images, layout } = useTheme();
   const globalLoader = useSelector(
@@ -24,7 +27,16 @@ export const GlobalLoader = ({
   const userLoader = useSelector(
     UserIdentityModule.selectors.getLoaderSelector,
   );
-  const showLoader = globalLoader || loanLoader || userLoader;
+  const isCardsListLoading = useSelector(
+    PaymentCardsModule.selectors.getCardsLoader,
+  );
+
+  const showLoader =
+    globalLoader ||
+    loanLoader ||
+    userLoader ||
+    isCardsListLoading ||
+    displayLoader;
 
   return (
     <Modal visible={showLoader} animationType={'none'} transparent>

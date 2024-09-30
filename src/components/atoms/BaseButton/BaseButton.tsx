@@ -1,6 +1,9 @@
-import React from 'react';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { Loader } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
+import React from 'react';
 import {
   StyleProp,
   StyleSheet,
@@ -9,8 +12,6 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 interface BaseButtonProps {
   label: string;
@@ -26,6 +27,7 @@ interface BaseButtonProps {
   rightIcon?: React.ReactNode;
   type?: string | undefined;
   leftIconStyle?: StyleProp<ViewStyle>;
+  isLoading?: boolean;
 }
 
 const BaseButton: React.FC<BaseButtonProps> = ({
@@ -42,6 +44,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   withShadow = false,
   type,
   leftIconStyle,
+  isLoading = false,
 }) => {
   const { layout, backgrounds, borders, gutters } = useTheme();
 
@@ -62,7 +65,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
 
   return (
     <TouchableOpacity
-      disabled={disabled}
+      disabled={disabled || isLoading}
       style={[
         borders.rounded_24,
         getBackgroundColor(type),
@@ -75,27 +78,37 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         style,
 
         withShadow ? styles.container : {},
-        disabled && {
+        (disabled || isLoading) && {
           backgroundColor: '#E6F0F1',
         },
       ]}
       onPress={onPress}>
-      {leftIcon && (
-        <View style={[gutters.marginRight_10, leftIconStyle]}>{leftIcon}</View>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <View style={[layout.rowHCenter]}>
+          {leftIcon && (
+            <View style={[gutters.marginRight_10, leftIconStyle]}>
+              {leftIcon}
+            </View>
+          )}
+          <BaseText
+            variant={TextVariant.H3}
+            textAlign={'center'}
+            color={light ? 'primaryLight' : 'primary'}
+            style={[
+              labelStyle,
+              disabled && {
+                color: '#8ABABF',
+              },
+            ]}>
+            {label}
+          </BaseText>
+          {rightIcon && (
+            <View style={[gutters.marginLeft_10]}>{rightIcon}</View>
+          )}
+        </View>
       )}
-      <BaseText
-        variant={TextVariant.H3}
-        textAlign={'center'}
-        color={light ? 'primaryLight' : 'primary'}
-        style={[
-          labelStyle,
-          disabled && {
-            color: '#8ABABF',
-          },
-        ]}>
-        {label}
-      </BaseText>
-      {rightIcon && <View style={[gutters.marginLeft_10]}>{rightIcon}</View>}
     </TouchableOpacity>
   );
 };

@@ -1,4 +1,6 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
+import { StorageKeys } from '@/enums/StorageKeys';
+import useAutoNavigation from '@/hooks/useAutoNavigation';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import {
   AdvancePayment,
@@ -47,7 +49,6 @@ import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/Submit
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
 import { OTPModal, PinCodeModal } from '@/screens/Modals';
 import NoNetworkScreen from '@/screens/NoNetworkScreen/NoNetworkScreen';
-import PaymentCardsScreen from '@/screens/ProfileScreen/PaymentCardsScreen';
 import { useTheme } from '@/theme';
 import {
   ApplicationStackParamList,
@@ -63,11 +64,9 @@ import {
   StackNavigationOptions,
 } from '@react-navigation/stack';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useMMKVBoolean } from 'react-native-mmkv';
 import { useSelector } from 'react-redux';
 import BottomTabNavigator from './TabNavigator';
-import { StorageKeys } from '@/enums/StorageKeys';
-import { useMMKVBoolean } from 'react-native-mmkv';
-import useAutoNavigation from '@/hooks/useAutoNavigation';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<
@@ -258,10 +257,6 @@ function ProfileStackNavigator() {
       <Stack.Screen
         name={Pages.USER_PROFILE_DETAILS_SCREEN}
         component={UserProfileDetails}
-      />
-      <Stack.Screen
-        name={Pages.PAYMENT_CARDS_SCREEN}
-        component={PaymentCardsScreen}
       />
       <Stack.Screen
         name={Pages.BRANCH_LOCATOR_SCREEN}

@@ -2,8 +2,10 @@ import { GlobalLoader } from '@/components/molecules';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import {
+  getLoansListAction,
   makeNewCardPaymentAction,
   resetInitiatePaymentAction,
 } from '@/store/localStore/loanStore/action';
@@ -13,8 +15,8 @@ import {
   getPaymentLoadingSelector,
   getPaymentResponsePayloadSelector,
 } from '@/store/localStore/loanStore/selectors';
-import { getSavedCardsAction } from '@/store/localStore/userIdentityStore/action';
-import { UserLoansScreenProps } from '@/types/navigation';
+import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
+import { AppScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
 import React, { useEffect, useRef, useState } from 'react';
@@ -25,7 +27,7 @@ import * as env from '../../../../env.json';
 const PaymentPage = ({
   navigation,
   route,
-}: UserLoansScreenProps<Pages.PAYMENT_PAGE>) => {
+}: AppScreenProps<Pages.PAYMENT_PAGE>) => {
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const dispatch = useDispatch();
   const { saveCard = false, isTestPayment = false } = route.params;
@@ -37,6 +39,7 @@ const PaymentPage = ({
   const isPaymentProcessing = useSelector(getPaymentLoadingSelector);
   const [isLoading, setIsLoading] = useState(false);
   const { loanId } = useLoanInstallments();
+  const { user: currentUser } = useCurrentUser();
 
   const init = async () => {
     await new Promise(resolve => {
@@ -61,9 +64,18 @@ const PaymentPage = ({
               ? Pages.SAVED_CARDS_SCREEN
               : Pages.PAYMENT_CONFIRMATION,
           );
-          isTestPayment && dispatch(getSavedCardsAction());
+          if (isTestPayment || saveCard) {
+            dispatch(getSavedCardsAction());
+          } else if (currentUser?.userApp?.user?.identityNumber) {
+            dispatch(
+              getLoansListAction({
+                nid: currentUser?.userApp?.user?.identityNumber,
+              }),
+            );
+          }
         } else {
           navigation.goBack();
+          dispatch(resetInitiatePaymentAction());
         }
       });
     }
@@ -71,6 +83,7 @@ const PaymentPage = ({
     payloadSuccessPayload?.paymentStatus,
     masterCardPaymentStatus,
     hasPaymentFailed,
+    currentUser?.userApp?.user?.identityNumber,
   ]);
 
   return (
@@ -97,7 +110,7 @@ const PaymentPage = ({
           originWhitelist={['*']}
           incognito={false}
           mixedContentMode={'always'}
-          renderLoading={() => <GlobalLoader />}
+          renderLoading={() => <GlobalLoader displayLoader />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
             const paymentStatus = (

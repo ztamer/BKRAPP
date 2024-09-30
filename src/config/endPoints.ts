@@ -409,14 +409,18 @@ export const APIS = {
       },
     },
     CARDS: {
-      LIST: {
+      GET_CARDS_LIST: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/user/cards`,
         method: 'GET',
         useMock: false,
         mock: Mock.MockedPaymentCards,
       },
-      DELETE: {
-        url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete`,
+      UPDATE_CARD: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/update`,
+        method: 'PUT',
+      },
+      DELETE_CARD: {
+        url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete-card`,
         method: 'DELETE',
       },
     },

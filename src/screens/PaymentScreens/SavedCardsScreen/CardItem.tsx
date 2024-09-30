@@ -44,6 +44,7 @@ const CardItem = (props: CardItemProps) => {
     mastercardHashedNumber,
     holderName,
     brand,
+    displayName,
     isDefault: isCardDefault,
     openUpdateSheetHandler,
   } = props;
@@ -70,7 +71,7 @@ const CardItem = (props: CardItemProps) => {
           />
           <TouchableOpacity
             onPress={openUpdateSheetHandler({
-              cardLabel: holderName,
+              cardLabel: displayName || holderName,
               hashedNumber: mastercardHashedNumber,
             })}
             style={[backgrounds.light, gutters.padding_12, borders.rounded_50]}>
@@ -82,7 +83,9 @@ const CardItem = (props: CardItemProps) => {
         </View>
         <View style={[gutters.rowGap_10]}>
           <View style={[layout.rowHCenter, gutters.columnGap_8]}>
-            <BaseText style={[fonts.bold]}>{holderName}</BaseText>
+            <BaseText style={[fonts.bold, layout.flex_1]} numberOfLines={1}>
+              {displayName || holderName}
+            </BaseText>
             {isCardDefault && (
               <View
                 style={[

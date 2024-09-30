@@ -3,18 +3,25 @@ import CheckBox from '@/components/atoms/CheckBox';
 import { DeleteBinIcon, EditIcon } from '@/components/atoms/Icons';
 import TextInput from '@/components/atoms/TextInput/TextInput';
 import { moderateScale } from '@/helpers/dim';
-import { updateSavedCard } from '@/store/localStore/userIdentityStore/action';
+import {
+  resetSavedCardsState,
+  updateSavedCard,
+} from '@/store/localStore/paymentCards/action';
+import {
+  isSaveCardUpdatingLoadingSelector,
+  isSaveCardUpdatingSuccessSelector,
+} from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 interface UpdatePaymentCardProps {
   cardLabelPlaceholder: string;
   onPressDelete: () => void;
   isCardDefault?: boolean;
-  cardToken?: string;
+  cardId?: number;
   onCloseUpdate: () => void;
 }
 
@@ -23,7 +30,7 @@ const UpdatePaymentCard = (props: UpdatePaymentCardProps) => {
     cardLabelPlaceholder,
     onPressDelete,
     isCardDefault,
-    cardToken,
+    cardId,
     onCloseUpdate,
   } = props;
   const [cardLabel, setCardLabel] = useState<string>(cardLabelPlaceholder);
@@ -31,12 +38,24 @@ const UpdatePaymentCard = (props: UpdatePaymentCardProps) => {
   const { t } = useTranslation(['profile', 'common']);
   const { layout, gutters, backgrounds, fonts } = useTheme();
   const dispatch = useDispatch();
+  const isSaveCardUpdatingLoading = useSelector(
+    isSaveCardUpdatingLoadingSelector,
+  );
+  const isSaveCardUpdatingSuccess = useSelector(
+    isSaveCardUpdatingSuccessSelector,
+  );
 
   const onUpdateHandler = () => {
-    if (!cardToken || defaultCard === undefined) return;
-    dispatch(updateSavedCard({ cardToken, cardLabel, isDefault: defaultCard }));
-    onCloseUpdate();
+    if (!cardId || defaultCard === undefined) return;
+    dispatch(updateSavedCard({ cardId, cardLabel, isDefault: defaultCard }));
   };
+
+  useEffect(() => {
+    if (isSaveCardUpdatingSuccess) {
+      onCloseUpdate();
+      resetSavedCardsState();
+    }
+  }, [isSaveCardUpdatingSuccess]);
 
   return (
     <View style={[layout.fullWidth, gutters.rowGap_10]}>
@@ -77,6 +96,7 @@ const UpdatePaymentCard = (props: UpdatePaymentCardProps) => {
           type={'darkPrimary'}
           width={'100%'}
           labelStyle={[{ color: '#C3D72D' }]}
+          isLoading={isSaveCardUpdatingLoading}
         />
         <BaseButton
           leftIcon={

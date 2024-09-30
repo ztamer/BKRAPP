@@ -2,15 +2,22 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { DeleteBinIcon, EditIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { deleteSavedCard } from '@/store/localStore/userIdentityStore/action';
+import {
+  deleteSavedCard,
+  resetSavedCardsState,
+} from '@/store/localStore/paymentCards/action';
+import {
+  isSaveCardDeleteLoadingSelector,
+  isSaveCardDeleteSuccessSelector,
+} from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 interface DeletePaymentCardProps {
-  cardToken?: string;
+  cardId?: number;
   cardHashedNumber: string;
   goBack: () => void;
   onCloseDelete: () => void;
@@ -19,14 +26,21 @@ interface DeletePaymentCardProps {
 const DeletePaymentCard = (props: DeletePaymentCardProps) => {
   const { t } = useTranslation(['profile', 'common']);
   const { layout, gutters, backgrounds, fonts } = useTheme();
-  const { cardHashedNumber, goBack, cardToken, onCloseDelete } = props;
+  const { cardHashedNumber, goBack, cardId, onCloseDelete } = props;
   const dispatch = useDispatch();
-
+  const isSaveCardDeleteLoading = useSelector(isSaveCardDeleteLoadingSelector);
+  const isSaveCardDeleteSuccess = useSelector(isSaveCardDeleteSuccessSelector);
   const onDeleteHandler = () => {
-    if (!cardToken) return;
-    dispatch(deleteSavedCard({ cardToken }));
-    onCloseDelete();
+    if (!cardId) return;
+    dispatch(deleteSavedCard({ id: cardId }));
   };
+
+  useEffect(() => {
+    if (isSaveCardDeleteSuccess) {
+      resetSavedCardsState();
+      onCloseDelete();
+    }
+  }, [isSaveCardDeleteSuccess]);
 
   return (
     <View
@@ -66,6 +80,7 @@ const DeletePaymentCard = (props: DeletePaymentCardProps) => {
           style={[backgrounds.red400]}
           width={'100%'}
           labelStyle={[fonts.red600]}
+          isLoading={isSaveCardDeleteLoading}
         />
         <BaseButton
           leftIcon={<EditIcon />}
