@@ -8,6 +8,7 @@ import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDoc
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
 import { useEffect } from 'react';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import EnhancedLoanAmount from './RequestDetailsStatus/EnhancedLoanAmount';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -58,6 +59,9 @@ const RequestDetailsScreen = ({
       )}
       {type === LoanStatusEnum.DOCUMENTS_REQUIRED && (
         <RequestDetailsLimeBranch navigation={navigation} />
+      )}
+      {type === LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT && (
+        <EnhancedLoanAmount navigation={navigation} />
       )}
     </SafeScreen>
   );
