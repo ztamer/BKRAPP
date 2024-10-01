@@ -4,6 +4,7 @@ import { navigationRef } from '@/navigators/utils';
 import React, { useRef } from 'react';
 import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import { AppAlert } from '@/components/organism';
+import { OTPModal } from '@/screens/Modals';
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
@@ -24,6 +25,7 @@ function ApplicationNavigator() {
       onStateChange={onStateChange}>
       <OnboardingStackNavigator />
       <AppAlert />
+      <OTPModal />
     </NavigationContainer>
   );
 }

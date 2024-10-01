@@ -123,7 +123,7 @@ hr:not([size]) {
 
 p {
     margin-top: 0;
-    margin-bottom: 1rem
+    margin-bottom: 7px
 }
 
 abbr[data-bs-original-title], abbr[title] {
@@ -604,8 +604,8 @@ progress {
 }
 
 .row {
-    --bs-gutter-x: 1.5rem;
-    --bs-gutter-y: 0;
+    --bs-gutter-x: 0px;
+    --bs-gutter-y: 0px;
     display: flex;
     flex-wrap: wrap;
     margin-top: calc(var(--bs-gutter-y) * -1);
@@ -2042,7 +2042,7 @@ progress {
     padding-top: calc(.375rem + 1px);
     padding-bottom: calc(.375rem + 1px);
     margin-bottom: 0;
-    font-size: inherit;
+    font-size: 15px;
     line-height: 1.5
 }
 
@@ -2119,7 +2119,7 @@ progress {
 }
 
 .form-control:disabled, .form-control[readonly] {
-    background-color: #e9ecef;
+    background-color: #e9ecef ;
     opacity: 1
 }
 

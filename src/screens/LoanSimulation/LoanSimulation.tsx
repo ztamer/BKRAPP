@@ -30,7 +30,7 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { View } from 'react-native';
+import { KeyboardAvoidingView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -45,7 +45,7 @@ import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
 import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
 import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
 import {
   ProcessErrorBusinessCode,
@@ -54,7 +54,7 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
-import { isIOS } from '@/helpers/utils';
+import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -431,37 +431,20 @@ const LoanSimulationScreen = ({
   );
 
   const children = (
-    <View
+    <KeyboardAvoidingView
       style={{
         marginTop:
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
             ? moderateScale(-27)
             : undefined,
-        width: Dim.getFullWidth(),
-        height:
-          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
-          currentOnboardingStep === OnboardingForms.REGISTRATION_FORM
-            ? Dim.getFullHeight() - moderateScale(70)
-            : Dim.getFullHeight() - moderateScale(120),
-        marginBottom: isIOS ? 75 : 50,
+        flex: 1,
       }}>
       {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <View style={gutters.paddingHorizontal_20}>
+        <View style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
           <Stepper steps={stepper} />
         </View>
       )}
-      <View
-        style={{
-          paddingHorizontal:
-            currentOnboardingStep !==
-            (OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM ||
-              OnboardingForms.LOAN_SIMULATION_FORM ||
-              OnboardingForms.REGISTRATION_FORM ||
-              OnboardingForms.VALIFY_FORM ||
-              OnboardingForms.PAYMENT_PLAN)
-              ? 10
-              : 0,
-        }}>
+      <View style={{}}>
         <TaskLoading
           fallback={
             <View
@@ -491,27 +474,41 @@ const LoanSimulationScreen = ({
           />
         </TaskLoading>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 
   return (
-    <SafeScreen
-      style={
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-          ? backgrounds.surfaceLime
-          : undefined
-      }
-      title={title}
-      displayBackIcon={
-        currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
-        currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-      }
-      displayCloseIcon={currentOnboardingStep === OnboardingForms.ENHANCE_LOAN}
-      customBackAction={customBackAction}
-      isDisplayingBottomSheet>
-      {children}
-      {renderBottomSheets}
-    </SafeScreen>
+    <>
+      <SafeScreen
+        style={[
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+            ? backgrounds.surfaceLime
+            : undefined,
+          {
+            paddingBottom:
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                ? 0
+                : moderateScale(50),
+          },
+        ]}
+        title={title}
+        displayBackIcon={
+          currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
+          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+        }
+        displayCloseIcon={
+          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+        }
+        customBackAction={customBackAction}
+        isDisplayingBottomSheet>
+        {children}
+        {renderBottomSheets}
+      </SafeScreen>
+      <ProcessPaymentLoader
+        isVisible={finalLoaderSelector}
+        title={t('common:processing_infos')}
+      />
+    </>
   );
 };
 

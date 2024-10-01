@@ -28,7 +28,6 @@ export type ApplicationStackParamList = {
   };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
-  [Modals.OTP_MODAL]: undefined;
   [Modals.PIN_CODE_MODAL]: undefined;
   [Pages.NOTIFICATION_SCREEN]: undefined;
   [Pages.CHANGE_MOBILE_OR_EMAIL]: undefined;

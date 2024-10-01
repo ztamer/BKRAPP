@@ -1,114 +1,96 @@
 import { BaseButton } from '@/components/atoms';
-import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
+import {
+  BaseText,
+  TextVariant,
+  TextWeight,
+} from '@/components/atoms/BaseText/BaseText';
 import { NextArrowIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, ImageSourcePropType, StyleSheet, View } from 'react-native';
 
 interface IScanConfirmProps {
   onPress: () => void;
 }
+const ScanSection = ({
+  imageNid,
+  title,
+  descritpion,
+}: {
+  imageNid: ImageSourcePropType;
+  title: string;
+  descritpion: string;
+}) => {
+  const { layout, gutters, fonts } = useTheme();
+  return (
+    <View style={[layout.row, gutters.columnGap_10]}>
+      <View style={styles.logoContainer}>
+        <Image source={imageNid} style={[styles.logo, styles.nid]} />
+      </View>
+      <View style={{ flexShrink: 1, width: '100%' }}>
+        <BaseText variant={TextVariant.XM} weight={TextWeight.Bold}>
+          {title}
+        </BaseText>
+        <BaseText style={[fonts.size_15]}>{descritpion}</BaseText>
+      </View>
+    </View>
+  );
+};
 
 const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
   const { t } = useTranslation(['scanner', 'common']);
   const { gutters, layout, images, fonts, backgrounds } = useTheme();
-
+  const scanSections = [
+    {
+      imageNid: images.scan.nid,
+      title: t('confirm.nid.title'),
+      descritpion: t('confirm.nid.text'),
+    },
+    {
+      imageNid: images.scan.wellLit,
+      title: t('confirm.lit.title'),
+      descritpion: t('confirm.lit.text'),
+    },
+  ];
   return (
-    <View style={[layout.flex_1, { marginBottom: moderateScale(10) }]}>
-      <View
-        style={{
-          flex: 3,
-          gap: moderateScale(20),
-          marginBottom: moderateScale(10),
-        }}>
-        <View
-          style={[
-            layout.row,
-            layout.flex_1,
-            layout.justifyBetween,
-            layout.rowHCenter,
-          ]}>
-          <View style={styles.logoContainer}>
-            <Image source={images.scan.nid} style={[styles.logo, styles.nid]} />
-          </View>
-          <View style={[gutters.marginHorizontal_10, layout.width80]}>
-            <BaseText variant={TextVariant.XM}>
-              {t('confirm.nid.title')}
-            </BaseText>
-            <BaseText style={[fonts.size_16, styles.text]}>
-              {t('confirm.nid.text')}
-            </BaseText>
-          </View>
-        </View>
-
-        <View
-          style={[
-            layout.row,
-            layout.flex_1,
-            layout.justifyBetween,
-            layout.rowHCenter,
-          ]}>
-          <View style={styles.logoContainer}>
-            <Image source={images.scan.wellLit} style={styles.logo} />
-          </View>
-          <View style={[gutters.marginHorizontal_10, layout.width80]}>
-            <Text
-              style={[
-                fonts.bold,
-                {
-                  fontSize: moderateScale(16),
-                },
-              ]}>
-              {t('confirm.lit.title')}
-            </Text>
-            <Text
-              style={[
-                {
-                  fontSize: moderateScale(16),
-                },
-                styles.text,
-              ]}>
-              {t('confirm.lit.text')}
-            </Text>
-          </View>
-        </View>
+    <View
+      style={[
+        gutters.rowGap_32,
+        gutters.marginHorizontal_20,
+        { marginBottom: moderateScale(10) },
+      ]}>
+      <View style={[gutters.rowGap_20]}>
+        {scanSections.map((section, index) => (
+          <ScanSection key={index} {...section} />
+        ))}
       </View>
 
-      <View
-        style={{
-          flex: 1,
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          width: '100%',
-        }}>
-        <BaseButton
-          label={t('common:proceed')}
-          onPress={onPress}
-          style={[layout.fullWidth, layout.center, backgrounds.primary]}
-          labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
-          withShadow
-          rightIcon={
-            <NextArrowIcon
-              width={moderateScale(16)}
-              height={moderateScale(16)}
-            />
-          }
-        />
-      </View>
+      <BaseButton
+        label={t('common:proceed')}
+        onPress={onPress}
+        style={[
+          layout.fullWidth,
+          layout.center,
+          backgrounds.primary,
+          gutters.marginTop_12,
+        ]}
+        labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
+        withShadow
+        rightIcon={
+          <NextArrowIcon width={moderateScale(16)} height={moderateScale(16)} />
+        }
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    height: '100%',
     paddingTop: moderateScale(10),
   },
-  firstSection: {
-    height: '50%',
-  },
+  firstSection: {},
   logoContainer: {
     height: moderateScale(72),
     width: moderateScale(72),

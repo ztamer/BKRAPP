@@ -126,14 +126,12 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         <CancelIcon />
       </TouchableOpacity>
 
-      <View style={[layout.center]}>
-        <LottieView
-          autoPlay
-          source={images.animations.successPlant}
-          style={{ width: moderateScale(300), height: moderateScale(250) }}
-          speed={1.5}
-        />
-      </View>
+      <LottieView
+        autoPlay
+        source={images.animations.successPlant}
+        style={{ width: moderateScale(300), height: moderateScale(200) }}
+        speed={1.5}
+      />
       <Modal visible={isVisible} animationType={'none'} transparent>
         <LottieView
           autoPlay
@@ -162,8 +160,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             isLoading={false}
             headerTextStyle={{
               flexWrap: 'nowrap',
-              paddingTop: moderateScale(15),
-              width: moderateScale(330),
+              paddingTop: moderateScale(10),
             }}
             handleClose={() => {
               ref?.current?.close();
@@ -172,12 +169,12 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
               username: task?.data?.form_first_name ?? '',
             })}>
             <View style={{ marginLeft: moderateScale(40), width: '100%' }}>
-              <Text style={[gutters.marginTop_20, { color: '#565656' }]}>
+              <Text style={[{ color: '#565656' }]}>
                 {t('congrats_screen.pre_approved_amount')}
               </Text>
 
               <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
-                <Text style={[fonts.bold, { fontSize: moderateScale(44) }]}>
+                <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
                   {formatCurrency(
                     parseFloat(
                       (task?.data?.principal_approved_amount as string) ?? 0,
@@ -192,8 +189,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
               <Text
                 style={[
-                  { color: '#565656', lineHeight: moderateScale(24) },
-                  fonts.size_16,
+                  { color: '#565656', lineHeight: moderateScale(22) },
+                  fonts.size_14,
                   gutters.marginTop_10,
                   { width: moderateScale(330) },
                 ]}>
@@ -222,7 +219,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
                 {
                   color: '#565656',
                 },
-                fonts.size_16,
+                fonts.size_14,
               ]}>
               {t('congrats_screen.full_loan_amount')}
             </Text>
