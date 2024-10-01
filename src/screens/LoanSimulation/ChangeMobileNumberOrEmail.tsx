@@ -8,6 +8,8 @@ import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
 import { moderateScale } from '@/helpers/dim';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
+import { toggleOtpModalAction } from '@/store/localStore/userIdentityStore/action';
+import { useDispatch } from 'react-redux';
 
 const ChangeMobileNumberOrEmail = ({
   navigation,
@@ -25,6 +27,7 @@ const ChangeMobileNumberOrEmail = ({
 
   const [mobileNumber, setMobileNumber] = useState<string>(otpPhone ?? '');
   const [email, setEmail] = useState<string>(otpEmail ?? '');
+  const dispatch = useDispatch();
 
   const isMobileEdit = otpType === 'phone';
 
@@ -53,7 +56,11 @@ const ChangeMobileNumberOrEmail = ({
           ? t('login:ChangeRecipient.change_number')
           : t('login:ChangeRecipient.change_email')
       }
-      displayBackIcon>
+      displayBackIcon
+      customBackAction={() => {
+        dispatch(toggleOtpModalAction(true));
+        navigation.goBack();
+      }}>
       <View
         style={[
           layout.flex_1,

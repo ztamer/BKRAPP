@@ -31,6 +31,7 @@ import {
   SET_OTP_PHONE,
   SET_OTP_TYPE,
   SET_TASK_DATA_TO_BE_SUBMITTED,
+  TOGGLE_OTP_MODAL,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -233,4 +234,9 @@ export const setFinalLoaderAction = (data: boolean) => ({
 
 export const clearUserDataAction = () => ({
   type: CLEAR_USER_DATA,
+});
+
+export const toggleOtpModalAction = (data: boolean) => ({
+  type: TOGGLE_OTP_MODAL,
+  payload: data,
 });

@@ -47,7 +47,7 @@ import LoanPaymentPlanSuccessScreen from '@/screens/LoanSimulation/FeedbackScree
 import ProcessErrorScreen from '@/screens/LoanSimulation/FeedbackScreens/ProcessErrorScreen';
 import SubmitSuccessScreen from '@/screens/LoanSimulation/FeedbackScreens/SubmitSuccessScreen';
 import RequestDetailsScreen from '@/screens/LoanSimulation/RequestDetailsScreen';
-import { OTPModal, PinCodeModal } from '@/screens/Modals';
+import { PinCodeModal } from '@/screens/Modals';
 import NoNetworkScreen from '@/screens/NoNetworkScreen/NoNetworkScreen';
 import { useTheme } from '@/theme';
 import {
@@ -131,7 +131,6 @@ function MainStackNavigator() {
       />
       <Stack.Screen name={Pages.SEARCH_SCREEN} component={SearchMerchant} />
       <Stack.Group screenOptions={{ presentation: 'transparentModal' }}>
-        <Stack.Screen name={Modals.OTP_MODAL} component={OTPModal} />
         <Stack.Screen name={Modals.PIN_CODE_MODAL} component={PinCodeModal} />
       </Stack.Group>
       <Stack.Group>

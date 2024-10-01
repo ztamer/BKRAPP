@@ -6,19 +6,17 @@
 body {
     margin: 0 !important;
     background-color: transparent !important;
-    font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular' , sans-serif;
+    font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
+
 * {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 
-.formio {
-    padding: 10px;
-}
 
 .card-body {
     padding-right: 0 !important;
-    padding-left: 0 !important; 
+    padding-left: 0 !important;
 }
 
 .p .field-label {
@@ -27,11 +25,13 @@ body {
 
 
 
-.input-group input,.form-group .form-control, .form-group .student-form-control {
+.input-group input,
+.form-group .form-control,
+.form-group .student-form-control {
     border: 1px solid #8ABABF;
     border-radius: 12px !important;
     height: 56px;
-    background-color: transparent !important;
+    background-color: transparent;
     box-shadow: none !important;
     align-items: center;
     display: flex;
@@ -41,79 +41,101 @@ body {
     font-family: 'IBMPlexSans-Medium';
 
 }
-.form-group .student-form-control{
+
+.form-group .student-form-control {
     border: 1px solid #8ABABF !important;
 }
+
 .details-section .form-group .form-control {
     height: auto;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif !important;
     color: black !important;
-    font-size: 16px !important;
+    font-size: 15px !important;
     padding-top: 0px !important;
+    padding-right:0px;
+    padding-bottom:0px;
+    height:30px;
 
 }
+
 .input-group .input-group-append {
     position: absolute;
     right: 0;
 }
-.input-custom-suffix label{
+
+.input-custom-suffix label {
     padding: 0 !important;
     color: #565656 !important;
 }
-.input-custom-suffix div .input-group .form-control{
+
+.input-custom-suffix div .input-group .form-control {
     padding: 0 !important;
 }
+
 .input-group .input-group-append .input-group-text {
     background: none;
     border: none;
-    height: 69px;
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
-    padding: 10 10 20 0;
+    padding: 13 0 20 0;
     color: #BEBEBE;
 }
-.input-bottom-border input.form-control{
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.input-bottom-border input.form-control {
     border: 0 !important;
     border-radius: 0 !important;
     border-bottom: 1px solid #B0D1D4 !important;
     border-top-right-radius: 0px !important;
     border-bottom-right-radius: 0px !important;
     font-size: 32px;
+    height: 39px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
+
 .btn {
     height: 56px;
     padding: 10px 32px 10px 32px;
     border-radius: 50px;
     width: 100%;
 }
+
 .btn.btn-primary {
     box-shadow: 0px 28px 20px -20px #006A7340;
     background: #006A73;
     color: #C3D72D;
     border-color: transparent !important;
 }
+
 .btn.btn-secondary {
     background: #D1E4E6;
     color: #006A73;
 }
-.btn.btn-link, .btn-link-login  {
+
+.btn.btn-link,
+.btn-link-login {
     border: 0;
     background-color: transparent;
     box-shadow: none;
     text-align: start;
 }
-.btn-link-login  {
+
+.btn-link-login {
     color: #006A73;
     font-weight: 700;
 }
+
 .text-link {
     color: #006A73 !important;
     text-decoration: underline;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     padding: 0 !important;
 }
+
 .borderless-input .form-control {
     background: transparent;
     border: none;
@@ -121,23 +143,27 @@ body {
     font-weight: 700;
     text-align: end;
 }
+
 .simulator-school-name .form-control {
     text-overflow: ellipsis;
     width: 180px;
 }
+
 .borderless-input .field-label {
     font-size: 16px;
     color: #565656 !important;
     flex: none !important;
 }
+
 .simulator-school-name .field-content {
     flex: none !important;
 }
+
 .borderless-input .field-content {
     flex: 14px !important;
 }
 
-.simulator-school-name .field-content > div:first-child {
+.simulator-school-name .field-content>div:first-child {
     display: flex;
     justify-content: end;
 }
@@ -157,28 +183,32 @@ body {
 
 /* Styling the card widget */
 .card-widget {
-    background-color: white !important;
     box-shadow: 0px 12px 32px -12px #003A3F26;
     border-radius: 20px;
-    padding: 16px 0px;
+    padding-top: 16px;
+    padding-left:10px !important;
+    padding-right:10px !important;
     margin-top: 32px;
 }
 
-.admin-fees-container > .card {
+.admin-fees-container>.card {
     border: none !important;
     background: transparent !important;
     padding: 0 !important;
 }
-.admin-fees-container .card > div:first-child{
+
+.admin-fees-container .card>div:first-child {
     margin: 0 !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
-.admin-fees-borderless-input .field-wrapper .field-content{
+
+.admin-fees-borderless-input .field-wrapper .field-content {
     max-width: unset !important;
     flex: unset !important;
 }
+
 .total-section-value {
     margin-bottom: 20px;
     background-image: url("../images/Illustrations-Corner.svg") !important;
@@ -190,13 +220,14 @@ body {
     padding-top: 11px !important;
 
 }
-.total-section p.field-label{
+
+.total-section p.field-label {
     margin-bottom: 0 !important;
 }
 
 /* Styling the total value font size : by Dhia */
 
-.total-section-value .form-control{
+.total-section-value .form-control {
     font-size: 40px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     font-weight: 700;
@@ -204,7 +235,8 @@ body {
     width: unset !important;
     flex: unset !important;
 }
-.total-section-value .input-group-append{
+
+.total-section-value .input-group-append {
     position: relative !important;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     padding-left: 10px !important;
@@ -218,15 +250,19 @@ body {
     width: 92% !important;
     left: 4%;
 }
+
 .chakra-slider__track {
     width: calc(100% + 30px) !important;
     left: -14px !important;
 }
 
-.formio-component-fabMobileSlider{
+.formio-component-fabMobileSlider {
     margin-top: 17px;
+    margin-left: 20px;
+    margin-right:20px;
 }
-.formio-component-fabMobileSlider label{
+
+.formio-component-fabMobileSlider label {
     color: #565656 !important;
     padding-bottom: 4px !important;
 }
@@ -252,6 +288,7 @@ body {
     border-radius: 50%;
     background-color: transparent;
 }
+
 .password-validation label:after {
     content: '✔';
     position: absolute;
@@ -262,10 +299,11 @@ body {
     opacity: 0;
 }
 
-.password-validation input:checked + label:before {
+.password-validation input:checked+label:before {
     background-color: #006A73;
 }
-.password-validation input:checked + label:after {
+
+.password-validation input:checked+label:after {
     opacity: 1;
 }
 
@@ -287,6 +325,7 @@ body {
     background-size: 60% !important;
     background-repeat: no-repeat !important;
 }
+
 .congratulation-children {
     position: fixed;
     bottom: 0;
@@ -301,25 +340,32 @@ body {
     border-top-right-radius: 40px;
     padding: 20px 5px;
 }
+
 .congratulation-children .total-section-value {
     background-image: none !important;
     margin: 0;
 }
+
 .congratulation-children .total-section-value span {
     padding: 0;
 }
+
 .congratulation-children .congratulations-title {
     line-height: 25px;
 }
+
 .congratulation-children .congratulations-title p:first-child {
     margin-bottom: 0;
 }
+
 .or-block-container {
     text-align: center;
     position: relative;
     margin-top: 10px;
 }
-.or-container:before, .or-container:after {
+
+.or-container:before,
+.or-container:after {
     content: '';
     position: absolute;
     top: 11px;
@@ -328,9 +374,11 @@ body {
     background: #DEEBED;
     z-index: -1;
 }
+
 .or-container:before {
     left: 0;
 }
+
 .or-container:after {
     right: 0;
 }
@@ -350,22 +398,27 @@ body {
     align-items: center;
     justify-content: center;
 }
+
 .input-button-tooltip .col-xs-12 {
     display: flex;
     align-items: center;
     gap: 5px;
 }
+
 .input-button-tooltip .col-xs-12 p {
     margin: 0;
 }
-.input-tooltip > .col-xs-12 {
+
+.input-tooltip>.col-xs-12 {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
-.input-tooltip .col-xs-12 > div:first-child {
+
+.input-tooltip .col-xs-12>div:first-child {
     width: 100%;
 }
+
 /*.formio-component-form_interest_rate{
     width: 20%;
 }*/
@@ -377,42 +430,51 @@ button.recalculate-button {
     outline: none;
     box-shadow: none;
     font-weight: 700;
-    margin: 10px 0;
     text-wrap: nowrap;
+    margin-top:10px;
+    margin-bottom: 10px;
 }
+
 .payment-section .col-xs-12 {
-    padding: 0 10px;
+    padding: 0px;
 }
+
 .payment-plan-container label.col-form-label {
-    font-size: 20px;
-    padding: 0 10px 10px 10px;
-    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold' , sans-serif;
+    font-size: 19px;
+    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
+
 .input-details input {
     width: unset;
     height: unset;
     border: 0;
     padding: 0;
 }
+
 .input-details label {
     padding: 0;
     color: #565656 !important;
 }
-.national-id-details-row > div > div {
+
+.national-id-details-row>div>div {
     display: flex;
     justify-content: space-between;
 }
+
 .national-id-details-row input {
     border: 0 !important;
     height: unset !important;
+    background-color: unset !important;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif !important;
 }
+
 .national-id-details-row .btn-link {
     padding: 0;
     text-decoration: none;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     box-shadow: none !important;
 }
+
 .view_fees .card {
     border: 0 !important;
     background: transparent !important;
@@ -420,7 +482,8 @@ button.recalculate-button {
     padding-bottom: 15px !important;
 
 }
-.view_fees .card > div:first-child {
+
+.view_fees .card>div:first-child {
     display: flex !important;
     width: 100% !important;
     margin: 0 !important;
@@ -429,79 +492,112 @@ button.recalculate-button {
     align-items: center !important;
     gap: 5px !important;
 }
-.total-section > div:first-child{
+
+.total-section>div:first-child {
     padding-right: 0 !important;
 }
-.national-id-details-row .card{
+
+.national-id-details-row .card {
     border: none !important;
 }
-.text-muted{
+
+.text-muted {
     text-align: left !important;
     font-size: 12px !important;
 }
-.national-id-details-row .bg-light{
+
+.national-id-details-row .bg-light {
     background-color: transparent !important;
 }
-.national-id-details-row .card.card-body{
+
+.national-id-details-row .card.card-body {
     padding: 0.2rem 0 !important;
 }
-.custom-checkbox .form-check-input:checked{
+
+.custom-checkbox .form-check-input:checked {
     background-color: #006a73 !important;
     border-color: none !important;
 }
-.custom-checkbox .form-check-input:focus{
+
+.custom-checkbox .form-check-input:focus {
     box-shadow: none !important;
 }
+
 .custom-checkbox label.field-required.form-check-label {
     font-size: 13px !important;
 }
-.custom-checkbox input.form-check-input{
+
+.custom-checkbox input.form-check-input {
     width: 27px !important;
     height: 27px !important;
     margin-inline: 11px !important;
     border-radius: 8px;
 }
-.custom-checkbox .form-check{
+
+.custom-checkbox .form-check {
     padding-left: 0 !important;
 }
-.national-id-details-container{
+
+.national-id-details-container {
     border-bottom: 3px solid #DEEBED;
     margin-bottom: 25px;
+    padding: 0 20px;
     padding-bottom: 17px;
 }
-.borderless-input .field-wrapper label.col-form-label{
- padding: 0;
+
+.custom-select-padding {
+    padding: 0 20px;
 }
-.formio-component-REGISTRATION_FORM .col-form-label{
+
+.custom-select-layout {
+    padding: 0 20px;
+}
+
+.borderless-input .field-wrapper label.col-form-label {
+    padding: 0;
+}
+
+.formio-component-REGISTRATION_FORM .col-form-label {
     color: #565656 !important;
 }
-.custom-select-container{
-    margin: 0 -14px !important;
+
+.custom-select-container {
+    margin: 0 -20px !important;
 }
+
 /*personal_info */
-.personal-info-bg .card .card-body{
-    padding-right: 4px !important;
-    padding-left: 4px !important;
-}
+.personal-info-bg .card .card-body {}
+
 .no-box-shadow {
     box-shadow: none !important;
 }
-.formio-component-ConditionTerms label::after{
+
+.formio-component-ConditionTerms label::after {
     display: none;
 }
-.info-fs-14 > div {
+
+
+.reg-input-padded {
+    padding: 0 20px;
+}
+
+
+.info-fs-14>div {
     font-size: 14px;
     color: #727272;
 }
-.fs-16{
+
+.fs-16 {
     font-size: 16px;
 }
+
 .login-btn .card {
     border: 0 !important;
     background: transparent !important;
     padding: 0 !important;
 }
-.login-btn .card > div:first-child {
+
+.login-btn .card>div:first-child {
     display: flex !important;
     width: 100% !important;
     margin: 0 !important;
@@ -509,58 +605,94 @@ button.recalculate-button {
     justify-content: center !important;
     align-items: center !important;
 }
-.login-btn .card div:first-child> p {
+
+.login-btn .card div:first-child>p {
     text-wrap: nowrap;
     margin-bottom: 0;
     margin-right: 5px;
 }
 
-.login-btn .card div:first-child > .btn-link {
+.login-btn .card div:first-child>.btn-link {
     width: 20% !important;
     text-wrap: nowrap;
 }
-.formio-component-ConditionTerms > div > div {
+
+.formio-component-ConditionTerms>div>div {
     align-items: start;
 }
-.formio-component-ConditionTerms > div > div label span {
+
+.formio-component-ConditionTerms>div>div label span {
     width: 32px !important;
     height: 32px !important;
     border-radius: 8px;
 }
-.national-id-details-container .card-widget{
+
+.national-id-details-container .card-widget {
     margin-top: 4px !important;
 }
+
 .formio-component-school_fees label {
     color: #565656 !important;
 }
+
 #evzgh09-LOAN_SIMULATION_FORM {
     margin-top: -27px !important;
 }
 
-.admin-fees-container .card-body{
+.admin-fees-container .card-body {
     padding: 0 !important;
 }
-.input-custom-suffix div .input-group .form-control{
-    height: 49px !important;
-}
+
+
 .formio-component-LOAN_SIMULATION_FORM .card-widget {
     padding-bottom: 0 !important;
-    margin-right: 0;
-    margin-left: 0;
+    margin-right: 20px;
+    margin-left: 20px;
+    background-color: white !important;
+    padding:16px !important;
 }
-.formio-component-LOAN_SIMULATION_FORM .borderless-input .form-control{
+
+.formio-component-LOAN_SIMULATION_FORM .borderless-input .form-control {
     padding-right: 0 !important;
 }
-.view_fees .btn{
+
+.view_fees .btn {
     height: auto !important;
 }
-.formio-component-FabPassword .chakra-input__group .chakra-input:focus, .formio-component-form_mobile_number .form-control:focus{
+
+.formio-component-FabPassword .chakra-input__group .chakra-input:focus,
+.formio-component-form_mobile_number .form-control:focus {
     box-shadow: 0px 20px 20px -20px #006A7366 !important;
     border: 2px solid #006A73;
 }
+
 .formio-component-form_mobile_number .form-control {
     margin-bottom: 8px;
 }
-.formio-component-FabPassword .css-199gcrh{
+
+.formio-component-FabPassword .css-199gcrh {
     padding-left: 0 !important;
 }
+
+.form-group .form-control[disabled="disabled"] {
+    background-color: #EBEBEB !important;
+}
+
+.form-control {
+}
+
+@layer {
+    .national-id-details-row input {
+        background-color: unset !important;
+    }
+}
+@layer { 
+    .details-section .form-group .form-control {
+     background-color:unset !important;
+     padding-right:0px;
+ }
+ }
+ .formio-component-requested_amount {
+    margin-left:20px;
+    margin-right: 20px;
+ }

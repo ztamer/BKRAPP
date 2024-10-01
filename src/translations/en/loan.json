@@ -109,6 +109,9 @@
     },
     "processing_payment": "Processing your payment.",
     "processing_payment_timing": "This process might take a few seconds.",
+    "take_some_time": "This might take some time.",
+    "treat_yourself_w_some_drink": "Treat yourself with a drink.",
+    "almost_there": "Almost there...",
     "payment_confirmation": {
       "payment_success": "Your payment was successful!",
       "payment_success_description_part1": "Payment for ",

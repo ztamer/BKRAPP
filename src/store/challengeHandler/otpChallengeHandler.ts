@@ -6,11 +6,12 @@ import {
 } from '@retail/rise-frontend-state-management';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import activeModules from '@/store/modules';
-import { navigationRef } from '@/navigators/utils';
-import { Modals } from '@/enums/Pages';
 import { LoaderModule } from '../localStore';
 import { hideLoaderAction } from '../localStore/globalLoader/action';
-import { setFinalLoaderAction } from '../localStore/userIdentityStore/action';
+import {
+  setFinalLoaderAction,
+  toggleOtpModalAction,
+} from '../localStore/userIdentityStore/action';
 
 export class OtpChallengeHandler extends CoreChallengeHandler {
   globalState = MainModule.GlobalState.getInstance(
@@ -28,16 +29,16 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   showChallenge() {
     this.globalState.getStore().dispatch(hideLoaderAction());
     this.globalState.getStore().dispatch(setFinalLoaderAction(false));
+    this.globalState.getStore().dispatch(toggleOtpModalAction(true));
     this.globalState
       .getStore()
       .dispatch(CommonModule.actions.commonStartOtpChallengeAction(this));
-    navigationRef?.current?.navigate(Modals.OTP_MODAL);
   }
 
   cancelChallenge() {
     this.globalState.getStore().dispatch(hideLoaderAction());
+    this.globalState.getStore().dispatch(toggleOtpModalAction(false));
     this.initialReject(this.initialResponse);
-    navigationRef?.current?.goBack();
   }
 
   submitChallengeAnswer(answer: any): any {
@@ -57,6 +58,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
             .getStore()
             .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           this.initialResolve(challengeResponse);
+          this.globalState.getStore().dispatch(toggleOtpModalAction(false));
         },
         (err: { response: { data: { businessCode: string } } }) => {
           if (
@@ -67,6 +69,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
             this.globalState
               .getStore()
               .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
+            this.globalState.getStore().dispatch(toggleOtpModalAction(false));
           }
         },
       )
@@ -80,16 +83,16 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   // submit challenge answer with success callback
   customSubmitChallengeAnswer(
     answer: any,
+    toggleFinalLoader?: () => void,
     successCallback?: () => void,
+    errorCallback?: () => void,
     disableLoader?: boolean,
   ): any {
-    // eslint-disable-next-line no-lone-blocks
-    {
-      !disableLoader &&
-        this.globalState
-          .getStore()
-          .dispatch(LoaderModule.actions.showLoaderAction());
-    }
+    !disableLoader &&
+      this.globalState
+        .getStore()
+        .dispatch(LoaderModule.actions.showLoaderAction());
+    toggleFinalLoader && toggleFinalLoader();
     new ApiService(this.applicationContext)
       .invoke(this.getSubmitChallengeApiConfig(), {
         response: answer,
@@ -103,9 +106,8 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
           this.globalState
             .getStore()
             .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
-          if (successCallback) {
-            successCallback();
-          }
+          this.globalState.getStore().dispatch(toggleOtpModalAction(false));
+          successCallback?.();
         },
         (err: any) => {
           // OTP.304 represent OTP max attempts reached
@@ -120,7 +122,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
             this.globalState
               .getStore()
               .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
+            this.globalState.getStore().dispatch(toggleOtpModalAction(false));
           }
+          errorCallback?.();
         },
       )
       .finally(() => {

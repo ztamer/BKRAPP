@@ -1,10 +1,7 @@
 import React from 'react';
-import { TouchableWithoutFeedback, View, SafeAreaView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { Modals, Pages } from '@/enums/Pages';
+import { TouchableWithoutFeedback, View, Modal } from 'react-native';
+import { Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
-import { ApplicationStackParamList } from '@/types/navigation';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
@@ -15,17 +12,17 @@ import { Spacer } from '@/components/molecules';
 import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFinalLoaderAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  setFinalLoaderAction,
+  toggleOtpModalAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { OnboardingForms } from '@/enums/Workflows';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { navigationRef } from '@/navigators/utils';
 
-type OTPModalNavigationProp = StackNavigationProp<
-  ApplicationStackParamList,
-  Modals.OTP_MODAL
->;
 const OTPModal = () => {
   const { gutters, layout, fonts, images } = useTheme();
-  const navigation = useNavigation<OTPModalNavigationProp>();
   const { t } = useTranslation(['login']);
   const dispatch = useDispatch();
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
@@ -38,6 +35,7 @@ const OTPModal = () => {
     expiryPeriod,
     handleCancel,
     taskData,
+    isOtpModalShown,
   } = useOTPChallengeMethods();
 
   const isMobileEdit = otpType === 'phone';
@@ -45,9 +43,9 @@ const OTPModal = () => {
   const handleFulfill = (code: string) => {
     submitOTPChallenge(code, () => {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+        dispatch(toggleOtpModalAction(false));
         dispatch(setFinalLoaderAction(true));
       }
-      navigation.pop();
     });
   };
 
@@ -62,8 +60,11 @@ const OTPModal = () => {
   };
 
   return (
-    <SafeAreaView style={[layout.flex_1, layout.fullHeight]}>
-      <View
+    <Modal
+      visible={isOtpModalShown}
+      style={[layout.flex_1, layout.fullHeight]}
+      transparent>
+      <SafeAreaView
         style={{
           flex: 1,
           backgroundColor: '#F9FBEA',
@@ -178,7 +179,10 @@ const OTPModal = () => {
               </BaseText>
               <TouchableWithoutFeedback
                 onPress={() => {
-                  navigation.navigate(Pages.CHANGE_MOBILE_OR_EMAIL);
+                  dispatch(toggleOtpModalAction(false));
+                  navigationRef?.current?.navigate(
+                    Pages.CHANGE_MOBILE_OR_EMAIL,
+                  );
                 }}>
                 <BaseText
                   style={[fonts.textUnderLine, fonts.primary]}
@@ -206,8 +210,8 @@ const OTPModal = () => {
             />
           </View>
         </View>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </Modal>
   );
 };
 export default OTPModal;

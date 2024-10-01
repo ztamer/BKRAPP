@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
-import { BottomSheetContainer, SafeScreen } from '@/components/template';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+} from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
 import { Modals, Pages } from '@/enums/Pages';
@@ -10,16 +14,16 @@ import { ApplicationScreenProps } from '@/types/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
-import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { CloseIcon, LightIcon, ScanIcon } from '@/components/atoms/Icons';
-import { Spacer, Stepper } from '@/components/molecules';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { LightIcon, ScanIcon } from '@/components/atoms/Icons';
+import { Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { Mock } from '@/__mocks__';
 import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import useTimeout from '@/hooks/useTimeout';
@@ -148,39 +152,18 @@ function IdentityScanner({
       <BottomSheetContainer
         name={Modals.SCAN_CONFIRM}
         ref={scanConfirmRef}
-        handleComponent={() => null}
         enableDismissOnClose
         onDismiss={() => scanConfirmRef.current?.close()}
-        snapPoints={['60%']}>
-        <BottomSheetView
-          style={{
-            paddingHorizontal: moderateScale(20),
-            paddingVertical: moderateScale(10),
-          }}>
+        snapPoints={['58%']}>
+        <CombinedHeaderLayout
+          actionText={'For a faster process'}
+          isLoading={false}
+          handleClose={() => scanConfirmRef?.current?.close()}>
           <View
             style={{
               height: '100%',
               width: '100%',
-              paddingVertical: moderateScale(20),
             }}>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}>
-              <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
-                For a faster process
-              </BaseText>
-              <CloseIcon
-                height={moderateScale(20)}
-                width={moderateScale(20)}
-                onPress={() => {
-                  scanConfirmRef.current?.close();
-                }}
-              />
-            </View>
-            <Spacer height={moderateScale(10)} />
             <ScanConfirm
               onPress={() => {
                 scanConfirmRef.current?.close();
@@ -188,7 +171,7 @@ function IdentityScanner({
               }}
             />
           </View>
-        </BottomSheetView>
+        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </SafeScreen>
   );

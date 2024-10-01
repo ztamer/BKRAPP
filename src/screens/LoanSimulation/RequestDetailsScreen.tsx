@@ -15,14 +15,8 @@ const RequestDetailsScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
+  console.log(route.params);
   const { type } = route.params;
-
-  const loan = {
-    adminFeesAmount: 1500, // Example amount in EGP
-    interestRate: 7.5, // Example interest rate in percentage
-    tenorApplied: 24, // Example tenor in months
-    installmentAmount: 5000, // Example installment amount in EGP
-  };
 
   useEffect(() => {
     navigation.getParent()?.setOptions({
@@ -37,9 +31,6 @@ const RequestDetailsScreen = ({
       });
   }, [navigation]);
 
-  if (!loan) {
-    return null;
-  }
   return (
     <SafeScreen
       title={'Loan details'}
