@@ -22,6 +22,7 @@ import useBlockNavigation from '@/hooks/useBlockNavigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import useTimeout from '@/hooks/useTimeout';
 
 function IdentityScanner({
   navigation,
@@ -29,9 +30,10 @@ function IdentityScanner({
   const { gutters, layout, colors, borders } = useTheme();
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
-  const { blockNavigation } = useBlockNavigation(true);
+  const { blockNavigation, releaseNavigation } = useBlockNavigation(true);
   const token = useSelector(getValifyTokenSelector);
   const { launchOCR } = useValifyOCR(navigation);
+  const setTimeout = useTimeout();
 
   const scanConfirmRef = useRef<BottomSheetModal>(null);
 
@@ -53,14 +55,18 @@ function IdentityScanner({
   }, []);
 
   const onScanHandle = () => {
-    if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
-      dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
-      navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
-        isDoneScanning: true,
-      });
-    } else if (token) {
-      void launchOCR();
-    }
+    releaseNavigation();
+
+    setTimeout(() => {
+      if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
+        dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
+        navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
+          isDoneScanning: true,
+        });
+      } else if (token) {
+        launchOCR();
+      }
+    }, 500);
   };
 
   const steps: StepsProp = [
