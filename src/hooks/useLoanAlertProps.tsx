@@ -19,8 +19,11 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { formatCurrency } from '@/helpers/utils';
 import { LoanRequest } from '@/types/schemas/loan';
+import moment from 'moment-timezone';
 
+//TODO: move to enums
 export enum LoanStatusEnum {
+  REJECTED = 'REJECTED',
   BLOCKED = 'BLOCKED',
   EXPIRED = 'EXPIRED',
   ASSESSMENT_POOR_ISCORE = 'ASSESSMENT_POOR_ISCORE',
@@ -28,7 +31,7 @@ export enum LoanStatusEnum {
   ENHANCEMENT_REQUEST_UNDER_REVIEW = 'ENHANCEMENT_REQUEST_UNDER_REVIEW',
   ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION = 'ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION',
   ENHANCED_REQUEST_UNDER_REVIEW = 'ENHANCED_REQUEST_UNDER_REVIEW',
-  REJECTED_ENHANCE_REQUEST = 'REJECTED_ENHANCE_REQUEST',
+  REJECTED_ENHANCE_LOAN = 'REJECTED_ENHANCE_LOAN',
   ENHANCED_PRE_APPROVED_AMOUNT = 'ENHANCED_PRE_APPROVED_AMOUNT',
   INITIAL_PRE_APPROVED_AMOUNT = 'INITIAL_PRE_APPROVED_AMOUNT',
   BOOKING_IN_TRANSIT = 'BOOKING_IN_TRANSIT',
@@ -42,6 +45,7 @@ export enum LoanStatusEnum {
   SCHOOL_CODING = 'SCHOOL_CODING',
   DOCUMENTS_REQUIRED = 'DOCUMENTS_REQUIRED',
 }
+
 export const useLoanAlertProps = (
   loan: LoanRequest,
   props: { presentEnhanceToast?: () => void; presentRequiredDocs?: () => void },
@@ -51,18 +55,16 @@ export const useLoanAlertProps = (
   const { user } = useCurrentUser();
   const dispatch = useDispatch();
 
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
   const enhancementOnPress = () => {
     if (
       task?.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name !==
+      JSON.parse(task.form)?.name !==
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      dispatch(
-        BusinessProcessModule.actions.startProcessSuccessAction(task as Task),
-      );
+      dispatch(BusinessProcessModule.actions.startProcessSuccessAction(task));
 
       navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {
@@ -80,7 +82,9 @@ export const useLoanAlertProps = (
       buttonText: t(`status_card.${loan.status}.button_text`, ''),
       status: AlertCardStatusEnum.INFO, // default
     };
+
     switch (loan.status) {
+      case LoanStatusEnum.REJECTED:
       case LoanStatusEnum.BLOCKED: {
         statusProps.status = AlertCardStatusEnum.INFO;
         statusProps.bottomTipComonent = (
@@ -104,7 +108,6 @@ export const useLoanAlertProps = (
         );
         break;
       }
-
       case LoanStatusEnum.EXPIRED: {
         statusProps.status = AlertCardStatusEnum.EXPIRED;
         statusProps.onButtonPress = () =>
@@ -139,8 +142,6 @@ export const useLoanAlertProps = (
         break;
       }
       case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT: {
-        console.log('task ', task);
-
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
         const principalPreApprovedAmount = loan.incomes.find(
           income => income.isEnhancedIncome,
@@ -178,7 +179,16 @@ export const useLoanAlertProps = (
         };
         break;
       }
-      case LoanStatusEnum.RETURNED_TO_CUSTOMER:
+      case LoanStatusEnum.RETURNED_TO_CUSTOMER: {
+        statusProps.status = AlertCardStatusEnum.UPLOAD;
+        statusProps.onButtonPress = () => {
+          dispatch(
+            BusinessProcessModule.actions.startProcessSuccessAction(task),
+          );
+          props?.presentEnhanceToast?.();
+        };
+        break;
+      }
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
@@ -186,15 +196,44 @@ export const useLoanAlertProps = (
         };
         break;
       }
-      case LoanStatusEnum.REJECTED_ENHANCE_REQUEST: {
-        statusProps.status = AlertCardStatusEnum.SCHEDULED;
-        statusProps.onButtonPress = () => {
-          navigationRef?.current?.navigate(Pages.PAYMENT_METHODS);
+      case LoanStatusEnum.REJECTED_ENHANCE_LOAN: {
+        statusProps.status = AlertCardStatusEnum.UPLOAD;
+        statusProps.onButtonPress = () =>
+          navigationRef?.current?.navigate(
+            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+            {
+              loan,
+              type: loan.status,
+            },
+          );
+        break;
+      }
+      case LoanStatusEnum.DOCUMENTS_REQUIRED: {
+        statusProps.status = AlertCardStatusEnum.SUCCESS;
+        statusProps.descriptionValues = {
+          userName:
+            user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,
+          amount: formatCurrency(
+            Number(loan?.['principalApprovedAmount']),
+            true,
+          ),
+          date: loan?.createdDate
+            ? moment(loan.createdDate, 'DD/MM/YYYY HH:mm')
+                .add(30, 'days')
+                .format('D MMM')
+            : '-',
         };
+        statusProps.onButtonPress = () =>
+          navigationRef?.current?.navigate(
+            Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
+            {
+              loan,
+              type: loan.status,
+            },
+          );
         break;
       }
       case LoanStatusEnum.GENERATE_CONTRACT:
-      case LoanStatusEnum.DOCUMENTS_REQUIRED:
       case LoanStatusEnum.DOWNLOAD_CONTRACT:
       case LoanStatusEnum.UPLOAD_CONTRACT: {
         statusProps.status = AlertCardStatusEnum.SUCCESS;

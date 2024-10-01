@@ -9,6 +9,7 @@ import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeB
 import { useEffect } from 'react';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import EnhancedLoanAmount from './RequestDetailsStatus/EnhancedLoanAmount';
+import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLoanDetails';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -62,6 +63,9 @@ const RequestDetailsScreen = ({
       )}
       {type === LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT && (
         <EnhancedLoanAmount navigation={navigation} />
+      )}
+      {type === LoanStatusEnum.REJECTED_ENHANCE_LOAN && (
+        <RejectedEnhanceLoanDetails navigation={navigation} route={route} />
       )}
     </SafeScreen>
   );

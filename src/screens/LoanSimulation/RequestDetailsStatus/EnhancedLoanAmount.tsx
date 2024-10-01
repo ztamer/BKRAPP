@@ -1,5 +1,5 @@
 import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import EnhanceLoanBottomSheet from '@/components/organism/BottomSheets/EnhanceLoanBottomSheet';
@@ -17,6 +17,8 @@ import { formatCurrency } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { LoanRequest } from '@/types/schemas/loan';
+import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
@@ -29,17 +31,25 @@ export default function EnhancedLoanAmount({ navigation }: any) {
   );
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
   const amountApplied: number =
     currentLoanRequest?.incomes?.find(income => income.isEnhancedIncome)
       ?.principalPreApprovedAmount ?? 0;
 
+  useEffect(() => {
+    getInactiveLoanForm(dispatch);
+  }, []);
+
   const selectPaymentPlan = () => {
+    if (!task) {
+      return;
+    }
+
     if (
-      task?.form &&
+      task.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
+      JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
       dispatch(BusinessProcessModule.actions.clearTask());
@@ -54,9 +64,9 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             },
             queryParams: {
               processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task?.taskId,
+              taskId: task.taskId,
             },
-            id: task?.taskId,
+            id: task.taskId,
           }),
         );
       }, 300);

@@ -161,6 +161,11 @@
       "description": "You have not met all required criteria at present. Please reapply within 6 months.",
       "tip_text": "6 months left to reapply"
     },
+    "REJECTED": {
+      "title": "You can reapply again later.",
+      "description": "You have not met all required criteria at present. Please reapply within 6 months.",
+      "tip_text": "6 months left to reapply"
+    },
     "EXPIRED": {
       "title": "Loan approval has expired!",
       "description": "You've exceeded the time required to complete your loan booking process. If you still need the loan you can reapply now!",
@@ -186,9 +191,9 @@
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
     },
-    "REJECTED_ENHANCE_REQUEST": {
+    "REJECTED_ENHANCE_LOAN": {
       "title": "Loan enhance request rejected.",
-      "description": "we regret to inform you that your request for enhancement has been rejected. If you need assistance, please feel free to reach out. Thank you for your understanding.",
+      "description": "We regret to inform you that your request for enhancement has been rejected. If you need assistance, please feel free to reach out. Thank you for your understanding.",
       "button_text": "Select Payment Plan"
     },
     "GENERATE_CONTRACT": {
@@ -208,7 +213,7 @@
     },
     "DOCUMENTS_REQUIRED": {
       "title": "Your loan is approved",
-      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount is <strong>EGP {{amount}}</strong>. Visit your nearest Lime branch with the necessary documents within 30 days of approval, before {{date}}",
       "button_text": "View Required Documents"
     },
     "SCHOOL_CODING": {

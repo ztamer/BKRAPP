@@ -1,5 +1,4 @@
 import { FC, useRef } from 'react';
-import { Loan } from '@retail/rise-frontend-state-management/lib/modules/loans/types';
 import AlertCard, { AlertCardProps } from '@/components/molecules/AlertCard';
 import { useLoanAlertProps } from '@/hooks/useLoanAlertProps';
 import EnhanceLoanBottomSheet from '../BottomSheets/EnhanceLoanBottomSheet';
@@ -9,9 +8,10 @@ import { Pages } from '@/enums/Pages';
 import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { useDispatch } from 'react-redux';
 import LoanSupportingDocsBottomSheet from '../BottomSheets/LoanSupportingDocuments';
+import { LoanRequest } from '@/types/schemas/loan';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
-  loan: Loan;
+  loan: LoanRequest;
 }
 
 const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {

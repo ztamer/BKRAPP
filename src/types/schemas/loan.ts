@@ -18,8 +18,6 @@ interface FabCustomer {
   audience: string;
   backImgTrx: string;
   createdDate: number;
-  customerAddList: any[]; // Define the actual type for customerAddList
-  customerContacts: any[]; // Define the actual type for customerContacts
   dateOfBirth: number;
   email: string;
   employedType: string;
@@ -43,6 +41,57 @@ interface FabCustomer {
   religion: string;
   riskCategory: string;
   riskScore: number;
+  firstName: string;
+  lastName: string;
+  gender: string;
+  country: string;
+  city: string;
+  address: string;
+  homePhone: string;
+  passportNumber: string;
+  passportExpiryDate: string; // Assuming you'll handle the date format yourself
+  userType: string;
+  fullNameAr: string;
+  motherName: string;
+  placeOfBirth: string;
+  cbsId: number;
+  lastConnexionLang: string;
+  limitBlocked: boolean;
+  blockedReason: string;
+  unblockedReason: string;
+  adjustLimitLocked: boolean;
+  adjustLimitLockedDate: string; // Assuming you'll handle the date format yourself
+  income: number;
+  updatedMaritalStatus: string;
+  updatedEmploymentType: string;
+  updatedOccupationTitle: string;
+  updatedNbDependents: number;
+  customerAddList: {
+    customerAddressID: number;
+    customerID: number;
+    address: {
+      address1: string;
+      address2: string;
+      address3: string;
+      postalCode: number;
+      townCity: string;
+      countryID: number;
+      stateID: string;
+      state: string;
+      country: string;
+    };
+    addressTypeID: number;
+    dateMovedIn: string;
+    dateMovedOut: string;
+    primary: boolean;
+  }[];
+  customerContacts: {
+    id: number;
+    contactWay: string;
+    contactType: string;
+    value: string;
+  }[];
+  iscoreDetails: string[];
 }
 
 interface IscoreDetails {
@@ -59,6 +108,7 @@ export interface ObjectDetails {
 }
 export interface LoanRequest {
   accordedAmount: number;
+  principalAccordedAmount: number;
   amountApplied: number;
   createdDate: string;
   customerJourney: string;
@@ -150,85 +200,7 @@ export interface Loan {
     path: string;
     createdDate: string; // Assuming you'll handle the date format yourself
     reportedDate: string; // Assuming you'll handle the date format yourself
-    fabCustomer: {
-      id: number;
-      name: string;
-      firstName: string;
-      lastName: string;
-      email: string;
-      phoneNumber: string;
-      audience: string;
-      keycloakId: string;
-      createdDate: string; // Assuming you'll handle the date format yourself
-      gender: string;
-      country: string;
-      city: string;
-      address: string;
-      homePhone: string;
-      identityNumber: string;
-      passportNumber: string;
-      identityCarteExpiryDate: string; // Assuming you'll handle the date format yourself
-      passportExpiryDate: string; // Assuming you'll handle the date format yourself
-      userType: string;
-      fullName: string;
-      fullNameAr: string;
-      firstNameAr: string;
-      lastNameAr: string;
-      motherName: string;
-      dateOfBirth: string; // Assuming you'll handle the date format yourself
-      placeOfBirth: string;
-      placeOfBirthAr: string;
-      religion: string;
-      fabGender: string;
-      maritalStatus: string;
-      nbrDependents: number;
-      employedType: string;
-      occupation: string;
-      cbsId: number;
-      backImgTrx: string;
-      frontImgTrx: string;
-      lastConnexionLang: string;
-      limitBlocked: boolean;
-      blockedReason: string;
-      unblockedReason: string;
-      adjustLimitLocked: boolean;
-      adjustLimitLockedDate: string; // Assuming you'll handle the date format yourself
-      income: number;
-      riskScore: number;
-      riskCategory: string;
-      updatedMaritalStatus: string;
-      updatedEmploymentType: string;
-      updatedOccupationTitle: string;
-      updatedNbDependents: number;
-      customerAddList: {
-        customerAddressID: number;
-        customerID: number;
-        address: {
-          address1: string;
-          address2: string;
-          address3: string;
-          postalCode: number;
-          townCity: string;
-          countryID: number;
-          stateID: string;
-          state: string;
-          country: string;
-        };
-        addressTypeID: number;
-        dateMovedIn: string;
-        dateMovedOut: string;
-        primary: boolean;
-      }[];
-      customerContacts: {
-        id: number;
-        contactWay: string;
-        contactType: string;
-        value: string;
-      }[];
-      identityCarteReleaseDate: string; // Assuming you'll handle the date format yourself
-      fcn: string;
-      iscoreDetails: string[];
-    };
+    fabCustomer: FabCustomer;
   };
 }
 

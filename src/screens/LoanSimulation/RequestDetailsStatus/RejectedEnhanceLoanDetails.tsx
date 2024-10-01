@@ -1,0 +1,213 @@
+import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import React, { useEffect } from 'react';
+import { BaseButton, ImageVariant } from '@/components/atoms';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import RequestLoanStatus from '../FeedbackScreens/RequestLoanStatus';
+import { CalendarIconYellow } from '@/components/atoms/Icons';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { OnboardingForms, Workflows } from '@/enums/Workflows';
+import { useDispatch, useSelector } from 'react-redux';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { Pages } from '@/enums/Pages';
+import { formatCurrency } from '@/helpers/utils';
+import RequestDetailsItem from './components/RequestDetailsItem';
+import { LoanRequest } from '@/types/schemas/loan';
+import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import { StackScreenProps } from '@react-navigation/stack';
+import { useTranslation } from 'react-i18next';
+
+const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
+  const { fonts, layout, gutters } = useTheme();
+  const dispatch = useDispatch();
+  const { t } = useTranslation('loan');
+
+  const currentLoanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
+  const amountApplied: number =
+    currentLoanRequest?.principalAccordedAmount ?? 0; //principalAccordedAmount or accordedAmount ?
+
+  useEffect(() => {
+    getInactiveLoanForm(dispatch);
+  }, []);
+
+  const selectPaymentPlan = () => {
+    if (!task) {
+      return;
+    }
+
+    if (
+      task.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form)?.name ===
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      dispatch(BusinessProcessModule.actions.clearTask());
+      setTimeout(() => {
+        dispatch(
+          BusinessProcessModule.actions.continueProcessAction({
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            request: {
+              additionalData: {
+                plan: 'true',
+              },
+            },
+            queryParams: {
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              taskId: task.taskId,
+            },
+            id: task.taskId,
+          }),
+        );
+      }, 300);
+    }
+
+    setTimeout(() => {
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+    }, 500);
+  };
+
+  return (
+    <ScrollView>
+      <RequestLoanStatus />
+      <View style={[styles.container]}>
+        <View style={styles.congratulationContainer}>
+          <Text
+            style={[
+              fonts.size_20,
+              fonts.bold,
+              { lineHeight: moderateScale(28) },
+            ]}>
+            {t('status_card.REJECTED_ENHANCE_LOAN.title')}
+          </Text>
+
+          <Text style={[fonts.size_16]}>Accorded loan amount</Text>
+          <View>
+            <View
+              style={{
+                flex: 1,
+                flexDirection: 'row',
+              }}>
+              <Text style={[fonts.size_40, fonts.bold]}>
+                {formatCurrency(amountApplied, true)}
+              </Text>
+              <Text
+                style={[
+                  fonts.size_20,
+                  fonts.bold,
+                  { marginLeft: 5, alignSelf: 'flex-end', marginBottom: 5 },
+                ]}>
+                EGP
+              </Text>
+            </View>
+
+            <ImageVariant
+              source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
+              resizeMode={'contain'}
+              style={[
+                {
+                  position: 'absolute',
+                  right: moderateScale(-15),
+                  top: moderateScale(-20),
+                  height: 80,
+                  width: 100,
+                },
+              ]}
+            />
+          </View>
+        </View>
+
+        <Text
+          style={[
+            fonts.size_16,
+            { lineHeight: moderateScale(24), color: '#565656' },
+            gutters.marginHorizontal_20,
+          ]}>
+          {t('status_card.REJECTED_ENHANCE_LOAN.description')}
+        </Text>
+
+        <View
+          style={[layout.fullWidth, layout.center, gutters.marginVertical_30]}>
+          <BaseButton
+            labelStyle={{ color: '#C3D72D' }}
+            type={'darkPrimary'}
+            leftIcon={<CalendarIconYellow />}
+            width={moderateScale(350)}
+            onPress={selectPaymentPlan}
+            label={'Select Payment Plan'}
+          />
+        </View>
+
+        <View
+          style={[
+            layout.fullWidth,
+            { height: 4, backgroundColor: '#DEEBED' },
+            gutters.marginTop_15,
+          ]}
+        />
+        <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
+          <View style={styles.headerDetails}>
+            <Text style={[styles.headerText, gutters.marginBottom_30]}>
+              Request details
+            </Text>
+          </View>
+          <RequestDetailsItem />
+        </View>
+
+        <View
+          style={[
+            layout.fullWidth,
+            { height: 4, backgroundColor: '#DEEBED' },
+            gutters.marginTop_15,
+          ]}
+        />
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'column',
+    gap: moderateScale(15),
+  },
+  headerDetails: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  congratulationContainer: {
+    backgroundColor: 'white',
+    flexDirection: 'column',
+    marginHorizontal: moderateScale(16),
+    gap: moderateScale(15),
+    padding: moderateScale(15),
+    borderRadius: moderateScale(20),
+    ...Platform.select({
+      ios: {
+        shadowColor: '#F8FCFC',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 5,
+      },
+    }),
+  },
+  value: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+});
+
+export default RejectedEnhanceLoanDetails;
