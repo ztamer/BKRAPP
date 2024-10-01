@@ -37,7 +37,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
-import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import EditMartialStatus from '../LoanSimulation/BottomSheetsContent/EditMaritalStatus';
 import EditAddress from '../LoanSimulation/BottomSheetsContent/EditAddress';
 import TermsAndConditions from '../LoanSimulation/BottomSheetsContent/TermsAndConditions';
@@ -397,11 +396,6 @@ const UserInformationScreen = ({
       </TaskLoading>
 
       {renderBottomSheets}
-
-      <ProcessPaymentLoader
-        isVisible={finalLoaderSelector}
-        title={t('common:processing_infos')}
-      />
     </View>
   );
 

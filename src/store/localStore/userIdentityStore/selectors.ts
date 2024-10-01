@@ -54,3 +54,7 @@ export const getTaskDataSelector = (state: any) => {
 export const getFinalLoaderSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.finalLoader;
 };
+
+export const getOtpModalShownSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.otpModalShown;
+};

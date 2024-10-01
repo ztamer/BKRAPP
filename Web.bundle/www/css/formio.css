@@ -13,8 +13,6 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 
-.formio {
-}
 
 .card-body {
     padding-right: 0 !important;
@@ -82,6 +80,10 @@ body {
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
     padding: 13 0 20 0;
     color: #BEBEBE;
+}
+
+.mt-20 {
+    margin-top: 20px;
 }
 
 .input-bottom-border input.form-control {
@@ -539,7 +541,16 @@ button.recalculate-button {
 .national-id-details-container {
     border-bottom: 3px solid #DEEBED;
     margin-bottom: 25px;
+    padding: 0 20px;
     padding-bottom: 17px;
+}
+
+.custom-select-padding {
+    padding: 0 20px;
+}
+
+.custom-select-layout {
+    padding: 0 20px;
 }
 
 .borderless-input .field-wrapper label.col-form-label {
@@ -551,14 +562,11 @@ button.recalculate-button {
 }
 
 .custom-select-container {
-    margin: 0 -14px !important;
+    margin: 0 -20px !important;
 }
 
 /*personal_info */
-.personal-info-bg .card .card-body {
-    padding-right: 4px !important;
-    padding-left: 4px !important;
-}
+.personal-info-bg .card .card-body {}
 
 .no-box-shadow {
     box-shadow: none !important;
@@ -567,6 +575,12 @@ button.recalculate-button {
 .formio-component-ConditionTerms label::after {
     display: none;
 }
+
+
+.reg-input-padded {
+    padding: 0 20px;
+}
+
 
 .info-fs-14>div {
     font-size: 14px;

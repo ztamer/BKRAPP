@@ -13,9 +13,6 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 
-.formio {
-    padding: 10px;
-}
 
 .card-body {
     padding-right: 0 !important;
@@ -78,12 +75,15 @@ body {
 .input-group .input-group-append .input-group-text {
     background: none;
     border: none;
-    height: 69px;
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
-    padding: 10 10 20 0;
+    padding: 13 0 20 0;
     color: #BEBEBE;
+}
+
+.mt-20 {
+    margin-top: 20px;
 }
 
 .input-bottom-border input.form-control {
@@ -93,6 +93,7 @@ body {
     border-top-right-radius: 0px !important;
     border-bottom-right-radius: 0px !important;
     font-size: 32px;
+    height: 39px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
 
@@ -185,6 +186,8 @@ body {
     box-shadow: 0px 12px 32px -12px #003A3F26;
     border-radius: 20px;
     padding-top: 16px;
+    padding-left:10px !important;
+    padding-right:10px !important;
     margin-top: 32px;
 }
 
@@ -255,6 +258,8 @@ body {
 
 .formio-component-fabMobileSlider {
     margin-top: 17px;
+    margin-left: 20px;
+    margin-right:20px;
 }
 
 .formio-component-fabMobileSlider label {
@@ -536,7 +541,16 @@ button.recalculate-button {
 .national-id-details-container {
     border-bottom: 3px solid #DEEBED;
     margin-bottom: 25px;
+    padding: 0 20px;
     padding-bottom: 17px;
+}
+
+.custom-select-padding {
+    padding: 0 20px;
+}
+
+.custom-select-layout {
+    padding: 0 20px;
 }
 
 .borderless-input .field-wrapper label.col-form-label {
@@ -548,14 +562,11 @@ button.recalculate-button {
 }
 
 .custom-select-container {
-    margin: 0 -14px !important;
+    margin: 0 -20px !important;
 }
 
 /*personal_info */
-.personal-info-bg .card .card-body {
-    padding-right: 4px !important;
-    padding-left: 4px !important;
-}
+.personal-info-bg .card .card-body {}
 
 .no-box-shadow {
     box-shadow: none !important;
@@ -564,6 +575,12 @@ button.recalculate-button {
 .formio-component-ConditionTerms label::after {
     display: none;
 }
+
+
+.reg-input-padded {
+    padding: 0 20px;
+}
+
 
 .info-fs-14>div {
     font-size: 14px;
@@ -626,14 +643,13 @@ button.recalculate-button {
     padding: 0 !important;
 }
 
-.input-custom-suffix div .input-group .form-control {
-    height: 49px !important;
-}
 
 .formio-component-LOAN_SIMULATION_FORM .card-widget {
     padding-bottom: 0 !important;
-    margin-right: 0;
-    margin-left: 0;
+    margin-right: 20px;
+    margin-left: 20px;
+    background-color: white !important;
+    padding:16px !important;
 }
 
 .formio-component-LOAN_SIMULATION_FORM .borderless-input .form-control {
@@ -675,4 +691,8 @@ button.recalculate-button {
      background-color:unset !important;
      padding-right:0px;
  }
+ }
+ .formio-component-requested_amount {
+    margin-left:20px;
+    margin-right: 20px;
  }

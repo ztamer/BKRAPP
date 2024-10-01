@@ -34,6 +34,7 @@ import {
   SET_OTP_PHONE,
   SET_OTP_TYPE,
   SET_TASK_DATA_TO_BE_SUBMITTED,
+  TOGGLE_OTP_MODAL,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -60,6 +61,7 @@ const initialState = {
   otpType: 'email',
   taskData: null,
   finalLoader: false,
+  otpModalShown: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -194,6 +196,10 @@ export const UserIdentityReducer = produce(
 
       case SET_FINAL_LOADER:
         draft.finalLoader = action.payload;
+        break;
+
+      case TOGGLE_OTP_MODAL:
+        draft.otpModalShown = action.payload;
         break;
 
       case CLEAR_OTP_DATA:

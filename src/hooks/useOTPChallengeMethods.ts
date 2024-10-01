@@ -6,18 +6,25 @@ import { showLoaderAction } from '@/store/localStore/globalLoader/action';
 import {
   setOtpTypeAction,
   setTaskDataToBeSubmittedAction,
+  toggleOtpModalAction,
 } from '@/store/localStore/userIdentityStore/action';
-import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  getCurrentStepSelector,
+  getOtpModalShownSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
 import { OtpType } from '@/store/localStore/userIdentityStore/types';
 import {
   BusinessProcessModule,
   ChallengesModule,
   CommonModule,
 } from '@retail/rise-frontend-state-management';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 const useOTPChallengeMethods = () => {
   const dispatch = useDispatch();
+
+  const [isChangingRecipient, setIsChangingRecipient] = useState(false);
 
   const taskData = useSelector(
     UserIdentityModule.selectors.getTaskDataSelector,
@@ -57,11 +64,19 @@ const useOTPChallengeMethods = () => {
     UserIdentityModule.selectors.getOtpPhoneSelector,
   );
 
+  const isOtpModalShown = useSelector(getOtpModalShownSelector);
+
   // actions
-  const submitOTPChallenge = (code: string, successCallback?: () => void) => {
+  const submitOTPChallenge = (
+    code: string,
+    toggleFinalLoader?: () => void,
+    successCallback?: () => void,
+  ) => {
     otpChallenge?.customSubmitChallengeAnswer(
       code,
+      toggleFinalLoader,
       successCallback,
+      undefined,
       disableLoader,
     );
   };
@@ -69,6 +84,13 @@ const useOTPChallengeMethods = () => {
   const handleCancel = () => {
     otpChallenge?.cancelChallenge?.();
   };
+
+  useEffect(() => {
+    if (isChangingRecipient) {
+      dispatch(toggleOtpModalAction(!!otpChallenge));
+      setIsChangingRecipient(false);
+    }
+  }, [otpChallenge, isChangingRecipient]);
 
   const resendOtp = () => {
     dispatch(
@@ -109,6 +131,7 @@ const useOTPChallengeMethods = () => {
 
   const handleRecipientChange = async () => {
     globalApplicationContext.disableOtpChallengeError = true;
+    setIsChangingRecipient(true);
     let isEmailChangeSuccessful = false;
     if (otpType === 'email' && otpEmail) {
       isEmailChangeSuccessful = await handleChangeEmailAction(otpEmail);
@@ -155,6 +178,7 @@ const useOTPChallengeMethods = () => {
     handleRecipientChange,
     expiryPeriod,
     handleCancel,
+    isOtpModalShown,
   };
 };
 
