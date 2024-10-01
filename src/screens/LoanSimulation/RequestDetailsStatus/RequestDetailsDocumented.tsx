@@ -13,10 +13,12 @@ import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
+  const { t } = useTranslation('process');
   const dispatch = useDispatch();
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
@@ -59,8 +61,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
       <View style={[styles.containerStatus, gutters.marginHorizontal_20]}>
         <WaitingIcon />
         <Text style={styles.text}>
-          Your uploaded documents are currently being reviewed to help us
-          enhance your loan amount.
+          {t('DOCUMENTED_REQUEST_DETAILS.uploaded_documents_review')}
         </Text>
       </View>
       <View style={styles.container}>
@@ -71,15 +72,16 @@ export default function RequestDetailsDocumented({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            {`Congratulations, ${firstName}! Your loan request is pre-approved.`}
+            {t('DOCUMENTED_REQUEST_DETAILS.congratulations_message', {
+              firstName,
+            })}
           </Text>
 
           <Text style={[fonts.size_16, { color: '#565656' }]}>
-            Pre-approved loan amount
+            {t('DOCUMENTED_REQUEST_DETAILS.pre_approved_amount_label')}
           </Text>
           <View style={[layout.row]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              {/*eslint-disable-next-line @typescript-eslint/no-unsafe-argument*/}
               {formatCurrency(amountApplied, true)}{' '}
               <Text style={[fonts.size_20, fonts.bold]}>EGP</Text>
             </Text>
@@ -111,8 +113,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
             gutters.marginHorizontal_10,
             gutters.marginTop_20,
           ]}>
-          Loan enhancement request is currently being reviewed. Once you receive
-          feedback regarding your request, you will be able to select a plan.
+          {t('DOCUMENTED_REQUEST_DETAILS.loan_enhancement_message')}
         </Text>
 
         <View
@@ -124,18 +125,17 @@ export default function RequestDetailsDocumented({ navigation }: any) {
             leftIcon={<CalendarIconYellow />}
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
-            label={'Select Payment Plan'}
+            label={t('DOCUMENTED_REQUEST_DETAILS.select_payment_plan_label')}
           />
         </View>
-
-        <View
-          style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
-        />
       </View>
+      <View
+        style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
+      />
       <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
-        <View style={styles.headerDetails}>
+        <View style={[styles.headerDetails, isRTL && layout.rowReverse]}>
           <Text style={[styles.headerText, gutters.marginBottom_30]}>
-            Request details
+            {t('DOCUMENTED_REQUEST_DETAILS.request_details_header')}
           </Text>
         </View>
         <RequestDetailsItem />
@@ -150,6 +150,7 @@ export default function RequestDetailsDocumented({ navigation }: any) {
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     padding: moderateScale(10),

@@ -1,4 +1,10 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  I18nManager,
+} from 'react-native';
 import React, { useMemo, useRef } from 'react';
 import { formatCurrency } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
@@ -24,14 +30,14 @@ export default function LoanDetailsItem() {
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const infoModalRef = useRef<BottomSheetModal>(null);
   const { layout, gutters, fonts } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useTranslation('process');
 
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const adminFeesAmount: number = loanRequest?.adminFeesAmount ?? 0;
   const tenorApplied: number = loanRequest?.term ?? 0;
   const expectedInstallment: number = loanRequest?.installmentAmount ?? 0;
   const interestRate: number = loanRequest?.interestRate ?? 0;
-
+  const isRTL = true;
   const fee = useMemo(
     () =>
       calculatorConfigSelecor?.factors.filter(
@@ -45,41 +51,54 @@ export default function LoanDetailsItem() {
     }
     return '0';
   }, [fee]);
+
   const handleTotalAmountInfo = () => {
     TotalAmountModalRef?.current?.present();
   };
   const handleIntersetRate = () => {
     infoModalRef?.current?.present();
   };
+
   return (
     <View style={styles.container}>
-      <View style={styles.headerDetails}>
-        <Text style={styles.headerText}>Loan details</Text>
+      <View style={[styles.row, isRTL && layout.rowReverse]}>
+        <Text style={styles.headerText}>{t('LOAN_DETAILS.title')}</Text>
       </View>
 
       <View style={styles.details}>
-        <View style={styles.row}>
-          <Text style={styles.labelDetails}>Requested loan amount</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <Text style={styles.labelDetails}>
+            {t('LOAN_DETAILS.REQUESTED_LOAN_AMOUNT')}
+          </Text>
           <Text style={styles.value}>
             {formatCurrency(amountApplied, true)} EGP
           </Text>
         </View>
 
-        <View style={styles.row}>
-          <Text style={styles.labelDetails}>Admin fee ({parsedFee}%)</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <Text style={styles.labelDetails}>
+            {t('LOAN_DETAILS.ADMIN_FEE')} ({parsedFee}%)
+          </Text>
           <Text style={styles.value}>
             {formatCurrency(adminFeesAmount, true)} EGP
           </Text>
         </View>
 
-        <View style={styles.row}>
-          <View style={[layout.row, gutters.columnGap_5]}>
-            <Text style={styles.labelDetails}>Total loan amount</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <View
+            style={[
+              layout.row,
+              gutters.columnGap_5,
+              isRTL && layout.rowReverse,
+            ]}>
+            <Text style={styles.labelDetails}>
+              {t('LOAN_DETAILS.TOTAL_LOAN_AMOUNT')}
+            </Text>
             <TouchableOpacity
               onPress={() => {
                 handleTotalAmountInfo();
               }}
-              style={{ alignSelf: 'center' }}>
+              style={[{ alignSelf: 'center' }]}>
               <InfoIcon height={15} width={15} />
             </TouchableOpacity>
           </View>
@@ -88,9 +107,16 @@ export default function LoanDetailsItem() {
           </Text>
         </View>
 
-        <View style={styles.row}>
-          <View style={[layout.row, gutters.columnGap_5]}>
-            <Text style={styles.labelDetails}>Interest rate</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <View
+            style={[
+              layout.row,
+              gutters.columnGap_5,
+              isRTL && layout.rowReverse,
+            ]}>
+            <Text style={styles.labelDetails}>
+              {t('LOAN_DETAILS.INTEREST_RATE')}
+            </Text>
             <TouchableOpacity
               onPress={() => {
                 handleIntersetRate();
@@ -104,18 +130,25 @@ export default function LoanDetailsItem() {
           </Text>
         </View>
 
-        <View style={styles.row}>
-          <Text style={styles.labelDetails}>Loan duration</Text>
-          <Text style={styles.valueDetails}>{tenorApplied} months</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <Text style={styles.labelDetails}>
+            {t('LOAN_DETAILS.LOAN_DURATION')}
+          </Text>
+          <Text style={styles.valueDetails}>
+            {tenorApplied} {t('LOAN_DETAILS.MONTHS')}
+          </Text>
         </View>
 
-        <View style={styles.row}>
-          <Text style={styles.label}>Monthly installment</Text>
+        <View style={[styles.row, isRTL && layout.rowReverse]}>
+          <Text style={styles.label}>
+            {t('LOAN_DETAILS.MONTHLY_INSTALMENT')}
+          </Text>
           <Text style={styles.valueDetails}>
             {formatCurrency(expectedInstallment, true)} EGP
           </Text>
         </View>
       </View>
+
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
@@ -131,17 +164,16 @@ export default function LoanDetailsItem() {
           <View style={gutters.marginHorizontal_16}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              The actual interest rate for your loan will be determined at the
-              time of loan booking, depending on your profile.{'\n'}
+              {t('LOAN_DETAILS.ACTUAL_INTEREST_RATE')}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This rate is applied to the total loan amount, including the
-              desired disbursed amount and the 2.5% admin fee.
+              {t('LOAN_DETAILS.RATE_APPLIED')}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
       </BottomSheetContainer>
+
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
@@ -157,18 +189,13 @@ export default function LoanDetailsItem() {
           <View style={gutters.marginHorizontal_16}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This is the amount adjusted to cover both your desired disbursed
-              amount and the{' '}
-              <Text style={[fonts.bold, { color: 'black' }]}>{parsedFee}%</Text>{' '}
-              admin fee.
+              {t('LOAN_DETAILS.AMOUNT_ADJUSTED')}
+              <Text style={[fonts.bold, { color: 'black' }]}>{parsedFee}%</Text>
               {'\n'}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              For example, if you need EGP 10,000 disbursed to you, your total
-              loan amount is adjusted to approximately EGP 10,256.41. After the
-              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
-              amount of EGP 10,000.
+              {t('LOAN_DETAILS.LOAN_EXAMPLE')}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
@@ -191,15 +218,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
-  },
-  editButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  editText: {
-    color: '#005F6A',
-    fontWeight: 'bold',
-    marginRight: 5,
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
   details: {
     marginTop: 10,
@@ -213,18 +232,22 @@ const styles = StyleSheet.create({
   labelDetails: {
     color: '#666',
     fontSize: 16,
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
   valueDetails: {
     fontSize: 16,
     fontWeight: 'bold',
+    textAlign: I18nManager.isRTL ? 'left' : 'right',
   },
   label: {
     fontSize: 16,
     color: '#666',
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
   value: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#333',
+    textAlign: I18nManager.isRTL ? 'left' : 'right',
   },
 });

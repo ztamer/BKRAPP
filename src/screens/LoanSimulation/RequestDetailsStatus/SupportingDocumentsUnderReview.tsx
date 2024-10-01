@@ -9,10 +9,13 @@ import { Spacer } from '@/components/molecules';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import LoanDetailsItem from './components/LoanDetails';
 import RequestDetailsItem from './components/RequestDetailsItem';
+import { useTranslation } from 'react-i18next';
+import { isRTL } from '@/helpers/utils';
 
 export default function SupportingDocumentsUnderReview() {
   const { layout, gutters } = useTheme();
 
+  const { t } = useTranslation('process');
   return (
     <ScrollView>
       <View
@@ -23,22 +26,21 @@ export default function SupportingDocumentsUnderReview() {
             paddingVertical: 10,
             margin: 10,
           },
+          isRTL && layout.rowReverse,
         ]}>
         <WaitingIcon />
         <Text style={styles.buttonText}>
-          Your supporting documents are currently being reviewed.
+          {t('ASSESSMENT_POOR_ISCORE.title')}
         </Text>
       </View>
       <LoanDetailsItem />
-      <View style={styles.container}>
-        <View
-          style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
-        />
-      </View>
+      <View
+        style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
+      />
       <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
-        <View style={styles.headerDetails}>
+        <View style={[styles.headerDetails, isRTL && layout.rowReverse]}>
           <Text style={[styles.headerText, gutters.marginBottom_30]}>
-            Request details
+            {t('ASSESSMENT_POOR_ISCORE.REQUEST_DETAILS_TITLE')}
           </Text>
         </View>
         <RequestDetailsItem />
