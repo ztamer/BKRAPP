@@ -152,48 +152,14 @@ const PaymentConfirmation = ({
               value={'Bank card ****7899'}
             />
           </PaymentSummary>
-          {/* <BaseText variant={TextVariant.H3} style={[fonts.dark]}>
-              {t('make_payment.payment_confirmation.payment_breakdown')}
-            </BaseText>
-            <ScrollView
-              style={[Dim.setMaxHeight(120)]}
-              contentContainerStyle={[gutters.rowGap_5]}
-              showsVerticalScrollIndicator={false}
-              fadingEdgeLength={300}
-              scrollEventThrottle={400}>
-              {paidInstallments?.map((installment, index) => (
-                <Closure
-                  key={index}
-                  label={t('make_payment.total_installments', {
-                    date: moment(installment?.repaymentDate).format('DD MMM'),
-                  })}
-                  value={formatCurrency(installment?.totalRepayment)}
-                />
-              ))}
-              <Closure
-                label={t('make_payment.fees.early_payment_fee')}
-                value={formatCurrency(1000)}
-              />
-              <Closure
-                label={t('make_payment.payment_method')}
-                value={'Bank card ****7899'}
-              />
-            </ScrollView> */}
-          <View style={[gutters.rowGap_10]}>
-            <BaseButton
-              onPress={goBackToLoan}
-              label={t('make_payment.payment_confirmation.back_to_loan')}
-              type={'darkPrimary'}
-              width={'100%'}
-              labelStyle={[{ color: '#C3D72D' }]}
-            />
-            <BaseButton
-              onPress={() => {}}
-              label={t('make_payment.payment_confirmation.download_receipt')}
-              type={'primaryLight'}
-              width={'100%'}
-            />
-          </View>
+
+          <BaseButton
+            onPress={goBackToLoan}
+            label={t('make_payment.payment_confirmation.back_to_loan')}
+            type={'darkPrimary'}
+            width={'100%'}
+            labelStyle={[{ color: '#C3D72D' }]}
+          />
         </View>
       </View>
     </SafeScreen>
