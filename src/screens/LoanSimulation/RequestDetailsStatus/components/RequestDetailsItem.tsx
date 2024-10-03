@@ -1,9 +1,14 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next'; // Import i18n hook
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { useTheme } from '@/theme';
+import { isRTL } from '@/helpers/utils';
 
 const RequestDetailsItem = () => {
+  const { t } = useTranslation('process');
+  const { layout } = useTheme();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
 
   const formatDate = (date: any) => {
@@ -31,17 +36,18 @@ const RequestDetailsItem = () => {
 
   return (
     <View style={styles.card}>
-      <View style={styles.detailRow}>
-        <Text style={styles.label}>School name</Text>
+      <View style={[styles.detailRow, isRTL && layout.rowReverse]}>
+        <Text style={styles.label}>{t('requestDetails.schoolName')}</Text>
         <Text style={styles.value}>
-          {
-            currentLoanRequest?.financeApplicants[0]?.academicLevel
-              ?.merchantBranch?.displayNameEn
-          }
+          {isRTL
+            ? currentLoanRequest?.financeApplicants[0]?.academicLevel
+                ?.merchantBranch?.displayNameAr
+            : currentLoanRequest?.financeApplicants[0]?.academicLevel
+                ?.merchantBranch?.displayNameEn}
         </Text>
       </View>
-      <View style={styles.detailRow}>
-        <Text style={styles.label}>Student name</Text>
+      <View style={[styles.detailRow, isRTL && layout.rowReverse]}>
+        <Text style={styles.label}>{t('requestDetails.studentName')}</Text>
         <Text style={styles.value}>
           {
             currentLoanRequest?.financeApplicants[0]?.applicant
@@ -53,17 +59,20 @@ const RequestDetailsItem = () => {
           }
         </Text>
       </View>
-      <View style={styles.detailRow}>
-        <Text style={styles.label}>Current student grade</Text>
+      <View style={[styles.detailRow, isRTL && layout.rowReverse]}>
+        <Text style={styles.label}>
+          {t('requestDetails.currentStudentGrade')}
+        </Text>
         <Text style={styles.value}>
-          {
-            currentLoanRequest?.financeApplicants[0]?.academicLevel
-              ?.academicYear?.nameEn
-          }
+          {isRTL
+            ? currentLoanRequest?.financeApplicants[0]?.academicLevel
+                ?.academicYear?.nameAr
+            : currentLoanRequest?.financeApplicants[0]?.academicLevel
+                ?.academicYear?.nameEn}
         </Text>
       </View>
-      <View style={styles.detailRow}>
-        <Text style={styles.label}>Application date</Text>
+      <View style={[styles.detailRow, isRTL && layout.rowReverse]}>
+        <Text style={styles.label}>{t('requestDetails.applicationDate')}</Text>
         <Text style={styles.value}>
           {formatDate(currentLoanRequest?.createdDate)}
         </Text>

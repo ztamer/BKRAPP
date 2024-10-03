@@ -251,6 +251,11 @@ function MerchantDetailsScreen({
       },
     };
 
+    if (isUserDeviceActive && isUserAuthenticated) {
+      navigation.navigate(Pages.HOME_SCREEN);
+      return;
+    }
+
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
     } else {

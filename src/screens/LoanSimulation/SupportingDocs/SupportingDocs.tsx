@@ -19,11 +19,12 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import SingleSupportingDocItem from './SingleSupportingDocItem';
 import { DropDownArrowIconRequestDetails } from '@/components/atoms/Icons';
+import { isRTL } from '@/helpers/utils';
 
 const SupportingDocs = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
-  const { gutters, fonts } = useTheme();
+  const { gutters, fonts, layout } = useTheme();
   const currentLoanRequest: Loan = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
   const [isExpanded, setIsExpanded] = useState(true);
@@ -80,6 +81,7 @@ const SupportingDocs = () => {
             styles.headerDetails,
             gutters.marginHorizontal_20,
             gutters.marginTop_20,
+            isRTL && layout.rowReverse,
           ]}>
           <Text style={styles.header}>{t('LOAN_SUPPORTING_DOCS')}</Text>
           <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>

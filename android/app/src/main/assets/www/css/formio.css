@@ -152,7 +152,9 @@ body {
 .borderless-input .field-label {
     font-size: 16px;
     color: #565656 !important;
-    flex: none !important;
+    display: flex;
+    align-items: center;
+    flex:none !important;
 }
 
 .simulator-school-name .field-content {
@@ -211,10 +213,6 @@ body {
 
 .total-section-value {
     margin-bottom: 20px;
-    background-image: url("../images/Illustrations-Corner.svg") !important;
-    background-position: right !important;
-    background-size: 31% !important;
-    background-repeat: no-repeat !important;
     align-items: baseline;
     margin-top: -9px !important;
     padding-top: 11px !important;
@@ -416,7 +414,7 @@ body {
 }
 
 .input-tooltip .col-xs-12>div:first-child {
-    width: 100%;
+    width: fit-content;
 }
 
 /*.formio-component-form_interest_rate{
@@ -541,13 +539,15 @@ button.recalculate-button {
 
 .national-id-details-container {
     border-bottom: 3px solid #DEEBED;
-    margin-bottom: 25px;
+    margin-bottom: 16px;
     padding: 0 20px;
-    padding-bottom: 17px;
+    padding-bottom: 32px;
 }
 
 .custom-select-padding {
     padding: 0 20px;
+    padding-bottom: 32px;
+    border-bottom: 3px solid #DEEBED;
 }
 
 .custom-select-layout {
@@ -697,3 +697,11 @@ button.recalculate-button {
     margin-left:20px;
     margin-right: 20px;
  }
+ .monthly-amount-image {
+    position: absolute;
+    right: -16px;
+    top: 20px;
+ }
+.input-tooltip-label{
+    width: fit-content;
+}

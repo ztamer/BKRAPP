@@ -143,20 +143,25 @@
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "Loan enhanced! Select your plan.",
-      "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to EGP {{amount}}. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "Select Payment Plan"
     },
     "INITIAL_PRE_APPROVED_AMOUNT": {
       "title": "Loan pre-approved! Select your plan.",
-      "description": "Congratulations, {{userName}}! You have been pre-approved for a loan of up to EGP {{amount}}! Choose your preferred installment plan to begin your journey!",
+      "description": "Congratulations, {{userName}}! You have been pre-approved for a loan of up to <strong>EGP {{amount}}</strong>! Choose your preferred installment plan to begin your journey!",
       "button_text": "Select Payment Plan"
     },
     "SIGN_CONTRACT": {
       "title": "Your loan is approved",
-      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to EGP {{amount}}. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
       "button_text": "View Required Documents"
     },
     "BLOCKED": {
+      "title": "You can reapply again later.",
+      "description": "You have not met all required criteria at present. Please reapply within 6 months.",
+      "tip_text": "6 months left to reapply"
+    },
+    "REJECTED": {
       "title": "You can reapply again later.",
       "description": "You have not met all required criteria at present. Please reapply within 6 months.",
       "tip_text": "6 months left to reapply"
@@ -166,10 +171,63 @@
       "description": "You've exceeded the time required to complete your loan booking process. If you still need the loan you can reapply now!",
       "button_text": "Restart Application Process"
     },
-    "DOCUMENTS_REQUIRED": {
+    "DOCUMENT_REQUESTED": {
       "title": "Supporting documents needed!",
-      "description": "Lindly submit the required documennts for us to proceed with your loan application.",
+      "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
+    },
+    "ASSESSMENT_POOR_ISCORE": {
+      "title": "We’re reviewing your request...",
+      "description": "Your supporting documents are currently being reviewed.",
+      "button_text": "View Loan Request Details"
+    },
+    "RETURNED_TO_CUSTOMER": {
+      "title": "Supporting documents needed!",
+      "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
+      "button_text": "Reupload Documents"
+    },
+    "ENHANCED_REQUEST_UNDER_REVIEW": {
+      "title": "We’re reviewing your request...",
+      "description": "Your supporting documents are currently being reviewed.",
+      "button_text": "View Loan Request Details"
+    },
+    "REJECTED_ENHANCE_LOAN": {
+      "title": "Loan enhance request rejected.",
+      "description": "We regret to inform you that your request for enhancement has been rejected. If you need assistance, please feel free to reach out. Thank you for your understanding.",
+      "button_text": "Select Payment Plan"
+    },
+    "GENERATE_CONTRACT": {
+      "title": "Your loan is approved",
+      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "button_text": "View Required Documents"
+    },
+    "DOWNLOAD_CONTRACT": {
+      "title": "Your loan is approved",
+      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "button_text": "View Required Documents"
+    },
+    "UPLOAD_CONTRACT": {
+      "title": "Your loan is approved",
+      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "button_text": "View Required Documents"
+    },
+    "DOCUMENTS_REQUIRED": {
+      "title": "Your loan is approved",
+      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount is <strong>EGP {{amount}}</strong>. Visit your nearest Lime branch with the necessary documents within 30 days of approval, before {{date}}",
+      "button_text": "View Required Documents"
+    },
+    "SCHOOL_CODING": {
+      "title": "Loan Booking in Transit!",
+      "description": "You will be notified shortyly once the booking is done to check your installments schedule"
+    },
+    "OPS_REVIEW": {
+      "title": "Loan Booking in Transit!",
+      "description": "You will be notified shortyly once the booking is done to check your installments schedule"
+    },
+    "RISK_AGENT_REVIEW": {
+      "title": "Loan Booking in Transit!",
+      "description": "You will be notified shortyly once the booking is done to check your installments schedule"
     }
-  }
+  },
+  "LOAN_SUPPORTING_DOCS": "Supporting Documents"
 }
