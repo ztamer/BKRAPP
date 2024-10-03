@@ -41,7 +41,7 @@ const LoansListCarousel = ({
               <RenderLoanItem
                 item={item}
                 onPressViewDetails={onPressViewDetails}
-                itemStyle={[gutters.marginHorizontal_20]}
+                itemStyle={[gutters.marginHorizontal_20, layout.fullHeight]}
               />
             );
           }}
@@ -61,7 +61,7 @@ const LoansListCarousel = ({
       </View>
 
       {!!progressValue && (
-        <View style={[layout.row, layout.center]}>
+        <View style={[layout.row, layout.center, gutters.marginTop_12]}>
           <Pagination
             progressIndex={progressIndex}
             paginationLength={
