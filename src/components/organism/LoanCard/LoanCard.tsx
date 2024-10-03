@@ -46,7 +46,9 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
         ref={enhanceBottomSheetRef}
         openEnhance={() => {
           getInactiveLoanForm(dispatch);
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+            isDoneEnhancingPoor: true,
+          });
           closeEnhanceToast();
         }}
       />

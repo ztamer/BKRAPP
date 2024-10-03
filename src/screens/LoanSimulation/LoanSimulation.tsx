@@ -143,6 +143,18 @@ const LoanSimulationScreen = ({
 
   useEffect(() => {
     if (task && task.form) {
+      if (
+        task?.data?.form_name === 'POOR_UPLOAD_DOC' &&
+        !route?.params?.isDoneEnhancingPoor
+      ) {
+        dispatch(setFinalLoaderAction(false));
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
+        }, 500);
+        return;
+      }
+
       if (typeof task.form === 'string') {
         const taskObject = JSON.parse(task.form as string);
         setStepperObj(taskObject?.name as string, setStepper);
@@ -225,13 +237,6 @@ const LoanSimulationScreen = ({
           navigation.navigate(
             successScreenMap[task?.successScreen as SuccessScreenKey],
           );
-        }, 500);
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
-      if (task?.form_name === 'POOR_UPLOAD_DOC') {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }

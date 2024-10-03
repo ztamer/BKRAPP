@@ -11,6 +11,7 @@ interface IFeedbackScreenProps {
   actions?: ReactNode;
   bgColor?: string;
   cancelText?: string;
+  cancelAction?: () => void;
 }
 
 const FeedbackScreen = ({
@@ -20,6 +21,7 @@ const FeedbackScreen = ({
   children,
   bgColor,
   cancelText,
+  cancelAction,
 }: PropsWithChildren<IFeedbackScreenProps>) => {
   const { layout, gutters, backgrounds, fonts } = useTheme();
 
@@ -42,7 +44,7 @@ const FeedbackScreen = ({
         ]}>
         {cancelText && (
           <Pressable
-            onPress={goBack}
+            onPress={cancelAction || goBack}
             style={[layout.justifyCenter, { height: 30 }]}>
             <BaseText
               variant={TextVariant.H3}

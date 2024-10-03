@@ -25,6 +25,7 @@ export type ApplicationStackParamList = {
   [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: {
     isDoneScanning?: boolean;
+    isDoneEnhancingPoor?: boolean;
   };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
