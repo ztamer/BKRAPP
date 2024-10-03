@@ -229,5 +229,7 @@
       "description": "You will be notified shortyly once the booking is done to check your installments schedule"
     }
   },
-  "LOAN_SUPPORTING_DOCS": "Supporting Documents"
+  "LOAN_SUPPORTING_DOCS": "Supporting Documents",
+  "education_level": "مستوى التعليم",
+  "school_year": "العام الدراسي"
 }
