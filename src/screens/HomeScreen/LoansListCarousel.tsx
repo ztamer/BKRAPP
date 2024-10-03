@@ -60,7 +60,7 @@ const LoansListCarousel = ({
         />
       </View>
 
-      {!!progressValue && (
+      {!!progressValue && activeLoans && activeLoans?.length > 1 && (
         <View style={[layout.row, layout.center, gutters.marginTop_12]}>
           <Pagination
             progressIndex={progressIndex}
