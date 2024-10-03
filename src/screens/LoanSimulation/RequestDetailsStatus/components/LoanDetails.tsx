@@ -6,7 +6,7 @@ import {
   I18nManager,
 } from 'react-native';
 import React, { useMemo, useRef } from 'react';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import {
   getCalculatorSelector,
@@ -30,14 +30,13 @@ export default function LoanDetailsItem() {
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const infoModalRef = useRef<BottomSheetModal>(null);
   const { layout, gutters, fonts } = useTheme();
-  const { t } = useTranslation('process');
+  const { t } = useTranslation(['process', 'loan']);
 
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const adminFeesAmount: number = loanRequest?.adminFeesAmount ?? 0;
   const tenorApplied: number = loanRequest?.term ?? 0;
   const expectedInstallment: number = loanRequest?.installmentAmount ?? 0;
   const interestRate: number = loanRequest?.interestRate ?? 0;
-  const isRTL = true;
   const fee = useMemo(
     () =>
       calculatorConfigSelecor?.factors.filter(
@@ -58,7 +57,6 @@ export default function LoanDetailsItem() {
   const handleIntersetRate = () => {
     infoModalRef?.current?.present();
   };
-
   return (
     <View style={styles.container}>
       <View style={[styles.row, isRTL && layout.rowReverse]}>
@@ -206,7 +204,7 @@ export default function LoanDetailsItem() {
 
 const styles = StyleSheet.create({
   container: {
-    padding: moderateScale(10),
+    padding: moderateScale(20),
     flexDirection: 'column',
     gap: moderateScale(15),
   },
