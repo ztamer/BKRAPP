@@ -705,3 +705,9 @@ button.recalculate-button {
 .input-tooltip-label{
     width: fit-content;
 }
+.formio-component-form_address_on_id {
+    flex:2;
+}
+.customer-info-address {
+    width: 100%;
+}
