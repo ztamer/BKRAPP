@@ -2,7 +2,6 @@ import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
 import { BusinessProcessService } from '@/store/localStore/businessProcessStore/service';
-import { showLoaderAction } from '@/store/localStore/globalLoader/action';
 import {
   setOtpTypeAction,
   setTaskDataToBeSubmittedAction,
@@ -129,7 +128,7 @@ const useOTPChallengeMethods = () => {
     }
   };
 
-  const handleRecipientChange = async () => {
+  const handleRecipientChange = async (cb?: () => void) => {
     globalApplicationContext.disableOtpChallengeError = true;
     setIsChangingRecipient(true);
     let isEmailChangeSuccessful = false;
@@ -143,10 +142,11 @@ const useOTPChallengeMethods = () => {
     const newData = {
       ...taskData,
       form_mobile_number: otpType === 'phone' ? otpPhone : undefined,
+      form_email: otpType === 'email' ? otpEmail : undefined,
     };
 
     dispatch(setTaskDataToBeSubmittedAction(newData));
-    handleCancel();
+    // handleCancel();
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -160,7 +160,7 @@ const useOTPChallengeMethods = () => {
         id: task && task?.taskId,
       }),
     );
-    dispatch(showLoaderAction());
+    cb && cb();
   };
 
   return {
