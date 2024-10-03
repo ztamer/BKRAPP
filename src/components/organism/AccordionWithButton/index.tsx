@@ -1,0 +1,89 @@
+import React, {
+  forwardRef,
+  ReactNode,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
+import {
+  Animated,
+  StyleProp,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
+import Accordion, { AccordionRef } from '../Accordion';
+import { isRTL } from '@/helpers/utils';
+import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useTheme } from '@/theme';
+import { DropDownArrowIconRequestDetails } from '@/components/atoms/Icons';
+
+const AccordionWithButton = forwardRef(
+  (
+    {
+      label,
+      children,
+      defaultOpen = false,
+      customStyles,
+      customButtonStyles,
+    }: {
+      label: string;
+      children: ReactNode;
+      customStyles?: StyleProp<ViewStyle>;
+      customButtonStyles?: StyleProp<ViewStyle>;
+      defaultOpen?: boolean;
+      // isLoading?: boolean;
+    },
+    ref,
+  ) => {
+    const accordionRef = useRef<AccordionRef>(null);
+    const [isAccordionOpen, setIsAccordionOpen] = useState(defaultOpen);
+    const { layout } = useTheme();
+    useImperativeHandle(ref, () => ({
+      toggleAccordion: handleToggleAccordion,
+    }));
+    const handleToggleAccordion = () => {
+      if (!accordionRef.current) return;
+
+      accordionRef.current.toggleAccordion();
+      setIsAccordionOpen(prev => !prev);
+    };
+    const rotateAnim = useRef(new Animated.Value(0)).current;
+
+    useEffect(() => {
+      Animated.timing(rotateAnim, {
+        toValue: isAccordionOpen ? 1 : 0,
+        duration: 300,
+        useNativeDriver: true,
+      }).start();
+    }, [isAccordionOpen, rotateAnim]);
+
+    const rotate = rotateAnim.interpolate({
+      inputRange: [0, 1],
+      outputRange: ['0deg', '180deg'],
+    });
+    return (
+      <View style={customStyles}>
+        <TouchableOpacity
+          onPress={() => handleToggleAccordion()}
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            isRTL && layout.rowReverse,
+            customButtonStyles,
+          ]}>
+          <BaseText variant={TextVariant.H1}>{label}</BaseText>
+          <Animated.View style={{ transform: [{ rotate }] }}>
+            <DropDownArrowIconRequestDetails />
+          </Animated.View>
+        </TouchableOpacity>
+        <Accordion ref={accordionRef} defaultOpen={defaultOpen}>
+          {children}
+        </Accordion>
+      </View>
+    );
+  },
+);
+
+export default AccordionWithButton;

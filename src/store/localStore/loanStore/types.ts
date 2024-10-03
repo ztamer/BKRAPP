@@ -194,6 +194,7 @@ export interface MetaData {
   process_instance_id: string;
   username: string;
   document_type: string;
+  category: string;
 }
 
 export interface IGetLoanSupportingDocsPayload {

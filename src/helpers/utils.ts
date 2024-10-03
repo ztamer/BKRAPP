@@ -121,11 +121,10 @@ export function formatCurrency(
   hideCurrency?: boolean,
 ) {
   if (typeof amount !== 'number') return 'N/A';
-  const isAmountZero = amount === 0;
   return new Intl.NumberFormat(i18n.language, {
     style: hideCurrency ? 'decimal' : 'currency',
     currency: CURRENCY.EGP,
-    minimumFractionDigits: isAmountZero ? 0 : 2,
-    maximumFractionDigits: isAmountZero ? 0 : 2,
-  }).format(amount);
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(Math.floor(amount));
 }

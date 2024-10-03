@@ -11,11 +11,12 @@ import LoanDetailsItem from './components/LoanDetails';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import { useTranslation } from 'react-i18next';
 import { isRTL } from '@/helpers/utils';
+import AccordionWithButton from '@/components/organism/AccordionWithButton';
 
 export default function SupportingDocumentsUnderReview() {
   const { layout, gutters } = useTheme();
-
   const { t } = useTranslation('process');
+
   return (
     <ScrollView>
       <View
@@ -37,22 +38,20 @@ export default function SupportingDocumentsUnderReview() {
       <View
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
       />
-      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
-        <View style={[styles.headerDetails, isRTL && layout.rowReverse]}>
-          <Text style={[styles.headerText, gutters.marginBottom_30]}>
-            {t('ASSESSMENT_POOR_ISCORE.REQUEST_DETAILS_TITLE')}
-          </Text>
-        </View>
-        <RequestDetailsItem />
-      </View>
+      <AccordionWithButton
+        label={t('ASSESSMENT_POOR_ISCORE.REQUEST_DETAILS_TITLE')}
+        customStyles={[
+          gutters.paddingVertical_30,
+          gutters.paddingHorizontal_20,
+        ]}>
+        <RequestDetailsItem customStyles={gutters.marginTop_12} />
+      </AccordionWithButton>
 
       <View
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
       />
 
-      <View style={[gutters.marginHorizontal_15]}>
-        <SupportingDocs />
-      </View>
+      <SupportingDocs />
       <Spacer height={moderateScale(100)} />
     </ScrollView>
   );

@@ -1,23 +1,25 @@
 import { BaseButton } from '@/components/atoms';
+import {
+  BaseText,
+  TextVariant,
+  TextWeight,
+} from '@/components/atoms/BaseText/BaseText';
 import { CalendarIconYellow, CancelIcon } from '@/components/atoms/Icons';
 import EnhanceLoanBottomSheet from '@/components/organism/BottomSheets/EnhanceLoanBottomSheet';
-import {
-  BottomSheetContainer,
-  CombinedHeaderLayout,
-} from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
+import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import LottieView from 'lottie-react-native';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,7 +29,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
-  const { layout, common, gutters, fonts, images } = useTheme();
+  const { layout, common, gutters, fonts, images, backgrounds } = useTheme();
 
   const ref = useRef<BottomSheetModal>(null);
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
@@ -64,7 +66,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     }
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
     }, 500);
   };
 
@@ -92,7 +94,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     enhanceBottomSheetRef.current?.close();
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
     }, 500);
   };
 
@@ -105,14 +107,23 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       setIsVisible(false);
     }, 2000);
   }, []);
-
+  useEffect(() => {
+    navigation.getParent()?.setOptions({
+      tabBarStyle: {
+        display: 'none',
+      },
+    });
+    return () =>
+      navigation.getParent()?.setOptions({
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
+      });
+  }, [navigation]);
   return (
     <View
       style={{
         flex: 1,
         backgroundColor: '#E3DAD6',
         position: 'relative',
-        alignItems: 'center',
       }}>
       <TouchableOpacity
         style={styles.circleButton}
@@ -125,115 +136,107 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         }}>
         <CancelIcon />
       </TouchableOpacity>
-
-      <LottieView
-        autoPlay
-        source={images.animations.successPlant}
-        style={{ width: moderateScale(300), height: moderateScale(200) }}
-        speed={1.5}
-      />
+      <View style={[{ flex: 0.3 }]}>
+        <LottieView
+          autoPlay
+          source={images.animations.successPlant}
+          style={[layout.fullWidth, layout.fullHeight]}
+          speed={1.5}
+        />
+      </View>
       <Modal visible={isVisible} animationType={'none'} transparent>
         <LottieView
           autoPlay
           source={images.animations.confetti}
           style={{
-            width: moderateScale(350),
-            height: moderateScale(900),
+            width: Dim.getFullWidth(),
+            height: Dim.getFullHeight(),
           }}
           speed={1.5}
         />
       </Modal>
 
-      <BottomSheetContainer
-        name={'CONGRATS_MODAL'}
-        ref={ref}
-        index={0}
-        backDropColor={''}
-        disablePanDownToClose
-        disableDrop
-        handleComponent={() => null}
-        onDismiss={() => ref?.current?.close()}
-        snapPoints={['70%']}>
-        <BottomSheetView style={[layout.crop, common.roundTopBox20]}>
-          <CombinedHeaderLayout
-            closeIconStyle={{ display: 'none' }}
-            isLoading={false}
-            headerTextStyle={{
-              flexWrap: 'nowrap',
-              paddingTop: moderateScale(10),
-            }}
-            handleClose={() => {
-              ref?.current?.close();
-            }}
-            actionText={t('congrats_screen.pre_approved_amount_success', {
-              username: task?.data?.form_first_name ?? '',
-            })}>
-            <View style={{ marginLeft: moderateScale(40), width: '100%' }}>
-              <Text style={[{ color: '#565656' }]}>
-                {t('congrats_screen.pre_approved_amount')}
-              </Text>
+      <View
+        style={[
+          backgrounds.base,
+          layout.crop,
+          common.roundTopBox40,
+          backgrounds.base,
+          gutters.padding_20,
+          { flex: 0.7 },
+        ]}>
+        <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
+          {t('congrats_screen.pre_approved_amount_success', {
+            username: task?.data?.form_first_name ?? '',
+          })}
+        </BaseText>
+        <BaseText
+          color={'gray500'}
+          variant={TextVariant.XM}
+          style={[gutters.marginTop_16]}>
+          {t('congrats_screen.pre_approved_amount')}
+        </BaseText>
 
-              <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
-                <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
-                  {formatCurrency(
-                    parseFloat(
-                      (task?.data?.principal_approved_amount as string) ?? 0,
-                    ),
-                    true,
-                  )}
-                </Text>
-                <Text style={[fonts.bold, fonts.size_16, gutters.marginTop_20]}>
-                  EGP
-                </Text>
-              </View>
+        <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
+          <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
+            {formatCurrency(
+              parseFloat(
+                (task?.data?.principal_approved_amount as string) ?? 0,
+              ),
+              true,
+            )}
+          </Text>
+          <BaseText
+            variant={TextVariant.XM}
+            weight={TextWeight.Bold}
+            style={[gutters.marginTop_15]}>
+            EGP
+          </BaseText>
+        </View>
 
-              <Text
-                style={[
-                  { color: '#565656', lineHeight: moderateScale(22) },
-                  fonts.size_14,
-                  gutters.marginTop_10,
-                  { width: moderateScale(330) },
-                ]}>
-                {t('congrats_screen.full_loan_amount_description')}
-              </Text>
-            </View>
+        <BaseText
+          color={'gray500'}
+          variant={TextVariant.M}
+          style={[{ lineHeight: moderateScale(22) }, gutters.marginTop_10]}>
+          {t('congrats_screen.full_loan_amount_description')}
+        </BaseText>
+
+        <View style={[layout.col, gutters.rowGap_8, gutters.marginTop_30]}>
+          <BaseButton
+            labelStyle={{ color: '#C3D72D' }}
+            type={'darkPrimary'}
+            leftIcon={<CalendarIconYellow />}
+            onPress={selectPaymentPlan}
+            label={'Select Payment Plan'}
+            style={[layout.fullWidth]}
+          />
+          <View style={[layout.row, layout.itemsCenter, gutters.columnGap_12]}>
             <View
-              style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
-              <BaseButton
-                labelStyle={{ color: '#C3D72D' }}
-                type={'darkPrimary'}
-                leftIcon={<CalendarIconYellow />}
-                width={moderateScale(350)}
-                onPress={selectPaymentPlan}
-                label={'Select Payment Plan'}
-              />
-            </View>
-            <View style={styles.container}>
-              <View style={styles.line} />
-              <Text style={styles.text}>Or</Text>
-              <View style={styles.line} />
-            </View>
-
-            <Text
-              style={[
-                {
-                  color: '#565656',
-                },
-                fonts.size_14,
-              ]}>
-              {t('congrats_screen.full_loan_amount')}
-            </Text>
-
-            <BaseButton
-              type={'primaryLight'}
-              width={moderateScale(350)}
-              style={[gutters.marginTop_10]}
-              onPress={presentEnhanceBottomSheet}
-              label={'Enhance Loan Amount'}
+              style={[layout.flex_1, { height: 1, backgroundColor: '#DEEBED' }]}
             />
-          </CombinedHeaderLayout>
-        </BottomSheetView>
-      </BottomSheetContainer>
+            <BaseText variant={TextVariant.XM} color={'gray500'}>
+              Or
+            </BaseText>
+            <View
+              style={[layout.flex_1, { height: 1, backgroundColor: '#DEEBED' }]}
+            />
+          </View>
+
+          <BaseText
+            variant={TextVariant.M}
+            color={'gray500'}
+            style={[fonts.alignCenter]}>
+            {t('congrats_screen.full_loan_amount')}
+          </BaseText>
+
+          <BaseButton
+            type={'primaryLight'}
+            style={[layout.fullWidth]}
+            onPress={presentEnhanceBottomSheet}
+            label={'Enhance Loan Amount'}
+          />
+        </View>
+      </View>
 
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
@@ -244,12 +247,6 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 10,
-    marginHorizontal: 20,
-  },
   circleButton: {
     alignSelf: 'flex-end',
     width: 50,
@@ -266,20 +263,6 @@ const styles = StyleSheet.create({
     top: 20,
     right: 20,
     zIndex: 9,
-  },
-  closeText: {
-    fontSize: 30,
-    color: 'black',
-  },
-  line: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'lightgray',
-  },
-  text: {
-    marginHorizontal: 20,
-    fontSize: 16,
-    color: 'gray',
   },
 });
 

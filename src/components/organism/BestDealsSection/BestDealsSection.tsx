@@ -53,11 +53,7 @@ const BestDealsSection = ({
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
-        style={[
-          layout.flex_1,
-          gutters.paddingVertical_12,
-          gutters.paddingHorizontal_20,
-        ]}>
+        style={[layout.flex_1, gutters.paddingHorizontal_20]}>
         {dealsList && dealsList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
@@ -135,7 +131,7 @@ const BestDealsSection = ({
           ref={carouselRef}
           loop={false}
           width={Dim.getFullWidth()}
-          height={CARD_HEIGHT + 20}
+          height={CARD_HEIGHT}
           defaultIndex={0}
           autoPlay={false}
           data={arrayOfNumbers(dealsList?.length ?? 0)}
@@ -160,7 +156,7 @@ const BestDealsSection = ({
       </View>
 
       {!!progressValue && showPagination && (
-        <View style={[layout.row, layout.center]}>
+        <View style={[layout.row, layout.center, gutters.marginTop_12]}>
           <Pagination progressIndex={progressIndex} />
         </View>
       )}

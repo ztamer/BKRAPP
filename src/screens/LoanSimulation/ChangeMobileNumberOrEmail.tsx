@@ -27,6 +27,7 @@ const ChangeMobileNumberOrEmail = ({
 
   const [mobileNumber, setMobileNumber] = useState<string>(otpPhone ?? '');
   const [email, setEmail] = useState<string>(otpEmail ?? '');
+  const [submitting, setSubmitting] = useState<boolean>(false);
   const dispatch = useDispatch();
 
   const isMobileEdit = otpType === 'phone';
@@ -48,6 +49,16 @@ const ChangeMobileNumberOrEmail = ({
       handleChangeEmailOrPhone(otpType, isMobileEdit ? mobileNumber : email);
     }
   }, [mobileNumber, email]);
+
+  const handleSubmittion = () => {
+    handleRecipientChange(() => {
+      setSubmitting(false);
+      setTimeout(() => {
+        navigation.goBack();
+        dispatch(toggleOtpModalAction(true));
+      }, 500);
+    });
+  };
 
   return (
     <SafeScreen
@@ -122,15 +133,16 @@ const ChangeMobileNumberOrEmail = ({
         <View style={[layout.fullWidth, gutters.marginBottom_10]}>
           <BaseButton
             onPress={() => {
-              handleRecipientChange();
-              navigation.goBack();
+              setSubmitting(true);
+              handleSubmittion();
             }}
+            isLoading={submitting}
             width={layout.fullWidth}
             label={t('login:ChangeRecipient.send_otp')}
             type={'darkPrimary'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
-            disabled={!isValidInput()}
+            disabled={!isValidInput() && submitting}
           />
         </View>
       </View>

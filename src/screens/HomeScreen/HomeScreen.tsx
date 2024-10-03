@@ -106,37 +106,24 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
         {!isUserAuthenticated && (
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
-        <View>
-          {isUserAuthenticated && loanRequest && (
-            <LoanCard
-              key={loanRequest.id}
-              loan={loanRequest}
-              customStyle={[
-                gutters.marginHorizontal_20,
-                gutters.marginBottom_20,
-              ]}
-            />
-          )}
-          {isUserAuthenticated && !!activeLoans?.length && (
-            <LoansListCarousel
-              onPressViewDetails={() => {
-                navigation.navigate(Navigator.LOANS, {
-                  initial: false,
-                  screen: Pages.LOAN_DETAILS,
-                });
-              }}
-            />
-          )}
-          <BestDealsSection
-            showPagination
-            onPress={() => {}}
-            style={
-              activeLoans?.length === 0 || !isUserAuthenticated
-                ? [gutters.negative_marginTop_10]
-                : undefined
-            }
+        {isUserAuthenticated && loanRequest && (
+          <LoanCard
+            key={loanRequest.id}
+            loan={loanRequest}
+            customStyle={[gutters.marginHorizontal_20]}
           />
-        </View>
+        )}
+        {isUserAuthenticated && !!activeLoans?.length && (
+          <LoansListCarousel
+            onPressViewDetails={() => {
+              navigation.navigate(Navigator.LOANS, {
+                initial: false,
+                screen: Pages.LOAN_DETAILS,
+              });
+            }}
+          />
+        )}
+        <BestDealsSection showPagination onPress={() => {}} />
 
         <FeaturedSection
           style={[gutters.marginHorizontal_20]}

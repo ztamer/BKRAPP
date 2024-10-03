@@ -15,7 +15,7 @@
     "LOAN_DURATION": "Loan duration",
     "MONTHS": "months",
     "MONTHLY_INSTALMENT": "Monthly installment",
-    "ACTUAL_INTEREST_RATE": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.{'\n'}",
+    "ACTUAL_INTEREST_RATE": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n",
     "RATE_APPLIED": "This rate is applied to the total loan amount, including the desired disbursed amount and the 2.5% admin fee",
     "AMOUNT_ADJUSTED": "This is the amount adjusted to cover both your desired disbursed amount and the ",
     "LOAN_EXAMPLE": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the 2.5% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000."

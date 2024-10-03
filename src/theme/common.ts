@@ -86,6 +86,10 @@ const common = () => {
         borderTopLeftRadius: moderateScale(20),
         borderTopRightRadius: moderateScale(20),
       },
+      roundTopBox40: {
+        borderTopLeftRadius: moderateScale(40),
+        borderTopRightRadius: moderateScale(40),
+      },
       toggleContainer: {
         width: 48,
         height: 30,

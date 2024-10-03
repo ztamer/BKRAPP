@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next'; // Import i18n hook
@@ -6,7 +6,11 @@ import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { isRTL } from '@/helpers/utils';
 
-const RequestDetailsItem = () => {
+const RequestDetailsItem = ({
+  customStyles,
+}: {
+  customStyles?: StyleProp<ViewStyle>;
+}) => {
   const { t } = useTranslation('process');
   const { layout } = useTheme();
   const currentLoanRequest = useSelector(getLoanRequestSelector);
@@ -35,7 +39,7 @@ const RequestDetailsItem = () => {
   };
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, customStyles]}>
       <View style={[styles.detailRow, isRTL && layout.rowReverse]}>
         <Text style={styles.label}>{t('requestDetails.schoolName')}</Text>
         <Text style={styles.value}>

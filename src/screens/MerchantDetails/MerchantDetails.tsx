@@ -88,6 +88,54 @@ export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
 );
 
+interface SelectProps {
+  label: string;
+  onPress: () => void;
+  value?: string;
+  placeholder: string;
+}
+const SelectComponent = ({
+  label,
+  value,
+  placeholder,
+  onPress,
+}: SelectProps) => {
+  const { layout, gutters } = useTheme();
+
+  return (
+    <View style={[layout.col, layout.flex_1]}>
+      <BaseText variant={TextVariant.M}>{label}</BaseText>
+      <Spacer height={moderateScale(10)} />
+      <TouchableOpacity
+        onPress={() => {
+          onPress();
+        }}
+        style={[
+          layout.row,
+          layout.center,
+          layout.justifyBetween,
+          gutters.paddingHorizontal_16,
+          {
+            borderWidth: 1,
+            borderColor: '#8ABABF',
+            borderRadius: 12,
+            height: moderateScale(56),
+          },
+        ]}>
+        <BaseText
+          weight={TextWeight.SemiBold}
+          variant={TextVariant.M}
+          numberOfLines={1}
+          ellipsizeMode={'tail'}
+          style={[{ flex: 0.9 }, layout.fullWidth]}>
+          {value ?? placeholder}
+        </BaseText>
+
+        <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
+      </TouchableOpacity>
+    </View>
+  );
+};
 function MerchantDetailsScreen({
   navigation,
   route,
@@ -261,7 +309,7 @@ function MerchantDetailsScreen({
     } else {
       getInactiveLoanForm(dispatch);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
     }
   };
 
@@ -627,85 +675,21 @@ function MerchantDetailsScreen({
 
               <View style={[layout.row, layout.justifyBetween, { gap: 10 }]}>
                 {curriculums && (
-                  <View style={[layout.col, layout.flex_1]}>
-                    <BaseText variant={TextVariant.M}>
-                      {t('OrganizationDetails.Academic_Levels')}
-                    </BaseText>
-                    <Spacer height={moderateScale(10)} />
-                    <TouchableOpacity
-                      onPress={() => {
-                        educationLevelSheetRef.current?.present();
-                      }}
-                      style={{
-                        borderWidth: 1,
-                        borderColor: '#8ABABF',
-                        borderRadius: 12,
-                        paddingHorizontal: 17,
-                        height: moderateScale(56),
-                        justifyContent: 'center',
-                      }}>
-                      <View
-                        style={[
-                          layout.row,
-                          layout.center,
-                          layout.justifyBetween,
-                        ]}>
-                        <BaseText
-                          weight={TextWeight.SemiBold}
-                          variant={TextVariant.M}>
-                          {selectedCurriculum ?? 'Education Level'}
-                        </BaseText>
-
-                        <DropDownArrowIcon
-                          style={{
-                            alignSelf: 'center',
-                            marginLeft: 10,
-                          }}
-                        />
-                      </View>
-                    </TouchableOpacity>
-                  </View>
+                  <SelectComponent
+                    label={t('OrganizationDetails.Academic_Levels')}
+                    placeholder={t('education_level')}
+                    value={selectedCurriculum}
+                    onPress={() => educationLevelSheetRef.current?.present()}
+                  />
                 )}
                 <View style={[layout.col, layout.flex_1]}>
                   {academicYears && (
-                    <View style={[layout.col, layout.flex_1]}>
-                      <BaseText variant={TextVariant.M}>
-                        {t('OrganizationDetails.School_year')}{' '}
-                      </BaseText>
-                      <Spacer height={moderateScale(10)} />
-                      <TouchableOpacity
-                        onPress={() => {
-                          gradeBottomSheetRef?.current?.present();
-                        }}
-                        style={{
-                          borderWidth: 1,
-                          borderColor: '#8ABABF',
-                          borderRadius: 12,
-                          paddingHorizontal: 17,
-                          height: moderateScale(56),
-                          justifyContent: 'center',
-                        }}>
-                        <View
-                          style={[
-                            layout.row,
-                            layout.center,
-                            layout.justifyBetween,
-                          ]}>
-                          <BaseText
-                            weight={TextWeight.SemiBold}
-                            variant={TextVariant.M}>
-                            {selectedAcademicYear ?? 'School year'}
-                          </BaseText>
-
-                          <DropDownArrowIcon
-                            style={{
-                              alignSelf: 'center',
-                              marginLeft: 10,
-                            }}
-                          />
-                        </View>
-                      </TouchableOpacity>
-                    </View>
+                    <SelectComponent
+                      label={t('OrganizationDetails.School_year')}
+                      placeholder={t('school_year')}
+                      value={selectedAcademicYear}
+                      onPress={() => gradeBottomSheetRef?.current?.present()}
+                    />
                   )}
                 </View>
               </View>
