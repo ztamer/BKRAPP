@@ -151,7 +151,7 @@ const LoanSimulationScreen = ({
           finalLoaderSelector && dispatch(setFinalLoaderAction(false));
           releaseNavigation();
           setTimeout(() => {
-            navigation.navigate(Pages.CONGRATS);
+            navigation.replace(Pages.CONGRATS);
           }, 500);
         }
 

@@ -73,7 +73,7 @@ export const ProcessPaymentLoader = ({
     if (currentLine < texts.length - 1) {
       const timeout = setTimeout(() => {
         animateLineChange(); // Trigger the animation
-      }, 5000); // Delay for each line
+      }, 15000); // Delay for each line
 
       return () => clearTimeout(timeout);
     }

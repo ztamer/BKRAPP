@@ -440,6 +440,7 @@ button.recalculate-button {
 .payment-plan-container label.col-form-label {
     font-size: 19px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    padding: 0 20px;
 }
 
 .input-details input {
