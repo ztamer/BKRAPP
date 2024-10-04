@@ -1,7 +1,6 @@
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
-import { BusinessProcessService } from '@/store/localStore/businessProcessStore/service';
 import {
   setOtpTypeAction,
   setTaskDataToBeSubmittedAction,
@@ -30,10 +29,6 @@ const useOTPChallengeMethods = () => {
   );
 
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-
-  const CustomBusinessProcessModule = new BusinessProcessService(
-    globalApplicationContext,
-  );
 
   const disableLoader =
     currentOnboardingStep &&
@@ -110,39 +105,33 @@ const useOTPChallengeMethods = () => {
     );
   };
 
-  const handleChangeEmailAction = async (email: string) => {
-    try {
-      await CustomBusinessProcessModule.updateProcessVariables({
-        processInstanceId: task?.processInstanceId,
-        taskId: task?.taskId,
-        variables: {
-          user_identity_email: email,
-          form_email: email,
-        },
-      });
+  // const handleChangeEmailAction = async (email: string) => {
+  //   try {
+  //     await CustomBusinessProcessModule.updateProcessVariables({
+  //       processInstanceId: task?.processInstanceId,
+  //       taskId: task?.taskId,
+  //       variables: {
+  //         user_identity_email: email,
+  //         form_email: email,
+  //       },
+  //     });
 
-      return true;
-    } catch (error) {
-      console.error('error updateProcessVariables: ', error);
-      return false;
-    }
-  };
+  //     return true;
+  //   } catch (error) {
+  //     console.error('error updateProcessVariables: ', error);
+  //     return false;
+  //   }
+  // };
 
-  const handleRecipientChange = async (cb?: () => void) => {
+  const handleRecipientChange = (cb?: () => void) => {
     globalApplicationContext.disableOtpChallengeError = true;
     setIsChangingRecipient(true);
-    let isEmailChangeSuccessful = false;
-    if (otpType === 'email' && otpEmail) {
-      isEmailChangeSuccessful = await handleChangeEmailAction(otpEmail);
-    }
-
-    if (!isEmailChangeSuccessful && otpType === 'email') {
-      return;
-    }
     const newData = {
       ...taskData,
-      form_mobile_number: otpType === 'phone' ? otpPhone : undefined,
-      form_email: otpType === 'email' ? otpEmail : undefined,
+      form_mobile_number:
+        otpType === 'phone' ? otpPhone : taskData.form_mobile_number,
+      form_email: otpType === 'email' ? otpEmail : taskData.form_email,
+      user_identity_email: otpType === 'email' ? otpEmail : taskData.form_email,
     };
 
     dispatch(setTaskDataToBeSubmittedAction(newData));
