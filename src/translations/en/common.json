@@ -242,5 +242,12 @@
     "body": {
       "section1": "Please ensure to bring the originals of any loan supporting documents which you uploaded. (i.e. Property contract, car license, club membership, etc.)"
     }
+  },
+  "edit_address": {
+    "default_select_placeholder": "Select...",
+    "governorate": "Governorate",
+    "area": "Area",
+    "full_address": "Full address",
+    "update": "Update"
   }
 }

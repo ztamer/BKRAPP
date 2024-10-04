@@ -34,7 +34,7 @@ const SupportingDocs = () => {
 
     const grouped = suppDocs.reduce(
       (acc: Record<string, SupportingDocument[]>, doc: SupportingDocument) => {
-        const { category } = doc;
+        const { category } = doc.metaData;
         if (!acc[category]) {
           acc[category] = [];
         }
@@ -69,7 +69,9 @@ const SupportingDocs = () => {
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           renderSectionHeader={({ section: { title } }) => (
             <View style={[gutters.marginVertical_20]}>
-              <Text style={[fonts.bold, fonts.size_16]}>{title}</Text>
+              <Text style={[fonts.bold, fonts.size_16]}>
+                {t(`supporting_documents.categories.${title}`, title)}
+              </Text>
             </View>
           )}
         />

@@ -411,26 +411,18 @@ const LoanSimulationScreen = ({
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
         enableDismissOnClose
-        onDismiss={() =>
-          editAddressRef &&
-          editAddressRef.current &&
-          editAddressRef.current.close()
-        }
-        snapPoints={['60%']}>
-        <BottomSheetView>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => editAddressRef?.current?.close()}
-            actionText={'Edit Address'}>
-            <View style={layout.fullHeight}>
-              <EditAddress
-                defaultGov={task?.data?.form_governorate}
-                governorateList={governorateList}
-                updateAddressData={updateAddressData}
-              />
-            </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
+        onDismiss={() => editAddressRef?.current?.close()}
+        snapPoints={['72%']}>
+        <CombinedHeaderLayout
+          isLoading={false}
+          handleClose={() => editAddressRef?.current?.close()}
+          actionText={'Edit Address'}>
+          <EditAddress
+            defaultGov={task?.data?.form_governorate}
+            governorateList={governorateList}
+            updateAddressData={updateAddressData}
+          />
+        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </>
   );

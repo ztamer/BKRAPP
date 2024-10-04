@@ -9,7 +9,7 @@ import { IllustrationName } from '@/enums/Illustration';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -24,7 +24,7 @@ const DocsNeededScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts, colors, common } = useTheme();
+  const { images, gutters, layout, fonts, colors } = useTheme();
 
   const supportingDocumentsRef = useRef<BottomSheetModal>(null);
 
@@ -91,60 +91,52 @@ const DocsNeededScreen = ({
         ref={supportingDocumentsRef}
         enableDismissOnClose
         onDismiss={() => supportingDocumentsRef.current?.close()}
-        snapPoints={['45%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              supportingDocumentsRef.current?.close();
-            }}
-            actionText={t('enhancement_needed_screen.modal.title')}>
-            <View
-              style={[
-                layout.justifyBetween,
-                gutters.rowGap_15,
-                { height: '82%' },
-              ]}>
-              <View>
-                <BaseText color={'gray500'} style={fonts.size_16}>
-                  {t('enhancement_needed_screen.modal.body.section1')}
-                </BaseText>
-              </View>
+        snapPoints={['47%']}>
+        <CombinedHeaderLayout
+          isLoading={false}
+          handleClose={() => {
+            supportingDocumentsRef.current?.close();
+          }}
+          actionText={t('enhancement_needed_screen.modal.title')}>
+          <View style={[layout.justifyBetween, gutters.rowGap_15]}>
+            <View>
+              <BaseText color={'gray500'} style={fonts.size_16}>
+                {t('enhancement_needed_screen.modal.body.section1')}
+              </BaseText>
+            </View>
 
-              <View style={[gutters.rowGap_10]}>
-                <BaseText weight={TextWeight.Bold} style={fonts.size_16}>
-                  {t('enhancement_needed_screen.modal.body.section2')}
-                </BaseText>
-                <View style={[gutters.paddingHorizontal_10]}>
-                  <View style={[layout.fullWidth, layout.row]}>
-                    <BulletPoint />
-                    <BaseText color={'gray500'} style={fonts.size_16}>
-                      {t('enhancement_needed_screen.modal.body.section3')}
-                    </BaseText>
-                  </View>
-                  <View style={[layout.fullWidth, layout.row]}>
-                    <BulletPoint />
-                    <BaseText color={'gray500'} style={fonts.size_16}>
-                      {t('enhancement_needed_screen.modal.body.section4')}
-                    </BaseText>
-                  </View>
+            <View style={[gutters.rowGap_10]}>
+              <BaseText weight={TextWeight.Bold} style={fonts.size_16}>
+                {t('enhancement_needed_screen.modal.body.section2')}
+              </BaseText>
+              <View style={[gutters.paddingHorizontal_10]}>
+                <View style={[layout.fullWidth, layout.row]}>
+                  <BulletPoint />
+                  <BaseText color={'gray500'} style={fonts.size_16}>
+                    {t('enhancement_needed_screen.modal.body.section3')}
+                  </BaseText>
+                </View>
+                <View style={[layout.fullWidth, layout.row]}>
+                  <BulletPoint />
+                  <BaseText color={'gray500'} style={fonts.size_16}>
+                    {t('enhancement_needed_screen.modal.body.section4')}
+                  </BaseText>
                 </View>
               </View>
-
-              <View>
-                <BaseButton
-                  label={t('enhancement_needed_screen.modal.action1')}
-                  withShadow
-                  labelStyle={{ color: colors.primaryLight }}
-                  width={'100%'}
-                  type={'darkPrimary'}
-                  onPress={openEnhance}
-                />
-              </View>
             </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
+
+            <View>
+              <BaseButton
+                label={t('enhancement_needed_screen.modal.action1')}
+                withShadow
+                labelStyle={{ color: colors.primaryLight }}
+                width={'100%'}
+                type={'darkPrimary'}
+                onPress={openEnhance}
+              />
+            </View>
+          </View>
+        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </>
   );
