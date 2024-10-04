@@ -93,6 +93,7 @@ export type PaymentLoansStackParamList = {
   [Pages.CARD_VERIFICATION_PAGE]: {
     token: string;
     amount: number;
+    loanId: number;
   };
 };
 
