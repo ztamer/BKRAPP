@@ -18,8 +18,12 @@ import {
 } from '@/store/localStore/userIdentityStore/action';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { OnboardingForms } from '@/enums/Workflows';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import { navigationRef } from '@/navigators/utils';
+import { isIOS } from '@/helpers/utils';
 
 const OTPModal = () => {
   const { gutters, layout, fonts, images } = useTheme();
@@ -37,6 +41,8 @@ const OTPModal = () => {
     taskData,
     isOtpModalShown,
   } = useOTPChallengeMethods();
+
+  const insets = useSafeAreaInsets();
 
   const isMobileEdit = otpType === 'phone';
 
@@ -68,6 +74,7 @@ const OTPModal = () => {
         style={{
           flex: 1,
           backgroundColor: '#F9FBEA',
+          paddingTop: isIOS ? insets.top : undefined,
         }}>
         <View
           style={[
