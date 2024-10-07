@@ -2,8 +2,7 @@ import { Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import React, { useEffect, useRef } from 'react';
-import { BackHandler, Linking, Platform, View } from 'react-native';
-
+import { Linking, View } from 'react-native';
 import LoginCard from '@/components/molecules/LoginCard';
 import {
   BestDealsSection,
@@ -27,8 +26,10 @@ import LoansListCarousel from './LoansListCarousel';
 import { useIsFocused } from '@react-navigation/native';
 import { Spacer } from '@/components/molecules';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
+import { AlertModule } from '@/store/localStore';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
 
-function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
+function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['home']);
@@ -48,25 +49,11 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
   );
 
   useEffect(() => {
-    if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
-      BackHandler.addEventListener('hardwareBackPress', () => {
-        return true;
-      });
-    }
-
-    return () => {
-      if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
-        BackHandler.removeEventListener('hardwareBackPress', () => {
-          return true;
-        });
-      }
-    };
-  }, [navigation, route.name]);
-
-  useEffect(() => {
     if (
       isUserAuthenticated &&
-      currentUser?.userApp?.user?.identityNumber &&
+      currentUser &&
+      'userApp' in currentUser &&
+      currentUser.userApp.user?.identityNumber &&
       isFocused
     ) {
       dispatch(
@@ -86,9 +73,21 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
     }
   }, [isUserAuthenticated, loanRequest]);
 
+  useEffect(() => {
+    if (currentUser && 'error' in currentUser) {
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: ErrorMsgTypes.Error,
+          message: currentUser.message,
+        }),
+      );
+    }
+  }, [currentUser]);
+
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
+
   return (
     <BusinessProcessWrapper
       ref={scrollRef}
