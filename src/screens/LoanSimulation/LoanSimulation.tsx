@@ -52,7 +52,6 @@ import {
   ProcessErrorExitReason,
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
-import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 
@@ -62,6 +61,28 @@ type SuccessScreenPages =
   | Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN
   | Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS
   | Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN;
+
+const checkTaskNameToEnableStepper = (taskFn: any) => {
+  const formObj =
+    typeof taskFn?.form === 'string'
+      ? JSON.parse(taskFn.form as string)
+      : taskFn.form;
+  const taskName = formObj?.name;
+  switch (taskName) {
+    case OnboardingForms.VALIFY_FORM:
+    case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
+    case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+    case OnboardingForms.APPLICANT_DETAILS_V0:
+      return true;
+      break;
+    case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
+      return false;
+      break;
+    default:
+      return false;
+      break;
+  }
+};
 
 const LoanSimulationScreen = ({
   navigation,
@@ -77,10 +98,9 @@ const LoanSimulationScreen = ({
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
 
-  const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
-
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
+  const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
@@ -92,12 +112,15 @@ const LoanSimulationScreen = ({
     BusinessProcessModule.selectors.continueProcessErrorSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
+
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
-      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN,
+      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN &&
+      currentOnboardingStep !==
+        OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
   );
-  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -135,6 +158,11 @@ const LoanSimulationScreen = ({
         name: 'ACCOUNT REGISTRATION AND USE',
       }),
     );
+    return () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
+      });
+    };
   }, []);
 
   useEffect(() => {
@@ -149,6 +177,7 @@ const LoanSimulationScreen = ({
       ) {
         dispatch(setFinalLoaderAction(false));
         releaseNavigation();
+
         setTimeout(() => {
           navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
         }, 500);
@@ -234,7 +263,7 @@ const LoanSimulationScreen = ({
         };
         releaseNavigation();
         setTimeout(() => {
-          navigation.navigate(
+          navigation.replace(
             successScreenMap[task?.successScreen as SuccessScreenKey],
           );
         }, 500);
@@ -292,10 +321,6 @@ const LoanSimulationScreen = ({
         },
       });
     }
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
   }, [navigation, currentOnboardingStep]);
 
   const setStepperObj = (
