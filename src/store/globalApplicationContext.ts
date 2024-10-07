@@ -9,6 +9,7 @@ import {
   handleAppVersionBody,
 } from '@platform/rise-frontend-core';
 import {
+  AuthModule,
   CommonModule,
   CustomModule,
   MainModule,
@@ -94,8 +95,18 @@ class GlobalApplicationContext
       message: '',
     };
 
-    if (response?.status === 502) {
+    if (response?.status === 502 || response?.message === 'Network Error') {
       navigationRef.current?.navigate(Pages.NO_NETWORK);
+      return;
+    }
+
+    if (response?.status === 401) {
+      this.globalState
+        .getStore()
+        .dispatch(AuthModule.actions.authClearSessionAction());
+      this.globalState
+        .getStore()
+        .dispatch(AuthModule.actions.authLogoutRequestAction());
       return;
     }
 
