@@ -23,7 +23,7 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
 
-  testt;
+  testtt;
 
   useEffect(() => {
     navigation.getParent()?.setOptions({
