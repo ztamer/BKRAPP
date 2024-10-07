@@ -44,7 +44,7 @@ export default function SupportingDocumentsUnderReview() {
           gutters.paddingVertical_30,
           gutters.paddingHorizontal_20,
         ]}>
-        <RequestDetailsItem customStyles={gutters.marginTop_12} />
+        <RequestDetailsItem customStyles={[gutters.marginTop_12]} />
       </AccordionWithButton>
 
       <View

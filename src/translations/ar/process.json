@@ -33,5 +33,32 @@
     "loan_enhancement_message": "طلب زيادة القرض قيد المراجعة حاليًا. بمجرد أن تتلقى ملاحظات بشأن طلبك، ستكون قادرًا على اختيار خطة.",
     "select_payment_plan_label": "اختر خطة السداد",
     "request_details_header": "تفاصيل الطلب"
+  },
+  "LIME_BRANCH": {
+    "VISIT_BRANCH": "قم بزيارة أقرب فرع لـ Lime",
+    "VISIT_BRANCH_LIMIT": "خلال 30 يومًا.",
+    "CONGRATULATIONS": "تهانينا، {{firstName}}! تم الموافقة على قرضك!",
+    "APPROVED_LOAN_AMOUNT": "المبلغ المعتمد للقرض",
+    "AMOUNT_EGP": "{{amount}} جنيه مصري",
+    "VISIT_BRANCH_WITH_DOCS": "يرجى زيارة أقرب فرع لـ Lime قبل 20 أكتوبر مع المستندات التالية:",
+    "VALID_NATIONAL_ID": "بطاقة هوية وطنية سارية",
+    "SCHOOL_PAYMENT_REQUEST": "طلب دفع المدرسة الأصلي",
+    "LOAN_SUPPORTING_DOCS": "مستندات دعم القرض",
+    "REQUEST_DETAILS": "تفاصيل الطلب",
+    "FIND_NEAREST_BRANCH": "العثور على أقرب فرع",
+    "SCHOOL_REQUEST_PAYMENT": "طلب الدفع الأصلي للمدرسة",
+    "SCHOOL_PAYMENT_INFO": "طلب الدفع الأصلي للمدرسة هو إثبات تسجيل الطالب في المدرسة."
+  },
+  "INSTALL_PAYMENT": {
+    "CONGRATULATIONS": "تهانينا، {{firstName}}! تم الموافقة على قرضك!",
+    "PRE_APPROVED_AMOUNT": "المبلغ المعتمد للقرض",
+    "PRE_APPROVED_INFO": "يسعدنا إبلاغك بأنه تم الموافقة المبدئية على قرضك. اتخذ الخطوة التالية باختيار خطة مناسبة!",
+    "SELECT_PAYMENT_PLAN": "اختر خطة الدفع",
+    "WANT_TO_ENHANCE": "هل ترغب في زيادة مبلغ القرض؟",
+    "ENHANCE_LOAN_AMOUNT": "زيادة مبلغ القرض",
+    "REQUEST_DETAILS": "تفاصيل الطلب",
+    "REVIEW_DOCUMENTS": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في زيادة مبلغ القرض.",
+    "VISIT_BRANCH": "قم بزيارة أقرب فرع لشركة Lime في غضون 30 يومًا.",
+    "SELECT_PLAN": "اختر خطة التقسيط أدناه."
   }
 }

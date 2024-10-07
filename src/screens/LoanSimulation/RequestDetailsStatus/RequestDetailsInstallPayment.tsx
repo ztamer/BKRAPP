@@ -13,13 +13,15 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
+import { useTranslation } from 'react-i18next';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
+  const { t } = useTranslation('process');
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
@@ -99,10 +101,13 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            {`Congratulations, ${firstName}! Your loan has been approved!`}
+            {t('INSTALL_PAYMENT.CONGRATULATIONS', { firstName })}
           </Text>
 
-          <Text style={[fonts.size_16]}>Pre approved loan amount</Text>
+          <Text style={[fonts.size_16]}>
+            {t('INSTALL_PAYMENT.PRE_APPROVED_AMOUNT')}
+          </Text>
+
           <View>
             <View
               style={{
@@ -144,8 +149,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             { lineHeight: moderateScale(24), color: '#565656' },
             gutters.marginHorizontal_20,
           ]}>
-          We are pleased to inform you that you have been pre-approved for a
-          loan. Take the next step by selecting a suitable plan!
+          {t('INSTALL_PAYMENT.PRE_APPROVED_INFO')}
         </Text>
 
         <View
@@ -156,7 +160,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             leftIcon={<CalendarIconYellow />}
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
-            label={'Select Payment Plan'}
+            label={t('INSTALL_PAYMENT.SELECT_PAYMENT_PLAN')}
           />
         </View>
 
@@ -171,17 +175,17 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             gutters.marginTop_12,
             gutters.marginHorizontal_16,
           ]}>
-          Want to enhance loan amount?
+          {t('INSTALL_PAYMENT.WANT_TO_ENHANCE')}
         </Text>
-
-        <BaseButton
-          type={'primaryLight'}
-          width={moderateScale(216)}
-          style={[gutters.marginTop_10, gutters.marginHorizontal_16]}
-          onPress={presentEnhanceBottomSheet}
-          label={'Enhance Loan Amount'}
-        />
-
+        <View style={[isRTL && layout.rowReverse]}>
+          <BaseButton
+            type={'primaryLight'}
+            width={moderateScale(216)}
+            style={[gutters.marginTop_10, gutters.marginHorizontal_16]}
+            onPress={presentEnhanceBottomSheet}
+            label={t('INSTALL_PAYMENT.ENHANCE_LOAN_AMOUNT')}
+          />
+        </View>
         <View
           style={[
             layout.fullWidth,
@@ -190,9 +194,9 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
           ]}
         />
         <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
-          <View style={styles.headerDetails}>
+          <View style={[styles.headerDetails, isRTL && layout.rowReverse]}>
             <Text style={[styles.headerText, gutters.marginBottom_30]}>
-              Request details
+              {t('INSTALL_PAYMENT.REQUEST_DETAILS')}
             </Text>
           </View>
           <RequestDetailsItem />
