@@ -162,7 +162,12 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                     variant={TextVariant.M}
                     textAlign={'left'}
                     color={'gray200'}>
-                    {t('make_payment.paid_with', { cardType: 'N/A' })}
+                    {t(
+                      isPartialPayment
+                        ? 'make_payment.paid_in_increments'
+                        : 'make_payment.paid_with',
+                      { cardType: 'N/A' },
+                    )}
                   </BaseText>
                 </View>
               )}
