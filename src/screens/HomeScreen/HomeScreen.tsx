@@ -27,6 +27,7 @@ import LoansListCarousel from './LoansListCarousel';
 import { useIsFocused } from '@react-navigation/native';
 import { Spacer } from '@/components/molecules';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 
 function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -62,6 +63,13 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
       }
     };
   }, [navigation, route.name]);
+
+  useEffect(() => {
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
+      type: LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT,
+    });
+    console.log('');
+  }, []);
 
   useEffect(() => {
     if (

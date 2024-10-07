@@ -33,5 +33,32 @@
     "loan_enhancement_message": "Loan enhancement request is currently being reviewed. Once you receive feedback regarding your request, you will be able to select a plan.",
     "select_payment_plan_label": "Select Payment Plan",
     "request_details_header": "Request details"
+  },
+  "LIME_BRANCH": {
+    "VISIT_BRANCH": "Visit nearest Lime branch",
+    "VISIT_BRANCH_LIMIT": "within 30 days.",
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
+    "APPROVED_LOAN_AMOUNT": "Approved loan amount",
+    "AMOUNT_EGP": "{{amount}} EGP",
+    "VISIT_BRANCH_WITH_DOCS": "Please visit the nearest Lime branch before 20 Oct. with the following documents:",
+    "VALID_NATIONAL_ID": "Valid personal National ID",
+    "SCHOOL_PAYMENT_REQUEST": "Original school payment request",
+    "LOAN_SUPPORTING_DOCS": "Loan supporting documents",
+    "REQUEST_DETAILS": "Request details",
+    "FIND_NEAREST_BRANCH": "Find Nearest Branch",
+    "SCHOOL_REQUEST_PAYMENT": "Original school payment req.",
+    "SCHOOL_PAYMENT_INFO": "Original school payment request is the proof of student enrollment in school."
+  },
+  "INSTALL_PAYMENT": {
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
+    "PRE_APPROVED_AMOUNT": "Pre approved loan amount",
+    "PRE_APPROVED_INFO": "We are pleased to inform you that you have been pre-approved for a loan. Take the next step by selecting a suitable plan!",
+    "SELECT_PAYMENT_PLAN": "Select Payment Plan",
+    "WANT_TO_ENHANCE": "Want to enhance loan amount?",
+    "ENHANCE_LOAN_AMOUNT": "Enhance Loan Amount",
+    "REQUEST_DETAILS": "Request details",
+    "REVIEW_DOCUMENTS": "Your uploaded documents are currently being reviewed to help us enhance your loan amount.",
+    "VISIT_BRANCH": "Visit nearest Lime branch within 30 days.",
+    "SELECT_PLAN": "Select your installment plan below."
   }
 }

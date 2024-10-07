@@ -5,6 +5,7 @@ import {
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet } from 'react-native';
 
 export enum RequestLoanStatusEnum {
@@ -24,26 +25,26 @@ export type RequestLoanStatusType = {
 };
 
 const RequestLoanStatus = ({ status }: StatusType) => {
+  const { t } = useTranslation('process');
   const getStyle = (): RequestLoanStatusType => {
     switch (status) {
       case RequestLoanStatusEnum.INFO:
         return {
           backgroundColor: '#DEEBED',
-          label:
-            'Your uploaded documents are currently being reviewed to help us enhance your loan amount.',
+          label: t('INSTALL_PAYMENT.REVIEW_DOCUMENTS'),
           icon: WaitingIcon,
         };
       case RequestLoanStatusEnum.NEAREST_BRANCH:
         return {
           backgroundColor: '#FCEAD8',
-          label: 'Visit nearest Lime branch within 30 days.',
+          label: t('INSTALL_PAYMENT.VISIT_BRANCH'),
           icon: BankIconRequest,
         };
 
       default:
         return {
           backgroundColor: '#FCEAD8',
-          label: 'Select your installment plan below.',
+          label: t('INSTALL_PAYMENT.SELECT_PLAN'),
           icon: RequestLoanDetailsIcon,
         };
     }
