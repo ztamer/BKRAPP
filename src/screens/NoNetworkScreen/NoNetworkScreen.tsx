@@ -7,17 +7,23 @@ import { Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { ConnectivityService } from '@/store/localStore/connectivity/service';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+const connectivityService = new ConnectivityService(globalApplicationContext);
+
 const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { t } = useTranslation('common');
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
+
+  testt;
 
   useEffect(() => {
     navigation.getParent()?.setOptions({
@@ -32,12 +38,18 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
       });
   }, [navigation]);
 
-  const navigateToHome = () => {
-    releaseNavigation();
-
-    setTimeout(() => {
-      navigation.navigate(Pages.HOME_SCREEN);
-    }, 500);
+  const reconnect = () => {
+    connectivityService
+      .checkConnectivity()
+      .then((res: boolean) => {
+        if (typeof res === 'boolean') {
+          releaseNavigation();
+          setTimeout(() => {
+            navigation.goBack();
+          }, 500);
+        }
+      })
+      .catch(console.error);
   };
 
   return (
@@ -63,7 +75,7 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
             labelStyle={{ color: colors.primaryLight }}
             width={'100%'}
             type={'darkPrimary'}
-            onPress={navigateToHome}
+            onPress={reconnect}
           />
         </View>
       }>
