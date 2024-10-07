@@ -1,5 +1,7 @@
 {
   "select_edu_level": "Select Education Level",
   "select_school_year": "Select School Year",
-  "select_grade": "Select Grade"
+  "select_grade": "Select Grade",
+  "select_last_year_school": "Select Last Year School name",
+  "select_last_year_school_grade": "Select Last Year School Grade"
 }

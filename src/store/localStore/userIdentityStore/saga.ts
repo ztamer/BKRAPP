@@ -48,7 +48,6 @@ function* getIdentityVerificationToken(
     const identityServices = new UserIdentityServices(
       globalApplicationContext as IApplicationContext,
     );
-    console.warn('data.payload', data.payload);
 
     const listIssued: any = yield identityServices.fetchOCRToken(
       data.payload as boolean,
