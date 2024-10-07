@@ -23,8 +23,6 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
 
-  testttt;
-
   useEffect(() => {
     navigation.getParent()?.setOptions({
       tabBarStyle: {
