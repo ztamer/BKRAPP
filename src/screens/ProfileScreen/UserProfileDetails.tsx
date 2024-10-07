@@ -92,7 +92,7 @@ const UserProfileDetails = ({
       });
   };
   useEffect(() => {
-    if (currentUser?.userApp?.user) {
+    if (currentUser && 'userApp' in currentUser && currentUser.userApp?.user) {
       const data: UserPersonalDataItem[] = [
         {
           key: 'MOBILE',
