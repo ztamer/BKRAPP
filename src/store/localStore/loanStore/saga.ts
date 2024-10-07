@@ -126,6 +126,7 @@ function* initiatePayment({
     );
     const sessionId: string = yield loanServices.initiateLoanPayment({
       amount: parseFloat(payload?.amount),
+      financeRequestId: payload?.loanId,
     });
     yield put(
       successInitiatePaymentAction({

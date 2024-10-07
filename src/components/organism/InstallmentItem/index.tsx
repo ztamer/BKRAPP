@@ -1,7 +1,9 @@
-import { BaseText, ImageVariant } from '@/components/atoms';
+/* eslint-disable no-nested-ternary */
+import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   CustomSuccessIcon,
+  FilledArrowIcon,
   InstallmentStatusIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
@@ -11,9 +13,12 @@ import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
 import { rgba } from 'polished';
-import React from 'react';
+import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Accordion, { AccordionRef } from '../Accordion';
+import InstallmentHistoryItem from './InstallmentHistoryItem';
+import InstallmentPaymentCardType from './InstallmentPaymentCardType';
 
 type InstallmentItemProps = {
   index: number;
@@ -21,10 +26,46 @@ type InstallmentItemProps = {
   isActive: boolean;
 };
 
+interface InstallmentStatusOrPaidAmountProps {
+  isAccordionOpen: boolean;
+}
+
+const InstallmentStatusOrPaidAmount = (
+  props: PropsWithChildren<InstallmentStatusOrPaidAmountProps>,
+) => {
+  const { layout, colors, gutters } = useTheme();
+  const { isAccordionOpen, children } = props;
+  return (
+    <View style={[layout.rowHCenter, gutters.columnGap_5, layout.justifyEnd]}>
+      {children}
+      <FilledArrowIcon
+        color={colors.dark}
+        width={moderateScale(10)}
+        height={moderateScale(10)}
+        style={{
+          transform: [{ rotate: !isAccordionOpen ? '180deg' : '0deg' }],
+        }}
+      />
+    </View>
+  );
+};
+
 const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
-  const { layout, borders, gutters, images, backgrounds, colors, fonts } =
+  const { layout, borders, gutters, common, backgrounds, colors, fonts } =
     useTheme();
   const { t } = useTranslation(['loan']);
+  const partialInstallmentAccordionRef = useRef<AccordionRef>(null);
+  const [
+    isPartialInstallmentAccordionOpen,
+    setPartialInstallmentAccordionOpen,
+  ] = useState(false);
+
+  const handleToggleAccordion = () => {
+    if (!partialInstallmentAccordionRef.current) return;
+
+    partialInstallmentAccordionRef.current.toggleAccordion();
+    setPartialInstallmentAccordionOpen(prev => !prev);
+  };
 
   const statusColor = {
     DUE: colors.alertingOrange,
@@ -35,6 +76,8 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     FULLY_PAID: colors.primaryLime,
     UPCOMING: colors.grayLight,
   };
+
+  const isPartialPayment = item?.paymentLoan?.length > 0;
 
   const getDueStatus = () => {
     switch (item?.status) {
@@ -52,104 +95,140 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     }
   };
 
+  const ItemPress = isPartialPayment ? Pressable : View;
+
+  const InstallmentStatusTag = () => (
+    <BaseText
+      variant={TextVariant.M}
+      textAlign={'right'}
+      color={'gray400'}
+      weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
+      <View style={[layout.row, gutters.columnGap_5]}>
+        <BaseText
+          variant={TextVariant.M}
+          style={[
+            fonts.bold,
+            {
+              color: isActive ? statusColor[item?.status] : colors.primary,
+            },
+          ]}>
+          {isActive ? getDueStatus() : 'Fully Settled'}
+        </BaseText>
+        <InstallmentStatusIcon size={20} status={item?.status} />
+      </View>
+    </BaseText>
+  );
+
   return (
-    <View
-      style={[
-        layout.relative,
-        gutters.marginTop_12,
-        layout.col,
-        gutters.paddingHorizontal_15,
-      ]}>
+    <ItemPress onPress={handleToggleAccordion}>
       <View
         style={[
-          backgrounds.light,
-          styles.boxShadow,
-          borders.rounded_12,
-          layout.row,
-          layout.justifyBetween,
-          layout.itemsCenter,
-          gutters.padding_14,
+          layout.relative,
+          gutters.marginTop_12,
+          layout.col,
+          gutters.paddingHorizontal_15,
         ]}>
-        <View
-          style={[gutters.marginHorizontal_5, { width: moderateScale(180) }]}>
-          <BaseText
-            variant={TextVariant.M}
-            textAlign={'left'}
-            weight={TextWeight.Bold}>
-            {moment(item?.repaymentDate).format('DD MMM YYYY')}
-          </BaseText>
-          {item?.status !== 'PAID' ? (
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'left'}
-              color={'gray200'}>
-              {formatCurrency(item?.totalRepayment)} {t('due').toLowerCase()}
-            </BaseText>
-          ) : (
-            <View style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
-              <CustomSuccessIcon
-                height={moderateScale(16)}
-                width={moderateScale(16)}
-              />
+        <View style={[backgrounds.light, styles.boxShadow, borders.rounded_12]}>
+          <View
+            style={[
+              layout.rowHCenter,
+              layout.flex_1,
+              gutters.padding_14,
+              layout.justifyBetween,
+            ]}>
+            <View style={[gutters.marginHorizontal_5]}>
               <BaseText
                 variant={TextVariant.M}
                 textAlign={'left'}
-                color={'gray200'}>
-                {t('make_payment.paid_with', { cardType: 'N/A' })}
+                weight={TextWeight.Bold}>
+                {moment(item?.repaymentDate).format('DD MMM YYYY')}
               </BaseText>
-            </View>
-          )}
-        </View>
-        <View style={[layout.justifyStart]}>
-          {item?.status === InstallmentStatus.PAID ? (
-            <View
-              style={[layout.row, gutters.columnGap_10, layout.itemsCenter]}>
-              <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
-                {formatCurrency(item?.totalRepayment)}
-              </BaseText>
-              <ImageVariant
-                style={[
-                  { width: moderateScale(30), height: moderateScale(20) },
-                ]}
-                source={images.paymentMethods.masterCard}
-              />
-            </View>
-          ) : (
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'right'}
-              color={'gray400'}
-              weight={index === 0 ? TextWeight.Bold : TextWeight.Regular}>
-              <View style={[layout.row, gutters.columnGap_5]}>
+              {item?.status !== 'PAID' ? (
                 <BaseText
                   variant={TextVariant.M}
-                  style={[
-                    fonts.bold,
-                    {
-                      color: isActive
-                        ? statusColor[item?.status]
-                        : colors.primary,
-                    },
-                  ]}>
-                  {isActive ? getDueStatus() : 'Fully Settled'}
+                  textAlign={'left'}
+                  color={'gray200'}>
+                  {formatCurrency(item?.totalRepayment)}{' '}
+                  {t('due').toLowerCase()}
                 </BaseText>
-                <InstallmentStatusIcon size={20} status={item?.status} />
+              ) : (
+                <View
+                  style={[layout.row, gutters.columnGap_5, layout.itemsCenter]}>
+                  <CustomSuccessIcon
+                    height={moderateScale(16)}
+                    width={moderateScale(16)}
+                  />
+                  <BaseText
+                    variant={TextVariant.M}
+                    textAlign={'left'}
+                    color={'gray200'}>
+                    {t('make_payment.paid_with', { cardType: 'N/A' })}
+                  </BaseText>
+                </View>
+              )}
+            </View>
+            <View style={[layout.flex_1, layout.justifyEnd]}>
+              {item?.status === InstallmentStatus.PAID ? (
+                isPartialPayment ? (
+                  <InstallmentStatusOrPaidAmount
+                    isAccordionOpen={isPartialInstallmentAccordionOpen}>
+                    <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
+                      {formatCurrency(item?.totalRepayment)}
+                    </BaseText>
+                  </InstallmentStatusOrPaidAmount>
+                ) : (
+                  <InstallmentPaymentCardType
+                    amountPaid={item?.totalRepayment}
+                    cardType={'masterCard'}
+                  />
+                )
+              ) : !isPartialPayment ? (
+                <InstallmentStatusTag />
+              ) : (
+                <InstallmentStatusOrPaidAmount
+                  isAccordionOpen={isPartialInstallmentAccordionOpen}>
+                  <InstallmentStatusTag />
+                </InstallmentStatusOrPaidAmount>
+              )}
+            </View>
+
+            <View
+              style={[
+                layout.absolute,
+                borders.rounded_4,
+                styles.installmentIndicator,
+                {
+                  backgroundColor: statusColor[item?.status],
+                },
+              ]}
+            />
+          </View>
+          {isPartialPayment && (
+            <Accordion
+              ref={partialInstallmentAccordionRef}
+              style={[
+                gutters.padding_14,
+                gutters.paddingTop_0,
+                gutters.rowGap_5,
+              ]}>
+              <View style={[common.divider, layout.fullWidth]} />
+              <View style={[layout.fullWidth, gutters.rowGap_10]}>
+                {item?.paymentLoan
+                  ?.map((payment, _index) => (
+                    <InstallmentHistoryItem
+                      key={payment?.receiptNumber}
+                      amountPaid={payment?.amount}
+                      paymentDate={payment?.paymentDate}
+                      index={_index + 1}
+                    />
+                  ))
+                  ?.reverse()}
               </View>
-            </BaseText>
+            </Accordion>
           )}
         </View>
-        <View
-          style={[
-            layout.absolute,
-            borders.rounded_4,
-            styles.installmentIndicator,
-            {
-              backgroundColor: statusColor[item?.status],
-            },
-          ]}
-        />
       </View>
-    </View>
+    </ItemPress>
   );
 };
 const styles = StyleSheet.create({

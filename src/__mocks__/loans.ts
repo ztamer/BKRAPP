@@ -1,5 +1,6 @@
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
+import { PaymentStatus } from '@/types/schemas/paymentStatus';
 
 export const LoansRequests: DetailedFinanceRequest[] = [
   {
@@ -24,6 +25,26 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.OVERDUE,
             dueDays: -22,
+            paymentLoan: [
+              {
+                amount: 1000,
+                interest: 10,
+                paymentDate: '2024-08-21',
+                paymentStatus: PaymentStatus.SUCCESS,
+                penalty: 10,
+                principal: 980,
+                receiptNumber: '123456',
+              },
+              {
+                amount: 9800,
+                interest: 10,
+                paymentDate: '2024-09-25',
+                paymentStatus: PaymentStatus.SUCCESS,
+                penalty: 10,
+                principal: 910,
+                receiptNumber: '123446',
+              },
+            ],
           },
           {
             repaymentDate: '2024-09-20',
@@ -31,6 +52,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.DUE,
             dueDays: 8,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-10-20',
@@ -38,6 +60,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 38,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-11-20',
@@ -45,6 +68,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 69,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-12-20',
@@ -52,6 +76,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 99,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2025-01-20',
@@ -59,6 +84,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 130,
+            paymentLoan: [],
           },
         ],
       },
@@ -71,7 +97,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
     totalPaid: 0,
     totalRequestedAmount: 102,
     dueDays: -22,
-    currentStatus: InstallmentStatus.OVERDUE,
+    currentStatus: InstallmentStatus.PAID,
     earlySettlementEnabled: false,
     serviceFee: 0,
     nextRepaymentDate: '2024-08-21',
@@ -84,8 +110,28 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             repaymentDate: '2024-08-21',
             totalRepayment: 18,
             penaltyDue: 0,
-            status: InstallmentStatus.OVERDUE,
+            status: InstallmentStatus.PAID,
             dueDays: -22,
+            paymentLoan: [
+              {
+                amount: 1000,
+                interest: 10,
+                paymentDate: '2024-08-21',
+                paymentStatus: PaymentStatus.SUCCESS,
+                penalty: 10,
+                principal: 980,
+                receiptNumber: '123456',
+              },
+              {
+                amount: 9800,
+                interest: 10,
+                paymentDate: '2024-09-25',
+                paymentStatus: PaymentStatus.SUCCESS,
+                penalty: 10,
+                principal: 910,
+                receiptNumber: '123446',
+              },
+            ],
           },
           {
             repaymentDate: '2024-09-20',
@@ -93,6 +139,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.DUE,
             dueDays: 8,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-10-20',
@@ -100,6 +147,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 38,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-11-20',
@@ -107,6 +155,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 69,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2024-12-20',
@@ -114,6 +163,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 99,
+            paymentLoan: [],
           },
           {
             repaymentDate: '2025-01-20',
@@ -121,6 +171,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
             penaltyDue: 0,
             status: InstallmentStatus.UPCOMING,
             dueDays: 130,
+            paymentLoan: [],
           },
         ],
       },
