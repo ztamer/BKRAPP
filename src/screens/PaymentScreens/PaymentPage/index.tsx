@@ -58,7 +58,6 @@ const PaymentPage = ({
           (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
             hasPaymentFailed)
         ) {
-          dispatch(resetInitiatePaymentAction());
           navigation?.navigate(
             isTestPayment
               ? Pages.SAVED_CARDS_SCREEN
@@ -66,7 +65,8 @@ const PaymentPage = ({
           );
           if (isTestPayment || saveCard) {
             dispatch(getSavedCardsAction());
-          } else if (currentUser?.userApp?.user?.identityNumber) {
+          }
+          if (currentUser?.userApp?.user?.identityNumber && !isTestPayment) {
             dispatch(
               getLoansListAction({
                 nid: currentUser?.userApp?.user?.identityNumber,
@@ -75,8 +75,8 @@ const PaymentPage = ({
           }
         } else {
           navigation.goBack();
-          dispatch(resetInitiatePaymentAction());
         }
+        dispatch(resetInitiatePaymentAction());
       });
     }
   }, [

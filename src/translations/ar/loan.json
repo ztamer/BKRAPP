@@ -75,7 +75,20 @@
     "title": "تفاصيل الطلب"
   },
   "supporting_documents": {
-    "title": "الوثائق الداعمة"
+    "title": "الوثائق الداعمة",
+    "categories": {
+      "PROPERTY_CONTRACT": "Property Contract",
+      "CAR_LICENCE": "Car Licence",
+      "CLUB_MEMEBER_SHIP": "Club Membership"
+    },
+    "files": {
+      "property_contract_info": "Property contract",
+      "property_contract_price": "Property price",
+      "property_contract_signature": "Your signature",
+      "property_contract_doc_number": "Documentation number",
+      "car_licence_front": "Front side",
+      "car_licence_back": "Back side"
+    }
   },
   "make_payment": {
     "title": "قم بالدفع",

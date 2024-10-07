@@ -59,11 +59,16 @@ export default function LoanDetailsItem() {
   };
   return (
     <View style={styles.container}>
-      <View style={[styles.row, isRTL && layout.rowReverse]}>
+      <View
+        style={[
+          styles.row,
+          isRTL && layout.rowReverse,
+          { marginBottom: moderateScale(14) },
+        ]}>
         <Text style={styles.headerText}>{t('LOAN_DETAILS.title')}</Text>
       </View>
 
-      <View style={styles.details}>
+      <View>
         <View style={[styles.row, isRTL && layout.rowReverse]}>
           <Text style={styles.labelDetails}>
             {t('LOAN_DETAILS.REQUESTED_LOAN_AMOUNT')}
@@ -206,7 +211,7 @@ const styles = StyleSheet.create({
   container: {
     padding: moderateScale(20),
     flexDirection: 'column',
-    gap: moderateScale(15),
+    columnGap: 2,
   },
   headerDetails: {
     flexDirection: 'row',
@@ -218,14 +223,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
-  details: {
-    marginTop: 10,
-  },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   labelDetails: {
     color: '#666',
