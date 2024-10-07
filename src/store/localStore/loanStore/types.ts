@@ -148,7 +148,7 @@ export interface IGetLoanDetailsRequest {
 export interface IStartPaymentSession {
   amount: string;
   saveCard?: boolean;
-  loanId: number;
+  loanId?: number;
 }
 
 export interface IStartPaymentSessionResponse extends IStartPaymentSession {
