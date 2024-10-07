@@ -127,8 +127,6 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       }
     }
 
-    console.log('🚀 ~ useEffect ~ finalDependent:', finalDependent);
-
     setUserData(prev => ({
       ...prev,
       form_email: newReceivedData?.data?.form_email,
