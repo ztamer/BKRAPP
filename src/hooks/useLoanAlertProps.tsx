@@ -48,7 +48,11 @@ export enum LoanStatusEnum {
 
 export const useLoanAlertProps = (
   loan: LoanRequest,
-  props: { presentEnhanceToast?: () => void; presentRequiredDocs?: () => void },
+  props: {
+    presentEnhanceToast?: () => void;
+    presentRequiredDocs?: () => void;
+    presentPoorRequiredDocs?: () => void;
+  },
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
   const { layout, gutters, colors } = useTheme();
@@ -192,6 +196,10 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
+          if (loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR') {
+            props?.presentPoorRequiredDocs?.();
+            return;
+          }
           props?.presentEnhanceToast?.();
         };
         break;

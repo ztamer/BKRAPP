@@ -16,6 +16,7 @@ export enum OnboardingForms {
   CONGRATULATION_SCREEN_MOBILE = 'CONGRATULATION_SCREEN_MOBILE',
   PAYMENT_PLAN = 'PAYMENT_PLAN',
   ENHANCE_LOAN = 'ENHANCE_LOAN',
+  CUSTOMER_POOR_ISCORE_UPLOAD_DOCS = 'CUSTOMER_POOR_ISCORE_UPLOAD_DOCS',
 }
 
 export const OnboardingFormTitles: Record<OnboardingForms, string> = {
@@ -29,6 +30,7 @@ export const OnboardingFormTitles: Record<OnboardingForms, string> = {
   [OnboardingForms.CONGRATULATION_SCREEN_MOBILE]: '',
   [OnboardingForms.PAYMENT_PLAN]: 'Select payment plan',
   [OnboardingForms.ENHANCE_LOAN]: 'Enhance loan',
+  [OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS]: 'Enhance loan',
 };
 
 export const stepperMappings: {
