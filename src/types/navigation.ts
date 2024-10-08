@@ -22,7 +22,6 @@ export type ApplicationStackParamList = {
   [Pages.NO_NETWORK]: undefined;
   [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
-  [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: {
     isDoneScanning?: boolean;
     isDoneEnhancingPoor?: boolean;

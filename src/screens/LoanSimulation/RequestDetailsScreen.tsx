@@ -15,7 +15,6 @@ const RequestDetailsScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
-  console.log(route.params);
   const { type } = route.params;
 
   useEffect(() => {

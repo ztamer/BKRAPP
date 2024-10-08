@@ -1,7 +1,7 @@
 import { GlobalLoader } from '@/components/molecules';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { SafeScreen } from '@/components/template';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import {
@@ -50,7 +50,7 @@ const PaymentPage = ({
   };
 
   useEffect(() => {
-    if (payloadSuccessPayload && intObjPayment) {
+    if (payloadSuccessPayload) {
       init().finally(() => {
         setIsLoading?.(false);
         if (
@@ -76,9 +76,11 @@ const PaymentPage = ({
         } else {
           navigation.goBack();
         }
-        dispatch(resetInitiatePaymentAction());
       });
     }
+    return () => {
+      dispatch(resetInitiatePaymentAction());
+    };
   }, [
     payloadSuccessPayload?.paymentStatus,
     masterCardPaymentStatus,
@@ -120,7 +122,15 @@ const PaymentPage = ({
               LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
               setMasterCardPaymentStatus(paymentStatus);
               if (paymentStatus === PaymentStatus.CANCELED) {
-                navigation.goBack();
+                if (isTestPayment) {
+                  navigation.navigate(Navigator.PROFILE, {
+                    screen: Pages.SAVED_CARDS_SCREEN,
+                  });
+                } else {
+                  navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
+                    enteredPaymentAmount: intObjPayment?.amount,
+                  });
+                }
               } else {
                 const paymentPayload = {
                   successIndicator: message?.data?.resultIndicator,

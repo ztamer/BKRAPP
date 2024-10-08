@@ -67,10 +67,16 @@ type Module = {
 };
 
 type Modules = Array<Module>;
-export type CurrentUser = {
-  userApp: UserApp;
-  modules: Modules;
-};
+export type CurrentUser =
+  | {
+      userApp: UserApp;
+      modules: Modules;
+    }
+  | {
+      error: string;
+      message: string;
+      provider: string;
+    };
 
 export type Company = {
   id: {

@@ -1,6 +1,4 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
-import { StorageKeys } from '@/enums/StorageKeys';
-import useAutoNavigation from '@/hooks/useAutoNavigation';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import {
   AdvancePayment,
@@ -36,7 +34,6 @@ import {
   TermsAndConditionsScreen,
   TipsScreen,
   UploadedDocuments,
-  UserInformationScreen,
   UserProfileDetails,
 } from '@/screens';
 import HowItWorks from '@/screens/HowItWorks/HowItWorks';
@@ -64,9 +61,10 @@ import {
   StackNavigationOptions,
 } from '@react-navigation/stack';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import { useMMKVBoolean } from 'react-native-mmkv';
 import { useSelector } from 'react-redux';
 import BottomTabNavigator from './TabNavigator';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<
@@ -116,10 +114,6 @@ function MainStackNavigator() {
       <Stack.Screen
         name={Pages.MERCHANT_DETAILS_SCREEN}
         component={MerchantDetailsScreen}
-      />
-      <Stack.Screen
-        name={Pages.USER_INFORMATION_SCREEN}
-        component={UserInformationScreen}
       />
       <Stack.Screen
         name={Navigator.SIMULATOR}
@@ -205,16 +199,12 @@ function OnboardingStackNavigator() {
   const { variant } = useTheme();
   const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
-  const { shouldNavigateToHome } = useAutoNavigation();
-
   return (
     <Stack.Navigator
       key={variant}
       screenOptions={screenOptionStyle}
       initialRouteName={Pages.SPLASH}>
-      {!shouldNavigateToHome && (
-        <Stack.Screen name={Pages.SPLASH} component={LoadingScreen} />
-      )}
+      <Stack.Screen name={Pages.SPLASH} component={LoadingScreen} />
       {!onBoarding && (
         <Stack.Screen name={Pages.TIPS_SCREEN} component={TipsScreen} />
       )}

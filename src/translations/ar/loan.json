@@ -100,6 +100,7 @@
     "payment_summary": "ملخص الدفع",
     "total_amount": "المبلغ الإجمالي",
     "total_installments": "القسط ({{date}})",
+    "paid_in_increments": "مدفوع على دفعات",
     "paid_with": "دفعت مع {{cardType}}",
     "pay_with_card": "الدفع بالبطاقة",
     "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",
