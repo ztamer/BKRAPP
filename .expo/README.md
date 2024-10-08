@@ -4,7 +4,7 @@
 
 - "devices.json": contains information about devices that have recently opened
   this project. This is used to populate the "Development sessions" list in your
-  development builds.
+  development builds
 - "settings.json": contains the server configuration that is used to serve the
   application manifest
   > Should I commit the ".expo" folder? No, you should not share the ".expo"

@@ -98,6 +98,7 @@ interface IscoreDetails {
   createdDate: number;
   customerSecurityIndicator: string;
   fabCustomer: FabCustomer;
+  iscoreCustomerCategory: string;
 }
 export interface Facility {
   id: number;

@@ -1,4 +1,3 @@
-/* eslint-disable no-param-reassign */
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import HorizontalIllustration from '@/components/molecules/Cards/DescribedIllustration/HorizontalIllustration';

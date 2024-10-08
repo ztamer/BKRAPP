@@ -167,5 +167,12 @@
     "title": "No internet connection",
     "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",
     "action": "Retry Connecting"
+  },
+  "edit_address": {
+    "default_select_placeholder": "Select...",
+    "governorate": "Governorate",
+    "area": "Area",
+    "full_address": "Full address",
+    "update": "Update"
   }
 }

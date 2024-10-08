@@ -16,17 +16,21 @@ type LoadingScreenProps = StackScreenProps<
 const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
   const { layout, backgrounds } = useTheme();
   const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
-  const { shouldNavigateToHome } = useAutoNavigation();
+
+  const { shouldNavigateToHome, finished } = useAutoNavigation();
 
   useEffect(() => {
-    if (onBoarding) {
-      if (shouldNavigateToHome) {
-        navigation.navigate(Navigator.APP);
-      }
-    } else {
-      navigation.navigate(Pages.TIPS_SCREEN);
+    if (!finished) {
+      return;
     }
-  }, [onBoarding, shouldNavigateToHome]);
+
+    if (!onBoarding && !shouldNavigateToHome) {
+      navigation.replace(Pages.TIPS_SCREEN);
+      return;
+    }
+
+    navigation.replace(Navigator.APP);
+  }, [onBoarding, shouldNavigateToHome, finished]);
 
   return <View style={[layout.flex_1, layout.center, backgrounds.light]} />;
 };

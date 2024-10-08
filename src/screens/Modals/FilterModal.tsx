@@ -171,9 +171,7 @@ const FilterModal = ({
       if (item.merchantBranchAcademicYears) {
         item.merchantBranchAcademicYears.forEach(year => {
           if (year.minTuition !== undefined && year.maxTuition !== undefined) {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             minTuitionFee = Math.min(minTuitionFee, year.minTuition);
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             maxTuitionFee = Math.max(maxTuitionFee, year.maxTuition);
           }
         });
@@ -202,7 +200,6 @@ const FilterModal = ({
         year =>
           selectedEducationalSystem.length === 0 ||
           selectedEducationalSystem.includes(
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             year.academicYear.curriculum.nameEn,
           ),
       );

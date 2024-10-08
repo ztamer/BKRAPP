@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import { View, ScrollView, StyleSheet, Platform } from 'react-native';
 import React from 'react';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -12,6 +12,7 @@ import RequestDetailsItem from './components/RequestDetailsItem';
 import { useTranslation } from 'react-i18next';
 import { isRTL } from '@/helpers/utils';
 import AccordionWithButton from '@/components/organism/AccordionWithButton';
+import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 export default function SupportingDocumentsUnderReview() {
   const { layout, gutters } = useTheme();
@@ -24,15 +25,14 @@ export default function SupportingDocumentsUnderReview() {
           styles.buttonContainer,
           {
             backgroundColor: '#DEEBED',
-            paddingVertical: 10,
-            margin: 10,
+            padding: 12,
           },
           isRTL && layout.rowReverse,
         ]}>
         <WaitingIcon />
-        <Text style={styles.buttonText}>
+        <BaseText variant={TextVariant.XM} style={{ lineHeight: 24 }}>
           {t('ASSESSMENT_POOR_ISCORE.title')}
-        </Text>
+        </BaseText>
       </View>
       <LoanDetailsItem />
       <View
@@ -44,7 +44,7 @@ export default function SupportingDocumentsUnderReview() {
           gutters.paddingVertical_30,
           gutters.paddingHorizontal_20,
         ]}>
-        <RequestDetailsItem customStyles={gutters.marginTop_12} />
+        <RequestDetailsItem customStyles={[gutters.marginTop_12]} />
       </AccordionWithButton>
 
       <View
@@ -111,11 +111,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FCEAD8',
-    padding: moderateScale(7),
     gap: 10,
     borderRadius: 15,
     alignSelf: 'center',
-    marginVertical: moderateScale(25),
+    marginHorizontal: moderateScale(20),
   },
   icon: {
     marginRight: 10,

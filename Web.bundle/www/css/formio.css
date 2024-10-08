@@ -461,6 +461,7 @@ button.recalculate-button {
 }
 
 .national-id-details-row input {
+    width:100%;
     border: 0 !important;
     height: unset !important;
     background-color: unset !important;
@@ -707,7 +708,4 @@ button.recalculate-button {
 }
 .formio-component-form_address_on_id {
     flex:2;
-}
-.customer-info-address {
-    width: 100%;
 }

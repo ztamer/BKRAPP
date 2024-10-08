@@ -61,7 +61,7 @@ const AccordionWithButton = forwardRef(
 
     const rotate = rotateAnim.interpolate({
       inputRange: [0, 1],
-      outputRange: ['0deg', '180deg'],
+      outputRange: ['180deg', '0deg'],
     });
     return (
       <View style={customStyles}>

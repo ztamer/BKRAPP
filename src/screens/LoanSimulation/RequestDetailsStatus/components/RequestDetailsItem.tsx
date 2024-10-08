@@ -16,6 +16,10 @@ const RequestDetailsItem = ({
   const currentLoanRequest = useSelector(getLoanRequestSelector);
 
   const formatDate = (date: any) => {
+    if (!date) {
+      return '';
+    }
+
     let finalDate;
 
     if (date?.split(' ')?.length === 2) {

@@ -14,8 +14,10 @@ const useAutoNavigation = () => {
   const hasNavigated = useRef(false);
 
   const [shouldNavigateToHome, setShouldNavigateToHome] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
   const getFormError = useSelector(
     BusinessProcessModule.selectors.getProcessFormErrorSelector,
   );
@@ -24,9 +26,9 @@ const useAutoNavigation = () => {
     if (!getFormError) {
       return;
     }
-
     hasNavigated.current = true;
     setShouldNavigateToHome(true);
+    setFinished(true);
   }, [getFormError]);
 
   const getActiveLoanForm = async () => {
@@ -58,6 +60,7 @@ const useAutoNavigation = () => {
         parsedForm.key !== OnboardingForms.FINISH &&
         parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
         parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
+        parsedForm.key !== OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS &&
         task?.status !== 'OPENED'
       ) {
         dispatch(
@@ -75,18 +78,23 @@ const useAutoNavigation = () => {
             screen: Pages.LOAN_SIMULATION_SCREEN,
           },
         });
-      } else {
+      } else if (parsedForm.key === OnboardingForms.LOAN_SIMULATION_FORM) {
+        setFinished(true);
+      } else if (parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM) {
         setShouldNavigateToHome(true);
+        setFinished(true);
       }
       hasNavigated.current = true;
     } else if (task?.status === 'OPENED') {
       setShouldNavigateToHome(true);
       hasNavigated.current = true;
+      setFinished(true);
     }
   }, [task]);
 
   return {
     shouldNavigateToHome,
+    finished,
   };
 };
 

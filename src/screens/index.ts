@@ -29,7 +29,6 @@ export { default as SavedCardsScreen } from './PaymentScreens/SavedCardsScreen';
 export { default as ProfileScreen } from './ProfileScreen/ProfileScreen';
 export { default as RegistrationScreen } from './Registration/RegistrationScreen';
 export { default as Scanner } from './Scanner/IdentityScanner';
-export { default as UserInformationScreen } from './Scanner/UserInformationScreen';
 export { default as SearchMerchant } from './SearchMerchant/SearchMerchant';
 export { default as TermsAndConditionsScreen } from './TermsAndConditions/TermsAndConditions';
 export { default as TipsScreen } from './Tips/TipsScreen';
