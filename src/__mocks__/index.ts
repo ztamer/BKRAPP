@@ -9,8 +9,9 @@ import { LoansMock } from './loans';
 import { NotificationsMock } from './notifications';
 import { GeneralError } from './generalError';
 import { BusinessProcessMock } from './businessProcess';
-import { MerchantMock } from './merchants';
+import { MerchantMock, MerchantBranchDetails } from './merchants';
 import { MockedPaymentCards } from './cards';
+import { BranchesMock } from './branches';
 
 export const Mock = {
   AccountsMock,
@@ -18,6 +19,7 @@ export const Mock = {
   NotificationsMock,
   LoansMock,
   MerchantMock,
+  MerchantBranchDetails,
   LegalNoticeMock,
   DevicesMock,
   FaqsMock,
@@ -26,4 +28,5 @@ export const Mock = {
   ValifyMock,
   BusinessProcessMock,
   MockedPaymentCards,
+  BranchesMock,
 };

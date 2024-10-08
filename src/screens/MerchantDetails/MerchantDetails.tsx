@@ -798,6 +798,7 @@ function MerchantDetailsScreen({
             defaultValue={selectedCurriculum}
             onChange={value => {
               setSelectedCurriculum(value);
+              setSelectedAcademicYear('');
               setTimeout(() => {
                 educationLevelSheetRef.current?.close();
               }, 1000);
