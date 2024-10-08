@@ -118,7 +118,8 @@ export interface LoanSchedule {
   totalRepayment: number;
   penaltyDue: number | null;
   status: InstallmentStatus;
-  dueDays?: number; //? To be added (Absolute int)
+  dueDays?: number;
+  remainingPaymentAmount: number;
   paymentLoan: PaymentLoan[];
 }
 

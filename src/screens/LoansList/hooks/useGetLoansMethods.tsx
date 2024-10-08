@@ -10,10 +10,7 @@ const useGetLoansMethods = () => {
   const loansList = useSelector(getLoansListSelector);
 
   const { user: currentUser } = useCurrentUser();
-  const identityNumber =
-    currentUser && 'userApp' in currentUser
-      ? currentUser.userApp?.user?.identityNumber
-      : undefined;
+  const identityNumber = currentUser?.userApp?.user?.identityNumber;
   const isLoanListLoading = useSelector(
     LoanModule.selectors.getLoansListLoaderSelector,
   );
@@ -27,11 +24,7 @@ const useGetLoansMethods = () => {
   };
 
   const handleRefresh = () => {
-    if (
-      currentUser &&
-      'userApp' in currentUser &&
-      currentUser.userApp?.user?.identityNumber
-    ) {
+    if (currentUser && currentUser.userApp?.user?.identityNumber) {
       triggerGetLoansList(currentUser.userApp.user.identityNumber);
     }
   };
