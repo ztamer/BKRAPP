@@ -486,11 +486,7 @@ const LoanSimulationScreen = ({
         name={Modals.LAST_YEAR_SCHOOL_NAME}
         ref={lastYearSchoolNameBottomSheetRef}
         enableDismissOnClose
-        onDismiss={() =>
-          lastYearSchoolNameBottomSheetRef &&
-          lastYearSchoolNameBottomSheetRef.current &&
-          lastYearSchoolNameBottomSheetRef.current.close()
-        }
+        onDismiss={() => lastYearSchoolNameBottomSheetRef?.current?.close()}
         snapPoints={['60%']}>
         <View
           style={[
@@ -517,6 +513,9 @@ const LoanSimulationScreen = ({
           <SelectLastYearSchoolName
             onChange={value => {
               if (value) handleLastYearSchoolSelection(value);
+              setTimeout(() => {
+                lastYearSchoolNameBottomSheetRef?.current?.close();
+              }, 300);
             }}
             defaultValue={lastMerchantBranchId}
             options={
@@ -536,11 +535,7 @@ const LoanSimulationScreen = ({
         name={Modals.LAST_EDUCATION_LEVEL}
         ref={lastEducationLevelBottomSheetRef}
         enableDismissOnClose
-        onDismiss={() =>
-          lastEducationLevelBottomSheetRef &&
-          lastEducationLevelBottomSheetRef.current &&
-          lastEducationLevelBottomSheetRef.current.close()
-        }
+        onDismiss={() => lastEducationLevelBottomSheetRef?.current?.close()}
         snapPoints={['60%']}>
         <View
           style={[
@@ -565,9 +560,12 @@ const LoanSimulationScreen = ({
         </View>
         <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <SelectLastEducationLevel
-            defaultValue={lastAcademicYearId}
+            defaultValue={lastAcademicYearId?.toString()}
             onChange={value => {
               if (value) handleLastEducationLevelSelection(value);
+              setTimeout(() => {
+                lastEducationLevelBottomSheetRef?.current?.close();
+              }, 300);
             }}
             options={
               defaultAcademicYears && defaultAcademicYears.length !== 0

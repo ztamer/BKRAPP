@@ -34,7 +34,7 @@ function IdentityScanner({
   const { gutters, layout, colors, borders } = useTheme();
   const { t } = useTranslation(['scanner']);
   const dispatch = useDispatch();
-  const { blockNavigation, releaseNavigation } = useBlockNavigation(true);
+  const { releaseNavigation } = useBlockNavigation(true);
   const token = useSelector(getValifyTokenSelector);
   const { launchOCR } = useValifyOCR(navigation);
   const setTimeout = useTimeout();
@@ -44,8 +44,6 @@ function IdentityScanner({
   const [isLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    blockNavigation();
-
     navigation.getParent()?.setOptions({
       tabBarStyle: {
         display: 'none',

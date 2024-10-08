@@ -39,7 +39,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
 
   //Applicant details school and grade selection states:
   const [lastMerchantBranchId, setLastMerchantBranchId] = useState<string>('');
-  const [lastAcademicYearId, setLastAcademicYearId] = useState<string>('');
+  const [lastMerchantBranchName, setLastMerchantBranchName] =
+    useState<string>('');
+  const [lastAcademicYearId, setLastAcademicYearId] = useState<number>();
   const [academicYear, setAcademicYear] = useState<any>([]);
   const [schoolsList, setSchoolsList] = useState<any>([]);
   const [isNew, setIsNew] = useState(false);
@@ -117,6 +119,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         } else if (lastMerchantBranchId) {
           finalDependent.form_dependent_lastMerchantBranchId =
             lastMerchantBranchId;
+          finalDependent.form_dependent_lastMerchantBranchName =
+            lastMerchantBranchName;
+          finalDependent.form_dependent_selectedGrade = selectedGrade;
         }
         if (lastAcademicYearId) {
           finalDependent.form_dependent_currentAcademicYearId =
@@ -231,6 +236,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
 
   const handleLastYearSchoolSelection = async (value: string) => {
     setLastMerchantBranchId(value);
+    setLastMerchantBranchName(
+      schoolsList?.find((school: MerchantBranch) => school.id === Number(value))
+        ?.branchNameEn as string,
+    );
     setIsNew(value === NEW_TO_SCHOOL);
     const selectedSchool: any =
       // eslint-disable-next-line no-nested-ternary
@@ -277,13 +286,14 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   };
 
   const handleLastEducationLevelSelection = (value: string) => {
-    setLastAcademicYearId(value);
-    const newSelectedGrade: any = academicYear?.filter(
-      (item: any) => item?.academicYear?.id === Number(value),
-    );
-    if (newSelectedGrade && newSelectedGrade.length > 0) {
-      setSelectedGrade(newSelectedGrade[0]?.academicYear?.nameEn);
-    }
+    setSelectedGrade(value);
+
+    const newSelectedGradeValue: number = academicYear?.find(
+      (item: { key: string; value: number }) => {
+        return item?.key === value;
+      },
+    )?.value;
+    setLastAcademicYearId(newSelectedGradeValue);
   };
 
   const fetchSchoolsList = async () => {
