@@ -4669,3 +4669,82 @@ export const LoanDetails = {
 export const MerchantMock = {
   MERCHANT_LIST,
 };
+
+export const MerchantBranchDetails = {
+  nameEn: 'Ain Shams University',
+  nameAr: 'جامعة عين شمس',
+  displayNameEn: 'ASU',
+  displayNameAr: 'ASU',
+  descriptionEn:
+    "Ain Shams University, as the third Egyptian university, was founded in July 1950 under the name of 'Ibrahim Pasha University'. It participated with the two earlier universities, 'Cairo University' (Fua'd the 1st ) and 'Alexandria University' (Farouk the 1st) in fulfilling the message of universities and meeting the increasing demand of youth for higher education. When it was first established, Ain Shams University comprised a number of distinguished faculties and academic institutes, which were later developed into university",
+  descriptionAr:
+    "جامعة عين شمس ، الجامعة المصرية الثالثة ، تأسست في يوليو 1950 تحت اسم 'جامعة إبراهيم باشا'. شاركت مع جامعتين سابقتين هما 'جامعة القاهرة' (فؤاد الأول) و 'جامعة الإسكندرية' (فاروق الأول) في الوفاء برسالة الجامعات وتلبية الطلب المتزايد للشباب للتعليم العالي. عندما تأسست جامعة عين شمس ، تألفت من عدد من الكليات والمعاهد الأكاديمية المتميزة ، والتي تم تطويرها فيما بعد لتصبح جامعة.",
+  curriculums: ['Arabic', 'French'],
+  grades: ['Year 4'],
+  strGrades: 'Year 4-Year 4',
+  acceptedGender: 'MIXED',
+  studentNumber: '500',
+  minimumFees: 60000.0,
+  maximumFees: 100000.0,
+  latitude: 39.0,
+  longitude: 39.0,
+  admissionStartDate: '2024-09-27',
+  logo: 'bb295ebd-7097-478d-91f8-5d3908a5eb0c',
+  website: 'www.asu.edu.eg/ar',
+  phoneNumber: '01010101010',
+  email: 'asu.edu@yopmail.com',
+  images: ['a4d665c2-d704-42e4-8bff-bdf733f71f3d'],
+  curriculumConfig: [
+    {
+      id: 507,
+      nameEn: 'Arabic',
+      nameAr: 'Arabic',
+      merchantConfig: [
+        {
+          id: 8004,
+          academicYear: {
+            id: 480,
+            nameEn: 'Year 4',
+            nameAr: 'Year 4',
+            descriptionEn: 'Year 4',
+            descriptionAr: 'Year 4',
+          },
+          minTuition: 60000.0,
+          maxTuition: 100000.0,
+        },
+      ],
+    },
+    {
+      id: 607,
+      nameEn: 'French',
+      nameAr: 'French',
+      merchantConfig: [
+        {
+          id: 8004,
+          academicYear: {
+            id: 480,
+            nameEn: 'Year 4',
+            nameAr: 'Year 4',
+            descriptionEn: 'Year 4',
+            descriptionAr: 'Year 4',
+          },
+          minTuition: 60000.0,
+          maxTuition: 100000.0,
+        },
+        {
+          id: 9000,
+          academicYear: {
+            id: 500,
+            nameEn: 'Year 5',
+            nameAr: 'Year 5',
+            descriptionEn: 'Year 5',
+            descriptionAr: 'Year 5',
+          },
+          minTuition: 60000.0,
+          maxTuition: 100000.0,
+        },
+      ],
+    },
+  ],
+  address: 'مصر الجديدة,القاهرة',
+};
