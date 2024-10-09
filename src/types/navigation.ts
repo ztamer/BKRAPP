@@ -87,8 +87,11 @@ export type PaymentLoansStackParamList = {
   [Pages.PAYMENT_PAGE]: {
     saveCard?: boolean;
     isTestPayment?: boolean;
+    enteredPaymentAmount?: string;
   };
-  [Pages.PAYMENT_CONFIRMATION]: undefined;
+  [Pages.PAYMENT_CONFIRMATION]: {
+    enteredPaymentAmount: string;
+  };
   [Pages.CARD_VERIFICATION_PAGE]: {
     token: string;
     amount: number;

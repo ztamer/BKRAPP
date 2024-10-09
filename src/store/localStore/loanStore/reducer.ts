@@ -131,7 +131,7 @@ export const loanReducer = produce(
       //? Loans Screen | Installments | Loan Details
       case GET_LOANS_LIST:
         draft.isLoanListLoading = true;
-        draft.loansList = null;
+        draft.loansList = [];
         break;
       case GET_LOANS_LIST_SUCCESS:
         draft.isLoanListLoading = false;

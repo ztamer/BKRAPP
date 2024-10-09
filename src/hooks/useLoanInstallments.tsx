@@ -33,7 +33,7 @@ const useLoanInstallments = () => {
       unpaidInstallments: unpaid,
       paidInstallments: paid,
     };
-  }, [selectedLoanItem?.loans?.[0]?.loanSchedule?.length]);
+  }, [selectedLoanItem?.loans?.[0]?.loanSchedule]);
 
   const loansToBePaid = useMemo(
     () =>
@@ -44,7 +44,7 @@ const useLoanInstallments = () => {
           (isEarlySettlement &&
             installment?.status === InstallmentStatus.UPCOMING),
       ),
-    [loanInstallments?.unpaidInstallments?.length],
+    [loanInstallments?.unpaidInstallments],
   );
 
   const overdueFees = useMemo(
@@ -58,7 +58,7 @@ const useLoanInstallments = () => {
             partialSum + (installment.penaltyDue ?? 0),
           0,
         ),
-    [loanInstallments?.unpaidInstallments?.length],
+    [loanInstallments?.unpaidInstallments],
   );
 
   const hasOverdueFees = useMemo(
@@ -66,16 +66,18 @@ const useLoanInstallments = () => {
       loanInstallments?.unpaidInstallments?.some(
         installment => installment?.status === InstallmentStatus?.OVERDUE,
       ),
-    [loanInstallments?.unpaidInstallments?.length],
+    [loanInstallments?.unpaidInstallments],
   );
 
   const totalAmount = useMemo(
     () =>
       loansToBePaid?.reduce(
-        (partialSum, installment) => partialSum + installment.totalRepayment,
+        (partialSum, installment) =>
+          partialSum +
+          (installment.totalRepayment - installment.remainingPaymentAmount),
         0,
       ),
-    [loansToBePaid?.length],
+    [loansToBePaid],
   );
 
   const totalAmountIncludingFees = useMemo(() => {

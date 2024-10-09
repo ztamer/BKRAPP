@@ -48,7 +48,9 @@ const CardVerificationScreen = ({
               }),
             );
           }
-          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
+            enteredPaymentAmount: amount?.toString(),
+          });
         } else {
           navigation?.goBack();
           Alert.alert('Payment Failed', 'Payment was not successful');

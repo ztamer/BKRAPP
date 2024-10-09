@@ -30,7 +30,11 @@ const PaymentPage = ({
 }: AppScreenProps<Pages.PAYMENT_PAGE>) => {
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
   const dispatch = useDispatch();
-  const { saveCard = false, isTestPayment = false } = route.params;
+  const {
+    saveCard = false,
+    isTestPayment = false,
+    enteredPaymentAmount,
+  } = route.params;
   const webViewRef = useRef<WebView>(null);
   const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
   const hasPaymentFailed = useSelector(getPaymentFailureSelector);
@@ -58,11 +62,14 @@ const PaymentPage = ({
           (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
             hasPaymentFailed)
         ) {
-          navigation?.navigate(
-            isTestPayment
-              ? Pages.SAVED_CARDS_SCREEN
-              : Pages.PAYMENT_CONFIRMATION,
-          );
+          if (isTestPayment) {
+            navigation.navigate(Pages.SAVED_CARDS_SCREEN);
+          } else {
+            navigation.navigate(Pages.PAYMENT_CONFIRMATION, {
+              enteredPaymentAmount:
+                intObjPayment?.amount ?? enteredPaymentAmount ?? '0',
+            });
+          }
           if (isTestPayment || saveCard) {
             dispatch(getSavedCardsAction());
           }
