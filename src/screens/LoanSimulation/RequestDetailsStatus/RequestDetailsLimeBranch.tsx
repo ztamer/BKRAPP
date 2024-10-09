@@ -162,7 +162,7 @@ export default function RequestDetailsLimeBranch({
           </View>
 
           {loanSupportingDocs?.length !== 0 && (
-            <View style={styles.documentStyle}>
+            <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
               <FabFileIcon style={{ height: 24, width: 24 }} />
               <Text style={[fonts.bold, fonts.size_16]}>
                 {t('LIME_BRANCH.LOAN_SUPPORTING_DOCS')}
@@ -177,22 +177,19 @@ export default function RequestDetailsLimeBranch({
             </View>
           )}
         </View>
-
-        <View
-          style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
-        />
-
-        <LoanDetailsItem />
-
-        <View
-          style={[
-            layout.fullWidth,
-            { height: 4, backgroundColor: '#DEEBED' },
-            gutters.marginTop_15,
-          ]}
-        />
       </View>
+      <View
+        style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
+      />
 
+      <LoanDetailsItem />
+      <View
+        style={[
+          layout.fullWidth,
+          { height: 4, backgroundColor: '#DEEBED' },
+          gutters.marginTop_15,
+        ]}
+      />
       <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
         <TouchableOpacity
           onPress={handleToggleAccordion}

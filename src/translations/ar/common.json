@@ -174,5 +174,14 @@
     "area": "Area",
     "full_address": "Full address",
     "update": "Update"
+  },
+  "merchantDetailsTab": {
+    "address": "العنوان",
+    "curriculum": "المنهج الدراسي",
+    "grades": "الصفوف",
+    "numberOfStudents": "عدد الطلاب",
+    "annualFees": "الرسوم السنوية",
+    "admissionStartDate": "تاريخ بدء القبول",
+    "tuitionFeeRange": "نطاق الرسوم الدراسية"
   }
 }

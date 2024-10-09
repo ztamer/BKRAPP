@@ -249,5 +249,14 @@
     "area": "Area",
     "full_address": "Full address",
     "update": "Update"
+  },
+  "merchantDetailsTab": {
+    "address": "Address",
+    "curriculum": "Curriculum",
+    "grades": "Grades",
+    "numberOfStudents": "Number of Students",
+    "annualFees": "Annual Fees",
+    "admissionStartDate": "Admission Start Date",
+    "tuitionFeeRange": "Tuition Fee Range"
   }
 }
