@@ -11,6 +11,8 @@ const useLoanInstallments = () => {
     [selectedLoanItem?.loans?.length],
   );
 
+  const loanFees = selectedLoanItem?.serviceFee;
+
   const isEarlySettlement = useMemo(
     () => selectedLoanItem?.earlySettlementEnabled,
     [selectedLoanItem?.earlySettlementEnabled],
@@ -82,20 +84,19 @@ const useLoanInstallments = () => {
 
   const totalAmountIncludingFees = useMemo(() => {
     let total =
-      (selectedLoanItem?.serviceFee !== null &&
-      selectedLoanItem?.serviceFee !== undefined
-        ? selectedLoanItem.serviceFee
-        : 0) + totalAmount;
+      (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
+      totalAmount;
     if (hasOverdueFees) {
       total += overdueFees;
     }
     return total;
-  }, [overdueFees, totalAmount, selectedLoanItem?.serviceFee]);
+  }, [overdueFees, totalAmount, loanFees]);
 
   return {
     loanId,
     loanInstallments,
     loanInstallmentsToBePaid: loansToBePaid,
+    loanFees,
     isLoanActive: isActive,
     overdueFees: hasOverdueFees ? overdueFees : null,
     totalAmount: totalAmountIncludingFees,
