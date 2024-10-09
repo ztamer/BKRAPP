@@ -6,3 +6,11 @@ export const governorateListSelector = (state: any) => {
 export const isGettingGovernorateSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.loading;
 };
+
+export const offersListSelector = (state: any) => {
+  return state[LOOKUP_KEY_IN_STORE]?.offers;
+};
+
+export const branchesListSelector = (state: any) => {
+  return state[LOOKUP_KEY_IN_STORE]?.branches;
+};

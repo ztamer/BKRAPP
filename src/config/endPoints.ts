@@ -123,6 +123,8 @@ export const APIS = {
     OFFERS: {
       url: `${API_BASIC_URL.PUBLIC_API}offer/all`,
       method: 'GET',
+      useMock: false,
+      mock: Mock.OffersMock,
     },
     VALIFY: {
       GET_VALIFY_CONFIG: {
