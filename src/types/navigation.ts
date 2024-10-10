@@ -39,7 +39,7 @@ export type ApplicationStackParamList = {
 export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
   [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
-    loan: Loan;
+    loan?: Loan;
     type?: LoanStatusEnum;
   };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
