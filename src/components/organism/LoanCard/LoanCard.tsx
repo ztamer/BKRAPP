@@ -5,10 +5,7 @@ import EnhanceLoanBottomSheet from '../BottomSheets/EnhanceLoanBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
-import {
-  CustomBusinessProcessModule,
-  getInactiveLoanForm,
-} from '@/screens/MerchantDetails/MerchantDetails';
+import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
 import { useDispatch } from 'react-redux';
 import LoanSupportingDocsBottomSheet from '../BottomSheets/LoanSupportingDocuments';
 import { LoanRequest } from '@/types/schemas/loan';
@@ -59,8 +56,13 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <AlertCard {...alertProps} customStyle={props?.customStyle} />
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
-        openEnhance={() => {
-          getInactiveLoanForm(dispatch);
+        // eslint-disable-next-line @typescript-eslint/no-misused-promises
+        openEnhance={async () => {
+          const task: Task =
+            await CustomBusinessProcessModule.getActiveOnboarding();
+          dispatch(
+            BusinessProcessModule.actions.startProcessSuccessAction(task),
+          );
           navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
             isDoneEnhancingPoor: true,
           });

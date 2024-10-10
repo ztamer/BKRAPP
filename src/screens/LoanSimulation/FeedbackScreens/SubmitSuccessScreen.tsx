@@ -4,17 +4,24 @@ import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen'
 import { Pages } from '@/enums/Pages';
 import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
+import { LoanRequest } from '@/types/schemas/loan';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 const SubmitSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
+
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
 
   useEffect(() => {
     navigation.getParent()?.setOptions({
@@ -30,7 +37,7 @@ const SubmitSuccessScreen = ({
 
   const openRequestDetails = () => {
     navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
-      type: LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW,
+      type: loanRequest?.status || LoanStatusEnum.ENHANCE_UNDER_REVIEW,
     });
   };
 
