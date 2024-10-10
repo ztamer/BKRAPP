@@ -1,5 +1,4 @@
 import { FACEMATCH_PARAMS, OCR_LAUNCHING_PARAMS } from '@/config/valifyConfig';
-import { Pages } from '@/enums/Pages';
 import { UserIdentityModule } from '@/store/localStore';
 import { showAlertAction } from '@/store/localStore/alertStore/action';
 import { ErrorMsgTypes } from '@/store/localStore/alertStore/types';
@@ -12,11 +11,9 @@ import {
   getValifyTokenSelector,
 } from '@/store/localStore/userIdentityStore/selectors';
 import { ValifyConfigResponse } from '@/store/localStore/userIdentityStore/types';
-import { ApplicationStackParamList } from '@/types/navigation';
 import { LivenessRootResponse } from '@/types/valify/valifyLivenessResponseType';
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import { LoggerService } from '@platform/rise-frontend-core';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { startLiveness } from '@valifysolutions/react-native-vidvliveness';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
 import { useEffect, useState } from 'react';
@@ -24,13 +21,7 @@ import { Platform } from 'react-native';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
 
-export const useValifyOCR = ({
-  replace,
-}: StackNavigationProp<
-  ApplicationStackParamList,
-  Pages.SCANNER_SCREEN,
-  undefined
->) => {
+export const useValifyOCR = (cb: () => void) => {
   const dispatch = useDispatch();
   const [authToken, setAuthToken] = useState<string | undefined>();
 
@@ -174,9 +165,7 @@ export const useValifyOCR = ({
             dispatch(successGetScanDataAction(response));
             // Add a loader here
 
-            replace(Pages.LOAN_SIMULATION_SCREEN, {
-              isDoneScanning: true,
-            });
+            cb?.();
           }
           const { errorCode, errorMessage } =
             parsedFaceMatchResponse.nameValuePairs;
@@ -226,9 +215,7 @@ export const useValifyOCR = ({
               //   handleFaceMatchingAction(response);
               // }, delay);
               dispatch(successGetScanDataAction(response));
-              replace(Pages.LOAN_SIMULATION_SCREEN, {
-                isDoneScanning: true,
-              });
+              cb?.();
             }
           } else {
             console.error('invalid ocr response ', response);

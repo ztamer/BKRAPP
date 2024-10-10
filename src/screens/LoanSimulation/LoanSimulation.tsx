@@ -33,7 +33,11 @@ import {
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import {
+  BottomSheetModal,
+  BottomSheetScrollView,
+  BottomSheetView,
+} from '@gorhom/bottom-sheet';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
@@ -54,7 +58,11 @@ import {
 } from './FeedbackScreens/ProcessErrorScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
-import { BaseText } from '@/components/atoms/BaseText/BaseText';
+import SelectLastYearSchoolName from './BottomSheetsContent/SelectLastYearSchoolName';
+import SelectLastEducationLevel from './BottomSheetsContent/SelectLastEducationLevel';
+import { CloseIcon } from '@/components/atoms/Icons';
+import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { BaseButton } from '@/components/atoms';
@@ -102,6 +110,8 @@ const LoanSimulationScreen = ({
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
+  const lastEducationLevelBottomSheetRef = useRef<BottomSheetModal>(null);
+  const lastYearSchoolNameBottomSheetRef = useRef<BottomSheetModal>(null);
   const triggerIndicativeInterestRate = useRef<BottomSheetModal>(null);
   const triggerTotalLoanAmount = useRef<BottomSheetModal>(null);
   const triggerGoBack = useRef<BottomSheetModal>(null);
@@ -176,6 +186,12 @@ const LoanSimulationScreen = ({
         school_fees: Number(receivedData?.data?.school_fees),
       }));
     },
+    lastYearSchoolNameBottomSheet: () => {
+      lastYearSchoolNameBottomSheetRef?.current?.present();
+    },
+    lastEducationLevelBottomSheet: () => {
+      lastEducationLevelBottomSheetRef?.current?.present();
+    },
   };
   const title =
     OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
@@ -189,6 +205,14 @@ const LoanSimulationScreen = ({
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
+    fetchSchoolsList,
+    schoolsList,
+    academicYear,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+    lastAcademicYearId,
+    lastMerchantBranchId,
+    defaultAcademicYears,
   } = useOnboardingDataMapper(customEvents);
 
   useEffect(() => {
@@ -203,6 +227,12 @@ const LoanSimulationScreen = ({
       });
     };
   }, []);
+
+  useEffect(() => {
+    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+      fetchSchoolsList();
+    }
+  }, [currentOnboardingStep]);
 
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
@@ -473,6 +503,101 @@ const LoanSimulationScreen = ({
             updateAddressData={updateAddressData}
           />
         </CombinedHeaderLayout>
+      </BottomSheetContainer>
+
+      {/* lastYearSchoolName BottomSheet */}
+      <BottomSheetContainer
+        name={Modals.LAST_YEAR_SCHOOL_NAME}
+        ref={lastYearSchoolNameBottomSheetRef}
+        enableDismissOnClose
+        onDismiss={() => lastYearSchoolNameBottomSheetRef?.current?.close()}
+        snapPoints={['60%']}>
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(20) }]}>
+            {t('merchant:select_last_year_school')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => lastYearSchoolNameBottomSheetRef.current?.close()}
+              style={[layout.center]}
+            />
+          </View>
+        </View>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
+          <SelectLastYearSchoolName
+            onChange={value => {
+              if (value) handleLastYearSchoolSelection(value);
+              setTimeout(() => {
+                lastYearSchoolNameBottomSheetRef?.current?.close();
+              }, 1000);
+            }}
+            defaultValue={lastMerchantBranchId}
+            options={
+              schoolsList
+                ? schoolsList?.map((item: MerchantBranch) => ({
+                    value: item.id,
+                    key: item.merchant.nameEn,
+                  }))
+                : []
+            }
+          />
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      {/* lastEducationLevelBottomSheet */}
+      <BottomSheetContainer
+        name={Modals.LAST_EDUCATION_LEVEL}
+        ref={lastEducationLevelBottomSheetRef}
+        enableDismissOnClose
+        onDismiss={() => lastEducationLevelBottomSheetRef?.current?.close()}
+        snapPoints={['60%']}>
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(20) }]}>
+            {t('merchant:select_last_year_school_grade')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => lastEducationLevelBottomSheetRef.current?.close()}
+              style={[layout.center]}
+            />
+          </View>
+        </View>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
+          <SelectLastEducationLevel
+            defaultValue={lastAcademicYearId?.toString()}
+            onChange={value => {
+              if (value) handleLastEducationLevelSelection(value);
+              setTimeout(() => {
+                lastEducationLevelBottomSheetRef?.current?.close();
+              }, 1000);
+            }}
+            options={
+              defaultAcademicYears && defaultAcademicYears.length !== 0
+                ? defaultAcademicYears
+                : academicYear ?? []
+            }
+          />
+        </BottomSheetScrollView>
       </BottomSheetContainer>
 
       {/* Total Loan amount bottomsheet */}

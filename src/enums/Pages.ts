@@ -71,6 +71,8 @@ export enum Modals {
   LOAN_SUPPORTING_DOCUMENTS = 'loanSupportingDocuments',
   SUPPORTING_DOCUMENTS = 'supportingDocuments',
   LOG_OUT = 'LOG_OUT',
+  LAST_YEAR_SCHOOL_NAME = 'lastYearSchoolName',
+  LAST_EDUCATION_LEVEL = 'lastEducationLevel',
   TOTAL_LOAN_AMOUNT = 'TotalLoanAmount',
   INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
   GO_BACK = 'GoBack',

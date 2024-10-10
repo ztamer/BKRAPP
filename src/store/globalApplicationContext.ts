@@ -85,6 +85,7 @@ class GlobalApplicationContext
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message;
+    const url = response?.config?.url;
     const otpRemainingAttempts: number | undefined =
       response?.data?.remainingAttempts;
 
@@ -100,7 +101,7 @@ class GlobalApplicationContext
       return;
     }
 
-    if (response?.status === 401) {
+    if (response?.status === 401 && url?.includes('/logout')) {
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authClearSessionAction());
