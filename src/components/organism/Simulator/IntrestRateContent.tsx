@@ -9,6 +9,7 @@ import { Spacer } from '@/components/molecules';
 import { moderateScale } from '@/helpers/dim';
 import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
+import { useTranslation } from 'react-i18next';
 
 export type IntrestRateContentProps = {
   handleClose: () => void;
@@ -16,6 +17,7 @@ export type IntrestRateContentProps = {
 
 const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
   const { layout, gutters, fonts } = useTheme();
+  const { t } = useTranslation(['loan', 'process']);
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
   const factorMapper: { [key: string]: string } =
     calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
@@ -31,26 +33,37 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     // TODO (MRM) : Change the interest rate with the new lookup value
     {
       label: 'Interest rate',
-      value: factorMapper?.Ir ?? '30% - 40% per annum',
-      subtext:
-        'Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.',
+      value: factorMapper?.Ir ?? t('loan:PER_ANNUM'),
+      subtext: t('loan:CUSTOMER_PROFILE'),
     },
     {
-      label: 'Admin fee',
-      value: `${(factorMapper?.FEES_PERCENTAGE ?? 0) * 100}% of loan amount`,
+      label: t('process:LOANETAILS.ADMIN_FEE'),
+      value: t('loan:LOAN_PERCENTAGE_AMOUNT', {
+        percentage: factorMapper?.FEES_PERCENTAGE ?? 0,
+      }),
     },
     {
-      label: 'Late payment fee',
-      value: `EGP ${factorMapper?.LPF ?? '0'} / late installment`,
+      label: t('loan:LATE_PAYMENT'),
+      value: t('loan:LATE_INSTALLMENT', {
+        installment: factorMapper?.LPF ?? '0',
+      }),
     },
     {
-      label: 'Early settlement fee',
+      label: t('loan:EARLY_STATEMENT_FEE'),
       value: factorMapper?.ESF
-        ? `${parseInt(factorMapper?.ESF, 10)}% of outstanding principal `
+        ? t('loan:STANDING_PRINCIPAL', {
+            percentage: parseInt(factorMapper?.ESF, 10),
+          })
         : 0,
     },
-    { label: 'Clearance letter', value: `EGP ${factorMapper?.CL ?? 0}` },
-    { label: 'Liability letter', value: `EGP  ${factorMapper?.LL ?? 0}` },
+    {
+      label: t('loan:CLEARANCE_LETTER'),
+      value: `${t('loan:EGP')} ${factorMapper?.CL ?? 0}`,
+    },
+    {
+      label: t('loan:LIABILITY_LETTER'),
+      value: `${t('loan:EGP')} ${factorMapper?.LL ?? 0}`,
+    },
   ];
   return (
     <>

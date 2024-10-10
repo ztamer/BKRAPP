@@ -5,5 +5,8 @@
   "Cost_Label": "تكلفة لـ",
   "Tenure_Label": "المدة",
   "Interest_Rate": "سعر الفائدة:",
-  "Monthly_Rate": "الدفعة الشهرية المقدرة"
+  "Monthly_Rate": "قسطك الشهري قيمته",
+  "entity_not_found_title": "مش لاقي اللي بتدور عليه",
+  "entity_not_found_description": "تواصل معانا و هنساعدك تلاقي اللي بتدور عليه.",
+  "entity_not_found_button_text": "اتصل بنا"
 }

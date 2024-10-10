@@ -21,6 +21,7 @@ import { DownArrowIcon } from '@/components/atoms/Icons';
 import RangeSlider from './RangeSlider';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import { SortingCriteria } from '../MerchantList/MerchantList';
+import { useTranslation } from 'react-i18next';
 
 export type Filter = {
   id: string;
@@ -29,17 +30,25 @@ export type Filter = {
 };
 
 const SortingCriteriaMock: Filter[] = [
-  { id: 'AtoZ', labelAr: 'من أ إلى ي', labelEn: 'From A to Z' },
-  { id: 'ZtoA', labelAr: 'من ي إلى أ', labelEn: 'From Z to A' },
+  {
+    id: 'AtoZ',
+    labelAr: 'الحروف التصاعدية: من A إلى Z',
+    labelEn: 'Ascending letters: A to Z',
+  },
+  {
+    id: 'ZtoA',
+    labelAr: 'الحروف التنازلية: من Z إلى A',
+    labelEn: 'Descending letters: Z to A',
+  },
   {
     id: 'lowToHight',
-    labelAr: 'من الأقل إلى الأعلى سعراً',
-    labelEn: 'From lowest to highest price',
+    labelAr: 'الرسوم الدراسية: من الأدنى إلى الأعلى',
+    labelEn: 'Tuition: lowest to highest',
   },
   {
     id: 'hightToLow',
-    labelAr: 'من الأعلى إلى الأقل سعراً',
-    labelEn: 'From highest to lowest price',
+    labelAr: 'الرسوم الدراسية: من الأعلى إلى الأدنى',
+    labelEn: 'Tuition: highest to lowest',
   },
 ];
 
@@ -64,7 +73,7 @@ const FilterModal = ({
 }: IFilterModal) => {
   const { forceClose } = useBottomSheet();
   const { gutters, layout, fonts, backgrounds, common } = useTheme();
-
+  const { t } = useTranslation(['common', 'filter', 'loan']);
   const [selectedCriteriaLocalState, setSelectedCriteriaLocalState] =
     useState<string>(() => {
       return selectedCriteria ?? SortingCriteria.AtoZ;
@@ -229,7 +238,7 @@ const FilterModal = ({
   return (
     <CombinedHeaderLayout
       containerStyle={layout.flex_1}
-      actionText={'Filter'}
+      actionText={t('filter:FILTER')}
       isLoading={false}
       textAlign={'center'}
       handleClose={closeBottomSheet}>
@@ -263,7 +272,7 @@ const FilterModal = ({
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
-            City
+            {t('loan:LocatorScreen.City')}
           </BaseText>
           {cities &&
             cities.map((city, index) => {
@@ -460,7 +469,7 @@ const FilterModal = ({
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
-            Tuition fee range
+            {t('common:TUITIONEE_RANGE')}
           </BaseText>
 
           {minValue !== null && maxValue !== null && (
@@ -514,7 +523,9 @@ const FilterModal = ({
           gutters.marginVertical_10,
           layout.fullWidth,
         ]}
-        label={`Apply Filters (${result})`}
+        label={`${t('filter:APPLY_FILTER', {
+          result,
+        })}`}
         labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
         width={moderateScale(350)}
         height={moderateScale(60)}

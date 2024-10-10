@@ -676,7 +676,7 @@ function MerchantDetailsScreen({
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
               {/* TODO (MRM): Add the translation and i18n here */}
               <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                Tuition fees
+                {t('common:TUITION_FEES')}
               </BaseText>
 
               <View

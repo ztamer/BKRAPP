@@ -25,12 +25,13 @@
   },
   "confirm": {
     "nid": {
-      "title": "Prepare your National ID",
-      "text": "Have your valid National ID prepared and within reach."
+      "title": "جهز بطاقة الرقم القومى الخاصة بيك",
+      "text": "جهز بطاقة الرقم القومى السارية الخاصة بيك وخليها في إيدك."
     },
     "lit": {
-      "title": "Be in a well-lit place",
-      "text": "Open your camera for facial recognition and ensure you are in good lighting."
+      "title": "تواجد في مكان فيه إضاءة جيدة",
+      "text": "افتح الكاميرا للتعرف على الوجه وتأكد من أنك في إضاءة جيدة."
     }
-  }
+  },
+  "FASTER_PROCESS": "لإجراءات أسرع"
 }

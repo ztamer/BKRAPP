@@ -21,6 +21,7 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { useMMKVBoolean } from 'react-native-mmkv';
+import { useTranslation } from 'react-i18next';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -35,6 +36,7 @@ const Header: React.FC<HeaderProps> = ({
   showSkipIntro = false,
 }) => {
   const { images, layout, gutters, fonts } = useTheme();
+  const { t } = useTranslation();
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );
@@ -130,7 +132,7 @@ const Header: React.FC<HeaderProps> = ({
                   variant={TextVariant.M}
                   color={'primary'}
                   style={[fonts.bold]}>
-                  Skip Intro
+                  {t('SKIP_INTRO')}
                 </BaseText>
               </TouchableOpacity>
             )}
