@@ -36,7 +36,16 @@ function IdentityScanner({
   const dispatch = useDispatch();
   const { releaseNavigation } = useBlockNavigation(true);
   const token = useSelector(getValifyTokenSelector);
-  const { launchOCR } = useValifyOCR(navigation);
+  const onSuccess = () => {
+    releaseNavigation();
+
+    setTimeout(() => {
+      navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
+    }, 500);
+  };
+  const { launchOCR } = useValifyOCR(onSuccess);
   const setTimeout = useTimeout();
 
   const scanConfirmRef = useRef<BottomSheetModal>(null);
@@ -57,18 +66,12 @@ function IdentityScanner({
   }, []);
 
   const onScanHandle = () => {
-    releaseNavigation();
-
-    setTimeout(() => {
-      if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
-        dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
-        navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
-          isDoneScanning: true,
-        });
-      } else if (token) {
-        launchOCR();
-      }
-    }, 500);
+    if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {
+      dispatch(successGetScanDataAction(Mock.ValifyMock.userData));
+      onSuccess();
+    } else if (token) {
+      launchOCR();
+    }
   };
 
   const steps: StepsProp = [
