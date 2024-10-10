@@ -165,6 +165,7 @@ function* updateProfile(data: AnyAction): Generator<any, any, any> {
     const updateResponse: any = yield identityServices.updateProfileDetails(
       data.payload,
     );
+    data?.cb?.();
     yield put(successUpdateProfileAction(updateResponse));
   } catch (e) {
     yield put(errorUpdateProfileAction(e));

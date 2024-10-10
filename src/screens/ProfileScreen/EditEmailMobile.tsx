@@ -1,16 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
-import { useDispatch } from 'react-redux';
-import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  setOtpEmailAction,
+  updateProfileAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { useTranslation } from 'react-i18next';
 import { moderateScale } from '@/helpers/dim';
 import * as Yup from 'yup';
 import { FormikProvider, useFormik } from 'formik';
+import { getLoaderSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  hideLoaderAction,
+  showLoaderAction,
+} from '@/store/localStore/globalLoader/action';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 
 const EditEmailMobile = ({
   route,
@@ -20,14 +29,26 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   const { isMobileEdit } = route.params;
   const { t } = useTranslation(['profile']);
   const dispatch = useDispatch();
+
+  const isLoading = useSelector(getLoaderSelector);
+
   const handleOTPVerification = () => {
     dispatch(
-      updateProfileAction({
-        type: isMobileEdit ? 'PHONE_NUMBER' : 'EMAIL',
-        value: isMobileEdit ? form.values.phoneNumber : form.values?.email,
-      }),
+      updateProfileAction(
+        {
+          type: isMobileEdit ? 'PHONE_NUMBER' : 'EMAIL',
+          value: isMobileEdit ? form.values.phoneNumber : form.values?.email,
+        },
+        () => {
+          dispatch(AuthModule.actions.whoAmiAction());
+        },
+      ),
     );
   };
+
+  useEffect(() => {
+    dispatch(isLoading ? showLoaderAction() : hideLoaderAction());
+  }, [isLoading]);
 
   const form = useFormik<{ email: string; phoneNumber: string }>({
     initialValues: {
@@ -40,6 +61,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
     }),
     validateOnMount: true,
     onSubmit: () => {
+      dispatch(setOtpEmailAction(form.values.email));
       handleOTPVerification();
     },
   });
@@ -116,7 +138,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   key={'new-email'}
                   keyboardType={'email-address'}
                   onChangeText={(e: string) => {
-                    form.setFieldValue('phoneNumber', e);
+                    form.setFieldValue('email', e);
                   }}
                   value={form.values?.email}
                   onBlur={form.handleBlur('email')}

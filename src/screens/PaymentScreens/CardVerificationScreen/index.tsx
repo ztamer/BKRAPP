@@ -37,18 +37,16 @@ const CardVerificationScreen = ({
       init().finally(() => {
         setIsLoading?.(false);
         if (masterCardPaymentStatus === PaymentStatus.SUCCESS) {
-          if (
-            userObject &&
-            'userApp' in userObject &&
-            userObject.userApp?.user?.identityNumber
-          ) {
+          if (userObject && userObject.userApp?.user?.identityNumber) {
             dispatch(
               getLoansListAction({
                 nid: userObject?.userApp?.user?.identityNumber,
               }),
             );
           }
-          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
+            enteredPaymentAmount: amount?.toString(),
+          });
         } else {
           navigation?.goBack();
           Alert.alert('Payment Failed', 'Payment was not successful');
@@ -76,50 +74,48 @@ const CardVerificationScreen = ({
 
   return (
     <SafeScreen>
-      {userObject &&
-        'userApp' in userObject &&
-        userObject.userApp?.user?.name && (
-          <WebView
-            ref={webViewRef}
-            source={{
-              uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}&financeRequestId=${loanId}`,
-            }}
-            onError={(e: any) => {
-              console.error(e);
-            }}
-            onHttpError={(e: any) => {
-              console.error('httperror', e?.nativeEvent);
-            }}
-            javaScriptEnabled
-            domStorageEnabled
-            scalesPageToFit
-            startInLoadingState
-            allowFileAccess
-            allowFileAccessFromFileURLs
-            allowUniversalAccessFromFileURLs
-            originWhitelist={['*']}
-            incognito={false}
-            mixedContentMode={'always'}
-            renderLoading={() => <GlobalLoader displayLoader />}
-            onMessage={(event: WebViewMessageEvent) => {
-              const message = JSON.parse(event.nativeEvent.data);
-              const paymentStatus = (
-                message?.type as string
-              )?.toUpperCase() as PaymentStatus;
-              LoggerService.log(
-                '🚀 ~ CardVerificationScreen ~ message:',
-                message,
-              );
-              if (paymentStatus) {
-                setMasterCardPaymentStatus(paymentStatus);
-              }
-            }}
-            onNavigationStateChange={() => {
-              setIsLoading(true);
-              webViewRef.current?.injectJavaScript(injectedJS);
-            }}
-          />
-        )}
+      {userObject && userObject.userApp?.user?.name && (
+        <WebView
+          ref={webViewRef}
+          source={{
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}&financeRequestId=${loanId}`,
+          }}
+          onError={(e: any) => {
+            console.error(e);
+          }}
+          onHttpError={(e: any) => {
+            console.error('httperror', e?.nativeEvent);
+          }}
+          javaScriptEnabled
+          domStorageEnabled
+          scalesPageToFit
+          startInLoadingState
+          allowFileAccess
+          allowFileAccessFromFileURLs
+          allowUniversalAccessFromFileURLs
+          originWhitelist={['*']}
+          incognito={false}
+          mixedContentMode={'always'}
+          renderLoading={() => <GlobalLoader displayLoader />}
+          onMessage={(event: WebViewMessageEvent) => {
+            const message = JSON.parse(event.nativeEvent.data);
+            const paymentStatus = (
+              message?.type as string
+            )?.toUpperCase() as PaymentStatus;
+            LoggerService.log(
+              '🚀 ~ CardVerificationScreen ~ message:',
+              message,
+            );
+            if (paymentStatus) {
+              setMasterCardPaymentStatus(paymentStatus);
+            }
+          }}
+          onNavigationStateChange={() => {
+            setIsLoading(true);
+            webViewRef.current?.injectJavaScript(injectedJS);
+          }}
+        />
+      )}
 
       <ProcessPaymentLoader isVisible={isLoading} />
     </SafeScreen>

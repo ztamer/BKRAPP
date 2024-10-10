@@ -1,24 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '@/theme';
-import { UserProfileScreenProps } from '@/types/navigation';
-import { Pages } from '@/enums/Pages';
-import { CurrentUser } from '@/types/schemas/types';
-import { useDispatch, useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { EditIcon } from '@/components/atoms/Icons';
-import ToggleSwitch from 'toggle-switch-react-native';
 import { SafeScreen } from '@/components/template';
-import TouchID from 'react-native-touch-id';
-import ReactNativeBiometrics from 'react-native-biometrics';
-import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
-import { useTranslation } from 'react-i18next';
-import { maskEmail, maskPhoneNumber } from '@/helpers/utils';
-import { moderateScale } from '@/helpers/dim';
-import i18next from '@/translations';
 import { Languages } from '@/enums/Languages';
+import { Pages } from '@/enums/Pages';
+import { moderateScale } from '@/helpers/dim';
+import { maskEmail, maskPhoneNumber } from '@/helpers/utils';
+import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
+import { useTheme } from '@/theme';
+import i18next from '@/translations';
+import { UserProfileScreenProps } from '@/types/navigation';
+import { CurrentUser } from '@/types/schemas/types';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
+import ReactNativeBiometrics from 'react-native-biometrics';
+import TouchID from 'react-native-touch-id';
+import { useDispatch, useSelector } from 'react-redux';
+import ToggleSwitch from 'toggle-switch-react-native';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -92,7 +92,7 @@ const UserProfileDetails = ({
       });
   };
   useEffect(() => {
-    if (currentUser && 'userApp' in currentUser && currentUser.userApp?.user) {
+    if (currentUser && currentUser.userApp?.user) {
       const data: UserPersonalDataItem[] = [
         {
           key: 'MOBILE',
@@ -108,7 +108,7 @@ const UserProfileDetails = ({
         },
         {
           key: 'PASSWORD',
-          label: 'Password',
+          label: 'password',
           value: '**********',
           editable: true,
         },
@@ -193,7 +193,7 @@ const UserProfileDetails = ({
                         style={[fonts.primary]}
                         weight={TextWeight.Bold}
                         variant={TextVariant.M}>
-                        {t('common:edit')}
+                        {String(t('common:edit'))}
                       </BaseText>
                       <EditIcon
                         width={moderateScale(19)}

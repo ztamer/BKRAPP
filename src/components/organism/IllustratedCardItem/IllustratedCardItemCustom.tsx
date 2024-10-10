@@ -5,6 +5,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import RenderHTML from 'react-native-render-html';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface IllustratedCardItemProps {
   title: string;
@@ -38,6 +39,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   textVariant = TextVariant.H3,
 }) => {
   const { images, layout, gutters, borders, backgrounds } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <View
@@ -70,6 +72,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         style={[
           layout.fullWidth,
           isHorizontal ? layout.width75 : layout.fullWidth,
+          isRTL && layout.rowReverse,
           gutters.marginVertical_10,
         ]}>
         <View
@@ -106,6 +109,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
           )}
           <RenderHTML
             source={{ html: description }}
+            contentWidth={Dim.getFullWidth()}
             baseStyle={{
               color: '#565656',
               fontSize: moderateScale(15),

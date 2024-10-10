@@ -49,5 +49,12 @@
       "description": "Are you sure you want to remove the card that ends with <strong>{{cardNumber}}</strong> from Lime? You may only add it back by paying installments.",
       "confirm_delete": "Yes, Delete Card"
     }
+  },
+  "not_signed_in": {
+    "title": "My profile",
+    "description": "You’re not currently signed in.",
+    "already_memeber": "Already a Lime member?",
+    "login_into_account": "Log into your account.",
+    "login_button": "Log In"
   }
 }

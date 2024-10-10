@@ -75,6 +75,7 @@ export enum Modals {
   LAST_EDUCATION_LEVEL = 'lastEducationLevel',
   TOTAL_LOAN_AMOUNT = 'TotalLoanAmount',
   INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
+  GO_BACK = 'GoBack',
 }
 export enum Navigator {
   APP = 'App',

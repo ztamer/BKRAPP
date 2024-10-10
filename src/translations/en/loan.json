@@ -21,7 +21,8 @@
     "Indicative_Interest_Rate": "Indicative interest rate",
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
-    "Total_Amount": "Total loan amount"
+    "Total_Amount": "Total loan amount",
+    "Go_back": "Return to {{x}}"
   },
   "LocatorScreen": {
     "Help": "Need help?",

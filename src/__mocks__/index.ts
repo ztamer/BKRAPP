@@ -12,6 +12,7 @@ import { BusinessProcessMock } from './businessProcess';
 import { MerchantMock, MerchantBranchDetails } from './merchants';
 import { MockedPaymentCards } from './cards';
 import { BranchesMock } from './branches';
+import { OffersMock } from './offers';
 
 export const Mock = {
   AccountsMock,
@@ -29,4 +30,5 @@ export const Mock = {
   BusinessProcessMock,
   MockedPaymentCards,
   BranchesMock,
+  OffersMock,
 };

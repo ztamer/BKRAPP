@@ -12,16 +12,20 @@ import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
-import { BEST_DEALS, EducationalOffer } from '@/__mocks__/home';
 import { BaseButton } from '@/components/atoms';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { useDispatch, useSelector } from 'react-redux';
+import { getOffersAction } from '@/store/localStore/lookups/action';
+import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import { Offers } from '@/types/schemas/lookups';
+import RenderHTML from 'react-native-render-html';
+import { BEST_DEALS } from '@/__mocks__/home';
 
 const CARD_HEIGHT = moderateScale(180);
 
 type CheckNowProps = {
   onPress: () => void;
-  data?: EducationalOffer[];
   showDetailsSection?: boolean;
   showPagination?: boolean;
   exploreMoreBtn?: boolean;
@@ -30,31 +34,34 @@ type CheckNowProps = {
 
 const BestDealsSection = ({
   onPress,
-  data,
   showDetailsSection = true,
   showPagination = false,
   exploreMoreBtn = true,
   style,
 }: CheckNowProps) => {
-  const { fonts, gutters, layout, borders, backgrounds, images } = useTheme();
+  const dispatch = useDispatch();
+  const { fonts, gutters, layout, borders, backgrounds, images, colors } =
+    useTheme();
   const carouselRef = useRef<ICarouselInstance | null>(null);
-  const [dealsList, setDealsList] = useState<EducationalOffer[]>(
-    data ?? BEST_DEALS,
-  );
+
   const progressValue = useSharedValue<number>(0);
   const [progressIndex, setProgressIndex] = useState(0);
   const { t } = useTranslation(['common', 'home']);
 
+  const offersList: Offers | [] = useSelector(offersListSelector) ?? [
+    ...BEST_DEALS,
+  ];
+
   useEffect(() => {
-    setDealsList(data ?? BEST_DEALS);
-  }, [data]);
+    dispatch(getOffersAction());
+  }, []);
 
   const renderItem: TCarouselProps<number>['renderItem'] = ({ item }) => {
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
         style={[layout.flex_1, gutters.paddingHorizontal_20]}>
-        {dealsList && dealsList[item] && showDetailsSection && (
+        {offersList && offersList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
             style={[
@@ -90,21 +97,25 @@ const BestDealsSection = ({
                     { lineHeight: moderateScale(32) },
                   ]}>
                   {i18next.language === Languages.AR
-                    ? dealsList[item].titleAR
-                    : dealsList[item].titleEN}
+                    ? offersList[item].title?.ar
+                    : offersList[item].title?.en}
                 </Text>
-                <Text
-                  style={[
-                    fonts.textLight,
-                    fonts.size_14,
-                    layout.width70,
-                    { lineHeight: moderateScale(24) },
-                  ]}
-                  numberOfLines={4}>
-                  {i18next.language === Languages.AR
-                    ? dealsList[item].descriptionAR
-                    : dealsList[item].descriptionEN}
-                </Text>
+                <RenderHTML
+                  baseStyle={{
+                    color: colors.light,
+                    fontSize: moderateScale(14),
+                    lineHeight: moderateScale(24),
+                    fontFamily: 'IBMPlexSans-Regular',
+                    textAlign: 'left',
+                  }}
+                  contentWidth={Dim.getFullWidth() - 40}
+                  source={{
+                    html:
+                      i18next.language === Languages.AR
+                        ? offersList[item].details?.ar
+                        : offersList[item].details?.en,
+                  }}
+                />
               </View>
               {exploreMoreBtn && (
                 <BaseButton
@@ -134,7 +145,7 @@ const BestDealsSection = ({
           height={CARD_HEIGHT}
           defaultIndex={0}
           autoPlay={false}
-          data={arrayOfNumbers(dealsList?.length ?? 0)}
+          data={arrayOfNumbers(offersList?.length ?? 0)}
           scrollAnimationDuration={50}
           renderItem={renderItem}
           mode={'parallax'}
@@ -143,10 +154,13 @@ const BestDealsSection = ({
             parallaxScrollingOffset: 1,
           }}
           onScrollEnd={index => {
-            if (index === dealsList.length - 1) {
-              setProgressIndex(2);
+            if (offersList.length <= 2) {
+              setProgressIndex(index);
             } else {
-              setProgressIndex(index === 0 ? 0 : 1);
+              setProgressIndex(
+                // eslint-disable-next-line no-nested-ternary
+                index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
+              );
             }
           }}
           onProgressChange={(_, absoluteProgress) => {

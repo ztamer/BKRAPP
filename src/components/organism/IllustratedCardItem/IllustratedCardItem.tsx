@@ -1,6 +1,7 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import React from 'react';
 import { ImageSourcePropType, StyleProp, View, ViewStyle } from 'react-native';
@@ -40,7 +41,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   textAlign,
 }) => {
   const { images, layout, gutters, colors, borders, backgrounds } = useTheme();
-
+  const { isRTL } = useLanguageOrientation();
   return (
     <View
       style={[
@@ -52,7 +53,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
         isHorizontal ? layout.itemsStart : layout.itemsCenter,
         gutters.marginBottom_10,
       ]}>
-      <View>
+      <View style={isRTL && { flexDirection: 'row-reverse' }}>
         {withIllustration && (
           <ImageVariant
             source={illustrationPath ?? images.defaultImage}
@@ -80,6 +81,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             layout.wrap,
             gutters.paddingBottom_5,
             withBadge && layout.itemsEnd,
+            isRTL && layout.rowReverse,
           ]}>
           <BaseText
             variant={textVariant}
@@ -108,6 +110,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
           )}
           <RenderHTML
             source={{ html: description }}
+            contentWidth={Dim.getFullWidth()}
             baseStyle={{
               color: colors.gray500,
               fontSize: moderateScale(15),
