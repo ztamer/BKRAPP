@@ -19,13 +19,14 @@ import PaymentSummary from '../PaymentSummary/PaymentSummary';
 
 const PaymentConfirmation = ({
   navigation,
+  route,
 }: AppScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
   const dispatch = useDispatch();
-  const { loanId, totalAmount } = useLoanInstallments();
+  const { loanId } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
-
+  const { enteredPaymentAmount } = route.params;
   const goBackToLoan = () => {
     navigation.navigate(Pages.LOANS_LIST);
   };
@@ -111,7 +112,7 @@ const PaymentConfirmation = ({
                   layout.selfStart,
                   fonts.size_40,
                 ]}>
-                {formatCurrency(totalAmount, true)}
+                {formatCurrency(Number(enteredPaymentAmount), true)}
               </BaseText>
               <Text
                 style={[
