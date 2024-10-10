@@ -148,7 +148,10 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                   variant={TextVariant.M}
                   textAlign={'left'}
                   color={'gray200'}>
-                  {formatCurrency(item?.totalRepayment)}{' '}
+                  {formatCurrency(
+                    Number(item?.totalRepayment) -
+                      Number(item?.remainingPaymentAmount),
+                  )}{' '}
                   {t('due').toLowerCase()}
                 </BaseText>
               ) : (
@@ -183,7 +186,10 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                   </InstallmentStatusOrPaidAmount>
                 ) : (
                   <InstallmentPaymentCardType
-                    amountPaid={item?.totalRepayment}
+                    amountPaid={
+                      Number(item?.totalRepayment) -
+                      Number(item?.remainingPaymentAmount)
+                    }
                     cardType={'masterCard'}
                   />
                 )

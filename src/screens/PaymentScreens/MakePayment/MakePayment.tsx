@@ -19,7 +19,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);
-  const { loanId, totalAmount } = useLoanInstallments();
+  const { loanId, totalAmount, loanFees } = useLoanInstallments();
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmount?.toString(),
   );
@@ -31,6 +31,12 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
       enteredPaymentAmount: paymentAmount,
     });
   };
+
+  const isPaymentAmountValid = paymentAmount
+    ? parseFloat(paymentAmount) < totalAmount &&
+      parseFloat(paymentAmount) > loanFees
+    : false;
+
   return (
     <SafeScreen title={t('make_payment.title')} displayBackIcon>
       <View
@@ -50,11 +56,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
                 label={t('make_payment.enter_payment_amount')}
                 value={paymentAmount?.toString() as string}
                 onChangeText={setPaymentAmount}
-                isError={
-                  paymentAmount
-                    ? parseFloat(paymentAmount) > totalAmount
-                    : false
-                }
+                isError={!isPaymentAmountValid}
                 currency
               />
               <BaseText variant={TextVariant.M} style={[fonts.bodyGray2]}>
@@ -81,9 +83,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
             width={'100%'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
-            disabled={
-              paymentAmount ? parseFloat(paymentAmount) > totalAmount : false
-            }
+            disabled={!isPaymentAmountValid}
           />
           <View
             style={[layout.rowHCenter, layout.fullWidth, gutters.columnGap_10]}>

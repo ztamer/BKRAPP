@@ -120,6 +120,12 @@ export const APIS = {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
+    OFFERS: {
+      url: `${API_BASIC_URL.PUBLIC_API}offer/all`,
+      method: 'GET',
+      useMock: false,
+      mock: Mock.OffersMock,
+    },
     VALIFY: {
       GET_VALIFY_CONFIG: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/config`,

@@ -9,3 +9,5 @@ export { default as welcome } from './welcome.json';
 export { default as profile } from './profile.json';
 export { default as merchant } from './merchant.json';
 export { default as process } from './process.json';
+export { default as filter } from './filter.json';
+export { default as payment } from './payment.json';

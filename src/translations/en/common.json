@@ -1,6 +1,7 @@
 {
   "Dashboard": "Dashboard",
   "Accounts": "Accounts",
+  "SKIP_INTRO": "skip intro",
   "Featured": "Featured entities",
   "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
@@ -56,6 +57,7 @@
   "Submit": "Submit",
   "default": "Default",
   "GetStarted": "Get Started",
+  "TUITION_FEE_RANGE": "Tuition fee range",
   "DateEndBeforeStart": "End time cannot be before start time",
   "InvalidPhoneNumber": "Invalid phone number",
   "InvalidAddress": "Invalid Adress",
@@ -65,11 +67,12 @@
   "BadRequest": "Bad request",
   "SessionExpired": "Session expired",
   "signup_login_btn": "Signup/login",
-  "already_registered": "Already a lime member?",
+  "already_registered": "Already a Lime member?",
   "login_description": "Log into your account.",
   "CommonError": "Something Went Wrong please check your internet Connexion",
   "HomeDescrip": "Remember to live it a slice at a time.",
   "UPDATE": "Update",
+  "TUITION_FEES": "Tuition fees",
   "marital": {
     "SINGLE": "I am single",
     "MARRIED": "I am married",
@@ -225,7 +228,7 @@
       "section5": "Club membership ID"
     }
   },
-  "list_end": "You've reached the end of the list",
+  "list_end": "You’ve reached the end of the list.",
   "congrats_screen": {
     "full_loan_amount": "Didn't get the full loan amount you wanted?",
     "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for a loan. Take the next step by selecting a suitable plan!",
@@ -249,5 +252,14 @@
     "area": "Area",
     "full_address": "Full address",
     "update": "Update"
+  },
+  "merchantDetailsTab": {
+    "address": "Address",
+    "curriculum": "Curriculum",
+    "grades": "Grades",
+    "numberOfStudents": "Number of Students",
+    "annualFees": "Annual Fees",
+    "admissionStartDate": "Admission Start Date",
+    "tuitionFeeRange": "Tuition Fee Range"
   }
 }

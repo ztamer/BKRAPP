@@ -32,7 +32,7 @@ const NativeLoanSimulator = ({
 }: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
   const { fonts, layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
-  const { t } = useTranslation(['loan']);
+  const { t } = useTranslation(['loan', 'process']);
   const [resultSet, setResultSet] = useState<any>(null);
   const calculatorConfig = useSelector(getCalculatorSelector);
   const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
@@ -469,7 +469,7 @@ const NativeLoanSimulator = ({
                       fonts.regular,
                       { color: '#565656' },
                     ]}>
-                    Total loan amount
+                    {t('SimulatorScreen.Total_Amount')}
                   </Text>
                   <InfoIcon
                     onPress={() => TotalAmountModalRef?.current?.present()}
@@ -688,18 +688,14 @@ const NativeLoanSimulator = ({
           <View style={gutters.marginHorizontal_16}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This is the amount adjusted to cover both your desired disbursed
-              amount and the{' '}
+              {t('process:LOANETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text> admin
               fee.
               {'\n'}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              For example, if you need EGP 10,000 disbursed to you, your total
-              loan amount is adjusted to approximately EGP 10,256.41. After the
-              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
-              amount of EGP 10,000.
+              {t('process:LOAN_DETAILS.LOAN_EXAMPLE')}
             </BaseText>
           </View>
         </CombinedHeaderLayout>

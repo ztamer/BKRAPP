@@ -5,18 +5,21 @@ import { StyleProp, Text, View, ViewStyle } from 'react-native';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { BaseButton } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface LoginCardProps {
   extraStyle?: StyleProp<ViewStyle>;
 }
 const LoginCard = ({ extraStyle }: LoginCardProps) => {
   const { layout, gutters, borders, backgrounds, fonts } = useTheme();
-  const { t } = useTranslation(['common', 'loan', 'login']);
+  const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
   const { startKeyClockLogin } = useLoginScreenLogic();
-
   const handleLoginPress = () => {
     void startKeyClockLogin();
   };
+
+  const { isRTL } = useLanguageOrientation();
+
   return (
     <View
       style={[
@@ -28,30 +31,37 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
         gutters.columnGap_20,
         gutters.paddingVertical_12,
         gutters.paddingHorizontal_20,
+        isRTL && layout.rowReverse,
         borders.roundedTopEnd_20,
         borders.roundedTopStart_20,
         backgrounds.primaryLight500,
         extraStyle,
       ]}>
       <View
-        style={[layout.row, gutters.columnGap_10, layout.center, { flex: 2 }]}>
+        style={[
+          layout.row,
+          gutters.columnGap_10,
+          isRTL && layout.rowReverse,
+          layout.center,
+          { flex: 2 },
+        ]}>
         <UserStyledIcon size={moderateScale(20)} />
         <View>
           <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
-            {t('already_registered')}
+            {t('profile:not_signed_in.already_memeber')}
           </Text>
           <Text style={[fonts.textDark, fonts.textLeft]}>
-            {t('login_description')}
+            {t('profile:not_signed_in.login_into_account')}
           </Text>
         </View>
       </View>
 
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, marginRight: isRTL ? 10 : 0 }}>
         <BaseButton
           onPress={() => handleLoginPress()}
           label={t('login:LoginScreen.Login_btn')}
           type={'darkPrimary'}
-          labelStyle={[{ color: '#C3D72D' }]}
+          labelStyle={[{ color: '#C3D72D', paddingHorizontal: isRTL ? 5 : 0 }]}
         />
       </View>
     </View>

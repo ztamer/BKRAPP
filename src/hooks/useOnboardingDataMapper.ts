@@ -4,8 +4,14 @@ import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
-import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
-import { MerchantBranchAcademicYearDto } from '@/types/schemas/merchant';
+import {
+  getCurrentStepSelector,
+  getValifyUserObjectSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
+import {
+  MerchantBranchAcademicYear,
+  MerchantBranchAcademicYearDto,
+} from '@/types/schemas/merchant';
 import { ValifyOcrResult } from '@/types/valify/valifyResponseType';
 import {
   AuthModule,
@@ -15,11 +21,43 @@ import moment from 'moment';
 import { useState, useEffect } from 'react';
 import { Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import * as env from '../../env.json';
+import {
+  DefaultAcademicYears,
+  MerchantBranch,
+  MerchantBranchResponse,
+} from '@/types/schemas/applicantDetailsTypes';
+import { OnboardingForms } from '@/enums/Workflows';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { MerchantServices } from '@/store/localStore/merchantStore/service';
+import {
+  AccountStatus,
+  MerchantListPayload,
+  MerchantListQueryParams,
+} from '@/store/localStore/merchantStore/types';
+
+const NEW_TO_SCHOOL = 'New to school';
+const OTHERS = 'Other school';
+
+const merchantServices = new MerchantServices(globalApplicationContext);
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
+
+  //Applicant details school and grade selection states:
+  const [lastMerchantBranchId, setLastMerchantBranchId] = useState<string>('');
+  const [lastMerchantBranchName, setLastMerchantBranchName] =
+    useState<string>('');
+  const [lastAcademicYearId, setLastAcademicYearId] = useState<number>();
+  const [academicYear, setAcademicYear] = useState<any>([]);
+  const [schoolsList, setSchoolsList] = useState<any>([]);
+  const [isNew, setIsNew] = useState(false);
+  const [defaultAcademicYears, setDefaultAcademicYears] = useState<any>([]);
+  const [selectedMerchantName, setSelectedMerchantName] = useState<any>('');
+  const [selectedGrade, setSelectedGrade] = useState<any>('');
+
   const [addressData, setAddressData] = useState<Record<string, string> | null>(
     null,
   );
@@ -30,6 +68,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
+  const currentOnBoardingStep = useSelector(getCurrentStepSelector);
   const calculatorConfigSelector = useSelector(getCalculatorSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
   const isUserAuthenticated = useSelector(
@@ -76,6 +115,43 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   }, [calculatorConfigSelector]);
 
   useEffect(() => {
+    let finalDependent: Record<string, any> = {};
+    if (currentOnBoardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+      finalDependent = {
+        form_dependent_isNew: isNew,
+      };
+
+      if (!isNew) {
+        if (lastMerchantBranchId === OTHERS) {
+          finalDependent.form_dependent_dependent_last_year_school_name =
+            'others';
+        } else if (lastMerchantBranchId) {
+          finalDependent.form_dependent_dependent_last_year_school_name =
+            undefined;
+          finalDependent.form_dependent_lastMerchantBranchId =
+            lastMerchantBranchId.toString();
+          finalDependent.form_dependent_selectedGrade = selectedGrade;
+        }
+        if (lastAcademicYearId) {
+          finalDependent.form_dependent_form_last_educational_level =
+            lastAcademicYearId.toString();
+        }
+        finalDependent.form_dependent_currentAcademicYearId =
+          task?.data?.academic_year_id;
+      }
+      if (lastMerchantBranchName) {
+        finalDependent.form_dependent_lastMerchantBranchName =
+          lastMerchantBranchName;
+      }
+
+      finalDependent.form_dependent_dependent_first_name =
+        newReceivedData?.form_dependents?.[0]?.dependent_first_name;
+      finalDependent.form_dependent_dependent_last_name =
+        newReceivedData?.form_dependents?.[0]?.dependent_last_name;
+      finalDependent.form_dependent_studentId =
+        newReceivedData?.form_dependents?.[0]?.studentId;
+    }
+
     setUserData(prev => ({
       ...prev,
       form_email: newReceivedData?.data?.form_email,
@@ -84,6 +160,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       nbr_dependents: newReceivedData?.data?.nbr_dependents || 0,
       tenor: newReceivedData?.data?.tenor,
       form_updated_marital_status: maritalStatus,
+      form_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
         ? { form_mobile_number: newReceivedData.data.form_mobile_number }
@@ -91,8 +168,17 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       ...(newReceivedData?.data?.form_password
         ? { form_password: newReceivedData.data.form_password }
         : {}),
+      ...finalDependent,
     }));
-  }, [maritalStatus, addressData, newReceivedData]);
+  }, [
+    maritalStatus,
+    addressData,
+    newReceivedData,
+    lastAcademicYearId,
+    lastMerchantBranchId,
+    lastMerchantBranchName,
+    isNew,
+  ]);
 
   const loanRequestMapper = {
     os_version: Platform.Version,
@@ -159,7 +245,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           transactionIdFront: ocrResponse.transactionIdFront || '',
           transactionIdBack: ocrResponse.transactionIdBack || '',
           nbr_dependents: task?.data?.nbr_dependents || 0,
-          form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
+          form_marital_status: maritalStatus,
         };
   };
 
@@ -168,6 +254,148 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       setNewReceivedData(data);
     if (customEvents?.[eventName]) customEvents[eventName](data);
     else throw new Error(`No event handler for: ${eventName}`);
+  };
+
+  const handleLastYearSchoolSelection = async (value: string) => {
+    setLastMerchantBranchId(value);
+    //reset last educ lvl when changing last year school name
+    setSelectedGrade('');
+    setLastAcademicYearId(undefined);
+
+    setLastMerchantBranchName(
+      // eslint-disable-next-line no-nested-ternary
+      value === OTHERS
+        ? OTHERS
+        : value === NEW_TO_SCHOOL
+        ? NEW_TO_SCHOOL
+        : (schoolsList?.find(
+            (school: MerchantBranch) => school.id === Number(value),
+          )?.branchNameEn as string),
+    );
+    setIsNew(value === NEW_TO_SCHOOL);
+    const selectedSchool: any =
+      // eslint-disable-next-line no-nested-ternary
+      value === OTHERS
+        ? OTHERS
+        : value === NEW_TO_SCHOOL
+        ? NEW_TO_SCHOOL
+        : schoolsList?.filter((item: any) => item?.id === Number(value));
+
+    if (selectedSchool === OTHERS) {
+      const defaultAcademicYearsList = await fetchDefaultAcademicYears();
+      if (defaultAcademicYearsList) {
+        const distinctDefaultAcademicYearsList =
+          getDistinctDefaultAcademicYears(defaultAcademicYearsList);
+
+        const distinctDefaultAcademicYearsListObjects =
+          distinctDefaultAcademicYearsList?.map?.(
+            (item: { id: number; nameEn: string }) => ({
+              value: item?.id,
+              key: item?.nameEn,
+            }),
+          );
+        setDefaultAcademicYears(distinctDefaultAcademicYearsListObjects);
+        setAcademicYear([]);
+      }
+    } else if (selectedSchool === NEW_TO_SCHOOL) {
+      setAcademicYear([]);
+      setDefaultAcademicYears([]);
+    } else {
+      setSelectedMerchantName(
+        selectedSchool[0]?.displayNameAr ?? selectedSchool,
+      );
+      setDefaultAcademicYears([]);
+      const academicYearList =
+        selectedSchool[0]?.merchantBranchAcademicYears?.map?.(
+          (item: MerchantBranchAcademicYear) => ({
+            value: item?.academicYear?.id,
+            key: item?.academicYear?.nameEn,
+          }),
+        );
+
+      setAcademicYear(academicYearList);
+    }
+  };
+
+  const handleLastEducationLevelSelection = (value: string) => {
+    setSelectedGrade(value);
+
+    const newSelectedGradeValue: number = academicYear?.find(
+      (item: { key: string; value: number }) => {
+        return item?.key === value;
+      },
+    )?.value;
+    setLastAcademicYearId(newSelectedGradeValue);
+  };
+
+  const fetchSchoolsList = async () => {
+    try {
+      const merchantList = (await merchantServices.fetchMerchantList(
+        {
+          statusList: [AccountStatus.PUBLISHED],
+        } as MerchantListPayload,
+        {
+          size: 1000,
+        } as MerchantListQueryParams,
+      )) as MerchantBranchResponse;
+      if (merchantList) {
+        const sortedPayload = merchantList.content.sort((a, b) => {
+          if (a.merchant.nameEn < b.merchant.nameEn) return -1;
+          if (a.merchant.nameEn > b.merchant.nameEn) return 1;
+          return 0;
+        });
+        setSchoolsList([
+          ...sortedPayload,
+          { id: OTHERS, merchant: { nameEn: OTHERS } },
+          { id: NEW_TO_SCHOOL, merchant: { nameEn: NEW_TO_SCHOOL } },
+        ]);
+      }
+    } catch (error) {
+      console.error('Error ', error);
+    }
+  };
+
+  const fetchDefaultAcademicYears = async () => {
+    try {
+      const response = await fetch(
+        `${env.GATEWAY_URL}/public/merchant/academic-year`,
+        {
+          method: 'GET',
+          headers: new Headers({
+            'Content-Type': 'application/json',
+          }),
+        },
+      );
+      if (!response.ok) {
+        throw new Error('Network response was not ok.');
+      }
+      const jsonResponse: DefaultAcademicYears = await response.json();
+      const sortedJsonResponse = jsonResponse.sort((a, b) => {
+        if (a.nameEn < b.nameEn) return -1;
+        if (a.nameEn > b.nameEn) return 1;
+        return 0;
+      });
+      return sortedJsonResponse;
+    } catch (error) {
+      console.error('Error ', error);
+      return [];
+    }
+  };
+
+  const getDistinctDefaultAcademicYears = (
+    duplicateDefaultAcademicYears: DefaultAcademicYears,
+  ) => {
+    const uniqueSet = new Set();
+    const uniqueDefaultAcademicYears = duplicateDefaultAcademicYears.filter(
+      item => {
+        if (!uniqueSet.has(item.nameEn)) {
+          uniqueSet.add(item.nameEn);
+          return true;
+        }
+        return false;
+      },
+    );
+    return uniqueDefaultAcademicYears;
   };
 
   return {
@@ -179,6 +407,19 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     setMaritalStatus,
     newReceivedData,
     handleCustomEvent,
+    fetchSchoolsList,
+    schoolsList,
+    academicYear,
+    getDistinctDefaultAcademicYears,
+    fetchDefaultAcademicYears,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+    selectedGrade,
+    selectedMerchantName,
+    defaultAcademicYears,
+    isNew,
+    lastAcademicYearId,
+    lastMerchantBranchId,
   };
 };
 

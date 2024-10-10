@@ -72,7 +72,10 @@ const PaymentSummary = ({
               label={t('make_payment.total_installments', {
                 date: moment(installment?.repaymentDate).format('DD MMM'),
               })}
-              value={formatCurrency(installment?.totalRepayment)}
+              value={formatCurrency(
+                Number(installment.totalRepayment) -
+                  Number(installment.remainingPaymentAmount),
+              )}
             />
           ))}
           <Closure

@@ -38,6 +38,9 @@ import {
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
+  UPDATE_PROFILE,
+  UPDATE_PROFILE_ERROR,
+  UPDATE_PROFILE_SUCCESS,
   UPLOAD_DOCUMENT,
   UPLOAD_DOCUMENT_ERROR,
   UPLOAD_DOCUMENT_SUCCESS,
@@ -78,6 +81,16 @@ export const UserIdentityReducer = produce(
         break;
       case GET_TOKEN:
         draft.loading = true;
+        break;
+      case UPDATE_PROFILE:
+        draft.loading = true;
+        break;
+      case UPDATE_PROFILE_SUCCESS:
+        draft.loading = false;
+        break;
+      case UPDATE_PROFILE_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
         break;
       case GET_TOKEN_SUCCESS:
         draft.loading = false;

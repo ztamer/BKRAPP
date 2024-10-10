@@ -48,7 +48,6 @@ function* getIdentityVerificationToken(
     const identityServices = new UserIdentityServices(
       globalApplicationContext as IApplicationContext,
     );
-    console.warn('data.payload', data.payload);
 
     const listIssued: any = yield identityServices.fetchOCRToken(
       data.payload as boolean,
@@ -166,6 +165,7 @@ function* updateProfile(data: AnyAction): Generator<any, any, any> {
     const updateResponse: any = yield identityServices.updateProfileDetails(
       data.payload,
     );
+    data?.cb?.();
     yield put(successUpdateProfileAction(updateResponse));
   } catch (e) {
     yield put(errorUpdateProfileAction(e));

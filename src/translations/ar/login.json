@@ -68,7 +68,8 @@
     "CheckEmail": "Check your e-mail",
     "DontHaveOTP": "ليس لديك OTP",
     "email_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى عنوان بريدك الإلكتروني",
-    "phone_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى رقم هاتفك"
+    "phone_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى رقم هاتفك",
+    "send_otp": "إرسال كلمة السر لمرة واحدة ( OTP)"
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW​": {
