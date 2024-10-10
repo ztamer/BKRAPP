@@ -30,7 +30,7 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { KeyboardAvoidingView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -601,7 +601,7 @@ const LoanSimulationScreen = ({
   );
 
   const children = (
-    <KeyboardAvoidingView
+    <View
       style={{
         marginTop:
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
@@ -644,7 +644,7 @@ const LoanSimulationScreen = ({
           />
         </TaskLoading>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 
   return (
