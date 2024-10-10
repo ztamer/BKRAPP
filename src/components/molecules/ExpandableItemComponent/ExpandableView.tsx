@@ -11,6 +11,7 @@ import { BaseText } from '@/components/atoms';
 import { ArrowstrokeIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface ExpandableViewProps {
   title: string;
@@ -35,6 +36,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   const [expanded, setExpanded] = useState(false);
   const rotationValue = useSharedValue(0);
   const heightValue = useSharedValue(collapsedBoxHeight);
+  const { isRTL } = useLanguageOrientation();
 
   const animateRotation = useCallback(() => {
     rotationValue.value = withTiming(expanded ? 1 : 0, { duration: 200 });
@@ -76,10 +78,11 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
           gutters.paddingLeft_10,
           gutters.paddingVertical_10,
           gutters.paddingHorizontal_5,
+          isRTL && layout.rowReverse,
         ]}>
         <BaseText
           weight={TextWeight.Bold}
-          textAlign={'left'}
+          textAlign={isRTL ? 'right' : 'left'}
           style={[fonts.size_16, { ...titleStyle }]}>
           {title}
         </BaseText>
@@ -96,7 +99,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
       {expanded && (
         <View style={[gutters.paddingHorizontal_10]}>
           <BaseText
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[fonts.size_16, { ...descriptionStyle }]}>
             {description}
           </BaseText>

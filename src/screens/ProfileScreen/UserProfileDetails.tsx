@@ -108,7 +108,7 @@ const UserProfileDetails = ({
         },
         {
           key: 'PASSWORD',
-          label: 'Password',
+          label: 'password',
           value: '**********',
           editable: true,
         },
@@ -193,7 +193,7 @@ const UserProfileDetails = ({
                         style={[fonts.primary]}
                         weight={TextWeight.Bold}
                         variant={TextVariant.M}>
-                        {t('common:edit')}
+                        {String(t('common:edit'))}
                       </BaseText>
                       <EditIcon
                         width={moderateScale(19)}
