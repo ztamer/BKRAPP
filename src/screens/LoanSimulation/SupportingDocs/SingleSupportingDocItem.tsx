@@ -7,6 +7,7 @@ import { FabFileIcon } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { APIS } from '@/config/endPoints';
 import { moderateScale } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { useEffect, useState } from 'react';
@@ -62,7 +63,13 @@ const SingleSupportingDocItem = ({
   };
 
   return (
-    <View style={[layout.row, layout.justifyBetween, layout.rowHCenter]}>
+    <View
+      style={[
+        layout.row,
+        layout.justifyBetween,
+        layout.rowHCenter,
+        isRTL && layout.rowReverse,
+      ]}>
       <BaseText variant={TextVariant.XM} weight={TextWeight.Regular}>
         {t(
           `supporting_documents.files.${supportingDoc.metaData.document_type}`,

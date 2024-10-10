@@ -30,7 +30,7 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { KeyboardAvoidingView, View } from 'react-native';
+import { KeyboardAvoidingView, Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import {
@@ -63,6 +63,8 @@ import SelectLastEducationLevel from './BottomSheetsContent/SelectLastEducationL
 import { CloseIcon } from '@/components/atoms/Icons';
 import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { FactorType } from '@/store/localStore/loanStore/types';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -100,7 +102,7 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const { t } = useTranslation();
-  const { layout, common, backgrounds, colors, gutters } = useTheme();
+  const { layout, common, backgrounds, colors, gutters, fonts } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -108,8 +110,38 @@ const LoanSimulationScreen = ({
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const lastEducationLevelBottomSheetRef = useRef<BottomSheetModal>(null);
   const lastYearSchoolNameBottomSheetRef = useRef<BottomSheetModal>(null);
+  const triggerIndicativeInterestRate = useRef<BottomSheetModal>(null);
+  const triggerTotalLoanAmount = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
+
+  // This section is used for the factors and calculator configuration
+
+  const calculatorConfig = useSelector(getCalculatorSelector);
+
+  const extractFactor = (
+    factorName: string,
+  ): { startValue: string; endValue: string } | string | undefined => {
+    const factor = calculatorConfig?.factors?.find(
+      factorItem => factorItem?.name === factorName,
+    );
+
+    if (!factor) {
+      return undefined;
+    }
+    if (factor?.type === FactorType.IntervalFactor) {
+      const { startValue, endValue } = factor;
+      return { startValue, endValue };
+    }
+    if (factor?.type === FactorType.UniqueValueFactor) {
+      return factor?.value;
+    }
+    return undefined;
+  };
+
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
+
+  // end of factors and calculator configuration
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -137,6 +169,9 @@ const LoanSimulationScreen = ({
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
     editAddress: () => editAddressRef?.current?.present(),
     triggerInterestRateEvent: () => triggerInterestRate?.current?.present(),
+    triggerIndicativeInterestRate: () =>
+      triggerIndicativeInterestRate?.current?.present(),
+    triggerTotalLoanAmount: () => triggerTotalLoanAmount?.current?.present(),
     triggerTermsAndConditions: () => termsAndConditionsRef?.current?.present(),
     recalculatePaymentPlan: (receivedData: any) => {
       setUserData((prev: any) => ({
@@ -515,7 +550,7 @@ const LoanSimulationScreen = ({
               if (value) handleLastYearSchoolSelection(value);
               setTimeout(() => {
                 lastYearSchoolNameBottomSheetRef?.current?.close();
-              }, 300);
+              }, 1000);
             }}
             defaultValue={lastMerchantBranchId}
             options={
@@ -565,7 +600,7 @@ const LoanSimulationScreen = ({
               if (value) handleLastEducationLevelSelection(value);
               setTimeout(() => {
                 lastEducationLevelBottomSheetRef?.current?.close();
-              }, 300);
+              }, 1000);
             }}
             options={
               defaultAcademicYears && defaultAcademicYears.length !== 0
@@ -574,6 +609,73 @@ const LoanSimulationScreen = ({
             }
           />
         </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      {/* Total Loan amount bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.TOTAL_LOAN_AMOUNT}
+        ref={triggerTotalLoanAmount}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        enableDismissOnClose
+        backDropColor={'black'}
+        onDismiss={() => {}}
+        snapPoints={['50%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Total_Amount')}
+          isLoading={false}
+          handleClose={() => triggerTotalLoanAmount?.current?.close()}>
+          <View style={gutters.marginHorizontal_16}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              This is the amount adjusted to cover both your desired disbursed
+              amount and the{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage ?? 0) * 100}%
+              </Text>{' '}
+              admin fee.
+              {'\n'}
+            </BaseText>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              For example, if you need EGP 10,000 disbursed to you, your total
+              loan amount is adjusted to approximately EGP 10,256.41. After the
+              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
+              amount of EGP 10,000.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
+
+      {/* Indicative Interest Rate bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.INDICATIVE_INTEREST_RATE}
+        ref={triggerIndicativeInterestRate}
+        enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        snapPoints={['40%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
+          isLoading={false}
+          handleClose={() => {
+            triggerIndicativeInterestRate?.current?.close();
+          }}>
+          <View style={gutters.paddingHorizontal_14}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              The actual interest rate for your loan will be determined at the
+              time of loan booking, depending on your profile.{'\n'}
+            </BaseText>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              This rate is applied to the total loan amount, including the
+              desired disbursed amount and the
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage ?? 0) * 100}%
+              </Text>{' '}
+              admin fee.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </>
   );

@@ -379,10 +379,12 @@ const BranchLocatorScreen =
               ) : (
                 <SelectAreaCity
                   onChange={value => {
-                    setGovernorate(value);
-                    setTimeout(() => {
-                      selectCityRef.current?.close();
-                    }, 1300);
+                    if (value) {
+                      setGovernorate(value);
+                      setTimeout(() => {
+                        selectCityRef.current?.close();
+                      }, 1300);
+                    }
                   }}
                   options={citiesList ?? []}
                 />
@@ -411,10 +413,12 @@ const BranchLocatorScreen =
               actionText={t('LocatorScreen.Area')}>
               <SelectAreaCity
                 onChange={value => {
-                  setArea(value);
-                  setTimeout(() => {
-                    selectAreaRef.current?.close();
-                  }, 1300);
+                  if (value) {
+                    setArea(value);
+                    setTimeout(() => {
+                      selectAreaRef.current?.close();
+                    }, 1300);
+                  }
                 }}
                 options={selectedAreaS ?? []}
               />

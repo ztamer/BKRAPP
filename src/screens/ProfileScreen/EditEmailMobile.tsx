@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
@@ -9,6 +9,8 @@ import { useDispatch } from 'react-redux';
 import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
 import { useTranslation } from 'react-i18next';
 import { moderateScale } from '@/helpers/dim';
+import * as Yup from 'yup';
+import { FormikProvider, useFormik } from 'formik';
 
 const EditEmailMobile = ({
   route,
@@ -17,29 +19,31 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, borders, fonts, colors } = useTheme();
   const { isMobileEdit } = route.params;
   const { t } = useTranslation(['profile']);
-  const [mobileNumber, setMobileNumber] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
   const dispatch = useDispatch();
   const handleOTPVerification = () => {
     dispatch(
       updateProfileAction({
         type: isMobileEdit ? 'PHONE_NUMBER' : 'EMAIL',
-        value: isMobileEdit ? mobileNumber : email,
+        value: isMobileEdit ? form.values.phoneNumber : form.values?.email,
       }),
     );
-    //navigation.navigate(Pages.VERIFY_MOBILE_OR_EMAIL, { mobileNumber, email, isMobileEdit });
   };
-  // Function to validate the mobile number or email
-  const isValidInput = () => {
-    if (isMobileEdit) {
-      return (
-        /^[0]{1}[1]{1}[0-9]{9}$/.test(mobileNumber) ||
-        /^[٠]{1}[١]{1}[٠-٩]{9}$/.test(mobileNumber)
-      );
-    }
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return email !== '' && emailRegex.test(email);
-  };
+
+  const form = useFormik<{ email: string; phoneNumber: string }>({
+    initialValues: {
+      email: '',
+      phoneNumber: '',
+    },
+    validationSchema: Yup.object().shape({
+      email: isMobileEdit ? Yup.string().email().required() : Yup.string(),
+      phoneNumber: isMobileEdit ? Yup.string().required() : Yup.string(),
+    }),
+    validateOnMount: true,
+    onSubmit: () => {
+      handleOTPVerification();
+    },
+  });
+
   return (
     <SafeScreen
       title={
@@ -52,10 +56,10 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
         style={[
           layout.col,
           layout.justifyBetween,
-          layout.height90,
+          layout.flex_1,
           gutters.paddingHorizontal_20,
         ]}>
-        <View>
+        <FormikProvider value={form}>
           <View
             style={[
               gutters.marginVertical_16,
@@ -79,9 +83,11 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   key={'new-mobile'}
                   keyboardType={'phone-pad'}
                   onChangeText={(newMob: string) => {
-                    setMobileNumber(newMob);
+                    form.setFieldValue('phoneNumber', newMob);
                   }}
-                  value={mobileNumber}
+                  value={form.values?.phoneNumber}
+                  onBlur={form.handleBlur('phoneNumber')}
+                  errorMessage={form.errors?.phoneNumber}
                   customStyle={{
                     textContainer: [
                       borders.rounded_12,
@@ -110,9 +116,11 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   key={'new-email'}
                   keyboardType={'email-address'}
                   onChangeText={(e: string) => {
-                    setEmail(e);
+                    form.setFieldValue('phoneNumber', e);
                   }}
-                  value={email}
+                  value={form.values?.email}
+                  onBlur={form.handleBlur('email')}
+                  errorMessage={form.errors?.email}
                   customStyle={{
                     textContainer: [
                       borders.rounded_12,
@@ -139,10 +147,10 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
               )}
             </View>
           </View>
-        </View>
+        </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>
           <BaseButton
-            onPress={handleOTPVerification}
+            onPress={form.handleSubmit}
             width={layout.fullWidth}
             label={
               isMobileEdit
@@ -152,7 +160,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
             type={'darkPrimary'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
-            disabled={!isValidInput()}
+            disabled={!form.isValid}
             style={[gutters.marginBottom_24]}
           />
         </View>
