@@ -151,10 +151,6 @@
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
     },
-    "BOOKING_IN_TRANSIT": {
-      "title": "Loan Booking in Transit !",
-      "description": "You will be notified shortly once the booking is done to check your installments schedule"
-    },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "Loan enhanced! Select your plan.",
       "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
@@ -190,7 +186,7 @@
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
-    "ASSESSMENT_POOR_ISCORE": {
+    "ASSESSMENT_PRE_APPROVED_AMOUNT": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -200,7 +196,7 @@
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "Reupload Documents"
     },
-    "ENHANCED_REQUEST_UNDER_REVIEW": {
+    "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"

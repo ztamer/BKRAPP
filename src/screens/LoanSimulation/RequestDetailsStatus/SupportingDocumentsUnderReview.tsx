@@ -31,7 +31,7 @@ export default function SupportingDocumentsUnderReview() {
         ]}>
         <WaitingIcon />
         <BaseText variant={TextVariant.XM} style={{ lineHeight: 24 }}>
-          {t('ASSESSMENT_POOR_ISCORE.title')}
+          {t('ASSESSMENT_PRE_APPROVED_AMOUNT.title')}
         </BaseText>
       </View>
       <LoanDetailsItem />
@@ -39,7 +39,7 @@ export default function SupportingDocumentsUnderReview() {
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
       />
       <AccordionWithButton
-        label={t('ASSESSMENT_POOR_ISCORE.REQUEST_DETAILS_TITLE')}
+        label={t('ASSESSMENT_PRE_APPROVED_AMOUNT.REQUEST_DETAILS_TITLE')}
         customStyles={[
           gutters.paddingVertical_30,
           gutters.paddingHorizontal_20,
