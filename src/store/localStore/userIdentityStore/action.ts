@@ -109,9 +109,10 @@ export const errorUpdatePasswordAction = (error: any) => ({
   type: UPDATE_PASSWORD_ERROR,
   payload: error,
 });
-export const updateProfileAction = (req?: any) => ({
+export const updateProfileAction = (req?: any, cb?: () => void) => ({
   type: UPDATE_PROFILE,
   payload: req,
+  cb,
 });
 
 export const successUpdateProfileAction = (response: any) => ({

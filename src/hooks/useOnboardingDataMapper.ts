@@ -84,6 +84,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       nbr_dependents: newReceivedData?.data?.nbr_dependents || 0,
       tenor: newReceivedData?.data?.tenor,
       form_updated_marital_status: maritalStatus,
+      form_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
         ? { form_mobile_number: newReceivedData.data.form_mobile_number }
@@ -159,7 +160,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           transactionIdFront: ocrResponse.transactionIdFront || '',
           transactionIdBack: ocrResponse.transactionIdBack || '',
           nbr_dependents: task?.data?.nbr_dependents || 0,
-          form_marital_status: maritalStatus ?? MARITAL_STATUSES.SINGLE,
+          form_marital_status: maritalStatus,
         };
   };
 

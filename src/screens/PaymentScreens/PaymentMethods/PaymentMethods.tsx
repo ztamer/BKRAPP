@@ -5,6 +5,7 @@ import { IllustratedCardItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { Dim } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { AuthModule } from '@retail/rise-frontend-state-management';
@@ -17,46 +18,47 @@ const PaymentMethodsScreen = ({
   navigation,
 }: UserProfileScreenProps<Pages.PAYMENT_METHODS>) => {
   const { layout, gutters, images, common } = useTheme();
-  const { t } = useTranslation(['loan']);
+  const { t } = useTranslation(['loan', 'payment']);
+  const { isRTL } = useLanguageOrientation();
   const PAYMENT_METHODS_LIST_MOCK = [
     {
       id: 1,
       illustration: images.paymentMethodsScreen.instapay,
-      title: 'Pay with Instapay',
-      description: `Select a payment to Lime on the Instapay app and pay your due installment amount within seconds.`,
+      title: t('payment:pay_with_instapay'),
+      description: t('payment:select_payment_instapay'),
     },
     {
       id: 2,
       illustration: images.paymentMethodsScreen.fawry,
-      title: 'Pay with Fawry',
-      description:
-        'Visit any Fawry outlet and make a payment to Lime using your loan account number.',
+      title: t('payment:pay_with_fawry'),
+      description: t('payment:visit_fawry_outlet'),
     },
   ];
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
   return (
-    <SafeScreen title={'Payment methods'} displayBackIcon>
+    <SafeScreen title={t('payment:title')} displayBackIcon>
       <ScrollView style={[layout.flex_1]} showsVerticalScrollIndicator={false}>
         <View style={[gutters.marginBottom_80]}>
-          <View style={[gutters.paddingHorizontal_20]}>
+          <View
+            style={[gutters.paddingHorizontal_20, isRTL && layout.rowReverse]}>
             <IllustratedCardItem
               key={'payment'}
-              title={t('PaymentMethodScreen.Method')}
-              description={t('PaymentMethodScreen.Method_Descrip')}
+              title={t('payment:pay_wth_card')}
+              description={t('payment:easily_connect_card')}
               withIllustration
               illustrationPath={images.paymentMethodsScreen.banner}
               withBadge
               imgHeight={200}
-              badgeText={'Quickest'}
+              badgeText={t('payment:quickest')}
               textVariant={TextVariant.H1}
-              textAlign={'left'}
+              textAlign={isRTL ? 'right' : 'left'}
             />
             {isUserAuthenticated && (
               <BaseButton
                 type={'darkPrimary'}
-                label={t('PaymentMethodScreen.Btn_Label')}
+                label={t('payment:quickest')}
                 onPress={() => {
                   navigation.navigate(Pages.SAVED_CARDS_SCREEN);
                 }}
@@ -78,7 +80,7 @@ const PaymentMethodsScreen = ({
             <BaseText
               variant={TextVariant.H2}
               style={[gutters.marginTop_20, gutters.marginBottom_20]}>
-              {t('PaymentMethodScreen.Alternative_Method')}
+              {t('payment:alternative_payment_methods')}
             </BaseText>
             {PAYMENT_METHODS_LIST_MOCK.map(item => (
               <IllustratedCardItem

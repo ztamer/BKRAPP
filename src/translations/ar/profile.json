@@ -1,23 +1,23 @@
 {
-  "personal_infos": "المعلومات الشخصية",
+  "personal_infos": "معلومات شخصية",
   "personal_infos_description": "إدارة ملفك الشخصي",
   "card_payment": "بطاقات الدفع",
   "card_payment_description": "إدارة البطاقات المحفوظة",
-  "support": "الدعم / اتصل بنا",
-  "frequently_asked": "الأسئلة الشائعة",
-  "how_it_works": "كيف يعمل",
-  "branch_locator": "محدد الفروع",
+  "support": "الدعم",
+  "frequently_asked": "اسئلة متكررة",
+  "how_it_works": "كيف تعمل",
+  "branch_locator": "تحديد موقع الفرع",
   "payment_methods": "طرق الدفع",
-  "terms_and_conditions": "البنود والشروط",
+  "terms_and_conditions": "الشروط والأحكام",
   "personal_infos_params_description": "قم بتحديث معلوماتك الشخصية وإجراء أي تعديلات ضرورية.",
   "phone_number": "رقم الموبايل",
   "email": "البريد الإلكتروني",
-  "password": "كلمة المرور",
+  "password": "كلمة السر",
   "work_info": "معلومات العمل",
-  "number_of_children": "عدد الاطفال",
+  "number_of_children": "عدد الأولاد",
   "number_children": "{{x}} طفل",
   "biometric_id": "أمن الهوية البيومترية",
-  "uploaded_documents": "المستندات المرفوعة",
+  "uploaded_documents": "المستندات التي تم تحميلها",
   "payment_cards": "بطاقات الدفع",
   "phone_number_label": "أدخل رقم الهاتف الجديد",
   "verify_number_action_label": "تحقق من الرقم الجديد",
@@ -49,5 +49,12 @@
       "description": "هل أنت متأكد أنك تريد إزالة البطاقة التي تنتهي بـ <strong>{{cardNumber}}</strong> من الجير؟ ",
       "confirm_delete": "نعم، احذف البطاقة"
     }
+  },
+  "not_signed_in": {
+    "title": "ملفي الشخصي",
+    "description": "لم يتم تسجيل دخولك حاليًا.",
+    "already_memeber": "هل أنت مشترك في Lime بالفعل؟",
+    "login_into_account": "تسجيل الدخول إلى حسابك.",
+    "login_button": "Log In"
   }
 }

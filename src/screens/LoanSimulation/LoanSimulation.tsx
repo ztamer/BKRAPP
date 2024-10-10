@@ -30,7 +30,7 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { KeyboardAvoidingView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -57,6 +57,8 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import { BaseText } from '@/components/atoms/BaseText/BaseText';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
+import { BaseButton } from '@/components/atoms';
+import { BackArrowIcon } from '@/components/atoms/Icons';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -102,6 +104,7 @@ const LoanSimulationScreen = ({
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const triggerIndicativeInterestRate = useRef<BottomSheetModal>(null);
   const triggerTotalLoanAmount = useRef<BottomSheetModal>(null);
+  const triggerGoBack = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
@@ -384,21 +387,7 @@ const LoanSimulationScreen = ({
   const customBackAction =
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       ? () => {
-          dispatch(
-            BusinessProcessModule.actions.continueProcessAction({
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              request: {
-                additionalData: {
-                  back: 'true',
-                },
-              },
-              queryParams: {
-                processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-                taskId: task && task?.taskId,
-              },
-              id: task && task?.taskId,
-            }),
-          );
+          triggerGoBack?.current?.present();
         }
       : undefined;
 
@@ -552,11 +541,67 @@ const LoanSimulationScreen = ({
           </View>
         </CombinedHeaderLayout>
       </BottomSheetContainer>
+
+      {/* Go back bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.GO_BACK}
+        ref={triggerGoBack}
+        enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        snapPoints={['40%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Go_back', {
+            x: 'Personal Information ?',
+          })}
+          isLoading={false}
+          handleClose={() => {
+            triggerGoBack?.current?.close();
+          }}>
+          <View style={[gutters.paddingHorizontal_16]}>
+            <BaseText textAlign={'left'} style={[fonts.size_16, fonts.gray500]}>
+              Are you sure you want to go back ? You will need to fill your
+              personal information again
+            </BaseText>
+
+            <View>
+              <BaseButton
+                label={'Yes, Go Back'}
+                onPress={() => {
+                  dispatch(
+                    BusinessProcessModule.actions.continueProcessAction({
+                      processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                      request: {
+                        additionalData: {
+                          back: 'true',
+                        },
+                      },
+                      queryParams: {
+                        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                        taskId: task && task?.taskId,
+                      },
+                      id: task && task?.taskId,
+                    }),
+                  );
+                }}
+                style={[
+                  layout.fullWidth,
+                  backgrounds.red400,
+                  gutters.marginTop_20,
+                  { alignSelf: 'center' },
+                ]}
+                labelStyle={[fonts.size_18]}
+                withShadow
+                leftIcon={<BackArrowIcon />}
+              />
+            </View>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
     </>
   );
 
   const children = (
-    <KeyboardAvoidingView
+    <View
       style={{
         marginTop:
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
@@ -599,7 +644,7 @@ const LoanSimulationScreen = ({
           />
         </TaskLoading>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 
   return (
@@ -629,10 +674,12 @@ const LoanSimulationScreen = ({
         {children}
         {renderBottomSheets}
       </SafeScreen>
-      <ProcessPaymentLoader
-        isVisible={finalLoaderSelector}
-        title={t('common:processing_infos')}
-      />
+      {finalLoaderSelector && (
+        <ProcessPaymentLoader
+          isVisible={finalLoaderSelector}
+          title={t('common:processing_infos')}
+        />
+      )}
     </>
   );
 };

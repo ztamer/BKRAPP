@@ -1,6 +1,7 @@
 import { BaseText } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { maskEmail } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { CurrentUser } from '@/types/schemas/types';
@@ -20,7 +21,9 @@ const GreetingSection = ({
   isProfileScreen = false,
 }: GreetingProps) => {
   const { fonts, layout, images } = useTheme();
-  const { t } = useTranslation(['common', 'loan', 'login']);
+  const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
+  const { isRTL } = useLanguageOrientation();
+
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
@@ -32,18 +35,19 @@ const GreetingSection = ({
     return (
       <View
         style={[
+          isRTL && layout.rowReverse,
           styles.header,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
           !isHomeScreen && { paddingTop: moderateScale(75) },
         ]}>
         <View style={[layout.width70]}>
           <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
-            {isHomeScreen ? t('Greeting') : 'My profile'}
+            {isHomeScreen ? t('Greeting') : t('profile:not_signed_in.title')}
           </Text>
           <Text style={[fonts.textDark, { lineHeight: 24 }]}>
             {isHomeScreen
               ? t('App_Description')
-              : 'You’re not currently signed in.'}
+              : t('profile:not_signed_in.description')}
           </Text>
         </View>
         {isHomeScreen && (
@@ -58,20 +62,30 @@ const GreetingSection = ({
         styles.header,
         {
           backgroundColor: isHomeScreen ? '#C3D72D' : 'rgba(227, 218, 214, 1)',
+          flexDirection: isRTL ? 'row-reverse' : 'row',
         },
       ]}>
       <View>
-        <Text>
-          {currentUser && currentUser.userApp?.user?.firstNameAr && (
-            <BaseText weight={TextWeight.Bold}>
-              {isProfileScreen
-                ? currentUser?.userApp?.user?.fullName
-                : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
-            </BaseText>
-          )}
+        <Text style={{ textAlign: isRTL ? 'right' : 'left' }}>
+          {currentUser &&
+            'userApp' in currentUser &&
+            currentUser.userApp?.user?.firstNameAr && (
+              <BaseText
+                weight={TextWeight.Bold}
+                textAlign={isRTL ? 'right' : 'left'}>
+                {isProfileScreen
+                  ? currentUser?.userApp?.user?.fullName
+                  : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
+              </BaseText>
+            )}
         </Text>
-        <Text style={[fonts.textDark, fonts.size_16]}>
-          {isProfileScreen && currentUser
+        <Text
+          style={[
+            fonts.textDark,
+            fonts.size_16,
+            { textAlign: isRTL ? 'right' : 'left' },
+          ]}>
+          {isProfileScreen && currentUser && 'userApp' in currentUser
             ? maskEmail(currentUser?.userApp?.user?.email)
             : t('HomeDescrip')}
         </Text>

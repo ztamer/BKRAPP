@@ -14,7 +14,7 @@ import { useTheme } from '@/theme';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import i18next from 'i18next/index';
 import { useTranslation } from 'react-i18next';
-import { Dim } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type Topic = {
   id?: string;
@@ -31,6 +31,7 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [displayedFaqs, setDisplayedFaqs] = useState<FAQDto[]>([]);
   const { t } = useTranslation(['common']);
+  const { isRTL } = useLanguageOrientation();
 
   useEffect(() => {
     if (!storedFAQs) {
@@ -119,15 +120,12 @@ const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
 
       <FlatList
         data={displayedFaqs}
-        style={[
-          layout.flex_1,
-          { marginBottom: Dim.getFullHeight() * 0.1 },
-          gutters.paddingTop_10,
-        ]}
+        style={[layout.flex_1, gutters.paddingTop_10]}
         renderItem={({ item: faq, index }) => (
           <ExpandableView
             descriptionStyle={{
               color: '#565656',
+              flexDirection: isRTL ? 'row-reverse' : 'row',
             }}
             key={index}
             title={

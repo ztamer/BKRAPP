@@ -2,6 +2,9 @@ import {
   GET_GOVERNORATE_LIST,
   GET_GOVERNORATE_LIST_SUCCESS,
   GET_GOVERNORATE_LIST_ERROR,
+  GET_OFFERS_LIST_ERROR,
+  GET_OFFERS_LIST,
+  GET_OFFERS_LIST_SUCCESS,
 } from './constant';
 
 export const getGovernorateAction = (req?: any) => ({
@@ -16,5 +19,33 @@ export const getGovernorateSuccessAction = (response: any) => ({
 
 export const getGovernorateErrorAction = (error: any) => ({
   type: GET_GOVERNORATE_LIST_ERROR,
+  payload: error,
+});
+
+export const getOffersAction = () => ({
+  type: GET_OFFERS_LIST,
+});
+
+export const getOffersSuccessAction = (response: any) => ({
+  type: GET_OFFERS_LIST_SUCCESS,
+  payload: response,
+});
+
+export const getOffersErrorAction = (error: any) => ({
+  type: GET_OFFERS_LIST_ERROR,
+  payload: error,
+});
+
+export const getBranchesAction = () => ({
+  type: GET_OFFERS_LIST,
+});
+
+export const getBranchesSuccessAction = (response: any) => ({
+  type: GET_OFFERS_LIST_SUCCESS,
+  payload: response,
+});
+
+export const getBranchesErrorAction = (error: any) => ({
+  type: GET_OFFERS_LIST_ERROR,
   payload: error,
 });
