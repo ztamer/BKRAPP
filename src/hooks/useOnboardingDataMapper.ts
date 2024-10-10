@@ -28,9 +28,18 @@ import {
   MerchantBranchResponse,
 } from '@/types/schemas/applicantDetailsTypes';
 import { OnboardingForms } from '@/enums/Workflows';
+import globalApplicationContext from '@/store/globalApplicationContext';
+import { MerchantServices } from '@/store/localStore/merchantStore/service';
+import {
+  AccountStatus,
+  MerchantListPayload,
+  MerchantListQueryParams,
+} from '@/store/localStore/merchantStore/types';
 
 const NEW_TO_SCHOOL = 'New to school';
 const OTHERS = 'Other school';
+
+const merchantServices = new MerchantServices(globalApplicationContext);
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
@@ -117,19 +126,30 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           finalDependent.form_dependent_dependent_last_year_school_name =
             'others';
         } else if (lastMerchantBranchId) {
+          finalDependent.form_dependent_dependent_last_year_school_name =
+            undefined;
           finalDependent.form_dependent_lastMerchantBranchId =
-            lastMerchantBranchId;
-          finalDependent.form_dependent_lastMerchantBranchName =
-            lastMerchantBranchName;
+            lastMerchantBranchId.toString();
           finalDependent.form_dependent_selectedGrade = selectedGrade;
         }
         if (lastAcademicYearId) {
-          finalDependent.form_dependent_currentAcademicYearId =
-            task?.data?.academic_year_id;
           finalDependent.form_dependent_form_last_educational_level =
-            lastAcademicYearId;
+            lastAcademicYearId.toString();
         }
+        finalDependent.form_dependent_currentAcademicYearId =
+          task?.data?.academic_year_id;
       }
+      if (lastMerchantBranchName) {
+        finalDependent.form_dependent_lastMerchantBranchName =
+          lastMerchantBranchName;
+      }
+
+      finalDependent.form_dependent_dependent_first_name =
+        newReceivedData?.form_dependents?.[0]?.dependent_first_name;
+      finalDependent.form_dependent_dependent_last_name =
+        newReceivedData?.form_dependents?.[0]?.dependent_last_name;
+      finalDependent.form_dependent_studentId =
+        newReceivedData?.form_dependents?.[0]?.studentId;
     }
 
     setUserData(prev => ({
@@ -155,6 +175,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     newReceivedData,
     lastAcademicYearId,
     lastMerchantBranchId,
+    lastMerchantBranchName,
     isNew,
   ]);
 
@@ -236,9 +257,19 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
 
   const handleLastYearSchoolSelection = async (value: string) => {
     setLastMerchantBranchId(value);
+    //reset last educ lvl when changing last year school name
+    setSelectedGrade('');
+    setLastAcademicYearId(undefined);
+
     setLastMerchantBranchName(
-      schoolsList?.find((school: MerchantBranch) => school.id === Number(value))
-        ?.branchNameEn as string,
+      // eslint-disable-next-line no-nested-ternary
+      value === OTHERS
+        ? OTHERS
+        : value === NEW_TO_SCHOOL
+        ? NEW_TO_SCHOOL
+        : (schoolsList?.find(
+            (school: MerchantBranch) => school.id === Number(value),
+          )?.branchNameEn as string),
     );
     setIsNew(value === NEW_TO_SCHOOL);
     const selectedSchool: any =
@@ -298,30 +329,20 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
 
   const fetchSchoolsList = async () => {
     try {
-      const response = await fetch(
-        `${env.GATEWAY_URL}/public/merchant/filter?pageable=%7B%7D`,
+      const merchantList = (await merchantServices.fetchMerchantList(
         {
-          method: 'POST',
-          headers: new Headers({
-            'Content-Type': 'application/json',
-          }),
-          body: JSON.stringify({
-            statusList: ['PUBLISHED', 'UNPUBLISHED'],
-          }),
-        },
-      );
-      if (!response.ok) {
-        throw new Error('Network response was not ok.');
-      }
-      const payload: MerchantBranchResponse = await response.json();
-      if (payload) {
-        const sortedPayload = payload.content.sort(
-          (a: MerchantBranch, b: MerchantBranch) => {
-            if (a.merchant.nameEn < b.merchant.nameEn) return -1;
-            if (a.merchant.nameEn > b.merchant.nameEn) return 1;
-            return 0;
-          },
-        );
+          statusList: [AccountStatus.PUBLISHED],
+        } as MerchantListPayload,
+        {
+          size: 1000,
+        } as MerchantListQueryParams,
+      )) as MerchantBranchResponse;
+      if (merchantList) {
+        const sortedPayload = merchantList.content.sort((a, b) => {
+          if (a.merchant.nameEn < b.merchant.nameEn) return -1;
+          if (a.merchant.nameEn > b.merchant.nameEn) return 1;
+          return 0;
+        });
         setSchoolsList([
           ...sortedPayload,
           { id: OTHERS, merchant: { nameEn: OTHERS } },
