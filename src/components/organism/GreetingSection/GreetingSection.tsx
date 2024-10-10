@@ -1,15 +1,15 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
-import { useTranslation } from 'react-i18next';
-import { useTheme } from '@/theme';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { CurrentUser } from '@/types/schemas/types';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
-import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
-import { maskEmail } from '@/helpers/utils';
 import { moderateScale } from '@/helpers/dim';
+import { maskEmail } from '@/helpers/utils';
+import { useTheme } from '@/theme';
+import { CurrentUser } from '@/types/schemas/types';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, Text, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
@@ -62,18 +62,16 @@ const GreetingSection = ({
       ]}>
       <View>
         <Text>
-          {currentUser &&
-            'userApp' in currentUser &&
-            currentUser.userApp?.user?.firstNameAr && (
-              <BaseText weight={TextWeight.Bold}>
-                {isProfileScreen
-                  ? currentUser?.userApp?.user?.fullName
-                  : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
-              </BaseText>
-            )}
+          {currentUser && currentUser.userApp?.user?.firstNameAr && (
+            <BaseText weight={TextWeight.Bold}>
+              {isProfileScreen
+                ? currentUser?.userApp?.user?.fullName
+                : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
+            </BaseText>
+          )}
         </Text>
         <Text style={[fonts.textDark, fonts.size_16]}>
-          {isProfileScreen && currentUser && 'userApp' in currentUser
+          {isProfileScreen && currentUser
             ? maskEmail(currentUser?.userApp?.user?.email)
             : t('HomeDescrip')}
         </Text>

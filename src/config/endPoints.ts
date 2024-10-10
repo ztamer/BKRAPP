@@ -120,6 +120,10 @@ export const APIS = {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
+    OFFERS: {
+      url: `${API_BASIC_URL.PUBLIC_API}offer/all`,
+      method: 'GET',
+    },
     VALIFY: {
       GET_VALIFY_CONFIG: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/config`,
@@ -162,6 +166,7 @@ export const APIS = {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/summary/{id}`,
         method: 'GET',
         useMock: false,
+        mock: Mock.MerchantBranchDetails,
       },
       GET_LOAN_CONFIG: {
         url: `${API_BASIC_URL.PUBLIC_API}api/simulator/simulator/{name}`,
@@ -265,6 +270,14 @@ export const APIS = {
       GET_ATM_DETAIL: {
         url: `${API_BASIC_URL.UNSECURED_API}api/bank/atm`,
         method: 'POST',
+      },
+    },
+    BRANCHES: {
+      GET_BRANCHES: {
+        url: `${API_BASIC_URL.PUBLIC_API}branches`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.BranchesMock,
       },
     },
     FILE: {

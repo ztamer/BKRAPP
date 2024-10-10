@@ -92,6 +92,7 @@ const SelectPaymentCard = ({
       setTimeout(() => {
         navigation.navigate(Pages.PAYMENT_PAGE, {
           saveCard: intObjPayment?.saveCard,
+          enteredPaymentAmount,
         });
       }, 1000);
     }
