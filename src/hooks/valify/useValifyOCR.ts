@@ -63,7 +63,6 @@ export const useValifyOCR = (cb: () => void) => {
   // Effects
   useEffect(() => {
     dispatch(UserIdentityModule.actions.getValifyConfigAction());
-    void requestCameraPermission();
     if (token) {
       setAuthToken(token as string);
     } else {
@@ -180,7 +179,9 @@ export const useValifyOCR = (cb: () => void) => {
     }
   };
 
-  const handleStartOCR = () => {
+  const handleStartOCR = async () => {
+    await requestCameraPermission();
+
     if (valifyConfig) {
       startOCR({
         ...OCR_LAUNCHING_PARAMS,

@@ -71,7 +71,7 @@ const useLoanInstallments = () => {
     [loanInstallments?.unpaidInstallments],
   );
 
-  const totalAmount = useMemo(
+  const totalAmountWithoutFees = useMemo(
     () =>
       loansToBePaid?.reduce(
         (partialSum, installment) =>
@@ -85,12 +85,12 @@ const useLoanInstallments = () => {
   const totalAmountIncludingFees = useMemo(() => {
     let total =
       (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
-      totalAmount;
+      totalAmountWithoutFees;
     if (hasOverdueFees) {
       total += overdueFees;
     }
     return total;
-  }, [overdueFees, totalAmount, loanFees]);
+  }, [overdueFees, totalAmountWithoutFees, loanFees]);
 
   return {
     loanId,
@@ -99,7 +99,8 @@ const useLoanInstallments = () => {
     loanFees,
     isLoanActive: isActive,
     overdueFees: hasOverdueFees ? overdueFees : null,
-    totalAmount: totalAmountIncludingFees,
+    totalAmountIncludingFees,
+    totalAmountWithoutFees,
   };
 };
 
