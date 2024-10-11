@@ -278,7 +278,7 @@ export const APIS = {
       GET_BRANCHES: {
         url: `${API_BASIC_URL.PUBLIC_API}branches`,
         method: 'GET',
-        useMock: false,
+        useMock: true,
         mock: Mock.BranchesMock,
       },
     },

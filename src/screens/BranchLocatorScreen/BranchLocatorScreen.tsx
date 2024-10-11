@@ -34,6 +34,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectAreaCity from './SelectAreaCity';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import { getBranchesAction } from '@/store/localStore/lookups/action';
+import { branchesListSelector } from '@/store/localStore/lookups/selectors';
+import { BranchList, ScheduleListType } from '@/types/schemas/branches';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import i18next from 'i18next';
 
 export interface BranchsDataItem {
   key: string;
@@ -43,11 +48,57 @@ export interface BranchsDataItem {
   // value: string | number;
 }
 
+const getSeason = (): string => {
+  const currentMonth = new Date().getMonth() + 1; // getMonth() returns 0-11
+
+  if (currentMonth >= 12 || currentMonth <= 2) {
+    return 'WINTER';
+  }
+  if (currentMonth === 4) {
+    return 'RAMADAN';
+  }
+  if (currentMonth >= 6 && currentMonth <= 8) {
+    return 'SUMMER';
+  }
+  return 'WINTER';
+};
+
+const getOpeningTime = (scheduleList: ScheduleListType) => {
+  const schedule = scheduleList?.find(sch => sch?.type === getSeason());
+
+  const startHour = schedule?.firstSessionStart?.[0];
+  const startMinutes = schedule?.firstSessionStart?.[1];
+  const start =
+    startMinutes !== undefined && startMinutes === 0
+      ? `${startHour ?? ''} ${i18next?.t('am') as string}`
+      : `${startHour ?? ''}:${startMinutes ?? ''} ${
+          i18next?.t('am') as string
+        }`;
+  if (schedule) {
+    const endHour = parseInt(schedule?.secondSessionEnd?.[0].toString(), 10);
+    const endMinutes = schedule?.secondSessionEnd?.[1];
+    const endTime = `${endHour} ${
+      endMinutes > 0
+        ? `:${endMinutes} ${i18next?.t('pm') as string}`
+        : `${i18next?.t('pm') as string}`
+    }`;
+
+    return `${i18next?.t('from') as string} ${start} ${
+      i18next?.t('to') as string
+    } ${endTime}`;
+  }
+
+  return '';
+};
+
 const BranchLocatorScreen =
   ({}: UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>) => {
     const dispatch = useDispatch();
     const { layout, gutters, fonts, common, images, borders } = useTheme();
-    const { t } = useTranslation(['loan']);
+    const { t } = useTranslation(['branches']);
+
+    const { isRTL } = useLanguageOrientation();
+
     const selectCityRef = useRef<BottomSheetModalMethods>(null);
     const selectAreaRef = useRef<BottomSheetModalMethods>(null);
 
@@ -59,46 +110,49 @@ const BranchLocatorScreen =
       LookupModule.selectors.isGettingGovernorateSelector,
     );
 
+    const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
+
     const [governorate, setGovernorate] = useState<string>('');
     const [area, setArea] = useState<string>('');
-    const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(true);
-    const BranchsDataItem = [
-      {
-        key: 'orouba',
-        label: 'Lime Orouba',
-        openingTime: 'From 8:30 am to 4am',
-        status: 'Closing soon',
-        branchImg: images.branches.orouba,
-      },
-      {
-        key: 'Marghany',
-        label: 'Lime Marghany',
-        openingTime: 'From 8:30 am to 4am',
-        status: 'Open',
-        branchImg: images.branches.marghany,
-      },
-      {
-        key: 'Maadi',
-        label: 'Lime Maadi',
-        openingTime: 'From 8:30 am to 3am',
-        status: 'Closing soon',
-        branchImg: images.branches.maadi,
-      },
-      {
-        key: 'Cairo',
-        label: 'Lime New Cairo',
-        openingTime: 'From 8:30 am to 3am',
-        status: 'Closed',
-        branchImg: images.branches.new_cairo,
-      },
-    ];
+    const [openBranchesStatus, setOpenBranchesStatus] =
+      useState<boolean>(false);
+    // const BranchsDataItem = [
+    //   {
+    //     key: 'orouba',
+    //     label: 'Lime Orouba',
+    //     openingTime: 'From 8:30 am to 4am',
+    //     status: 'Closing soon',
+    //     branchImg: images.branches.orouba,
+    //   },
+    //   {
+    //     key: 'Marghany',
+    //     label: 'Lime Marghany',
+    //     openingTime: 'From 8:30 am to 4am',
+    //     status: 'Open',
+    //     branchImg: images.branches.marghany,
+    //   },
+    //   {
+    //     key: 'Maadi',
+    //     label: 'Lime Maadi',
+    //     openingTime: 'From 8:30 am to 3am',
+    //     status: 'Closing soon',
+    //     branchImg: images.branches.maadi,
+    //   },
+    //   {
+    //     key: 'Cairo',
+    //     label: 'Lime New Cairo',
+    //     openingTime: 'From 8:30 am to 3am',
+    //     status: 'Closed',
+    //     branchImg: images.branches.new_cairo,
+    //   },
+    // ];
     const getStatusColor = (status: string): string => {
       switch (status) {
-        case 'Open':
+        case 'OPENED':
           return '#C3D72D';
         case 'Closing soon':
           return '#CC7E22';
-        case 'Closed':
+        case 'CLOSED':
           return '#006A73';
         default:
           return 'primary';
@@ -106,11 +160,11 @@ const BranchLocatorScreen =
     };
     const getStatusBgColor = (status: string): string => {
       switch (status) {
-        case 'Open':
+        case 'OPENED':
           return '#006A73';
         case 'Closing soon':
           return '#F8EBDC';
-        case 'Closed':
+        case 'CLOSED':
           return '#DEEBED';
         default:
           return 'primary';
@@ -125,6 +179,7 @@ const BranchLocatorScreen =
           depth: 1,
         }),
       );
+      dispatch(getBranchesAction());
     }, []);
 
     const citiesList = useMemo(
@@ -168,9 +223,7 @@ const BranchLocatorScreen =
             ]}>
             <View style={[layout.row, gutters.columnGap_5]}>
               <View style={[layout.col, layout.flex_1]}>
-                <BaseText variant={TextVariant.M}>
-                  {t('LocatorScreen.City')}
-                </BaseText>
+                <BaseText variant={TextVariant.M}>{t('city')}</BaseText>
                 <Spacer height={moderateScale(10)} />
                 <TouchableOpacity
                   onPress={() => {
@@ -203,9 +256,7 @@ const BranchLocatorScreen =
                 </TouchableOpacity>
               </View>
               <View style={[layout.col, layout.flex_1]}>
-                <BaseText variant={TextVariant.M}>
-                  {t('LocatorScreen.Area')}
-                </BaseText>
+                <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
                 <Spacer height={moderateScale(10)} />
 
                 <TouchableOpacity
@@ -246,10 +297,11 @@ const BranchLocatorScreen =
                 layout.fullWidth,
                 layout.justifyBetween,
                 gutters.marginVertical_20,
+                isRTL && layout.rowReverse,
               ]}>
               <View style={[layout.width75]}>
                 <BaseText variant={TextVariant.M} color={'gray500'}>
-                  {t('LocatorScreen.ViewBranches')}
+                  {t('open_on_weekends')}
                 </BaseText>
               </View>
               <ToggleSwitch
@@ -278,80 +330,113 @@ const BranchLocatorScreen =
                 layout.fullWidth,
                 layout.itemsCenter,
                 gutters.marginBottom_16,
+                isRTL && layout.rowReverse,
               ]}>
               <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
               <BaseText
                 variant={TextVariant.M}
                 color={'gray500'}
                 textAlign={'left'}>
-                {t('LocatorScreen.Help')}
+                {t('help')}
               </BaseText>
               <BaseText
                 variant={TextVariant.M}
                 textAlign={'left'}
                 color={'primary'}
                 style={[fonts.textUnderLine, fonts.bold]}>
-                {t('LocatorScreen.CallUs')} 16555
+                {t('call')}
               </BaseText>
             </View>
-            {BranchsDataItem.map(item => (
+            {branchesList.map(item => (
               <View
-                key={item.key}
+                key={item.branchID}
                 style={[
-                  common.divider,
                   layout.row,
                   layout.justifyBetween,
-                  layout.fullWidth,
                   gutters.marginBottom_15,
                   gutters.paddingBottom_16,
+                  {
+                    flex: 1,
+                    borderBottomWidth: 1,
+                    borderBottomColor: '#DEEBED',
+                    flexDirection: isRTL ? 'row-reverse' : 'row',
+                  },
                 ]}>
-                <ImageVariant source={item.branchImg} resizeMode={'contain'} />
+                <ImageVariant
+                  source={images.branches.orouba}
+                  style={{
+                    flex: 1,
+                    maxHeight: moderateScale(80),
+                    maxWidth: moderateScale(80),
+                  }}
+                  resizeMode={'contain'}
+                />
                 <View
                   style={[
                     layout.row,
                     layout.justifyBetween,
-                    layout.width70,
                     layout.itemsCenter,
+                    {
+                      flex: 3,
+                      paddingHorizontal: 13,
+                      flexDirection: isRTL ? 'row-reverse' : 'row',
+                    },
                   ]}>
                   <View>
-                    <BaseText variant={TextVariant.H3}>{item.label}</BaseText>
+                    <BaseText
+                      variant={TextVariant.H3}
+                      textAlign={isRTL ? 'right' : 'left'}>
+                      {isRTL ? item?.branchName?.ar : item?.branchName?.en}
+                    </BaseText>
                     <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
-                      {item.openingTime}
+                      {getOpeningTime(item?.scheduleList)}
                     </BaseText>
                     <View
                       style={[
                         borders.rounded_20,
                         {
                           backgroundColor: getStatusBgColor(item.status),
-                          alignSelf: 'flex-start',
+                          alignSelf: isRTL ? 'flex-end' : 'flex-start',
                         },
                         gutters.paddingHorizontal_12,
                         gutters.paddingBottom_5,
                         gutters.marginTop_10,
+                        isRTL && layout.rowReverse,
                       ]}>
                       <BaseText
                         variant={TextVariant.M}
+                        textAlign={isRTL ? 'right' : 'left'}
                         style={[
                           {
                             color: getStatusColor(item.status),
                           },
                         ]}>
-                        {item.status}
+                        {item.status?.toLocaleLowerCase()}
                       </BaseText>
                     </View>
                   </View>
-                  <TouchableOpacity
-                    onPress={() => {}}
-                    style={[layout.row, layout.center, gutters.columnGap_5]}>
-                    <BaseText
-                      variant={TextVariant.M}
-                      weight={TextWeight.Bold}
-                      color={'primary'}>
-                      Visit
-                    </BaseText>
-                    <SendIcon width={18} height={18} />
-                  </TouchableOpacity>
                 </View>
+                <TouchableOpacity
+                  onPress={() => {}}
+                  style={[
+                    layout.row,
+                    layout.center,
+                    gutters.columnGap_5,
+                    isRTL && layout.rowReverse,
+                    { flex: 1 },
+                  ]}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    weight={TextWeight.Bold}
+                    color={'primary'}>
+                    {t('visit')}
+                  </BaseText>
+                  <SendIcon
+                    width={18}
+                    height={18}
+                    style={isRTL ? { transform: [{ rotate: '270deg' }] } : {}}
+                  />
+                </TouchableOpacity>
               </View>
             ))}
           </View>
@@ -373,7 +458,7 @@ const BranchLocatorScreen =
               handleClose={() => {
                 selectCityRef.current?.close();
               }}
-              actionText={t('LocatorScreen.City')}>
+              actionText={t('city')}>
               {isLoading ? (
                 <ActivityIndicator size={'large'} />
               ) : (
@@ -410,7 +495,7 @@ const BranchLocatorScreen =
               handleClose={() => {
                 selectAreaRef.current?.close();
               }}
-              actionText={t('LocatorScreen.Area')}>
+              actionText={t('area')}>
               <SelectAreaCity
                 onChange={value => {
                   if (value) {

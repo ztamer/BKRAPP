@@ -10,3 +10,4 @@ export { default as profile } from './profile.json';
 export { default as merchant } from './merchant.json';
 export { default as process } from './process.json';
 export { default as payment } from './payment.json';
+export { default as branches } from './branches.json';

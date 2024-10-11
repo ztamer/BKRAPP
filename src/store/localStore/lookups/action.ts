@@ -5,6 +5,9 @@ import {
   GET_OFFERS_LIST_ERROR,
   GET_OFFERS_LIST,
   GET_OFFERS_LIST_SUCCESS,
+  GET_BRANCHES_LIST,
+  GET_BRANCHES_LIST_SUCCESS,
+  GET_BRANCHES_LIST_ERROR,
 } from './constant';
 
 export const getGovernorateAction = (req?: any) => ({
@@ -37,15 +40,15 @@ export const getOffersErrorAction = (error: any) => ({
 });
 
 export const getBranchesAction = () => ({
-  type: GET_OFFERS_LIST,
+  type: GET_BRANCHES_LIST,
 });
 
 export const getBranchesSuccessAction = (response: any) => ({
-  type: GET_OFFERS_LIST_SUCCESS,
+  type: GET_BRANCHES_LIST_SUCCESS,
   payload: response,
 });
 
 export const getBranchesErrorAction = (error: any) => ({
-  type: GET_OFFERS_LIST_ERROR,
+  type: GET_BRANCHES_LIST_ERROR,
   payload: error,
 });
