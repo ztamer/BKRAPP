@@ -19,22 +19,22 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);
-  const { loanId, totalAmount, loanFees } = useLoanInstallments();
+  const { loanId, totalAmountWithoutFees, loanFees } = useLoanInstallments();
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
-    totalAmount?.toString(),
+    totalAmountWithoutFees?.toString(),
   );
 
   const handlePayBtn = () => {
     if (!paymentAmount) return;
 
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-      enteredPaymentAmount: paymentAmount,
+      enteredPaymentAmount: (parseFloat(paymentAmount) + loanFees)?.toString(),
     });
   };
 
   const isPaymentAmountValid = paymentAmount
-    ? parseFloat(paymentAmount) < totalAmount &&
-      parseFloat(paymentAmount) > loanFees
+    ? parseFloat(paymentAmount) <= totalAmountWithoutFees &&
+      parseFloat(paymentAmount) >= 1
     : false;
 
   return (
@@ -61,7 +61,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
               />
               <BaseText variant={TextVariant.M} style={[fonts.bodyGray2]}>
                 {t('make_payment.allowed_amount', {
-                  x: formatCurrency(totalAmount),
+                  x: formatCurrency(totalAmountWithoutFees),
                 })}
               </BaseText>
             </View>
