@@ -25,7 +25,7 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
