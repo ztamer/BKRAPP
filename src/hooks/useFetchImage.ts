@@ -4,9 +4,9 @@ import { ImageResult } from '@/types/schemas/merchant';
 import { useCallback, useState } from 'react';
 
 export type UseFetchImageReturnType = {
-  imageData: ImageResult | null;
+  imageData: ImageResult | null; //TODO: remove all dependencies as it will be returned from handleFetch
   loading: boolean;
-  handleFetch: (fileId: string) => Promise<void>;
+  handleFetch: (fileId: string) => Promise<ImageResult | undefined>;
 };
 
 const merchantServices = new MerchantServices(globalApplicationContext);
@@ -16,16 +16,23 @@ export const useFetchImage = (): UseFetchImageReturnType => {
   const [loading, setLoading] = useState(true);
 
   // actions
-  const handleFetch = useCallback(async (fileId: string): Promise<void> => {
-    try {
-      const result = (await merchantServices.fetchImage(fileId)) as ImageResult;
-      setImageData(result);
-    } catch (error) {
-      console.error('Error fetching image data:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const handleFetch = useCallback(
+    async (fileId: string): Promise<ImageResult | undefined> => {
+      try {
+        const result = (await merchantServices.fetchImage(
+          fileId,
+        )) as ImageResult;
+        setImageData(result);
+        setLoading(false);
+        return result;
+      } catch (error) {
+        console.error('Error fetching image data:', error);
+        setLoading(false);
+        return undefined;
+      }
+    },
+    [],
+  );
 
   // result
   return {

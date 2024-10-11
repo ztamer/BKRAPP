@@ -9,6 +9,8 @@ import {
   getGovernorateErrorAction,
   getOffersSuccessAction,
   getOffersErrorAction,
+  getBranchesErrorAction,
+  getBranchesSuccessAction,
 } from './action';
 import { LookupServices } from './service';
 import {
@@ -50,9 +52,9 @@ function* fetchBranches(): Generator<any, any, any> {
       globalApplicationContext as IApplicationContext,
     );
     const response = yield lookupServices.fetchBranches();
-    yield put(getOffersSuccessAction(response));
+    yield put(getBranchesSuccessAction(response));
   } catch (e) {
-    yield put(getOffersErrorAction(e));
+    yield put(getBranchesErrorAction(e));
     LoggerService.error(e);
   }
 }
