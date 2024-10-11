@@ -1,9 +1,9 @@
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
-import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
+import { useFetchImage } from '@/hooks/useFetchImage';
 import { useTheme } from '@/theme';
-import { ImageResult, MerchantBranchDto } from '@/types/schemas/merchant';
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
@@ -25,37 +25,21 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   item,
 }) => {
   const { fonts, layout, borders, backgrounds, gutters } = useTheme();
+  const { handleFetch, imageData, loading } = useFetchImage();
 
-  const [logoData, setLogoData] = useState<ImageResult | null>(null);
-  const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
   const isHorizontal = direction === Direction.HORIZONTAL;
 
   useEffect(() => {
     if (item && item?.logo !== null) {
-      const fetchLogo = async () => {
-        try {
-          setLoadingLogo(true);
-          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(`${endpoint}/${item?.logo?.uuid}`);
-          if (response.status === 200) {
-            const result: ImageResult = await response.json();
-            setLogoData(result);
-          }
-        } catch (error) {
-          console.error('Error fetching image data:', error);
-        } finally {
-          setLoadingLogo(false);
-        }
-      };
-      fetchLogo();
+      handleFetch(item.logo?.uuid);
     }
   }, [item]);
 
   const Logo = () => {
-    if (logoData && !errorLoadingLogo) {
-      if (loadingLogo) {
+    if (imageData && !errorLoadingLogo) {
+      if (loading) {
         return (
           <SkeletonCard
             height={moderateScale(48)}
@@ -69,7 +53,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
       return (
         <FastImage
           source={{
-            uri: `data:image/png;base64,${logoData.content}`,
+            uri: `data:image/png;base64,${imageData.content}`,
             priority: FastImage.priority.normal,
           }}
           style={[styles.image, borders.rounded_8]}

@@ -12,7 +12,6 @@ import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyl
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Spacer } from '@/components/molecules';
 import { BottomSheetContainer, SafeScreen } from '@/components/template';
-import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -26,7 +25,6 @@ import {
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
-  ImageResult,
   MerchantBranchAcademicYearDto,
   MerchantBranchDetails,
   MerchantBranchDto,
@@ -61,6 +59,7 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
+import { useFetchImage } from '@/hooks/useFetchImage';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -145,8 +144,6 @@ function MerchantDetailsScreen({
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
 
-  const [logoData, setLogoData] = useState<ImageResult | null>(null);
-  const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
@@ -163,6 +160,7 @@ function MerchantDetailsScreen({
     getMerchantBranchDetailsSelector,
   );
   const { startKeyClockLogin } = useLoginScreenLogic();
+  const { handleFetch, imageData, loading } = useFetchImage();
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
@@ -206,33 +204,15 @@ function MerchantDetailsScreen({
     };
   }, []);
 
-  // TODO (MRM): This should be removed an replaced with the custom hook
   useEffect(() => {
     if (merchantBranchDetails && merchantBranchDetails?.logo) {
-      const fetchLogo = async () => {
-        try {
-          setLoadingLogo(true);
-          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(
-            `${endpoint}/${merchantBranchDetails?.logo}`,
-          );
-          if (response.status === 200) {
-            const result: ImageResult = await response.json();
-            setLogoData(result);
-          }
-        } catch (error) {
-          console.error('Error fetching image data:', error);
-        } finally {
-          setLoadingLogo(false);
-        }
-      };
-      fetchLogo();
+      handleFetch(merchantBranchDetails.logo);
     }
   }, [merchantBranchDetails]);
 
   const Logo = () => {
-    if (logoData && !errorLoadingLogo) {
-      if (loadingLogo) {
+    if (imageData && !errorLoadingLogo) {
+      if (loading) {
         return (
           <SkeletonCard
             height={moderateScale(60)}
@@ -245,7 +225,7 @@ function MerchantDetailsScreen({
       }
       return (
         <Image
-          source={{ uri: `data:image/png;base64,${logoData.content}` }}
+          source={{ uri: `data:image/png;base64,${imageData.content}` }}
           style={[styles.image, borders.rounded_8]}
           onError={e => {
             console.error('Error loading image:', e);

@@ -166,7 +166,7 @@ export class MerchantServices {
             headers: {
               Timezone: getTimezone(),
             },
-            pathVariable: { id },
+            pathVariable: id,
           },
         )
         .then((data: any) => {
