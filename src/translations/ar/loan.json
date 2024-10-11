@@ -4,23 +4,23 @@
   "Starting_Price": "سعر البداية",
   "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
-  "Apply_btn": "التقدم بطلب للحصول على قرض",
+  "Apply_btn": "قدم على قرض",
   "OrganizationDetails": {
-    "Academic_Levels": "مستوى التعليم",
+    "Academic_Levels": "المستوى التعليمي",
     "School_year": "العام الدراسي"
   },
   "SimulatorScreen": {
     "Title": "حاسبة القروض",
-    "Loan_Amount": "أحتاج إلى مبلغ تمويل قدره",
+    "Loan_Amount": "محتاج تمويل قيمنه",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
-    "description": "الرسوم والفوائد والمصاريف.",
-    "Apply_BTN": "العودة إلى المنزل",
+    "description": "عرض الرسوم والفوائد والتكاليف.",
+    "Apply_BTN": "العودة للصفحة الرئيسية",
     "Cost_Label": "التكلفة ل ",
-    "Tenure_Label": "أريد سداد المبلغ",
+    "Tenure_Label": "أحب اسدد المبلغ على",
     "Interest_Rate": "سعر الفائدة:",
-    "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
+    "Indicative_Interest_Rate": "سعر الفائدة الاسترشادي",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
-    "Monthly_Rate": "ستدفع مبلغًا شهريًا قدره",
+    "Monthly_Rate": "هتدفع مبلغ شهري قيمته",
     "Total_Amount": "إجمالي مبلغ القرض"
   },
   "LocatorScreen": {
@@ -37,9 +37,9 @@
     "Alternative_Method": "طرق الدفع البديلة"
   },
   "Buttons": {
-    "Mail": "بريد",
-    "Call": "يتصل",
-    "Web": "ويب"
+    "Mail": "بريد الكترونى",
+    "Call": "اتصل",
+    "Web": "الموقع الالكترونى"
   },
   "due_installments": "الأقساط المستحقة ({{x}})",
   "past_loans": "القروض السابقة ({{x}})",
@@ -64,7 +64,7 @@
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "القسط الخاص بك هو",
-    "requested_loan_amount": "مبلغ القرض المطلوب",
+    "requested_loan_amount": "مبلغ القرض اللي محتاجه",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
@@ -151,10 +151,6 @@
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
     },
-    "BOOKING_IN_TRANSIT": {
-      "title": "Loan Booking in Transit !",
-      "description": "You will be notified shortly once the booking is done to check your installments schedule"
-    },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "Loan enhanced! Select your plan.",
       "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
@@ -190,7 +186,7 @@
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
-    "ASSESSMENT_POOR_ISCORE": {
+    "ASSESSMENT_PRE_APPROVED_AMOUNT": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -200,7 +196,7 @@
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "Reupload Documents"
     },
-    "ENHANCED_REQUEST_UNDER_REVIEW": {
+    "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -245,5 +241,14 @@
   },
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
   "education_level": "مستوى التعليم",
-  "school_year": "العام الدراسي"
+  "school_year": "العام الدراسي",
+  "PER_ANNUM": "من 30% إلى 40% سنويا",
+  "CUSTOMER_PROFILE": "يعتمد ذلك على ملف تعريف العميل. يتم حسابه باستخدام طريقة الرصيد المتناقص حيث يتم تطبيق الفائدة على رأس المال المستحق على أساس شهري.",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} من قيمة القرض",
+  "LATE_PAYMENT": "رسوم تأخير الدفعة المستحقة",
+  "LATE_INSTALLMENT": "{{installment}} جنيه مصري / قسط متأخر",
+  "STANDING_PRINCIPAL": "{{percentage}}% من رأس المال المستحق",
+  "CLEARANCE_LETTER": "مخالصة",
+  "LIABILITY_LETTER": "خطاب الالتزامات ",
+  "EGP": "جنيه مصري"
 }

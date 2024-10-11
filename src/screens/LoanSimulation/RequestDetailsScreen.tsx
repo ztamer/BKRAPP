@@ -35,10 +35,10 @@ const RequestDetailsScreen = ({
       title={'Loan details'}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
-      {type === LoanStatusEnum.ASSESSMENT_POOR_ISCORE && (
+      {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT && (
         <SupportingDocumentsUnderReview />
       )}
-      {type === LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW && (
+      {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
         <RequestDetailsDocumented /> // to be changed with the screen
       )}
       {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (

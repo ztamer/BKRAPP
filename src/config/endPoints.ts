@@ -168,7 +168,6 @@ export const APIS = {
         url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-branch/summary/{id}`,
         method: 'GET',
         useMock: false,
-        mock: Mock.MerchantBranchDetails,
       },
       GET_LOAN_CONFIG: {
         url: `${API_BASIC_URL.PUBLIC_API}api/simulator/simulator/{name}`,

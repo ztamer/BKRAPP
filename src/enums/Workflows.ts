@@ -30,7 +30,7 @@ export const OnboardingFormTitles: Record<OnboardingForms, string> = {
   [OnboardingForms.CONGRATULATION_SCREEN_MOBILE]: '',
   [OnboardingForms.PAYMENT_PLAN]: 'Select payment plan',
   [OnboardingForms.ENHANCE_LOAN]: 'Enhance loan',
-  [OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS]: 'Enhance loan',
+  [OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS]: 'Supporting documents',
 };
 
 export const stepperMappings: {

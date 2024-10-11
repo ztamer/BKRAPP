@@ -48,6 +48,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       JSON.parse(task.form as string)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -58,15 +60,17 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           },
           queryParams: {
             processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            taskId: task?.taskId,
+            taskId,
           },
-          id: task?.taskId,
+          id: taskId,
         }),
       );
     }
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
     }, 500);
   };
 
@@ -76,6 +80,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
   const openEnhance = () => {
     releaseNavigation();
+    const { taskId } = task;
+    dispatch(BusinessProcessModule.actions.clearTask());
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -86,15 +92,17 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         },
         queryParams: {
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId: task.taskId,
+          taskId,
         },
-        id: task.taskId,
+        id: taskId,
       }),
     );
     enhanceBottomSheetRef.current?.close();
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
     }, 500);
   };
 
@@ -107,6 +115,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       setIsVisible(false);
     }, 2000);
   }, []);
+
   useEffect(() => {
     navigation.getParent()?.setOptions({
       tabBarStyle: {
@@ -118,6 +127,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
+
   return (
     <View
       style={{

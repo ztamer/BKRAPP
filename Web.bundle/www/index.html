@@ -111,6 +111,14 @@
             console.error("error onchange: ", error)
           }
         });
+        form.on('lastYearSchoolNameBottomSheet', function (data) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'lastYearSchoolNameBottomSheet', data }));
+        });
+        form.on('lastEducationLevelBottomSheet', function (data) {
+          window.ReactNativeWebView &&
+            window.ReactNativeWebView.postMessage(JSON.stringify({ eventType: 'lastEducationLevelBottomSheet', data }));
+        });
       });
       document.body.style.backgroundColor = window.bgColor;
       document.getElementById('formio').style.backgroundColor = window.bgColor;

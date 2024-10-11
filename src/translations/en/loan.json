@@ -13,7 +13,7 @@
     "Title": "Loan Calculator",
     "Loan_Amount": "I need a finance amount of",
     "Subtitle": "Set the perfect loan conditions for you",
-    "description": "Fees, Interest & Charges.",
+    "description": "View Fees, Interest & Charges.",
     "Apply_BTN": "Back to Home",
     "Cost_Label": "Cost for ",
     "Tenure_Label": "I want pay back over",
@@ -155,10 +155,6 @@
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
     },
-    "BOOKING_IN_TRANSIT": {
-      "title": "Loan Booking in Transit !",
-      "description": "You will be notified shortly once the booking is done to check your installments schedule"
-    },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "Loan enhanced! Select your plan.",
       "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
@@ -194,7 +190,7 @@
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "Upload Documents"
     },
-    "ASSESSMENT_POOR_ISCORE": {
+    "ASSESSMENT_PRE_APPROVED_AMOUNT": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -204,7 +200,7 @@
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "Reupload Documents"
     },
-    "ENHANCED_REQUEST_UNDER_REVIEW": {
+    "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",
       "description": "Your supporting documents are currently being reviewed.",
       "button_text": "View Loan Request Details"
@@ -249,5 +245,15 @@
   },
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
   "education_level": "Education Level",
-  "school_year": "School Year"
+  "school_year": "School Year",
+  "PER_ANNUM": "30% - 40% per annum",
+  "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} of loan amount",
+  "LATE_PAYMENT": "Late payment fee",
+  "LATE_INSTALLMENT": "EGP {{installment}} / late installment",
+  "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
+  "STANDING_PRINCIPAL": "{{percentage}}% of outstanding principal",
+  "CLEARANCE_LETTER": "Clearance letter",
+  "LIABILITY_LETTER": "Liability letter",
+  "EGP": "EGP"
 }
