@@ -8,7 +8,9 @@ import { useDispatch, useSelector } from 'react-redux';
 const useGetLoansMethods = () => {
   const dispatch = useDispatch();
   const loansList = useSelector(getLoansListSelector);
+
   const { user: currentUser } = useCurrentUser();
+  const identityNumber = currentUser?.userApp?.user?.identityNumber;
   const isLoanListLoading = useSelector(
     LoanModule.selectors.getLoansListLoaderSelector,
   );
@@ -22,7 +24,7 @@ const useGetLoansMethods = () => {
   };
 
   const handleRefresh = () => {
-    if (currentUser && currentUser?.userApp?.user?.identityNumber) {
+    if (currentUser && currentUser.userApp?.user?.identityNumber) {
       triggerGetLoansList(currentUser.userApp.user.identityNumber);
     }
   };
@@ -38,14 +40,10 @@ const useGetLoansMethods = () => {
   );
 
   useEffect(() => {
-    if (
-      currentUser &&
-      currentUser?.userApp?.user?.identityNumber &&
-      !loansList?.length
-    ) {
-      triggerGetLoansList(currentUser.userApp.user.identityNumber);
+    if (identityNumber && !loansList?.length) {
+      triggerGetLoansList(identityNumber);
     }
-  }, [currentUser?.userApp?.user?.identityNumber]);
+  }, [identityNumber]);
 
   return {
     loansList,

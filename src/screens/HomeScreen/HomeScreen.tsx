@@ -1,9 +1,4 @@
-import { Navigator, Pages } from '@/enums/Pages';
-import { useTheme } from '@/theme';
-import { AppScreenProps } from '@/types/navigation';
-import React, { useEffect, useRef } from 'react';
-import { BackHandler, Linking, Platform, View } from 'react-native';
-
+import { Spacer } from '@/components/molecules';
 import LoginCard from '@/components/molecules/LoginCard';
 import {
   BestDealsSection,
@@ -13,22 +8,29 @@ import {
 } from '@/components/organism';
 import QuestionCard from '@/components/organism/QuestionCard';
 import { BusinessProcessWrapper } from '@/components/template';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
+import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
+import { AlertModule } from '@/store/localStore';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { useTheme } from '@/theme';
+import { AppScreenProps } from '@/types/navigation';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { CurrentUser } from '@/types/schemas/types';
+import { useIsFocused } from '@react-navigation/native';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Linking, View } from 'react-native';
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
-import { useIsFocused } from '@react-navigation/native';
-import { Spacer } from '@/components/molecules';
-import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
+import { LoanRequest } from '@/types/schemas/loan';
 
-function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
+function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['home']);
@@ -42,26 +44,12 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const loanRequest = useSelector(getLoanRequestSelector);
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-
-  useEffect(() => {
-    if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
-      BackHandler.addEventListener('hardwareBackPress', () => {
-        return true;
-      });
-    }
-
-    return () => {
-      if (Platform.OS === 'android' && route.name === Pages.HOME_SCREEN) {
-        BackHandler.removeEventListener('hardwareBackPress', () => {
-          return true;
-        });
-      }
-    };
-  }, [navigation, route.name]);
 
   useEffect(() => {
     if (
@@ -86,9 +74,26 @@ function HomeScreen({ navigation, route }: AppScreenProps<Pages.HOME_SCREEN>) {
     }
   }, [isUserAuthenticated, loanRequest]);
 
+  useEffect(() => {
+    if (currentUser && 'error' in currentUser) {
+      // const errorUser = currentUser as unknown as {
+      //   error: string;
+      //   message: string;
+      //   provider: string;
+      // };
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: ErrorMsgTypes.Error,
+          message: 'An error has occurred while logging in. Please try again',
+        }),
+      );
+    }
+  }, [currentUser]);
+
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
+
   return (
     <BusinessProcessWrapper
       ref={scrollRef}

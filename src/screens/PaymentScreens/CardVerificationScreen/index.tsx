@@ -3,12 +3,14 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { getLoansListAction } from '@/store/localStore/loanStore/action';
 import { PaymentScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
+import { useDispatch } from 'react-redux';
 import * as env from '../../../../env.json';
 
 const CardVerificationScreen = ({
@@ -17,10 +19,11 @@ const CardVerificationScreen = ({
 }: PaymentScreenProps<Pages.CARD_VERIFICATION_PAGE>) => {
   const webViewRef = useRef<WebView>(null);
   const { user: userObject } = useCurrentUser();
-  const { amount, token } = route.params;
+  const { amount, token, loanId } = route.params;
   const [isLoading, setIsLoading] = useState(false);
   const [masterCardPaymentStatus, setMasterCardPaymentStatus] =
     useState<null | PaymentStatus>(null);
+  const dispatch = useDispatch();
   const init = async () => {
     await new Promise(resolve => {
       setTimeout(() => {
@@ -34,7 +37,16 @@ const CardVerificationScreen = ({
       init().finally(() => {
         setIsLoading?.(false);
         if (masterCardPaymentStatus === PaymentStatus.SUCCESS) {
-          navigation?.navigate(Pages.PAYMENT_CONFIRMATION);
+          if (userObject && userObject.userApp?.user?.identityNumber) {
+            dispatch(
+              getLoansListAction({
+                nid: userObject?.userApp?.user?.identityNumber,
+              }),
+            );
+          }
+          navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
+            enteredPaymentAmount: amount?.toString(),
+          });
         } else {
           navigation?.goBack();
           Alert.alert('Payment Failed', 'Payment was not successful');
@@ -62,11 +74,11 @@ const CardVerificationScreen = ({
 
   return (
     <SafeScreen>
-      {userObject?.userApp?.user?.name && (
+      {userObject && userObject.userApp?.user?.name && (
         <WebView
           ref={webViewRef}
           source={{
-            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}`,
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}&financeRequestId=${loanId}`,
           }}
           onError={(e: any) => {
             console.error(e);

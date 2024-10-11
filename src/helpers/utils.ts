@@ -1,11 +1,13 @@
 import moment from 'moment-timezone';
-import { I18nManager, Linking, Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
 import i18n from '../translations';
 import { CURRENCY } from '@/enums/Currencies';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
 
 const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
-export const { isRTL } = I18nManager;
+export const isRTL = i18next.language === Languages.AR;
 export const isIOS = Platform.OS === 'ios';
 export const arrayOfNumbers = (length: number) =>
   Array.from({ length }, (_, i) => i);

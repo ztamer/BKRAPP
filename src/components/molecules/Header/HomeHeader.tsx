@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableWithoutFeedback, View } from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -83,23 +83,34 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             { flex: 0.3 },
           ]}>
           {showSearchBtn && (
-            <TouchableOpacity
-              onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}
-              style={{ elevation: 5 }}>
-              <CustomSearchIcon
+            <TouchableWithoutFeedback
+              onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
+              <View
+                style={{
+                  elevation: 5,
+                  borderRadius: 50,
+                }}>
+                <CustomSearchIcon
+                  width={moderateScale(40)}
+                  height={moderateScale(40)}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+          )}
+          <TouchableWithoutFeedback
+            onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}
+            style={{ elevation: 5 }}>
+            <View
+              style={{
+                elevation: 5,
+                borderRadius: 50,
+              }}>
+              <CustomNotificationIcon
                 width={moderateScale(40)}
                 height={moderateScale(40)}
               />
-            </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}
-            style={{ elevation: 5 }}>
-            <CustomNotificationIcon
-              width={moderateScale(40)}
-              height={moderateScale(40)}
-            />
-          </TouchableOpacity>
+            </View>
+          </TouchableWithoutFeedback>
         </View>
       </View>
     </View>

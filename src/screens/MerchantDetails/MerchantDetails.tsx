@@ -12,7 +12,6 @@ import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyl
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Spacer } from '@/components/molecules';
 import { BottomSheetContainer, SafeScreen } from '@/components/template';
-import { APIS } from '@/config/endPoints';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -26,7 +25,6 @@ import {
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
-  ImageResult,
   MerchantBranchAcademicYearDto,
   MerchantBranchDetails,
   MerchantBranchDto,
@@ -61,6 +59,7 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
+import { useFetchImage } from '@/hooks/useFetchImage';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -140,13 +139,11 @@ function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { t } = useTranslation(['loan', 'merchant']);
+  const { t } = useTranslation(['loan', 'merchant', 'common']);
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
 
-  const [logoData, setLogoData] = useState<ImageResult | null>(null);
-  const [loadingLogo, setLoadingLogo] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
@@ -163,6 +160,7 @@ function MerchantDetailsScreen({
     getMerchantBranchDetailsSelector,
   );
   const { startKeyClockLogin } = useLoginScreenLogic();
+  const { handleFetch, imageData, loading } = useFetchImage();
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
@@ -206,33 +204,15 @@ function MerchantDetailsScreen({
     };
   }, []);
 
-  // TODO (MRM): This should be removed an replaced with the custom hook
   useEffect(() => {
     if (merchantBranchDetails && merchantBranchDetails?.logo) {
-      const fetchLogo = async () => {
-        try {
-          setLoadingLogo(true);
-          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(
-            `${endpoint}/${merchantBranchDetails?.logo}`,
-          );
-          if (response.status === 200) {
-            const result: ImageResult = await response.json();
-            setLogoData(result);
-          }
-        } catch (error) {
-          console.error('Error fetching image data:', error);
-        } finally {
-          setLoadingLogo(false);
-        }
-      };
-      fetchLogo();
+      handleFetch(merchantBranchDetails.logo);
     }
   }, [merchantBranchDetails]);
 
   const Logo = () => {
-    if (logoData && !errorLoadingLogo) {
-      if (loadingLogo) {
+    if (imageData && !errorLoadingLogo) {
+      if (loading) {
         return (
           <SkeletonCard
             height={moderateScale(60)}
@@ -245,7 +225,7 @@ function MerchantDetailsScreen({
       }
       return (
         <Image
-          source={{ uri: `data:image/png;base64,${logoData.content}` }}
+          source={{ uri: `data:image/png;base64,${imageData.content}` }}
           style={[styles.image, borders.rounded_8]}
           onError={e => {
             console.error('Error loading image:', e);
@@ -328,10 +308,9 @@ function MerchantDetailsScreen({
     }
   };
 
-  // TODO : ADD I18n
   const merchantDetailsTab = [
     {
-      label: 'Address',
+      label: t('common:merchantDetailsTab.address'), // Translated label
       description: merchantBranchDetails?.address,
       icon: (
         <TouchableOpacity
@@ -355,20 +334,20 @@ function MerchantDetailsScreen({
       },
     },
     {
-      label: 'Curriculum',
+      label: t('common:merchantDetailsTab.curriculum'), // Translated label
       description: merchantBranchDetails?.curriculums?.join(', '),
     },
     {
-      label: 'Grades',
+      label: t('common:merchantDetailsTab.grades'), // Translated label
       description: merchantBranchDetails?.strGrades,
       expand: true,
     },
     {
-      label: 'Number of students',
+      label: t('common:merchantDetailsTab.numberOfStudents'), // Translated label
       description: merchantBranchDetails?.studentNumber,
     },
     {
-      label: 'Annual fees',
+      label: t('common:merchantDetailsTab.annualFees'), // Translated label
       description: `EGP ${
         new Intl.NumberFormat('EGP')
           .format(merchantBranchDetails?.minimumFees ?? 0)
@@ -381,7 +360,7 @@ function MerchantDetailsScreen({
       expand: true,
     },
     {
-      label: 'Admission start date',
+      label: t('common:merchantDetailsTab.admissionStartDate'), // Translated label
       description: merchantBranchDetails?.admissionStartDate
         ? new Date(merchantBranchDetails?.admissionStartDate).toLocaleString(
             'en-US',
@@ -439,8 +418,9 @@ function MerchantDetailsScreen({
                 gutters.marginTop_24,
                 layout.justifyBetween,
                 layout.fullWidth,
+                isRTL && layout.rowReverse,
               ]}>
-              <View style={[layout.width80]}>
+              <View style={[gutters.marginHorizontal_10]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
                   {isRTL
                     ? merchantBranchDetails?.nameAr
@@ -580,8 +560,9 @@ function MerchantDetailsScreen({
                           justifyContent: 'space-between',
                           alignItems: 'center',
                         },
+                        isRTL && layout.rowReverse,
                       ]}>
-                      <View style={{ flex: 1 }}>
+                      <View style={isRTL && { flex: 1 }}>
                         <BaseText
                           weight={TextWeight.Regular}
                           style={{
@@ -591,11 +572,15 @@ function MerchantDetailsScreen({
                         </BaseText>
                       </View>
                       <View
-                        style={{
-                          flex: tab?.expand ? 2 : 1,
-                          flexDirection: 'row',
-                          justifyContent: 'flex-end',
-                        }}>
+                        style={[
+                          {
+                            flex: tab?.expand ? 2 : 1,
+                            flexDirection: 'row',
+                          },
+                          !isRTL && {
+                            justifyContent: 'flex-end',
+                          },
+                        ]}>
                         <BaseText
                           variant={TextVariant.M}
                           weight={TextWeight.Bold}
@@ -670,10 +655,16 @@ function MerchantDetailsScreen({
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
               {/* TODO (MRM): Add the translation and i18n here */}
               <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                Tuition fees
+                {t('common:TUITION_FEES')}
               </BaseText>
 
-              <View style={[layout.row, layout.justifyBetween, { gap: 10 }]}>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  { gap: 10 },
+                  isRTL && layout.rowReverse,
+                ]}>
                 {curriculums && (
                   <SelectComponent
                     label={t('OrganizationDetails.Academic_Levels')}
@@ -706,7 +697,9 @@ function MerchantDetailsScreen({
             ]}>
             {selectedAcademicLevel && (
               <>
-                <BaseText variant={TextVariant.M}>Tuition fee range</BaseText>
+                <BaseText variant={TextVariant.M}>
+                  {t('common:merchantDetailsTab.tuitionFeeRange')}
+                </BaseText>
                 <View
                   style={[
                     layout.row,
@@ -798,6 +791,7 @@ function MerchantDetailsScreen({
             defaultValue={selectedCurriculum}
             onChange={value => {
               setSelectedCurriculum(value);
+              setSelectedAcademicYear('');
               setTimeout(() => {
                 educationLevelSheetRef.current?.close();
               }, 1000);

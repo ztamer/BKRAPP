@@ -34,7 +34,7 @@ function TipsScreen() {
   const { layout, gutters, fonts, images, backgrounds } = useTheme();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
-  const { t } = useTranslation(['common']);
+  const { t } = useTranslation(['common', 'welcome']);
   const handleButtonPress = () => {
     if (progressIndex === 2) {
       setOnBoarding(true);
@@ -54,34 +54,28 @@ function TipsScreen() {
       id: 1,
       imagePath: images.tips.tip_1,
       imageContentPath: images.tips.illustration_tip_1,
-      titleAR: 'استكشاف بلا حدود',
-      descriptionAR:
-        'انغمس في مجموعتنا الواسعة من معاملات المنتجات مع الآخرين.',
-      title: 'Live your life,\na slice at a time',
-      description:
-        "Invest in your children's future now with our convenient loan options.",
+      title: t('welcome:tips.1.title'),
+      description: t('welcome:tips.1.description'),
+      titleAR: t('welcome:tips.1.title'),
+      descriptionAR: t('welcome:tips.1.description'),
     },
     {
       id: 2,
       imagePath: images.tips.tip_2,
       imageContentPath: images.tips.illustration_tip_2,
-      titleAR: 'خطط سداد مرنة',
-      descriptionAR:
-        'قم بتخصيص مدفوعاتك لتناسب ميزانيتك. سواء كان ذلك أسبوعيًا، أو نصف أسبوعي، أو شهريًا - فأنت المسيطر.',
-      title: 'Flexible payment plans for you.',
-      description:
-        'Our flexible payment plans make education financing hassle-free.',
+      title: t('welcome:tips.2.title'),
+      description: t('welcome:tips.2.description'),
+      titleAR: t('welcome:tips.2.title'),
+      descriptionAR: t('welcome:tips.2.description'),
     },
     {
       id: 3,
       imagePath: images.tips.tip_3,
       imageContentPath: images.tips.illustration_tip_3,
-      titleAR: 'التحقق السريع',
-      descriptionAR:
-        'احصل على التحقق بسرعة مع بنك أبوظبي الأول. ابدأ الدراسة عاجلاً، لا داعي للانتظار',
-      title: 'Track installments with ease.',
-      description:
-        'Keep track of your loan information from any location, at any time.',
+      title: t('welcome:tips.3.title'),
+      description: t('welcome:tips.3.description'),
+      titleAR: t('welcome:tips.3.title'),
+      descriptionAR: t('welcome:tips.3.description'),
     },
   ];
 

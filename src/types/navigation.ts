@@ -22,7 +22,6 @@ export type ApplicationStackParamList = {
   [Pages.NO_NETWORK]: undefined;
   [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
-  [Pages.USER_INFORMATION_SCREEN]: undefined;
   [Pages.LOAN_SIMULATION_SCREEN]: {
     isDoneScanning?: boolean;
     isDoneEnhancingPoor?: boolean;
@@ -40,7 +39,7 @@ export type ApplicationStackParamList = {
 export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
   [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
-    loan: Loan;
+    loan?: Loan;
     type?: LoanStatusEnum;
   };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
@@ -88,11 +87,15 @@ export type PaymentLoansStackParamList = {
   [Pages.PAYMENT_PAGE]: {
     saveCard?: boolean;
     isTestPayment?: boolean;
+    enteredPaymentAmount?: string;
   };
-  [Pages.PAYMENT_CONFIRMATION]: undefined;
+  [Pages.PAYMENT_CONFIRMATION]: {
+    enteredPaymentAmount: string;
+  };
   [Pages.CARD_VERIFICATION_PAGE]: {
     token: string;
     amount: number;
+    loanId: number;
   };
 };
 

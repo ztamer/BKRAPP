@@ -26,15 +26,14 @@ export enum LoanStatusEnum {
   REJECTED = 'REJECTED',
   BLOCKED = 'BLOCKED',
   EXPIRED = 'EXPIRED',
-  ASSESSMENT_POOR_ISCORE = 'ASSESSMENT_POOR_ISCORE',
+  ASSESSMENT_PRE_APPROVED_AMOUNT = 'ASSESSMENT_PRE_APPROVED_AMOUNT',
   RETURNED_TO_CUSTOMER = 'RETURNED_TO_CUSTOMER',
   ENHANCEMENT_REQUEST_UNDER_REVIEW = 'ENHANCEMENT_REQUEST_UNDER_REVIEW',
   ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION = 'ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION',
-  ENHANCED_REQUEST_UNDER_REVIEW = 'ENHANCED_REQUEST_UNDER_REVIEW',
+  ENHANCE_UNDER_REVIEW = 'ENHANCE_UNDER_REVIEW',
   REJECTED_ENHANCE_LOAN = 'REJECTED_ENHANCE_LOAN',
   ENHANCED_PRE_APPROVED_AMOUNT = 'ENHANCED_PRE_APPROVED_AMOUNT',
   INITIAL_PRE_APPROVED_AMOUNT = 'INITIAL_PRE_APPROVED_AMOUNT',
-  BOOKING_IN_TRANSIT = 'BOOKING_IN_TRANSIT',
   GENERATE_CONTRACT = 'GENERATE_CONTRACT',
   UPLOAD_CONTRACT = 'UPLOAD_CONTRACT',
   SIGN_CONTRACT = 'SIGN_CONTRACT',
@@ -48,7 +47,11 @@ export enum LoanStatusEnum {
 
 export const useLoanAlertProps = (
   loan: LoanRequest,
-  props: { presentEnhanceToast?: () => void; presentRequiredDocs?: () => void },
+  props: {
+    presentEnhanceToast?: () => void;
+    presentRequiredDocs?: () => void;
+    presentPoorRequiredDocs?: () => void;
+  },
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
   const { layout, gutters, colors } = useTheme();
@@ -114,8 +117,8 @@ export const useLoanAlertProps = (
           navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
         break;
       }
-      case LoanStatusEnum.ASSESSMENT_POOR_ISCORE:
-      case LoanStatusEnum.ENHANCED_REQUEST_UNDER_REVIEW:
+      case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT:
+      case LoanStatusEnum.ENHANCE_UNDER_REVIEW:
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION: {
         statusProps.status = AlertCardStatusEnum.PENDING;
         statusProps.onButtonPress = () =>
@@ -135,10 +138,6 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             { loan, type: loan.status },
           );
-        break;
-      }
-      case LoanStatusEnum.BOOKING_IN_TRANSIT: {
-        statusProps.status = AlertCardStatusEnum.SCHEDULED;
         break;
       }
       case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT: {
@@ -192,6 +191,10 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
+          if (loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR') {
+            props?.presentPoorRequiredDocs?.();
+            return;
+          }
           props?.presentEnhanceToast?.();
         };
         break;

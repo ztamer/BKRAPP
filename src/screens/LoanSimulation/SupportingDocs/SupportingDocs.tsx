@@ -12,6 +12,7 @@ import { SectionList, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import SingleSupportingDocItem from './SingleSupportingDocItem';
 import AccordionWithButton from '@/components/organism/AccordionWithButton';
+import { isRTL } from '@/helpers/utils';
 
 const SupportingDocs = () => {
   const dispatch = useDispatch();
@@ -34,7 +35,7 @@ const SupportingDocs = () => {
 
     const grouped = suppDocs.reduce(
       (acc: Record<string, SupportingDocument[]>, doc: SupportingDocument) => {
-        const { category } = doc;
+        const { category } = doc.metaData;
         if (!acc[category]) {
           acc[category] = [];
         }
@@ -68,8 +69,11 @@ const SupportingDocs = () => {
           )}
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           renderSectionHeader={({ section: { title } }) => (
-            <View style={[gutters.marginVertical_20]}>
-              <Text style={[fonts.bold, fonts.size_16]}>{title}</Text>
+            <View
+              style={[gutters.marginVertical_20, isRTL && layout.rowReverse]}>
+              <Text style={[fonts.bold, fonts.size_16]}>
+                {t(`supporting_documents.categories.${title}`, title)}
+              </Text>
             </View>
           )}
         />

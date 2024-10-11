@@ -1,10 +1,10 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
-import { APIS } from '@/config/endPoints';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { isRTL } from '@/helpers/utils';
+import { useFetchImage } from '@/hooks/useFetchImage';
 import { useTheme } from '@/theme';
-import { ImageResult, MerchantBranchDto } from '@/types/schemas/merchant';
+import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -22,34 +22,19 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
   item,
 }) => {
-  const [logoData, setLogoData] = useState<ImageResult | null>(null);
-  const [loadingLogo, setLoadingLogo] = useState(false);
+  const { handleFetch, imageData, loading } = useFetchImage();
+
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
 
   useEffect(() => {
     if (item && item?.logo?.uuid !== undefined) {
-      const fetchLogo = async () => {
-        try {
-          setLoadingLogo(true);
-          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(`${endpoint}/${item?.logo?.uuid}`);
-          if (response.status === 200) {
-            const result: ImageResult = await response.json();
-            setLogoData(result);
-          }
-        } catch (error) {
-          console.error('Error fetching image data:', error);
-        } finally {
-          setLoadingLogo(false);
-        }
-      };
-      fetchLogo();
+      handleFetch(item.logo.uuid);
     }
   }, [item]);
 
   const Logo = () => {
-    if (logoData && !errorLoadingLogo) {
-      if (loadingLogo) {
+    if (imageData && !errorLoadingLogo) {
+      if (loading) {
         return (
           <SkeletonCard
             height={moderateScale(48)}
@@ -62,7 +47,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
       }
       return (
         <Image
-          source={{ uri: `data:image/png;base64,${logoData.content}` }}
+          source={{ uri: `data:image/png;base64,${imageData.content}` }}
           style={[styles.image, borders.rounded_8]}
           onError={e => {
             console.error('Error loading image:', e);

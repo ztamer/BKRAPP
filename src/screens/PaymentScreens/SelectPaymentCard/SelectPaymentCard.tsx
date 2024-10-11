@@ -75,22 +75,11 @@ const SelectPaymentCard = ({
       card => card?.id === +selectedCard,
     )?.token;
     if (!cardToken) return;
-    Alert.alert(
-      'Under development',
-      'Payment with saved cards is not yet fully implemented, use Pay with another/new card option instead.',
-      [
-        {
-          text: 'Continue',
-          onPress: () => {
-            navigation.navigate(Pages.CARD_VERIFICATION_PAGE, {
-              token: cardToken,
-              amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),
-            });
-          },
-        },
-        { text: 'Cancel' },
-      ],
-    );
+    navigation.navigate(Pages.CARD_VERIFICATION_PAGE, {
+      token: cardToken,
+      amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),
+      loanId,
+    });
   };
 
   const handlePayWithNewCard = () => {
@@ -103,6 +92,7 @@ const SelectPaymentCard = ({
       setTimeout(() => {
         navigation.navigate(Pages.PAYMENT_PAGE, {
           saveCard: intObjPayment?.saveCard,
+          enteredPaymentAmount,
         });
       }, 1000);
     }

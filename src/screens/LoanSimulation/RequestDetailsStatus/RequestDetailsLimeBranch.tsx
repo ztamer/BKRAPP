@@ -37,6 +37,7 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
+import { isRTL } from '@/helpers/utils';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -47,7 +48,7 @@ export default function RequestDetailsLimeBranch({
   const loanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
   const ref = useRef<BottomSheetModal>();
-  const { t } = useTranslation();
+  const { t } = useTranslation('process');
 
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
@@ -81,8 +82,11 @@ export default function RequestDetailsLimeBranch({
         ]}>
         <BankIconRequest />
         <Text style={styles.buttonText}>
-          Visit nearest Lime branch{' '}
-          <Text style={[fonts.bold]}>within 30 days.</Text>
+          {t('LIME_BRANCH.VISIT_BRANCH')}
+          <Text style={[fonts.bold]}>
+            {' '}
+            {t('LIME_BRANCH.VISIT_BRANCH_LIMIT')}
+          </Text>
         </Text>
       </View>
 
@@ -95,18 +99,20 @@ export default function RequestDetailsLimeBranch({
                 fonts.bold,
                 { lineHeight: moderateScale(28) },
               ]}>
-              {`Congratulations, ${firstName}! Your loan has been approved!`}
+              {t('LIME_BRANCH.CONGRATULATIONS', { firstName })}
             </Text>
 
             <Text style={[fonts.size_16, { color: '#565656' }]}>
-              Approved loan amount
+              {t('LIME_BRANCH.APPROVED_LOAN_AMOUNT')}
             </Text>
           </View>
+
           <View style={[layout.row, { marginTop: -5 }]}>
             <Text style={[fonts.size_40, fonts.bold]}>
               {amount}
               <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
             </Text>
+
             <ImageVariant
               source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
               resizeMode={'contain'}
@@ -130,22 +136,21 @@ export default function RequestDetailsLimeBranch({
             { lineHeight: moderateScale(24), color: '#565656' },
             gutters.marginHorizontal_10,
           ]}>
-          Please visit the nearest Lime branch{' '}
-          <Text style={[fonts.bold]}>before 20 Oct. </Text>
-          with the following documents:
+          {t('LIME_BRANCH.VISIT_BRANCH_WITH_DOCS')}
         </Text>
 
         <View style={styles.documentContainerStyle}>
-          <View style={styles.documentStyle}>
+          <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
             <FabBadgeIcon style={{ height: 24, width: 24 }} />
             <Text style={[fonts.bold, fonts.size_16]}>
-              Valid personal National ID
+              {t('LIME_BRANCH.VALID_NATIONAL_ID')}
             </Text>
           </View>
-          <View style={styles.documentStyle}>
+
+          <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
             <FabFileIcon style={{ height: 24, width: 24 }} />
             <Text style={[fonts.bold, fonts.size_16]}>
-              Original school payment request
+              {t('LIME_BRANCH.SCHOOL_PAYMENT_REQUEST')}
             </Text>
             <TouchableOpacity
               onPress={() => {
@@ -155,11 +160,12 @@ export default function RequestDetailsLimeBranch({
               <InfoIcon height={15} width={15} />
             </TouchableOpacity>
           </View>
+
           {loanSupportingDocs?.length !== 0 && (
-            <View style={styles.documentStyle}>
+            <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
               <FabFileIcon style={{ height: 24, width: 24 }} />
               <Text style={[fonts.bold, fonts.size_16]}>
-                Loan supporting documents
+                {t('LIME_BRANCH.LOAN_SUPPORTING_DOCS')}
               </Text>
               <TouchableOpacity
                 onPress={() => {
@@ -171,30 +177,29 @@ export default function RequestDetailsLimeBranch({
             </View>
           )}
         </View>
-
-        <View
-          style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
-        />
-
-        <LoanDetailsItem />
-
-        <View
-          style={[
-            layout.fullWidth,
-            { height: 4, backgroundColor: '#DEEBED' },
-            gutters.marginTop_15,
-          ]}
-        />
       </View>
+      <View
+        style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
+      />
+
+      <LoanDetailsItem />
+      <View
+        style={[
+          layout.fullWidth,
+          { height: 4, backgroundColor: '#DEEBED' },
+          gutters.marginTop_15,
+        ]}
+      />
       <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
         <TouchableOpacity
           onPress={handleToggleAccordion}
           style={[gutters.marginBottom_30]}>
           <DetailsSection
-            title={'Request details'}
+            title={t('LIME_BRANCH.REQUEST_DETAILS')}
             isAccordionOpen={isAccordionOpen}
           />
         </TouchableOpacity>
+
         <Accordion
           ref={loanDetailsAccordionRef}
           style={[gutters.rowGap_5]}
@@ -212,6 +217,7 @@ export default function RequestDetailsLimeBranch({
           ]}
         />
       )}
+
       <SupportingDocs />
 
       <View style={[layout.fullWidth, layout.center, gutters.marginTop_30]}>
@@ -223,7 +229,7 @@ export default function RequestDetailsLimeBranch({
           onPress={() => {
             navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
           }}
-          label={'Find Nearest Branch'}
+          label={t('LIME_BRANCH.FIND_NEAREST_BRANCH')}
         />
       </View>
 
@@ -242,7 +248,7 @@ export default function RequestDetailsLimeBranch({
             handleClose={() => {
               ref?.current?.close();
             }}
-            actionText={t('Original school payment req.')}>
+            actionText={t('LIME_BRANCH.SCHOOL_REQUEST_PAYMENT')}>
             <View
               style={[
                 layout.fullWidth,
@@ -250,9 +256,7 @@ export default function RequestDetailsLimeBranch({
                 gutters.rowGap_15,
               ]}>
               <BaseText color={'gray500'} style={fonts.size_16}>
-                {t(
-                  'Original school payment request is the proof of student enrollment in school.',
-                )}
+                {t('LIME_BRANCH.SCHOOL_PAYMENT_INFO')}
               </BaseText>
             </View>
           </CombinedHeaderLayout>

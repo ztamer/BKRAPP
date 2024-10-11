@@ -151,6 +151,12 @@ const FormIo: FunctionComponent<Props> = ({
             case 'customEvent':
               onCustomEvent(receivedData?.data?.type, receivedData?.data);
               break;
+            case 'lastYearSchoolNameBottomSheet':
+              onCustomEvent(receivedData?.eventType, receivedData?.data);
+              break;
+            case 'lastEducationLevelBottomSheet':
+              onCustomEvent(receivedData?.eventType, receivedData?.data);
+              break;
 
             default:
               LoggerService.log('received msg from formIO webView', eventType);

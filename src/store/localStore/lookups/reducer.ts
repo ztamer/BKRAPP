@@ -5,10 +5,18 @@ import {
   GET_GOVERNORATE_LIST,
   GET_GOVERNORATE_LIST_SUCCESS,
   GET_GOVERNORATE_LIST_ERROR,
+  GET_OFFERS_LIST,
+  GET_OFFERS_LIST_SUCCESS,
+  GET_OFFERS_LIST_ERROR,
+  GET_BRANCHES_LIST,
+  GET_BRANCHES_LIST_SUCCESS,
+  GET_BRANCHES_LIST_ERROR,
 } from './constant';
 
 const initialState = {
   gervornateList: null,
+  offers: null,
+  branches: null,
   loading: false,
   error: null,
 };
@@ -26,6 +34,31 @@ export const lookupReducer = produce(
         draft.loading = false;
         break;
       case GET_GOVERNORATE_LIST_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
+      case GET_OFFERS_LIST:
+        draft.loading = true;
+        break;
+      case GET_OFFERS_LIST_SUCCESS:
+        draft.offers = action.payload;
+        draft.loading = false;
+        break;
+
+      case GET_OFFERS_LIST_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
+      case GET_BRANCHES_LIST:
+        draft.loading = true;
+        break;
+      case GET_BRANCHES_LIST_SUCCESS:
+        draft.branches = action.payload;
+        draft.loading = false;
+        break;
+      case GET_BRANCHES_LIST_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

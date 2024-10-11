@@ -17,8 +17,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
       id: 1,
       illustration: images.HowItWorks.howItWorks_1,
       titleEn: 'Choose your desired entity',
-      titleAr:
-        'اختر من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',
+      titleAr: 'اختر الكيان المطلوب',
       descriptionEn: `Select a wide range of schools and universities with a diverse educational systems`,
       descriptionAr:
         'اختر من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',

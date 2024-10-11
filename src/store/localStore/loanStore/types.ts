@@ -118,7 +118,19 @@ export interface LoanSchedule {
   totalRepayment: number;
   penaltyDue: number | null;
   status: InstallmentStatus;
-  dueDays?: number; //? To be added (Absolute int)
+  dueDays?: number;
+  remainingPaymentAmount: number;
+  paymentLoan: PaymentLoan[];
+}
+
+export interface PaymentLoan {
+  receiptNumber: string;
+  amount: number;
+  principal: number;
+  interest: number;
+  penalty: number;
+  paymentStatus: PaymentStatus;
+  paymentDate: string;
 }
 
 export interface ILoanDetails {
@@ -137,6 +149,7 @@ export interface IGetLoanDetailsRequest {
 export interface IStartPaymentSession {
   amount: string;
   saveCard?: boolean;
+  loanId?: number;
 }
 
 export interface IStartPaymentSessionResponse extends IStartPaymentSession {

@@ -30,10 +30,14 @@ import {
   LookupModule,
   UserIdentityModule,
 } from '@/store/localStore';
-import { KeyboardAvoidingView, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import {
+  BottomSheetModal,
+  BottomSheetScrollView,
+  BottomSheetView,
+} from '@gorhom/bottom-sheet';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
@@ -52,9 +56,16 @@ import {
   ProcessErrorExitReason,
   exceptionProcessErrorEnum,
 } from './FeedbackScreens/ProcessErrorScreen';
-import { checkTaskNameToEnableStepper } from '../Scanner/UserInformationScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
+import SelectLastYearSchoolName from './BottomSheetsContent/SelectLastYearSchoolName';
+import SelectLastEducationLevel from './BottomSheetsContent/SelectLastEducationLevel';
+import { CloseIcon, BackArrowIcon } from '@/components/atoms/Icons';
+import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { FactorType } from '@/store/localStore/loanStore/types';
+import { BaseButton } from '@/components/atoms';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -63,6 +74,28 @@ type SuccessScreenPages =
   | Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS
   | Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN;
 
+const checkTaskNameToEnableStepper = (taskFn: any) => {
+  const formObj =
+    typeof taskFn?.form === 'string'
+      ? JSON.parse(taskFn.form as string)
+      : taskFn.form;
+  const taskName = formObj?.name;
+  switch (taskName) {
+    case OnboardingForms.VALIFY_FORM:
+    case OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM:
+    case OnboardingForms.LOAN_ENHANCEMENT_DOCUMENTS:
+    case OnboardingForms.APPLICANT_DETAILS_V0:
+      return true;
+      break;
+    case OnboardingForms.CONGRATULATION_SCREEN_MOBILE:
+      return false;
+      break;
+    default:
+      return false;
+      break;
+  }
+};
+
 const LoanSimulationScreen = ({
   navigation,
   route,
@@ -70,17 +103,49 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const { t } = useTranslation();
-  const { layout, common, backgrounds, colors, gutters } = useTheme();
+  const { layout, common, backgrounds, colors, gutters, fonts } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
   const editAddressRef = useRef<BottomSheetModal>(null);
   const triggerInterestRate = useRef<BottomSheetModal>(null);
-
-  const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
+  const lastEducationLevelBottomSheetRef = useRef<BottomSheetModal>(null);
+  const lastYearSchoolNameBottomSheetRef = useRef<BottomSheetModal>(null);
+  const triggerIndicativeInterestRate = useRef<BottomSheetModal>(null);
+  const triggerTotalLoanAmount = useRef<BottomSheetModal>(null);
+  const triggerGoBack = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
+  // This section is used for the factors and calculator configuration
+
+  const calculatorConfig = useSelector(getCalculatorSelector);
+
+  const extractFactor = (
+    factorName: string,
+  ): { startValue: string; endValue: string } | string | undefined => {
+    const factor = calculatorConfig?.factors?.find(
+      factorItem => factorItem?.name === factorName,
+    );
+
+    if (!factor) {
+      return undefined;
+    }
+    if (factor?.type === FactorType.IntervalFactor) {
+      const { startValue, endValue } = factor;
+      return { startValue, endValue };
+    }
+    if (factor?.type === FactorType.UniqueValueFactor) {
+      return factor?.value;
+    }
+    return undefined;
+  };
+
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
+
+  // end of factors and calculator configuration
+
+  const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
@@ -92,17 +157,23 @@ const LoanSimulationScreen = ({
     BusinessProcessModule.selectors.continueProcessErrorSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
+
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
-      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN,
+      currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN &&
+      currentOnboardingStep !==
+        OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
   );
-  const finalLoaderSelector = useSelector(getFinalLoaderSelector);
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
     editAddress: () => editAddressRef?.current?.present(),
     triggerInterestRateEvent: () => triggerInterestRate?.current?.present(),
+    triggerIndicativeInterestRate: () =>
+      triggerIndicativeInterestRate?.current?.present(),
+    triggerTotalLoanAmount: () => triggerTotalLoanAmount?.current?.present(),
     triggerTermsAndConditions: () => termsAndConditionsRef?.current?.present(),
     recalculatePaymentPlan: (receivedData: any) => {
       setUserData((prev: any) => ({
@@ -113,6 +184,12 @@ const LoanSimulationScreen = ({
         },
         school_fees: Number(receivedData?.data?.school_fees),
       }));
+    },
+    lastYearSchoolNameBottomSheet: () => {
+      lastYearSchoolNameBottomSheetRef?.current?.present();
+    },
+    lastEducationLevelBottomSheet: () => {
+      lastEducationLevelBottomSheetRef?.current?.present();
     },
   };
   const title =
@@ -127,6 +204,14 @@ const LoanSimulationScreen = ({
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
+    fetchSchoolsList,
+    schoolsList,
+    academicYear,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+    lastAcademicYearId,
+    lastMerchantBranchId,
+    defaultAcademicYears,
   } = useOnboardingDataMapper(customEvents);
 
   useEffect(() => {
@@ -135,7 +220,18 @@ const LoanSimulationScreen = ({
         name: 'ACCOUNT REGISTRATION AND USE',
       }),
     );
+    return () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: tabNavigatorStyles.tabBarStyle,
+      });
+    };
   }, []);
+
+  useEffect(() => {
+    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+      fetchSchoolsList();
+    }
+  }, [currentOnboardingStep]);
 
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
@@ -149,6 +245,7 @@ const LoanSimulationScreen = ({
       ) {
         dispatch(setFinalLoaderAction(false));
         releaseNavigation();
+
         setTimeout(() => {
           navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
         }, 500);
@@ -234,7 +331,7 @@ const LoanSimulationScreen = ({
         };
         releaseNavigation();
         setTimeout(() => {
-          navigation.navigate(
+          navigation.replace(
             successScreenMap[task?.successScreen as SuccessScreenKey],
           );
         }, 500);
@@ -292,10 +389,6 @@ const LoanSimulationScreen = ({
         },
       });
     }
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
   }, [navigation, currentOnboardingStep]);
 
   const setStepperObj = (
@@ -323,21 +416,7 @@ const LoanSimulationScreen = ({
   const customBackAction =
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       ? () => {
-          dispatch(
-            BusinessProcessModule.actions.continueProcessAction({
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              request: {
-                additionalData: {
-                  back: 'true',
-                },
-              },
-              queryParams: {
-                processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-                taskId: task && task?.taskId,
-              },
-              id: task && task?.taskId,
-            }),
-          );
+          triggerGoBack?.current?.present();
         }
       : undefined;
 
@@ -411,32 +490,242 @@ const LoanSimulationScreen = ({
         name={Modals.EDIT_ADDRESS}
         ref={editAddressRef}
         enableDismissOnClose
-        onDismiss={() =>
-          editAddressRef &&
-          editAddressRef.current &&
-          editAddressRef.current.close()
-        }
+        onDismiss={() => editAddressRef?.current?.close()}
+        snapPoints={['72%']}>
+        <CombinedHeaderLayout
+          isLoading={false}
+          handleClose={() => editAddressRef?.current?.close()}
+          actionText={'Edit Address'}>
+          <EditAddress
+            defaultGov={task?.data?.form_governorate}
+            governorateList={governorateList}
+            updateAddressData={updateAddressData}
+          />
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
+
+      {/* lastYearSchoolName BottomSheet */}
+      <BottomSheetContainer
+        name={Modals.LAST_YEAR_SCHOOL_NAME}
+        ref={lastYearSchoolNameBottomSheetRef}
+        enableDismissOnClose
+        onDismiss={() => lastYearSchoolNameBottomSheetRef?.current?.close()}
         snapPoints={['60%']}>
-        <BottomSheetView>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => editAddressRef?.current?.close()}
-            actionText={'Edit Address'}>
-            <View style={layout.fullHeight}>
-              <EditAddress
-                defaultGov={task?.data?.form_governorate}
-                governorateList={governorateList}
-                updateAddressData={updateAddressData}
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(20) }]}>
+            {t('merchant:select_last_year_school')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => lastYearSchoolNameBottomSheetRef.current?.close()}
+              style={[layout.center]}
+            />
+          </View>
+        </View>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
+          <SelectLastYearSchoolName
+            onChange={value => {
+              if (value) handleLastYearSchoolSelection(value);
+              setTimeout(() => {
+                lastYearSchoolNameBottomSheetRef?.current?.close();
+              }, 1000);
+            }}
+            defaultValue={lastMerchantBranchId}
+            options={
+              schoolsList
+                ? schoolsList?.map((item: MerchantBranch) => ({
+                    value: item.id,
+                    key: item.merchant.nameEn,
+                  }))
+                : []
+            }
+          />
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      {/* lastEducationLevelBottomSheet */}
+      <BottomSheetContainer
+        name={Modals.LAST_EDUCATION_LEVEL}
+        ref={lastEducationLevelBottomSheetRef}
+        enableDismissOnClose
+        onDismiss={() => lastEducationLevelBottomSheetRef?.current?.close()}
+        snapPoints={['60%']}>
+        <View
+          style={[
+            gutters.paddingHorizontal_20,
+            layout.row,
+            layout.justifyBetween,
+          ]}>
+          <BaseText
+            weight={TextWeight.Bold}
+            textAlign={'left'}
+            style={[{ fontSize: moderateScale(20) }]}>
+            {t('merchant:select_last_year_school_grade')}
+          </BaseText>
+          <View style={[{ alignSelf: 'center' }]}>
+            <CloseIcon
+              height={moderateScale(20)}
+              width={moderateScale(20)}
+              onPress={() => lastEducationLevelBottomSheetRef.current?.close()}
+              style={[layout.center]}
+            />
+          </View>
+        </View>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
+          <SelectLastEducationLevel
+            defaultValue={lastAcademicYearId?.toString()}
+            onChange={value => {
+              if (value) handleLastEducationLevelSelection(value);
+              setTimeout(() => {
+                lastEducationLevelBottomSheetRef?.current?.close();
+              }, 1000);
+            }}
+            options={
+              defaultAcademicYears && defaultAcademicYears.length !== 0
+                ? defaultAcademicYears
+                : academicYear ?? []
+            }
+          />
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      {/* Total Loan amount bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.TOTAL_LOAN_AMOUNT}
+        ref={triggerTotalLoanAmount}
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        enableDismissOnClose
+        backDropColor={'black'}
+        onDismiss={() => {}}
+        snapPoints={['50%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Total_Amount')}
+          isLoading={false}
+          handleClose={() => triggerTotalLoanAmount?.current?.close()}>
+          <View style={gutters.marginHorizontal_16}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              This is the amount adjusted to cover both your desired disbursed
+              amount and the{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage ?? 0) * 100}%
+              </Text>{' '}
+              admin fee.
+              {'\n'}
+            </BaseText>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              For example, if you need EGP 10,000 disbursed to you, your total
+              loan amount is adjusted to approximately EGP 10,256.41. After the
+              2.5% fee (EGP 256.41) is deducted, you will receive a disbursed
+              amount of EGP 10,000.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
+
+      {/* Indicative Interest Rate bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.INDICATIVE_INTEREST_RATE}
+        ref={triggerIndicativeInterestRate}
+        enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        snapPoints={['40%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
+          isLoading={false}
+          handleClose={() => {
+            triggerIndicativeInterestRate?.current?.close();
+          }}>
+          <View style={gutters.paddingHorizontal_14}>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              The actual interest rate for your loan will be determined at the
+              time of loan booking, depending on your profile.{'\n'}
+            </BaseText>
+            <BaseText
+              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+              This rate is applied to the total loan amount, including the
+              desired disbursed amount and the
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage ?? 0) * 100}%
+              </Text>{' '}
+              admin fee.
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetContainer>
+
+      {/* Go back bottomsheet */}
+      <BottomSheetContainer
+        name={Modals.GO_BACK}
+        ref={triggerGoBack}
+        enableDismissOnClose
+        indicatorStyle={{ backgroundColor: '#DEEBED' }}
+        snapPoints={['40%']}>
+        <CombinedHeaderLayout
+          actionText={t('loan:SimulatorScreen.Go_back', {
+            x: 'Personal Information ?',
+          })}
+          isLoading={false}
+          handleClose={() => {
+            triggerGoBack?.current?.close();
+          }}>
+          <View style={[gutters.paddingHorizontal_16]}>
+            <BaseText textAlign={'left'} style={[fonts.size_16, fonts.gray500]}>
+              Are you sure you want to go back ? You will need to fill your
+              personal information again
+            </BaseText>
+
+            <View>
+              <BaseButton
+                label={'Yes, Go Back'}
+                onPress={() => {
+                  dispatch(
+                    BusinessProcessModule.actions.continueProcessAction({
+                      processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                      request: {
+                        additionalData: {
+                          back: 'true',
+                        },
+                      },
+                      queryParams: {
+                        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+                        taskId: task && task?.taskId,
+                      },
+                      id: task && task?.taskId,
+                    }),
+                  );
+                }}
+                style={[
+                  layout.fullWidth,
+                  backgrounds.red400,
+                  gutters.marginTop_20,
+                  { alignSelf: 'center' },
+                ]}
+                labelStyle={[fonts.size_18]}
+                withShadow
+                leftIcon={<BackArrowIcon />}
               />
             </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
+          </View>
+        </CombinedHeaderLayout>
       </BottomSheetContainer>
     </>
   );
 
   const children = (
-    <KeyboardAvoidingView
+    <View
       style={{
         marginTop:
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
@@ -479,7 +768,7 @@ const LoanSimulationScreen = ({
           />
         </TaskLoading>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 
   return (
@@ -491,7 +780,8 @@ const LoanSimulationScreen = ({
             : undefined,
           {
             paddingBottom:
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
                 ? 0
                 : moderateScale(50),
           },
@@ -509,10 +799,12 @@ const LoanSimulationScreen = ({
         {children}
         {renderBottomSheets}
       </SafeScreen>
-      <ProcessPaymentLoader
-        isVisible={finalLoaderSelector}
-        title={t('common:processing_infos')}
-      />
+      {finalLoaderSelector && (
+        <ProcessPaymentLoader
+          isVisible={finalLoaderSelector}
+          title={t('common:processing_infos')}
+        />
+      )}
     </>
   );
 };

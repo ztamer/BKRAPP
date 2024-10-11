@@ -16,6 +16,7 @@ const LoanRequestDetails = ({
   route,
 }: UserLoansScreenProps<Pages.LOAN_REQUEST_DETAILS>) => {
   const { layout, borders, colors, gutters, common, backgrounds } = useTheme();
+
   const loan = route.params?.item;
   const [loanDetails, setLoanDetails] = useState<LoanRequest>();
 

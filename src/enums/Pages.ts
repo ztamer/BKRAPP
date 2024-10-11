@@ -11,7 +11,6 @@ export enum Pages {
   LOAN_VALIDATION_SCREEN = 'LoanValidationScreen',
   DEPENDENT_DETAILS_SCREEN = 'DependentDetails',
   MERCHANT_DETAILS_SCREEN = 'MerchantDetails',
-  USER_INFORMATION_SCREEN = 'UserInformationScreen',
   NATIVE_LOAN_SIMULATION_SCREEN = 'NativeLoanSimulator',
   PASSCODE_SCREEN = 'PassCodeScreen',
   PROFILE_SCREEN = 'ProfileScreen',
@@ -72,6 +71,11 @@ export enum Modals {
   LOAN_SUPPORTING_DOCUMENTS = 'loanSupportingDocuments',
   SUPPORTING_DOCUMENTS = 'supportingDocuments',
   LOG_OUT = 'LOG_OUT',
+  LAST_YEAR_SCHOOL_NAME = 'lastYearSchoolName',
+  LAST_EDUCATION_LEVEL = 'lastEducationLevel',
+  TOTAL_LOAN_AMOUNT = 'TotalLoanAmount',
+  INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
+  GO_BACK = 'GoBack',
 }
 export enum Navigator {
   APP = 'App',

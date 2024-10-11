@@ -7,9 +7,17 @@ import {
 import {
   getGovernorateSuccessAction,
   getGovernorateErrorAction,
+  getOffersSuccessAction,
+  getOffersErrorAction,
+  getBranchesErrorAction,
+  getBranchesSuccessAction,
 } from './action';
 import { LookupServices } from './service';
-import { GET_GOVERNORATE_LIST } from './constant';
+import {
+  GET_BRANCHES_LIST,
+  GET_GOVERNORATE_LIST,
+  GET_OFFERS_LIST,
+} from './constant';
 
 function* fetchGovernorate(data: AnyAction): Generator<any, any, any> {
   try {
@@ -24,7 +32,35 @@ function* fetchGovernorate(data: AnyAction): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
+function* fetchOffers(): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const lookupServices = new LookupServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response = yield lookupServices.fetchOffers();
+    yield put(getOffersSuccessAction(response));
+  } catch (e) {
+    yield put(getOffersErrorAction(e));
+    LoggerService.error(e);
+  }
+}
+function* fetchBranches(): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const lookupServices = new LookupServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response = yield lookupServices.fetchBranches();
+    yield put(getBranchesSuccessAction(response));
+  } catch (e) {
+    yield put(getBranchesErrorAction(e));
+    LoggerService.error(e);
+  }
+}
 
 export function* LookupSaga() {
   yield takeEvery(GET_GOVERNORATE_LIST, fetchGovernorate);
+  yield takeEvery(GET_OFFERS_LIST, fetchOffers);
+  yield takeEvery(GET_BRANCHES_LIST, fetchBranches);
 }

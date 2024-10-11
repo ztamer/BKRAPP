@@ -5,11 +5,13 @@ import {
 } from '@/components/atoms/BaseText/BaseText';
 import { FabFileIcon } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
-import { APIS } from '@/config/endPoints';
 import { moderateScale } from '@/helpers/dim';
+import { isRTL } from '@/helpers/utils';
+import { useFetchImage } from '@/hooks/useFetchImage';
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, View } from 'react-native';
 
 const SingleSupportingDocItem = ({
@@ -18,39 +20,23 @@ const SingleSupportingDocItem = ({
   supportingDoc: SupportingDocument;
 }) => {
   const { layout, borders } = useTheme();
-
-  const [loadingLogo, setLoadingLogo] = useState(false);
-  const [logoData, setLogoData] = useState<string | null>(null);
+  const { t } = useTranslation(['loan']);
+  const { handleFetch, imageData, loading } = useFetchImage();
 
   useEffect(() => {
-    if (supportingDoc?.id && !logoData) {
-      const fetchLogo = async () => {
-        try {
-          setLoadingLogo(true);
-          const endpoint: string = APIS.PUBLIC.FILE.DOWNLOAD?.url;
-          const response = await fetch(`${endpoint}/${supportingDoc.id}`);
-
-          if (response.status === 200) {
-            const result: string = await response.json();
-
-            setLogoData(result);
-          }
-        } catch (error) {
-          console.error('Error fetching image data:', error);
-        } finally {
-          setLoadingLogo(false);
-        }
-      };
-      fetchLogo();
+    if (supportingDoc?.id && !imageData) {
+      handleFetch(supportingDoc?.id);
     }
-  }, [supportingDoc?.id, logoData]);
+  }, [supportingDoc?.id, imageData]);
 
   const Logo = () => {
-    if (logoData && !loadingLogo) {
+    if (imageData && !loading) {
       return (
         <Image
-          source={{ uri: `data:image/png;base64,${logoData}` }}
+          source={{ uri: `data:image/png;base64,${imageData.content}` }}
           resizeMode={'contain'}
+          width={moderateScale(48)}
+          height={moderateScale(48)}
         />
       );
     }
@@ -58,9 +44,18 @@ const SingleSupportingDocItem = ({
   };
 
   return (
-    <View style={[layout.row, layout.justifyBetween, layout.rowHCenter]}>
+    <View
+      style={[
+        layout.row,
+        layout.justifyBetween,
+        layout.rowHCenter,
+        isRTL && layout.rowReverse,
+      ]}>
       <BaseText variant={TextVariant.XM} weight={TextWeight.Regular}>
-        {supportingDoc.metaData.document_type}
+        {t(
+          `supporting_documents.files.${supportingDoc.metaData.document_type}`,
+          supportingDoc.metaData.document_type,
+        )}
       </BaseText>
 
       {supportingDoc?.originalFileName?.toLowerCase()?.includes('pdf') ? (

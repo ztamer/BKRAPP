@@ -9,6 +9,7 @@ import {
   handleAppVersionBody,
 } from '@platform/rise-frontend-core';
 import {
+  AuthModule,
   CommonModule,
   CustomModule,
   MainModule,
@@ -84,6 +85,7 @@ class GlobalApplicationContext
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message;
+    const url = response?.config?.url;
     const otpRemainingAttempts: number | undefined =
       response?.data?.remainingAttempts;
 
@@ -94,8 +96,18 @@ class GlobalApplicationContext
       message: '',
     };
 
-    if (response?.status === 502) {
+    if (response?.status === 502 || response?.message === 'Network Error') {
       navigationRef.current?.navigate(Pages.NO_NETWORK);
+      return;
+    }
+
+    if (response?.status === 401 && !url?.includes('/logout')) {
+      this.globalState
+        .getStore()
+        .dispatch(AuthModule.actions.authClearSessionAction());
+      this.globalState
+        .getStore()
+        .dispatch(AuthModule.actions.authLogoutRequestAction());
       return;
     }
 
