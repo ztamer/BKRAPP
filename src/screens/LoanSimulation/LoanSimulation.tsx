@@ -780,7 +780,8 @@ const LoanSimulationScreen = ({
             : undefined,
           {
             paddingBottom:
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
                 ? 0
                 : moderateScale(50),
           },

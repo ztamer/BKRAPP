@@ -32,6 +32,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const { layout, common, gutters, fonts, images, backgrounds } = useTheme();
 
   const ref = useRef<BottomSheetModal>(null);
+  const amountRef = useRef<string>();
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -39,6 +40,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
   );
+
+  if (task?.data?.principal_approved_amount) {
+    amountRef.current = task.data.principal_approved_amount;
+  }
 
   const selectPaymentPlan = () => {
     releaseNavigation();
@@ -189,12 +194,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
         <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
           <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
-            {formatCurrency(
-              parseFloat(
-                (task?.data?.principal_approved_amount as string) ?? 0,
-              ),
-              true,
-            )}
+            {formatCurrency(parseFloat(amountRef.current ?? '0'), true)}
           </Text>
           <BaseText
             variant={TextVariant.XM}

@@ -202,7 +202,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     processInstanceId: task?.processInstanceId || '',
     selectPayload: {
       processInstanceId: task?.processInstanceId || '',
-      requestAmount: Number(task?.data?.school_fees),
+      requestAmount:
+        task?.data?.school_fees && task?.data?.school_fees !== 'null'
+          ? Number(task?.data?.school_fees)
+          : Number(task?.data?.principal_approved_amount),
     },
     admin_fees: factorMapper?.FEES_PERCENTAGE,
     requested_min_value: factorIntervalMapper?.LA.startValue,
