@@ -771,6 +771,23 @@ const LoanSimulationScreen = ({
     </View>
   );
 
+  if (
+    currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
+    !route?.params?.isDoneScanning
+  ) {
+    return (
+      <View
+        style={[
+          layout.fullHeight,
+          layout.fullWidth,
+          layout.justifyCenter,
+          layout.itemsCenter,
+        ]}>
+        <Loader />
+      </View>
+    );
+  }
+
   return (
     <>
       <SafeScreen
