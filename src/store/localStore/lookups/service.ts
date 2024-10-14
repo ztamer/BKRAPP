@@ -42,7 +42,10 @@ export class LookupServices {
   fetchBranches() {
     return new Promise((resolve, reject) => {
       this.apiService
-        .invoke(this.applicationContext.getApiConfig().PUBLIC.BRANCHES, {})
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.BRANCHES.GET_BRANCHES,
+          {},
+        )
         .then((data: any) => {
           resolve(data);
         })

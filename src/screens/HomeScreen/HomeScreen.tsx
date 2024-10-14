@@ -28,6 +28,7 @@ import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reani
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
+import { LoanRequest } from '@/types/schemas/loan';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -43,7 +44,9 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const isUserAuthenticated = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
-  const loanRequest = useSelector(getLoanRequestSelector);
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
@@ -51,8 +54,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   useEffect(() => {
     if (
       isUserAuthenticated &&
-      currentUser &&
-      currentUser.userApp.user?.identityNumber &&
+      currentUser?.userApp?.user?.identityNumber &&
       isFocused
     ) {
       dispatch(

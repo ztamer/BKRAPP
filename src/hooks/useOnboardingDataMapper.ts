@@ -1,5 +1,5 @@
 import { MARITAL_STATUSES, mapMaritalStatus } from '@/enums/MaritalStatuses';
-import { generateRandomString, formatDate } from '@/helpers/utils';
+import { formatDate } from '@/helpers/utils';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
@@ -202,7 +202,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     processInstanceId: task?.processInstanceId || '',
     selectPayload: {
       processInstanceId: task?.processInstanceId || '',
-      requestAmount: Number(task?.data?.school_fees),
+      requestAmount:
+        task?.data?.school_fees && task?.data?.school_fees !== 'null'
+          ? Number(task?.data?.school_fees)
+          : Number(task?.data?.principal_approved_amount),
     },
     admin_fees: factorMapper?.FEES_PERCENTAGE,
     requested_min_value: factorIntervalMapper?.LA.startValue,
@@ -231,8 +234,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           ]).format('MM/DD/YYYY'),
           form_gender: ocrResponse.gender || '',
           form_age: ocrResponse.age || '',
-          form_national_id: generateRandomString(12) || '',
-          form_id_number: generateRandomString(12) || '',
+          form_national_id: ocrResponse?.frontNid,
+          form_id_number: ocrResponse?.frontNid,
           form_expiration_date: moment(ocrResponse.expiryDate, [
             'YYYY/MM/DD',
           ]).format('MM/DD/YYYY'),

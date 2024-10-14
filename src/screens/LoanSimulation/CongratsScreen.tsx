@@ -25,13 +25,14 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
   const { layout, common, gutters, fonts, images, backgrounds } = useTheme();
 
   const ref = useRef<BottomSheetModal>(null);
+  const amountRef = useRef<string>();
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
@@ -39,6 +40,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
   );
+
+  if (task?.data?.principal_approved_amount) {
+    amountRef.current = task.data.principal_approved_amount;
+  }
 
   const selectPaymentPlan = () => {
     releaseNavigation();
@@ -48,6 +53,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       JSON.parse(task.form as string)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -58,15 +65,17 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           },
           queryParams: {
             processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            taskId: task?.taskId,
+            taskId,
           },
-          id: task?.taskId,
+          id: taskId,
         }),
       );
     }
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
     }, 500);
   };
 
@@ -76,6 +85,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
   const openEnhance = () => {
     releaseNavigation();
+    const { taskId } = task;
+    dispatch(BusinessProcessModule.actions.clearTask());
     dispatch(
       BusinessProcessModule.actions.continueProcessAction({
         processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -86,15 +97,17 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         },
         queryParams: {
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId: task.taskId,
+          taskId,
         },
-        id: task.taskId,
+        id: taskId,
       }),
     );
     enhanceBottomSheetRef.current?.close();
 
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneScanning: true,
+      });
     }, 500);
   };
 
@@ -107,6 +120,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       setIsVisible(false);
     }, 2000);
   }, []);
+
   useEffect(() => {
     navigation.getParent()?.setOptions({
       tabBarStyle: {
@@ -118,6 +132,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
+
   return (
     <View
       style={{
@@ -179,12 +194,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
         <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
           <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
-            {formatCurrency(
-              parseFloat(
-                (task?.data?.principal_approved_amount as string) ?? 0,
-              ),
-              true,
-            )}
+            {formatCurrency(parseFloat(amountRef.current ?? '0'), true)}
           </Text>
           <BaseText
             variant={TextVariant.XM}

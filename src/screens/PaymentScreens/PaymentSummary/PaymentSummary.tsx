@@ -35,7 +35,7 @@ const PaymentSummary = ({
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
     useState(true);
-  const { loanInstallmentsToBePaid, totalAmount, overdueFees } =
+  const { loanInstallmentsToBePaid, totalAmountIncludingFees, overdueFees } =
     useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
   const { layout, common, gutters, fonts } = useTheme();
@@ -102,7 +102,7 @@ const PaymentSummary = ({
               {t('make_payment.total_amount')}
             </BaseText>
             <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-              {formatCurrency(totalAmount)}
+              {formatCurrency(totalAmountIncludingFees)}
             </BaseText>
           </View>
         )}

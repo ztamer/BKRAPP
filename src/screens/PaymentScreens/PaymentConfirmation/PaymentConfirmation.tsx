@@ -125,15 +125,6 @@ const PaymentConfirmation = ({
               </Text>
             </View>
           </View>
-
-          {/* <View style={[gutters.rowGap_5]}>
-            <BaseText variant={TextVariant.M}>
-              {t('make_payment.payment_confirmation.total_paid_amount')}
-            </BaseText>
-            <BaseText variant={TextVariant.H1}>
-              {formatCurrency(totalAmount)}
-            </BaseText>
-          </View> */}
         </View>
         <View
           style={[common.dividerLarge, layout.fullWidth, gutters.marginTop_5]}

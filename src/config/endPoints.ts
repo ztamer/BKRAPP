@@ -273,6 +273,14 @@ export const APIS = {
         method: 'POST',
       },
     },
+    BRANCHES: {
+      GET_BRANCHES: {
+        url: `${API_BASIC_URL.PUBLIC_API}branches`,
+        method: 'GET',
+        useMock: false,
+        mock: Mock.BranchesMock,
+      },
+    },
     FILE: {
       DOWNLOAD: {
         url: `${API_BASIC_URL.UNSECURED_API}public/file`,

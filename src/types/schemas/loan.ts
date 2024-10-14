@@ -1,3 +1,4 @@
+import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import { InstallmentStatus } from './InstallmentStatus';
 
 export interface IncomeDetails {
@@ -129,7 +130,7 @@ export interface LoanRequest {
   path: string;
   reportedDate: string;
   score: number;
-  status: string;
+  status: LoanStatusEnum;
   tenorApplied: number;
   transactionRef: string;
 }

@@ -101,7 +101,7 @@ class GlobalApplicationContext
       return;
     }
 
-    if (response?.status === 401 && url?.includes('/logout')) {
+    if (response?.status === 401 && !url?.includes('/logout')) {
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authClearSessionAction());

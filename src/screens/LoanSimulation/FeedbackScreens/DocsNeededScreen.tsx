@@ -48,12 +48,12 @@ const DocsNeededScreen = ({
 
   const openEnhance = () => {
     releaseNavigation();
-    supportingDocumentsRef.current?.close();
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneEnhancingPoor: true,
       });
     }, 500);
+    supportingDocumentsRef.current?.close();
   };
 
   return (

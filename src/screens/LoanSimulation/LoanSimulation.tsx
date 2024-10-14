@@ -60,13 +60,12 @@ import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import SelectLastYearSchoolName from './BottomSheetsContent/SelectLastYearSchoolName';
 import SelectLastEducationLevel from './BottomSheetsContent/SelectLastEducationLevel';
-import { CloseIcon } from '@/components/atoms/Icons';
+import { CloseIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { BaseButton } from '@/components/atoms';
-import { BackArrowIcon } from '@/components/atoms/Icons';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -772,6 +771,23 @@ const LoanSimulationScreen = ({
     </View>
   );
 
+  if (
+    currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
+    !route?.params?.isDoneScanning
+  ) {
+    return (
+      <View
+        style={[
+          layout.fullHeight,
+          layout.fullWidth,
+          layout.justifyCenter,
+          layout.itemsCenter,
+        ]}>
+        <Loader />
+      </View>
+    );
+  }
+
   return (
     <>
       <SafeScreen
@@ -781,7 +797,8 @@ const LoanSimulationScreen = ({
             : undefined,
           {
             paddingBottom:
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
                 ? 0
                 : moderateScale(50),
           },
