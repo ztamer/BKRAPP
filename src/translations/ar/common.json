@@ -75,6 +75,7 @@
   "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج من Lime؟",
   "logout_accept": "نعم، تسجيل الخروج",
   "edit": "تعديل",
+  "GO_BACK": "نعم، أريد العودة",
   "under_construction_title": "لا توجد قروض مفعلة حاليًا,",
   "under_construction_subtitle": "اكتشف فئاتنا، وتقدم بطلب قرض، وتابع أقساطك بكل سهولة!",
   "proceed": "استمرار",
@@ -82,6 +83,7 @@
   "terms_description": "مرحبًا بك في Lime! قبل أن تبدأ في استخدام خدماتنا، يُرجى تخصيص بعض الوقت لقراءة الشروط والأحكام الخاصة بنا.",
   "HomeScreen": "Home",
   "processing_infos": "Processing your information.",
+  "UPDATE": "تحديث",
   "loan_request_success_screen": {
     "title": "Loan request submitted successfully!",
     "action1": "View Request Details",
@@ -116,6 +118,12 @@
     "body": {
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }
+  },
+  "marital": {
+    "SINGLE": "أنا غير مرتبط",
+    "MARRIED": "أنا متزوج",
+    "DIVORCED": "أنا مطلق",
+    "WIDOWED": "أنا أرمل"
   },
   "enhancement_needed_screen": {
     "close": "Upload Later",
@@ -173,10 +181,10 @@
   },
   "edit_address": {
     "default_select_placeholder": "Select...",
-    "governorate": "Governorate",
-    "area": "Area",
-    "full_address": "Full address",
-    "update": "Update"
+    "governorate": "المحافظة",
+    "area": "المنطقة",
+    "full_address": "العنوان بالكامل",
+    "update": "تحديث"
   },
   "merchantDetailsTab": {
     "address": "العنوان",
@@ -187,5 +195,14 @@
     "admissionStartDate": "تاريخ بدء القبول",
     "tuitionFeeRange": "نطاق الرسوم الدراسية"
   },
-  "REGISTRATION_FORM": "إنشاء حساب"
+  "REGISTRATION_FORM": "إنشاء حساب",
+  "APPLICANT_DETAILS": "طلب قرض",
+  "identityScanner": {
+    "NATIONAL_ID": "بطاقة الرقم القومى",
+    "PERSONAL_INFO": "معلومات شخصية",
+    "STUDENT_INFO": "معلومات الطالب",
+    "SCAN_NATIONAL_ID": "مسح بطاقة الرقم القومى ",
+    "WELL_PLACE": "تأكد من أنك في مكان جيد الإضاءة."
+  },
+  "EDIT_MARITAL_STATUS": "تعديل الحالة الاجتماعية"
 }

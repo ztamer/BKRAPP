@@ -72,6 +72,7 @@
   "CommonError": "Something Went Wrong please check your internet Connexion",
   "HomeDescrip": "Remember to live it a slice at a time.",
   "UPDATE": "Update",
+  "GO_BACK": "Yes, Go Back",
   "TUITION_FEES": "Tuition fees",
   "marital": {
     "SINGLE": "I am single",
@@ -261,5 +262,13 @@
     "annualFees": "Annual Fees",
     "admissionStartDate": "Admission Start Date",
     "tuitionFeeRange": "Tuition Fee Range"
-  }
+  },
+  "identityScanner": {
+    "NATIONAL_ID": "National ID",
+    "PERSONAL_INFO": "pERSONAL iNFO",
+    "STUDENT_INFO": "Student info",
+    "SCAN_NATIONAL_ID": "Scan National ID",
+    "WELL_PLACE": "Make sure you're in a well-lit place."
+  },
+  "EDIT_MARITAL_STATUS": "Edit marital status"
 }

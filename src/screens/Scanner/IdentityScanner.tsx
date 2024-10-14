@@ -32,7 +32,7 @@ function IdentityScanner({
   navigation,
 }: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, colors, borders } = useTheme();
-  const { t } = useTranslation(['scanner']);
+  const { t } = useTranslation(['scanner', 'common']);
   const dispatch = useDispatch();
   const { releaseNavigation } = useBlockNavigation(true);
   const token = useSelector(getValifyTokenSelector);
@@ -75,13 +75,13 @@ function IdentityScanner({
   };
 
   const steps: StepsProp = [
-    { label: 'National ID', status: 'current' },
-    { label: 'Personal info', status: 'future' },
-    { label: 'Applicant info', status: 'future' },
+    { label: t('common:identityScanner.NATIONAL_ID'), status: 'current' },
+    { label: t('common:identityScanner.PERSONAL_INFO'), status: 'future' },
+    { label: t('common:identityScanner.STUDENT_INFO'), status: 'future' },
   ];
 
   return (
-    <SafeScreen title={'Loan request'}>
+    <SafeScreen title={t('common:APPLICANT_DETAILS')}>
       {isLoading ? (
         <View style={[layout.flex_1, layout.center]}>
           <ActivityIndicator size={'large'} />
@@ -113,7 +113,7 @@ function IdentityScanner({
                 ]}>
                 <LightIcon style={gutters.marginHorizontal_12} />
                 <BaseText variant={TextVariant.M}>
-                  Make sure you&apos;re in a well-lit place.
+                  {t('common:identityScanner.WELL_PLACE')}
                 </BaseText>
               </View>
             </View>
