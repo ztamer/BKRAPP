@@ -22,11 +22,11 @@ import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { Mock } from '@/__mocks__';
 import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import useTimeout from '@/hooks/useTimeout';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 
 function IdentityScanner({
   navigation,

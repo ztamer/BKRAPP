@@ -2,9 +2,7 @@ import { View, ScrollView, StyleSheet, Platform } from 'react-native';
 import React from 'react';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-
 import { WaitingIcon } from '@/components/atoms/Icons';
-
 import { Spacer } from '@/components/molecules';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import LoanDetailsItem from './components/LoanDetails';

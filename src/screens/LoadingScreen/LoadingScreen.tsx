@@ -5,7 +5,7 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { OnboardingStackParamList } from '@/types/navigation';
 import { Navigator, Pages } from '@/enums/Pages';
-import useAutoNavigation from '@/hooks/useAutoNavigation';
+import useAutoNavigation from '@/hooks/onboarding/useAutoNavigation';
 import { StackScreenProps } from '@react-navigation/stack';
 
 type LoadingScreenProps = StackScreenProps<

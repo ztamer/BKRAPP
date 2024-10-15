@@ -40,7 +40,7 @@ export const useNetworkConnectivity = () => {
 
     return () => {
       unsubscribe();
-      debouncedCheckServerConnection.cancel(); // Clean up the debounce
+      debouncedCheckServerConnection.cancel();
     };
   }, [navigation, debouncedCheckServerConnection]);
 
