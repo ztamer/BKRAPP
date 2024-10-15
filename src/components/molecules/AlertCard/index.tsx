@@ -30,7 +30,7 @@ export interface AlertCardProps {
   description: string | ReactNode;
   descriptionValues?: { [x: string]: any };
   buttonText?: string;
-  onButtonPress?: () => void;
+  onButtonPress?: () => void | Promise<void>;
   status: AlertCardStatusEnum;
   bottomTipComonent?: React.ReactNode;
 }
@@ -125,7 +125,11 @@ const AlertCard: React.FC<AlertCardProps> = ({
         {buttonText && (
           <TouchableOpacity
             style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
-            onPress={() => onButtonPress && onButtonPress()}>
+            onPress={() => {
+              if (onButtonPress) {
+                onButtonPress();
+              }
+            }}>
             <BaseText
               variant={TextVariant.H3}
               color={'primary'}
