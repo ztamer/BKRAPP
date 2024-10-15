@@ -1,16 +1,18 @@
 {
   "Dashboard": "الرئيسية",
   "Featured": "أبرز المؤسسات التعليمية ",
-  "ExplorePerCategory": "اختار حسب الفئة",
+  "ExplorePerCategory": "عرض حسب الفئة",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
   "App_Description": "اكتشف عروضنا، واختار أفضل المؤسسات التعليمية، وقدم طلبك فورا!",
   "Accounts": "حسابات",
   "Transfers": "تحويل",
   "Profile": "حساب",
+  "HELLO": "مرحبا",
   "Converter": "تحويل",
   "Simulator": "محاكي",
   "Agencies": "فروع",
+  "HomeDescrip": "افتكر إنك تعيش  حياتكك اللحظة بلحظتها ",
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
@@ -82,7 +84,7 @@
   "or": "أو",
   "terms_description": "مرحبًا بك في Lime! قبل أن تبدأ في استخدام خدماتنا، يُرجى تخصيص بعض الوقت لقراءة الشروط والأحكام الخاصة بنا.",
   "HomeScreen": "Home",
-  "processing_infos": "Processing your information.",
+  "processing_infos": "جاري مراجعة بياناتك.",
   "UPDATE": "تحديث",
   "loan_request_success_screen": {
     "title": "Loan request submitted successfully!",
@@ -92,14 +94,14 @@
     }
   },
   "loan_plan_success_screen": {
-    "title": "Loan plan selected successfully!",
-    "action1": "Find Nearest Branch",
+    "title": "تم اختيار خطة الدفع بنجاح!",
+    "action1": "ابحث عن أقرب فرع",
     "action2": "العودة للصفحة الرئيسية",
     "body": {
       "section1": "Congrats, Ali! Please visit the nearest Lime branch",
       "section2": "within 30 days",
       "section3": "with the following documents:",
-      "section4": "Valid personal National ID",
+      "section4": "بطاقة الرقم القومي سارية ",
       "section5": "Original school payment request",
       "section6": "Loan supporting documents"
     },
@@ -168,9 +170,9 @@
     }
   },
   "congrats_screen": {
-    "full_loan_amount": "لم تحصل على كامل مبلغ القرض الذي تريده؟",
-    "full_loan_amount_description": "يسعدنا أن نخبرك أنه قد تمت الموافقة المسبقة على قرضك. اتخذ الخطوة التالية من خلال اختيار الخطة المناسبة!",
-    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
+    "full_loan_amount": "لم تحصل على مبلغ القرض اللي انت عايزه؟",
+    "full_loan_amount_description": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اختار خطة الدفع المناسبة!",
+    "pre_approved_amount": "مبلغ القرض اللي اتوافق عليه",
     "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },
