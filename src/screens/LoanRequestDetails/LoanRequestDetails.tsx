@@ -11,11 +11,13 @@ import { moderateScale } from '@/helpers/dim';
 import { ClockIcon } from '@/components/atoms/Icons';
 import moment from 'moment-timezone';
 import { ExpandableView } from '@/components/molecules';
+import { useTranslation } from 'react-i18next';
 
 const LoanRequestDetails = ({
   route,
 }: UserLoansScreenProps<Pages.LOAN_REQUEST_DETAILS>) => {
   const { layout, borders, colors, gutters, common, backgrounds } = useTheme();
+  const { t } = useTranslation('process');
 
   const loan = route.params?.item;
   const [loanDetails, setLoanDetails] = useState<LoanRequest>();
@@ -158,7 +160,7 @@ const LoanRequestDetails = ({
           <View style={[gutters.marginVertical_10, common.divider]} />
           <ExpandableView
             key={'request_details'}
-            title={'Request details'}
+            title={t('REQUEST_DETAILS_TITLE.title')}
             description={'removePTags'}
             collapsedBoxHeight={moderateScale(70)}
           />
