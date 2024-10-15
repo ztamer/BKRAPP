@@ -31,7 +31,7 @@
     "congratulations_message": "Congratulations, {{firstName}}! Your loan request is pre-approved.",
     "pre_approved_amount_label": "Pre-approved loan amount",
     "loan_enhancement_message": "Loan enhancement request is currently being reviewed. Once you receive feedback regarding your request, you will be able to select a plan.",
-    "select_payment_plan_label": "Select Payment Plan",
+    "select_payment_plan_label": "حدد خطة الدفع",
     "request_details_header": "Request details"
   },
   "LIME_BRANCH": {
@@ -40,7 +40,7 @@
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
     "APPROVED_LOAN_AMOUNT": "Approved loan amount",
     "AMOUNT_EGP": "{{amount}} EGP",
-    "VISIT_BRANCH_WITH_DOCS": "Please visit the nearest Lime branch before 20 Oct. with the following documents:",
+    "VISIT_BRANCH_WITH_DOCS": "Congrats,  Please visit the nearest Lime branch within 30 days with the following documents::",
     "VALID_NATIONAL_ID": "Valid personal National ID",
     "SCHOOL_PAYMENT_REQUEST": "Original school payment request",
     "LOAN_SUPPORTING_DOCS": "Loan supporting documents",
@@ -53,7 +53,7 @@
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
     "PRE_APPROVED_AMOUNT": "Pre approved loan amount",
     "PRE_APPROVED_INFO": "We are pleased to inform you that you have been pre-approved for a loan. Take the next step by selecting a suitable plan!",
-    "SELECT_PAYMENT_PLAN": "Select Payment Plan",
+    "SELECT_PAYMENT_PLAN": "Select Payment plan",
     "WANT_TO_ENHANCE": "Want to enhance loan amount?",
     "ENHANCE_LOAN_AMOUNT": "Enhance Loan Amount",
     "REQUEST_DETAILS": "Request details",

@@ -1,16 +1,18 @@
 {
   "Dashboard": "الرئيسية",
   "Featured": "أبرز المؤسسات التعليمية ",
-  "ExplorePerCategory": "اختار حسب الفئة",
+  "ExplorePerCategory": "عرض حسب الفئة",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
   "App_Description": "اكتشف عروضنا، واختار أفضل المؤسسات التعليمية، وقدم طلبك فورا!",
   "Accounts": "حسابات",
   "Transfers": "تحويل",
   "Profile": "حساب",
+  "HELLO": "مرحبا",
   "Converter": "تحويل",
   "Simulator": "محاكي",
   "Agencies": "فروع",
+  "HomeDescrip": "افتكر إنك تعيش  حياتكك اللحظة بلحظتها ",
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
@@ -75,13 +77,15 @@
   "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج من Lime؟",
   "logout_accept": "نعم، تسجيل الخروج",
   "edit": "تعديل",
+  "GO_BACK": "نعم، أريد العودة",
   "under_construction_title": "لا توجد قروض مفعلة حاليًا,",
   "under_construction_subtitle": "اكتشف فئاتنا، وتقدم بطلب قرض، وتابع أقساطك بكل سهولة!",
   "proceed": "استمرار",
   "or": "أو",
   "terms_description": "مرحبًا بك في Lime! قبل أن تبدأ في استخدام خدماتنا، يُرجى تخصيص بعض الوقت لقراءة الشروط والأحكام الخاصة بنا.",
   "HomeScreen": "Home",
-  "processing_infos": "Processing your information.",
+  "processing_infos": "جاري مراجعة بياناتك.",
+  "UPDATE": "تحديث",
   "loan_request_success_screen": {
     "title": "Loan request submitted successfully!",
     "action1": "View Request Details",
@@ -90,14 +94,14 @@
     }
   },
   "loan_plan_success_screen": {
-    "title": "Loan plan selected successfully!",
-    "action1": "Find Nearest Branch",
+    "title": "تم اختيار خطة الدفع بنجاح!",
+    "action1": "ابحث عن أقرب فرع",
     "action2": "العودة للصفحة الرئيسية",
     "body": {
       "section1": "Congrats, Ali! Please visit the nearest Lime branch",
       "section2": "within 30 days",
       "section3": "with the following documents:",
-      "section4": "Valid personal National ID",
+      "section4": "بطاقة الرقم القومي سارية ",
       "section5": "Original school payment request",
       "section6": "Loan supporting documents"
     },
@@ -116,6 +120,12 @@
     "body": {
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }
+  },
+  "marital": {
+    "SINGLE": "أنا غير مرتبط",
+    "MARRIED": "أنا متزوج",
+    "DIVORCED": "أنا مطلق",
+    "WIDOWED": "أنا أرمل"
   },
   "enhancement_needed_screen": {
     "close": "Upload Later",
@@ -152,7 +162,7 @@
   "enhance_bottom_sheet": {
     "title": "Enhance loan amount",
     "body": {
-      "section1": "Take advantage of enhancing your loan now, or you can always do it when you stop by a Lime branch.",
+      "section1": "انتهز الفرصة وزود مبلغ القرض الآن، أو تقدر تعمل ده من خلال زيارتك لأحد فروع Lime.",
       "section2": "Upload one or all of the following:",
       "section3": "Property contract",
       "section4": "Car license",
@@ -160,9 +170,9 @@
     }
   },
   "congrats_screen": {
-    "full_loan_amount": "لم تحصل على كامل مبلغ القرض الذي تريده؟",
-    "full_loan_amount_description": "يسعدنا أن نخبرك أنه قد تمت الموافقة المسبقة على قرضك. اتخذ الخطوة التالية من خلال اختيار الخطة المناسبة!",
-    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
+    "full_loan_amount": "لم تحصل على مبلغ القرض اللي انت عايزه؟",
+    "full_loan_amount_description": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اختار خطة الدفع المناسبة!",
+    "pre_approved_amount": "مبلغ القرض اللي اتوافق عليه",
     "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },
@@ -173,10 +183,10 @@
   },
   "edit_address": {
     "default_select_placeholder": "Select...",
-    "governorate": "Governorate",
-    "area": "Area",
-    "full_address": "Full address",
-    "update": "Update"
+    "governorate": "المحافظة",
+    "area": "المنطقة",
+    "full_address": "العنوان بالكامل",
+    "update": "تحديث"
   },
   "merchantDetailsTab": {
     "address": "العنوان",
@@ -187,5 +197,14 @@
     "admissionStartDate": "تاريخ بدء القبول",
     "tuitionFeeRange": "نطاق الرسوم الدراسية"
   },
-  "REGISTRATION_FORM": "إنشاء حساب"
+  "REGISTRATION_FORM": "إنشاء حساب",
+  "APPLICANT_DETAILS": "طلب قرض",
+  "identityScanner": {
+    "NATIONAL_ID": "بطاقة الرقم القومى",
+    "PERSONAL_INFO": "معلومات شخصية",
+    "STUDENT_INFO": "معلومات الطالب",
+    "SCAN_NATIONAL_ID": "مسح بطاقة الرقم القومى ",
+    "WELL_PLACE": "تأكد من أنك في مكان جيد الإضاءة."
+  },
+  "EDIT_MARITAL_STATUS": "تعديل الحالة الاجتماعية"
 }

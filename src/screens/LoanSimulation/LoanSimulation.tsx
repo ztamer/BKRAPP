@@ -103,7 +103,7 @@ const LoanSimulationScreen = ({
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { layout, common, backgrounds, colors, gutters, fonts } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
@@ -440,7 +440,7 @@ const LoanSimulationScreen = ({
             handleClose={() => {
               editMartialStatusRef.current?.close();
             }}
-            actionText={'Edit marital status'}>
+            actionText={t('EDIT_MARITAL_STATUS')}>
             <EditMartialStatus
               defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={updateMaritalStatus}
@@ -693,7 +693,7 @@ const LoanSimulationScreen = ({
 
             <View>
               <BaseButton
-                label={'Yes, Go Back'}
+                label={t('GO_BACK')}
                 onPress={() => {
                   dispatch(
                     BusinessProcessModule.actions.continueProcessAction({

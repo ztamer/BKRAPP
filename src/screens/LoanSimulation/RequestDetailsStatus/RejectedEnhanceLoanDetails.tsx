@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
-  const { t } = useTranslation('loan');
+  const { t } = useTranslation(['loan', 'process']);
 
   const currentLoanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
@@ -82,7 +82,7 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            {t('status_card.REJECTED_ENHANCE_LOAN.title')}
+            {t('loan:status_card.REJECTED_ENHANCE_LOAN.title')}
           </Text>
 
           <Text style={[fonts.size_16]}>Accorded loan amount</Text>
@@ -127,7 +127,7 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
             { lineHeight: moderateScale(24), color: '#565656' },
             gutters.marginHorizontal_20,
           ]}>
-          {t('status_card.REJECTED_ENHANCE_LOAN.description')}
+          {t('loan:status_card.REJECTED_ENHANCE_LOAN.description')}
         </Text>
 
         <View
@@ -152,7 +152,7 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
         <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
           <View style={styles.headerDetails}>
             <Text style={[styles.headerText, gutters.marginBottom_30]}>
-              Request details
+              {t('process:REQUEST_DETAILS_TITLE.title')}
             </Text>
           </View>
           <RequestDetailsItem />

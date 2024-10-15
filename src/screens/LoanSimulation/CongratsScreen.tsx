@@ -243,7 +243,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             type={'primaryLight'}
             style={[layout.fullWidth]}
             onPress={presentEnhanceBottomSheet}
-            label={'Enhance Loan Amount'}
+            label={t('enhance_bottom_sheet.title')}
           />
         </View>
       </View>

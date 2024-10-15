@@ -11,7 +11,7 @@
   },
   "SimulatorScreen": {
     "Title": "حاسبة القروض",
-    "Loan_Amount": "محتاج تمويل قيمنه",
+    "Loan_Amount": "عايز قرض قيمته",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
     "description": "عرض الرسوم والفوائد والتكاليف.",
     "Apply_BTN": "العودة للصفحة الرئيسية",
@@ -64,7 +64,7 @@
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "القسط الخاص بك هو",
-    "requested_loan_amount": "مبلغ القرض اللي محتاجه",
+    "requested_loan_amount": "مبلغ القرض المطلوب",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
@@ -86,8 +86,8 @@
       "property_contract_price": "Property price",
       "property_contract_signature": "Your signature",
       "property_contract_doc_number": "Documentation number",
-      "car_licence_front": "Front side",
-      "car_licence_back": "Back side"
+      "car_licence_front": "الوجه الأمامي للبطاقة",
+      "car_licence_back": "الوجه الخلفي للبطاقة"
     }
   },
   "make_payment": {
@@ -122,7 +122,7 @@
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "معالجة الدفع الخاص بك.",
-    "processing_payment_timing": "قد تستغرق هذه العملية بضع ثوان.",
+    "processing_payment_timing": "العملية ممكن تاخد شوية ثواني.",
     "payment_confirmation": {
       "payment_success": "الدفع الخاص بك كان ناجحا!",
       "payment_success_description_part1": "الدفع ل ",
@@ -153,13 +153,13 @@
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "Loan enhanced! Select your plan.",
-      "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
-      "button_text": "Select Payment Plan"
+      "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
+      "button_text": "حدد خطة الدفع"
     },
     "INITIAL_PRE_APPROVED_AMOUNT": {
       "title": "Loan pre-approved! Select your plan.",
-      "description": "Congratulations, {{userName}}! You have been pre-approved for a loan of up to <strong>EGP {{amount}}</strong>! Choose your preferred installment plan to begin your journey!",
-      "button_text": "Select Payment Plan"
+      "description": "مبروك, {{userName}}! تمت الموافقة على قرض يصل إلى <strong>جنيه مصري {{amount}}</strong>! Choose your preferred installment plan to begin your journey!",
+      "button_text": "حدد خطة الدفع"
     },
     "SIGN_CONTRACT": {
       "title": "Your loan is approved",
@@ -204,7 +204,7 @@
     "REJECTED_ENHANCE_LOAN": {
       "title": "Loan enhance request rejected.",
       "description": "We regret to inform you that your request for enhancement has been rejected. If you need assistance, please feel free to reach out. Thank you for your understanding.",
-      "button_text": "Select Payment Plan"
+      "button_text": "حدد خطة الدفع"
     },
     "GENERATE_CONTRACT": {
       "title": "Your loan is approved",
@@ -250,5 +250,9 @@
   "STANDING_PRINCIPAL": "{{percentage}}% من رأس المال المستحق",
   "CLEARANCE_LETTER": "مخالصة",
   "LIABILITY_LETTER": "خطاب الالتزامات ",
-  "EGP": "جنيه مصري"
+  "EGP": "جنيه مصري",
+
+  "ENHANCED_LOAN": {
+    "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!"
+  }
 }

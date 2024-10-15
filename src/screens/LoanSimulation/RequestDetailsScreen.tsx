@@ -10,12 +10,14 @@ import { useEffect } from 'react';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import EnhancedLoanAmount from './RequestDetailsStatus/EnhancedLoanAmount';
 import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLoanDetails';
+import { useTranslation } from 'react-i18next';
 
 const RequestDetailsScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
   const { type } = route.params;
+  const { t } = useTranslation('loan');
 
   useEffect(() => {
     navigation.getParent()?.setOptions({
@@ -32,7 +34,7 @@ const RequestDetailsScreen = ({
 
   return (
     <SafeScreen
-      title={'Loan details'}
+      title={t('Loan_Details')}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
       {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT && (
