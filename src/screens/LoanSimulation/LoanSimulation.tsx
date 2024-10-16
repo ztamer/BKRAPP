@@ -41,7 +41,6 @@ import {
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
 import { Loader, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
@@ -50,7 +49,7 @@ import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import { moderateScale } from '@/helpers/dim';
-import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
+import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper';
 import {
   ProcessErrorBusinessCode,
   ProcessErrorExitReason,
@@ -66,6 +65,8 @@ import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { BaseButton } from '@/components/atoms';
+import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -199,20 +200,23 @@ const LoanSimulationScreen = ({
   const {
     loanRequestMapper: loanRequestAdditionalData,
     userData,
-    setUserData,
     maritalStatus,
+    newReceivedData,
+    setUserData,
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
-    fetchSchoolsList,
+  } = useOnboardingDataMapper(customEvents);
+  const {
     schoolsList,
     academicYear,
-    handleLastYearSchoolSelection,
-    handleLastEducationLevelSelection,
     lastAcademicYearId,
     lastMerchantBranchId,
     defaultAcademicYears,
-  } = useOnboardingDataMapper(customEvents);
+    fetchSchoolsList,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+  } = useApplicantDetailsSelectData({ newReceivedData, setUserData });
 
   useEffect(() => {
     dispatch(
@@ -240,7 +244,7 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     if (task && task.form) {
       if (
-        task?.data?.form_name === 'POOR_UPLOAD_DOC' &&
+        task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
         !route?.params?.isDoneEnhancingPoor
       ) {
         dispatch(setFinalLoaderAction(false));
@@ -774,6 +778,23 @@ const LoanSimulationScreen = ({
   if (
     currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
     !route?.params?.isDoneScanning
+  ) {
+    return (
+      <View
+        style={[
+          layout.fullHeight,
+          layout.fullWidth,
+          layout.justifyCenter,
+          layout.itemsCenter,
+        ]}>
+        <Loader />
+      </View>
+    );
+  }
+
+  if (
+    task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
+    !route?.params?.isDoneEnhancingPoor
   ) {
     return (
       <View

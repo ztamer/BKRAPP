@@ -20,6 +20,7 @@ import { Task } from '@retail/rise-frontend-state-management/lib/modules/busines
 import { formatCurrency } from '@/helpers/utils';
 import { LoanRequest } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
+import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
 
 //TODO: move to enums
 export enum LoanStatusEnum {
@@ -60,15 +61,19 @@ export const useLoanAlertProps = (
 
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
-  const enhancementOnPress = () => {
+  const enhancementOnPress = async (): Promise<void> => {
+    const activeTask =
+      (await CustomBusinessProcessModule.getActiveOnboarding()) as Task;
+    dispatch(
+      BusinessProcessModule.actions.startProcessSuccessAction(activeTask),
+    );
+
     if (
-      task?.form &&
-      typeof task.form === 'string' &&
-      JSON.parse(task.form)?.name !==
+      activeTask?.form &&
+      typeof activeTask.form === 'string' &&
+      JSON.parse(activeTask.form)?.name !==
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      dispatch(BusinessProcessModule.actions.startProcessSuccessAction(task));
-
       navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
     } else {
       navigationRef?.current?.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {

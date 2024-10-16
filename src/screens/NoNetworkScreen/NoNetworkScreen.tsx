@@ -4,7 +4,7 @@ import { RefreshIcon } from '@/components/atoms/Icons';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import globalApplicationContext from '@/store/globalApplicationContext';

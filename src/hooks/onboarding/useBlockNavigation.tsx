@@ -3,7 +3,7 @@ import { AlertModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import useTimeout from './useTimeout';
+import useTimeout from '../useTimeout';
 
 //TODO: use ref instead
 // eslint-disable-next-line no-var
