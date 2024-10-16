@@ -93,6 +93,7 @@ interface SelectProps {
   value?: string;
   placeholder: string;
 }
+
 const SelectComponent = ({
   label,
   value,
@@ -135,6 +136,7 @@ const SelectComponent = ({
     </View>
   );
 };
+
 function MerchantDetailsScreen({
   navigation,
   route,
@@ -376,6 +378,7 @@ function MerchantDetailsScreen({
   const gradientsColor = isIOS
     ? ['rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.2)']
     : ['transparent', '#FAFAFA'];
+
   return (
     <SafeScreen
       title={

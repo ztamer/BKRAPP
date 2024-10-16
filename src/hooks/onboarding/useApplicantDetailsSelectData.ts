@@ -13,7 +13,6 @@ import {
 } from '@/types/schemas/applicantDetailsTypes';
 import { MerchantBranchAcademicYear } from '@/types/schemas/merchant';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import * as env from '../../../env.json';
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import { useSelector } from 'react-redux';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
@@ -62,19 +61,17 @@ const useApplicantDetailsSelectData = ({
             undefined;
           finalDependent.form_dependent_lastMerchantBranchId =
             lastMerchantBranchId.toString();
-          finalDependent.form_dependent_selectedGrade = selectedGrade;
         }
-        if (lastAcademicYearId) {
-          finalDependent.form_dependent_form_last_educational_level =
-            lastAcademicYearId.toString();
-        }
+
+        finalDependent.form_dependent_selectedGrade = selectedGrade;
+        finalDependent.form_dependent_form_last_educational_level =
+          lastAcademicYearId?.toString() ?? selectedGrade;
         finalDependent.form_dependent_currentAcademicYearId =
           task?.data?.academic_year_id;
       }
-      if (lastMerchantBranchName) {
-        finalDependent.form_dependent_lastMerchantBranchName =
-          lastMerchantBranchName;
-      }
+
+      finalDependent.form_dependent_lastMerchantBranchName =
+        lastMerchantBranchName;
 
       finalDependent.form_dependent_dependent_first_name =
         newReceivedData?.form_dependents?.[0]?.dependent_first_name;
@@ -94,6 +91,7 @@ const useApplicantDetailsSelectData = ({
     lastMerchantBranchId,
     lastMerchantBranchName,
     isNew,
+    selectedGrade,
   ]);
 
   const handleLastYearSchoolSelection = async (value: string) => {
@@ -197,19 +195,8 @@ const useApplicantDetailsSelectData = ({
 
   const fetchDefaultAcademicYears = async () => {
     try {
-      const response = await fetch(
-        `${env.GATEWAY_URL}/public/merchant/academic-year`,
-        {
-          method: 'GET',
-          headers: new Headers({
-            'Content-Type': 'application/json',
-          }),
-        },
-      );
-      if (!response.ok) {
-        throw new Error('Network response was not ok.');
-      }
-      const jsonResponse: DefaultAcademicYears = await response.json();
+      const jsonResponse: DefaultAcademicYears =
+        await merchantServices.getAcademicYear();
       const sortedJsonResponse = jsonResponse.sort((a, b) => {
         if (a.nameEn < b.nameEn) return -1;
         if (a.nameEn > b.nameEn) return 1;
