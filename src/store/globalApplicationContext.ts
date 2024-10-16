@@ -96,6 +96,12 @@ class GlobalApplicationContext
       message: '',
     };
 
+    if (response?.status === 504) {
+      data.message = 'Request timeout';
+      this.globalState.getStore().dispatch(showAlertAction(data));
+      return;
+    }
+
     if (response?.status === 502 || response?.message === 'Network Error') {
       navigationRef.current?.navigate(Pages.NO_NETWORK);
       return;

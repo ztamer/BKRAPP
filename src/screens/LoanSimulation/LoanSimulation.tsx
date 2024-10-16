@@ -41,8 +41,7 @@ import {
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
-import { Loader, Stepper } from '@/components/molecules';
+import { Loader, Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
@@ -50,7 +49,7 @@ import EditAddress from './BottomSheetsContent/EditAddress';
 import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import { moderateScale } from '@/helpers/dim';
-import useOnboardingDataMapper from '@/hooks/useOnboardingDataMapper';
+import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper';
 import {
   ProcessErrorBusinessCode,
   ProcessErrorExitReason,
@@ -66,6 +65,9 @@ import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { BaseButton } from '@/components/atoms';
+import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import { isIOS } from '@/helpers/utils';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -102,7 +104,7 @@ const LoanSimulationScreen = ({
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const { layout, common, backgrounds, colors, gutters, fonts } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
@@ -199,20 +201,23 @@ const LoanSimulationScreen = ({
   const {
     loanRequestMapper: loanRequestAdditionalData,
     userData,
-    setUserData,
     maritalStatus,
+    newReceivedData,
+    setUserData,
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
-    fetchSchoolsList,
+  } = useOnboardingDataMapper(customEvents);
+  const {
     schoolsList,
     academicYear,
-    handleLastYearSchoolSelection,
-    handleLastEducationLevelSelection,
     lastAcademicYearId,
     lastMerchantBranchId,
     defaultAcademicYears,
-  } = useOnboardingDataMapper(customEvents);
+    fetchSchoolsList,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+  } = useApplicantDetailsSelectData({ newReceivedData, setUserData });
 
   useEffect(() => {
     dispatch(
@@ -220,12 +225,16 @@ const LoanSimulationScreen = ({
         name: 'ACCOUNT REGISTRATION AND USE',
       }),
     );
-    return () => {
+  }, []);
+
+  useEffect(() => {
+    const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
-    };
-  }, []);
+    });
+    return showTab;
+  }, [navigation]);
 
   useEffect(() => {
     if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
@@ -240,7 +249,7 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     if (task && task.form) {
       if (
-        task?.data?.form_name === 'POOR_UPLOAD_DOC' &&
+        task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
         !route?.params?.isDoneEnhancingPoor
       ) {
         dispatch(setFinalLoaderAction(false));
@@ -382,15 +391,17 @@ const LoanSimulationScreen = ({
   ]);
 
   useEffect(() => {
-    if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: {
-          display: 'none',
-        },
-      });
-    }
+    const hideTab = navigation.addListener('focus', () => {
+      if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
+        navigation.getParent()?.setOptions({
+          tabBarStyle: {
+            display: 'none',
+          },
+        });
+      }
+    });
+    return hideTab;
   }, [navigation, currentOnboardingStep]);
-
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
@@ -436,7 +447,7 @@ const LoanSimulationScreen = ({
             handleClose={() => {
               editMartialStatusRef.current?.close();
             }}
-            actionText={'Edit marital status'}>
+            actionText={t('EDIT_MARITAL_STATUS')}>
             <EditMartialStatus
               defaultValue={maritalStatus ?? task?.data?.form_marital_status}
               onChange={updateMaritalStatus}
@@ -689,7 +700,7 @@ const LoanSimulationScreen = ({
 
             <View>
               <BaseButton
-                label={'Yes, Go Back'}
+                label={t('GO_BACK')}
                 onPress={() => {
                   dispatch(
                     BusinessProcessModule.actions.continueProcessAction({
@@ -788,6 +799,23 @@ const LoanSimulationScreen = ({
     );
   }
 
+  if (
+    task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
+    !route?.params?.isDoneEnhancingPoor
+  ) {
+    return (
+      <View
+        style={[
+          layout.fullHeight,
+          layout.fullWidth,
+          layout.justifyCenter,
+          layout.itemsCenter,
+        ]}>
+        <Loader />
+      </View>
+    );
+  }
+
   return (
     <>
       <SafeScreen
@@ -814,6 +842,7 @@ const LoanSimulationScreen = ({
         customBackAction={customBackAction}
         isDisplayingBottomSheet>
         {children}
+        {isIOS && <Spacer height={30} />}
         {renderBottomSheets}
       </SafeScreen>
       {finalLoaderSelector && (

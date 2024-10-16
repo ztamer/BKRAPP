@@ -36,7 +36,7 @@ const Header: React.FC<HeaderProps> = ({
   showSkipIntro = false,
 }) => {
   const { images, layout, gutters, fonts } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const [language, setLanguage] = useState<Languages>(
     i18next.language as Languages,
   );

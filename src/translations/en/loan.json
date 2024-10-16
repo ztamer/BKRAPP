@@ -255,5 +255,8 @@
   "STANDING_PRINCIPAL": "{{percentage}}% of outstanding principal",
   "CLEARANCE_LETTER": "Clearance letter",
   "LIABILITY_LETTER": "Liability letter",
-  "EGP": "EGP"
+  "EGP": "EGP",
+  "ENHANCED_LOAN": {
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!"
+  }
 }

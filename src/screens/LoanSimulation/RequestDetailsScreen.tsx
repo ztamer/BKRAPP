@@ -17,6 +17,7 @@ import { useIsFocused } from '@react-navigation/core';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
+import { useTranslation } from 'react-i18next';
 
 const RequestDetailsScreen = ({
   navigation,
@@ -25,6 +26,8 @@ const RequestDetailsScreen = ({
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
+  const { t } = useTranslation('loan');
+
   useEffect(() => {
     navigation.getParent()?.setOptions({
       tabBarStyle: {
@@ -57,7 +60,7 @@ const RequestDetailsScreen = ({
   }, [loanRequest, currentUser, isFocused]);
   return (
     <SafeScreen
-      title={'Loan details'}
+      title={t('Loan_Details')}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
       {loanRequest?.status ===
