@@ -40,7 +40,6 @@ export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
   [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
     loan?: Loan;
-    type?: LoanStatusEnum;
   };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
 };
