@@ -109,7 +109,7 @@
     "action1": "Find Nearest Branch",
     "action2": "Back to Home",
     "body": {
-      "section1": "Congrats, Ali! Please visit the nearest Lime branch",
+      "section1": "Congrats, {{userName}}! Please visit the nearest Lime branch",
       "section2": "within 30 days",
       "section3": "with the following documents:",
       "section4": "Valid personal National ID",

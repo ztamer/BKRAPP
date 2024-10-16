@@ -10,13 +10,21 @@ import { useEffect } from 'react';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import EnhancedLoanAmount from './RequestDetailsStatus/EnhancedLoanAmount';
 import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLoanDetails';
+import { LoanRequest } from '@/types/schemas/loan';
+import { useDispatch, useSelector } from 'react-redux';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { useIsFocused } from '@react-navigation/core';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { CurrentUser } from '@/types/schemas/types';
+import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 
 const RequestDetailsScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
-  const { type } = route.params;
-
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
   useEffect(() => {
     navigation.getParent()?.setOptions({
       tabBarStyle: {
@@ -29,32 +37,52 @@ const RequestDetailsScreen = ({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
   }, [navigation]);
-
+  const isFocused = useIsFocused();
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
+  const dispatch = useDispatch();
+  useEffect(() => {
+    if (
+      !loanRequest &&
+      isFocused &&
+      currentUser?.userApp?.user?.identityNumber
+    ) {
+      dispatch(
+        getLoanRequestsListAction({
+          nid: currentUser?.userApp?.user?.identityNumber,
+        }),
+      );
+    }
+  }, [loanRequest, currentUser, isFocused]);
   return (
     <SafeScreen
       title={'Loan details'}
       displayBackIcon
       style={{ backgroundColor: '#F8FCFC' }}>
-      {type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT && (
+      {loanRequest?.status ===
+        LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT && (
         <SupportingDocumentsUnderReview />
       )}
-      {type === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
+      {loanRequest?.status === LoanStatusEnum.ENHANCE_UNDER_REVIEW && (
         <RequestDetailsDocumented /> // to be changed with the screen
       )}
-      {type === LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
+      {loanRequest?.status ===
+        LoanStatusEnum.ENHANCEMENT_REQUEST_UNDER_REVIEW && (
         <RequestDetailsDocumented navigation={navigation} />
       )}
-      {(type === LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION ||
-        type === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT) && (
+      {(loanRequest?.status ===
+        LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION ||
+        loanRequest?.status === LoanStatusEnum.INITIAL_PRE_APPROVED_AMOUNT) && (
         <RequestDetailsInstallPayment navigation={navigation} />
       )}
-      {type === LoanStatusEnum.DOCUMENTS_REQUIRED && (
+      {loanRequest?.status === LoanStatusEnum.DOCUMENTS_REQUIRED && (
         <RequestDetailsLimeBranch navigation={navigation} />
       )}
-      {type === LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT && (
+      {loanRequest?.status === LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT && (
         <EnhancedLoanAmount navigation={navigation} />
       )}
-      {type === LoanStatusEnum.REJECTED_ENHANCE_LOAN && (
+      {loanRequest?.status === LoanStatusEnum.REJECTED_ENHANCE_LOAN && (
         <RejectedEnhanceLoanDetails navigation={navigation} route={route} />
       )}
     </SafeScreen>

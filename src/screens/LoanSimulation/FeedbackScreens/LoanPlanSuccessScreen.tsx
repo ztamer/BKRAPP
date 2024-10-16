@@ -15,10 +15,13 @@ import { IllustrationName } from '@/enums/Illustration';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
+import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
@@ -27,7 +30,9 @@ const LoanPaymentPlanSuccessScreen = ({
   const { images, gutters, layout, fonts, colors, common } = useTheme();
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
-
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
   const navigateToMerchantBranch = () => {
     navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
   };
@@ -85,7 +90,9 @@ const LoanPaymentPlanSuccessScreen = ({
             gutters.rowGap_15,
           ]}>
           <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
-            {`${t('loan_plan_success_screen.body.section1')} `}
+            {`${t('loan_plan_success_screen.body.section1', {
+              userName: currentUser?.userApp?.user?.firstName,
+            })} `}
             <BaseText
               variant={TextVariant.M}
               weight={TextWeight.Bold}
