@@ -87,20 +87,20 @@
   "processing_infos": "جاري مراجعة بياناتك.",
   "UPDATE": "تحديث",
   "loan_request_success_screen": {
-    "title": "Loan request submitted successfully!",
+    "title": "تم تقديم طلب القرض بنجاح!",
     "action1": "View Request Details",
     "body": {
       "section1": "Thank you for applying with Lime. Your supporting documents have been successfully uploaded and our team is now reviewing them. You can expect a response on your loan request soon."
     }
   },
   "loan_plan_success_screen": {
-    "title": "تم اختيار خطة الدفع بنجاح!",
+    "title": "تم اختيار خطة القرض بنجاح!",
     "action1": "ابحث عن أقرب فرع",
     "action2": "العودة للصفحة الرئيسية",
     "body": {
-      "section1": "Congrats, Ali! Please visit the nearest Lime branch",
+      "section1": "مبروك, {{firstName}} يرجى زيارة أقرب فرع Lime",
       "section2": "within 30 days",
-      "section3": "with the following documents:",
+      "section3": "مع الوثائق التالية:",
       "section4": "بطاقة الرقم القومي سارية ",
       "section5": "Original school payment request",
       "section6": "Loan supporting documents"
@@ -115,10 +115,10 @@
     }
   },
   "enhancement_success_screen": {
-    "title": "Loan enhancement request submitted successfully!",
-    "action1": "View Loan Details",
+    "title": "تم تقديم طلب زيادة القرض بنجاح!",
+    "action1": "عرض تفاصيل القرض",
     "body": {
-      "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
+      "section1": "نشكرك على تقديم الطلب إلى Lime. يتم حاليًا مراجعة طلب زيادة القرض الخاص بك وهنرد عليك قريبً."
     }
   },
   "marital": {
@@ -135,13 +135,13 @@
       "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
     },
     "modal": {
-      "title": "Supporting documents",
-      "action1": "Upload Documents",
+      "title": "الوثائق الداعمة",
+      "action1": "تحميل المستندات",
       "body": {
         "section1": "Kindly submit the required documents for us to proceed with your loan application.",
-        "section2": "Upload one or all of the following:",
-        "section3": "Property contract",
-        "section4": "Car license"
+        "section2": "قم بتحميل أحد أو كل المستندات التالية:",
+        "section3": "عقد ملكية عقار",
+        "section4": "رخصة السيارة"
       }
     }
   },
@@ -160,19 +160,19 @@
     }
   },
   "enhance_bottom_sheet": {
-    "title": "Enhance loan amount",
+    "title": "زيادة مبلغ القرض",
     "body": {
       "section1": "انتهز الفرصة وزود مبلغ القرض الآن، أو تقدر تعمل ده من خلال زيارتك لأحد فروع Lime.",
-      "section2": "Upload one or all of the following:",
-      "section3": "Property contract",
-      "section4": "Car license",
-      "section5": "Club membership ID"
+      "section2": "قم بتحميل أحد أو كل المستندات التالية:",
+      "section3": "عقد ملكية عقار",
+      "section4": "رخصة السيارة",
+      "section5": "كارنيه النادي"
     }
   },
   "congrats_screen": {
     "full_loan_amount": "لم تحصل على مبلغ القرض اللي انت عايزه؟",
     "full_loan_amount_description": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اختار خطة الدفع المناسبة!",
-    "pre_approved_amount": "مبلغ القرض اللي اتوافق عليه",
+    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
     "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },
@@ -206,5 +206,6 @@
     "SCAN_NATIONAL_ID": "مسح بطاقة الرقم القومى ",
     "WELL_PLACE": "تأكد من أنك في مكان جيد الإضاءة."
   },
-  "EDIT_MARITAL_STATUS": "تعديل الحالة الاجتماعية"
+  "EDIT_MARITAL_STATUS": "تعديل الحالة الاجتماعية",
+  "STUDENT_REGISTRATION_DOCUMENT": "وثيقة تسجيل الطالب"
 }
