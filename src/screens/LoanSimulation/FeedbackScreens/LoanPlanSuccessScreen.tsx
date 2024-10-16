@@ -6,25 +6,22 @@ import {
   InfoIcon,
   PositionPinIcon,
 } from '@/components/atoms/Icons';
-import {
-  BottomSheetContainer,
-  CombinedHeaderLayout,
-} from '@/components/template';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
-import { Modals, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts, colors, common } = useTheme();
+  const { images, gutters, layout, fonts, colors } = useTheme();
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
 
@@ -128,30 +125,7 @@ const LoanPaymentPlanSuccessScreen = ({
           </View>
         </View>
       </FeedbackScreen>
-
-      <BottomSheetContainer
-        name={Modals.ORIGINAL_SCHOOL_PAYMENT}
-        ref={originalSchoolPaymentRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() => originalSchoolPaymentRef.current?.close()}
-        snapPoints={['25%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              originalSchoolPaymentRef.current?.close();
-            }}
-            actionText={t('loan_plan_success_screen.modal.title')}>
-            <View style={[gutters.paddingVertical_10]}>
-              <BaseText color={'gray500'} style={fonts.size_16}>
-                {t('loan_plan_success_screen.modal.body')}
-              </BaseText>
-            </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
-      </BottomSheetContainer>
+      <OriginalSchoolPaymentBottomSheet ref={originalSchoolPaymentRef} />
     </>
   );
 };

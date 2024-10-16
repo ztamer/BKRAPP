@@ -41,7 +41,7 @@ import {
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { useTranslation } from 'react-i18next';
-import { Loader, Stepper } from '@/components/molecules';
+import { Loader, Spacer, Stepper } from '@/components/molecules';
 import { StepsProp } from '@/components/molecules/Stepper';
 import EditMartialStatus from './BottomSheetsContent/EditMaritalStatus';
 import TermsAndConditions from './BottomSheetsContent/TermsAndConditions';
@@ -67,6 +67,7 @@ import { FactorType } from '@/store/localStore/loanStore/types';
 import { BaseButton } from '@/components/atoms';
 import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import { isIOS } from '@/helpers/utils';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -224,12 +225,16 @@ const LoanSimulationScreen = ({
         name: 'ACCOUNT REGISTRATION AND USE',
       }),
     );
-    return () => {
+  }, []);
+
+  useEffect(() => {
+    const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
-    };
-  }, []);
+    });
+    return showTab;
+  }, [navigation]);
 
   useEffect(() => {
     if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
@@ -386,15 +391,17 @@ const LoanSimulationScreen = ({
   ]);
 
   useEffect(() => {
-    if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: {
-          display: 'none',
-        },
-      });
-    }
+    const hideTab = navigation.addListener('focus', () => {
+      if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
+        navigation.getParent()?.setOptions({
+          tabBarStyle: {
+            display: 'none',
+          },
+        });
+      }
+    });
+    return hideTab;
   }, [navigation, currentOnboardingStep]);
-
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
@@ -835,6 +842,7 @@ const LoanSimulationScreen = ({
         customBackAction={customBackAction}
         isDisplayingBottomSheet>
         {children}
+        {isIOS && <Spacer height={30} />}
         {renderBottomSheets}
       </SafeScreen>
       {finalLoaderSelector && (
