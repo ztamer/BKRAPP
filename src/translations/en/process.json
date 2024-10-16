@@ -47,7 +47,11 @@
     "REQUEST_DETAILS": "Request details",
     "FIND_NEAREST_BRANCH": "Find Nearest Branch",
     "SCHOOL_REQUEST_PAYMENT": "Original school payment req.",
-    "SCHOOL_PAYMENT_INFO": "Original school payment request is the proof of student enrollment in school."
+    "SCHOOL_PAYMENT_INFO": "Original school payment request is the proof of student enrollment in school.",
+    "LOAN_SUPPORTING_DOCS_MODAL": {
+      "title": "Loan supporting documents",
+      "description": "Please ensure to bring the originals of any loan supporting documents which you uploaded. (i.e. Property contract, car license, club membership, etc.)"
+    }
   },
   "INSTALL_PAYMENT": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",

@@ -35,6 +35,7 @@ import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { isRTL } from '@/helpers/utils';
 import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import SupportingDocsBottomSheet from '../BottomSheetsContent/SupportingDocsBottomSheet';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -45,7 +46,8 @@ export default function RequestDetailsLimeBranch({
   const loanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
   const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
-  const { t } = useTranslation('process');
+  const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
+  const { t } = useTranslation(['process']);
 
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
@@ -166,7 +168,7 @@ export default function RequestDetailsLimeBranch({
               </Text>
               <TouchableOpacity
                 onPress={() => {
-                  originalSchoolPaymentRef?.current?.present();
+                  supportingDocsBottomSheetRef?.current?.present();
                 }}
                 style={{ alignSelf: 'center' }}>
                 <InfoIcon height={15} width={15} />
@@ -232,6 +234,7 @@ export default function RequestDetailsLimeBranch({
 
       <Spacer height={moderateScale(100)} />
       <OriginalSchoolPaymentBottomSheet ref={originalSchoolPaymentRef} />
+      <SupportingDocsBottomSheet ref={supportingDocsBottomSheetRef} />
     </ScrollView>
   );
 }
