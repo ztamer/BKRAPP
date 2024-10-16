@@ -359,7 +359,7 @@ const BranchLocatorScreen =
     };
 
     return (
-      <SafeScreen title={'Branch locator'} displayBackIcon>
+      <SafeScreen title={t('title')} displayBackIcon>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View
             style={[

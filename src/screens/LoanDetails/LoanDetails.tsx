@@ -26,7 +26,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
     useTheme();
   const selectedLoanItem = useSelector(getLoanItemSelector);
   const { loanInstallments, isLoanActive } = useLoanInstallments();
-  const { t } = useTranslation(['loan']);
+  const { t } = useTranslation(['loan', 'process']);
 
   const statusColor = {
     DUE: colors.alertingOrange,
@@ -74,7 +74,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
 
   return (
     <SafeScreen
-      title={`Loan #${selectedLoanItem?.loans[0]?.financeReqId}`}
+      title={t('process:LOAN_DETAILS.title')}
       style={
         selectedLoanItem?.currentStatus === InstallmentStatus?.PAID
           ? backgrounds.primaryLight100

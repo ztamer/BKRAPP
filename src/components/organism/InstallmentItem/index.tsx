@@ -87,7 +87,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
       case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in')} ${Math.abs(item?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
-        return t('upcoming');
+        return '';
       case InstallmentStatus.PAID:
         return t('paid');
       default:

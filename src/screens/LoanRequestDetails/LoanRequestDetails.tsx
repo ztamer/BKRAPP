@@ -17,7 +17,7 @@ const LoanRequestDetails = ({
   route,
 }: UserLoansScreenProps<Pages.LOAN_REQUEST_DETAILS>) => {
   const { layout, borders, colors, gutters, common, backgrounds } = useTheme();
-  const { t } = useTranslation('process');
+  const { t } = useTranslation(['process', 'common']);
 
   const loan = route.params?.item;
   const [loanDetails, setLoanDetails] = useState<LoanRequest>();
@@ -100,7 +100,7 @@ const LoanRequestDetails = ({
               <View style={gutters.marginHorizontal_5}>
                 <BaseText variant={TextVariant.M}>• Valid National ID</BaseText>
                 <BaseText variant={TextVariant.M}>
-                  • Student registration document
+                  • {t('common:STUDENT_REGISTRATION_DOCUMENT')}
                 </BaseText>
               </View>
             </View>
@@ -114,7 +114,7 @@ const LoanRequestDetails = ({
             <View
               style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
               <BaseText variant={TextVariant.M} color={'gray200'}>
-                Application date
+                {t('process:requestDetails.applicationDate')}
               </BaseText>
               <BaseText variant={TextVariant.M} textAlign={'right'}>
                 {moment(loanDetails.createdDate).format('DD MMM YYYY')}
@@ -160,7 +160,7 @@ const LoanRequestDetails = ({
           <View style={[gutters.marginVertical_10, common.divider]} />
           <ExpandableView
             key={'request_details'}
-            title={t('REQUEST_DETAILS_TITLE.title')}
+            title={t('process:REQUEST_DETAILS_TITLE.title')}
             description={'removePTags'}
             collapsedBoxHeight={moderateScale(70)}
           />

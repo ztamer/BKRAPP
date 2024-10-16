@@ -77,17 +77,17 @@
   "supporting_documents": {
     "title": "الوثائق الداعمة",
     "categories": {
-      "PROPERTY_CONTRACT": "Property Contract",
+      "PROPERTY_CONTRACT": "عقد ملكية عقار",
       "CAR_LICENCE": "Car Licence",
       "CLUB_MEMEBER_SHIP": "Club Membership"
     },
     "files": {
-      "property_contract_info": "Property contract",
-      "property_contract_price": "Property price",
-      "property_contract_signature": "Your signature",
-      "property_contract_doc_number": "Documentation number",
-      "car_licence_front": "الوجه الأمامي للبطاقة",
-      "car_licence_back": "الوجه الخلفي للبطاقة"
+      "property_contract_info": "عقد ملكية عقار",
+      "property_contract_price": "سعر العقار",
+      "property_contract_signature": "توقيعك",
+      "property_contract_doc_number": "رقم التوثيق",
+      "car_licence_front": "وجه الرخصة",
+      "car_licence_back": "ظهر الرخصة"
     }
   },
   "make_payment": {
@@ -142,8 +142,8 @@
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {
-      "title": "Enhancement is pending approval...",
-      "description": "Your uploaded documents are currently being reviewed to help us enhance your loan amount.",
+      "title": "تزويد القرض في انتظار الموافقة...",
+      "description": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في تزويد مبلغ قرضك.",
       "button_text": "View Loan Details"
     },
     "ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION": {
@@ -152,7 +152,7 @@
       "button_text": "View Loan Request Details"
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
-      "title": "Loan enhanced! Select your plan.",
+      "title": "تم زيادة القرض! حدد خطتك.",
       "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "حدد خطة الدفع"
     },
@@ -167,24 +167,24 @@
       "button_text": "View Required Documents"
     },
     "BLOCKED": {
-      "title": "You can reapply again later.",
+      "title": "يمكنك التقديم مرة أخرى لاحقًا.",
       "description": "You have not met all required criteria at present. Please reapply within 6 months.",
       "tip_text": "6 months left to reapply"
     },
     "REJECTED": {
-      "title": "You can reapply again later.",
+      "title": "يمكنك التقديم مرة أخرى لاحقًا.",
       "description": "You have not met all required criteria at present. Please reapply within 6 months.",
-      "tip_text": "6 months left to reapply"
+      "tip_text": "باقي 6 أشهر للتقديم مرة أخرى"
     },
     "EXPIRED": {
-      "title": "Loan approval has expired!",
-      "description": "You've exceeded the time required to complete your loan booking process. If you still need the loan you can reapply now!",
-      "button_text": "Restart Application Process"
+      "title": "انتهت صلاحية موافقة القرض!",
+      "description": "لقد تجاوزت الوقت المطلوب لإتمام عملية القرض. إذا كنت لا تزال بحاجة إلى القرض، فيمكنك إعادة التقديم الآن!",
+      "button_text": "إعادة التقديم"
     },
     "DOCUMENT_REQUESTED": {
       "title": "Supporting documents needed!",
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
-      "button_text": "Upload Documents"
+      "button_text": "تحميل المستندات"
     },
     "ASSESSMENT_PRE_APPROVED_AMOUNT": {
       "title": "We’re reviewing your request...",
@@ -194,7 +194,7 @@
     "RETURNED_TO_CUSTOMER": {
       "title": "Supporting documents needed!",
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
-      "button_text": "Reupload Documents"
+      "button_text": "تحميل المستندات"
     },
     "ENHANCE_UNDER_REVIEW": {
       "title": "We’re reviewing your request...",

@@ -6,28 +6,30 @@ import {
   InfoIcon,
   PositionPinIcon,
 } from '@/components/atoms/Icons';
-import {
-  BottomSheetContainer,
-  CombinedHeaderLayout,
-} from '@/components/template';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
-import { Modals, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { CurrentUser } from '@/types/schemas/types';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
+import { useSelector } from 'react-redux';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts, colors, common } = useTheme();
+  const { images, gutters, layout, fonts, colors } = useTheme();
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
-
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
   const navigateToMerchantBranch = () => {
     navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
   };
@@ -85,7 +87,9 @@ const LoanPaymentPlanSuccessScreen = ({
             gutters.rowGap_15,
           ]}>
           <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
-            {`${t('loan_plan_success_screen.body.section1')} `}
+            {`${t('loan_plan_success_screen.body.section1', {
+              userName: currentUser?.userApp?.user?.firstName,
+            })} `}
             <BaseText
               variant={TextVariant.M}
               weight={TextWeight.Bold}
@@ -128,30 +132,7 @@ const LoanPaymentPlanSuccessScreen = ({
           </View>
         </View>
       </FeedbackScreen>
-
-      <BottomSheetContainer
-        name={Modals.ORIGINAL_SCHOOL_PAYMENT}
-        ref={originalSchoolPaymentRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() => originalSchoolPaymentRef.current?.close()}
-        snapPoints={['25%']}>
-        <BottomSheetView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              originalSchoolPaymentRef.current?.close();
-            }}
-            actionText={t('loan_plan_success_screen.modal.title')}>
-            <View style={[gutters.paddingVertical_10]}>
-              <BaseText color={'gray500'} style={fonts.size_16}>
-                {t('loan_plan_success_screen.modal.body')}
-              </BaseText>
-            </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
-      </BottomSheetContainer>
+      <OriginalSchoolPaymentBottomSheet ref={originalSchoolPaymentRef} />
     </>
   );
 };
