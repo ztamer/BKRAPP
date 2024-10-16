@@ -75,7 +75,9 @@ const GreetingSection = ({
                 textAlign={isRTL ? 'right' : 'left'}>
                 {isProfileScreen
                   ? currentUser?.userApp?.user?.fullName
-                  : `Hello, ${currentUser?.userApp?.user?.firstNameAr}`}
+                  : `${t('common:HELLO')} ${
+                      currentUser?.userApp?.user?.firstNameAr
+                    }`}
               </BaseText>
             )}
         </Text>

@@ -4,6 +4,7 @@ import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { formatCurrency } from '@/helpers/utils';
 import { getLoanDetails } from '@/store/localStore/loanStore/action';
 import {
+  getCalculatorSelector,
   getLoanDetailsLoaderSelector,
   getLoanDetailsSelector,
 } from '@/store/localStore/loanStore/selectors';
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import DetailsSection from './DetailsSection';
+import { FactorType } from '@/store/localStore/loanStore/types';
 
 const LoanDetailInfo = ({
   title,
@@ -58,6 +60,29 @@ const LoanAccordionDetails = ({
       dispatch(getLoanDetails({ id: financeRequestId }));
     }
   };
+  const calculatorConfig = useSelector(getCalculatorSelector);
+
+  const extractFactor = (
+    factorName: string,
+  ): { startValue: string; endValue: string } | string | undefined => {
+    const factor = calculatorConfig?.factors?.find(
+      factorItem => factorItem?.name === factorName,
+    );
+
+    if (!factor) {
+      return undefined;
+    }
+    if (factor?.type === FactorType.IntervalFactor) {
+      const { startValue, endValue } = factor;
+      return { startValue, endValue };
+    }
+    if (factor?.type === FactorType.UniqueValueFactor) {
+      return factor?.value;
+    }
+    return undefined;
+  };
+
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
   return (
     <View style={[gutters.paddingHorizontal_20, gutters.rowGap_10]}>
       <TouchableOpacity onPress={handleToggleAccordion}>
@@ -75,7 +100,7 @@ const LoanAccordionDetails = ({
           content={formatCurrency(loanDetails?.principalApprovedAmount)}
         />
         <LoanDetailInfo
-          title={t('loan_details.admin_fee', { percentage: 2.5 })}
+          title={t('loan_details.admin_fee', { percentage: feesPercentage })}
           content={formatCurrency(loanDetails?.adminFeesAmount)}
         />
         <LoanDetailInfo

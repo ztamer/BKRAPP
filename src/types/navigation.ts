@@ -1,5 +1,4 @@
 import { Modals, Navigator, Pages } from '@/enums/Pages';
-import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import { IProcessErrorScreenProps } from '@/screens/LoanSimulation/FeedbackScreens/ProcessErrorScreen';
 import { LoanRequest } from '@/types/schemas/loan';
 import { IMerchantType, MerchantBranchDto } from '@/types/schemas/merchant';
@@ -40,7 +39,6 @@ export type OnboardingFeedbackStackParamList = {
   [Pages.CONGRATS]: undefined;
   [Pages.LOAN_ONBOARDING_REQUEST_DETAILS]: {
     loan?: Loan;
-    type?: LoanStatusEnum;
   };
   [Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS]: undefined;
 };

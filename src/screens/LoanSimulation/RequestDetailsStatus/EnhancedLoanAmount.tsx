@@ -19,9 +19,11 @@ import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { LoanRequest } from '@/types/schemas/loan';
 import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import { useTranslation } from 'react-i18next';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
+  const { t } = useTranslation(['loan', 'process']);
   const dispatch = useDispatch();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
@@ -111,7 +113,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
               fonts.bold,
               { lineHeight: moderateScale(28) },
             ]}>
-            {`Congratulations, ${firstName}! Your loan has been enhanced!`}
+            {t('loan:ENHANCED_LOAN.CONGRATULATIONS', { firstName })}
           </Text>
 
           <Text style={[fonts.size_16]}>Pre approved loan amount</Text>
@@ -182,7 +184,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
         <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
           <View style={styles.headerDetails}>
             <Text style={[styles.headerText, gutters.marginBottom_30]}>
-              Request details
+              {t('process:REQUEST_DETAILS_TITLE.title')}
             </Text>
           </View>
           <RequestDetailsItem />

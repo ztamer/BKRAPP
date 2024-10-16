@@ -19,6 +19,13 @@ export const useNetworkConnectivity = () => {
       if (typeof response !== 'boolean') {
         navigation.navigate(Pages.NO_NETWORK);
       }
+
+      // else if (
+      //   navigation.getState().routes[navigation.getState().routes.length - 1]
+      //     .name === 'NoNetwork'
+      // ) {
+      //   navigation.goBack();
+      // }
     } catch (error) {
       navigation.navigate(Pages.NO_NETWORK);
     }
@@ -31,6 +38,10 @@ export const useNetworkConnectivity = () => {
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
+      if (state.isConnected === null || state.isInternetReachable === null) {
+        return;
+      }
+
       if (state.isConnected && state.isInternetReachable) {
         debouncedCheckServerConnection();
       } else {
@@ -40,7 +51,7 @@ export const useNetworkConnectivity = () => {
 
     return () => {
       unsubscribe();
-      debouncedCheckServerConnection.cancel(); // Clean up the debounce
+      debouncedCheckServerConnection.cancel();
     };
   }, [navigation, debouncedCheckServerConnection]);
 

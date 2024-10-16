@@ -19,7 +19,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
   const { layout, gutters, common, images, fonts, colors } = useTheme();
   const { t } = useTranslation(['loan']);
   const partnersModalRef = useRef<BottomSheetModal>(null);
-  const { loanId, totalAmountWithoutFees, loanFees } = useLoanInstallments();
+  const { totalAmountWithoutFees, loanFees } = useLoanInstallments();
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmountWithoutFees?.toString(),
   );
@@ -45,7 +45,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
           <View style={[gutters.rowGap_10, gutters.paddingHorizontal_20]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                {t('loan', { defaultValue: 'loan' })} #{loanId}
+                {t('loan', { defaultValue: 'loan' })}
               </BaseText>
               <BaseText variant={TextVariant.H3}>
                 {t('make_payment.pay_upcoming_installment')}

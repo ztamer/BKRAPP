@@ -10,7 +10,7 @@ import { Pages } from '@/enums/Pages';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
@@ -243,7 +243,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             type={'primaryLight'}
             style={[layout.fullWidth]}
             onPress={presentEnhanceBottomSheet}
-            label={'Enhance Loan Amount'}
+            label={t('enhance_bottom_sheet.title')}
           />
         </View>
       </View>

@@ -1,5 +1,5 @@
 import { FACEMATCH_PARAMS, OCR_LAUNCHING_PARAMS } from '@/config/valifyConfig';
-import { UserIdentityModule } from '@/store/localStore';
+import { AlertModule, UserIdentityModule } from '@/store/localStore';
 import { showAlertAction } from '@/store/localStore/alertStore/action';
 import { ErrorMsgTypes } from '@/store/localStore/alertStore/types';
 import {
@@ -135,6 +135,10 @@ export const useValifyOCR = (cb: () => void) => {
         console.error('message ', message);
         dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
         break;
+      case 7103:
+        console.error('no valify session ', message);
+        dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
+        break;
       default:
         dispatch(UserIdentityModule.actions.getValifyTokenAction(true));
         console.error('UNKOWEN OCR ERROR ', message);
@@ -229,7 +233,15 @@ export const useValifyOCR = (cb: () => void) => {
             });
           }
         })
-        .catch(error => console.error('OCR ERROR', error));
+        .catch(error => {
+          console.error('OCR ERROR', error);
+          dispatch(
+            AlertModule.actions.showAlertAction({
+              type: ErrorMsgTypes.Error,
+              message: 'OCR Error',
+            }),
+          );
+        });
     }
   };
   return {

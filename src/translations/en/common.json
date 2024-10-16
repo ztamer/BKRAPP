@@ -5,6 +5,7 @@
   "Featured": "Featured entities",
   "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
+  "HELLO": "Hello,",
   "DidntSettle": "Didn't settle yet?",
   "App_Description": "Explore our offerings, select your preferred entity, and apply instantly!",
   "Profile_Description": "You’re not currently signed in.",
@@ -72,6 +73,7 @@
   "CommonError": "Something Went Wrong please check your internet Connexion",
   "HomeDescrip": "Remember to live it a slice at a time.",
   "UPDATE": "Update",
+  "GO_BACK": "Yes, Go Back",
   "TUITION_FEES": "Tuition fees",
   "marital": {
     "SINGLE": "I am single",
@@ -109,7 +111,7 @@
     "action1": "Find Nearest Branch",
     "action2": "Back to Home",
     "body": {
-      "section1": "Congrats, Ali! Please visit the nearest Lime branch",
+      "section1": "Congrats, {{userName}}! Please visit the nearest Lime branch",
       "section2": "within 30 days",
       "section3": "with the following documents:",
       "section4": "Valid personal National ID",
@@ -261,5 +263,14 @@
     "annualFees": "Annual Fees",
     "admissionStartDate": "Admission Start Date",
     "tuitionFeeRange": "Tuition Fee Range"
-  }
+  },
+  "identityScanner": {
+    "NATIONAL_ID": "National ID",
+    "PERSONAL_INFO": "Personal info",
+    "STUDENT_INFO": "Student info",
+    "SCAN_NATIONAL_ID": "Scan National ID",
+    "WELL_PLACE": "Make sure you're in a well-lit place."
+  },
+  "EDIT_MARITAL_STATUS": "Edit marital status",
+  "STUDENT_REGISTRATION_DOCUMENT": "Student registration document"
 }

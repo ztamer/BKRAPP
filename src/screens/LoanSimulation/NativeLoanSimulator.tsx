@@ -388,7 +388,7 @@ const NativeLoanSimulator = ({
                       fonts.regular,
                       { color: '#565656', flex: 1 },
                     ]}>
-                    Requested loan amount
+                    {t('loan:loan_details.requested_loan_amount')}
                   </Text>
                 </View>
                 <View

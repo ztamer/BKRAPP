@@ -4,7 +4,7 @@ import PoorSupportingDocsBottomSheet from '@/components/organism/BottomSheets/Po
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
-import useBlockNavigation from '@/hooks/useBlockNavigation';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useTimeout from '@/hooks/useTimeout';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { useTheme } from '@/theme';
@@ -31,17 +31,23 @@ const DocsNeededScreen = ({
   const supportingDocumentsRef = useRef<BottomSheetModal>(null);
 
   useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
+    const hideTab = navigation.addListener('focus', () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          display: 'none',
+        },
+      });
     });
-    return () =>
+    return hideTab;
+  }, [navigation]);
+  useEffect(() => {
+    const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
+    });
+    return showTab;
   }, [navigation]);
-
   const openBottomSheet = () => {
     supportingDocumentsRef.current?.present();
   };

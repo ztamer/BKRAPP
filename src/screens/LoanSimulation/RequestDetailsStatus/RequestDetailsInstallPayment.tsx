@@ -28,8 +28,11 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
   const amountApplied: number =
-    currentLoanRequest?.principalApprovedAmount ?? 0;
+    currentLoanRequest?.principalApprovedAmount ??
+    currentLoanRequest?.principalAccordedAmount ??
+    0;
 
   const selectPaymentPlan = () => {
     if (
