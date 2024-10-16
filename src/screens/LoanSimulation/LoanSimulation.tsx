@@ -103,7 +103,7 @@ const LoanSimulationScreen = ({
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'loan', 'merchant', 'formio']);
   const { layout, common, backgrounds, colors, gutters, fonts } = useTheme();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
@@ -467,7 +467,7 @@ const LoanSimulationScreen = ({
             handleClose={() => {
               termsAndConditionsRef.current?.close();
             }}
-            actionText={t('Terms & conditions')}>
+            actionText={t('formio:Terms & conditions')}>
             <TermsAndConditions termsAndConditions={termsAndConditions} />
           </CombinedHeaderLayout>
         </BottomSheetView>
