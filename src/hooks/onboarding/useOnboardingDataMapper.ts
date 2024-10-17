@@ -28,6 +28,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const { factorIntervalMapper, factorMapper, formulasMapper } =
     useCalculatorConfig();
+
   const levelDetails: MerchantBranchAcademicYearDto = useSelector(
     getSelectedMerchantSelector,
   );
@@ -55,7 +56,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     form_police_station: task?.data?.form_police_station || '',
     school_fees: Math.min(
       Number(task?.data?.principal_approved_amount),
-      Number(factorIntervalMapper?.LA.endValue ?? 0),
+      Number(factorIntervalMapper?.MAX_AMT.value),
     ),
     requested_amount: task?.data?.requested_amount,
     processInstanceId: task?.processInstanceId || '',
@@ -65,18 +66,16 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         task?.data?.school_fees && task?.data?.school_fees !== 'null'
           ? Math.min(
               Number(task?.data?.school_fees),
-              Number(factorIntervalMapper?.LA.endValue ?? 0),
+              Number(factorIntervalMapper?.MAX_AMT.value),
             )
           : Math.min(
               Number(task?.data?.principal_approved_amount),
-              Number(factorIntervalMapper?.LA.endValue ?? 0),
+              Number(factorIntervalMapper?.MAX_AMT.value),
             ),
     },
     admin_fees: factorMapper?.FEES_PERCENTAGE,
-    // requested_min_value: factorIntervalMapper?.LA.startValue,
-    requested_min_value: 24213,
-    // requested_max_value: factorIntervalMapper?.LA.endValue,
-    requested_max_value: 322841,
+    requested_min_value: Number(factorIntervalMapper?.MIN_AMT.value),
+    requested_max_value: Number(factorIntervalMapper?.MAX_AMT.value),
     interest_rate: factorMapper?.TI,
     formula: formulasMapper?.['Education Simulator'],
     principal_approved_amount: task?.data?.principal_approved_amount,
@@ -129,14 +128,32 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     setUserData(prev => ({
       ...prev,
       admin_fees: factorMapper?.FEES_PERCENTAGE,
-      // requested_min_value: factorIntervalMapper?.LA.startValue,
-      requested_min_value: 24213,
-      // requested_max_value: factorIntervalMapper?.LA.endValue,
-      requested_max_value: 322841,
+      requested_min_value: Number(factorIntervalMapper?.MIN_AMT.value),
+      requested_max_value: Number(factorIntervalMapper?.MAX_AMT.value),
+      school_fees: Math.min(
+        Number(task?.data?.principal_approved_amount),
+        Number(factorIntervalMapper?.MAX_AMT.value),
+      ),
+      selectPayload: {
+        processInstanceId: task?.processInstanceId || '',
+        requestAmount:
+          task?.data?.school_fees && task?.data?.school_fees !== 'null'
+            ? Math.min(
+                Number(task?.data?.school_fees),
+                Number(factorIntervalMapper?.MAX_AMT.value),
+              )
+            : Math.min(
+                Number(task?.data?.principal_approved_amount),
+                Number(factorIntervalMapper?.MAX_AMT.value),
+              ),
+      },
       interest_rate: factorMapper?.TI,
       formula: formulasMapper?.['Education Simulator'],
     }));
-  }, [factorIntervalMapper?.LA.startValue, factorIntervalMapper?.LA.endValue]);
+  }, [
+    factorIntervalMapper?.MIN_AMT.value,
+    factorIntervalMapper?.MAX_AMT.value,
+  ]);
 
   useEffect(() => {
     setUserData(prev => ({
@@ -160,7 +177,12 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         ? { form_password: newReceivedData.data.form_password }
         : {}),
     }));
-  }, [maritalStatus, addressData, newReceivedData]);
+  }, [
+    maritalStatus,
+    addressData,
+    newReceivedData,
+    task?.data?.form_marital_status,
+  ]);
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
     if (data && eventName !== 'triggerTermsAndConditions')
