@@ -64,7 +64,7 @@
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "القسط الخاص بك هو",
-    "requested_loan_amount": "مبلغ القرض المطلوب",
+    "requested_loan_amount": "أدخل مبلغ القرض المطلوب",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
@@ -122,7 +122,7 @@
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "معالجة الدفع الخاص بك.",
-    "processing_payment_timing": "العملية ممكن تاخد شوية ثواني.",
+    "processing_payment_timing": "العملية ممكن تاخد ثواني.",
     "payment_confirmation": {
       "payment_success": "الدفع الخاص بك كان ناجحا!",
       "payment_success_description_part1": "الدفع ل ",
@@ -144,12 +144,12 @@
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {
       "title": "تزويد القرض في انتظار الموافقة...",
       "description": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في تزويد مبلغ قرضك.",
-      "button_text": "View Loan Details"
+      "button_text": "عرض تفاصيل القرض"
     },
     "ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION": {
-      "title": "We’re reviewing your request...",
-      "description": "Your supporting documents are currently being reviewed.",
-      "button_text": "View Loan Request Details"
+      "title": "نحن نقوم بمراجعة طلبك...",
+      "description": "يتم حاليًا مراجعة المستندات الداعمة الخاصة بك.",
+      "button_text": "عرض تفاصيل طلب القرض"
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "تم زيادة القرض! حدد خطتك.",
@@ -157,7 +157,7 @@
       "button_text": "حدد خطة الدفع"
     },
     "INITIAL_PRE_APPROVED_AMOUNT": {
-      "title": "Loan pre-approved! Select your plan.",
+      "title": "تمت الموافقة على القرض! اختر خطتك.",
       "description": "مبروك, {{userName}}! تمت الموافقة على قرض يصل إلى <strong>جنيه مصري {{amount}}</strong>! Choose your preferred installment plan to begin your journey!",
       "button_text": "حدد خطة الدفع"
     },
@@ -182,24 +182,24 @@
       "button_text": "إعادة التقديم"
     },
     "DOCUMENT_REQUESTED": {
-      "title": "Supporting documents needed!",
+      "title": "المستندات الداعمة المطلوبة!",
       "description": "Kindly submit the required documennts for us to proceed with your loan application.",
       "button_text": "تحميل المستندات"
     },
     "ASSESSMENT_PRE_APPROVED_AMOUNT": {
-      "title": "We’re reviewing your request...",
-      "description": "Your supporting documents are currently being reviewed.",
-      "button_text": "View Loan Request Details"
+      "title": "نحن نقوم بمراجعة طلبك...",
+      "description": "يتم حاليًا مراجعة المستندات الداعمة الخاصة بك.",
+      "button_text": "عرض تفاصيل طلب القرض"
     },
     "RETURNED_TO_CUSTOMER": {
-      "title": "Supporting documents needed!",
+      "title": "المستندات الداعمة المطلوبة!",
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "تحميل المستندات"
     },
     "ENHANCE_UNDER_REVIEW": {
-      "title": "We’re reviewing your request...",
-      "description": "Your supporting documents are currently being reviewed.",
-      "button_text": "View Loan Request Details"
+      "title": "نحن نقوم بمراجعة طلبك...",
+      "description": "يتم حاليًا مراجعة المستندات الداعمة الخاصة بك.",
+      "button_text": "عرض تفاصيل طلب القرض"
     },
     "REJECTED_ENHANCE_LOAN": {
       "title": "Loan enhance request rejected.",
