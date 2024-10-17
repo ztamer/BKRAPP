@@ -1,0 +1,50 @@
+import { BaseText } from '@/components/atoms';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+} from '@/components/template';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
+import { BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+const OriginalSchoolPaymentBottomSheet = forwardRef<
+  BottomSheetModalMethods,
+  any
+>((_, ref) => {
+  const { t } = useTranslation(['process']);
+  const { layout, gutters, fonts } = useTheme();
+  return (
+    <BottomSheetContainer
+      name={'SCHOOL_REQUEST_PAYMENT'}
+      ref={ref}
+      enableDismissOnClose
+      onDismiss={() => ref?.current?.close()}
+      snapPoints={['25%']}>
+      <BottomSheetView>
+        <CombinedHeaderLayout
+          isLoading={false}
+          headerTextStyle={{ fontSize: moderateScale(20) }}
+          handleClose={() => {
+            ref?.current?.close();
+          }}
+          actionText={t('LIME_BRANCH.SCHOOL_REQUEST_PAYMENT')}>
+          <View
+            style={[
+              layout.fullWidth,
+              gutters.paddingHorizontal_20,
+              gutters.rowGap_15,
+            ]}>
+            <BaseText color={'gray500'} style={fonts.size_16}>
+              {t('LIME_BRANCH.SCHOOL_PAYMENT_INFO')}
+            </BaseText>
+          </View>
+        </CombinedHeaderLayout>
+      </BottomSheetView>
+    </BottomSheetContainer>
+  );
+});
+export default OriginalSchoolPaymentBottomSheet;

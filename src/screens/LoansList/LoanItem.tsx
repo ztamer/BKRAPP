@@ -118,7 +118,7 @@ const LoanItem = ({
       case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in')} ${Math.abs(itemData?.dueDays ?? 0)}d`;
       case InstallmentStatus.UPCOMING:
-        return t('upcoming');
+        return '';
       case InstallmentStatus.PAID:
         return t('paid');
       default:
@@ -141,9 +141,7 @@ const LoanItem = ({
       ]}>
       <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
         <View style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-          <BaseText variant={TextVariant.M}>
-            #{itemData?.loans[0]?.financeReqId}
-          </BaseText>
+          <View />
           <View style={[layout.row, gutters.columnGap_5]}>
             <BaseText
               variant={TextVariant.M}

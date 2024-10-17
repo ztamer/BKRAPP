@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
-import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
+import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 
@@ -29,15 +29,13 @@ import {
 } from '@/store/localStore/loanStore/selectors';
 import { useSelector } from 'react-redux';
 import LoanDetailsItem from './components/LoanDetails';
-import {
-  BottomSheetContainer,
-  CombinedHeaderLayout,
-} from '@/components/template';
-import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { isRTL } from '@/helpers/utils';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
+import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import SupportingDocsBottomSheet from '../BottomSheetsContent/SupportingDocsBottomSheet';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -47,8 +45,9 @@ export default function RequestDetailsLimeBranch({
   const { fonts, layout, gutters } = useTheme();
   const loanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
-  const ref = useRef<BottomSheetModal>();
-  const { t } = useTranslation('process');
+  const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
+  const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
+  const { t } = useTranslation(['process']);
 
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
@@ -154,7 +153,7 @@ export default function RequestDetailsLimeBranch({
             </Text>
             <TouchableOpacity
               onPress={() => {
-                ref?.current?.present();
+                originalSchoolPaymentRef?.current?.present();
               }}
               style={{ alignSelf: 'center' }}>
               <InfoIcon height={15} width={15} />
@@ -169,7 +168,7 @@ export default function RequestDetailsLimeBranch({
               </Text>
               <TouchableOpacity
                 onPress={() => {
-                  ref?.current?.present();
+                  supportingDocsBottomSheetRef?.current?.present();
                 }}
                 style={{ alignSelf: 'center' }}>
                 <InfoIcon height={15} width={15} />
@@ -234,34 +233,8 @@ export default function RequestDetailsLimeBranch({
       </View>
 
       <Spacer height={moderateScale(100)} />
-
-      <BottomSheetContainer
-        name={'SCHOOL_REQUEST_PAYMENT'}
-        ref={ref}
-        enableDismissOnClose
-        onDismiss={() => ref?.current?.close()}
-        snapPoints={['25%']}>
-        <BottomSheetView>
-          <CombinedHeaderLayout
-            isLoading={false}
-            headerTextStyle={{ fontSize: moderateScale(20) }}
-            handleClose={() => {
-              ref?.current?.close();
-            }}
-            actionText={t('LIME_BRANCH.SCHOOL_REQUEST_PAYMENT')}>
-            <View
-              style={[
-                layout.fullWidth,
-                gutters.paddingHorizontal_20,
-                gutters.rowGap_15,
-              ]}>
-              <BaseText color={'gray500'} style={fonts.size_16}>
-                {t('LIME_BRANCH.SCHOOL_PAYMENT_INFO')}
-              </BaseText>
-            </View>
-          </CombinedHeaderLayout>
-        </BottomSheetView>
-      </BottomSheetContainer>
+      <OriginalSchoolPaymentBottomSheet ref={originalSchoolPaymentRef} />
+      <SupportingDocsBottomSheet ref={supportingDocsBottomSheetRef} />
     </ScrollView>
   );
 }

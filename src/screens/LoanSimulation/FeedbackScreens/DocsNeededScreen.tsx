@@ -31,17 +31,23 @@ const DocsNeededScreen = ({
   const supportingDocumentsRef = useRef<BottomSheetModal>(null);
 
   useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
+    const hideTab = navigation.addListener('focus', () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          display: 'none',
+        },
+      });
     });
-    return () =>
+    return hideTab;
+  }, [navigation]);
+  useEffect(() => {
+    const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
+    });
+    return showTab;
   }, [navigation]);
-
   const openBottomSheet = () => {
     supportingDocumentsRef.current?.present();
   };

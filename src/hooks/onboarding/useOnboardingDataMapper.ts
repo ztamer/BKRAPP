@@ -73,8 +73,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
             ),
     },
     admin_fees: factorMapper?.FEES_PERCENTAGE,
-    requested_min_value: factorIntervalMapper?.LA.startValue,
-    requested_max_value: factorIntervalMapper?.LA.endValue,
+    // requested_min_value: factorIntervalMapper?.LA.startValue,
+    requested_min_value: 24213,
+    // requested_max_value: factorIntervalMapper?.LA.endValue,
+    requested_max_value: 322841,
     interest_rate: factorMapper?.TI,
     formula: formulasMapper?.['Education Simulator'],
     principal_approved_amount: task?.data?.principal_approved_amount,
@@ -102,8 +104,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
             ]).format('MM/DD/YYYY'),
             form_gender: ocrResult.gender || '',
             form_age: ocrResult.age || '',
-            form_national_id: generateRandomString(12) || '',
-            form_id_number: generateRandomString(12) || '',
+            form_national_id: generateRandomString(14) || '',
+            form_id_number: generateRandomString(14) || '',
             form_expiration_date: moment(ocrResult.expiryDate, [
               'YYYY/MM/DD',
             ]).format('MM/DD/YYYY'),
@@ -116,7 +118,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
             transactionIdFront: ocrResult.transactionIdFront || '',
             transactionIdBack: ocrResult.transactionIdBack || '',
             nbr_dependents: task?.data?.nbr_dependents || 0,
-            form_marital_status: maritalStatus,
+            form_marital_status: task?.data?.form_marital_status || '',
           };
       setUserData({ ...dataValifyMapper });
       dispatch(clearUserDataAction());
@@ -127,8 +129,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     setUserData(prev => ({
       ...prev,
       admin_fees: factorMapper?.FEES_PERCENTAGE,
-      requested_min_value: factorIntervalMapper?.LA.startValue,
-      requested_max_value: factorIntervalMapper?.LA.endValue,
+      // requested_min_value: factorIntervalMapper?.LA.startValue,
+      requested_min_value: 24213,
+      // requested_max_value: factorIntervalMapper?.LA.endValue,
+      requested_max_value: 322841,
       interest_rate: factorMapper?.TI,
       formula: formulasMapper?.['Education Simulator'],
     }));
@@ -144,6 +148,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         newReceivedData?.data?.nbr_dependents ||
         Number(task?.data?.nbr_dependents ?? 0),
       tenor: newReceivedData?.data?.tenor,
+      form_marital_status: task?.data?.form_marital_status || '',
       ...(maritalStatus !== task?.data?.form_marital_status
         ? { form_updated_marital_status: maritalStatus }
         : {}),

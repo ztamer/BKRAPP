@@ -78,7 +78,6 @@ export const useLoanAlertProps = (
     } else {
       navigationRef?.current?.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
         loan,
-        type: loan.status,
       });
     }
   };
@@ -131,7 +130,6 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             {
               loan,
-              type: loan.status,
             },
           );
         break;
@@ -141,7 +139,7 @@ export const useLoanAlertProps = (
         statusProps.onButtonPress = () =>
           navigationRef?.current?.navigate(
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
-            { loan, type: loan.status },
+            { loan },
           );
         break;
       }
@@ -211,7 +209,6 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             {
               loan,
-              type: loan.status,
             },
           );
         break;
@@ -236,7 +233,6 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             {
               loan,
-              type: loan.status,
             },
           );
         break;
@@ -258,7 +254,6 @@ export const useLoanAlertProps = (
             Pages.LOAN_ONBOARDING_REQUEST_DETAILS,
             {
               loan,
-              type: loan.status,
             },
           );
         break;

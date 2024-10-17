@@ -172,7 +172,7 @@
   "congrats_screen": {
     "full_loan_amount": "لم تحصل على مبلغ القرض اللي انت عايزه؟",
     "full_loan_amount_description": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اختار خطة الدفع المناسبة!",
-    "pre_approved_amount": "مبلغ القرض اللي اتوافق عليه",
+    "pre_approved_amount": "مبلغ القرض المعتمد مسبقًا",
     "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },

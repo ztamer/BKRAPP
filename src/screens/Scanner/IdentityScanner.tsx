@@ -53,17 +53,23 @@ function IdentityScanner({
   const [isLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
+    const hideTab = navigation.addListener('focus', () => {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          display: 'none',
+        },
+      });
     });
-
-    return () =>
+    return hideTab;
+  }, [navigation]);
+  useEffect(() => {
+    const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
-  }, []);
+    });
+    return showTab;
+  }, [navigation]);
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {

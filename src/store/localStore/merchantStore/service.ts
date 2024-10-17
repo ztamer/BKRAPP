@@ -177,4 +177,16 @@ export class MerchantServices {
         });
     });
   }
+
+  getAcademicYear() {
+    return this.apiService.invoke(
+      this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.GET_ACADEMIC_YEAR,
+      {},
+      {
+        headers: {
+          Timezone: getTimezone(),
+        },
+      },
+    );
+  }
 }

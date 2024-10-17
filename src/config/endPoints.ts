@@ -173,6 +173,11 @@ export const APIS = {
         url: `${API_BASIC_URL.PUBLIC_API}api/simulator/simulator/{name}`,
         method: 'GET',
       },
+      GET_ACADEMIC_YEAR: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/academic-year`,
+        method: 'GET',
+        useMock: false,
+      },
     },
     FAQS: {
       GET_FAQS: {
