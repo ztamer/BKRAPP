@@ -19,7 +19,7 @@ import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/sel
 
 interface IUseApplicantDetailsSelectDataProps {
   newReceivedData: Record<string, any>;
-  setUserData: Dispatch<SetStateAction<Record<string, any>>>;
+  setLoanRequestMapper: Dispatch<SetStateAction<Record<string, any>>>;
 }
 
 const NEW_TO_SCHOOL = 'New to school';
@@ -29,7 +29,7 @@ const merchantServices = new MerchantServices(globalApplicationContext);
 
 const useApplicantDetailsSelectData = ({
   newReceivedData,
-  setUserData,
+  setLoanRequestMapper,
 }: IUseApplicantDetailsSelectDataProps) => {
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnBoardingStep = useSelector(getCurrentStepSelector);
@@ -80,7 +80,7 @@ const useApplicantDetailsSelectData = ({
       finalDependent.form_dependent_studentId =
         newReceivedData?.form_dependents?.[0]?.studentId;
 
-      setUserData(prev => ({
+      setLoanRequestMapper(prev => ({
         ...prev,
         ...finalDependent,
       }));
