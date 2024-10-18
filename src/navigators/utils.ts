@@ -30,33 +30,7 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
         return;
       }
 
-      // const { requestId, handoverToken } =
-      //   globalApplicationContext.getBodyLogin(url.toString());
-      // if (requestId) {
-      //   dispatch(
-      //     AuthModule.actions.getChallengeInfoAction({
-      //       pathVariable: { requestId },
-      //       queryParams: { 'handover-token': handoverToken },
-      //     }),
-      //   );
-      // } else if (handoverToken) {
-      //   dispatch(AuthModule.actions.whoAmiAction({ handoverToken }));
-      // }
-
       if (!url.toString().includes('logout')) {
-        // const queryParams = globalApplicationContext.parseUrlQueryParams(url);
-        // if (
-        //   queryParams &&
-        //   queryParams.code &&
-        //   queryParams.iss &&
-        //   queryParams.session_state &&
-        //   queryParams.state
-        // ) {
-        //   dispatch(AuthModule.actions.authLoginRequestAction(queryParams));
-        // } else {
-        //   dispatch(AuthModule.actions.whoAmiAction());
-        // }
-
         if (url.includes('code') && url.includes('state')) {
           const queryParams = globalApplicationContext.parseUrlQueryParams(url);
 
@@ -70,6 +44,8 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
               queryParams,
             }),
           );
+
+          dispatch(AuthModule.actions.clearAuthLogoutAction());
         }
       }
 
