@@ -31,7 +31,7 @@
     "congratulations_message": "Congratulations, {{firstName}}! Your loan request is pre-approved.",
     "pre_approved_amount_label": "Pre-approved loan amount",
     "loan_enhancement_message": "Loan enhancement request is currently being reviewed. Once you receive feedback regarding your request, you will be able to select a plan.",
-    "select_payment_plan_label": "حدد خطة الدفع",
+    "select_payment_plan_label": "Select payment plan",
     "request_details_header": "Request details"
   },
   "LIME_BRANCH": {

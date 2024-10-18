@@ -30,8 +30,21 @@ const SupportingDocs = () => {
       );
   }, [currentLoanRequest?.transactionRef]);
 
+  const filtredSupportingDocs = useMemo(() => {
+    if (!loanSupportingDocs) return [];
+    if (
+      loanSupportingDocs?.filter(doc => doc.metaData.source === 'ENHANCEMENT')
+        .length > 0
+    ) {
+      return loanSupportingDocs.filter(
+        doc => doc.metaData.source === 'ENHANCEMENT',
+      );
+    }
+    return loanSupportingDocs;
+  }, [loanSupportingDocs]);
+
   const groupedSupportingDocs = useMemo(() => {
-    const suppDocs = loanSupportingDocs ?? [];
+    const suppDocs = filtredSupportingDocs ?? [];
 
     const grouped = suppDocs.reduce(
       (acc: Record<string, SupportingDocument[]>, doc: SupportingDocument) => {
@@ -49,7 +62,7 @@ const SupportingDocs = () => {
       title: category,
       data: docs,
     }));
-  }, [loanSupportingDocs]);
+  }, [filtredSupportingDocs]);
 
   return (
     groupedSupportingDocs.length > 0 && (

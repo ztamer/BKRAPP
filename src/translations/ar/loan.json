@@ -21,7 +21,11 @@
     "Indicative_Interest_Rate": "سعر الفائدة الاسترشادي",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
     "Monthly_Rate": "هتدفع مبلغ شهري قيمته",
-    "Total_Amount": "إجمالي مبلغ القرض"
+    "Total_Amount": "إجمالي مبلغ القرض",
+    "bottom_sheet": {
+      "title": "الرسوم والفوائد والتكاليف",
+      "interest_rate": "سعر الفائدة"
+    }
   },
   "LocatorScreen": {
     "Help": "بحاجة الى مساعدة؟",
@@ -244,14 +248,14 @@
   "school_year": "العام الدراسي",
   "PER_ANNUM": "من 30% إلى 40% سنويا",
   "CUSTOMER_PROFILE": "يعتمد ذلك على ملف تعريف العميل. يتم حسابه باستخدام طريقة الرصيد المتناقص حيث يتم تطبيق الفائدة على رأس المال المستحق على أساس شهري.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} من قيمة القرض",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% من قيمة القرض",
   "LATE_PAYMENT": "رسوم تأخير الدفعة المستحقة",
-  "LATE_INSTALLMENT": "{{installment}} جنيه مصري / قسط متأخر",
+  "LATE_INSTALLMENT": "{{installment}}% / قسط متأخر",
   "STANDING_PRINCIPAL": "{{percentage}}% من رأس المال المستحق",
   "CLEARANCE_LETTER": "مخالصة",
   "LIABILITY_LETTER": "خطاب الالتزامات ",
   "EGP": "جنيه مصري",
-
+  "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!"
   }
