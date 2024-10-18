@@ -66,7 +66,7 @@
   "IN_PROGRESS": "يتم معالجة طلبك من قبل وكيل البنك لدينا",
   "Not_implemented_yet": "لم تنفذ بعد",
   "BadRequest": "اقتراح غير جيد",
-  "SessionExpired": "انتهت",
+  "SessionExpired": "Not autorized",
   "signup_login_btn": "اشتراك/دخول",
   "already_registered": "هل أنت عضو في Lime بالفعل؟",
   "login_description": "سجل الدخول لحسابك.",
