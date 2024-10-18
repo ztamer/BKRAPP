@@ -40,6 +40,7 @@ const DocsNeededScreen = ({
     });
     return hideTab;
   }, [navigation]);
+
   useEffect(() => {
     const showTab = navigation.addListener('blur', () => {
       navigation.getParent()?.setOptions({
@@ -48,6 +49,7 @@ const DocsNeededScreen = ({
     });
     return showTab;
   }, [navigation]);
+
   const openBottomSheet = () => {
     supportingDocumentsRef.current?.present();
   };
