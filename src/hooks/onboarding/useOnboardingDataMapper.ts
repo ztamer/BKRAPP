@@ -61,7 +61,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         '',
       school_fees: Math.min(
         Number(task?.data?.principal_approved_amount),
-        Number(factorIntervalMapper?.MAX_AMT.value),
+        Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       requested_amount:
         newReceivedData?.data?.requested_amount || task?.data?.requested_amount,
@@ -71,16 +71,16 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         requestAmount: newReceivedData?.data?.school_fees
           ? Math.min(
               Number(newReceivedData.data.school_fees),
-              Number(factorIntervalMapper?.MAX_AMT.value),
+              Number(factorIntervalMapper?.MAX_AMT?.value),
             )
           : Math.min(
               Number(task?.data?.principal_approved_amount),
-              Number(factorIntervalMapper?.MAX_AMT.value),
+              Number(factorIntervalMapper?.MAX_AMT?.value),
             ),
       },
       admin_fees: factorMapper?.FEES_PERCENTAGE,
-      requested_min_value: Number(factorIntervalMapper?.MIN_AMT.value),
-      requested_max_value: Number(factorIntervalMapper?.MAX_AMT.value),
+      requested_min_value: Number(factorIntervalMapper?.MIN_AMT?.value),
+      requested_max_value: Number(factorIntervalMapper?.MAX_AMT?.value),
       interest_rate: factorMapper?.TI,
       formula: formulasMapper?.['Education Simulator'],
       principal_approved_amount: task?.data?.principal_approved_amount,
@@ -91,8 +91,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     task,
     newReceivedData,
     addressData,
-    factorIntervalMapper?.MIN_AMT.value,
-    factorIntervalMapper?.MAX_AMT.value,
+    factorIntervalMapper?.MIN_AMT?.value,
+    factorIntervalMapper?.MAX_AMT?.value,
     formulasMapper?.['Education Simulator'],
   ]);
 
@@ -143,11 +143,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     setLoanRequestMapper(prev => ({
       ...prev,
       admin_fees: factorMapper?.FEES_PERCENTAGE,
-      requested_min_value: Number(factorIntervalMapper?.MIN_AMT.value),
-      requested_max_value: Number(factorIntervalMapper?.MAX_AMT.value),
+      requested_min_value: Number(factorIntervalMapper?.MIN_AMT?.value),
+      requested_max_value: Number(factorIntervalMapper?.MAX_AMT?.value),
       school_fees: Math.min(
         Number(task?.data?.principal_approved_amount),
-        Number(factorIntervalMapper?.MAX_AMT.value),
+        Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       selectPayload: {
         processInstanceId: task?.processInstanceId || '',
@@ -155,19 +155,19 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           task?.data?.school_fees && task?.data?.school_fees !== 'null'
             ? Math.min(
                 Number(task?.data?.school_fees),
-                Number(factorIntervalMapper?.MAX_AMT.value),
+                Number(factorIntervalMapper?.MAX_AMT?.value),
               )
             : Math.min(
                 Number(task?.data?.principal_approved_amount),
-                Number(factorIntervalMapper?.MAX_AMT.value),
+                Number(factorIntervalMapper?.MAX_AMT?.value),
               ),
       },
       interest_rate: factorMapper?.TI,
       formula: formulasMapper?.['Education Simulator'],
     }));
   }, [
-    factorIntervalMapper?.MIN_AMT.value,
-    factorIntervalMapper?.MAX_AMT.value,
+    factorIntervalMapper?.MIN_AMT?.value,
+    factorIntervalMapper?.MAX_AMT?.value,
   ]);
 
   useEffect(() => {
