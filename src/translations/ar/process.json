@@ -8,7 +8,7 @@
   },
   "LOAN_DETAILS": {
     "title": "تفاصيل القرض",
-    "REQUESTED_LOAN_AMOUNT": "المبلغ المطلوب للقرض",
+    "REQUESTED_LOAN_AMOUNT": "مبلغ القرض المطلوب",
     "ADMIN_FEE": "رسوم إدارية",
     "TOTAL_LOAN_AMOUNT": "إجمالي مبلغ القرض",
     "INTEREST_RATE": "نسبة الفائدة",
@@ -23,7 +23,7 @@
   "requestDetails": {
     "schoolName": "اسم المدرسة",
     "studentName": "اسم الطالب",
-    "currentStudentGrade": "الدرجة الحالية للطالب",
+    "currentStudentGrade": "الصف الحالي للطالب",
     "applicationDate": "تاريخ التقديم"
   },
   "DOCUMENTED_REQUEST_DETAILS": {
@@ -45,7 +45,7 @@
     "SCHOOL_PAYMENT_REQUEST": "طلب دفع المدرسة الأصلي",
     "LOAN_SUPPORTING_DOCS": "مستندات دعم القرض",
     "REQUEST_DETAILS": "تفاصيل الطلب",
-    "FIND_NEAREST_BRANCH": "ابحث عن أقرب فرع",
+    "FIND_NEAREST_BRANCH": "لمعرفة أقرب فرع",
     "SCHOOL_REQUEST_PAYMENT": "طلب الدفع الأصلي للمدرسة",
     "SCHOOL_PAYMENT_INFO": "طلب الدفع الأصلي للمدرسة هو إثبات تسجيل الطالب في المدرسة.",
     "LOAN_SUPPORTING_DOCS_MODAL": {
@@ -56,13 +56,13 @@
   "INSTALL_PAYMENT": {
     "CONGRATULATIONS": "تهانينا، {{firstName}}! تم الموافقة على قرضك!",
     "PRE_APPROVED_AMOUNT": "المبلغ المعتمد للقرض",
-    "PRE_APPROVED_INFO": "تمت الموافقة على القرض! اختار خطتك.",
+    "PRE_APPROVED_INFO": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اتخذ الخطوة التالية باختيار الخطة المناسبة!",
     "SELECT_PAYMENT_PLAN": "اختر خطة الدفع",
     "WANT_TO_ENHANCE": "هل تريد زيادة مبلغ القرض؟",
     "ENHANCE_LOAN_AMOUNT": "زيادة مبلغ القرض",
     "REQUEST_DETAILS": "تفاصيل الطلب",
     "REVIEW_DOCUMENTS": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في زيادة مبلغ القرض.",
     "VISIT_BRANCH": "قم بزيارة أقرب فرع لشركة Lime في غضون 30 يومًا.",
-    "SELECT_PLAN": "قم باختيار خطة التقسيط اللي اخترتها."
+    "SELECT_PLAN": "اختار خطة التقسيط اللي تناسبك."
   }
 }
