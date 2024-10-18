@@ -10,6 +10,7 @@ import { moderateScale } from '@/helpers/dim';
 import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '@/helpers/utils';
 
 export type IntrestRateContentProps = {
   handleClose: () => void;
@@ -32,20 +33,20 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
   const data = [
     // TODO (MRM) : Change the interest rate with the new lookup value
     {
-      label: 'Interest rate',
+      label: t('loan:SimulatorScreen.bottom_sheet.interest_rate'),
       value: factorMapper?.Ir ?? t('loan:PER_ANNUM'),
       subtext: t('loan:CUSTOMER_PROFILE'),
     },
     {
-      label: t('process:LOANETAILS.ADMIN_FEE'),
+      label: t('process:LOAN_DETAILS.ADMIN_FEE'),
       value: t('loan:LOAN_PERCENTAGE_AMOUNT', {
-        percentage: factorMapper?.FEES_PERCENTAGE ?? 0,
+        percentage: parseFloat(factorMapper?.FEES_PERCENTAGE) * 100 ?? 0,
       }),
     },
     {
       label: t('loan:LATE_PAYMENT'),
       value: t('loan:LATE_INSTALLMENT', {
-        installment: factorMapper?.LPF ?? '0',
+        installment: parseFloat(factorMapper?.LPFP) * 100 ?? '0',
       }),
     },
     {
@@ -58,11 +59,15 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     },
     {
       label: t('loan:CLEARANCE_LETTER'),
-      value: `${t('loan:EGP')} ${factorMapper?.CL ?? 0}`,
+      value: `${t('loan:EGP')} ${
+        formatCurrency(parseFloat(factorMapper?.CL), true) ?? 0
+      }`,
     },
     {
       label: t('loan:LIABILITY_LETTER'),
-      value: `${t('loan:EGP')} ${factorMapper?.LL ?? 0}`,
+      value: `${t('loan:EGP')} ${
+        formatCurrency(parseFloat(factorMapper?.LL), true) ?? 0
+      }`,
     },
   ];
   return (
@@ -77,7 +82,7 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
           weight={TextWeight.Bold}
           textAlign={'left'}
           style={[{ fontSize: moderateScale(24) }]}>
-          Fees, interest & charges
+          {t('loan:SimulatorScreen.bottom_sheet.title')}
         </BaseText>
         <View style={[{ alignSelf: 'center' }]}>
           <CloseIcon

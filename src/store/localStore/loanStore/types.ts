@@ -208,6 +208,7 @@ export interface MetaData {
   username: string;
   document_type: string;
   category: string;
+  source: 'ENHANCEMENT' | 'SUPPORTING_DOCUMENTS';
 }
 
 export interface IGetLoanSupportingDocsPayload {

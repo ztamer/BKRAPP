@@ -68,6 +68,7 @@ import { BaseButton } from '@/components/atoms';
 import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { isIOS } from '@/helpers/utils';
+import useCalculatorConfig from '@/hooks/onboarding/useCalculatorConfig';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -168,6 +169,7 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !==
         OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
   );
+  const { factorIntervalMapper } = useCalculatorConfig();
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -178,13 +180,24 @@ const LoanSimulationScreen = ({
     triggerTotalLoanAmount: () => triggerTotalLoanAmount?.current?.present(),
     triggerTermsAndConditions: () => termsAndConditionsRef?.current?.present(),
     recalculatePaymentPlan: (receivedData: any) => {
-      setUserData((prev: any) => ({
+      setLoanRequestMapper((prev: any) => ({
         ...prev,
+        school_fees: Math.min(
+          Number(receivedData.data?.principal_approved_amount),
+          Number(factorIntervalMapper?.MAX_AMT.value),
+        ),
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
-          requestAmount: Number(receivedData?.data?.school_fees),
+          requestAmount: receivedData?.data?.school_fees
+            ? Math.min(
+                Number(receivedData.data.school_fees),
+                Number(factorIntervalMapper?.MAX_AMT.value),
+              )
+            : Math.min(
+                Number(receivedData?.data?.principal_approved_amount),
+                Number(factorIntervalMapper?.MAX_AMT.value),
+              ),
         },
-        school_fees: Number(receivedData?.data?.school_fees),
       }));
     },
     lastYearSchoolNameBottomSheet: () => {
@@ -200,10 +213,9 @@ const LoanSimulationScreen = ({
 
   const {
     loanRequestMapper: loanRequestAdditionalData,
-    userData,
+    setLoanRequestMapper,
     maritalStatus,
     newReceivedData,
-    setUserData,
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
@@ -217,7 +229,7 @@ const LoanSimulationScreen = ({
     fetchSchoolsList,
     handleLastYearSchoolSelection,
     handleLastEducationLevelSelection,
-  } = useApplicantDetailsSelectData({ newReceivedData, setUserData });
+  } = useApplicantDetailsSelectData({ newReceivedData, setLoanRequestMapper });
 
   useEffect(() => {
     dispatch(
@@ -369,21 +381,21 @@ const LoanSimulationScreen = ({
       }
     }
 
-    if (
-      currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN &&
-      task?.data?.approved_amount &&
-      Number(task?.data?.approved_amount) > 0
-    ) {
-      setUserData((prev: any) => ({
-        ...prev,
-        selectPayload: {
-          processInstanceId: task?.processInstanceId || '',
-          requestAmount: Number(task?.data?.principal_approved_amount),
-        },
-        school_fees: Number(task?.data?.principal_approved_amount),
-        principal_approved_amount: task?.data?.principal_approved_amount,
-      }));
-    }
+    // if (
+    //   currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN &&
+    //   task?.data?.approved_amount &&
+    //   Number(task?.data?.approved_amount) > 0
+    // ) {
+    //   setLoanRequestMapper((prev: any) => ({
+    //     ...prev,
+    //     selectPayload: {
+    //       processInstanceId: task?.processInstanceId || '',
+    //       requestAmount: Number(task?.data?.principal_approved_amount),
+    //     },
+    //     school_fees: Number(task?.data?.principal_approved_amount),
+    //     principal_approved_amount: task?.data?.principal_approved_amount,
+    //   }));
+    // }
   }, [
     currentOnboardingStep,
     valifySuccessResponse,
@@ -774,7 +786,6 @@ const LoanSimulationScreen = ({
             }
             submissionData={{
               ...loanRequestAdditionalData,
-              ...userData,
             }}
           />
         </TaskLoading>

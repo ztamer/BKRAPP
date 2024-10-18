@@ -123,12 +123,12 @@ const SelectComponent = ({
           },
         ]}>
         <BaseText
-          weight={TextWeight.SemiBold}
+          weight={value ? TextWeight.SemiBold : TextWeight.Regular}
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
           style={[{ flex: 0.9 }, layout.fullWidth]}>
-          {value ?? placeholder}
+          {value || placeholder}
         </BaseText>
 
         <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />

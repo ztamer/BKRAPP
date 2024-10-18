@@ -22,7 +22,11 @@
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
     "Total_Amount": "Total loan amount",
-    "Go_back": "Return to {{x}}"
+    "Go_back": "Return to {{x}}",
+    "bottom_sheet": {
+      "title": "Fees, interest & charges",
+      "interest_rate": "Interest rate"
+    }
   },
   "LocatorScreen": {
     "Help": "Need help?",
@@ -248,10 +252,10 @@
   "school_year": "School Year",
   "PER_ANNUM": "30% - 40% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} of loan amount",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% of loan amount",
   "LATE_PAYMENT": "Late payment fee",
-  "LATE_INSTALLMENT": "EGP {{installment}} / late installment",
-  "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
+  "LATE_INSTALLMENT": "{{installment}}% / late installment",
+  "EARLY_STATEMENT_FEE": "Early settlement fee",
   "STANDING_PRINCIPAL": "{{percentage}}% of outstanding principal",
   "CLEARANCE_LETTER": "Clearance letter",
   "LIABILITY_LETTER": "Liability letter",

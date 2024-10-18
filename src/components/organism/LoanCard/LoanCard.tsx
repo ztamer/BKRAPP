@@ -56,6 +56,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <AlertCard {...alertProps} customStyle={props?.customStyle} />
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
+        showMembership={false}
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         openEnhance={async () => {
           const task: Task =

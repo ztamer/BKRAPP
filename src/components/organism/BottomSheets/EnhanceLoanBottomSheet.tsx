@@ -14,12 +14,13 @@ import { View } from 'react-native';
 
 interface IEnhanceLoanBottomSheetProps {
   openEnhance: () => void;
+  showMembership?: boolean;
 }
 
 const EnhanceLoanBottomSheet = forwardRef<
   BottomSheetModal,
   IEnhanceLoanBottomSheetProps
->(({ openEnhance }, ref) => {
+>(({ openEnhance, showMembership = true }, ref) => {
   const { t } = useTranslation('common');
   const { gutters, layout, fonts, colors, common } = useTheme();
 
@@ -72,12 +73,14 @@ const EnhanceLoanBottomSheet = forwardRef<
                     {t('enhance_bottom_sheet.body.section4')}
                   </BaseText>
                 </View>
-                <View style={[layout.fullWidth, layout.row]}>
-                  <BulletPoint />
-                  <BaseText color={'gray500'} style={fonts.size_16}>
-                    {t('enhance_bottom_sheet.body.section5')}
-                  </BaseText>
-                </View>
+                {showMembership && (
+                  <View style={[layout.fullWidth, layout.row]}>
+                    <BulletPoint />
+                    <BaseText color={'gray500'} style={fonts.size_16}>
+                      {t('enhance_bottom_sheet.body.section5')}
+                    </BaseText>
+                  </View>
+                )}
               </View>
             </View>
 

@@ -85,25 +85,33 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
   const openEnhance = () => {
     releaseNavigation();
-    const { taskId } = task;
-    dispatch(BusinessProcessModule.actions.clearTask());
-    dispatch(
-      BusinessProcessModule.actions.continueProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-        request: {
-          additionalData: {
-            plan: 'false',
-          },
-        },
-        queryParams: {
-          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId,
-        },
-        id: taskId,
-      }),
-    );
-    enhanceBottomSheetRef.current?.close();
 
+    if (
+      task?.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form as string)?.name ===
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: {
+              plan: 'false',
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId,
+          },
+          id: taskId,
+        }),
+      );
+    }
+
+    enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,

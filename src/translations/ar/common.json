@@ -1,6 +1,6 @@
 {
   "Dashboard": "الرئيسية",
-  "Featured": "أبرز المؤسسات التعليمية ",
+  "Featured": "المؤسسة التعليمية المتوفرة/المتاحة",
   "ExplorePerCategory": "عرض حسب الفئة",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
@@ -66,7 +66,7 @@
   "IN_PROGRESS": "يتم معالجة طلبك من قبل وكيل البنك لدينا",
   "Not_implemented_yet": "لم تنفذ بعد",
   "BadRequest": "اقتراح غير جيد",
-  "SessionExpired": "انتهت",
+  "SessionExpired": "Not autorized",
   "signup_login_btn": "اشتراك/دخول",
   "already_registered": "هل أنت عضو في Lime بالفعل؟",
   "login_description": "سجل الدخول لحسابك.",
@@ -84,13 +84,13 @@
   "or": "أو",
   "terms_description": "مرحبًا بك في Lime! قبل أن تبدأ في استخدام خدماتنا، يُرجى تخصيص بعض الوقت لقراءة الشروط والأحكام الخاصة بنا.",
   "HomeScreen": "Home",
-  "processing_infos": "جاري مراجعة بياناتك.",
+  "processing_infos": "مراجعة معلوماتك.",
   "UPDATE": "تحديث",
   "loan_request_success_screen": {
     "title": "تم تقديم طلب القرض بنجاح!",
-    "action1": "View Request Details",
+    "action1": "عرض تفاصيل الطلب",
     "body": {
-      "section1": "Thank you for applying with Lime. Your supporting documents have been successfully uploaded and our team is now reviewing them. You can expect a response on your loan request soon."
+      "section1": "نشكرك على تقديم الطلب مع Lime. لقد تم تحميل المستندات الداعمة بنجاح ويقوم فريقنا الآن بمراجعتها. يمكنك توقع الرد على طلب القرض الخاص بك قريبًا."
     }
   },
   "loan_plan_success_screen": {
@@ -128,17 +128,17 @@
     "WIDOWED": "أنا أرمل"
   },
   "enhancement_needed_screen": {
-    "close": "Upload Later",
-    "title": "Supporting documents needed to complete your loan approval",
-    "action1": "Review & Upload Now",
+    "close": "تحميل لاحقا",
+    "title": "المستندات الداعمة اللازمة لاستكمال الموافقة على قرضك",
+    "action1": "قم بالمراجعة والتحميل الآن",
     "body": {
-      "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
+      "section1": "لقد تلقينا طلب القرض الخاص بك. ومع ذلك، سنحتاج إلى بعض المستندات الداعمة لاستكمال عملية مراجعة القرض."
     },
     "modal": {
       "title": "الوثائق الداعمة",
       "action1": "تحميل المستندات",
       "body": {
-        "section1": "Kindly submit the required documents for us to proceed with your loan application.",
+        "section1": "قدم المستندات المطلوبة علشان نقدر نكمل طلب القرض اللي انت عايزه.",
         "section2": "قم بتحميل أحد أو كل المستندات التالية:",
         "section3": "عقد ملكية عقار",
         "section4": "رخصة السيارة"
