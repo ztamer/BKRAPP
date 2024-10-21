@@ -214,17 +214,6 @@ function MerchantDetailsScreen({
 
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
-      if (loading) {
-        return (
-          <SkeletonCard
-            height={moderateScale(60)}
-            width={moderateScale(50)}
-            style={{
-              borderRadius: 8,
-            }}
-          />
-        );
-      }
       return (
         <Image
           source={{ uri: `data:image/png;base64,${imageData.content}` }}
@@ -234,6 +223,17 @@ function MerchantDetailsScreen({
             setErrorLoadingLogo(true);
           }}
           resizeMode={'contain'}
+        />
+      );
+    }
+    if (loading) {
+      return (
+        <SkeletonCard
+          height={moderateScale(60)}
+          width={moderateScale(50)}
+          style={{
+            borderRadius: 8,
+          }}
         />
       );
     }
