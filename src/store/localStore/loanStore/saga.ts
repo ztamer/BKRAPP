@@ -3,6 +3,8 @@ import {
   errorGetCalculatorConfigAction,
   errorInitiatePaymentAction,
   errorMakeNewCardPaymentAction,
+  getEarlySettlementDetailsFailureAction,
+  getEarlySettlementDetailsSuccessAction,
   getLoanDetailsFailed,
   getLoanDetailsSuccessAction,
   getLoanSupportingDocsFailedAction,
@@ -17,6 +19,7 @@ import {
 import {
   GET_ACTIVE_LOAN_REQUEST,
   GET_CALCULATOR_CONFIG_REQUEST,
+  GET_EARLY_SETTLEMENT_DETAILS,
   GET_LOANS_LIST,
   GET_LOAN_DETAILS,
   GET_LOAN_SUPPORTING_DOCS,
@@ -34,6 +37,8 @@ import { AnyAction } from 'redux';
 import { getContext, put, takeEvery } from 'redux-saga/effects';
 import {
   DetailedFinanceRequest,
+  IGetEarlySettlementDetails,
+  IGetEarlySettlementDetailsResponse,
   IGetLoanDetailsRequest,
   IGetLoanSupportingDocsPayload,
   IGetLoanSupportingDocsResponse,
@@ -172,6 +177,24 @@ function* getLoanSupportingDocs({
     LoggerService.error(e);
   }
 }
+
+function* getEarlySettlementDetails({
+  payload,
+}: SagaPayload<IGetEarlySettlementDetails>): Generator<unknown, void, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const loanServices = new LoanServices(
+      globalApplicationContext as IApplicationContext,
+    );
+    const response: IGetEarlySettlementDetailsResponse =
+      yield loanServices.getLoanEarlySettlementDetails(payload);
+    yield put(getEarlySettlementDetailsSuccessAction(response));
+  } catch (e) {
+    yield put(getEarlySettlementDetailsFailureAction(e));
+    LoggerService.error(e);
+  }
+}
+
 export function* LoanSagas() {
   yield takeEvery(GET_ACTIVE_LOAN_REQUEST, fetchLoanRequest);
   yield takeEvery(INITIATE_LOAN_PAYMENT, initiatePayment);
@@ -180,4 +203,5 @@ export function* LoanSagas() {
   yield takeEvery(GET_LOANS_LIST, getLoansListSaga);
   yield takeEvery(GET_LOAN_DETAILS, getLoanDetails);
   yield takeEvery(GET_LOAN_SUPPORTING_DOCS, getLoanSupportingDocs);
+  yield takeEvery(GET_EARLY_SETTLEMENT_DETAILS, getEarlySettlementDetails);
 }

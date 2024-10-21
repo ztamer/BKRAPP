@@ -321,6 +321,12 @@ export const APIS = {
         url: `${API_BASIC_URL.SECURED_API}finance/requests/details`,
         method: 'GET',
       },
+      GET_EARLY_SETTLEMENT_DETAILS: {
+        url: `${API_BASIC_URL.SECURED_API}abacus/payout/receipt`,
+        method: 'GET',
+        useMock: false,
+        mock: LoansMock.earlySettlementDetails,
+      },
       GET_LOAN_SUPPORTING_DOCS: {
         url: `${API_BASIC_URL.SECURED_API}application/enhancement/files`,
         method: 'GET',

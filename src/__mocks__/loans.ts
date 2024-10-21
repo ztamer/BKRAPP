@@ -1,4 +1,7 @@
-import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
+import {
+  DetailedFinanceRequest,
+  IGetEarlySettlementDetailsResponse,
+} from '@/store/localStore/loanStore/types';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 
@@ -11,13 +14,14 @@ export const LoansRequests: DetailedFinanceRequest[] = [
     totalRequestedAmount: 102,
     dueDays: -22,
     currentStatus: InstallmentStatus.OVERDUE,
-    earlySettlementEnabled: false,
     serviceFee: 0,
     nextRepaymentDate: '2024-08-21',
     loans: [
       {
         financeReqId: 5302,
         active: true,
+        earlySettlementEnabled: true,
+        cuAccountID: 122,
         loanSchedule: [
           {
             repaymentDate: '2024-08-21',
@@ -104,13 +108,14 @@ export const LoansRequests: DetailedFinanceRequest[] = [
     totalRequestedAmount: 102,
     dueDays: -22,
     currentStatus: InstallmentStatus.PAID,
-    earlySettlementEnabled: false,
     serviceFee: 0,
     nextRepaymentDate: '2024-08-21',
     loans: [
       {
         financeReqId: 5352,
         active: true,
+        earlySettlementEnabled: false,
+        cuAccountID: 12,
         loanSchedule: [
           {
             repaymentDate: '2024-08-21',
@@ -282,7 +287,26 @@ export const UploadedDocuments: Document[] = [
     tempFile: false,
   },
 ];
+
+const earlySettlementDetails: IGetEarlySettlementDetailsResponse = {
+  principal: {
+    openBalance: 28233.0,
+  },
+  interest: {
+    openBalance: 0.0,
+  },
+  fees: [
+    {
+      openBalance: 1411.65,
+    },
+  ],
+  totals: {
+    openBalance: 29644.65,
+  },
+};
+
 export const LoansMock = {
   LoansRequests,
   UploadedDocuments,
+  earlySettlementDetails,
 };

@@ -6,7 +6,6 @@ import { Dim } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
-import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
 import React, { PropsWithChildren, useRef, useState } from 'react';
@@ -18,7 +17,6 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { useSelector } from 'react-redux';
 
 interface PaymentSummaryProps {
   title?: string;
@@ -35,11 +33,16 @@ const PaymentSummary = ({
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
     useState(true);
-  const { loanInstallmentsToBePaid, totalAmountIncludingFees, overdueFees } =
-    useLoanInstallments();
+  const {
+    loanInstallmentsToBePaid,
+    totalAmountIncludingFees,
+    overdueFees,
+    selectedLoanItem,
+    isEarlySettlement,
+    selectedEarlySettlementDetails,
+  } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
   const { layout, common, gutters, fonts } = useTheme();
-  const selectedLoanItem = useSelector(getLoanItemSelector);
 
   const handleToggleAccordion = () => {
     if (summaryPaymentAccordionRef.current) {
@@ -66,28 +69,54 @@ const PaymentSummary = ({
           showsVerticalScrollIndicator={false}
           fadingEdgeLength={300}
           scrollEventThrottle={400}>
-          {loanInstallmentsToBePaid?.map((installment, index) => (
-            <Closure
-              key={index}
-              label={t('make_payment.total_installments', {
-                date: moment(installment?.repaymentDate).format('DD MMM'),
-              })}
-              value={formatCurrency(
-                Number(installment.totalRepayment) -
-                  Number(installment.remainingPaymentAmount),
+          {isEarlySettlement ? (
+            <>
+              <Closure
+                label={t('make_payment.fees.outstanding_principal')}
+                value={formatCurrency(
+                  selectedEarlySettlementDetails?.principal?.openBalance,
+                )}
+              />
+              <Closure
+                label={t('make_payment.fees.early_payment_fee')}
+                value={formatCurrency(
+                  selectedEarlySettlementDetails?.fees[0]?.openBalance,
+                )}
+              />
+              <Closure
+                label={t('make_payment.fees.outstanding_interest')}
+                value={formatCurrency(
+                  selectedEarlySettlementDetails?.principal?.openBalance,
+                )}
+              />
+            </>
+          ) : (
+            <>
+              {loanInstallmentsToBePaid?.map((installment, index) => (
+                <Closure
+                  key={index}
+                  label={t('make_payment.total_installments', {
+                    date: moment(installment?.repaymentDate).format('DD MMM'),
+                  })}
+                  value={formatCurrency(
+                    Number(installment.totalRepayment) -
+                      Number(installment.remainingPaymentAmount),
+                  )}
+                />
+              ))}
+              <Closure
+                label={t('make_payment.fees.service_fee')}
+                value={formatCurrency(selectedLoanItem?.serviceFee)}
+              />
+              {overdueFees !== null && (
+                <Closure
+                  label={t('make_payment.fees.penalty_fee')}
+                  value={formatCurrency(overdueFees)}
+                />
               )}
-            />
-          ))}
-          <Closure
-            label={t('make_payment.fees.service_fee')}
-            value={formatCurrency(selectedLoanItem?.serviceFee)}
-          />
-          {overdueFees !== null && (
-            <Closure
-              label={t('make_payment.fees.penalty_fee')}
-              value={formatCurrency(overdueFees)}
-            />
+            </>
           )}
+
           {children}
         </ScrollView>
         {displayAmount && <View style={[common.divider, layout.fullWidth]} />}
@@ -102,7 +131,11 @@ const PaymentSummary = ({
               {t('make_payment.total_amount')}
             </BaseText>
             <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
-              {formatCurrency(totalAmountIncludingFees)}
+              {formatCurrency(
+                isEarlySettlement
+                  ? selectedEarlySettlementDetails?.totals?.openBalance
+                  : totalAmountIncludingFees,
+              )}
             </BaseText>
           </View>
         )}

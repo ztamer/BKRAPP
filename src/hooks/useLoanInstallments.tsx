@@ -1,10 +1,16 @@
-import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
+import {
+  getEarlySettlementDetailsSelector,
+  getLoanItemSelector,
+} from '@/store/localStore/loanStore/selectors';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 const useLoanInstallments = () => {
   const selectedLoanItem = useSelector(getLoanItemSelector);
+  const selectedEarlySettlementDetails = useSelector(
+    getEarlySettlementDetailsSelector,
+  );
 
   const loanId = useMemo(
     () => selectedLoanItem?.loans[0]?.financeReqId,
@@ -14,8 +20,8 @@ const useLoanInstallments = () => {
   const loanFees = selectedLoanItem?.serviceFee;
 
   const isEarlySettlement = useMemo(
-    () => selectedLoanItem?.earlySettlementEnabled,
-    [selectedLoanItem?.earlySettlementEnabled],
+    () => selectedLoanItem?.loans[0]?.earlySettlementEnabled,
+    [selectedLoanItem?.loans[0]?.earlySettlementEnabled],
   );
 
   const isActive = useMemo(
@@ -98,9 +104,12 @@ const useLoanInstallments = () => {
     loanInstallmentsToBePaid: loansToBePaid,
     loanFees,
     isLoanActive: isActive,
-    overdueFees: hasOverdueFees ? overdueFees : null,
+    overdueFees: hasOverdueFees && !isEarlySettlement ? overdueFees : null,
     totalAmountIncludingFees,
     totalAmountWithoutFees,
+    isEarlySettlement,
+    selectedLoanItem,
+    selectedEarlySettlementDetails,
   };
 };
 

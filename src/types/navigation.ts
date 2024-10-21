@@ -75,9 +75,7 @@ export type UserLoansStackParamList = {
 };
 
 export type PaymentLoansStackParamList = {
-  [Pages.MAKE_PAYMENT]: {
-    isEarlySettlement: boolean;
-  };
+  [Pages.MAKE_PAYMENT]: undefined;
   [Pages.ADVANCE_PAYMENT]: { paymentDetails: any };
   [Pages.SELECT_PAYMENT_CARD]: {
     enteredPaymentAmount: string;

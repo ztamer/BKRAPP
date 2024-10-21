@@ -10,24 +10,28 @@ import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
-import { getLoanItemSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoanAccordionDetails from './LoanAcordionDetails';
 
 const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
     useTheme();
-  const selectedLoanItem = useSelector(getLoanItemSelector);
-  const { loanInstallments, isLoanActive } = useLoanInstallments();
+  const {
+    loanInstallments,
+    isLoanActive,
+    selectedLoanItem,
+    isEarlySettlement,
+  } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'process']);
-
+  const { triggerGetEarlySettlementDetails, isEarlySettlementDetailsLoading } =
+    useGetLoansMethods();
   const statusColor = {
     DUE: colors.alertingOrange,
     GRACE_PERIOD: colors.alertingOrange,
@@ -58,19 +62,20 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
     }
   };
 
-  if (!selectedLoanItem) return <View />;
+  const handlePayBtn = (loanId: number | undefined) => () => {
+    if (!loanId && !selectedLoanItem) return;
+    navigation.navigate(Navigator.PAYMENT, {
+      screen: Pages.MAKE_PAYMENT,
+    });
+  };
 
-  const handlePayBtn =
-    (loanId: number | undefined, earlySettlement = false) =>
-    () => {
-      if (!loanId && !selectedLoanItem) return;
-      navigation.navigate(Navigator.PAYMENT, {
-        screen: Pages.MAKE_PAYMENT,
-        params: {
-          isEarlySettlement: earlySettlement,
-        },
-      });
-    };
+  useEffect(() => {
+    if (isEarlySettlement && selectedLoanItem?.loans[0]?.cuAccountID) {
+      triggerGetEarlySettlementDetails(selectedLoanItem?.loans[0]?.cuAccountID);
+    }
+  }, [isEarlySettlement, selectedLoanItem?.loans[0]?.cuAccountID]);
+
+  if (!selectedLoanItem) return <View />;
 
   return (
     <SafeScreen
@@ -234,17 +239,17 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     <BaseButton
                       onPress={handlePayBtn(
                         selectedLoanItem?.loans[0]?.financeReqId,
-                        selectedLoanItem?.earlySettlementEnabled,
                       )}
                       width={moderateScale(270)}
                       label={t(
-                        selectedLoanItem?.earlySettlementEnabled
+                        selectedLoanItem?.loans[0]?.earlySettlementEnabled
                           ? 'make_payment.early_settlement'
                           : 'make_payment.title',
                       )}
                       type={'darkPrimary'}
                       labelStyle={[{ color: '#C3D72D' }]}
                       withShadow
+                      isLoading={isEarlySettlementDetailsLoading}
                     />
                   )}
               </View>
