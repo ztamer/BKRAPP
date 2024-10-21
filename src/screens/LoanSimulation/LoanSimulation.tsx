@@ -414,6 +414,7 @@ const LoanSimulationScreen = ({
     });
     return hideTab;
   }, [navigation, currentOnboardingStep]);
+
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,

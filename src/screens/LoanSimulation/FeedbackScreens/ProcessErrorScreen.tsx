@@ -4,11 +4,10 @@ import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen'
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -61,25 +60,14 @@ const ProcessErrorScreen = ({
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
   const setTimeout = useTimeout();
+  useBottomTabToggle({ navigation });
+
   const navigateToHome = () => {
     releaseNavigation();
     setTimeout(() => {
       navigation.navigate(Pages.HOME_SCREEN);
     }, 500);
   };
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
 
   return (
     <FeedbackScreen
