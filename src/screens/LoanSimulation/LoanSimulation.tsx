@@ -184,18 +184,18 @@ const LoanSimulationScreen = ({
         ...prev,
         school_fees: Math.min(
           Number(receivedData.data?.principal_approved_amount),
-          Number(factorIntervalMapper?.MAX_AMT.value),
+          Number(factorIntervalMapper?.MAX_AMT?.value),
         ),
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
           requestAmount: receivedData?.data?.school_fees
             ? Math.min(
                 Number(receivedData.data.school_fees),
-                Number(factorIntervalMapper?.MAX_AMT.value),
+                Number(factorIntervalMapper?.MAX_AMT?.value),
               )
             : Math.min(
                 Number(receivedData?.data?.principal_approved_amount),
-                Number(factorIntervalMapper?.MAX_AMT.value),
+                Number(factorIntervalMapper?.MAX_AMT?.value),
               ),
         },
       }));
@@ -859,7 +859,7 @@ const LoanSimulationScreen = ({
       {finalLoaderSelector && (
         <ProcessPaymentLoader
           isVisible={finalLoaderSelector}
-          title={t('common:processing_infos')}
+          title={t('processing_infos')}
         />
       )}
     </>
