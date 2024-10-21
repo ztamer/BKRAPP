@@ -95,9 +95,9 @@ PODS:
   - fmt (6.2.1)
   - glog (0.3.5)
   - GzipSwift (5.1.1)
-  - hermes-engine (0.72.15):
-    - hermes-engine/Pre-built (= 0.72.15)
-  - hermes-engine/Pre-built (0.72.15)
+  - hermes-engine (0.72.17):
+    - hermes-engine/Pre-built (= 0.72.17)
+  - hermes-engine/Pre-built (0.72.17)
   - instana_react-native-agent (2.0.5):
     - InstanaAgent (= 1.6.9)
     - React-Core
@@ -911,7 +911,7 @@ SPEC CHECKSUMS:
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
   glog: 04b94705f318337d7ead9e6d17c019bd9b1f6b1b
   GzipSwift: 893f3e48e597a1a4f62fafcb6514220fcf8287fa
-  hermes-engine: 5b340c6a5affbf3aba22185be41563bbb2426654
+  hermes-engine: 982096772bd947125ee3b4f72ace6cb9a33f1d02
   instana_react-native-agent: 3b12cd759715c9a9c3825c5572075a63d1a28ba2
   InstanaAgent: c295dde8ff8e43cfd459c83eaa8ffaceefa0fc9f
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
