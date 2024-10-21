@@ -1,5 +1,5 @@
 import { useEffect, useCallback } from 'react';
-import NetInfo from '@react-native-community/netinfo';
+import * as Network from 'expo-network';
 import { useNavigation } from '@react-navigation/native';
 import { Pages } from '@/enums/Pages';
 import { ConnectivityService } from '@/store/localStore/connectivity/service';
@@ -14,46 +14,41 @@ export const useNetworkConnectivity = () => {
     useNavigation<AppScreenProps<Pages.HOME_SCREEN>['navigation']>();
 
   const checkServerConnection = async () => {
-    try {
-      const response = await connectivityService.checkConnectivity();
-      if (typeof response !== 'boolean') {
-        navigation.navigate(Pages.NO_NETWORK);
-      }
-
-      // else if (
-      //   navigation.getState().routes[navigation.getState().routes.length - 1]
-      //     .name === 'NoNetwork'
-      // ) {
-      //   navigation.goBack();
-      // }
-    } catch (error) {
+    const response = await connectivityService.checkConnectivity();
+    if (typeof response !== 'boolean') {
       navigation.navigate(Pages.NO_NETWORK);
     }
+
+    // else if (
+    //   navigation.getState().routes[navigation.getState().routes.length - 1]
+    //     .name === 'NoNetwork'
+    // ) {
+    //   navigation.goBack();
+    // }
   };
 
   const debouncedCheckServerConnection = useCallback(
     debounce(checkServerConnection, 1000),
     [],
   );
-
   useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      if (state.isConnected === null || state.isInternetReachable === null) {
-        return;
-      }
+    const checkNetwork = async () => {
+      try {
+        const state = await Network.getNetworkStateAsync();
 
-      if (state.isConnected && state.isInternetReachable) {
-        debouncedCheckServerConnection();
-      } else {
+        if (state.isConnected && state.isInternetReachable) {
+          debouncedCheckServerConnection();
+        } else {
+          navigation.navigate(Pages.NO_NETWORK);
+        }
+      } catch (error) {
         navigation.navigate(Pages.NO_NETWORK);
       }
-    });
+    };
 
+    checkNetwork();
     return () => {
-      unsubscribe();
       debouncedCheckServerConnection.cancel();
     };
   }, [navigation, debouncedCheckServerConnection]);
-
-  return null;
 };
