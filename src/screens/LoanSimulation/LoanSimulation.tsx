@@ -50,11 +50,6 @@ import TaskLoading from '@/components/template/TaskScreen/TaskLoadingScreen';
 import useTimeout from '@/hooks/useTimeout';
 import { moderateScale } from '@/helpers/dim';
 import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper';
-import {
-  ProcessErrorBusinessCode,
-  ProcessErrorExitReason,
-  exceptionProcessErrorEnum,
-} from './FeedbackScreens/ProcessErrorScreen';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import SelectLastYearSchoolName from './BottomSheetsContent/SelectLastYearSchoolName';
@@ -69,6 +64,17 @@ import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetail
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { isIOS } from '@/helpers/utils';
 import useCalculatorConfig from '@/hooks/onboarding/useCalculatorConfig';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import {
+  ProcessErrorEnum,
+  businessCodes,
+  exceptionProcessErrorEnum,
+  exitReasons,
+} from '@/enums/ProcessErrors';
+import {
+  ProcessExceptionBusinessCode,
+  ProcessErrorExitReason,
+} from '@/types/schemas/processErrors';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -155,7 +161,11 @@ const LoanSimulationScreen = ({
   const termsAndConditions = useSelector(
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const task: Task & {
+    businessCode?: ProcessExceptionBusinessCode;
+    exitReason?: ProcessErrorExitReason;
+    successScreen?: SuccessScreenKey;
+  } = useSelector(BusinessProcessModule.selectors.taskSelector);
   const continueError = useSelector(
     BusinessProcessModule.selectors.continueProcessErrorSelector,
   );
@@ -259,92 +269,27 @@ const LoanSimulationScreen = ({
   }, [continueError]);
 
   useEffect(() => {
-    if (task && task.form) {
-      if (
-        task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
-        !route?.params?.isDoneEnhancingPoor
-      ) {
-        dispatch(setFinalLoaderAction(false));
-        releaseNavigation();
+    if (!task) return;
 
-        setTimeout(() => {
-          navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
-        }, 500);
-        return;
-      }
+    const { form, data, businessCode, status, exitReason, successScreen } =
+      task;
 
-      if (typeof task.form === 'string') {
-        const taskObject = JSON.parse(task.form as string);
-        setStepperObj(taskObject?.name as string, setStepper);
-
-        if (taskObject?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-          finalLoaderSelector && dispatch(setFinalLoaderAction(false));
-          releaseNavigation();
-          setTimeout(() => {
-            navigation.replace(Pages.CONGRATS);
-          }, 500);
-        }
-
-        dispatch(updateOnboardingProcessStepAction(taskObject?.name as string));
-      } else {
-        dispatch(updateOnboardingProcessStepAction(task.form.name as string));
-      }
-    } else if (
-      task &&
-      [
-        'FAB.ONBOARDING.1',
-        'FAB.ONBOARDING.3',
-        'FAB.ONBOARDING.4',
-        'FAB.ONBOARDING.7',
-      ].includes(task.businessCode as string) &&
-      !task.form
-    ) {
+    const handleProcessError = (errorType: ProcessErrorEnum) => {
       releaseNavigation();
-
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.navigate(Pages.PROCESS_ERROR, {
-          errorType:
-            exceptionProcessErrorEnum[
-              task.businessCode as ProcessErrorBusinessCode
-            ],
-        });
+        navigation.navigate(Pages.PROCESS_ERROR, { errorType });
       }, 500);
-    } else if (task && task.status) {
-      if (
-        task.status === 'FINISHED' &&
-        task?.exitReason &&
-        [
-          'governorate_blacklist',
-          'nid_not_valid',
-          'user_already_exist',
-          'aml_blacklist',
-        ].includes(task?.exitReason as string)
-      ) {
-        releaseNavigation();
+    };
 
-        dispatch(BusinessProcessModule.actions.clearTask());
-        setTimeout(() => {
-          navigation.navigate(Pages.PROCESS_ERROR, {
-            errorType:
-              exceptionProcessErrorEnum[
-                task?.exitReason as ProcessErrorExitReason
-              ],
-          });
-        }, 500);
+    const handleStatusFinished = () => {
+      if (exitReason && exitReasons.includes(exitReason)) {
+        handleProcessError(exceptionProcessErrorEnum[exitReason]);
       }
+    };
 
-      if (task.status !== 'OPENED') {
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Process,
-            message: task.status ?? '',
-          }),
-        );
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
-
-      if (task.status === 'OPENED' && task?.successScreen) {
+    const handleStatusOpened = () => {
+      if (successScreen) {
         const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
           enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
           upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
@@ -352,11 +297,74 @@ const LoanSimulationScreen = ({
         };
         releaseNavigation();
         setTimeout(() => {
-          navigation.replace(
-            successScreenMap[task?.successScreen as SuccessScreenKey],
-          );
+          navigation.replace(successScreenMap[successScreen]);
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
+      }
+    };
+
+    const handleAlertForStatus = () => {
+      if (status && status !== 'OPENED') {
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Process,
+            message: status,
+          }),
+        );
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+    };
+
+    const handleTaskForm = () => {
+      if (typeof form === 'string') {
+        const taskObject: Record<string, any> & { name: string } =
+          JSON.parse(form);
+        setStepperObj(taskObject?.name, setStepper);
+
+        if (taskObject?.name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
+          if (finalLoaderSelector) {
+            dispatch(setFinalLoaderAction(false));
+          }
+          releaseNavigation();
+          setTimeout(() => {
+            navigation.replace(Pages.CONGRATS);
+          }, 500);
+        }
+
+        dispatch(updateOnboardingProcessStepAction(taskObject?.name));
+      } else if (form) {
+        dispatch(
+          updateOnboardingProcessStepAction(
+            (form as Record<string, any> & { name: string }).name,
+          ),
+        );
+      }
+    };
+
+    const handleBusinessCodeProcessError = () => {
+      if (businessCode && businessCodes.includes(businessCode) && !form) {
+        handleProcessError(exceptionProcessErrorEnum[businessCode]);
+      }
+    };
+
+    if (
+      data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
+      !route?.params?.isDoneEnhancingPoor
+    ) {
+      dispatch(setFinalLoaderAction(false));
+      releaseNavigation();
+      setTimeout(() => {
+        navigation.navigate(Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN);
+      }, 500);
+    } else {
+      handleTaskForm();
+      handleBusinessCodeProcessError();
+      if (status === 'FINISHED') {
+        handleStatusFinished();
+      } else if (status === 'OPENED') {
+        handleStatusOpened();
+      } else {
+        handleAlertForStatus();
       }
     }
   }, [task]);
@@ -795,25 +803,10 @@ const LoanSimulationScreen = ({
   );
 
   if (
-    currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
-    !route?.params?.isDoneScanning
-  ) {
-    return (
-      <View
-        style={[
-          layout.fullHeight,
-          layout.fullWidth,
-          layout.justifyCenter,
-          layout.itemsCenter,
-        ]}>
-        <Loader />
-      </View>
-    );
-  }
-
-  if (
-    task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
-    !route?.params?.isDoneEnhancingPoor
+    task?.data?.form_name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE ||
+    ((currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
+      task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC) &&
+      !route?.params?.isDoneScanning)
   ) {
     return (
       <View
