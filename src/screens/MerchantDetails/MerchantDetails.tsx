@@ -169,10 +169,12 @@ function MerchantDetailsScreen({
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
   const curriculums =
-    merchantBranchDetails?.curriculumConfig?.map?.(curriculum => ({
-      key: curriculum.id,
-      value: curriculum.nameEn,
-    })) ?? [];
+    merchantBranchDetails?.curriculumConfig
+      ?.map?.(curriculum => ({
+        key: curriculum.id,
+        value: curriculum.nameEn,
+      }))
+      ?.sort((a, b) => a.value.localeCompare(b.value)) ?? [];
 
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
@@ -182,7 +184,8 @@ function MerchantDetailsScreen({
     ?.merchantConfig?.map(academicYear => ({
       key: academicYear.id,
       value: academicYear.academicYear.nameEn,
-    }));
+    }))
+    ?.sort((a, b) => a.value.localeCompare(b.value));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
