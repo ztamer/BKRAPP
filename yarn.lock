@@ -2063,7 +2063,7 @@
 
 "@react-native-community/cli-clean@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-clean/-/cli-clean-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-clean/-/cli-clean-11.4.1.tgz#0155a02e4158c8a61ba3d7a2b08f3ebebed81906"
   integrity sha512-cwUbY3c70oBGv3FvQJWe2Qkq6m1+/dcEBonMDTYyH6i+6OrkzI4RkIGpWmbG1IS5JfE9ISUZkNL3946sxyWNkw==
   dependencies:
     "@react-native-community/cli-tools" "11.4.1"
@@ -2073,7 +2073,7 @@
 
 "@react-native-community/cli-config@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-config/-/cli-config-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-config/-/cli-config-11.4.1.tgz#c27f91d2753f0f803cc79bbf299f19648a5d5627"
   integrity sha512-sLdv1HFVqu5xNpeaR1+std0t7FFZaobpmpR0lFCOzKV7H/l611qS2Vo8zssmMK+oQbCs5JsX3SFPciODeIlaWA==
   dependencies:
     "@react-native-community/cli-tools" "11.4.1"
@@ -2085,14 +2085,14 @@
 
 "@react-native-community/cli-debugger-ui@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-debugger-ui/-/cli-debugger-ui-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-debugger-ui/-/cli-debugger-ui-11.4.1.tgz#783cc276e1360baf8235dc8c6ebbbce0fe01d944"
   integrity sha512-+pgIjGNW5TrJF37XG3djIOzP+WNoPp67to/ggDhrshuYgpymfb9XpDVsURJugy0Sy3RViqb83kQNK765QzTIvw==
   dependencies:
     serve-static "^1.13.1"
 
 "@react-native-community/cli-doctor@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-doctor/-/cli-doctor-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-doctor/-/cli-doctor-11.4.1.tgz#516ef5932de3e12989695e7cb7aba82b81e7b2de"
   integrity sha512-O6oPiRsl8pdkcyNktpzvJAXUqdocoY4jh7Tt7wA69B1JKCJA7aPCecwJgpUZb63ZYoxOtRtYM3BYQKzRMLIuUw==
   dependencies:
     "@react-native-community/cli-config" "11.4.1"
@@ -2115,7 +2115,7 @@
 
 "@react-native-community/cli-hermes@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-hermes/-/cli-hermes-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-hermes/-/cli-hermes-11.4.1.tgz#abf487ae8ab53c66f6f1178bcd37ecbbbac9fb5c"
   integrity sha512-1VAjwcmv+i9BJTMMVn5Grw7AcgURhTyfHVghJ1YgBE2euEJxPuqPKSxP54wBOQKnWUwsuDQAtQf+jPJoCxJSSA==
   dependencies:
     "@react-native-community/cli-platform-android" "11.4.1"
@@ -2125,7 +2125,7 @@
 
 "@react-native-community/cli-platform-android@11.4.1", "@react-native-community/cli-platform-android@^11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-platform-android/-/cli-platform-android-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-platform-android/-/cli-platform-android-11.4.1.tgz#ec5fc97e87834f2e33cb0d34dcef6c17b20f60fc"
   integrity sha512-VMmXWIzk0Dq5RAd+HIEa3Oe7xl2jso7+gOr6E2HALF4A3fCKUjKZQ6iK2t6AfnY04zftvaiKw6zUXtrfl52AVQ==
   dependencies:
     "@react-native-community/cli-tools" "11.4.1"
@@ -2136,7 +2136,7 @@
 
 "@react-native-community/cli-platform-ios@11.4.1", "@react-native-community/cli-platform-ios@^11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-platform-ios/-/cli-platform-ios-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-platform-ios/-/cli-platform-ios-11.4.1.tgz#12d72741273b684734d5ed021415b7f543a6f009"
   integrity sha512-RPhwn+q3IY9MpWc9w/Qmzv03mo8sXdah2eSZcECgweqD5SHWtOoRCUt11zM8jASpAQ8Tm5Je7YE9bHvdwGl4hA==
   dependencies:
     "@react-native-community/cli-tools" "11.4.1"
@@ -2148,7 +2148,7 @@
 
 "@react-native-community/cli-plugin-metro@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-plugin-metro/-/cli-plugin-metro-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-plugin-metro/-/cli-plugin-metro-11.4.1.tgz#8d51c59a9a720f99150d4153e757d5d1d1dabd22"
   integrity sha512-JxbIqknYcQ5Z4rWROtu5LNakLfMiKoWcMoPqIrBLrV5ILm1XUJj1/8fATCcotZqV3yzB3SCJ3RrhKx7dQ3YELw==
   dependencies:
     "@react-native-community/cli-server-api" "11.4.1"
@@ -2165,7 +2165,7 @@
 
 "@react-native-community/cli-server-api@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-server-api/-/cli-server-api-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-server-api/-/cli-server-api-11.4.1.tgz#3dda094c4ab2369db34fe991c320e3cd78f097b3"
   integrity sha512-isxXE8X5x+C4kN90yilD08jaLWD34hfqTfn/Xbl1u/igtdTsCaQGvWe9eaFamrpWFWTpVtj6k+vYfy8AtYSiKA==
   dependencies:
     "@react-native-community/cli-debugger-ui" "11.4.1"
@@ -2180,7 +2180,7 @@
 
 "@react-native-community/cli-tools@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-tools/-/cli-tools-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-tools/-/cli-tools-11.4.1.tgz#f6c69967e077b10cd8a884a83e53eb199dd9ee9f"
   integrity sha512-GuQIuY/kCPfLeXB1aiPZ5HvF+e/wdO42AYuNEmT7FpH/0nAhdTxA9qjL8m3vatDD2/YK7WNOSVNsl2UBZuOISg==
   dependencies:
     appdirsjs "^1.2.4"
@@ -2195,14 +2195,14 @@
 
 "@react-native-community/cli-types@11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-types/-/cli-types-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli-types/-/cli-types-11.4.1.tgz#3842dc37ba3b09f929b485bcbd8218de19349ac2"
   integrity sha512-B3q9A5BCneLDSoK/iSJ06MNyBn1qTxjdJeOgeS3MiCxgJpPcxyn/Yrc6+h0Cu9T9sgWj/dmectQPYWxtZeo5VA==
   dependencies:
     joi "^17.2.1"
 
 "@react-native-community/cli@^11.4.1":
   version "11.4.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli/-/cli-11.4.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/cli/-/cli-11.4.1.tgz#9a6346486622860dad721da406df70e29a45491f"
   integrity sha512-NdAageVMtNhtvRsrq4NgJf5Ey2nA1CqmLvn7PhSawg+aIzMKmZuzWxGVwr9CoPGyjvNiqJlCWrLGR7NzOyi/sA==
   dependencies:
     "@react-native-community/cli-clean" "11.4.1"
@@ -2223,14 +2223,9 @@
     prompts "^2.4.0"
     semver "^7.5.2"
 
-"@react-native-community/netinfo@^11.4.0":
-  version "11.4.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/netinfo/-/netinfo-11.4.0.tgz#de0930db98e3618d74693d84d3ef956eabbeb0b6"
-  integrity sha512-EGJByXkYebOfbflwcgdUO6hgUmVsE6RnRPHJ2Pp6M1mZX3YQkfotS7i1/TwTk4LpioyOePvEQwmy8PfW942Upg==
-
 "@react-native-masked-view/masked-view@^0.3.0":
   version "0.3.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-masked-view/masked-view/-/masked-view-0.3.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-masked-view/masked-view/-/masked-view-0.3.1.tgz#5bd76f17004a6ccbcec03856893777ee91f23d29"
   integrity sha512-uVm8U6nwFIlUd1iDIB5cS+lDadApKR+l8k4k84d9hn+GN4lzAIJhUZ9syYX7c022MxNgAlbxoFLt0pqKoyaAGg==
 
 "@react-native/assets-registry@^0.72.0":
@@ -2745,10 +2740,18 @@
   dependencies:
     "@types/react" "*"
 
-"@types/react@*", "@types/react@^18.0.24":
+"@types/react@*":
   version "18.3.3"
   resolved "https://repos.proxym-group.net/repository/npm-group/@types/react/-/react-18.3.3.tgz"
   integrity sha512-hti/R0pS0q1/xx+TsI73XIqk26eBsISZ2R0wUijXIngRK9R/e7Xw/cXVxQK7R5JjW+SV4zGcn5hXjudkN/pLIw==
+  dependencies:
+    "@types/prop-types" "*"
+    csstype "^3.0.2"
+
+"@types/react@^18.0.24":
+  version "18.3.11"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@types/react/-/react-18.3.11.tgz#9d530601ff843ee0d7030d4227ea4360236bd537"
+  integrity sha512-r6QZ069rFTjrEYgFdOck1gK7FLVsgJE7tTz0pQBczlBNUhBNk0MQH4UbnFSwjpQLMkLzgqvBBa+qGpLje16eTQ==
   dependencies:
     "@types/prop-types" "*"
     csstype "^3.0.2"
@@ -4839,15 +4842,15 @@ escape-html@~1.0.3:
   resolved "https://repos.proxym-group.net/repository/npm-group/escape-html/-/escape-html-1.0.3.tgz"
   integrity sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==
 
-escape-string-regexp@2.0.0, escape-string-regexp@^2.0.0:
-  version "2.0.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/escape-string-regexp/-/escape-string-regexp-2.0.0.tgz"
-  integrity sha512-UpzcLCXolUWcNu5HtVMHYdXJjArjsF9C0aNnquZYY4uW/Vu0miy5YoWvbV345HauVvcAUnpRuhMMcqTcGOY2+w==
-
 escape-string-regexp@^1.0.5:
   version "1.0.5"
   resolved "https://repos.proxym-group.net/repository/npm-group/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz"
   integrity sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg==
+
+escape-string-regexp@^2.0.0:
+  version "2.0.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/escape-string-regexp/-/escape-string-regexp-2.0.0.tgz"
+  integrity sha512-UpzcLCXolUWcNu5HtVMHYdXJjArjsF9C0aNnquZYY4uW/Vu0miy5YoWvbV345HauVvcAUnpRuhMMcqTcGOY2+w==
 
 escape-string-regexp@^4.0.0:
   version "4.0.0"
@@ -5301,6 +5304,11 @@ expo-modules-core@1.5.13:
   dependencies:
     compare-versions "^3.4.0"
     invariant "^2.2.4"
+
+expo-network@~5.4.0:
+  version "5.4.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/expo-network/-/expo-network-5.4.0.tgz#4eddde3e54a80b46c7cd2e4ce22a98e61aa97468"
+  integrity sha512-6Hdm6CRmt7KpEYSTp9Q0fH1V63Y3tLlgkZfJBqJHksxEP/ooOjBLsK8M09q+FiWsStByI/PKj6NO86+uymz5ig==
 
 expo-web-browser@~12.3.2:
   version "12.3.2"
@@ -7713,7 +7721,7 @@ metro-runtime@0.76.9, metro-runtime@^0.76.9:
 
 metro-source-map@0.76.9, metro-source-map@^0.76.9:
   version "0.76.9"
-  resolved "https://repos.proxym-group.net/repository/npm-group/metro-source-map/-/metro-source-map-0.76.9.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/metro-source-map/-/metro-source-map-0.76.9.tgz#0f976ada836717f307427d3830aea52a2ca7ed5f"
   integrity sha512-q5qsMlu8EFvsT46wUUh+ao+efDsicT30zmaPATNhq+PcTawDbDgnMuUD+FT0bvxxnisU2PWl91RdzKfNc2qPQA==
   dependencies:
     "@babel/traverse" "^7.20.0"
@@ -8995,9 +9003,9 @@ react-native-flipper@^0.202.0:
   integrity sha512-LlUmY6CvEBquWl6UmcEjXCOrVAdozGts6JBKGoGiKNk8Vl+tE9L5OkceDxDJjU9aeId071xifOO7B0eBTDH4gQ==
 
 react-native-gesture-handler@^2.14.0:
-  version "2.17.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-gesture-handler/-/react-native-gesture-handler-2.17.1.tgz"
-  integrity sha512-pWfniN6NuVKUq40KACuD3NCMe+bWNQCpD3cmxL6aLSCTwPKYmf7l4Lp0/E/almpjvxhybJZtFLU0w4tmxnIKaA==
+  version "2.20.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-gesture-handler/-/react-native-gesture-handler-2.20.0.tgz#2d9ec4e9bd22619ebe36269dda3ecb1173928276"
+  integrity sha512-rFKqgHRfxQ7uSAivk8vxCiW4SB3G0U7jnv7kZD4Y90K5kp6YrU8Q3tWhxe3Rx55BIvSd3mBe9ZWbWVJ0FsSHPA==
   dependencies:
     "@egjs/hammerjs" "^2.0.17"
     hoist-non-react-statics "^3.3.0"
@@ -9039,7 +9047,7 @@ react-native-reanimated-carousel@^3.5.1:
 
 react-native-reanimated@3.6.0:
   version "3.6.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-reanimated/-/react-native-reanimated-3.6.0.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-reanimated/-/react-native-reanimated-3.6.0.tgz#d2ca5f4c234f592af3d63bc749806e36d6e0a755"
   integrity sha512-eDdhZTRYofrIqFB/Z5xLTWxcB7wDj4ifrNm+gZ2xHSZPjAQ747ukDdH9rglPyPmi+GcmDH7Wff411Xsw5fm45Q==
   dependencies:
     "@babel/plugin-transform-object-assign" "^7.16.7"
@@ -9068,9 +9076,9 @@ react-native-restart@^0.0.27:
   integrity sha512-8KScVICrXwcTSJ1rjWkqVTHyEKQIttm5AIMGSK1QG1+RS5owYlE4z/1DykOTdWfVl9l16FIk0w9Xzk9ZO6jxlA==
 
 react-native-safe-area-context@^4.7.4:
-  version "4.10.7"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-safe-area-context/-/react-native-safe-area-context-4.10.7.tgz"
-  integrity sha512-Lq+gtuIF28mMtBacFchGpO1KHMTvzeb3ji1HAVnMTPe3qWR46Tb4AlztZTvTwUnpZ8JVaC9sKXnJHKmuaIQwXA==
+  version "4.11.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-safe-area-context/-/react-native-safe-area-context-4.11.1.tgz#dae959f4512ca125f087a44c16b2c23de10b0e29"
+  integrity sha512-urF1m4nFiZFaWjsv2zj8J/hKvo4b2tJW+6CYU1mY4lKv1RwhG2eV8J/EHKuNlLhATZx3+6j7szrpHrQW2ZcAaQ==
 
 react-native-shadow-2@^7.1.0:
   version "7.1.0"
@@ -9091,7 +9099,7 @@ react-native-svg-transformer@^1.1.0:
 
 react-native-svg@^13.14.0:
   version "13.14.1"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-svg/-/react-native-svg-13.14.1.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-svg/-/react-native-svg-13.14.1.tgz#265ec50b57dc042b8b8bd55d03aaf394d1ba9f7a"
   integrity sha512-0DSa0EOySzV0J9utmRFVE5Vr4mKRXA7GtH1Ga1B6fzR967HGFW1ytH6hmnOf36316hjYpXMMB7s4oVe1FqghlQ==
   dependencies:
     css-select "^5.1.0"
@@ -9103,11 +9111,11 @@ react-native-touch-id@^4.4.1:
   integrity sha512-1jTl8fC+0fxvqegy/XXTyo6vMvPhjzkoDdaqoYZx0OH8AT250NuXnNPyKktvigIcys3+2acciqOeaCall7lrvg==
 
 react-native-webview@^13.8.1:
-  version "13.10.4"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-webview/-/react-native-webview-13.10.4.tgz"
-  integrity sha512-kRn70M7vyBS3IDaX2KqyF66ovUkrBS6LiHOgrEmRdZFO0i3hYY0wldEv1fJuKvgQIPMfo7GtGAjozFrk2vQdBw==
+  version "13.12.3"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-webview/-/react-native-webview-13.12.3.tgz#3aa9d2fc982ba2681e56d3e96e22b63a0d929270"
+  integrity sha512-Y1I5YyDYyE7NC96RHLhd2nxh7ymLYOYLTefgx5ixxw2OToQK0ow3OJ+o77QcI1Tuevj5PCxwqC/14ceS/7yPJQ==
   dependencies:
-    escape-string-regexp "2.0.0"
+    escape-string-regexp "^4.0.0"
     invariant "2.2.4"
 
 react-native-worklets-core@^0.4.0:
@@ -9118,9 +9126,9 @@ react-native-worklets-core@^0.4.0:
     string-hash-64 "^1.0.3"
 
 react-native@^0.72.7:
-  version "0.72.15"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native/-/react-native-0.72.15.tgz"
-  integrity sha512-UDxOZwCxhwb0dGuvcB/04uWzhDJ8etqW3fMOq6bv35WwEXMgKXXqZpshhMo64UVWm/m2ZmM32ckn5sf1EIqD9Q==
+  version "0.72.17"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native/-/react-native-0.72.17.tgz#54d6de38adf6e56fdde1a6b83ef9b138abae7384"
+  integrity sha512-k3dNe0XqoYCGGWTenbupWSj+ljW3GIfmYS5P4s3if4j0csx2YbenKgH1aJNWLp+UP7ONwfId6G+uBoUJfyMxXg==
   dependencies:
     "@jest/create-cache-key-function" "^29.2.1"
     "@react-native-community/cli" "^11.4.1"
@@ -10426,7 +10434,7 @@ tsconfig-paths@^3.15.0:
 
 tslib@2.6.3, tslib@^2.0.1, tslib@^2.0.3, tslib@^2.1.0, tslib@^2.4.0, tslib@^2.6.2:
   version "2.6.3"
-  resolved "https://repos.proxym-group.net/repository/npm-group/tslib/-/tslib-2.6.3.tgz"
+  resolved "https://repos.proxym-group.net/repository/npm-group/tslib/-/tslib-2.6.3.tgz#0438f810ad7a9edcde7a241c3d80db693c8cbfe0"
   integrity sha512-xNvxJEOUiWPGhUuUdQgAJPKOOJfGnIyKySOc09XkKsgdUV/3E2zvwZYdejjmRgPCgcym1juLH3226yA7sEFJKQ==
 
 tslib@^1.8.1:
