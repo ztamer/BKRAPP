@@ -33,9 +33,9 @@ import { useTranslation } from 'react-i18next';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { isRTL } from '@/helpers/utils';
-import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import SupportingDocsBottomSheet from '../BottomSheetsContent/SupportingDocsBottomSheet';
+import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
 
 export default function RequestDetailsLimeBranch({
   navigation,

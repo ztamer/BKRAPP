@@ -1,4 +1,4 @@
-import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { InstallmentStatus } from './InstallmentStatus';
 
 export interface IncomeDetails {
@@ -133,6 +133,7 @@ export interface LoanRequest {
   status: LoanStatusEnum;
   tenorApplied: number;
   transactionRef: string;
+  principalApprovedAmount: string;
 }
 interface LoanHeader {
   statusCode: string;
