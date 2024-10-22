@@ -105,6 +105,12 @@ const checkTaskNameToEnableStepper = (taskFn: any) => {
   }
 };
 
+const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
+  enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
+  upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
+  payment_plan: Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN,
+};
+
 const LoanSimulationScreen = ({
   navigation,
   route,
@@ -290,11 +296,6 @@ const LoanSimulationScreen = ({
 
     const handleStatusOpened = () => {
       if (successScreen) {
-        const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
-          enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
-          upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
-          payment_plan: Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN,
-        };
         releaseNavigation();
         setTimeout(() => {
           navigation.replace(successScreenMap[successScreen]);
@@ -367,7 +368,7 @@ const LoanSimulationScreen = ({
         handleAlertForStatus();
       }
     }
-  }, [task]);
+  }, [task, route?.params?.isDoneEnhancingPoor]);
 
   useEffect(() => {
     dispatch(
@@ -804,9 +805,10 @@ const LoanSimulationScreen = ({
 
   if (
     task?.data?.form_name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE ||
-    ((currentOnboardingStep === OnboardingForms.VALIFY_FORM ||
-      task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC) &&
-      !route?.params?.isDoneScanning)
+    (currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
+      !route?.params?.isDoneScanning) ||
+    (task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
+      route?.params?.isDoneScanning)
   ) {
     return (
       <View
