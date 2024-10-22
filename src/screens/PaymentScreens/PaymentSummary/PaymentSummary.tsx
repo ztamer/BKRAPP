@@ -74,19 +74,19 @@ const PaymentSummary = ({
               <Closure
                 label={t('make_payment.fees.outstanding_principal')}
                 value={formatCurrency(
-                  selectedEarlySettlementDetails?.principal?.openBalance,
+                  selectedEarlySettlementDetails?.principalAmount,
                 )}
               />
               <Closure
                 label={t('make_payment.fees.early_payment_fee')}
                 value={formatCurrency(
-                  selectedEarlySettlementDetails?.fees[0]?.openBalance,
+                  selectedEarlySettlementDetails?.feesAmount,
                 )}
               />
               <Closure
                 label={t('make_payment.fees.outstanding_interest')}
                 value={formatCurrency(
-                  selectedEarlySettlementDetails?.principal?.openBalance,
+                  selectedEarlySettlementDetails?.principalAmount,
                 )}
               />
             </>
@@ -133,7 +133,7 @@ const PaymentSummary = ({
             <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
               {formatCurrency(
                 isEarlySettlement
-                  ? selectedEarlySettlementDetails?.totals?.openBalance
+                  ? selectedEarlySettlementDetails?.totalAmount
                   : totalAmountIncludingFees,
               )}
             </BaseText>

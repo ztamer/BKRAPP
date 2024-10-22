@@ -226,12 +226,8 @@ export interface IGetLoanSupportingDocsPayload {
 export type IGetLoanSupportingDocsResponse = SupportingDocument[];
 
 export interface IGetEarlySettlementDetailsResponse {
-  principal: Interest;
-  interest: Interest;
-  fees: Interest[];
-  totals: Interest;
-}
-
-export interface Interest {
-  openBalance: number;
+  principalAmount: number;
+  interestAmount: number;
+  feesAmount: number;
+  totalAmount: number;
 }

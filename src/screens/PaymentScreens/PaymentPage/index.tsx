@@ -8,6 +8,7 @@ import {
   getLoansListAction,
   makeNewCardPaymentAction,
   resetInitiatePaymentAction,
+  resetMakePaymentState,
 } from '@/store/localStore/loanStore/action';
 import {
   getPaymentFailureSelector,
@@ -20,6 +21,7 @@ import { AppScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
 import React, { useEffect, useRef, useState } from 'react';
+import { Alert } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
@@ -53,8 +55,16 @@ const PaymentPage = ({
     });
   };
 
+  const onPaymentError = () => {
+    Alert.alert('Payment Failed', 'Payment was not successful');
+    if (isTestPayment || saveCard) {
+      dispatch(getSavedCardsAction());
+    }
+    navigation.goBack();
+  };
+
   useEffect(() => {
-    if (payloadSuccessPayload) {
+    if (payloadSuccessPayload || hasPaymentFailed) {
       init().finally(() => {
         setIsLoading?.(false);
         if (
@@ -81,19 +91,23 @@ const PaymentPage = ({
             );
           }
         } else {
-          navigation.goBack();
+          onPaymentError();
         }
       });
     }
-    return () => {
-      dispatch(resetInitiatePaymentAction());
-    };
   }, [
     payloadSuccessPayload?.paymentStatus,
     masterCardPaymentStatus,
     hasPaymentFailed,
     currentUser?.userApp?.user?.identityNumber,
   ]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(resetInitiatePaymentAction());
+      dispatch(resetMakePaymentState());
+    };
+  }, []);
 
   return (
     <SafeScreen>

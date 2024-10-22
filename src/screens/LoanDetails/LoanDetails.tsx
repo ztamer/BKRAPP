@@ -242,7 +242,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                       )}
                       width={moderateScale(270)}
                       label={t(
-                        selectedLoanItem?.loans[0]?.earlySettlementEnabled
+                        isEarlySettlement
                           ? 'make_payment.early_settlement'
                           : 'make_payment.title',
                       )}

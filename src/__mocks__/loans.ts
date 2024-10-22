@@ -289,20 +289,10 @@ export const UploadedDocuments: Document[] = [
 ];
 
 const earlySettlementDetails: IGetEarlySettlementDetailsResponse = {
-  principal: {
-    openBalance: 28233.0,
-  },
-  interest: {
-    openBalance: 0.0,
-  },
-  fees: [
-    {
-      openBalance: 1411.65,
-    },
-  ],
-  totals: {
-    openBalance: 29644.65,
-  },
+  principalAmount: 202881,
+  interestAmount: 0,
+  feesAmount: 10144.05,
+  totalAmount: 213025.05,
 };
 
 export const LoansMock = {

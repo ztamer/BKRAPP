@@ -158,7 +158,6 @@ function* lancePayment({
     yield put(successMakeNewCardPaymentAction(paymentResponse));
   } catch (e) {
     yield put(errorMakeNewCardPaymentAction(e));
-    LoggerService.error(e);
   }
 }
 function* getLoanSupportingDocs({

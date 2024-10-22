@@ -13,7 +13,7 @@ import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import PartnersModal from './PartnersModal';
 
@@ -54,19 +54,15 @@ const EarlySettlementContent = () => {
         </BaseText>
         <View style={[layout.rowHCenter, gutters.columnGap_5]}>
           <BaseText
-            variant={TextVariant.XL}
             style={[
               fonts.bold,
               fonts.textLeft,
               layout.selfStart,
               fonts.size_40,
             ]}>
-            {formatCurrency(
-              selectedEarlySettlementDetails?.totals?.openBalance,
-              true,
-            )}
+            {formatCurrency(selectedEarlySettlementDetails?.totalAmount, true)}
           </BaseText>
-          <Text
+          <BaseText
             style={[
               fonts.size_14,
               fonts.bold,
@@ -74,7 +70,7 @@ const EarlySettlementContent = () => {
               { lineHeight: moderateScale(35) },
             ]}>
             {CURRENCY.EGP}
-          </Text>
+          </BaseText>
         </View>
       </View>
       <ImageVariant
@@ -130,11 +126,10 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
 
   const handlePayBtn = () => {
     if (isEarlySettlement) {
-      const { totals } = selectedEarlySettlementDetails || {};
-      const openBalance = totals?.openBalance?.toString();
-      if (openBalance) {
+      const { totalAmount } = selectedEarlySettlementDetails || {};
+      if (totalAmount) {
         navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-          enteredPaymentAmount: openBalance,
+          enteredPaymentAmount: totalAmount?.toString(),
         });
       }
     } else if (paymentAmount) {
