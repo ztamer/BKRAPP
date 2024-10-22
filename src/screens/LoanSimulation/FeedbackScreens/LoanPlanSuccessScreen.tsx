@@ -17,7 +17,7 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { useSelector } from 'react-redux';
 
 const LoanPaymentPlanSuccessScreen = ({

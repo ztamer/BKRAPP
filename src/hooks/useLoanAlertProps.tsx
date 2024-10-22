@@ -21,30 +21,7 @@ import { formatCurrency } from '@/helpers/utils';
 import { LoanRequest } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
-
-//TODO: move to enums
-export enum LoanStatusEnum {
-  REJECTED = 'REJECTED',
-  BLOCKED = 'BLOCKED',
-  EXPIRED = 'EXPIRED',
-  ASSESSMENT_PRE_APPROVED_AMOUNT = 'ASSESSMENT_PRE_APPROVED_AMOUNT',
-  RETURNED_TO_CUSTOMER = 'RETURNED_TO_CUSTOMER',
-  ENHANCEMENT_REQUEST_UNDER_REVIEW = 'ENHANCEMENT_REQUEST_UNDER_REVIEW',
-  ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION = 'ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION',
-  ENHANCE_UNDER_REVIEW = 'ENHANCE_UNDER_REVIEW',
-  REJECTED_ENHANCE_LOAN = 'REJECTED_ENHANCE_LOAN',
-  ENHANCED_PRE_APPROVED_AMOUNT = 'ENHANCED_PRE_APPROVED_AMOUNT',
-  INITIAL_PRE_APPROVED_AMOUNT = 'INITIAL_PRE_APPROVED_AMOUNT',
-  GENERATE_CONTRACT = 'GENERATE_CONTRACT',
-  UPLOAD_CONTRACT = 'UPLOAD_CONTRACT',
-  SIGN_CONTRACT = 'SIGN_CONTRACT',
-  DOWNLOAD_CONTRACT = 'DOWNLOAD_CONTRACT',
-  DOCUMENT_REQUESTED = 'DOCUMENT_REQUESTED',
-  RISK_AGENT_REVIEW = 'RISK_AGENT_REVIEW',
-  OPS_REVIEW = 'OPS_REVIEW',
-  SCHOOL_CODING = 'SCHOOL_CODING',
-  DOCUMENTS_REQUIRED = 'DOCUMENTS_REQUIRED',
-}
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 
 export const useLoanAlertProps = (
   loan: LoanRequest,
@@ -145,7 +122,7 @@ export const useLoanAlertProps = (
       }
       case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT: {
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
-        const principalPreApprovedAmount = loan.incomes.find(
+        const principalPreApprovedAmount = loan?.incomes?.find(
           income => income.isEnhancedIncome,
         )?.principalPreApprovedAmount;
         statusProps.descriptionValues = {

@@ -2,7 +2,6 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
 import RequestDetailsDocumented from './RequestDetailsStatus/RequestDetailsDocumented';
-import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
@@ -18,6 +17,7 @@ import { CurrentUser } from '@/types/schemas/types';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { useTranslation } from 'react-i18next';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 
 const RequestDetailsScreen = ({
   navigation,

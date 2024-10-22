@@ -1,3 +1,6 @@
+import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import { MutableRefObject } from 'react';
+
 type Role = {
   id: number;
   name: string;
@@ -156,3 +159,6 @@ export type ErrorResponse = {
   businessCode: string;
   message: string;
 };
+
+export type BottomSheetRefType =
+  MutableRefObject<BottomSheetModalMethods | null> | null;

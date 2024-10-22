@@ -5,6 +5,7 @@ import {
 } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
+import { BottomSheetRefType } from '@/types/schemas/types';
 import { BottomSheetView } from '@gorhom/bottom-sheet';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import { forwardRef } from 'react';
@@ -20,14 +21,14 @@ const SupportingDocsBottomSheet = forwardRef<BottomSheetModalMethods, any>(
         name={'LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title'}
         ref={ref}
         enableDismissOnClose
-        onDismiss={() => ref?.current?.close()}
+        onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
         snapPoints={['25%']}>
         <BottomSheetView>
           <CombinedHeaderLayout
             isLoading={false}
             headerTextStyle={{ fontSize: moderateScale(20) }}
             handleClose={() => {
-              ref?.current?.close();
+              (ref as BottomSheetRefType)?.current?.close();
             }}
             actionText={t('LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title')}>
             <View

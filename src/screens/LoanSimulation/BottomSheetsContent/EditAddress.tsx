@@ -130,12 +130,16 @@ const SelectComponent = ({
     </View>
   );
 };
-
+export type EditAddressProps = {
+  governorateList?: any;
+  defaultGov?: string;
+  updateAddressData?: any;
+};
 const EditAddress = ({
   governorateList = [],
   defaultGov,
   updateAddressData,
-}: any) => {
+}: EditAddressProps) => {
   const { t } = useTranslation(['common']);
   const { layout, gutters, colors } = useTheme();
   const citiesList = useMemo(
