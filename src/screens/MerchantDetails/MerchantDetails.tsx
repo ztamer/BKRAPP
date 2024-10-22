@@ -60,6 +60,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -166,6 +167,7 @@ function MerchantDetailsScreen({
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
+  const { activeLoans } = useGetLoansMethods();
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
   const curriculums =
@@ -284,17 +286,27 @@ function MerchantDetailsScreen({
       },
     };
 
-    if (isUserDeviceActive && isUserAuthenticated) {
-      navigation.navigate(Pages.HOME_SCREEN);
+    if (activeLoans?.length) {
+      getInactiveLoanForm(dispatch);
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      return;
+    }
+
+    if (!isUserDeviceActive) {
+      getInactiveLoanForm(dispatch);
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
     }
 
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
-    } else {
-      getInactiveLoanForm(dispatch);
-      dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      return;
+    }
+
+    if (isUserDeviceActive && isUserAuthenticated) {
+      navigation.navigate(Pages.HOME_SCREEN);
     }
   };
 
@@ -800,7 +812,7 @@ function MerchantDetailsScreen({
               setSelectedAcademicYear('');
               setTimeout(() => {
                 educationLevelSheetRef.current?.close();
-              }, 1000);
+              }, 1500);
             }}
             options={curriculums ?? []}
           />
@@ -848,7 +860,7 @@ function MerchantDetailsScreen({
               setTimeout(() => {
                 gradeBottomSheetRef.current?.close();
                 scrollViewRef.current?.scrollToEnd({ animated: true });
-              }, 1000);
+              }, 1500);
             }}
             options={academicYears ?? []}
           />
