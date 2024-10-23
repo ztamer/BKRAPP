@@ -26,7 +26,7 @@ import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 export const useLoanAlertProps = (
   loan: LoanRequest,
   props: {
-    presentEnhanceToast?: () => void;
+    presentEnhanceDocs?: () => void;
     presentRequiredDocs?: () => void;
     presentPoorRequiredDocs?: () => void;
   },
@@ -164,7 +164,7 @@ export const useLoanAlertProps = (
           dispatch(
             BusinessProcessModule.actions.startProcessSuccessAction(task),
           );
-          props?.presentEnhanceToast?.();
+          props?.presentPoorRequiredDocs?.();
         };
         break;
       }
@@ -175,7 +175,7 @@ export const useLoanAlertProps = (
             props?.presentPoorRequiredDocs?.();
             return;
           }
-          props?.presentEnhanceToast?.();
+          props?.presentEnhanceDocs?.();
         };
         break;
       }
