@@ -545,6 +545,8 @@ const LoanSimulationScreen = ({
         <EditAddressBottomSheet
           ref={editAddressRef}
           defaultGov={task?.data?.form_governorate}
+          defaultArea={task?.data?.form_police_station}
+          defaultStreet={task?.data?.form_street}
           governorateList={governorateList}
           updateAddressData={updateAddressData}
         />

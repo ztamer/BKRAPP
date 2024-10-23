@@ -197,6 +197,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     addressData,
     newReceivedData,
     task?.data?.form_marital_status,
+    task?.data?.nbr_dependents,
   ]);
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
