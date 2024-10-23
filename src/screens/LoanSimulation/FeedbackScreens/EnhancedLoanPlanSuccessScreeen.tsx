@@ -12,7 +12,7 @@ import {
 } from '@/components/template';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
-import { Modals, Pages } from '@/enums/Pages';
+import { Modals, Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -30,7 +30,9 @@ const EnhancedLoanPlanSuccessScreeen = ({
   const loanSupportingDocumentsRef = useRef<BottomSheetModal>(null);
 
   const navigateToMerchantBranch = () => {
-    navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
+    navigation.navigate(Navigator.PROFILE, {
+      screen: Pages.BRANCH_LOCATOR_SCREEN,
+    });
   };
 
   const navigateToHome = () => {
