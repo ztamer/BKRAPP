@@ -8,7 +8,7 @@ import {
 } from '@/components/atoms/Icons';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
@@ -31,7 +31,9 @@ const LoanPaymentPlanSuccessScreen = ({
     AuthModule.selectors.getAuthUserSelector,
   );
   const navigateToMerchantBranch = () => {
-    navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
+    navigation.navigate(Navigator.PROFILE, {
+      screen: Pages.BRANCH_LOCATOR_SCREEN,
+    });
   };
 
   const navigateToHome = () => {
