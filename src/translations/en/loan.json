@@ -99,6 +99,8 @@
     "title": "Make a Payment",
     "early_settlement": "Early settlement",
     "payment_method": "Payment method",
+    "settle_loan_early": "Settle your loan early",
+    "total_settlement_amount": "Total settlement amount",
     "pay_upcoming_installment": "Pay upcoming installment",
     "enter_payment_amount": "Enter payment amount",
     "allowed_amount": "Allowed up to {{x}} (max amount)",
@@ -124,6 +126,8 @@
     "fees": {
       "service_fee": "Service fee",
       "early_payment_fee": "Early payment fee",
+      "outstanding_principal": "Outstanding principal",
+      "outstanding_interest": "Outstanding interest",
       "penalty_fee": "Penalty fee"
     },
     "processing_payment": "Processing your payment.",

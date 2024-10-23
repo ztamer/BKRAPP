@@ -98,6 +98,8 @@
     "title": "قم بالدفع",
     "early_settlement": "التسوية المبكرة",
     "payment_method": "طريقة الدفع",
+    "settle_loan_early": "قم بتسوية قرضك مبكرًا",
+    "total_settlement_amount": "إجمالي مبلغ التسوية",
     "pay_upcoming_installment": "دفع القسط القادم",
     "enter_payment_amount": "أدخل مبلغ الدفع",
     "allowed_amount": "مسموح به حتى {{x}} (الحد الأقصى للمبلغ)",
@@ -123,6 +125,8 @@
     "fees": {
       "service_fee": "رسوم الخدمة",
       "early_payment_fee": "رسوم الدفع المبكر",
+      "outstanding_principal": "رسوم رأس المال المستحقة",
+      "outstanding_interest": "رسوم الفائدة المستحقة",
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "معالجة الدفع الخاص بك.",

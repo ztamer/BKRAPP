@@ -18,15 +18,17 @@ import {
 import { getI18n } from 'react-i18next';
 import { Platform } from 'react-native';
 
+import { Pages } from '@/enums/Pages';
 import { getNestedObject, isIOS } from '@/helpers/utils';
+import { navigationRef } from '@/navigators/utils';
 import activeModules from '@/store/modules';
 import _ from 'lodash';
+import * as env from '../../env.json';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 import { showAlertAction } from './localStore/alertStore/action';
 import { ErrorMessagePayload } from './localStore/alertStore/types';
-import * as env from '../../env.json';
-import { navigationRef } from '@/navigators/utils';
-import { Pages } from '@/enums/Pages';
+
+const ignoredEndpoints = ['/secure/payment/pay'];
 
 class GlobalApplicationContext
   extends ApplicationContext
@@ -95,6 +97,14 @@ class GlobalApplicationContext
       type: ErrorMsgTypes.Error,
       message: '',
     };
+
+    const isExcludedEndpoint = ignoredEndpoints?.some(endpoint =>
+      (url as string)?.includes(endpoint),
+    );
+
+    if (isExcludedEndpoint) {
+      return;
+    }
 
     if (response?.status === 504) {
       data.message = 'Request timeout';

@@ -2,6 +2,7 @@ import { getTimezone } from '@/helpers/utils';
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
   DetailedFinanceRequest,
+  IGetEarlySettlementDetails,
   IGetLoanDetailsRequest,
   IGetLoanSupportingDocsPayload,
   IGetLoanSupportingDocsResponse,
@@ -153,6 +154,18 @@ export class LoanServices {
       queryParams: {
         ...payload,
       },
+    });
+  }
+
+  getLoanEarlySettlementDetails(
+    payload: IGetEarlySettlementDetails,
+  ): ILoanDetails {
+    const endpoint =
+      this.applicationContext.getApiConfig().PRIVATE.LOANS
+        .GET_EARLY_SETTLEMENT_DETAILS;
+
+    return this.apiService.invoke(endpoint, null, {
+      pathVariable: payload?.cuAccountID,
     });
   }
 }
