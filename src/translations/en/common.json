@@ -131,6 +131,8 @@
   "enhancement_success_screen": {
     "title": "Loan enhancement request submitted successfully!",
     "action1": "View Loan Details",
+    "action2_authenticated": "Back to Home",
+    "action2_unauthenticated": "Back to home & login",
     "body": {
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }

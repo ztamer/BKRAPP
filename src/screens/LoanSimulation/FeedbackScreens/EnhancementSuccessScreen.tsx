@@ -3,6 +3,7 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +14,14 @@ const LoanEnhancementSuccessScreen = ({
 }: AppScreenProps<Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts } = useTheme();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const navigateToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
+  };
+
+  const openRequestDetails = () => {
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {});
   };
 
   return (
@@ -30,9 +36,22 @@ const LoanEnhancementSuccessScreen = ({
             layout.itemsCenter,
             gutters.rowGap_10,
           ]}>
+          {isUserAuthenticated && (
+            <BaseButton
+              label={t('enhancement_success_screen.action1')}
+              withShadow
+              width={'100%'}
+              type={'darkPrimary'}
+              onPress={openRequestDetails}
+            />
+          )}
           <BaseButton
             type={'primaryLight'}
-            label={'Back to home & login'}
+            label={
+              isUserAuthenticated
+                ? t('enhancement_success_screen.action2_authenticated')
+                : t('enhancement_success_screen.action2_unauthenticated')
+            }
             width={'100%'}
             onPress={navigateToHome}
           />
