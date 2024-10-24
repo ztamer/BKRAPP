@@ -27,6 +27,8 @@ import * as env from '../../env.json';
 import ChallengeHandlersMapping from './challengeHandler/challengeHandlersMapping';
 import { showAlertAction } from './localStore/alertStore/action';
 import { ErrorMessagePayload } from './localStore/alertStore/types';
+import { storage } from '@/App';
+import { StorageKeys } from '@/enums/StorageKeys';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -124,6 +126,7 @@ class GlobalApplicationContext
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authLogoutRequestAction());
+      storage.set(StorageKeys.IS_LOGGED_IN, false);
       return;
     }
 

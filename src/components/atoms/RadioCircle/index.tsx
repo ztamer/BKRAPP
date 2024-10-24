@@ -1,22 +1,40 @@
 import { useTheme } from '@/theme';
 import { Colors } from '@/types/theme/colors';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 const RadioCircle: FC<{ checked?: boolean }> = ({ checked = false }) => {
   const { colors } = useTheme();
   const circleStyles = useCircleStyles(colors);
+  const opacity = useSharedValue(0);
 
-  return checked ? (
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      opacity: withTiming(opacity.value, {
+        duration: 200,
+        easing: Easing.out(Easing.ease),
+      }),
+    };
+  });
+
+  useEffect(() => {
+    opacity.value = !checked ? 0 : 1;
+  }, [checked]);
+
+  return (
     <View
       style={[
         circleStyles.circleContainer,
-        circleStyles.circleContainerChecked,
+        checked && circleStyles.circleContainerChecked,
       ]}>
-      <View style={circleStyles.innerCircle} />
+      <Animated.View style={[circleStyles.innerCircle, animatedStyle]} />
     </View>
-  ) : (
-    <View style={circleStyles.circleContainer} />
   );
 };
 

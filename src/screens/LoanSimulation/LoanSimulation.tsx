@@ -320,7 +320,6 @@ const LoanSimulationScreen = ({
             navigation.replace(Pages.CONGRATS);
           }, 500);
         }
-
         dispatch(updateOnboardingProcessStepAction(taskObject?.name));
       } else if (form) {
         dispatch(
@@ -556,7 +555,7 @@ const LoanSimulationScreen = ({
             if (value) handleLastYearSchoolSelection(value);
             setTimeout(() => {
               lastYearSchoolNameBottomSheetRef?.current?.close();
-            }, 1000);
+            }, 1500);
           }}
           defaultValue={lastMerchantBranchId}
           options={
@@ -575,7 +574,7 @@ const LoanSimulationScreen = ({
             if (value) handleLastEducationLevelSelection(value);
             setTimeout(() => {
               lastEducationLevelBottomSheetRef?.current?.close();
-            }, 1000);
+            }, 1500);
           }}
           options={
             defaultAcademicYears && defaultAcademicYears.length !== 0

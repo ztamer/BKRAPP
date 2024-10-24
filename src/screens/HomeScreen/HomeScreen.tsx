@@ -29,6 +29,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { LoanRequest } from '@/types/schemas/loan';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -41,9 +42,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   useNetworkConnectivity();
   const { activeLoans } = useGetLoansMethods();
 
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );

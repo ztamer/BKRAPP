@@ -3,16 +3,18 @@ import { useState, useEffect } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as WebBrowser from 'expo-web-browser';
+import { useCurrentUser } from './useCurrentUser';
 
+/**
+ * @deprecated used in ApplicationNavigator to logout in background
+ */
 const useLogoutInBackground = () => {
   const dispatch = useDispatch();
 
   const [appState, setAppState] = useState(AppState.currentState);
   const [shouldOpenBrowser, setShouldOpenBrowser] = useState(false);
 
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
 
   const logoutResponse = useSelector(AuthModule.selectors.getLogoutUrl);
 
