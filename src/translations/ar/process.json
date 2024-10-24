@@ -37,7 +37,7 @@
   "LIME_BRANCH": {
     "VISIT_BRANCH": "قم بزيارة أقرب فرع لـ Lime",
     "VISIT_BRANCH_LIMIT": "خلال 30 يومًا.",
-    "CONGRATULATIONS": "تهانينا، {{firstName}}! تم الموافقة على قرضك!",
+    "CONGRATULATIONS": "مبروك {{firstName}} لقد تمت الموافقة على قرضك!",
     "APPROVED_LOAN_AMOUNT": "مبلغ القرض اللي اتوافق عليه",
     "AMOUNT_EGP": "{{amount}} جنيه مصري",
     "VISIT_BRANCH_WITH_DOCS": "مبروك، برجاء زيارة أقرب فرع Lime خلال 30 يومًا مع المستندات التالية:",
@@ -54,7 +54,7 @@
     }
   },
   "INSTALL_PAYMENT": {
-    "CONGRATULATIONS": "تهانينا، {{firstName}}! تم الموافقة على قرضك!",
+    "CONGRATULATIONS": "مبروك {{firstName}}! تم الموافقة على قرضك!",
     "PRE_APPROVED_AMOUNT": "المبلغ المعتمد للقرض",
     "PRE_APPROVED_INFO": "يسعدنا أن نخبرك أنه تم الموافقة على قرضك. اتخذ الخطوة التالية باختيار الخطة المناسبة!",
     "SELECT_PAYMENT_PLAN": "اختر خطة الدفع",
@@ -63,6 +63,6 @@
     "REQUEST_DETAILS": "تفاصيل الطلب",
     "REVIEW_DOCUMENTS": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في زيادة مبلغ القرض.",
     "VISIT_BRANCH": "قم بزيارة أقرب فرع لشركة Lime في غضون 30 يومًا.",
-    "SELECT_PLAN": "اختار خطة التقسيط اللي تناسبك."
+    "SELECT_PLAN": "حدد خطة التقسيط الخاصة بك"
   }
 }

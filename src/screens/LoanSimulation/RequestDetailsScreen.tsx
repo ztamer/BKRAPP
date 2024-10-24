@@ -2,12 +2,10 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
 import RequestDetailsDocumented from './RequestDetailsStatus/RequestDetailsDocumented';
-import { LoanStatusEnum } from '@/hooks/useLoanAlertProps';
 import RequestDetailsInstallPayment from './RequestDetailsStatus/RequestDetailsInstallPayment';
 import SupportingDocumentsUnderReview from './RequestDetailsStatus/SupportingDocumentsUnderReview';
 import RequestDetailsLimeBranch from './RequestDetailsStatus/RequestDetailsLimeBranch';
 import { useEffect } from 'react';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import EnhancedLoanAmount from './RequestDetailsStatus/EnhancedLoanAmount';
 import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLoanDetails';
 import { LoanRequest } from '@/types/schemas/loan';
@@ -18,33 +16,25 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { useTranslation } from 'react-i18next';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 
 const RequestDetailsScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_REQUEST_DETAILS>) => {
-  const loanRequest: LoanRequest | undefined = useSelector(
-    getLoanRequestSelector,
-  );
   const { t } = useTranslation('loan');
+  const dispatch = useDispatch();
+  useBottomTabToggle({ navigation });
 
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
   const isFocused = useIsFocused();
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const dispatch = useDispatch();
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
+
   useEffect(() => {
     if (
       !loanRequest &&
@@ -58,6 +48,7 @@ const RequestDetailsScreen = ({
       );
     }
   }, [loanRequest, currentUser, isFocused]);
+
   return (
     <SafeScreen
       title={t('Loan_Details')}

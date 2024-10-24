@@ -5,14 +5,12 @@ import { IllustratedCardItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { Dim } from '@/helpers/dim';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { UserProfileScreenProps } from '@/types/navigation';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
-import { useSelector } from 'react-redux';
 
 const PaymentMethodsScreen = ({
   navigation,
@@ -34,9 +32,8 @@ const PaymentMethodsScreen = ({
       description: t('payment:visit_fawry_outlet'),
     },
   ];
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
+
   return (
     <SafeScreen title={t('payment:title')} displayBackIcon>
       <ScrollView style={[layout.flex_1]} showsVerticalScrollIndicator={false}>

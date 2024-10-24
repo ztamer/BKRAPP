@@ -7,12 +7,10 @@ import { formatDate, generateRandomString } from '@/helpers/utils';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
 import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
-import {
-  AuthModule,
-  BusinessProcessModule,
-} from '@retail/rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import useCalculatorConfig from './useCalculatorConfig';
 import * as env from '../../../env.json';
+import { useCurrentUser } from '../useCurrentUser';
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
@@ -27,9 +25,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     useCalculatorConfig();
   const levelDetails = useSelector(getSelectedMerchantSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
 
   const [loanRequestMapper, setLoanRequestMapper] =
     useState<Record<string, any>>();
@@ -197,6 +193,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     addressData,
     newReceivedData,
     task?.data?.form_marital_status,
+    task?.data?.nbr_dependents,
   ]);
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {

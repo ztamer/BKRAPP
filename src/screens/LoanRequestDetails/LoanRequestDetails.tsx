@@ -167,7 +167,7 @@ const LoanRequestDetails = ({
           <View style={[gutters.marginVertical_10, common.divider]} />
           <ExpandableView
             key={'documents'}
-            title={'Supporting Documents'}
+            title={t('common:enhancement_needed_screen.modal.title')}
             description={'empty ...'}
             collapsedBoxHeight={moderateScale(70)}
           />

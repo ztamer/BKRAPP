@@ -60,8 +60,6 @@ import {
   createStackNavigator,
   StackNavigationOptions,
 } from '@react-navigation/stack';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { useSelector } from 'react-redux';
 import BottomTabNavigator from './TabNavigator';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
@@ -74,9 +72,7 @@ function MainStackNavigator() {
     headerShown: false,
   };
   const { variant } = useTheme();
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
 
   return (
     <Stack.Navigator

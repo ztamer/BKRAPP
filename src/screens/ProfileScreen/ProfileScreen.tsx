@@ -20,7 +20,9 @@ import {
 } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
+import { StorageKeys } from '@/enums/StorageKeys';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -29,7 +31,8 @@ import i18next from 'i18next';
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { useDispatch } from 'react-redux';
 
 type ProfileSettingsItem = {
   id: number;
@@ -60,11 +63,13 @@ const ProfileScreen = ({
     colors,
     common,
   } = useTheme();
+  const dispatch = useDispatch();
   const { t } = useTranslation(['profile', 'login', 'common', 'loan']);
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
+
   const logoutBottomSheetRef = useRef<BottomSheetModal>(null);
+
+  const { isUserAuthenticated } = useCurrentUser();
 
   const WIDTH_ICON = moderateScale(20);
   const TopBlocs: BlocsItem[] = [
@@ -138,12 +143,13 @@ const ProfileScreen = ({
       icon: <TermsIcon width={WIDTH_ICON} />,
     },
   ];
-  const dispatch = useDispatch();
+
   const handleLogout = () => {
     dispatch(AuthModule.actions.authLogoutRequestAction());
+    setIsLoggedIn(false);
     logoutBottomSheetRef?.current?.close();
-    navigation.navigate(Pages.HOME_SCREEN);
   };
+
   const handleNavigateToItem = (id: number) => {
     switch (id) {
       case 1:
@@ -165,6 +171,7 @@ const ProfileScreen = ({
         navigation.goBack();
     }
   };
+
   return (
     <BusinessProcessWrapper withGreeting isProfileScreen>
       <ScrollView

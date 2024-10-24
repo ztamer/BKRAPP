@@ -12,13 +12,15 @@
   "Converter": "تحويل",
   "Simulator": "محاكي",
   "Agencies": "فروع",
+  "PARTIAL_PAYMENT": "الدفع الجزئي #{{index}}",
+
   "HomeDescrip": "افتكر إنك تعيش  حياتكك اللحظة بلحظتها ",
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
   "Greeting": "أهلا بيك",
   "Tradingeffects": "آثار التداول",
-  "FAQ": "التعليمات",
+  "FAQ": "اسئلة متكررة",
   "Cards": "البطاقات",
   "SavingSimulator": "محاكاة الادخار",
   "Utilities": "خدمات",
@@ -30,7 +32,7 @@
   "Products": "المنتجات",
   "SeeMore": "شاهد المزيد",
   "SeeLess": "انظر أقل",
-  "All": "الاخنيارات",
+  "All": "الكل",
   "SeeProfile": "انظر الملف الشخصي",
   "CreditsSimulator": "ائتمانات محاكاة",
   "Product": "المنتج",
@@ -69,14 +71,14 @@
   "SessionExpired": "Not autorized",
   "signup_login_btn": "اشتراك/دخول",
   "already_registered": "هل أنت عضو في Lime بالفعل؟",
-  "login_description": "سجل الدخول لحسابك.",
+  "login_description": "تسجيل الدخول إلى حسابك.",
   "CommonError": "حدث خطأ ما ، يرجى التحقق من اتصالك بالإنترنت",
   "Change_language": "تغيير اللغة",
   "logout": "تسجيل الخروج",
   "ask_logout": "تسجيل الخروج ؟",
   "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج من Lime؟",
-  "logout_accept": "نعم، تسجيل الخروج",
-  "edit": "تعديل",
+  "logout_accept": "نعم، أريد تسجيل الخروج",
+  "edit": "اضافة",
   "GO_BACK": "نعم، أريد العودة",
   "under_construction_title": "لا توجد قروض مفعلة حاليًا,",
   "under_construction_subtitle": "اكتشف فئاتنا، وتقدم بطلب قرض، وتابع أقساطك بكل سهولة!",
@@ -84,7 +86,7 @@
   "or": "أو",
   "terms_description": "مرحبًا بك في Lime! قبل أن تبدأ في استخدام خدماتنا، يُرجى تخصيص بعض الوقت لقراءة الشروط والأحكام الخاصة بنا.",
   "HomeScreen": "Home",
-  "processing_infos": "مراجعة معلوماتك.",
+  "processing_infos": "مراجعة بياناتك.",
   "UPDATE": "تحديث",
   "loan_request_success_screen": {
     "title": "تم تقديم طلب القرض بنجاح!",
@@ -117,8 +119,10 @@
   "enhancement_success_screen": {
     "title": "تم تقديم طلب زيادة القرض بنجاح!",
     "action1": "عرض تفاصيل القرض",
+    "action2_authenticated": "العودة للصفحة الرئيسية",
+    "action2_unauthenticated": "العودة للصفحة الرئيسية  و تسجل الدخول",
     "body": {
-      "section1": "نشكرك على تقديم الطلب إلى Lime. يتم حاليًا مراجعة طلب زيادة القرض الخاص بك وهنرد عليك قريبً."
+      "section1": "نشكرك على التقديم في Lime. احنا دلوقتي بنراجع طلب زيادة القرض الخاص بيك وهنرد عليك قريب جدا."
     }
   },
   "marital": {
@@ -153,9 +157,9 @@
       }
     },
     "age": {
-      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
       "body": {
-        "section1": "You are currently below the minimum age required to apply for a loan. You can re-apply once you are 30 years old!"
+        "section1": "أنت الآن أقل من السن الأدنى المطلوب للتقدم بطلب للحصول على قرض. يمكنك إعادة التقدم بطلبك عندما تبلغ 30 عامًا!"
       }
     }
   },
@@ -177,9 +181,9 @@
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },
   "no_internet_screen": {
-    "title": "No internet connection",
-    "body": "Your internet connection is currently disconnected. Please try connecting again for the best experience.",
-    "action": "Retry Connecting"
+    "title": "لا يوجد اتصال بالإنترنت",
+    "body": "تم قطع اتصال بالإنترنت حاليًا. يُرجى محاولة الاتصال مرة أخرى للحصول على أفضل تجربة.",
+    "action": "إعادة محاولة الاتصال"
   },
   "edit_address": {
     "default_select_placeholder": "Select...",

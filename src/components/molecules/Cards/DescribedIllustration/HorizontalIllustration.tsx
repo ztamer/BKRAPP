@@ -18,6 +18,7 @@ interface ClauseProps {
   // fullName?: boolean;
   item?: MerchantBranchDto;
 }
+
 const HorizontalIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
   item,
@@ -34,17 +35,6 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
 
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
-      if (loading) {
-        return (
-          <SkeletonCard
-            height={moderateScale(48)}
-            width={moderateScale(40)}
-            style={{
-              borderRadius: 8,
-            }}
-          />
-        );
-      }
       return (
         <Image
           source={{ uri: `data:image/png;base64,${imageData.content}` }}
@@ -54,6 +44,17 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             setErrorLoadingLogo(true);
           }}
           resizeMode={'contain'}
+        />
+      );
+    }
+    if (loading) {
+      return (
+        <SkeletonCard
+          height={moderateScale(48)}
+          width={moderateScale(40)}
+          style={{
+            borderRadius: 8,
+          }}
         />
       );
     }

@@ -3,51 +3,15 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
+import { ProcessErrorEnum } from '@/enums/ProcessErrors';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-export enum ProcessErrorEnum {
-  criteria = 'criteria',
-  age = 'age',
-  blocked = 'blocked',
-  niid = 'niid',
-  phoneNumber = 'phone_number',
-  accountExist = 'account_exist',
-  governorateBlacklist = 'governorate_blacklist',
-  nidNotValid = 'nid_not_valid',
-  userAlreadyExist = 'user_already_exist',
-  amlBlacklist = 'aml_blacklist',
-}
-export type ProcessErrorBusinessCode =
-  | ProcessErrorEnum.blocked
-  | ProcessErrorEnum.niid
-  | ProcessErrorEnum.accountExist
-  | ProcessErrorEnum.phoneNumber;
-
-export type ProcessErrorExitReason =
-  | ProcessErrorEnum.governorateBlacklist
-  | ProcessErrorEnum.nidNotValid
-  | ProcessErrorEnum.userAlreadyExist
-  | ProcessErrorEnum.amlBlacklist;
-
-export const exceptionProcessErrorEnum: {
-  [x: string]: ProcessErrorEnum;
-} = {
-  'FAB.ONBOARDING.4': ProcessErrorEnum.blocked,
-  'FAB.ONBOARDING.7': ProcessErrorEnum.niid,
-  'FAB.ONBOARDING.3': ProcessErrorEnum.phoneNumber,
-  'FAB.ONBOARDING.1': ProcessErrorEnum.accountExist,
-  governorate_blacklist: ProcessErrorEnum.governorateBlacklist,
-  nid_not_valid: ProcessErrorEnum.nidNotValid,
-  user_already_exist: ProcessErrorEnum.userAlreadyExist,
-  aml_blacklist: ProcessErrorEnum.amlBlacklist,
-};
 export interface IProcessErrorScreenProps {
   errorType: ProcessErrorEnum;
 }
@@ -61,25 +25,14 @@ const ProcessErrorScreen = ({
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
   const setTimeout = useTimeout();
+  useBottomTabToggle({ navigation });
+
   const navigateToHome = () => {
     releaseNavigation();
     setTimeout(() => {
       navigation.navigate(Pages.HOME_SCREEN);
     }, 500);
   };
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
 
   return (
     <FeedbackScreen

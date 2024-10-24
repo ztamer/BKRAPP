@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ViewStyle } from 'react-native';
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
 import { ModalHeader } from '@/components/molecules';
 import { BaseText } from '@/components/atoms';
@@ -8,7 +8,7 @@ import { moderateScale } from '@/helpers/dim';
 
 type CombinedHeaderLayoutProp = {
   actionText: string;
-  headerTextStyle?: ViewStyle;
+  headerTextStyle?: StyleProp<TextStyle>;
   isLoading?: any;
   handleClose: () => void;
   children?: any;

@@ -13,6 +13,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import Animated, {
+  Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -41,22 +42,31 @@ const Option: FC<IOptionProps> = ({
   const { fonts, layout, gutters, backgrounds } = useTheme();
   const styles = useStyles(fonts);
 
-  const opacity = useSharedValue(1);
-  const translateX = useSharedValue(-100);
+  const opacity = useSharedValue(0);
+  const translateX = useSharedValue(-400);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      opacity: withTiming(opacity.value, { duration: 400 }),
+      opacity: withTiming(opacity.value, {
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+      }),
       transform: [
-        { translateX: withTiming(translateX.value, { duration: 400 }) },
+        {
+          translateX: withTiming(translateX.value, {
+            duration: 400,
+            easing: Easing.out(Easing.ease),
+          }),
+        },
       ],
     };
   });
 
   useEffect(() => {
     opacity.value = !isSelected ? 0 : 1;
-    translateX.value = !isSelected ? -100 : 0;
+    translateX.value = !isSelected ? -400 : 0;
   }, [isSelected]);
+
   return (
     <View>
       <Animated.View
@@ -111,6 +121,7 @@ const AnimatedSelect = <R extends string>({
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
   const selectOptions = useMemo(() => options, [JSON.stringify(options)]);
+
   return (
     <ScrollView contentContainerStyle={[containerStyle]}>
       {selectOptions.map(option => (

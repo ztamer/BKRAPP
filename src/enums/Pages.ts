@@ -47,6 +47,7 @@ export enum Pages {
   LOAN_ENHANCEMENT_SUCCESS_SCREEN = 'LOAN_ENHANCEMENT_SUCCESS_SCREEN',
   LOAN_SUPPORTING_DOCUMENT_SCREEN = 'LOAN_SUPPORTING_DOCUMENT_SCREEN',
 }
+
 export enum Modals {
   TERMS_AND_Conditions_MODAL = 'TermsAndConditions',
   OTP_MODAL = 'OTPModal',
@@ -77,6 +78,7 @@ export enum Modals {
   INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
   GO_BACK = 'GoBack',
 }
+
 export enum Navigator {
   APP = 'App',
   ONBOARDING = 'Onboarding',

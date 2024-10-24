@@ -1,6 +1,9 @@
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { LoanModule } from '@/store/localStore';
-import { getLoansListAction } from '@/store/localStore/loanStore/action';
+import {
+  getEarlySettlementDetailsAction,
+  getLoansListAction,
+} from '@/store/localStore/loanStore/action';
 import { getLoansListSelector } from '@/store/localStore/loanStore/selectors';
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,6 +17,18 @@ const useGetLoansMethods = () => {
   const isLoanListLoading = useSelector(
     LoanModule.selectors.getLoansListLoaderSelector,
   );
+
+  const isEarlySettlementDetailsLoading = useSelector(
+    LoanModule.selectors.getEarlySettlementDetailsLoaderSelector,
+  );
+
+  const triggerGetEarlySettlementDetails = (cuAccountID: number) => {
+    dispatch(
+      getEarlySettlementDetailsAction({
+        cuAccountID,
+      }),
+    );
+  };
 
   const triggerGetLoansList = (nid: string) => {
     dispatch(
@@ -49,6 +64,8 @@ const useGetLoansMethods = () => {
     loansList,
     isLoanListLoading,
     triggerGetLoansList,
+    triggerGetEarlySettlementDetails,
+    isEarlySettlementDetailsLoading,
     handleRefresh,
     pastLoans,
     activeLoans,

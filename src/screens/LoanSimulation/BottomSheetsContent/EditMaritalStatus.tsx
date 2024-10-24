@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { moderateScale } from '@/helpers/dim';
 
-interface IEditMartialStatusProps {
+export interface IEditMartialStatusProps {
   onChange: (value: MARITAL_STATUSES | undefined) => void;
   defaultValue?: MARITAL_STATUSES;
 }

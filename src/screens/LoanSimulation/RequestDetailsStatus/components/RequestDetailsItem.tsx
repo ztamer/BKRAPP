@@ -37,7 +37,7 @@ const RequestDetailsItem = ({
     const options: any = { day: 'numeric', month: 'short', year: 'numeric' };
 
     //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const formattedDate = dateObject.toLocaleDateString('en-US', options);
+    const formattedDate = dateObject?.toLocaleDateString('en-US', options);
 
     return formattedDate;
   };
@@ -48,9 +48,9 @@ const RequestDetailsItem = ({
         <Text style={styles.label}>{t('requestDetails.schoolName')}</Text>
         <Text style={styles.value}>
           {isRTL
-            ? currentLoanRequest?.financeApplicants[0]?.academicLevel
+            ? currentLoanRequest?.financeApplicants?.[0]?.academicLevel
                 ?.merchantBranch?.displayNameAr
-            : currentLoanRequest?.financeApplicants[0]?.academicLevel
+            : currentLoanRequest?.financeApplicants?.[0]?.academicLevel
                 ?.merchantBranch?.displayNameEn}
         </Text>
       </View>
@@ -58,11 +58,11 @@ const RequestDetailsItem = ({
         <Text style={styles.label}>{t('requestDetails.studentName')}</Text>
         <Text style={styles.value}>
           {
-            currentLoanRequest?.financeApplicants[0]?.applicant
+            currentLoanRequest?.financeApplicants?.[0]?.applicant
               ?.dependent_first_name
           }{' '}
           {
-            currentLoanRequest?.financeApplicants[0]?.applicant
+            currentLoanRequest?.financeApplicants?.[0]?.applicant
               ?.dependent_last_name
           }
         </Text>
@@ -73,9 +73,9 @@ const RequestDetailsItem = ({
         </Text>
         <Text style={styles.value}>
           {isRTL
-            ? currentLoanRequest?.financeApplicants[0]?.academicLevel
+            ? currentLoanRequest?.financeApplicants?.[0]?.academicLevel
                 ?.academicYear?.nameAr
-            : currentLoanRequest?.financeApplicants[0]?.academicLevel
+            : currentLoanRequest?.financeApplicants?.[0]?.academicLevel
                 ?.academicYear?.nameEn}
         </Text>
       </View>

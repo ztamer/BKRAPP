@@ -9,6 +9,7 @@ import { UserLoansScreenProps } from '@/types/navigation';
 import { Installment } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
 
@@ -16,6 +17,7 @@ const AdvancePayment = ({
   route,
   navigation,
 }: UserLoansScreenProps<Pages.ADVANCE_PAYMENT>) => {
+  const { t } = useTranslation('loan');
   const {
     layout,
     borders,
@@ -123,7 +125,7 @@ const AdvancePayment = ({
               variant={TextVariant.M}
               textAlign={'left'}
               color={'gray200'}>
-              Total amount
+              {t('loan_details.total_amount')}
             </BaseText>
             <BaseText
               variant={TextVariant.M}
@@ -136,7 +138,7 @@ const AdvancePayment = ({
         <BaseButton
           style={[borders.rounded_24, gutters.marginHorizontal_20]}
           onPress={handlePayBtn}
-          label={'Pay with card'}
+          label={t('make_payment.pay_with_card')}
           width={moderateScale(320)}
           height={moderateScale(55)}
         />
