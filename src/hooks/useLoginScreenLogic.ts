@@ -8,14 +8,18 @@ import { CurrentUser } from '@/types/schemas/types';
 import { useNavigation } from '@react-navigation/native';
 import { isIOS } from '@/helpers/utils';
 import globalApplicationContext from '@/store/globalApplicationContext';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
+import { useCurrentUser } from './useCurrentUser';
+import { Pages } from '@/enums/Pages';
+import { AppScreenProps } from '@/types/navigation';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
-  const navigation = useNavigation();
+  const navigation = useNavigation<AppScreenProps<any>['navigation']>();
+  const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
 
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
   const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
   const logoutUrl = useSelector(AuthModule.selectors.getLogoutUrl);
   const currentUser: CurrentUser | undefined = useSelector(
@@ -23,10 +27,21 @@ export function useLoginScreenLogic() {
   );
 
   useEffect(() => {
-    if (logoutUrl?.redirectUrl) {
-      WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
-      globalApplicationContext.setIsLoggedIn(false);
+    if (isUserAuthenticated) {
+      setIsLoggedIn(true);
     }
+  }, [isUserAuthenticated]);
+
+  useEffect(() => {
+    const openLogoutBrowse = async () => {
+      if (logoutUrl?.redirectUrl) {
+        await WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
+        globalApplicationContext.setIsLoggedIn(false);
+        navigation.navigate(Pages.HOME_SCREEN);
+      }
+    };
+
+    openLogoutBrowse();
   }, [logoutUrl]);
 
   useEffect(() => {

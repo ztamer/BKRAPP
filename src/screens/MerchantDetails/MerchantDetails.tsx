@@ -30,10 +30,7 @@ import {
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import {
-  AuthModule,
-  BusinessProcessModule,
-} from '@retail/rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import i18next from 'i18next/index';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -61,6 +58,7 @@ import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -156,9 +154,7 @@ function MerchantDetailsScreen({
   const educationLevelSheetRef = useRef<BottomSheetModal>(null);
   const gradeBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
   const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
     getMerchantBranchDetailsSelector,
   );

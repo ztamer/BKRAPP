@@ -2,8 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useTheme } from '@/theme';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { SafeScreen } from '@/components/template';
@@ -12,13 +10,12 @@ import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
 import { Spacer } from '@/components/molecules';
 import { IMerchantType } from '@/types/schemas/merchant';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
   const { t } = useTranslation('common');
   const { gutters, layout, images } = useTheme();
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
   const handleMerchantSelected = (item: IMerchantType) => {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };

@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 interface GreetingProps {
   isHomeScreen?: boolean;
@@ -24,9 +25,7 @@ const GreetingSection = ({
   const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
   const { isRTL } = useLanguageOrientation();
 
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
 
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,

@@ -16,8 +16,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { EnhanceLoanModal } from '@/screens/Modals';
-import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const LoanValidationScreen = ({
   navigation,
@@ -33,9 +32,7 @@ const LoanValidationScreen = ({
   const handleButtonPress = () => {
     navigation.navigate(Pages.HOME_SCREEN);
   };
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
   const handleNavigateToLogin = () => {
     if (isUserAuthenticated) {
       navigation.navigate(Pages.HOME_SCREEN);
