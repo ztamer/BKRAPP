@@ -5,12 +5,12 @@ import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen'
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -27,27 +27,10 @@ const DocsNeededScreen = ({
   const setTimeout = useTimeout();
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
+  useBottomTabToggle({ navigation });
 
   const supportingDocumentsRef = useRef<BottomSheetModal>(null);
 
-  useEffect(() => {
-    const hideTab = navigation.addListener('focus', () => {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: {
-          display: 'none',
-        },
-      });
-    });
-    return hideTab;
-  }, [navigation]);
-  useEffect(() => {
-    const showTab = navigation.addListener('blur', () => {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-    });
-    return showTab;
-  }, [navigation]);
   const openBottomSheet = () => {
     supportingDocumentsRef.current?.present();
   };

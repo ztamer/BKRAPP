@@ -60,6 +60,7 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -123,12 +124,12 @@ const SelectComponent = ({
           },
         ]}>
         <BaseText
-          weight={TextWeight.SemiBold}
+          weight={value ? TextWeight.SemiBold : TextWeight.Regular}
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
           style={[{ flex: 0.9 }, layout.fullWidth]}>
-          {value ?? placeholder}
+          {value || placeholder}
         </BaseText>
 
         <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
@@ -166,13 +167,16 @@ function MerchantDetailsScreen({
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
+  const { activeLoans } = useGetLoansMethods();
 
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
   const curriculums =
-    merchantBranchDetails?.curriculumConfig?.map?.(curriculum => ({
-      key: curriculum.id,
-      value: curriculum.nameEn,
-    })) ?? [];
+    merchantBranchDetails?.curriculumConfig
+      ?.map?.(curriculum => ({
+        key: curriculum.id,
+        value: curriculum.nameEn,
+      }))
+      ?.sort((a, b) => a.value.localeCompare(b.value)) ?? [];
 
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
@@ -182,7 +186,8 @@ function MerchantDetailsScreen({
     ?.merchantConfig?.map(academicYear => ({
       key: academicYear.id,
       value: academicYear.academicYear.nameEn,
-    }));
+    }))
+    ?.sort((a, b) => a.value.localeCompare(b.value));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
@@ -214,17 +219,6 @@ function MerchantDetailsScreen({
 
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
-      if (loading) {
-        return (
-          <SkeletonCard
-            height={moderateScale(60)}
-            width={moderateScale(50)}
-            style={{
-              borderRadius: 8,
-            }}
-          />
-        );
-      }
       return (
         <Image
           source={{ uri: `data:image/png;base64,${imageData.content}` }}
@@ -234,6 +228,17 @@ function MerchantDetailsScreen({
             setErrorLoadingLogo(true);
           }}
           resizeMode={'contain'}
+        />
+      );
+    }
+    if (loading) {
+      return (
+        <SkeletonCard
+          height={moderateScale(60)}
+          width={moderateScale(50)}
+          style={{
+            borderRadius: 8,
+          }}
         />
       );
     }
@@ -281,17 +286,27 @@ function MerchantDetailsScreen({
       },
     };
 
-    if (isUserDeviceActive && isUserAuthenticated) {
-      navigation.navigate(Pages.HOME_SCREEN);
+    if (activeLoans?.length) {
+      getInactiveLoanForm(dispatch);
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      return;
+    }
+
+    if (!isUserDeviceActive) {
+      getInactiveLoanForm(dispatch);
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
     }
 
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
-    } else {
-      getInactiveLoanForm(dispatch);
-      dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      return;
+    }
+
+    if (isUserDeviceActive && isUserAuthenticated) {
+      navigation.navigate(Pages.HOME_SCREEN);
     }
   };
 
@@ -797,7 +812,7 @@ function MerchantDetailsScreen({
               setSelectedAcademicYear('');
               setTimeout(() => {
                 educationLevelSheetRef.current?.close();
-              }, 1000);
+              }, 1500);
             }}
             options={curriculums ?? []}
           />
@@ -845,7 +860,7 @@ function MerchantDetailsScreen({
               setTimeout(() => {
                 gradeBottomSheetRef.current?.close();
                 scrollViewRef.current?.scrollToEnd({ animated: true });
-              }, 1000);
+              }, 1500);
             }}
             options={academicYears ?? []}
           />

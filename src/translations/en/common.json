@@ -67,7 +67,7 @@
   "IN_PROGRESS": "Your request is being processed by our bank agent",
   "Not_implemented_yet": "Not implemented yet",
   "BadRequest": "Bad request",
-  "SessionExpired": "Session expired",
+  "SessionExpired": "Not autorized",
   "signup_login_btn": "Signup/login",
   "already_registered": "Already a Lime member?",
   "login_description": "Log into your account.",

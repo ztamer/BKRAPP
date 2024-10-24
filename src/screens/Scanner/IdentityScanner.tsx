@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
@@ -10,7 +10,7 @@ import {
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
 import { Modals, Pages } from '@/enums/Pages';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { APIS } from '@/config/endPoints';
 import { BaseText } from '@/components/atoms';
@@ -24,18 +24,15 @@ import { Mock } from '@/__mocks__';
 import { successGetScanDataAction } from '@/store/localStore/userIdentityStore/action';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import useTimeout from '@/hooks/useTimeout';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 
-function IdentityScanner({
-  navigation,
-}: ApplicationScreenProps<Pages.SCANNER_SCREEN>) {
+function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, colors, borders } = useTheme();
   const { t } = useTranslation(['scanner', 'common']);
   const dispatch = useDispatch();
   const { releaseNavigation } = useBlockNavigation(true);
-  const token = useSelector(getValifyTokenSelector);
   const onSuccess = () => {
     releaseNavigation();
 
@@ -47,29 +44,15 @@ function IdentityScanner({
   };
   const { launchOCR } = useValifyOCR(onSuccess);
   const setTimeout = useTimeout();
+  useBottomTabToggle({
+    navigation,
+  });
 
   const scanConfirmRef = useRef<BottomSheetModal>(null);
 
   const [isLoading] = useState<boolean>(false);
 
-  useEffect(() => {
-    const hideTab = navigation.addListener('focus', () => {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: {
-          display: 'none',
-        },
-      });
-    });
-    return hideTab;
-  }, [navigation]);
-  useEffect(() => {
-    const showTab = navigation.addListener('blur', () => {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-    });
-    return showTab;
-  }, [navigation]);
+  const token = useSelector(getValifyTokenSelector);
 
   const onScanHandle = () => {
     if (APIS.PUBLIC.VALIFY.GET_VALIFY_DATA.useMock) {

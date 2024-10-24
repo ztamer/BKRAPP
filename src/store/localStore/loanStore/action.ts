@@ -6,6 +6,10 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_EARLY_SETTLEMENT_DETAILS,
+  GET_EARLY_SETTLEMENT_DETAILS_FAILED,
+  GET_EARLY_SETTLEMENT_DETAILS_RESET,
+  GET_EARLY_SETTLEMENT_DETAILS_SUCCESS,
   GET_LOAN_DETAILS,
   GET_LOAN_DETAILS_FAILED,
   GET_LOAN_DETAILS_RESET,
@@ -31,6 +35,8 @@ import {
 } from './constant';
 import {
   DetailedFinanceRequest,
+  IGetEarlySettlementDetails,
+  IGetEarlySettlementDetailsResponse,
   IGetLoanDetailsRequest,
   IGetLoansPayload,
   IGetLoanSupportingDocsPayload,
@@ -187,4 +193,27 @@ export const getLoanSupportingDocsFailedAction = (e: unknown) => ({
 
 export const resetGetLoanSupportingDocsState = () => ({
   type: RESET_LOAN_SUPPORTING_DOCS,
+});
+
+export const getEarlySettlementDetailsAction = (
+  payload: IGetEarlySettlementDetails,
+) => ({
+  type: GET_EARLY_SETTLEMENT_DETAILS,
+  payload,
+});
+
+export const getEarlySettlementDetailsSuccessAction = (
+  payload: IGetEarlySettlementDetailsResponse,
+) => ({
+  type: GET_EARLY_SETTLEMENT_DETAILS_SUCCESS,
+  payload,
+});
+
+export const getEarlySettlementDetailsFailureAction = (e: unknown) => ({
+  type: GET_EARLY_SETTLEMENT_DETAILS_FAILED,
+  payload: e,
+});
+
+export const resetGetEarlySettlementDetailsState = () => ({
+  type: GET_EARLY_SETTLEMENT_DETAILS_RESET,
 });

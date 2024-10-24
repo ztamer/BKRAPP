@@ -46,6 +46,18 @@ export const getLoanDetailsLoaderSelector = (state: {
   return state[LOAN_KEY_IN_STORE]?.isLoanDetailsLoading;
 };
 
+export const getEarlySettlementDetailsSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.earlySettlementDetails;
+};
+
+export const getEarlySettlementDetailsLoaderSelector = (state: {
+  [LOAN_KEY_IN_STORE]: ILoanInitialState;
+}) => {
+  return state[LOAN_KEY_IN_STORE]?.isEarlySettlementDetailsLoading;
+};
+
 export const getLoanItemSelector = (state: {
   [LOAN_KEY_IN_STORE]: ILoanInitialState;
 }) => {

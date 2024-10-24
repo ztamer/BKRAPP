@@ -11,15 +11,15 @@ import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import LottieView from 'lottie-react-native';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -30,6 +30,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
   const { layout, common, gutters, fonts, images, backgrounds } = useTheme();
+  useBottomTabToggle({ navigation });
 
   const ref = useRef<BottomSheetModal>(null);
   const amountRef = useRef<string>();
@@ -85,25 +86,33 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
   const openEnhance = () => {
     releaseNavigation();
-    const { taskId } = task;
-    dispatch(BusinessProcessModule.actions.clearTask());
-    dispatch(
-      BusinessProcessModule.actions.continueProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-        request: {
-          additionalData: {
-            plan: 'false',
-          },
-        },
-        queryParams: {
-          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId,
-        },
-        id: taskId,
-      }),
-    );
-    enhanceBottomSheetRef.current?.close();
 
+    if (
+      task?.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form as string)?.name ===
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: {
+              plan: 'false',
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId,
+          },
+          id: taskId,
+        }),
+      );
+    }
+
+    enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
@@ -120,18 +129,6 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       setIsVisible(false);
     }, 2000);
   }, []);
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
 
   return (
     <View

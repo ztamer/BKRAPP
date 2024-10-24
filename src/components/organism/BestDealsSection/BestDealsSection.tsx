@@ -107,6 +107,8 @@ const BestDealsSection = ({
                     lineHeight: moderateScale(24),
                     fontFamily: 'IBMPlexSans-Regular',
                     textAlign: 'left',
+                    width: '73%',
+                    height: moderateScale(74),
                   }}
                   contentWidth={Dim.getFullWidth() - 40}
                   source={{
@@ -171,7 +173,10 @@ const BestDealsSection = ({
 
       {!!progressValue && showPagination && (
         <View style={[layout.row, layout.center, gutters.marginTop_12]}>
-          <Pagination progressIndex={progressIndex} />
+          <Pagination
+            progressIndex={progressIndex}
+            paginationLength={offersList?.length}
+          />
         </View>
       )}
     </View>

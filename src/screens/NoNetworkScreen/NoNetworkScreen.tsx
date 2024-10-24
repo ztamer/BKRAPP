@@ -5,13 +5,12 @@ import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen'
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { ConnectivityService } from '@/store/localStore/connectivity/service';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -22,19 +21,7 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
+  useBottomTabToggle({ navigation });
 
   const reconnect = () => {
     connectivityService

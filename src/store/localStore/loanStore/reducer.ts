@@ -9,6 +9,10 @@ import {
   GET_CALCULATOR_CONFIG_ERROR,
   GET_CALCULATOR_CONFIG_REQUEST,
   GET_CALCULATOR_CONFIG_SUCCESS,
+  GET_EARLY_SETTLEMENT_DETAILS,
+  GET_EARLY_SETTLEMENT_DETAILS_FAILED,
+  GET_EARLY_SETTLEMENT_DETAILS_RESET,
+  GET_EARLY_SETTLEMENT_DETAILS_SUCCESS,
   GET_LOAN_DETAILS,
   GET_LOAN_DETAILS_FAILED,
   GET_LOAN_DETAILS_RESET,
@@ -53,7 +57,11 @@ const initialState: ILoanInitialState = {
   loanDetails: null,
   isLoanDetailsLoading: false,
 
-  // Loan supporting docs
+  //? Early Settlement selectors
+  earlySettlementDetails: null,
+  isEarlySettlementDetailsLoading: false,
+
+  //? Loan supporting docs
   loanSupportingDocs: [],
   isLoadingLoanSupportingDocs: false,
   isSuccessLoanSupportingDocs: undefined,
@@ -163,6 +171,25 @@ export const loanReducer = produce(
       case GET_LOAN_DETAILS_RESET:
         draft.isLoanDetailsLoading = false;
         draft.loanDetails = null;
+        break;
+
+      //? LOAN EARLY SETTLEMENT DETAILS
+
+      case GET_EARLY_SETTLEMENT_DETAILS:
+        draft.isEarlySettlementDetailsLoading = true;
+        draft.earlySettlementDetails = null;
+        break;
+      case GET_EARLY_SETTLEMENT_DETAILS_SUCCESS:
+        draft.isEarlySettlementDetailsLoading = false;
+        draft.earlySettlementDetails = action.payload;
+        break;
+      case GET_EARLY_SETTLEMENT_DETAILS_FAILED:
+        draft.isEarlySettlementDetailsLoading = false;
+        draft.earlySettlementDetails = null;
+        draft.error = action.payload;
+        break;
+      case GET_EARLY_SETTLEMENT_DETAILS_RESET:
+        draft.earlySettlementDetails = null;
         break;
 
       // Loan supporting docs

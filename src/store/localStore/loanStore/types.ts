@@ -84,6 +84,10 @@ export interface ILoanInitialState {
   paymentResponsePayload: null | IPaymentResponse;
   isLoanDetailsLoading: boolean;
 
+  // Early Settlement
+  isEarlySettlementDetailsLoading: boolean;
+  earlySettlementDetails: null | IGetEarlySettlementDetailsResponse;
+
   activeLoanRequest: null | any;
   initiatePaymentObj: IStartPaymentSessionResponse | null;
   calculatorConfig: LoanConfiguration | null;
@@ -105,11 +109,12 @@ export interface DetailedFinanceRequest {
   dueDays: number;
   currentStatus: InstallmentStatus;
   loans: ILoan[];
-  earlySettlementEnabled: boolean;
   serviceFee: number;
 }
 interface ILoan {
   financeReqId: number;
+  cuAccountID: number;
+  earlySettlementEnabled: boolean;
   active: boolean;
   loanSchedule: LoanSchedule[];
 }
@@ -144,6 +149,10 @@ export interface ILoanDetails {
 
 export interface IGetLoanDetailsRequest {
   id: number;
+}
+
+export interface IGetEarlySettlementDetails {
+  cuAccountID: number;
 }
 
 export interface IStartPaymentSession {
@@ -208,9 +217,17 @@ export interface MetaData {
   username: string;
   document_type: string;
   category: string;
+  source: 'ENHANCEMENT' | 'SUPPORTING_DOCUMENTS';
 }
 
 export interface IGetLoanSupportingDocsPayload {
   referenceNumber: string;
 }
 export type IGetLoanSupportingDocsResponse = SupportingDocument[];
+
+export interface IGetEarlySettlementDetailsResponse {
+  principalAmount: number;
+  interestAmount: number;
+  feesAmount: number;
+  totalAmount: number;
+}

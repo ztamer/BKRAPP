@@ -4,7 +4,7 @@ import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import TextInput from '@/components/atoms/TextInput/TextInput';
-import { Formik } from 'formik';
+import { Formik, useFormikContext } from 'formik';
 import * as Yup from 'yup';
 import { CloseIcon, DropDownArrowIcon } from '@/components/atoms/Icons';
 import { Spacer } from '@/components/molecules';
@@ -16,9 +16,9 @@ import SelectMerchantLevel from '@/screens/MerchantDetails/MerchantDetailsCompon
 import { useTranslation } from 'react-i18next';
 
 interface SelectProps {
+  name: string;
   label: string;
   placeholder: string;
-  error?: string;
   optionList: {
     key: number;
     value: string;
@@ -26,21 +26,25 @@ interface SelectProps {
   defaultValue?: string;
   onChange: (value: string | undefined) => void;
 }
+
+//TODO: move to components
 const SelectComponent = ({
+  name,
   label,
   placeholder,
-  error,
   optionList,
   defaultValue,
   onChange,
 }: SelectProps) => {
   const { t } = useTranslation();
   const { layout, gutters, common } = useTheme();
+  const { touched, errors, setFieldTouched } = useFormikContext<any>();
+
   const selectBottomSheetRef = useRef<BottomSheetModalMethods>(null);
   const [selectedValue, setSelectedValue] = useState<string | undefined>(
     defaultValue,
   );
-  const options = useMemo(() => optionList, [optionList?.length]);
+
   return (
     <View style={[layout.col]}>
       <View style={layout.row}>
@@ -55,6 +59,7 @@ const SelectComponent = ({
       <TouchableOpacity
         onPress={() => {
           selectBottomSheetRef?.current?.present();
+          setFieldTouched(name, true);
         }}
         style={[
           layout.row,
@@ -79,9 +84,9 @@ const SelectComponent = ({
 
         <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
       </TouchableOpacity>
-      {error && (
+      {touched[name] && errors[name] && (
         <BaseText variant={TextVariant.S} color={'error'}>
-          {error}
+          {errors[name] as string}
         </BaseText>
       )}
       <BottomSheetContainer
@@ -123,7 +128,7 @@ const SelectComponent = ({
                 selectBottomSheetRef?.current?.close();
               }, 1000);
             }}
-            options={options ?? []}
+            options={optionList ?? []}
           />
         </BottomSheetScrollView>
       </BottomSheetContainer>
@@ -131,13 +136,24 @@ const SelectComponent = ({
   );
 };
 
+export type EditAddressProps = {
+  governorateList?: any;
+  defaultGov?: string;
+  defaultArea?: string;
+  defaultStreet?: string;
+  updateAddressData?: any;
+};
+
 const EditAddress = ({
   governorateList = [],
   defaultGov,
+  defaultArea,
+  defaultStreet,
   updateAddressData,
-}: any) => {
+}: EditAddressProps) => {
   const { t } = useTranslation(['common']);
   const { layout, gutters, colors } = useTheme();
+
   const citiesList = useMemo(
     () =>
       governorateList?.values?.map((gov: any) => {
@@ -153,11 +169,6 @@ const EditAddress = ({
         };
       }),
     [governorateList?.values.length],
-  );
-
-  const defaultGovValue = useMemo(
-    () => citiesList?.find((gov: any) => gov?.value === defaultGov),
-    [citiesList?.length],
   );
 
   const validationSchema = Yup.object().shape({
@@ -181,16 +192,21 @@ const EditAddress = ({
 
     updateAddressData(dataToSend);
   };
+
   return (
     <View style={[layout.fullWidth, layout.fullHeight]}>
       <Formik
-        initialValues={{ governorate: '', policeStation: '', street: '' }}
+        initialValues={{
+          governorate: '',
+          policeStation: '',
+          street: defaultStreet ?? '',
+        }}
         validationSchema={validationSchema}
         onSubmit={handleSubmitForm}>
         {({
-          handleBlur,
           handleSubmit,
           setFieldValue,
+          setFieldTouched,
           values,
           errors,
           touched,
@@ -204,22 +220,20 @@ const EditAddress = ({
               gutters.rowGap_20,
             ]}>
             <SelectComponent
+              name={'governorate'}
               label={t('edit_address.governorate')}
               placeholder={t('edit_address.default_select_placeholder')}
-              defaultValue={defaultGovValue}
+              defaultValue={defaultGov}
               optionList={citiesList}
               onChange={(val: any) => {
                 setFieldValue('governorate', val);
               }}
-              error={
-                touched.governorate && errors.governorate
-                  ? errors.governorate
-                  : undefined
-              }
             />
             <SelectComponent
+              name={'policeStation'}
               label={t('edit_address.area')}
               placeholder={t('edit_address.default_select_placeholder')}
+              defaultValue={defaultArea}
               optionList={
                 citiesList?.find(
                   (city: any) =>
@@ -230,11 +244,6 @@ const EditAddress = ({
               onChange={(val?: string) => {
                 setFieldValue('policeStation', val);
               }}
-              error={
-                touched.policeStation && errors.policeStation
-                  ? errors.policeStation
-                  : undefined
-              }
             />
 
             <View style={[layout.col, gutters.rowGap_5]}>
@@ -257,9 +266,9 @@ const EditAddress = ({
                 }}
                 onChange={event => {
                   const { text } = event.nativeEvent;
-                  setFieldValue('street', text);
+                  setFieldValue('street', text, true);
+                  setFieldTouched('street', true);
                 }}
-                onBlur={handleBlur('street')}
               />
               {touched.street && errors.street && (
                 <BaseText variant={TextVariant.S} color={'error'}>

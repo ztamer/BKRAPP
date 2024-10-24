@@ -3,7 +3,7 @@ import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 
-interface ISelectLevelProps {
+export interface ISelectLevelProps {
   onChange: (value: string | undefined) => void;
   defaultValue?: string;
   options: {

@@ -100,7 +100,9 @@ const LoanAccordionDetails = ({
           content={formatCurrency(loanDetails?.principalApprovedAmount)}
         />
         <LoanDetailInfo
-          title={t('loan_details.admin_fee', { percentage: feesPercentage })}
+          title={t('loan_details.admin_fee', {
+            percentage: parseFloat(feesPercentage as string) * 100,
+          })}
           content={formatCurrency(loanDetails?.adminFeesAmount)}
         />
         <LoanDetailInfo

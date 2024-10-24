@@ -21,8 +21,12 @@
     "Interest_Rate": "سعر الفائدة:",
     "Indicative_Interest_Rate": "سعر الفائدة الاسترشادي",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
-    "Monthly_Rate": "القسط الشهري اللي هتدفعه",
-    "Total_Amount": "إجمالي مبلغ القرض"
+    "Monthly_Rate": "هتدفع مبلغ شهري قيمته",
+    "Total_Amount": "إجمالي مبلغ القرض",
+    "bottom_sheet": {
+      "title": "الرسوم والفوائد والتكاليف",
+      "interest_rate": "سعر الفائدة"
+    }
   },
   "LocatorScreen": {
     "Help": "بحاجة الى مساعدة؟",
@@ -95,6 +99,8 @@
     "title": "القيام بالدفع",
     "early_settlement": "التسوية المبكرة",
     "payment_method": "طريقة الدفع",
+    "settle_loan_early": "قم بتسوية قرضك مبكرًا",
+    "total_settlement_amount": "إجمالي مبلغ التسوية",
     "pay_upcoming_installment": "دفع القسط القادم",
     "enter_payment_amount": "أدخل مبلغ الدفع",
     "allowed_amount": "مسموح به حتى {{x}} (الحد الأقصى للمبلغ)",
@@ -120,6 +126,8 @@
     "fees": {
       "service_fee": "رسوم الخدمة",
       "early_payment_fee": "رسوم الدفع المبكر",
+      "outstanding_principal": "رسوم رأس المال المستحقة",
+      "outstanding_interest": "رسوم الفائدة المستحقة",
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "جاري سداد الدفعة الخاصة بك.",
@@ -245,15 +253,21 @@
   "school_year": "العام الدراسي",
   "PER_ANNUM": "من 30% إلى 40% سنويا",
   "CUSTOMER_PROFILE": "يعتمد ذلك على ملف تعريف العميل. يتم حسابه باستخدام طريقة الرصيد المتناقص حيث يتم تطبيق الفائدة على رأس المال المستحق على أساس شهري.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} من قيمة القرض",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% من قيمة القرض",
   "LATE_PAYMENT": "رسوم تأخير الدفعة المستحقة",
-  "LATE_INSTALLMENT": "{{installment}} جنيه مصري / قسط متأخر",
+  "LATE_INSTALLMENT": "{{installment}}% / قسط متأخر",
   "STANDING_PRINCIPAL": "{{percentage}}% من رأس المال المستحق",
   "CLEARANCE_LETTER": "مخالصة",
   "LIABILITY_LETTER": "خطاب الالتزامات ",
   "EGP": "جنيه مصري",
-
+  "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!"
-  }
+  },
+  "edit_address": "تعديل العنوان",
+  "go_back_description": "هل أنت متأكد أنك تريد العودة؟ سوف تحتاج إلى ملء معلوماتك الشخصية مرة أخرى",
+  "interest_rate_description": "سيتم تحديد معدل الفائدة الفعلي لقرضك في وقت حجز القرض، اعتمادًا على ملفك الشخصي. يتم تطبيق هذا المعدل على إجمالي مبلغ القرض، بما في ذلك المبلغ المصروف المطلوب ورسوم الإدارة <strong>{{feesPercentage}}%</strong>.",
+  "total_loan_amount_description": "هذا هو المبلغ المعدل لتغطية كل من المبلغ المصروف المطلوب ورسوم الإدارة البالغة {{feesPercentage}}%.",
+  "total_loan_amount_example": "على سبيل المثال، إذا كنت بحاجة إلى صرف مبلغ 10,000 جنيه مصري لك، فسيتم تعديل مبلغ القرض الإجمالي الخاص بك إلى ما يقرب من 10,256.41 جنيه مصري. بعد خصم رسوم 2.5% (256.41 جنيه مصري)، ستتلقى مبلغًا مصروفًا قدره 10,000 جنيه مصري.",
+  "terms_and_conditions": "الشروط والأحكام"
 }

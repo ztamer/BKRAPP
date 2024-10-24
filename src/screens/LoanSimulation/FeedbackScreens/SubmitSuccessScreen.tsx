@@ -2,10 +2,9 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { Pages } from '@/enums/Pages';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -14,22 +13,11 @@ const SubmitSuccessScreen = ({
 }: AppScreenProps<Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts } = useTheme();
+  useBottomTabToggle({ navigation });
 
   // const loanRequest: LoanRequest | undefined = useSelector(
   //   getLoanRequestSelector,
   // );
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
 
   // const openRequestDetails = () => {
   //   navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {

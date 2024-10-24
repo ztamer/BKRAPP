@@ -31,7 +31,6 @@ const AppAlert = () => {
       switch (alert?.type) {
         case ErrorMsgTypes.Error: {
           switch (alert?.status) {
-            case 403:
             case 401:
               return t('SessionExpired');
             case 400:

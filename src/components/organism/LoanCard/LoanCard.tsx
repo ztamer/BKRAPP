@@ -24,7 +24,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const loanSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
   const poorSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const presentEnhanceToast = () => {
+  const presentEnhanceDocs = () => {
     enhanceBottomSheetRef.current?.present();
   };
   const presentRequiredDocs = () => {
@@ -42,7 +42,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   };
 
   const alertProps = useLoanAlertProps(loan, {
-    presentEnhanceToast,
+    presentEnhanceDocs,
     presentRequiredDocs,
     presentPoorRequiredDocs,
   });
@@ -56,6 +56,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <AlertCard {...alertProps} customStyle={props?.customStyle} />
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
+        showMembership={false}
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         openEnhance={async () => {
           const task: Task =

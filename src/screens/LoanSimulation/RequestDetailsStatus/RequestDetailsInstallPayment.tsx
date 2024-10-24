@@ -71,23 +71,30 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
   };
 
   const openEnhance = () => {
-    dispatch(
-      BusinessProcessModule.actions.continueProcessAction({
-        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-        request: {
-          additionalData: {
-            plan: 'false',
-          },
-        },
-        queryParams: {
+    if (
+      task?.form &&
+      typeof task.form === 'string' &&
+      JSON.parse(task.form as string)?.name ===
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          taskId: task.taskId,
-        },
-        id: task.taskId,
-      }),
-    );
-    enhanceBottomSheetRef.current?.close();
+          request: {
+            additionalData: {
+              plan: 'false',
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId: task.taskId,
+          },
+          id: task.taskId,
+        }),
+      );
+    }
 
+    enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     }, 500);

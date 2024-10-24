@@ -23,7 +23,11 @@
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
     "Total_Amount": "Total loan amount",
-    "Go_back": "Return to {{x}}"
+    "Go_back": "Return to Personal Information ?",
+    "bottom_sheet": {
+      "title": "Fees, interest & charges",
+      "interest_rate": "Interest rate"
+    }
   },
   "LocatorScreen": {
     "Help": "Need help?",
@@ -96,6 +100,8 @@
     "title": "Make a Payment",
     "early_settlement": "Early settlement",
     "payment_method": "Payment method",
+    "settle_loan_early": "Settle your loan early",
+    "total_settlement_amount": "Total settlement amount",
     "pay_upcoming_installment": "Pay upcoming installment",
     "enter_payment_amount": "Enter payment amount",
     "allowed_amount": "Allowed up to {{x}} (max amount)",
@@ -121,6 +127,8 @@
     "fees": {
       "service_fee": "Service fee",
       "early_payment_fee": "Early payment fee",
+      "outstanding_principal": "Outstanding principal",
+      "outstanding_interest": "Outstanding interest",
       "penalty_fee": "Penalty fee"
     },
     "processing_payment": "Processing your payment.",
@@ -249,15 +257,21 @@
   "school_year": "School Year",
   "PER_ANNUM": "30% - 40% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}} of loan amount",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% of loan amount",
   "LATE_PAYMENT": "Late payment fee",
-  "LATE_INSTALLMENT": "EGP {{installment}} / late installment",
-  "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
+  "LATE_INSTALLMENT": "{{installment}}% / late installment",
+  "EARLY_STATEMENT_FEE": "Early settlement fee",
   "STANDING_PRINCIPAL": "{{percentage}}% of outstanding principal",
   "CLEARANCE_LETTER": "Clearance letter",
   "LIABILITY_LETTER": "Liability letter",
   "EGP": "EGP",
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!"
-  }
+  },
+  "edit_address": "Edit Address",
+  "go_back_description": " Are you sure you want to go back ? You will need to fill your personal information again",
+  "interest_rate_description": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n\nThis rate is applied to the total loan amount, including the desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.",
+  "total_loan_amount_description": "This is the amount adjusted to cover both your desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.\n",
+  "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the 2.5% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
+  "terms_and_conditions": "Terms & conditions"
 }
