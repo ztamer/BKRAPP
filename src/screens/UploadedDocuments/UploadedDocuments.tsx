@@ -15,10 +15,12 @@ import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { EyeIcon } from '@/components/atoms/Icons';
+import { useTranslation } from 'react-i18next';
 
 const UploadedDocuments =
   ({}: UserProfileScreenProps<Pages.UPLOADED_DOCUMENTS>) => {
     const { layout, gutters, images, common } = useTheme();
+    const { t } = useTranslation('profile');
     const dispatch = useDispatch();
     const storedUserFiles = useSelector(getUserDocumentsSelector);
     const [files, setFiles] = useState<any>([]);
@@ -36,7 +38,7 @@ const UploadedDocuments =
     };
 
     return (
-      <SafeScreen title={'Uploaded documents'} displayBackIcon>
+      <SafeScreen title={t('uploaded_documents')} displayBackIcon>
         <ScrollView style={[layout.flex_1]}>
           {files && files.length ? (
             <View style={[gutters.marginBottom_80]}>

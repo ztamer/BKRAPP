@@ -6,6 +6,7 @@
   "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
   "HELLO": "Hello,",
+  "PARTIAL_PAYMENT": "Partial payment #{{index}}",
   "DidntSettle": "Didn't settle yet?",
   "App_Description": "Explore our offerings, select your preferred entity, and apply instantly!",
   "Profile_Description": "You’re not currently signed in.",
@@ -86,7 +87,7 @@
   "LOAN_ENHANCEMENT_DOCUMENTS": "Loan request",
   "CUSTOMER_ADDITIONAL_DETAILS_FORM": "Loan request",
   "CONGRATULATION_SCREEN_MOBILE": "Congratulations",
-  "Change_language": "Change language",
+  "Change_language": "Change Language",
   "logout": "Log out",
   "ask_logout": "Log out ?",
   "logout_confirm": "Are you sure you want to log out from Lime?",
@@ -130,6 +131,8 @@
   "enhancement_success_screen": {
     "title": "Loan enhancement request submitted successfully!",
     "action1": "View Loan Details",
+    "action2_authenticated": "Back to Home",
+    "action2_unauthenticated": "Back to home & login",
     "body": {
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }

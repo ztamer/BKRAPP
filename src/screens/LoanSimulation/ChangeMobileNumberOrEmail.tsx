@@ -36,9 +36,7 @@ const ChangeMobileNumberOrEmail = ({
   // Function to validate the mobile number or email
   const isValidInput = (mobileEdit: boolean, value: string) => {
     if (mobileEdit) {
-      return (
-        /^0[1-9][0-9]{9}$/.test(value) || /^[٠]{1}[١-٩][٠-٩]{9}$/.test(value)
-      );
+      return /^01[0-9]{9}$/.test(value) || /^٠١[٠-٩]{9}$/.test(value);
     }
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return value !== '' && emailRegex.test(value);

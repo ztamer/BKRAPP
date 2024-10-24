@@ -79,10 +79,10 @@
     "enter_code": "ادخل الرمز"
   },
   "status_card": {
-    "ENHANCEMENT_REQUEST_UNDER_REVIEW​": {
+    "ENHANCEMENT_REQUEST_UNDER_REVIEW": {
       "title": "Enhancement is pending approval...",
-      "description": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في تزويد مبلغ قرضك.",
-      "button_text": "View Loan Details",
+      "description": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في زيادة مبلغ قرضك.",
+      "button_text": "عرض تفاصيل القرض",
       "change_number_title": "تغيير رقم الموبايل",
       "change_number_description": "أدخل رقم الموبايل الصحيح لكي تتلقى كلمة السر لمرة واحدة (OTP)."
     }

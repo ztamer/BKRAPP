@@ -5,6 +5,7 @@
   "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
   "Apply_btn": "قدم على قرض",
+  "PAY_IN_ADVANCE": "ادفع مقدما",
   "OrganizationDetails": {
     "Academic_Levels": "المستوى التعليمي",
     "School_year": "العام الدراسي"
@@ -35,9 +36,9 @@
     "Area": "منطقة"
   },
   "PaymentMethodScreen": {
-    "Method": "الدفع بالبطاقة المصرفية",
-    "Method_Descrip": "قم بتوصيل بطاقتك بسهولة وإجراء عمليات دفع تلقائية على Lime دون الحاجة إلى مشاركة طرف ثالث!",
-    "Btn_Label": "قم بإعداد بطاقة مصرفية",
+    "Method": "الدفع بالبطاقة البنكية ",
+    "Method_Descrip": "قم بربط بطاقتك بسهولة وإنشاء مدفوعات تلقائية على Lime مباشرة!",
+    "Btn_Label": "إعداد بطاقة بنكية",
     "Alternative_Method": "طرق الدفع البديلة"
   },
   "Buttons": {
@@ -49,26 +50,26 @@
   "past_loans": "القروض السابقة ({{x}})",
   "due": "حق",
   "overdue": "تأخرت",
-  "paid": "مدفوع",
-  "fully_settled": "استقر بالكامل",
+  "paid": "الدفع",
+  "fully_settled": "تم تسويته بالكامل",
   "remaining": "متبقي",
   "upcoming": "القادمة",
   "in_x": "في {{x}}د",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
   "loan_installments": "أقساط القرض",
-  "no_loans": "تتم معالجة الرسوم الدراسية",
+  "no_loans": "جاري تحويل مصاريف الدراسة",
   "no_loans_details": "تم التحقق من جميع المستندات. يرجى الانتظار لبضعة أيام لمعالجة تحويل الرسوم الدراسية الخاصة بك إلى الكيان الذي اخترته.",
   "loan_details": {
     "title": "تفاصيل القرض",
-    "due_amount": "المبلغ المستحق",
+    "due_amount": "مبلغ مستحق",
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
     "installments_paid": "الأقساط مدفوعة",
-    "total_remaining": "المجموع المتبقي",
+    "total_remaining": "المبلغ المتبقي",
     "total_amount": "المبلغ الإجمالي",
-    "installment_due": "القسط الخاص بك هو",
-    "requested_loan_amount": "أدخل مبلغ القرض المطلوب",
+    "installment_due": "قسطك هو",
+    "requested_loan_amount": "مبلغ القرض المطلوب",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
@@ -82,7 +83,7 @@
     "title": "الوثائق الداعمة",
     "categories": {
       "PROPERTY_CONTRACT": "عقد ملكية عقار",
-      "CAR_LICENCE": "Car Licence",
+      "CAR_LICENCE": "رخصة السيارة",
       "CLUB_MEMEBER_SHIP": "Club Membership"
     },
     "files": {
@@ -95,7 +96,7 @@
     }
   },
   "make_payment": {
-    "title": "قم بالدفع",
+    "title": "القيام بالدفع",
     "early_settlement": "التسوية المبكرة",
     "payment_method": "طريقة الدفع",
     "settle_loan_early": "قم بتسوية قرضك مبكرًا",
@@ -106,21 +107,21 @@
     "payment_summary": "ملخص الدفع",
     "total_amount": "المبلغ الإجمالي",
     "total_installments": "القسط ({{date}})",
-    "paid_in_increments": "مدفوع على دفعات",
+    "paid_in_increments": "تم الدفع على دفعات",
     "paid_with": "دفعت مع {{cardType}}",
     "pay_with_card": "الدفع بالبطاقة",
     "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",
-    "pay_with_our_partners": "ادفع مع شركائنا",
-    "learn_more": "تعلم المزيد عن شركائنا",
+    "pay_with_our_partners": "ادفع باستخدام إحدى خدمات شركائنا",
+    "learn_more": "تعرف على المزيد حول شركائنا",
     "ends_with": "ينتهي ب {{cardNumber}}",
-    "select_card": "اختر بطاقة",
+    "select_card": "حدد بطاقة",
     "pay_with_another_card": "الدفع ببطاقة أخرى",
     "confirm_payment": "تأكيد الدفع",
     "partners": {
-      "instapay": "ادفع باستخدام Instapay",
-      "instapay_description": "حدد دفعة إلى Lime على تطبيق Instapay وادفع مبلغ القسط المستحق خلال ثوانٍ.",
-      "fawry": "ادفع مع فوري",
-      "fawry_description": "قم بزيارة أي منفذ لفوري وقم بالدفع إلى Lime باستخدام رقم حساب القرض الخاص بك."
+      "instapay": "الدفع عن طريق انستاباى",
+      "instapay_description": "قم باختيار طريقة الدفع إلى Lime على تطبيق Instapay وقم بدفع مبلغ القسط المستحق عليك خلال ثوانٍ.",
+      "fawry": "الدفع عن طريق فوري",
+      "fawry_description": "قم بزيارة أي منفذ Fawry وقم بإجراء الدفع إلى Lime باستخدام رقم حساب القرض الخاص بك."
     },
     "fees": {
       "service_fee": "رسوم الخدمة",
@@ -129,15 +130,15 @@
       "outstanding_interest": "رسوم الفائدة المستحقة",
       "penalty_fee": "رسوم الجزاء"
     },
-    "processing_payment": "معالجة الدفع الخاص بك.",
-    "processing_payment_timing": "العملية ممكن تاخد ثواني.",
+    "processing_payment": "جاري سداد الدفعة الخاصة بك.",
+    "processing_payment_timing": "قد تستغرق هذه العملية بضع ثوان.",
     "payment_confirmation": {
-      "payment_success": "الدفع الخاص بك كان ناجحا!",
+      "payment_success": "تم الدفع بنجاح!",
       "payment_success_description_part1": "الدفع ل ",
       "payment_success_description_part2": "يُقرض #",
       "payment_success_description_part3": "تمت معالجتها بنجاح. ",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
-      "payment_breakdown": "انهيار الدفع",
+      "payment_breakdown": "خطأ في الدفع ",
       "back_to_loan": "العودة إلى القرض",
       "download_receipt": "تحميل الإيصال PDF"
     },
@@ -161,7 +162,7 @@
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "تم زيادة القرض! حدد خطتك.",
-      "description": "Congrats, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
+      "description": "مبروك, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "حدد خطة الدفع"
     },
     "INITIAL_PRE_APPROVED_AMOUNT": {
@@ -176,12 +177,12 @@
     },
     "BLOCKED": {
       "title": "يمكنك التقديم مرة أخرى لاحقًا.",
-      "description": "You have not met all required criteria at present. Please reapply within 6 months.",
+      "description": "ما قدرتش تكمل المعايير المطلوبة في الوقت الحالي. حاول مرة تانية خلال 6 شهور.",
       "tip_text": "6 months left to reapply"
     },
     "REJECTED": {
       "title": "يمكنك التقديم مرة أخرى لاحقًا.",
-      "description": "You have not met all required criteria at present. Please reapply within 6 months.",
+      "description": "ما قدرتش تكمل المعايير المطلوبة في الوقت الحالي. حاول مرة تانية خلال 6 شهور.",
       "tip_text": "باقي 6 أشهر للتقديم مرة أخرى"
     },
     "EXPIRED": {
@@ -247,7 +248,7 @@
       "description": "You will be notified shortyly once the booking is done to check your installments schedule"
     }
   },
-  "LOAN_SUPPORTING_DOCS": "Supporting Documents",
+  "LOAN_SUPPORTING_DOCS": "الوثائق الداعمة",
   "education_level": "مستوى التعليم",
   "school_year": "العام الدراسي",
   "PER_ANNUM": "من 30% إلى 40% سنويا",

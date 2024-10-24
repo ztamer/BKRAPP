@@ -5,6 +5,7 @@
   "Loan_List_Title": "My loans",
   "Loan_Details": "Loan details",
   "Apply_btn": "Apply for a loan",
+  "PAY_IN_ADVANCE": "Pay in Advance",
   "OrganizationDetails": {
     "Academic_Levels": "Education level",
     "School_year": "School year"
@@ -62,7 +63,7 @@
   "no_loans_description": "All documents are verified. Please allow a few days for processing the transfer of your tuition fees to your chosen entity.",
   "loan_details": {
     "title": "Loan Details",
-    "due_amount": "Due Amount",
+    "due_amount": "Due amount",
     "due_date": "Due Date",
     "installments": "Installments",
     "installments_paid": "Installments paid",
