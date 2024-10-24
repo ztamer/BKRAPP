@@ -1,4 +1,5 @@
-import React, { FunctionComponent, useEffect, useState } from 'react';
+/* eslint-disable no-param-reassign */
+import React, { FunctionComponent, useEffect } from 'react';
 import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
@@ -33,8 +34,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
 }) => {
   const dispatch = useDispatch();
 
-  const [submitListener, setSubmitListener] = useState<any>(false);
-
   const startProcess: any = useSelector(
     BusinessProcessModule.selectors.startProcessSelector,
   );
@@ -43,14 +42,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   );
 
   const { handleChangeEmailOrPhone } = useOTPChallengeMethods();
-
-  //TODO: remove this
-  useEffect(() => {
-    if (submitListener) {
-      setSubmitListener(false);
-      submit(submitListener);
-    }
-  }, [submitListener]);
 
   useEffect(() => {
     if (task?.processInstanceId) {
@@ -63,7 +54,20 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     }
   }, [task]);
 
-  const submit = (data: any) => {
+  const submit = (data: Record<string, any>) => {
+    if (data.form_updated_marital_status === data.form_marital_status) {
+      delete data['form_updated_marital_status'];
+    }
+    if (data.form_updated_street === data.form_street) {
+      delete data['form_updated_street'];
+    }
+    if (data.form_updated_police_station === data.form_police_station) {
+      delete data['form_updated_police_station'];
+    }
+    if (data.form_updated_governorate === data.form_governorate) {
+      delete data['form_updated_governorate'];
+    }
+
     if (complete) {
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
@@ -152,7 +156,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
         processName={name}
         task={task}
         change={onChange}
-        submit={setSubmitListener}
+        submit={submit}
         onCustomEvent={onCustomEvent}
         onProcessEnd={onProcessEnd}
         bgColor={bgColor}

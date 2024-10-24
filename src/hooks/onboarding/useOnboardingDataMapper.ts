@@ -177,9 +177,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         Number(task?.data?.nbr_dependents ?? 0),
       tenor: newReceivedData?.data?.tenor,
       form_marital_status: task?.data?.form_marital_status || '',
-      ...(maritalStatus !== task?.data?.form_marital_status
-        ? { form_updated_marital_status: maritalStatus }
-        : {}),
+      form_updated_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
         ? { form_mobile_number: newReceivedData.data.form_mobile_number }

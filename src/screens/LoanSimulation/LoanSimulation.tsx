@@ -533,7 +533,9 @@ const LoanSimulationScreen = ({
         customBackAction={customBackAction}
         isDisplayingBottomSheet>
         {children}
+
         {isIOS && <Spacer height={30} />}
+
         <MaritalStatusBottomSheet
           ref={editMartialStatusRef}
           defaultValue={maritalStatus ?? task?.data?.form_marital_status}
