@@ -11,5 +11,8 @@
   "entity_not_found_button_text": "اتصل بنا",
   "try_loan_title": "لسة مش متأكد؟",
   "try_loan_description": "احسب القرض واكتشف مرونة خطط الدفع لدينا!",
-  "try_loan_button_text": "احسبها"
+  "try_loan_button_text": "احسبها",
+  "empty_notifications_title": "لا يوجد إشعارات حتى الآن!",
+  "empty_notifications_description": "ترقب الإشعارات، ستظهر هنا قريبًا! وفي الوقت نفسه، استكشف Lime!",
+  "search_suggestions": "اقتراحات البحث"
 }

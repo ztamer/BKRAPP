@@ -9,9 +9,11 @@ import { useTheme } from '@/theme';
 import { ScrollView } from 'react-native-gesture-handler';
 import { IllustratedCardItemCustom } from '@/components/organism';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useTranslation } from 'react-i18next';
 
 const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
   const { layout, gutters, images } = useTheme();
+  const { t } = useTranslation('profile');
   const HOW_IT_WORKS_LIST_MOCK = [
     {
       id: 1,
@@ -54,7 +56,7 @@ const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
     },
   ];
   return (
-    <SafeScreen title={'How it works'} displayBackIcon>
+    <SafeScreen title={t('how_it_works')} displayBackIcon>
       <ScrollView style={[layout.flex_1]}>
         <View
           style={[

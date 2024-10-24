@@ -5,6 +5,7 @@
   "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
   "Apply_btn": "قدم على قرض",
+  "PAY_IN_ADVANCE": "ادفع مقدما",
   "OrganizationDetails": {
     "Academic_Levels": "المستوى التعليمي",
     "School_year": "العام الدراسي"
@@ -32,7 +33,7 @@
   },
   "PaymentMethodScreen": {
     "Method": "الدفع بالبطاقة البنكية ",
-    "Method_Descrip": "قم بتوصيل بطاقتك بسهولة وإنشاء مدفوعات تلقائية على Lime مباشرة!",
+    "Method_Descrip": "قم بربط بطاقتك بسهولة وإنشاء مدفوعات تلقائية على Lime مباشرة!",
     "Btn_Label": "إعداد بطاقة بنكية",
     "Alternative_Method": "طرق الدفع البديلة"
   },
@@ -48,7 +49,7 @@
   "paid": "الدفع",
   "fully_settled": "تم تسويته بالكامل",
   "remaining": "متبقي",
-  "upcoming": "القادم",
+  "upcoming": "القادمة",
   "in_x": "في {{x}}د",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
@@ -61,7 +62,7 @@
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
     "installments_paid": "الأقساط مدفوعة",
-    "total_remaining": "المجموع المتبقي",
+    "total_remaining": "المبلغ المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "قسطك هو",
     "requested_loan_amount": "مبلغ القرض المطلوب",
@@ -78,7 +79,7 @@
     "title": "الوثائق الداعمة",
     "categories": {
       "PROPERTY_CONTRACT": "عقد ملكية عقار",
-      "CAR_LICENCE": "Car Licence",
+      "CAR_LICENCE": "رخصة السيارة",
       "CLUB_MEMEBER_SHIP": "Club Membership"
     },
     "files": {
@@ -104,10 +105,10 @@
     "paid_with": "دفعت مع {{cardType}}",
     "pay_with_card": "الدفع بالبطاقة",
     "pay_with_partner": "ادفع باستخدام إحدى خدمات شركائنا",
-    "pay_with_our_partners": "ادفع مع شركائنا",
-    "learn_more": "تعلم المزيد عن شركائنا",
+    "pay_with_our_partners": "ادفع باستخدام إحدى خدمات شركائنا",
+    "learn_more": "تعرف على المزيد حول شركائنا",
     "ends_with": "ينتهي ب {{cardNumber}}",
-    "select_card": "اختر بطاقة",
+    "select_card": "حدد بطاقة",
     "pay_with_another_card": "الدفع ببطاقة أخرى",
     "confirm_payment": "تأكيد الدفع",
     "partners": {
@@ -121,15 +122,15 @@
       "early_payment_fee": "رسوم الدفع المبكر",
       "penalty_fee": "رسوم الجزاء"
     },
-    "processing_payment": "معالجة الدفع الخاص بك.",
-    "processing_payment_timing": "العملية ممكن تاخد شوية ثواني.",
+    "processing_payment": "جاري سداد الدفعة الخاصة بك.",
+    "processing_payment_timing": "قد تستغرق هذه العملية بضع ثوان.",
     "payment_confirmation": {
-      "payment_success": "الدفع الخاص بك كان ناجحا!",
+      "payment_success": "تم الدفع بنجاح!",
       "payment_success_description_part1": "الدفع ل ",
       "payment_success_description_part2": "يُقرض #",
       "payment_success_description_part3": "تمت معالجتها بنجاح. ",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
-      "payment_breakdown": "انهيار الدفع",
+      "payment_breakdown": "خطأ في الدفع ",
       "back_to_loan": "العودة إلى القرض",
       "download_receipt": "تحميل الإيصال PDF"
     },
