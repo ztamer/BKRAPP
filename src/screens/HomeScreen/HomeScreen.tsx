@@ -40,7 +40,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const scrollRef = useRef<AnimatedScrollView>(null);
 
   useNetworkConnectivity();
-  const { activeLoans } = useGetLoansMethods();
+  const { loansList } = useGetLoansMethods();
 
   const { isUserAuthenticated } = useCurrentUser();
   const loanRequest: LoanRequest | undefined = useSelector(
@@ -117,7 +117,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             customStyle={[gutters.marginHorizontal_20]}
           />
         )}
-        {isUserAuthenticated && !!activeLoans?.length && (
+        {isUserAuthenticated && !!loansList?.length && (
           <LoansListCarousel
             onPressViewDetails={() => {
               navigation.navigate(Navigator.LOANS, {
