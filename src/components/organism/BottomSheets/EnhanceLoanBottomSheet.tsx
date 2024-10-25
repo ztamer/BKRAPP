@@ -7,6 +7,7 @@ import {
 import { Modals } from '@/enums/Pages';
 import { BulletPoint } from '@/screens/LoanSimulation/FeedbackScreens/DocsNeededScreen';
 import { useTheme } from '@/theme';
+import { BottomSheetRefType } from '@/types/schemas/types';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +30,7 @@ const EnhanceLoanBottomSheet = forwardRef<
       name={Modals.SUPPORTING_DOCUMENTS}
       ref={ref}
       enableDismissOnClose
-      onDismiss={() => ref?.current?.close()}
+      onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
       indicatorStyle={{ backgroundColor: '#DEEBED' }}
       snapPoints={['53%']}>
       <BottomSheetView
@@ -37,7 +38,7 @@ const EnhanceLoanBottomSheet = forwardRef<
         <CombinedHeaderLayout
           isLoading={false}
           handleClose={() => {
-            ref?.current?.close();
+            (ref as BottomSheetRefType)?.current?.close();
           }}
           actionText={t('enhance_bottom_sheet.title')}
           customModalHeaderStyle={[gutters.marginBottom_12]}>

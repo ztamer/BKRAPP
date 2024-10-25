@@ -34,7 +34,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
-  const { t } = useTranslation(['home']);
+  const { t } = useTranslation('home');
   const isFocused = useIsFocused();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
@@ -49,6 +49,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+  console.log('TEST', t('try_loan_title'));
 
   useEffect(() => {
     if (
@@ -143,18 +144,18 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         />
         <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
           <QuestionCard
-            title={t('home:try_loan_title')}
-            description={t('home:try_loan_description')}
-            buttonText={t('home:try_loan_button_text')}
+            title={t('try_loan_title')}
+            description={t('try_loan_description')}
+            buttonText={t('try_loan_button_text')}
             buttonStyle={{ width: moderateScale(165) }}
             onButtonPress={() =>
               navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
             }
           />
           <QuestionCard
-            title={t('home:entity_not_found_title')}
-            description={t('home:entity_not_found_description')}
-            buttonText={t('home:entity_not_found_button_text')}
+            title={t('entity_not_found_title')}
+            description={t('entity_not_found_description')}
+            buttonText={t('entity_not_found_button_text')}
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onButtonPress={() => Linking.openURL(`tel:${999999}`)}
           />

@@ -66,6 +66,7 @@ import LastEducationLevelBottomSheet from './BottomSheets/LastEducationLevelBott
 import TotalLoanAmountBottomSheet from './BottomSheets/TotalLoanAmountBottomSheet';
 import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBottomSheet';
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
+import { useIsFocused } from '@react-navigation/core';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -108,6 +109,7 @@ const LoanSimulationScreen = ({
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
+  const isFocused = useIsFocused();
   const { t } = useTranslation(['common', 'loan', 'merchant', 'formio']);
   const { layout, backgrounds, colors, gutters } = useTheme();
 
@@ -262,10 +264,9 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
   }, [continueError]);
-
   useEffect(() => {
     if (!task) return;
-
+    if (!isFocused) return;
     const { form, data, businessCode, status, exitReason, successScreen } =
       task;
 
@@ -356,7 +357,7 @@ const LoanSimulationScreen = ({
         handleAlertForStatus();
       }
     }
-  }, [task, route?.params?.isDoneEnhancingPoor]);
+  }, [task, route?.params?.isDoneEnhancingPoor, isFocused]);
 
   useEffect(() => {
     dispatch(

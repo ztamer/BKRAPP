@@ -91,8 +91,10 @@
       "property_contract_price": "سعر العقار",
       "property_contract_signature": "توقيعك",
       "property_contract_doc_number": "رقم التوثيق",
-      "car_licence_front": "وجه الرخصة",
-      "car_licence_back": "ظهر الرخصة"
+      "car_licence_front": "الوجه الأمامي للرخصة",
+      "car_licence_back": "الوجه الخلفي للرخصة",
+      "club_membership_front": "الوجه الأمامي للبطاقة",
+      "club_membership_back": "الوجه الخلفي للبطاقة"
     }
   },
   "make_payment": {
@@ -202,7 +204,12 @@
     },
     "RETURNED_TO_CUSTOMER": {
       "title": "المستندات الداعمة المطلوبة!",
-      "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
+      "description": "المستندات المطلوبة عشان نكمل طلب زيادة مبلغ القرض ياريت ترفع المستندات المطلوبة تاني، عشان المستندات اللي اتقدمت قبل كده ممكن تكون مش صحيحة أو مش واضحة، وده عشان نقدر نتابع طلبك بسهولة.",
+      "button_text": "تحميل المستندات"
+    },
+    "ENHANCE_RETURNED_TO_CUSTOMER": {
+      "title": "المستندات المطلوبة عشان نكمل طلب زيادة مبلغ القرض",
+      "description": "المستندات المطلوبة عشان نكمل طلب زيادة مبلغ القرض ياريت ترفع المستندات المطلوبة تاني، عشان المستندات اللي اتقدمت قبل كده ممكن تكون مش صحيحة أو مش واضحة، وده عشان نقدر نتابع طلبك بسهولة.",
       "button_text": "تحميل المستندات"
     },
     "ENHANCE_UNDER_REVIEW": {

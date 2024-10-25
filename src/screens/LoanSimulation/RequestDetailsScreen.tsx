@@ -36,18 +36,14 @@ const RequestDetailsScreen = ({
   );
 
   useEffect(() => {
-    if (
-      !loanRequest &&
-      isFocused &&
-      currentUser?.userApp?.user?.identityNumber
-    ) {
+    if (isFocused && currentUser?.userApp?.user?.identityNumber) {
       dispatch(
         getLoanRequestsListAction({
           nid: currentUser?.userApp?.user?.identityNumber,
         }),
       );
     }
-  }, [loanRequest, currentUser, isFocused]);
+  }, [currentUser, isFocused]);
 
   return (
     <SafeScreen
