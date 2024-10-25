@@ -168,6 +168,16 @@ export const useLoanAlertProps = (
         };
         break;
       }
+      case LoanStatusEnum.ENHANCE_RETURNED_TO_CUSTOMER: {
+        statusProps.status = AlertCardStatusEnum.UPLOAD;
+        statusProps.onButtonPress = () => {
+          dispatch(
+            BusinessProcessModule.actions.startProcessSuccessAction(task),
+          );
+          props?.presentPoorRequiredDocs?.();
+        };
+        break;
+      }
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {

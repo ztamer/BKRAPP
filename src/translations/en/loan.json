@@ -93,7 +93,9 @@
       "property_contract_signature": "Your signature",
       "property_contract_doc_number": "Documentation number",
       "car_licence_front": "Front side",
-      "car_licence_back": "Back side"
+      "car_licence_back": "Back side",
+      "club_membership_front": "Front side",
+      "club_membership_back": "Back side"
     }
   },
   "make_payment": {
@@ -206,6 +208,11 @@
     },
     "RETURNED_TO_CUSTOMER": {
       "title": "Supporting documents needed!",
+      "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
+      "button_text": "Reupload Documents"
+    },
+    "ENHANCE_RETURNED_TO_CUSTOMER": {
+      "title": "Loan enhance documents needed!",
       "description": "Kindly reupload the required documents as the ones submitted were either incorrect or unclear to proceed with your request",
       "button_text": "Reupload Documents"
     },
