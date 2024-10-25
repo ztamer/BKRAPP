@@ -188,7 +188,7 @@ const LoanSimulationScreen = ({
       setLoanRequestMapper((prev: any) => ({
         ...prev,
         school_fees: Math.min(
-          Number(receivedData.data?.principal_approved_amount),
+          Number(receivedData.data?.school_fees),
           Number(factorIntervalMapper?.MAX_AMT?.value),
         ),
         selectPayload: {
@@ -557,7 +557,7 @@ const LoanSimulationScreen = ({
             if (value) handleLastYearSchoolSelection(value);
             setTimeout(() => {
               lastYearSchoolNameBottomSheetRef?.current?.close();
-            }, 1500);
+            }, 2000);
           }}
           defaultValue={lastMerchantBranchId}
           options={
@@ -576,7 +576,7 @@ const LoanSimulationScreen = ({
             if (value) handleLastEducationLevelSelection(value);
             setTimeout(() => {
               lastEducationLevelBottomSheetRef?.current?.close();
-            }, 1500);
+            }, 2000);
           }}
           options={
             defaultAcademicYears && defaultAcademicYears.length !== 0

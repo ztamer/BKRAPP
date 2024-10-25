@@ -56,7 +56,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         task?.data?.form_police_station ||
         '',
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       requested_amount:
@@ -142,7 +145,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       requested_min_value: Number(factorIntervalMapper?.MIN_AMT?.value),
       requested_max_value: Number(factorIntervalMapper?.MAX_AMT?.value),
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       selectPayload: {
