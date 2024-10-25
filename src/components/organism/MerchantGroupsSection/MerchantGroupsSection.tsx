@@ -15,6 +15,7 @@ import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
 import { useIsFocused } from '@react-navigation/native';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -28,6 +29,7 @@ const MerchantGroupsSection = ({
 }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
+  const { isRTL } = useLanguageOrientation();
   const merchantCategories = useSelector(selectMerchantCategoriesList);
   const [merchantTypes, setMerchantTypes] = useState<
     IMerchantType[] | undefined
@@ -67,7 +69,7 @@ const MerchantGroupsSection = ({
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}
-          textAlign={'left'}>
+          textAlign={isRTL ? 'right' : 'left'}>
           {t('ExplorePerCategory')}
         </BaseText>
       )}
