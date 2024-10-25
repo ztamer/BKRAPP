@@ -56,7 +56,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         task?.data?.form_police_station ||
         '',
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       requested_amount:
@@ -142,7 +145,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       requested_min_value: Number(factorIntervalMapper?.MIN_AMT?.value),
       requested_max_value: Number(factorIntervalMapper?.MAX_AMT?.value),
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       selectPayload: {
@@ -177,9 +183,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         Number(task?.data?.nbr_dependents ?? 0),
       tenor: newReceivedData?.data?.tenor,
       form_marital_status: task?.data?.form_marital_status || '',
-      ...(maritalStatus !== task?.data?.form_marital_status
-        ? { form_updated_marital_status: maritalStatus }
-        : {}),
+      form_updated_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
         ? { form_mobile_number: newReceivedData.data.form_mobile_number }

@@ -7,6 +7,7 @@ import {
 import { Modals } from '@/enums/Pages';
 import { BulletPoint } from '@/screens/LoanSimulation/FeedbackScreens/DocsNeededScreen';
 import { useTheme } from '@/theme';
+import { BottomSheetRefType } from '@/types/schemas/types';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,8 +15,8 @@ import { View } from 'react-native';
 
 const PoorSupportingDocsBottomSheet = forwardRef<
   BottomSheetModal,
-  { onPress: () => void }
->(({ onPress }, ref) => {
+  { onPress: () => void; title?: string; showMembership?: boolean }
+>(({ onPress, title, showMembership }, ref) => {
   const { t } = useTranslation('common');
   const { gutters, layout, fonts, colors } = useTheme();
 
@@ -24,14 +25,14 @@ const PoorSupportingDocsBottomSheet = forwardRef<
       name={Modals.SUPPORTING_DOCUMENTS}
       ref={ref}
       enableDismissOnClose
-      onDismiss={() => ref?.current?.close()}
+      onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
       snapPoints={['47%']}>
       <CombinedHeaderLayout
         isLoading={false}
         handleClose={() => {
-          ref?.current?.close();
+          (ref as BottomSheetRefType)?.current?.close();
         }}
-        actionText={t('enhancement_needed_screen.modal.title')}>
+        actionText={title ?? t('enhancement_needed_screen.modal.title')}>
         <View style={[layout.justifyBetween, gutters.rowGap_15]}>
           <View>
             <BaseText color={'gray500'} style={fonts.size_16}>
@@ -56,6 +57,14 @@ const PoorSupportingDocsBottomSheet = forwardRef<
                   {t('enhancement_needed_screen.modal.body.section4')}
                 </BaseText>
               </View>
+              {showMembership && (
+                <View style={[layout.fullWidth, layout.row]}>
+                  <BulletPoint />
+                  <BaseText color={'gray500'} style={fonts.size_16}>
+                    {t('enhance_bottom_sheet.body.section5')}
+                  </BaseText>
+                </View>
+              )}
             </View>
           </View>
 

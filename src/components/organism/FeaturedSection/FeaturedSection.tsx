@@ -4,6 +4,7 @@ import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { DescribedIllustration } from '@/components/molecules';
 import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import {
   getFeaturedSelector,
@@ -35,6 +36,8 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
 
   const features: any = useSelector(getFeaturedSelector);
   const featuresLoading = useSelector(getMerchantLoaderSelector);
+
+  const { isRTL } = useLanguageOrientation();
 
   useFocusEffect(
     useCallback(() => {
@@ -69,7 +72,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}
-          textAlign={'left'}>
+          textAlign={isRTL ? 'right' : 'left'}>
           {t('Featured')}
         </BaseText>
       </View>
