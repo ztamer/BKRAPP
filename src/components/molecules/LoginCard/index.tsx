@@ -47,7 +47,12 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
         ]}>
         <UserStyledIcon size={moderateScale(20)} />
         <View>
-          <Text style={[fonts.textDark, fonts.bold, fonts.textLeft]}>
+          <Text
+            style={[
+              fonts.textDark,
+              fonts.bold,
+              isRTL ? fonts.textRight : fonts.textLeft,
+            ]}>
             {t('profile:not_signed_in.already_memeber')}
           </Text>
           <Text style={[fonts.textDark, fonts.textLeft]}>
