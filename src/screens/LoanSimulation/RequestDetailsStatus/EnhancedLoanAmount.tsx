@@ -20,11 +20,13 @@ import { LoanRequest } from '@/types/schemas/loan';
 import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { useTranslation } from 'react-i18next';
+import useTimeout from '@/hooks/useTimeout';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['loan', 'process']);
   const dispatch = useDispatch();
+  const setTimeout = useTimeout();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
@@ -54,6 +56,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
       JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
+      const { taskId } = task;
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
         dispatch(
@@ -66,9 +69,9 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             },
             queryParams: {
               processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task.taskId,
+              taskId,
             },
-            id: task.taskId,
+            id: taskId,
           }),
         );
       }, 300);
@@ -86,21 +89,25 @@ export default function EnhancedLoanAmount({ navigation }: any) {
       JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      dispatch(
-        BusinessProcessModule.actions.continueProcessAction({
-          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          request: {
-            additionalData: {
-              plan: 'false',
-            },
-          },
-          queryParams: {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
+      setTimeout(() => {
+        dispatch(
+          BusinessProcessModule.actions.continueProcessAction({
             processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            taskId: task.taskId,
-          },
-          id: task.taskId,
-        }),
-      );
+            request: {
+              additionalData: {
+                plan: 'false',
+              },
+            },
+            queryParams: {
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              taskId,
+            },
+            id: taskId,
+          }),
+        );
+      }, 300);
     }
 
     enhanceBottomSheetRef.current?.close();

@@ -264,9 +264,11 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
   }, [continueError]);
+
   useEffect(() => {
     if (!task) return;
     if (!isFocused) return;
+
     const { form, data, businessCode, status, exitReason, successScreen } =
       task;
 
@@ -285,7 +287,7 @@ const LoanSimulationScreen = ({
     };
 
     const handleStatusOpened = () => {
-      if (successScreen) {
+      if (successScreen && successScreenMap[successScreen]) {
         releaseNavigation();
         setTimeout(() => {
           navigation.replace(successScreenMap[successScreen]);
