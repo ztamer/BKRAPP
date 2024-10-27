@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import React, { FC, useEffect, useRef, useState } from 'react';
+import { DimensionValue, StyleProp, Text, View, ViewStyle } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { useTheme } from '@/theme';
@@ -15,10 +15,14 @@ import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { useDispatch, useSelector } from 'react-redux';
 import { getOffersAction } from '@/store/localStore/lookups/action';
-import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import {
+  isGettingGovernorateSelector,
+  offersListSelector,
+} from '@/store/localStore/lookups/selectors';
 import { Offers } from '@/types/schemas/lookups';
 import RenderHTML from 'react-native-render-html';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -30,13 +34,13 @@ type CheckNowProps = {
   style?: StyleProp<ViewStyle>[];
 };
 
-const BestDealsSection = ({
+const BestDealsSection: FC<CheckNowProps> = ({
   onPress,
   showDetailsSection = true,
   showPagination = false,
   exploreMoreBtn = true,
   style,
-}: CheckNowProps) => {
+}) => {
   const dispatch = useDispatch();
   const { fonts, gutters, layout, borders, backgrounds, images, colors } =
     useTheme();
@@ -48,6 +52,9 @@ const BestDealsSection = ({
   const { t } = useTranslation(['common', 'home']);
 
   const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
+  const isOffersListLoading: boolean = useSelector(
+    isGettingGovernorateSelector,
+  );
 
   useEffect(() => {
     dispatch(getOffersAction());
@@ -129,8 +136,37 @@ const BestDealsSection = ({
     );
   };
 
-  return (
-    offersList?.length > 0 && (
+  if (isOffersListLoading) {
+    return (
+      <View style={[borders.rounded_24, gutters.padding_30]}>
+        <SkeletonCard
+          height={moderateScale(150)}
+          width={layout.fullWidth as unknown as DimensionValue}
+        />
+        <View
+          style={[layout.row, layout.justifyCenter, gutters.marginVertical_10]}>
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+        </View>
+      </View>
+    );
+  }
+
+  if (offersList?.length > 0) {
+    return (
       <View style={[style]}>
         <View>
           <Carousel
@@ -175,8 +211,10 @@ const BestDealsSection = ({
           </View>
         )}
       </View>
-    )
-  );
+    );
+  }
+
+  return null;
 };
 
 export default BestDealsSection;
