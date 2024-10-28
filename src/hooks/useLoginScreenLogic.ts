@@ -13,7 +13,6 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { useCurrentUser } from './useCurrentUser';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
-import { OneSignal } from 'react-native-onesignal';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
