@@ -38,6 +38,8 @@ function App() {
       OneSignal.Notifications.requestPermission(true).then(response => {
         console.log('OneSignal: requestPermission:', response);
       });
+
+      OneSignal.Debug.setAlertLevel(LogLevel.Error);
     }
 
     const subscribe = defaultDeeplinkHandle(url => url);
