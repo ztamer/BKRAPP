@@ -18,6 +18,7 @@ import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import LottieView from 'lottie-react-native';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,7 +37,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const amountRef = useRef<string>();
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
@@ -51,7 +52,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     if (
       task?.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
+      JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
       const { taskId } = task;
@@ -90,7 +91,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     if (
       task?.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
+      JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
       const { taskId } = task;
