@@ -14,6 +14,8 @@ import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
 import { GlobalLoader } from '@/components/molecules';
 import { defaultDeeplinkHandle } from './navigators/utils';
+import { LogLevel, OneSignal } from 'react-native-onesignal';
+import env from '../env.json';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -26,6 +28,16 @@ function App() {
   useEffect(() => {
     Instana.setup(INSTANA_KEY, INSTANA_URL, null);
     Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+
+    if (env?.ONESIGNAL_APP_ID?.length > 0) {
+      OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+
+      OneSignal.initialize('80557940-9aa1-46b4-9b8e-1346f55546cd');
+
+      OneSignal.Notifications.requestPermission(true).then(response => {
+        console.log('OneSignal: requestPermission:', response);
+      });
+    }
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {
