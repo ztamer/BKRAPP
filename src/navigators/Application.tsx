@@ -7,6 +7,7 @@ import { AppAlert } from '@/components/organism';
 import { OTPModal } from '@/screens/Modals';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { OneSignal } from 'react-native-onesignal';
+import * as AppInfoService from '@/services/appInfo';
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
@@ -16,6 +17,7 @@ function ApplicationNavigator() {
   useEffect(() => {
     if (user) {
       OneSignal.login(user?.userApp?.user?.id?.toString?.());
+      OneSignal.User.addTag('deviceId', AppInfoService.getDeviceUUIDAsString());
     }
   }, [user]);
 
