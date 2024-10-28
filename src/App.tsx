@@ -16,28 +16,35 @@ import { GlobalLoader } from '@/components/molecules';
 import { defaultDeeplinkHandle } from './navigators/utils';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import env from '../env.json';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
   initializeMMKVFlipper({ default: storage });
 }
 
+const configureIstana = () => {
+  Instana.setup(INSTANA_KEY, INSTANA_URL, null);
+  Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+};
+const configureOneSignal = () => {
+  if (env?.ONESIGNAL_APP_ID?.length > 0) {
+    OneSignal.Debug.setLogLevel(LogLevel.Warn);
+
+    OneSignal.initialize(env.ONESIGNAL_APP_ID);
+
+    OneSignal.Notifications.requestPermission(true).then(response => {
+      LoggerService.log('OneSignal: requestPermission:', response);
+    });
+  }
+};
+
 function App() {
   const store = globalState.getStore();
 
   useEffect(() => {
-    Instana.setup(INSTANA_KEY, INSTANA_URL, null);
-    Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
-
-    if (env?.ONESIGNAL_APP_ID?.length > 0) {
-      OneSignal.Debug.setLogLevel(LogLevel.Verbose);
-
-      OneSignal.initialize('80557940-9aa1-46b4-9b8e-1346f55546cd');
-
-      OneSignal.Notifications.requestPermission(true).then(response => {
-        console.log('OneSignal: requestPermission:', response);
-      });
-    }
+    configureIstana();
+    configureOneSignal();
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {
