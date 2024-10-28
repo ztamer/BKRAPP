@@ -126,7 +126,7 @@ const SelectComponent = ({
               setSelectedValue(v);
               setTimeout(() => {
                 selectBottomSheetRef?.current?.close();
-              }, 1000);
+              }, 1500);
             }}
             options={optionList ?? []}
           />
