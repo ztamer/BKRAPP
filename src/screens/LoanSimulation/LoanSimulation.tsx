@@ -40,8 +40,6 @@ import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper'
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
-import { FactorType } from '@/store/localStore/loanStore/types';
 import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { isIOS } from '@/helpers/utils';
@@ -125,34 +123,6 @@ const LoanSimulationScreen = ({
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
 
-  // This section is used for the factors and calculator configuration
-
-  const calculatorConfig = useSelector(getCalculatorSelector);
-
-  const extractFactor = (
-    factorName: string,
-  ): { startValue: string; endValue: string } | string | undefined => {
-    const factor = calculatorConfig?.factors?.find(
-      factorItem => factorItem?.name === factorName,
-    );
-
-    if (!factor) {
-      return undefined;
-    }
-    if (factor?.type === FactorType.IntervalFactor) {
-      const { startValue, endValue } = factor;
-      return { startValue, endValue };
-    }
-    if (factor?.type === FactorType.UniqueValueFactor) {
-      return factor?.value;
-    }
-    return undefined;
-  };
-
-  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
-
-  // end of factors and calculator configuration
-
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
@@ -176,7 +146,7 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !==
         OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
   );
-  const { factorIntervalMapper } = useCalculatorConfig();
+  const { factorIntervalMapper, feesPercentage } = useCalculatorConfig();
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -276,7 +246,7 @@ const LoanSimulationScreen = ({
       releaseNavigation();
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.navigate(Pages.PROCESS_ERROR, { errorType });
+        navigation.replace(Pages.PROCESS_ERROR, { errorType });
       }, 500);
     };
 
@@ -575,8 +545,10 @@ const LoanSimulationScreen = ({
         <LastEducationLevelBottomSheet
           ref={lastEducationLevelBottomSheetRef}
           defaultValue={lastAcademicYearId?.toString()}
-          onChange={value => {
-            if (value) handleLastEducationLevelSelection(value);
+          onChange={(value: string | undefined) => {
+            if (value) {
+              handleLastEducationLevelSelection(value);
+            }
             setTimeout(() => {
               lastEducationLevelBottomSheetRef?.current?.close();
             }, 2000);
