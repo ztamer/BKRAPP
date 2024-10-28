@@ -5,11 +5,12 @@ import React, { useRef } from 'react';
 import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import { AppAlert } from '@/components/organism';
 import { OTPModal } from '@/screens/Modals';
-import useLogoutInBackground from '@/hooks/useLogoutInBackground';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
-  useLogoutInBackground();
+
+  useCurrentUser(true);
 
   const routeName = useRef<string>('');
 

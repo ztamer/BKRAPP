@@ -4,13 +4,15 @@ import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { DescribedIllustration } from '@/components/molecules';
 import { Direction } from '@/components/molecules/Cards/DescribedIllustration';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import {
   getFeaturedSelector,
   getMerchantLoaderSelector,
 } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
-import React, { useEffect } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -26,17 +28,22 @@ type FeaturedProps = {
   onPress: (item: any) => void;
   style?: StyleProp<ViewStyle>;
 };
+
 const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   const { t } = useTranslation('common');
   const dispatch = useDispatch();
-  const features: any = useSelector(getFeaturedSelector);
-
-  const featuresLoading = useSelector(getMerchantLoaderSelector);
   const { gutters } = useTheme();
 
-  useEffect(() => {
-    dispatch(getFeaturedAction({ pageable: false }));
-  }, []);
+  const features: any = useSelector(getFeaturedSelector);
+  const featuresLoading = useSelector(getMerchantLoaderSelector);
+
+  const { isRTL } = useLanguageOrientation();
+
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(getFeaturedAction({ pageable: false }));
+    }, []),
+  );
 
   const handleEndReached = () => {};
 
@@ -65,7 +72,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}
-          textAlign={'left'}>
+          textAlign={isRTL ? 'right' : 'left'}>
           {t('Featured')}
         </BaseText>
       </View>

@@ -2,10 +2,10 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { Pages } from '@/enums/Pages';
-import { tabNavigatorStyles } from '@/navigators/TabNavigator';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -13,29 +13,13 @@ const SubmitSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts } = useTheme();
+  const { images, gutters, layout, fonts, colors } = useTheme();
+  const { isUserAuthenticated } = useCurrentUser();
+  useBottomTabToggle({ navigation });
 
-  // const loanRequest: LoanRequest | undefined = useSelector(
-  //   getLoanRequestSelector,
-  // );
-
-  useEffect(() => {
-    navigation.getParent()?.setOptions({
-      tabBarStyle: {
-        display: 'none',
-      },
-    });
-    return () =>
-      navigation.getParent()?.setOptions({
-        tabBarStyle: tabNavigatorStyles.tabBarStyle,
-      });
-  }, [navigation]);
-
-  // const openRequestDetails = () => {
-  //   navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
-  //     type: loanRequest?.status || LoanStatusEnum.ENHANCE_UNDER_REVIEW,
-  //   });
-  // };
+  const openRequestDetails = () => {
+    navigation.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {});
+  };
 
   const navigateToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
@@ -53,14 +37,16 @@ const SubmitSuccessScreen = ({
             layout.itemsCenter,
             gutters.rowGap_10,
           ]}>
-          {/* <BaseButton
-            label={t('loan_request_success_screen.action1')}
-            withShadow
-            labelStyle={{ color: colors.primaryLight }}
-            width={'100%'}
-            type={'darkPrimary'}
-            onPress={openRequestDetails}
-          /> */}
+          {isUserAuthenticated && (
+            <BaseButton
+              label={t('loan_request_success_screen.action1')}
+              withShadow
+              labelStyle={{ color: colors.primaryLight }}
+              width={'100%'}
+              type={'darkPrimary'}
+              onPress={openRequestDetails}
+            />
+          )}
           <BaseButton
             type={'primaryLight'}
             label={t('loan_plan_success_screen.action2')}

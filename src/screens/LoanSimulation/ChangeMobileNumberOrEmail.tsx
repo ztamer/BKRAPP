@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
-import { ApplicationScreenProps } from '@/types/navigation';
+import { AppScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
@@ -10,13 +10,14 @@ import { moderateScale } from '@/helpers/dim';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { toggleOtpModalAction } from '@/store/localStore/userIdentityStore/action';
 import { useDispatch } from 'react-redux';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 
 const ChangeMobileNumberOrEmail = ({
   navigation,
-}: ApplicationScreenProps<Pages.CHANGE_MOBILE_OR_EMAIL>) => {
+}: AppScreenProps<Pages.CHANGE_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, colors } = useTheme();
   const { t } = useTranslation(['profile', 'login']);
-
+  useBottomTabToggle({ navigation });
   const {
     otpType,
     handleChangeEmailOrPhone,
@@ -33,19 +34,16 @@ const ChangeMobileNumberOrEmail = ({
   const isMobileEdit = otpType === 'phone';
 
   // Function to validate the mobile number or email
-  const isValidInput = () => {
-    if (isMobileEdit) {
-      return (
-        /^[0]{1}[1]{1}[0-9]{9}$/.test(mobileNumber) ||
-        /^[٠]{1}[١]{1}[٠-٩]{9}$/.test(mobileNumber)
-      );
+  const isValidInput = (mobileEdit: boolean, value: string) => {
+    if (mobileEdit) {
+      return /^01[0-9]{9}$/.test(value) || /^٠١[٠-٩]{9}$/.test(value);
     }
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return email !== '' && emailRegex.test(email);
+    return value !== '' && emailRegex.test(value);
   };
   // computed
   useEffect(() => {
-    if (isValidInput()) {
+    if (isValidInput(isMobileEdit, isMobileEdit ? mobileNumber : email)) {
       handleChangeEmailOrPhone(otpType, isMobileEdit ? mobileNumber : email);
     }
   }, [mobileNumber, email]);
@@ -142,7 +140,12 @@ const ChangeMobileNumberOrEmail = ({
             type={'darkPrimary'}
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
-            disabled={!isValidInput() && submitting}
+            disabled={
+              !isValidInput(
+                isMobileEdit,
+                isMobileEdit ? mobileNumber : email,
+              ) || submitting
+            }
           />
         </View>
       </View>

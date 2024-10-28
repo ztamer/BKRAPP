@@ -3,13 +3,16 @@
   "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
   "Apply_BTN": "تقديم الطلب",
   "Cost_Label": "تكلفة لـ",
-  "Tenure_Label": "المدة",
+  "Tenure_Label": "أحب اسدد المبلغ على",
   "Interest_Rate": "سعر الفائدة:",
-  "Monthly_Rate": "قسطك الشهري قيمته",
+  "Monthly_Rate": "القسط الشهري اللي هتدفعه",
   "entity_not_found_title": "مش لاقي اللي بتدور عليه",
   "entity_not_found_description": "تواصل معانا و هنساعدك تلاقي اللي بتدور عليه.",
   "entity_not_found_button_text": "اتصل بنا",
   "try_loan_title": "لسة مش متأكد؟",
   "try_loan_description": "احسب القرض واكتشف مرونة خطط الدفع لدينا!",
-  "try_loan_button_text": "جرب حاسبة القروض"
+  "try_loan_button_text": "احسبها",
+  "empty_notifications_title": "لا يوجد إشعارات حتى الآن!",
+  "empty_notifications_description": "ترقب الإشعارات، ستظهر هنا قريبًا! وفي الوقت نفسه، استكشف Lime!",
+  "search_suggestions": "اقتراحات البحث"
 }

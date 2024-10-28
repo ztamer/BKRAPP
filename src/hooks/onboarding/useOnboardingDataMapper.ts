@@ -7,12 +7,10 @@ import { formatDate, generateRandomString } from '@/helpers/utils';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
 import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
-import {
-  AuthModule,
-  BusinessProcessModule,
-} from '@retail/rise-frontend-state-management';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import useCalculatorConfig from './useCalculatorConfig';
 import * as env from '../../../env.json';
+import { useCurrentUser } from '../useCurrentUser';
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
@@ -27,9 +25,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     useCalculatorConfig();
   const levelDetails = useSelector(getSelectedMerchantSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
-  const isUserAuthenticated = useSelector(
-    AuthModule.selectors.getIsLoggedInSelector,
-  );
+  const { isUserAuthenticated } = useCurrentUser();
 
   const [loanRequestMapper, setLoanRequestMapper] =
     useState<Record<string, any>>();
@@ -60,7 +56,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         task?.data?.form_police_station ||
         '',
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       requested_amount:
@@ -146,7 +145,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       requested_min_value: Number(factorIntervalMapper?.MIN_AMT?.value),
       requested_max_value: Number(factorIntervalMapper?.MAX_AMT?.value),
       school_fees: Math.min(
-        Number(task?.data?.principal_approved_amount),
+        Number(
+          newReceivedData?.data?.school_fees ??
+            task?.data?.principal_approved_amount,
+        ),
         Number(factorIntervalMapper?.MAX_AMT?.value),
       ),
       selectPayload: {
@@ -181,9 +183,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         Number(task?.data?.nbr_dependents ?? 0),
       tenor: newReceivedData?.data?.tenor,
       form_marital_status: task?.data?.form_marital_status || '',
-      ...(maritalStatus !== task?.data?.form_marital_status
-        ? { form_updated_marital_status: maritalStatus }
-        : {}),
+      form_updated_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
         ? { form_mobile_number: newReceivedData.data.form_mobile_number }
@@ -197,6 +197,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     addressData,
     newReceivedData,
     task?.data?.form_marital_status,
+    task?.data?.nbr_dependents,
   ]);
 
   const handleCustomEvent = (eventName: string, data: Record<string, any>) => {

@@ -5,6 +5,7 @@ import {
 } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { useTheme } from '@/theme';
+import { BottomSheetRefType } from '@/types/schemas/types';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,14 +20,14 @@ const LoanSupportingDocsBottomSheet = forwardRef<BottomSheetModal>((_, ref) => {
       name={Modals.SUPPORTING_DOCUMENTS}
       ref={ref}
       enableDismissOnClose
-      onDismiss={() => ref?.current?.close()}
+      onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
       snapPoints={['30%']}>
       <BottomSheetView
         style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
         <CombinedHeaderLayout
           isLoading={false}
           handleClose={() => {
-            ref?.current?.close();
+            (ref as BottomSheetRefType)?.current?.close();
           }}
           actionText={t('supporting_docs_bottom_sheet.title')}>
           <View

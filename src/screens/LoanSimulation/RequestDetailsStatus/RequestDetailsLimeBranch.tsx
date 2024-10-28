@@ -6,7 +6,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -21,7 +21,6 @@ import {
 
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import {
   getLoanRequestSelector,
@@ -30,12 +29,11 @@ import {
 import { useSelector } from 'react-redux';
 import LoanDetailsItem from './components/LoanDetails';
 import { useTranslation } from 'react-i18next';
-import DetailsSection from '@/screens/LoanDetails/DetailsSection';
-import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { isRTL } from '@/helpers/utils';
-import OriginalSchoolPaymentBottomSheet from '../BottomSheetsContent/OriginalSchoolPaymentBottomSheet';
+import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import SupportingDocsBottomSheet from '../BottomSheetsContent/SupportingDocsBottomSheet';
+import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
+import RequestDetailsAccordion from './RequestDetailsAccordion';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -49,8 +47,6 @@ export default function RequestDetailsLimeBranch({
   const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
   const { t } = useTranslation(['process']);
 
-  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
@@ -58,14 +54,6 @@ export default function RequestDetailsLimeBranch({
   const formatter = new Intl.NumberFormat('EGP');
 
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
-  const loanDetailsAccordionRef = useRef<AccordionRef>();
-
-  const handleToggleAccordion = () => {
-    if (!loanDetailsAccordionRef.current) return;
-
-    loanDetailsAccordionRef.current.toggleAccordion();
-    setIsAccordionOpen(prev => !prev);
-  };
 
   return (
     <ScrollView>
@@ -164,7 +152,7 @@ export default function RequestDetailsLimeBranch({
             <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
               <FabFileIcon style={{ height: 24, width: 24 }} />
               <Text style={[fonts.bold, fonts.size_16]}>
-                {t('LIME_BRANCH.LOAN_SUPPORTING_DOCS')}
+                {t('LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title')}
               </Text>
               <TouchableOpacity
                 onPress={() => {
@@ -189,23 +177,7 @@ export default function RequestDetailsLimeBranch({
           gutters.marginTop_15,
         ]}
       />
-      <View style={[gutters.marginHorizontal_20, gutters.marginVertical_10]}>
-        <TouchableOpacity
-          onPress={handleToggleAccordion}
-          style={[gutters.marginBottom_30]}>
-          <DetailsSection
-            title={t('LIME_BRANCH.REQUEST_DETAILS')}
-            isAccordionOpen={isAccordionOpen}
-          />
-        </TouchableOpacity>
-
-        <Accordion
-          ref={loanDetailsAccordionRef}
-          style={[gutters.rowGap_5]}
-          isLoading={false}>
-          <RequestDetailsItem />
-        </Accordion>
-      </View>
+      <RequestDetailsAccordion />
 
       {loanSupportingDocs?.length !== 0 && (
         <View

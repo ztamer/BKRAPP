@@ -30,8 +30,7 @@ const LoansListLoader = () => {
 const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { layout, gutters, colors, fonts } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
-  const { isLoanListLoading, activeLoans, handleRefresh } =
-    useGetLoansMethods();
+  const { isLoanListLoading, loansList, handleRefresh } = useGetLoansMethods();
 
   return (
     <SafeScreen
@@ -44,14 +43,14 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
         </View>
       ) : (
         <View style={[layout.fullWidth, gutters.rowGap_10, layout.flex_1]}>
-          {activeLoans && activeLoans?.length > 0 && (
+          {loansList && loansList?.length > 0 && (
             <BaseText style={[fonts.bold]}>
-              {t('due_installments', { x: activeLoans?.length ?? 0 })}
+              {t('due_installments', { x: loansList?.length ?? 0 })}
             </BaseText>
           )}
           <FlatList
             scrollEnabled
-            data={activeLoans}
+            data={loansList}
             renderItem={({ item }) => {
               return (
                 <RenderLoanItem
@@ -64,7 +63,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             }}
             contentContainerStyle={[
               gutters.rowGap_10,
-              activeLoans && activeLoans?.length === 0 && layout.flex_1,
+              loansList && loansList?.length === 0 && layout.flex_1,
             ]}
             keyExtractor={item =>
               `loan-request-${item?.loans[0]?.financeReqId}-${Math.random()}`
@@ -79,8 +78,8 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
             }
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={EmptyLoansList}
-            {...(activeLoans &&
-              activeLoans?.length > 0 && {
+            {...(loansList &&
+              loansList?.length > 0 && {
                 ListFooterComponent: <Spacer height={moderateScale(80)} />,
               })}
           />

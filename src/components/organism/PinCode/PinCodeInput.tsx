@@ -18,6 +18,7 @@ import {
   ChallengesModule,
   CommonModule,
 } from '@retail/rise-frontend-state-management';
+import useTimeout from '@/hooks/useTimeout';
 
 const CELL_COUNT = 6;
 
@@ -27,6 +28,7 @@ type PinCodeProps = {
   timeToReach?: number;
   isBottomSheet?: boolean;
   showTimer?: boolean;
+  submitTimeout?: number;
 };
 
 const PinCodeInput = ({
@@ -35,10 +37,12 @@ const PinCodeInput = ({
   timeToReach = 30,
   isBottomSheet,
   showTimer = true,
+  submitTimeout = 0,
 }: PinCodeProps) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['login']);
   const { layout, common, borders, gutters, fonts } = useTheme();
+  const setTimeout = useTimeout();
 
   const [code, setCode] = useState('');
   const [containerIsFocused, setContainerIsFocused] = useState(false);
@@ -140,8 +144,10 @@ const PinCodeInput = ({
     setCode(cleanedValue);
 
     if (cleanedValue.length === cellCount) {
-      onFulfill(cleanedValue);
-      setCode('');
+      setTimeout(() => {
+        onFulfill(cleanedValue);
+        setCode('');
+      }, submitTimeout);
     }
   };
 

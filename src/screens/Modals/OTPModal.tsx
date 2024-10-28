@@ -214,6 +214,7 @@ const OTPModal = () => {
               onFulfill={handleFulfill}
               showTimer
               timeToReach={expiryPeriod ? Number(expiryPeriod) : 30}
+              submitTimeout={700}
             />
           </View>
         </View>

@@ -110,7 +110,7 @@ const SelectPaymentCard = ({
             ]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                {t('loan', { defaultValue: 'loan' })}
+                {t('loan', { defaultValue: 'loan' })} #{loanId}
               </BaseText>
               <BaseText variant={TextVariant.H3}>
                 {t(

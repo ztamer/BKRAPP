@@ -12,6 +12,8 @@ import { LoanRequest } from '@/types/schemas/loan';
 import PoorSupportingDocsBottomSheet from '../BottomSheets/PoorSupportingDocuments';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
+import { useTranslation } from 'react-i18next';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: LoanRequest;
@@ -19,12 +21,12 @@ interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
 
 const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const dispatch = useDispatch();
-
+  const { t } = useTranslation(['common']);
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const loanSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
   const poorSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const presentEnhanceToast = () => {
+  const presentEnhanceDocs = () => {
     enhanceBottomSheetRef.current?.present();
   };
   const presentRequiredDocs = () => {
@@ -42,7 +44,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   };
 
   const alertProps = useLoanAlertProps(loan, {
-    presentEnhanceToast,
+    presentEnhanceDocs,
     presentRequiredDocs,
     presentPoorRequiredDocs,
   });
@@ -73,6 +75,14 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <LoanSupportingDocsBottomSheet ref={loanSupportingDocsBottomSheetRef} />
       <PoorSupportingDocsBottomSheet
         ref={poorSupportingDocsBottomSheetRef}
+        title={
+          loan.status === LoanStatusEnum.ENHANCE_RETURNED_TO_CUSTOMER
+            ? t('enhance_bottom_sheet.title')
+            : undefined
+        }
+        showMembership={
+          loan.status === LoanStatusEnum.ENHANCE_RETURNED_TO_CUSTOMER
+        }
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         onPress={async () => {
           const task: Task =

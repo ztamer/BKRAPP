@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleProp, Text, View, ViewStyle } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { arrayOfNumbers, isRTL } from '@/helpers/utils';
+import { arrayOfNumbers } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import Carousel, {
   ICarouselInstance,
@@ -10,8 +10,6 @@ import Carousel, {
 import { useSharedValue } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
-import i18next from 'i18next';
-import { Languages } from '@/enums/Languages';
 import { BaseButton } from '@/components/atoms';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
@@ -20,7 +18,7 @@ import { getOffersAction } from '@/store/localStore/lookups/action';
 import { offersListSelector } from '@/store/localStore/lookups/selectors';
 import { Offers } from '@/types/schemas/lookups';
 import RenderHTML from 'react-native-render-html';
-import { BEST_DEALS } from '@/__mocks__/home';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -46,11 +44,10 @@ const BestDealsSection = ({
 
   const progressValue = useSharedValue<number>(0);
   const [progressIndex, setProgressIndex] = useState(0);
+  const { isRTL } = useLanguageOrientation();
   const { t } = useTranslation(['common', 'home']);
 
-  const offersList: Offers | [] = useSelector(offersListSelector) ?? [
-    ...BEST_DEALS,
-  ];
+  const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
 
   useEffect(() => {
     dispatch(getOffersAction());
@@ -68,8 +65,6 @@ const BestDealsSection = ({
               backgrounds.primary,
               layout.fullHeight,
               borders.rounded_16,
-
-              isRTL && (layout.mirror as StyleProp<ViewStyle>),
             ]}>
             <ImageVariant
               source={images.common.offerImg}
@@ -96,7 +91,7 @@ const BestDealsSection = ({
                     fonts.textLight,
                     { lineHeight: moderateScale(32) },
                   ]}>
-                  {i18next.language === Languages.AR
+                  {isRTL
                     ? offersList[item].title?.ar
                     : offersList[item].title?.en}
                 </Text>
@@ -112,10 +107,9 @@ const BestDealsSection = ({
                   }}
                   contentWidth={Dim.getFullWidth() - 40}
                   source={{
-                    html:
-                      i18next.language === Languages.AR
-                        ? offersList[item].details?.ar
-                        : offersList[item].details?.en,
+                    html: isRTL
+                      ? offersList[item].details?.ar
+                      : offersList[item].details?.en,
                   }}
                 />
               </View>
@@ -136,50 +130,52 @@ const BestDealsSection = ({
   };
 
   return (
-    <View style={[style]}>
-      <View>
-        <Carousel
-          style={{ padding: 0, margin: 0 }}
-          testID={TestIDs.CAROUSEL}
-          ref={carouselRef}
-          loop={false}
-          width={Dim.getFullWidth()}
-          height={CARD_HEIGHT}
-          defaultIndex={0}
-          autoPlay={false}
-          data={arrayOfNumbers(offersList?.length ?? 0)}
-          scrollAnimationDuration={50}
-          renderItem={renderItem}
-          mode={'parallax'}
-          modeConfig={{
-            parallaxScrollingScale: 1,
-            parallaxScrollingOffset: 1,
-          }}
-          onScrollEnd={index => {
-            if (offersList.length <= 2) {
-              setProgressIndex(index);
-            } else {
-              setProgressIndex(
-                // eslint-disable-next-line no-nested-ternary
-                index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
-              );
-            }
-          }}
-          onProgressChange={(_, absoluteProgress) => {
-            progressValue.value = absoluteProgress;
-          }}
-        />
-      </View>
-
-      {!!progressValue && showPagination && (
-        <View style={[layout.row, layout.center, gutters.marginTop_12]}>
-          <Pagination
-            progressIndex={progressIndex}
-            paginationLength={offersList?.length}
+    offersList?.length > 0 && (
+      <View style={[style]}>
+        <View>
+          <Carousel
+            style={{ padding: 0, margin: 0 }}
+            testID={TestIDs.CAROUSEL}
+            ref={carouselRef}
+            loop={false}
+            width={Dim.getFullWidth()}
+            height={CARD_HEIGHT}
+            defaultIndex={0}
+            autoPlay={false}
+            data={arrayOfNumbers(offersList?.length ?? 0)}
+            scrollAnimationDuration={50}
+            renderItem={renderItem}
+            mode={'parallax'}
+            modeConfig={{
+              parallaxScrollingScale: 1,
+              parallaxScrollingOffset: 1,
+            }}
+            onScrollEnd={index => {
+              if (offersList.length <= 2) {
+                setProgressIndex(index);
+              } else {
+                setProgressIndex(
+                  // eslint-disable-next-line no-nested-ternary
+                  index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
+                );
+              }
+            }}
+            onProgressChange={(_, absoluteProgress) => {
+              progressValue.value = absoluteProgress;
+            }}
           />
         </View>
-      )}
-    </View>
+
+        {!!progressValue && showPagination && (
+          <View style={[layout.row, layout.center, gutters.marginTop_12]}>
+            <Pagination
+              progressIndex={progressIndex}
+              paginationLength={offersList?.length ?? 0}
+            />
+          </View>
+        )}
+      </View>
+    )
   );
 };
 
