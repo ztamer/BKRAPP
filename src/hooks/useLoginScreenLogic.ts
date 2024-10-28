@@ -39,7 +39,6 @@ export function useLoginScreenLogic() {
         await WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
         globalApplicationContext.setIsLoggedIn(false);
         navigation.navigate(Pages.HOME_SCREEN);
-        OneSignal.logout();
       }
     };
 

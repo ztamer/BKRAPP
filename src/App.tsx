@@ -31,15 +31,12 @@ function App() {
 
     if (env?.ONESIGNAL_APP_ID?.length > 0) {
       OneSignal.Debug.setLogLevel(LogLevel.Verbose);
-      console.log('🚀 ~ env.ONESIGNAL_APP_ID:', env?.ONESIGNAL_APP_ID);
 
       OneSignal.initialize('80557940-9aa1-46b4-9b8e-1346f55546cd');
 
       OneSignal.Notifications.requestPermission(true).then(response => {
         console.log('OneSignal: requestPermission:', response);
       });
-
-      OneSignal.Debug.setAlertLevel(LogLevel.Error);
     }
 
     const subscribe = defaultDeeplinkHandle(url => url);
