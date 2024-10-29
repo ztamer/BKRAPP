@@ -28,6 +28,7 @@ import {
 import { isIOS } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { StyleSheet } from 'react-native';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(25);
@@ -37,6 +38,7 @@ const INACTIVE_TAB_COLOR = '#2D3648';
 
 function BottomTabNavigator() {
   const { t } = useTranslation(['common']);
+  const { isRTL } = useLanguageOrientation();
 
   const tabScreenOptionStyle = ({
     route,
@@ -70,7 +72,9 @@ function BottomTabNavigator() {
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
 
-      tabBarStyle: tabNavigatorStyles.tabBarStyle,
+      tabBarStyle: {
+        ...tabNavigatorStyles.tabBarStyle,
+      },
       tabBarItemStyle: {
         display: 'flex',
         flexDirection: 'column',
@@ -93,21 +97,49 @@ function BottomTabNavigator() {
       key={variant}
       screenOptions={tabScreenOptionStyle}
       initialRouteName={Navigator.HOME}>
-      <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
-      <Tab.Screen
-        name={Navigator.CALCULATOR}
-        component={SimulatorStackNavigator}
-      />
-      <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
-      <Tab.Screen name={Navigator.PROFILE} component={ProfileStackNavigator} />
-      <Tab.Screen
-        name={Navigator.PAYMENT}
-        component={PaymentStackNavigator}
-        options={{
-          tabBarStyle: { display: 'none' },
-          tabBarItemStyle: { display: 'none' },
-        }}
-      />
+      {isRTL ? (
+        <>
+          <Tab.Screen
+            name={Navigator.PAYMENT}
+            component={PaymentStackNavigator}
+            options={{
+              tabBarStyle: { display: 'none' },
+              tabBarItemStyle: { display: 'none' },
+            }}
+          />
+          <Tab.Screen
+            name={Navigator.PROFILE}
+            component={ProfileStackNavigator}
+          />
+          <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
+          <Tab.Screen
+            name={Navigator.CALCULATOR}
+            component={SimulatorStackNavigator}
+          />
+          <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
+        </>
+      ) : (
+        <>
+          <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
+          <Tab.Screen
+            name={Navigator.CALCULATOR}
+            component={SimulatorStackNavigator}
+          />
+          <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
+          <Tab.Screen
+            name={Navigator.PROFILE}
+            component={ProfileStackNavigator}
+          />
+          <Tab.Screen
+            name={Navigator.PAYMENT}
+            component={PaymentStackNavigator}
+            options={{
+              tabBarStyle: { display: 'none' },
+              tabBarItemStyle: { display: 'none' },
+            }}
+          />
+        </>
+      )}
     </Tab.Navigator>
   );
 }
