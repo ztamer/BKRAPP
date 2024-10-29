@@ -4,6 +4,9 @@ variables:
   CI_KEYCHAIN_PATH: 'Library/Keychains/$CI_KEYCHAIN_NAME-db'
   # ios project variables
   APP_IDENTIFIER: 'com.fabmisr'
+  APP_TARGET: 'FabMisr'
+  ONESIGNAL_EXTENSION_IDENTIFIER: 'com.fabmisr.OneSignalNotificationServiceExtension'
+  ONESIGNAL_EXTENSION_TARGET: 'OneSignalNotificationServiceExtension'
   SCHEME: 'FabMisr'
   PROJECT: './ios/FabMisr.xcodeproj'
   WORKSPACE: './ios/FabMisr.xcworkspace'
@@ -255,7 +258,20 @@ build:android-uat:
         export_method_alias:"$EXPORT_METHOD_ALIAS" \
         code_signing_identity:"$CODE_SIGNING_IDENTITY" \
         type:"$EXPORT_METHOD_ALIAS" \
-        target:"FabMisr"
+        target:"$APP_TARGET"
+    - |
+      bundle exec fastlane ios prepare_signature \
+        project:"$PROJECT" \
+        configuration:"$CONFIGURATION" \
+        keychain_name:"$CI_KEYCHAIN_NAME" \
+        keychain_password:"$CI_KEYCHAIN_PASSWORD" \
+        app_identifier:"$ONESIGNAL_EXTENSION_IDENTIFIER" \
+        export_method:"$EXPORT_METHOD" \
+        git_branch:"ProxymIT" \
+        export_method_alias:"$EXPORT_METHOD_ALIAS" \
+        code_signing_identity:"$CODE_SIGNING_IDENTITY" \
+        type:"$EXPORT_METHOD_ALIAS" \
+        target:"$ONESIGNAL_EXTENSION_TARGET"
     - timestamp=$(date +%Y%m%d%H%M)
     - |
       bundle exec fastlane run increment_build_number \
