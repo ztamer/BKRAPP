@@ -14,18 +14,37 @@ import { INSTANA_KEY, INSTANA_URL } from '@/config/instana';
 import { BiometricProvider } from '@/contexts/BiometricContext';
 import { GlobalLoader } from '@/components/molecules';
 import { defaultDeeplinkHandle } from './navigators/utils';
+import { LogLevel, OneSignal } from 'react-native-onesignal';
+import env from '../env.json';
+import { LoggerService } from '@platform/rise-frontend-core';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
   initializeMMKVFlipper({ default: storage });
 }
 
+const configureIstana = () => {
+  Instana.setup(INSTANA_KEY, INSTANA_URL, null);
+  Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+};
+const configureOneSignal = () => {
+  if (env?.ONESIGNAL_APP_ID?.length > 0) {
+    OneSignal.Debug.setLogLevel(LogLevel.Warn);
+
+    OneSignal.initialize(env.ONESIGNAL_APP_ID);
+
+    OneSignal.Notifications.requestPermission(true).then(response => {
+      LoggerService.log('OneSignal: requestPermission:', response);
+    });
+  }
+};
+
 function App() {
   const store = globalState.getStore();
 
   useEffect(() => {
-    Instana.setup(INSTANA_KEY, INSTANA_URL, null);
-    Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+    configureIstana();
+    configureOneSignal();
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {

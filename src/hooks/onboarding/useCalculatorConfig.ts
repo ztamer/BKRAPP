@@ -36,10 +36,37 @@ const useCalculatorConfig = () => {
     [calculatorConfigSelector],
   );
 
+  // This section is used for the factors and calculator configuration
+
+  const extractFactor = (
+    factorName: string,
+  ): { startValue: string; endValue: string } | string | 0 | undefined => {
+    const factor = calculatorConfigSelector?.factors?.find(
+      factorItem => factorItem?.name === factorName,
+    );
+
+    if (!factor) {
+      return undefined;
+    }
+    if (factor?.type === FactorType.IntervalFactor) {
+      const { startValue, endValue } = factor;
+      return { startValue, endValue };
+    }
+    if (factor?.type === FactorType.UniqueValueFactor) {
+      return factor?.value;
+    }
+    return undefined;
+  };
+
+  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
+
+  // end of factors and calculator configuration
+
   return {
     formulasMapper,
     factorMapper,
     factorIntervalMapper,
+    feesPercentage,
   };
 };
 

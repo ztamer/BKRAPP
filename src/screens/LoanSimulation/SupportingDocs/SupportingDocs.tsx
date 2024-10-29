@@ -6,7 +6,7 @@ import {
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { Loan } from '@/types/schemas/loan';
-import { useEffect, useMemo } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,7 +14,7 @@ import SingleSupportingDocItem from './SingleSupportingDocItem';
 import AccordionWithButton from '@/components/organism/AccordionWithButton';
 import { isRTL } from '@/helpers/utils';
 
-const SupportingDocs = () => {
+const SupportingDocs: FC = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const { gutters, fonts, layout } = useTheme();
@@ -64,8 +64,8 @@ const SupportingDocs = () => {
     }));
   }, [filtredSupportingDocs]);
 
-  return (
-    groupedSupportingDocs.length > 0 && (
+  if (groupedSupportingDocs.length > 0) {
+    return (
       <AccordionWithButton
         label={t('LOAN_SUPPORTING_DOCS')}
         defaultOpen
@@ -91,7 +91,10 @@ const SupportingDocs = () => {
           )}
         />
       </AccordionWithButton>
-    )
-  );
+    );
+  }
+
+  return null;
 };
+
 export default SupportingDocs;

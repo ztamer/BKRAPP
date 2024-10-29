@@ -13,7 +13,7 @@ const LoanEnhancementSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
-  const { images, gutters, layout, fonts } = useTheme();
+  const { images, gutters, layout, fonts, colors } = useTheme();
   const { isUserAuthenticated } = useCurrentUser();
 
   const navigateToHome = () => {
@@ -41,6 +41,7 @@ const LoanEnhancementSuccessScreen = ({
               label={t('enhancement_success_screen.action1')}
               withShadow
               width={'100%'}
+              labelStyle={{ color: colors.primaryLight }}
               type={'darkPrimary'}
               onPress={openRequestDetails}
             />

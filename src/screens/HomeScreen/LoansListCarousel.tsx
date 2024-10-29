@@ -18,7 +18,7 @@ const LoansListCarousel = ({
   onPressViewDetails: () => void;
 }) => {
   const carouselRef = useRef<ICarouselInstance | null>(null);
-  const { activeLoans } = useGetLoansMethods();
+  const { loansList } = useGetLoansMethods();
   const [progressIndex, setProgressIndex] = useState(0);
   const progressValue = useSharedValue<number>(0);
   const { gutters } = useTheme();
@@ -34,7 +34,7 @@ const LoansListCarousel = ({
           height={CARD_HEIGHT}
           defaultIndex={0}
           autoPlay={false}
-          data={activeLoans ?? []}
+          data={loansList ?? []}
           scrollAnimationDuration={50}
           renderItem={({ item }) => {
             return (
@@ -51,7 +51,7 @@ const LoansListCarousel = ({
             parallaxScrollingOffset: 1,
           }}
           onScrollEnd={index => {
-            if (!activeLoans) return;
+            if (!loansList) return;
             setProgressIndex(index);
           }}
           onProgressChange={(_, absoluteProgress) => {
@@ -60,12 +60,12 @@ const LoansListCarousel = ({
         />
       </View>
 
-      {!!progressValue && activeLoans && activeLoans?.length > 1 && (
+      {!!progressValue && loansList && loansList?.length > 1 && (
         <View style={[layout.row, layout.center, gutters.marginTop_12]}>
           <Pagination
             progressIndex={progressIndex}
             paginationLength={
-              (activeLoans?.length === 1 ? 0 : activeLoans?.length) ?? 0
+              (loansList?.length === 1 ? 0 : loansList?.length) ?? 0
             }
           />
         </View>

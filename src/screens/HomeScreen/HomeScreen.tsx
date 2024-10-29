@@ -14,7 +14,10 @@ import { moderateScale } from '@/helpers/dim';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
 import { AlertModule } from '@/store/localStore';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
-import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import {
+  getLoanRequestSelector,
+  getLoaderSelector,
+} from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { IMerchantType } from '@/types/schemas/merchant';
@@ -30,6 +33,7 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { LoanRequest } from '@/types/schemas/loan';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
@@ -40,12 +44,13 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const scrollRef = useRef<AnimatedScrollView>(null);
 
   useNetworkConnectivity();
-  const { activeLoans } = useGetLoansMethods();
+  const { loansList, isLoanListLoading } = useGetLoansMethods();
 
   const { isUserAuthenticated } = useCurrentUser();
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
+  const isLoanRequestLoading: boolean = useSelector(getLoaderSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
@@ -111,23 +116,33 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         {!isUserAuthenticated && (
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
-        {isUserAuthenticated && loanRequest && (
-          <LoanCard
-            key={loanRequest.id}
-            loan={loanRequest}
-            customStyle={[gutters.marginHorizontal_20]}
-          />
+
+        {isLoanRequestLoading || isLoanListLoading ? (
+          <LoanCardSkeleton />
+        ) : (
+          <>
+            {isUserAuthenticated && loanRequest && !isLoanRequestLoading && (
+              <LoanCard
+                key={loanRequest.id}
+                loan={loanRequest}
+                customStyle={[gutters.marginHorizontal_20]}
+              />
+            )}
+            {isUserAuthenticated &&
+              !!loansList?.length &&
+              !isLoanListLoading && (
+                <LoansListCarousel
+                  onPressViewDetails={() => {
+                    navigation.navigate(Navigator.LOANS, {
+                      initial: false,
+                      screen: Pages.LOAN_DETAILS,
+                    });
+                  }}
+                />
+              )}
+          </>
         )}
-        {isUserAuthenticated && !!activeLoans?.length && (
-          <LoansListCarousel
-            onPressViewDetails={() => {
-              navigation.navigate(Navigator.LOANS, {
-                initial: false,
-                screen: Pages.LOAN_DETAILS,
-              });
-            }}
-          />
-        )}
+
         <BestDealsSection showPagination onPress={() => {}} />
 
         <FeaturedSection

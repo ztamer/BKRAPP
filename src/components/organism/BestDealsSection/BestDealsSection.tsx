@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import React, { FC, useEffect, useRef, useState } from 'react';
+import { DimensionValue, StyleProp, Text, View, ViewStyle } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { useTheme } from '@/theme';
@@ -15,11 +15,14 @@ import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { useDispatch, useSelector } from 'react-redux';
 import { getOffersAction } from '@/store/localStore/lookups/action';
-import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import {
+  isGettingGovernorateSelector,
+  offersListSelector,
+} from '@/store/localStore/lookups/selectors';
 import { Offers } from '@/types/schemas/lookups';
 import RenderHTML from 'react-native-render-html';
-import { BEST_DEALS } from '@/__mocks__/home';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -31,13 +34,13 @@ type CheckNowProps = {
   style?: StyleProp<ViewStyle>[];
 };
 
-const BestDealsSection = ({
+const BestDealsSection: FC<CheckNowProps> = ({
   onPress,
   showDetailsSection = true,
   showPagination = false,
   exploreMoreBtn = true,
   style,
-}: CheckNowProps) => {
+}) => {
   const dispatch = useDispatch();
   const { fonts, gutters, layout, borders, backgrounds, images, colors } =
     useTheme();
@@ -48,9 +51,10 @@ const BestDealsSection = ({
   const { isRTL } = useLanguageOrientation();
   const { t } = useTranslation(['common', 'home']);
 
-  const offersList: Offers | [] = useSelector(offersListSelector) ?? [
-    ...BEST_DEALS,
-  ];
+  const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
+  const isOffersListLoading: boolean = useSelector(
+    isGettingGovernorateSelector,
+  );
 
   useEffect(() => {
     dispatch(getOffersAction());
@@ -132,52 +136,85 @@ const BestDealsSection = ({
     );
   };
 
-  return (
-    <View style={[style]}>
-      <View>
-        <Carousel
-          style={{ padding: 0, margin: 0 }}
-          testID={TestIDs.CAROUSEL}
-          ref={carouselRef}
-          loop={false}
-          width={Dim.getFullWidth()}
-          height={CARD_HEIGHT}
-          defaultIndex={0}
-          autoPlay={false}
-          data={arrayOfNumbers(offersList?.length ?? 0)}
-          scrollAnimationDuration={50}
-          renderItem={renderItem}
-          mode={'parallax'}
-          modeConfig={{
-            parallaxScrollingScale: 1,
-            parallaxScrollingOffset: 1,
-          }}
-          onScrollEnd={index => {
-            if (offersList.length <= 2) {
-              setProgressIndex(index);
-            } else {
-              setProgressIndex(
-                // eslint-disable-next-line no-nested-ternary
-                index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
-              );
-            }
-          }}
-          onProgressChange={(_, absoluteProgress) => {
-            progressValue.value = absoluteProgress;
-          }}
+  if (isOffersListLoading) {
+    return (
+      <View style={[borders.rounded_24, gutters.padding_30]}>
+        <SkeletonCard
+          height={moderateScale(150)}
+          width={layout.fullWidth as unknown as DimensionValue}
         />
-      </View>
-
-      {!!progressValue && showPagination && (
-        <View style={[layout.row, layout.center, gutters.marginTop_12]}>
-          <Pagination
-            progressIndex={progressIndex}
-            paginationLength={offersList?.length}
+        <View
+          style={[layout.row, layout.justifyCenter, gutters.marginVertical_10]}>
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
           />
         </View>
-      )}
-    </View>
-  );
+      </View>
+    );
+  }
+
+  if (offersList?.length > 0) {
+    return (
+      <View style={[style]}>
+        <View>
+          <Carousel
+            style={{ padding: 0, margin: 0 }}
+            testID={TestIDs.CAROUSEL}
+            ref={carouselRef}
+            loop={false}
+            width={Dim.getFullWidth()}
+            height={CARD_HEIGHT}
+            defaultIndex={0}
+            autoPlay={false}
+            data={arrayOfNumbers(offersList?.length ?? 0)}
+            scrollAnimationDuration={50}
+            renderItem={renderItem}
+            mode={'parallax'}
+            modeConfig={{
+              parallaxScrollingScale: 1,
+              parallaxScrollingOffset: 1,
+            }}
+            onScrollEnd={index => {
+              if (offersList.length <= 2) {
+                setProgressIndex(index);
+              } else {
+                setProgressIndex(
+                  // eslint-disable-next-line no-nested-ternary
+                  index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
+                );
+              }
+            }}
+            onProgressChange={(_, absoluteProgress) => {
+              progressValue.value = absoluteProgress;
+            }}
+          />
+        </View>
+
+        {!!progressValue && showPagination && (
+          <View style={[layout.row, layout.center, gutters.marginTop_12]}>
+            <Pagination
+              progressIndex={progressIndex}
+              paginationLength={offersList?.length ?? 0}
+            />
+          </View>
+        )}
+      </View>
+    );
+  }
+
+  return null;
 };
 
 export default BestDealsSection;

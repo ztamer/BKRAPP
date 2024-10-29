@@ -49,7 +49,11 @@ const SubmitSuccessScreen = ({
           )}
           <BaseButton
             type={'primaryLight'}
-            label={t('loan_plan_success_screen.action2')}
+            label={
+              isUserAuthenticated
+                ? t('enhancement_success_screen.action2_authenticated')
+                : t('enhancement_success_screen.action2_unauthenticated')
+            }
             width={'100%'}
             onPress={navigateToHome}
           />
