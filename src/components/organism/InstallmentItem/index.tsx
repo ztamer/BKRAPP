@@ -148,10 +148,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                   variant={TextVariant.M}
                   textAlign={'left'}
                   color={'gray200'}>
-                  {formatCurrency(
-                    Number(item?.totalRepayment) -
-                      Number(item?.remainingPaymentAmount),
-                  )}{' '}
+                  {formatCurrency(Number(item?.totalRepayment))}{' '}
                 </BaseText>
               ) : (
                 <View
