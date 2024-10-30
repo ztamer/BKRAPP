@@ -260,14 +260,12 @@ const ProfileScreen = ({
           </View>
 
           <TouchableOpacity
-            onPress={() => {
-              void i18next.changeLanguage(
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onPress={async () => {
+              await i18next.changeLanguage(
                 i18next.language === Languages.AR ? Languages.EN : Languages.AR,
               );
-              sharedLocalStorage.set(
-                SharedStorageKeys.Lang,
-                i18next.language === Languages.AR ? Languages.EN : Languages.AR,
-              );
+              sharedLocalStorage.set(SharedStorageKeys.Lang, i18next.language);
             }}
             style={[layout.row, layout.center]}>
             <BaseText
