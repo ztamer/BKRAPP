@@ -34,12 +34,15 @@ import LoansListCarousel from './LoansListCarousel';
 import { LoanRequest } from '@/types/schemas/loan';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation('home');
   const isFocused = useIsFocused();
+  const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
@@ -91,6 +94,8 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           message: 'An error has occurred while logging in. Please try again',
         }),
       );
+
+      setIsLoggedIn(false);
     }
   }, [currentUser]);
 
