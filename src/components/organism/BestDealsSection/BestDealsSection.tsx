@@ -64,7 +64,11 @@ const BestDealsSection: FC<CheckNowProps> = ({
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
-        style={[layout.flex_1, gutters.paddingHorizontal_20]}>
+        style={[
+          layout.flex_1,
+          gutters.paddingHorizontal_20,
+          isRTL && { transform: [{ scaleX: -1 }] },
+        ]}>
         {offersList && offersList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
@@ -72,6 +76,7 @@ const BestDealsSection: FC<CheckNowProps> = ({
               backgrounds.primary,
               layout.fullHeight,
               borders.rounded_16,
+              isRTL && { flexDirection: 'row-reverse' },
             ]}>
             <ImageVariant
               source={images.common.offerImg}
@@ -89,6 +94,7 @@ const BestDealsSection: FC<CheckNowProps> = ({
                 layout.fullHeight,
                 gutters.paddingVertical_12,
                 gutters.paddingHorizontal_16,
+                isRTL && { alignItems: 'flex-end' },
               ]}>
               <View style={[layout.justifyBetween, { columnGap: 8 }]}>
                 <Text
@@ -97,6 +103,7 @@ const BestDealsSection: FC<CheckNowProps> = ({
                     fonts.size_18,
                     fonts.textLight,
                     { lineHeight: moderateScale(32) },
+                    { textAlign: isRTL ? 'right' : 'left' },
                   ]}>
                   {isRTL
                     ? offersList[item].title?.ar
@@ -108,8 +115,9 @@ const BestDealsSection: FC<CheckNowProps> = ({
                     fontSize: moderateScale(14),
                     lineHeight: moderateScale(24),
                     fontFamily: 'IBMPlexSans-Regular',
-                    textAlign: 'left',
                     width: '73%',
+                    textAlign: isRTL ? 'right' : 'left',
+                    alignSelf: isRTL ? 'flex-end' : 'flex-start',
                     height: moderateScale(74),
                   }}
                   contentWidth={Dim.getFullWidth() - 40}
@@ -170,7 +178,6 @@ const BestDealsSection: FC<CheckNowProps> = ({
       <View style={[style]}>
         <View>
           <Carousel
-            style={{ padding: 0, margin: 0 }}
             testID={TestIDs.CAROUSEL}
             ref={carouselRef}
             loop={false}
@@ -185,6 +192,12 @@ const BestDealsSection: FC<CheckNowProps> = ({
             modeConfig={{
               parallaxScrollingScale: 1,
               parallaxScrollingOffset: 1,
+            }}
+            style={{
+              padding: 0,
+              margin: 0,
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+              transform: isRTL ? [{ scaleX: -1 }] : [{ scaleX: 1 }],
             }}
             onScrollEnd={index => {
               if (offersList.length <= 2) {

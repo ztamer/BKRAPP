@@ -174,7 +174,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                 </View>
               )}
             </View>
-            <View style={[layout.flex_1, layout.justifyEnd]}>
+            <View style={[layout.flex_1, layout.justifyEnd, layout.itemsEnd]}>
               {item?.status === InstallmentStatus.PAID ? (
                 isPartialPayment ? (
                   <InstallmentStatusOrPaidAmount

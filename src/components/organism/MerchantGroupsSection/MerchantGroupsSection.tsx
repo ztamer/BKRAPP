@@ -69,6 +69,7 @@ const MerchantGroupsSection = ({
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}
+          style={{ alignSelf: !isRTL ? 'flex-start' : 'flex-end' }}
           textAlign={isRTL ? 'right' : 'left'}>
           {t('ExplorePerCategory')}
         </BaseText>
@@ -76,7 +77,7 @@ const MerchantGroupsSection = ({
       <View
         style={{
           display: 'flex',
-          flexDirection: 'row',
+          flexDirection: isRTL ? 'row-reverse' : 'row',
           columnGap: moderateScale(11),
           rowGap: moderateScale(12),
           flexWrap: 'wrap',
@@ -104,24 +105,26 @@ const MerchantGroupsSection = ({
                   layout.justifyBetween,
                   gutters.padding_10,
                   { alignItems: 'center' },
+                  isRTL && { flexDirection: 'row-reverse' },
                 ]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                     item?.title?.[Languages.AR]}
                 </BaseText>
-                <ArrowLineRight />
+                <ArrowLineRight scaleX={isRTL ? -1 : 1} />
               </View>
               <View
                 style={{
                   flex: 1,
                   justifyContent: 'flex-end',
-                  alignItems: 'flex-end',
+                  alignItems: isRTL ? 'flex-start' : 'flex-end',
                 }}>
                 <ImageVariant
                   source={getMerchantImage(item.key)}
                   style={{
                     objectFit: 'fill',
-                    width: '90%',
+                    width: '100%',
+
                     borderBottomRightRadius: 20,
                   }}
                 />

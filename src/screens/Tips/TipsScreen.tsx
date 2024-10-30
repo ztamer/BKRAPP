@@ -24,6 +24,7 @@ import { NextArrowIcon, BackArrowIcon } from '@/components/atoms/Icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -35,6 +36,8 @@ function TipsScreen() {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common', 'welcome']);
+  const { isRTL } = useLanguageOrientation();
+
   const handleButtonPress = () => {
     if (progressIndex === 2) {
       setOnBoarding(true);
@@ -178,6 +181,10 @@ function TipsScreen() {
             scrollAnimationDuration={300}
             renderItem={renderItem}
             snapEnabled
+            style={{
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+              transform: isRTL ? [{ scaleX: -1 }] : [{ scaleX: 1 }],
+            }}
             mode={'parallax'}
             modeConfig={{
               parallaxScrollingScale: 1,
@@ -207,6 +214,7 @@ function TipsScreen() {
             layout.itemsEnd,
             gutters.paddingHorizontal_16,
             { gap: moderateScale(12) },
+            isRTL && layout.rowReverse,
           ]}>
           {progressIndex !== 0 && (
             <BaseButton
@@ -216,10 +224,22 @@ function TipsScreen() {
               height={moderateScale(48)}
               type={'primaryLight'}
               leftIcon={
-                <BackArrowIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                />
+                !isRTL && (
+                  <BackArrowIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                    scaleX={isRTL ? -1 : 1}
+                  />
+                )
+              }
+              rightIcon={
+                isRTL && (
+                  <BackArrowIcon
+                    width={moderateScale(18)}
+                    height={moderateScale(18)}
+                    scaleX={isRTL ? -1 : 1}
+                  />
+                )
               }
             />
           )}
@@ -232,10 +252,22 @@ function TipsScreen() {
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
             rightIcon={
-              <NextArrowIcon
-                width={moderateScale(16)}
-                height={moderateScale(16)}
-              />
+              !isRTL && (
+                <NextArrowIcon
+                  width={moderateScale(16)}
+                  height={moderateScale(16)}
+                  scaleX={isRTL ? -1 : 1}
+                />
+              )
+            }
+            leftIcon={
+              isRTL && (
+                <NextArrowIcon
+                  width={moderateScale(16)}
+                  height={moderateScale(16)}
+                  scaleX={isRTL ? -1 : 1}
+                />
+              )
             }
           />
         </View>

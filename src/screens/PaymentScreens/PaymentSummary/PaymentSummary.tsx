@@ -86,7 +86,7 @@ const PaymentSummary = ({
               <Closure
                 label={t('make_payment.fees.outstanding_interest')}
                 value={formatCurrency(
-                  selectedEarlySettlementDetails?.principalAmount,
+                  selectedEarlySettlementDetails?.interestAmount,
                 )}
               />
             </>

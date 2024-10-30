@@ -228,14 +228,15 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                             : colors.primary,
                         },
                       ]}>
-                      {isLoanActive ? getDueStatus() : 'Fully Settled'}
+                      {isLoanActive ? getDueStatus() : t('fully_settled')}
                     </BaseText>
                   </View>
                 </View>
                 {isLoanActive &&
                   selectedLoanItem?.currentStatus !== InstallmentStatus.PAID &&
-                  selectedLoanItem?.currentStatus !==
-                    InstallmentStatus.UPCOMING && (
+                  (isEarlySettlement ||
+                    selectedLoanItem?.currentStatus !==
+                      InstallmentStatus.UPCOMING) && (
                     <BaseButton
                       onPress={handlePayBtn(
                         selectedLoanItem?.loans[0]?.financeReqId,
