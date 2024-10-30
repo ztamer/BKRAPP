@@ -115,7 +115,13 @@ export const useValifyOCR = (cb: () => void) => {
     }
   };
 
-  const handleOCRErrors = ({ code, message }: { code: any; message: any }) => {
+  const handleOCRErrors = ({
+    code,
+    message,
+  }: {
+    code: number;
+    message: string;
+  }) => {
     switch (code) {
       case 5002:
       case 5039:
@@ -144,6 +150,7 @@ export const useValifyOCR = (cb: () => void) => {
         console.error('UNKOWEN OCR ERROR ', message);
         break;
     }
+    throw new Error(`code: ${code}, message: ${message}`);
   };
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -172,7 +179,7 @@ export const useValifyOCR = (cb: () => void) => {
           }
           const { errorCode, errorMessage } =
             parsedFaceMatchResponse.nameValuePairs;
-          void handleLivenessErrors({
+          handleLivenessErrors({
             errorCode,
             errorMessage,
           });
@@ -227,7 +234,7 @@ export const useValifyOCR = (cb: () => void) => {
             dispatch(errorGetScanDataAction(response));
             const { code, message } =
               response.nameValuePairs?.errors?.[0] ?? {};
-            void handleOCRErrors({
+            handleOCRErrors({
               code,
               message,
             });
