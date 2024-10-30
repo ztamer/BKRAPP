@@ -26,6 +26,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { InfoIcon } from '@/components/atoms/Icons';
 import FontFamily from '@/enums/FontFamily';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const NativeLoanSimulator = ({
   navigation,
@@ -34,6 +35,7 @@ const NativeLoanSimulator = ({
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan', 'process']);
   const [resultSet, setResultSet] = useState<any>(null);
+  const { isRTL } = useLanguageOrientation();
   const calculatorConfig = useSelector(getCalculatorSelector);
   const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
   const [requestedAmount, setRequestedAmount] = useState<number>(
@@ -335,7 +337,6 @@ const NativeLoanSimulator = ({
                 value={formatAmount(displayedAmount)}
               />
             </View>
-            {/* Slider section */}
             <View>
               <Text
                 style={[
@@ -343,6 +344,7 @@ const NativeLoanSimulator = ({
                   fonts.size_16,
                   fonts.regular,
                   fonts.textLeft,
+                  isRTL && fonts.textRight,
                   { color: '#565656' },
                 ]}>
                 {t('SimulatorScreen.Tenure_Label')}
@@ -351,7 +353,7 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                label={'months'}
+                label={t('process:LOAN_DETAILS.MONTHS')}
                 width={Dim.getFullWidth() - 40}
                 displayInterval
                 labelStyle={{ color: '#2C2C2C' }}
@@ -374,19 +376,21 @@ const NativeLoanSimulator = ({
                   layout.row,
                   gutters.marginVertical_5,
                   { marginTop: 20 },
+                  isRTL && layout.rowReverse,
                 ]}>
                 <View
                   style={[
                     layout.row,
                     gutters.marginHorizontal_16,
-                    { flex: 1 },
+                    !isRTL && { flex: 1 },
                   ]}>
                   <Text
                     style={[
                       fonts.size_16,
                       fonts.textLeft,
                       fonts.regular,
-                      { color: '#565656', flex: 1 },
+                      { color: '#565656' },
+                      !isRTL && { flex: 1 },
                     ]}>
                     {t('loan:loan_details.requested_loan_amount')}
                   </Text>
@@ -396,6 +400,7 @@ const NativeLoanSimulator = ({
                     layout.row,
                     gutters.columnGap_5,
                     gutters.marginHorizontal_16,
+                    isRTL && { flex: 1 },
                   ]}>
                   <Text
                     numberOfLines={1}
@@ -413,21 +418,30 @@ const NativeLoanSimulator = ({
                 </View>
               </View>
 
-              <View style={[layout.row, layout.justifyBetween, { flex: 1 }]}>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  { flex: 1 },
+                  isRTL && layout.rowReverse,
+                ]}>
                 <View
                   style={[
                     layout.row,
                     gutters.marginHorizontal_16,
-                    { flex: 1 },
+                    !isRTL && { flex: 1 },
                   ]}>
                   <Text
                     style={[
                       fonts.size_16,
                       fonts.textLeft,
                       fonts.regular,
-                      { color: '#565656', flex: 1 },
+                      { color: '#565656' },
+                      !isRTL && { flex: 1 },
                     ]}>
-                    Admin fee ({Number(feesPercentage) * 100}%)
+                    {t('loan:loan_details.admin_fee', {
+                      percentage: Number(feesPercentage) * 100,
+                    })}
                   </Text>
                 </View>
                 <View
@@ -454,13 +468,19 @@ const NativeLoanSimulator = ({
                 </View>
               </View>
 
-              <View style={[layout.row, gutters.marginVertical_5]}>
+              <View
+                style={[
+                  layout.row,
+                  gutters.marginVertical_5,
+                  isRTL && layout.rowReverse,
+                ]}>
                 <View
                   style={[
                     layout.row,
                     gutters.columnGap_10,
                     gutters.marginHorizontal_16,
-                    { flex: 1 },
+                    isRTL && { flex: 1 },
+                    isRTL && layout.rowReverse,
                   ]}>
                   <Text
                     style={[
@@ -484,11 +504,17 @@ const NativeLoanSimulator = ({
                     layout.row,
                     gutters.columnGap_5,
                     gutters.marginHorizontal_16,
+                    { flex: 1 },
                   ]}>
                   <Text
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
-                    style={[fonts.size_16, { color: '#2C2C2C' }, fonts.bold]}>
+                    style={[
+                      fonts.size_16,
+                      { color: '#2C2C2C' },
+                      !isRTL && { marginLeft: 'auto' },
+                      fonts.bold,
+                    ]}>
                     {Number.isNaN(
                       requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
                     )
@@ -506,12 +532,19 @@ const NativeLoanSimulator = ({
                   </Text>
                 </View>
               </View>
-              <View style={[layout.row, layout.justifyBetween]}>
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  isRTL && layout.rowReverse,
+                ]}>
                 <View
                   style={[
                     layout.row,
                     gutters.columnGap_5,
                     gutters.marginHorizontal_16,
+                    isRTL && layout.rowReverse,
+                    { flex: 1 },
                   ]}>
                   <Text
                     style={[
@@ -529,7 +562,12 @@ const NativeLoanSimulator = ({
                     width={15}
                   />
                 </View>
-                <View style={[layout.row, gutters.marginRight_16]}>
+                <View
+                  style={[
+                    layout.row,
+                    !isRTL && gutters.marginRight_16,
+                    isRTL && gutters.marginLeft_16,
+                  ]}>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {Number.isNaN(interestRateValue) ? 0 : interestRateValue}%
                   </Text>
@@ -542,6 +580,7 @@ const NativeLoanSimulator = ({
                   gutters.marginLeft_16,
                   layout.row,
                   { marginTop: 30 },
+                  isRTL && layout.rowReverse,
                 ]}>
                 <View>
                   <Text
@@ -594,7 +633,7 @@ const NativeLoanSimulator = ({
                     {
                       width: moderateScale(110),
                       position: 'absolute',
-                      right: 0,
+                      right: isRTL ? -20 : 0,
                     },
                   ]}
                 />
@@ -631,7 +670,6 @@ const NativeLoanSimulator = ({
                   gutters.columnGap_5,
                   { alignItems: 'center' },
                 ]}>
-                <Text style={[fonts.size_16, { color: '#565656' }]}>View</Text>
                 <Text
                   style={[
                     fonts.size_16,
@@ -688,9 +726,9 @@ const NativeLoanSimulator = ({
           <View style={gutters.marginHorizontal_16}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('process:LOANETAILS.AMOUNT_ADJUSTED')}
-              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text> admin
-              fee.
+              {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
+              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text>{' '}
+              {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
             </BaseText>
             <BaseText

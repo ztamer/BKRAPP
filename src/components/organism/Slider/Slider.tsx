@@ -20,10 +20,12 @@ import {
   TextStyle,
   View,
 } from 'react-native';
-import { clamp, isRTL } from '@/helpers/utils';
+import { clamp } from '@/helpers/utils';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { Period } from '@/enums/TimeZoneUnit';
+import { useTranslation } from 'react-i18next';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type Amount = {
   value: number;
@@ -57,7 +59,8 @@ const Slider = ({
   labelStyle,
 }: SliderProps) => {
   const { layout, fonts, gutters, common, borders, backgrounds } = useTheme();
-
+  const { t } = useTranslation('process');
+  const { isRTL } = useLanguageOrientation();
   let numericWidth: number;
 
   if (typeof width === 'number') {
@@ -90,7 +93,6 @@ const Slider = ({
       Extrapolate.CLAMP,
     ),
   );
-  const directionFactor = isRTL ? -1 : 1;
   const [currentValue, setCurrentValue] = useState(
     clamp(initialValue, min, max),
   );
@@ -120,9 +122,7 @@ const Slider = ({
         ctx.startX = translationX.value;
       },
       onActive: (event, ctx) => {
-        const invertedTranslation = isRTL
-          ? -event.translationX
-          : event.translationX;
+        const invertedTranslation = event.translationX;
         const newX = interpolate(
           ctx.startX + invertedTranslation,
           [0, numericWidth - BASE_MARKER_SIZE],
@@ -169,7 +169,7 @@ const Slider = ({
   );
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      transform: [{ translateX: directionFactor * translationX.value }],
+      transform: [{ translateX: translationX.value }],
     };
   });
 
@@ -229,7 +229,12 @@ const Slider = ({
 
       {!Number.isNaN(currentValue) && (
         <View
-          style={[layout.row, layout.justifyBetween, gutters.marginBottom_20]}>
+          style={[
+            layout.row,
+            layout.justifyBetween,
+            gutters.marginBottom_20,
+            isRTL && layout.rowReverse,
+          ]}>
           <Text
             style={[
               { fontSize: Dim.getHorizontalDimension(32) },
@@ -237,7 +242,7 @@ const Slider = ({
               fonts.bold,
               fonts.textLeft,
             ]}>
-            {[currentValue, 'Months'].join(' ')}
+            {[currentValue, t('LOAN_DETAILS.MONTHS')].join(' ')}
           </Text>
         </View>
       )}

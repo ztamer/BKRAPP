@@ -15,7 +15,7 @@ import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isIOS, isRTL } from '@/helpers/utils';
+import { isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import {
@@ -59,6 +59,7 @@ import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
   try {
@@ -126,7 +127,7 @@ const SelectComponent = ({
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
-          style={[{ flex: 0.9 }, layout.fullWidth]}>
+          style={[layout.fullWidth, { flex: value ? 1 : 0.9 }]}>
           {value || placeholder}
         </BaseText>
 
@@ -144,6 +145,7 @@ function MerchantDetailsScreen({
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -170,30 +172,40 @@ function MerchantDetailsScreen({
     merchantBranchDetails?.curriculumConfig
       ?.map?.(curriculum => ({
         key: curriculum.id,
-        value: curriculum.nameEn,
+        value: isRTL ? curriculum.nameAr : curriculum.nameEn,
       }))
       ?.sort((a, b) => a.value.localeCompare(b.value)) ?? [];
 
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum =>
-        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+        selectedCurriculum &&
+        (isRTL
+          ? curriculum.nameAr === selectedCurriculum
+          : curriculum.nameEn === selectedCurriculum),
     )
     ?.merchantConfig?.map(academicYear => ({
       key: academicYear.id,
-      value: academicYear.academicYear.nameEn,
+      value: isRTL
+        ? academicYear.academicYear.nameAr
+        : academicYear.academicYear.nameEn,
     }))
     ?.sort((a, b) => a.value.localeCompare(b.value));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum =>
-        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+        selectedCurriculum &&
+        (isRTL
+          ? curriculum.nameAr === selectedCurriculum
+          : curriculum.nameEn === selectedCurriculum),
     )
     ?.merchantConfig?.find(
       academicYear =>
         selectedAcademicYear &&
-        academicYear.academicYear.nameEn === selectedAcademicYear,
+        (isRTL
+          ? academicYear.academicYear.nameAr === selectedAcademicYear
+          : academicYear.academicYear.nameEn === selectedAcademicYear),
     );
 
   useEffect(() => {
@@ -682,7 +694,7 @@ function MerchantDetailsScreen({
                 {curriculums && (
                   <SelectComponent
                     label={t('OrganizationDetails.Academic_Levels')}
-                    placeholder={t('education_level')}
+                    placeholder={t('loan:education_level')}
                     value={selectedCurriculum}
                     onPress={() => educationLevelSheetRef.current?.present()}
                   />
