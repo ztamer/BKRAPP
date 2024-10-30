@@ -99,8 +99,7 @@ const PaymentSummary = ({
                     date: moment(installment?.repaymentDate).format('DD MMM'),
                   })}
                   value={formatCurrency(
-                    Number(installment.totalRepayment) -
-                      Number(installment.remainingPaymentAmount),
+                    Number(installment.remainingPaymentAmount),
                   )}
                 />
               ))}
