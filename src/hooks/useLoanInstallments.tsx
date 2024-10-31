@@ -81,8 +81,7 @@ const useLoanInstallments = () => {
     () =>
       loansToBePaid?.reduce(
         (partialSum, installment) =>
-          partialSum +
-          (installment.totalRepayment - installment.remainingPaymentAmount),
+          partialSum + installment.remainingPaymentAmount,
         0,
       ),
     [loansToBePaid],
