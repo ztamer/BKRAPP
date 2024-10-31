@@ -14,13 +14,16 @@ import { BottomSheetRefType } from '@/types/schemas/types';
 
 type GoBackBottomSheetProps = {
   onPress: () => void;
+  screenName?: string;
 };
+
 const GoBackBottomSheet = forwardRef<
   BottomSheetModalMethods,
   GoBackBottomSheetProps
->(({ onPress }, ref) => {
+>(({ onPress, screenName }, ref) => {
   const { t } = useTranslation(['loan', 'common']);
   const { gutters, layout, backgrounds, fonts } = useTheme();
+
   return (
     <BottomSheetContainer
       name={Modals.GO_BACK}
@@ -36,9 +39,10 @@ const GoBackBottomSheet = forwardRef<
         }}>
         <View style={[gutters.paddingHorizontal_16]}>
           <BaseText textAlign={'left'} style={[fonts.size_16, fonts.gray500]}>
-            {t('go_back_description')}
+            {screenName
+              ? t('go_back_description_with_screen', { screenName })
+              : t('go_back_description')}
           </BaseText>
-
           <View>
             <BaseButton
               label={t('common:GO_BACK')}
@@ -61,4 +65,5 @@ const GoBackBottomSheet = forwardRef<
     </BottomSheetContainer>
   );
 });
+
 export default GoBackBottomSheet;
