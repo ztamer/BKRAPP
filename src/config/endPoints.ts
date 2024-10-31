@@ -116,6 +116,16 @@ export const APIS = {
     },
   },
   PUBLIC: {
+    AUTH: {
+      RESET_USER_PASSWORD: {
+        url: `${API_BASIC_URL.PUBLIC_API}user/password`,
+        method: 'POST',
+      },
+      RESUME_RESET_PASSWORD: {
+        url: `${API_BASIC_URL.PUBLIC_API}user/password/resume`,
+        method: 'POST',
+      },
+    },
     LOOKUPS: {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',

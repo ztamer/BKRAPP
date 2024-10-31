@@ -44,6 +44,7 @@ function* resumeResetPassword(data: AnyAction): Generator<any, any, any> {
       yield authLocalService.resumeResetPassword(
         data.payload as ResumeResetPassPayload,
       );
+
     yield put(resumeResetPasswordSuccess(resumeResetPasswordResponse));
   } catch (e) {
     yield put(resumeResetPasswordError(e));

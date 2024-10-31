@@ -7,4 +7,5 @@ export type ResumeResetPassPayload = {
   key: string;
   password: string;
   passwordConfirmed: string;
+  clazz: string;
 };
