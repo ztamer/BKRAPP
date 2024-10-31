@@ -65,6 +65,7 @@ import TotalLoanAmountBottomSheet from './BottomSheets/TotalLoanAmountBottomShee
 import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBottomSheet';
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -108,8 +109,15 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const isFocused = useIsFocused();
-  const { t } = useTranslation(['common', 'loan', 'merchant', 'formio']);
+  const { t } = useTranslation([
+    'common',
+    'loan',
+    'merchant',
+    'formio',
+    'process',
+  ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -123,6 +131,7 @@ const LoanSimulationScreen = ({
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [shouldGoBack, setShouldGoBack] = useState(false);
+  const [backScreenName, setBackScreenName] = useState<string>();
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -426,7 +435,12 @@ const LoanSimulationScreen = ({
     currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
       ? () => {
           triggerGoBack?.current?.present();
-          setShouldGoBack(true);
+          if (isUserAuthenticated) {
+            setShouldGoBack(true);
+            setBackScreenName(t('process:LOAN_DETAILS.title'));
+          } else {
+            setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
+          }
         }
       : undefined;
 
@@ -594,6 +608,7 @@ const LoanSimulationScreen = ({
         />
         <GoBackBottomSheet
           ref={triggerGoBack}
+          screenName={backScreenName}
           onPress={() => {
             dispatch(
               BusinessProcessModule.actions.continueProcessAction({
