@@ -57,7 +57,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  console.log('TEST', t('try_loan_title'));
 
   useEffect(() => {
     if (
