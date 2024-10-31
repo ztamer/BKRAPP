@@ -46,6 +46,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           source={{
             uri: `data:image/png;base64,${imageData.content}`,
             priority: FastImage.priority.normal,
+            cache: FastImage.cacheControl.immutable,
           }}
           style={[styles.image, borders.rounded_8]}
           onError={() => {
