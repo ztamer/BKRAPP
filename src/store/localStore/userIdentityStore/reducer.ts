@@ -4,6 +4,7 @@ import { AnyAction } from 'redux';
 import {
   CLEAR_OTP_DATA,
   CLEAR_USER_DATA,
+  DISABLE_CHANGE_RECIPIENT,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -65,6 +66,7 @@ const initialState = {
   taskData: null,
   finalLoader: false,
   otpModalShown: false,
+  disableChangeRecipient: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -224,6 +226,9 @@ export const UserIdentityReducer = produce(
 
       case CLEAR_USER_DATA:
         draft.userData = null;
+        break;
+      case DISABLE_CHANGE_RECIPIENT:
+        draft.disableChangeRecipient = action.payload;
         break;
 
       default:

@@ -58,3 +58,7 @@ export const getFinalLoaderSelector = (state: any) => {
 export const getOtpModalShownSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.otpModalShown;
 };
+
+export const getDisableChangeRecipientSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.disableChangeRecipient;
+};

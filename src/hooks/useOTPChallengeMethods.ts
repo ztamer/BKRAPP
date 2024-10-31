@@ -43,6 +43,9 @@ const useOTPChallengeMethods = () => {
   const isOTPValidationLoading = useSelector(
     CommonModule.selectors.getValidateChallengeLoader,
   );
+  const isChangeRecipientDisabled = useSelector(
+    UserIdentityModule.selectors.getDisableChangeRecipientSelector,
+  );
 
   const expiryPeriod = otpChallenge?.initialResponse?.expiryPeriod;
 
@@ -168,6 +171,7 @@ const useOTPChallengeMethods = () => {
     expiryPeriod,
     handleCancel,
     isOtpModalShown,
+    isChangeRecipientDisabled,
   };
 };
 
