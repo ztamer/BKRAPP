@@ -33,6 +33,8 @@ export type ApplicationStackParamList = {
   [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN]: undefined;
+  [Pages.RESET_PASSWORD]: undefined;
+  [Pages.CHANGE_PASSWORD_FORM_SCREEN]: undefined;
 };
 
 export type OnboardingFeedbackStackParamList = {

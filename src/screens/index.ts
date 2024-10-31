@@ -33,3 +33,5 @@ export { default as SearchMerchant } from './SearchMerchant/SearchMerchant';
 export { default as TermsAndConditionsScreen } from './TermsAndConditions/TermsAndConditions';
 export { default as TipsScreen } from './Tips/TipsScreen';
 export { default as WelcomeScreen } from './Welcome/WelcomeScreen';
+export { default as ResetPasswordScreen } from './ResetPassword/ResetPasswordScreen';
+export { default as ChangePasswordFormScreen } from './ResetPassword/ChangePasswordFormScreen';

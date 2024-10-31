@@ -95,5 +95,14 @@
     "change_email_title": "Change email address",
     "change_number_description": "Enter the correct mobile number to receive an OTP.",
     "change_email_description": "سوف تتلقى كلمة السر لمرة واحدة (OTP) على البريد الإلكتروني الذي أدخلته للتحقق من عنوان بريدك الإلكتروني الجديد."
+  },
+  "ResetPasswordScreen": {
+    "title": "نسيت كلمة المرور",
+    "input_title": "أدخل رقم الجوال المسجل",
+    "input_hint": "أدخل رقم جوالك",
+    "input_description": "سيتم إرسال رمز OTP إلى رقمك لإعادة تعيين كلمة المرور.",
+    "button_title": "إرسال OTP",
+    "mobile_number_validation": "يجب أن يكون رقم الجوال 11 رقمًا يبدأ بـ 01",
+    "mobile_required": "رقم الجوال مطلوب"
   }
 }

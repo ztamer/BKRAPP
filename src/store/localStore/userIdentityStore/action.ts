@@ -1,6 +1,7 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import {
   CLEAR_USER_DATA,
+  DISABLE_CHANGE_RECIPIENT,
   FETCH_DOCUMENT,
   FETCH_DOCUMENT_ERROR,
   FETCH_DOCUMENT_SUCCESS,
@@ -240,4 +241,9 @@ export const clearUserDataAction = () => ({
 export const toggleOtpModalAction = (data: boolean) => ({
   type: TOGGLE_OTP_MODAL,
   payload: data,
+});
+
+export const disableChangeRecipientAction = (value: boolean) => ({
+  type: DISABLE_CHANGE_RECIPIENT,
+  payload: value,
 });

@@ -19,6 +19,7 @@ import {
   UserIdentityModule,
   LookupModule,
   PaymentCardsModule,
+  AuthLocalModule,
 } from './localStore';
 
 /**
@@ -43,6 +44,7 @@ const activeModules = [
   OffersModule.moduleInstance,
   LookupModule.LookupModuleInstance,
   PaymentCardsModule.PaymentCardsModuleInstance,
+  AuthLocalModule.AuthLocalModuleInstance,
 ];
 
 export default activeModules;
