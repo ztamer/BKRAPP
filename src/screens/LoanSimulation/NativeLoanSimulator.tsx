@@ -290,6 +290,7 @@ const NativeLoanSimulator = ({
                   fonts.textLeft,
                   fonts.regular,
                   gutters.marginVertical_5,
+                  isRTL && fonts.textRight,
                   { color: '#565656' },
                 ]}>
                 {t('SimulatorScreen.Loan_Amount')}
@@ -668,7 +669,7 @@ const NativeLoanSimulator = ({
                   layout.row,
                   gutters.marginHorizontal_16,
                   gutters.columnGap_5,
-                  { alignItems: 'center' },
+                  isRTL && layout.rowReverse,
                 ]}>
                 <Text
                   style={[
