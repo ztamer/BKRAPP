@@ -15,7 +15,7 @@ import {
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -24,7 +24,7 @@ import DeletePaymentCard from './modals/DeletePaymentCard';
 import UpdatePaymentCard from './modals/UpdatePaymentCard';
 import NoSavedCards from './NoSavedCards';
 
-const SavedCardsScreen = ({}: AppScreenProps<Pages.SAVED_CARDS_SCREEN>) => {
+const SavedCardsScreen: FC<AppScreenProps<Pages.SAVED_CARDS_SCREEN>> = () => {
   const { t } = useTranslation(['profile']);
   const { gutters, layout, colors } = useTheme();
   const dispatch = useDispatch();
