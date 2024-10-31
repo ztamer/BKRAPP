@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { useRef } from 'react';
+import { View } from 'react-native';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { useTheme } from '@/theme';
 import {
@@ -50,8 +50,6 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
 
   const scanConfirmRef = useRef<BottomSheetModal>(null);
 
-  const [isLoading] = useState<boolean>(false);
-
   const token = useSelector(getValifyTokenSelector);
 
   const onScanHandle = () => {
@@ -71,73 +69,64 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
 
   return (
     <SafeScreen title={t('common:APPLICANT_DETAILS')}>
-      {isLoading ? (
-        <View style={[layout.flex_1, layout.center]}>
-          <ActivityIndicator size={'large'} />
+      <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
+        <View style={{ paddingHorizontal: 20 }}>
+          <Stepper steps={steps} />
         </View>
-      ) : (
-        <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
-          <View style={{ paddingHorizontal: 20 }}>
-            <Stepper steps={steps} />
-          </View>
-          <View style={[gutters.marginVertical_20]}>
-            <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
-              <BaseText variant={TextVariant.H1} textAlign={'left'}>
-                {t('scanner:subtitle')}
+        <View style={[gutters.marginVertical_20]}>
+          <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
+            <BaseText variant={TextVariant.H1} textAlign={'left'}>
+              {t('scanner:subtitle')}
+            </BaseText>
+            <BaseText
+              variant={TextVariant.M}
+              color={'gray200'}
+              textAlign={'left'}>
+              {t('scanner:description')}
+            </BaseText>
+            <View
+              style={[
+                layout.row,
+                layout.justifyStart,
+                borders.rounded_12,
+                gutters.paddingVertical_12,
+                gutters.marginTop_20,
+                { backgroundColor: colors.primaryLight100 },
+              ]}>
+              <LightIcon style={gutters.marginHorizontal_12} />
+              <BaseText variant={TextVariant.M}>
+                {t('common:identityScanner.WELL_PLACE')}
               </BaseText>
-              <BaseText
-                variant={TextVariant.M}
-                color={'gray200'}
-                textAlign={'left'}>
-                {t('scanner:description')}
-              </BaseText>
-              <View
-                style={[
-                  layout.row,
-                  layout.justifyStart,
-                  borders.rounded_12,
-                  gutters.paddingVertical_12,
-                  gutters.marginTop_20,
-                  { backgroundColor: colors.primaryLight100 },
-                ]}>
-                <LightIcon style={gutters.marginHorizontal_12} />
-                <BaseText variant={TextVariant.M}>
-                  {t('common:identityScanner.WELL_PLACE')}
-                </BaseText>
-              </View>
             </View>
           </View>
-
-          <View
-            style={[
-              gutters.marginBottom_40,
-              {
-                flex: 1,
-                justifyContent: 'flex-end',
-                alignItems: 'center',
-              },
-            ]}>
-            <BaseButton
-              type={'darkPrimary'}
-              style={[borders.rounded_24, gutters.marginHorizontal_10]}
-              onPress={() => {
-                scanConfirmRef.current?.present();
-              }}
-              label={t('scanner:scanBtn')}
-              width={moderateScale(320)}
-              height={moderateScale(55)}
-              labelStyle={[{ color: '#C3D72D' }]}
-              withShadow
-              leftIcon={
-                <ScanIcon
-                  width={moderateScale(18)}
-                  height={moderateScale(18)}
-                />
-              }
-            />
-          </View>
         </View>
-      )}
+
+        <View
+          style={[
+            gutters.marginBottom_40,
+            {
+              flex: 1,
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+            },
+          ]}>
+          <BaseButton
+            type={'darkPrimary'}
+            style={[borders.rounded_24, gutters.marginHorizontal_10]}
+            onPress={() => {
+              scanConfirmRef.current?.present();
+            }}
+            label={t('scanner:scanBtn')}
+            width={moderateScale(320)}
+            height={moderateScale(55)}
+            labelStyle={[{ color: '#C3D72D' }]}
+            withShadow
+            leftIcon={
+              <ScanIcon width={moderateScale(18)} height={moderateScale(18)} />
+            }
+          />
+        </View>
+      </View>
 
       <BottomSheetContainer
         name={Modals.SCAN_CONFIRM}

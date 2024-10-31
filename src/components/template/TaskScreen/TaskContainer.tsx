@@ -7,7 +7,7 @@ import { OnboardingForms } from '@/enums/Workflows';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
 import { TaskView } from '@/components/molecules';
-import { mapMaritalStatus } from '@/enums/MaritalStatuses';
+import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 
 interface DetailsProps {
   task: BusinessProcessModule.types.Task;
@@ -68,7 +68,12 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     if (data.form_updated_governorate === data.form_governorate) {
       delete data['form_updated_governorate'];
     }
-    if (data.form_marital_status) {
+    if (
+      data.form_marital_status &&
+      !Object.values(MARITAL_STATUSES).includes(
+        data.form_marital_status as MARITAL_STATUSES,
+      )
+    ) {
       data['form_marital_status'] = mapMaritalStatus(
         data.form_marital_status as string,
       );

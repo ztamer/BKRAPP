@@ -122,6 +122,7 @@ const LoanSimulationScreen = ({
   const triggerGoBack = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
+  const [shouldGoBack, setShouldGoBack] = useState(false);
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -193,6 +194,7 @@ const LoanSimulationScreen = ({
     setLoanRequestMapper,
     maritalStatus,
     newReceivedData,
+    addressData,
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
@@ -402,7 +404,12 @@ const LoanSimulationScreen = ({
     }, 500);
   };
 
-  const updateAddressData = (values: Record<string, string>) => {
+  const updateAddressData = (values: {
+    form_updated_governorate?: string | undefined;
+    form_updated_police_station?: string | undefined;
+    form_updated_street?: string | undefined;
+    form_address_on_id: string;
+  }) => {
     setAddressData(values);
     editAddressRef?.current?.close();
   };
@@ -411,6 +418,15 @@ const LoanSimulationScreen = ({
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       ? () => {
           triggerGoBack?.current?.present();
+        }
+      : undefined;
+
+  const customCloseAction =
+    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+    currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+      ? () => {
+          triggerGoBack?.current?.present();
+          setShouldGoBack(true);
         }
       : undefined;
 
@@ -504,6 +520,7 @@ const LoanSimulationScreen = ({
           currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
         }
         customBackAction={customBackAction}
+        customCloseAction={customCloseAction}
         isDisplayingBottomSheet>
         {children}
 
@@ -518,9 +535,17 @@ const LoanSimulationScreen = ({
         <InterestRateBottomSheet ref={triggerInterestRate} />
         <EditAddressBottomSheet
           ref={editAddressRef}
-          defaultGov={task?.data?.form_governorate}
-          defaultArea={task?.data?.form_police_station}
-          defaultStreet={task?.data?.form_street}
+          defaultGov={
+            addressData?.form_updated_governorate ??
+            task?.data?.form_governorate
+          }
+          defaultArea={
+            addressData?.form_updated_police_station ??
+            task?.data?.form_police_station
+          }
+          defaultStreet={
+            addressData?.form_updated_street ?? task?.data?.form_street
+          }
           governorateList={governorateList}
           updateAddressData={updateAddressData}
         />
@@ -585,6 +610,9 @@ const LoanSimulationScreen = ({
                 id: task && task?.taskId,
               }),
             );
+            if (shouldGoBack) {
+              navigation.pop();
+            }
           }}
         />
       </SafeScreen>

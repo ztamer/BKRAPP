@@ -18,7 +18,7 @@ import { useSelector } from 'react-redux';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 
 interface IUseApplicantDetailsSelectDataProps {
-  newReceivedData: Record<string, any>;
+  newReceivedData: Record<string, any> | undefined;
   setLoanRequestMapper: Dispatch<SetStateAction<Record<string, any>>>;
 }
 

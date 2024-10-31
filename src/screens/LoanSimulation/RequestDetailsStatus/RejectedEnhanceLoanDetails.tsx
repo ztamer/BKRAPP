@@ -35,6 +35,12 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
     getInactiveLoanForm(dispatch);
   }, []);
 
+  useEffect(() => {
+    if (task) {
+      dispatch(BusinessProcessModule.actions.getProcessTaskSuccessAction(task));
+    }
+  }, [task]);
+
   const selectPaymentPlan = () => {
     if (!task) {
       return;
