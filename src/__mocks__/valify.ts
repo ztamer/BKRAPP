@@ -22,7 +22,7 @@ const userData: OCRResponseRoot = {
         governorate: 'الإسكندرية',
         husbandName: '',
         isRootOfTrustCompatible: true,
-        maritalStatus: 'M',
+        maritalStatus: 'أنسة',
         policeStation: 'اول المنتزه',
         profession: 'بكالوريوس تجارة',
         releaseDate: '2021/07',

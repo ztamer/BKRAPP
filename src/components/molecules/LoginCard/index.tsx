@@ -6,6 +6,10 @@ import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { BaseButton } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import Animated, {
+  LightSpeedInLeft,
+  LightSpeedOutLeft,
+} from 'react-native-reanimated';
 
 interface LoginCardProps {
   extraStyle?: StyleProp<ViewStyle>;
@@ -21,7 +25,7 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
   const { isRTL } = useLanguageOrientation();
 
   return (
-    <View
+    <Animated.View
       style={[
         borders.rounded_20,
         layout.flex_1,
@@ -36,7 +40,9 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
         borders.roundedTopStart_20,
         backgrounds.primaryLight500,
         extraStyle,
-      ]}>
+      ]}
+      entering={LightSpeedInLeft}
+      exiting={LightSpeedOutLeft}>
       <View
         style={[
           layout.row,
@@ -69,7 +75,7 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
           labelStyle={[{ color: '#C3D72D', paddingHorizontal: isRTL ? 5 : 0 }]}
         />
       </View>
-    </View>
+    </Animated.View>
   );
 };
 export default LoginCard;

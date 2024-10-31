@@ -31,6 +31,11 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
       }
 
       if (!url.toString().includes('logout')) {
+        if (url.includes('reset-password')) {
+          if (navigationRef.current?.isReady()) {
+            navigationRef.current?.navigate(Pages.RESET_PASSWORD);
+          }
+        }
         if (url.includes('code') && url.includes('state')) {
           const queryParams = globalApplicationContext.parseUrlQueryParams(url);
 

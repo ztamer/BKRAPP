@@ -8,11 +8,18 @@ import {
   PendingIcon,
   ScheduledIcon,
 } from '@/components/atoms/Icons';
-import { Dim } from '@/helpers/dim';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
-import React, { ReactNode, useMemo } from 'react';
+import React, { FC, ReactNode, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { View, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  StyleProp,
+  ViewStyle,
+  DimensionValue,
+} from 'react-native';
 
 export enum AlertCardStatusEnum {
   SUCCESS = 'SUCCESS',
@@ -48,6 +55,7 @@ const AlertCard: React.FC<AlertCardProps> = ({
 }) => {
   const { gutters, layout, borders, backgrounds, colors } = useTheme();
   const { t } = useTranslation(['loan']);
+
   const AlertConfig: {
     [x: string]: {
       Icon: any;
@@ -85,6 +93,7 @@ const AlertCard: React.FC<AlertCardProps> = ({
     () => AlertConfig[status],
     [status],
   );
+
   return (
     <TouchableOpacity
       style={[layout.fullWidth]}
@@ -146,4 +155,18 @@ const AlertCard: React.FC<AlertCardProps> = ({
     </TouchableOpacity>
   );
 };
+
+export const LoanCardSkeleton: FC = () => {
+  const { borders, gutters, layout } = useTheme();
+
+  return (
+    <View style={[borders.rounded_24, gutters.padding_20]}>
+      <SkeletonCard
+        height={moderateScale(120)}
+        width={layout.fullWidth as unknown as DimensionValue}
+      />
+    </View>
+  );
+};
+
 export default AlertCard;

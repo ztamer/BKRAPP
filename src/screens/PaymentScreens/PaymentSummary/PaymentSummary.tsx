@@ -86,7 +86,7 @@ const PaymentSummary = ({
               <Closure
                 label={t('make_payment.fees.outstanding_interest')}
                 value={formatCurrency(
-                  selectedEarlySettlementDetails?.principalAmount,
+                  selectedEarlySettlementDetails?.interestAmount,
                 )}
               />
             </>
@@ -99,8 +99,7 @@ const PaymentSummary = ({
                     date: moment(installment?.repaymentDate).format('DD MMM'),
                   })}
                   value={formatCurrency(
-                    Number(installment.totalRepayment) -
-                      Number(installment.remainingPaymentAmount),
+                    Number(installment.remainingPaymentAmount),
                   )}
                 />
               ))}

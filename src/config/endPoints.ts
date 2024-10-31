@@ -116,6 +116,16 @@ export const APIS = {
     },
   },
   PUBLIC: {
+    AUTH: {
+      RESET_USER_PASSWORD: {
+        url: `${API_BASIC_URL.PUBLIC_API}user/password`,
+        method: 'POST',
+      },
+      RESUME_RESET_PASSWORD: {
+        url: `${API_BASIC_URL.PUBLIC_API}user/password/resume`,
+        method: 'POST',
+      },
+    },
     LOOKUPS: {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
@@ -466,9 +476,16 @@ export const APIS = {
       },
     },
     ACTIVE_ONBOARDING: {
-      url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
-      method: 'GET',
-      useMock: false,
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
+        method: 'GET',
+        useMock: false,
+      },
+      SECURE: {
+        url: `${API_BASIC_URL.SECURED_API}check/active-onboarding`,
+        method: 'GET',
+        useMock: false,
+      },
     },
     IS_USER_DEVICE: {
       url: `${API_BASIC_URL.PUBLIC_API}check/is-user-device`,

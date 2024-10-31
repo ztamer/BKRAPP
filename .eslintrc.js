@@ -100,7 +100,7 @@ module.exports = {
     'react/jsx-props-no-spreading': 'off',
     'import/prefer-default-export': 'off',
     'import/no-cycle': 'off',
-    'no-empty-pattern': 'off',
+    'no-empty-pattern': 'error',
     'import/no-extraneous-dependencies': 'off',
     'react/function-component-definition': 'off',
     'react/display-name': 'off',

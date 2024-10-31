@@ -17,17 +17,20 @@ import { formatCurrency, isRTL } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { useTranslation } from 'react-i18next';
+import useTimeout from '@/hooks/useTimeout';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation('process');
+  const setTimeout = useTimeout();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const currentLoanRequest = useSelector(getLoanRequestSelector);
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
   const amountApplied: number =
     currentLoanRequest?.principalApprovedAmount ??
@@ -38,9 +41,10 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
     if (
       task?.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
+      JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
+      const { taskId } = task;
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
         dispatch(
@@ -53,9 +57,9 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             },
             queryParams: {
               processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task?.taskId,
+              taskId,
             },
-            id: task?.taskId,
+            id: taskId,
           }),
         );
       }, 300);
@@ -74,24 +78,28 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
     if (
       task?.form &&
       typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
+      JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      dispatch(
-        BusinessProcessModule.actions.continueProcessAction({
-          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          request: {
-            additionalData: {
-              plan: 'false',
-            },
-          },
-          queryParams: {
+      const { taskId } = task;
+      dispatch(BusinessProcessModule.actions.clearTask());
+      setTimeout(() => {
+        dispatch(
+          BusinessProcessModule.actions.continueProcessAction({
             processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            taskId: task.taskId,
-          },
-          id: task.taskId,
-        }),
-      );
+            request: {
+              additionalData: {
+                plan: 'false',
+              },
+            },
+            queryParams: {
+              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+              taskId,
+            },
+            id: taskId,
+          }),
+        );
+      }, 300);
     }
 
     enhanceBottomSheetRef.current?.close();

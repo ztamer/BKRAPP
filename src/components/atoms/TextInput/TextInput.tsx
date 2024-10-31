@@ -97,6 +97,8 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
       style: [
+        props?.customStyle?.text,
+        props.isError && fonts.textError,
         fonts.size_16,
         layout.flex_1,
         fonts.bold,
@@ -105,8 +107,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         {
           fontWeight: '100',
         },
-        props?.customStyle?.text,
-        props.isError && fonts.textError,
         props.multiline && [
           gutters.marginVertical_10,
           { height: TEXT_MULTILINE_HEIGHT },
@@ -202,8 +202,9 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               fonts.size_10,
               fonts.textDark,
               fonts.textError,
-              gutters.marginTop_10,
-              gutters.marginLeft_20,
+              fonts.regular,
+              fonts.size_14,
+
               props.errorTextStyle,
             ]}>
             {props.errorMessage}

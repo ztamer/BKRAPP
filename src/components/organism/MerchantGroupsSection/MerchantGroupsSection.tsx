@@ -4,7 +4,6 @@ import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-
 import i18next from 'i18next/index';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { useTheme } from '@/theme';
@@ -16,6 +15,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
 import { useIsFocused } from '@react-navigation/native';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import Animated, {
+  Easing,
+  FadeInRight,
+  FadeOutRight,
+} from 'react-native-reanimated';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -64,11 +68,19 @@ const MerchantGroupsSection = ({
   };
 
   return (
-    <View style={[layout.flex_1, style]}>
+    <Animated.View
+      style={[layout.flex_1, style]}
+      entering={FadeInRight.delay(500)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}
+      exiting={FadeOutRight.delay(500)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}>
       {withTitle && (
         <BaseText
           variant={TextVariant.XL}
           weight={TextWeight.Bold}
+          style={{ alignSelf: !isRTL ? 'flex-start' : 'flex-end' }}
           textAlign={isRTL ? 'right' : 'left'}>
           {t('ExplorePerCategory')}
         </BaseText>
@@ -76,7 +88,7 @@ const MerchantGroupsSection = ({
       <View
         style={{
           display: 'flex',
-          flexDirection: 'row',
+          flexDirection: isRTL ? 'row-reverse' : 'row',
           columnGap: moderateScale(11),
           rowGap: moderateScale(12),
           flexWrap: 'wrap',
@@ -104,24 +116,26 @@ const MerchantGroupsSection = ({
                   layout.justifyBetween,
                   gutters.padding_10,
                   { alignItems: 'center' },
+                  isRTL && { flexDirection: 'row-reverse' },
                 ]}>
                 <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                   {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                     item?.title?.[Languages.AR]}
                 </BaseText>
-                <ArrowLineRight />
+                <ArrowLineRight scaleX={isRTL ? -1 : 1} />
               </View>
               <View
                 style={{
                   flex: 1,
                   justifyContent: 'flex-end',
-                  alignItems: 'flex-end',
+                  alignItems: isRTL ? 'flex-start' : 'flex-end',
                 }}>
                 <ImageVariant
                   source={getMerchantImage(item.key)}
                   style={{
                     objectFit: 'fill',
-                    width: '90%',
+                    width: '100%',
+
                     borderBottomRightRadius: 20,
                   }}
                 />
@@ -130,7 +144,7 @@ const MerchantGroupsSection = ({
           </TouchableOpacity>
         ))}
       </View>
-    </View>
+    </Animated.View>
   );
 };
 

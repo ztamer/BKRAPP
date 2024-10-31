@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import React, { FC, useEffect, useRef, useState } from 'react';
+import { DimensionValue, StyleProp, Text, View, ViewStyle } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { arrayOfNumbers } from '@/helpers/utils';
 import { useTheme } from '@/theme';
@@ -7,7 +7,12 @@ import Carousel, {
   ICarouselInstance,
   TCarouselProps,
 } from 'react-native-reanimated-carousel';
-import { useSharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeInRight,
+  FadeOutRight,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
 import { BaseButton } from '@/components/atoms';
@@ -15,10 +20,14 @@ import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { useDispatch, useSelector } from 'react-redux';
 import { getOffersAction } from '@/store/localStore/lookups/action';
-import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import {
+  isGettingGovernorateSelector,
+  offersListSelector,
+} from '@/store/localStore/lookups/selectors';
 import { Offers } from '@/types/schemas/lookups';
 import RenderHTML from 'react-native-render-html';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -30,13 +39,13 @@ type CheckNowProps = {
   style?: StyleProp<ViewStyle>[];
 };
 
-const BestDealsSection = ({
+const BestDealsSection: FC<CheckNowProps> = ({
   onPress,
   showDetailsSection = true,
   showPagination = false,
   exploreMoreBtn = true,
   style,
-}: CheckNowProps) => {
+}) => {
   const dispatch = useDispatch();
   const { fonts, gutters, layout, borders, backgrounds, images, colors } =
     useTheme();
@@ -48,6 +57,9 @@ const BestDealsSection = ({
   const { t } = useTranslation(['common', 'home']);
 
   const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
+  const isOffersListLoading: boolean = useSelector(
+    isGettingGovernorateSelector,
+  );
 
   useEffect(() => {
     dispatch(getOffersAction());
@@ -57,7 +69,11 @@ const BestDealsSection = ({
     return (
       <View
         key={`best-deals-pagination-event-${item}`}
-        style={[layout.flex_1, gutters.paddingHorizontal_20]}>
+        style={[
+          layout.flex_1,
+          gutters.paddingHorizontal_20,
+          isRTL && { transform: [{ scaleX: -1 }] },
+        ]}>
         {offersList && offersList[item] && showDetailsSection && (
           <View
             testID={`${TestIDs.SHOW_DETAILS_SECTION}-${item}`}
@@ -65,6 +81,7 @@ const BestDealsSection = ({
               backgrounds.primary,
               layout.fullHeight,
               borders.rounded_16,
+              isRTL && { flexDirection: 'row-reverse' },
             ]}>
             <ImageVariant
               source={images.common.offerImg}
@@ -82,6 +99,7 @@ const BestDealsSection = ({
                 layout.fullHeight,
                 gutters.paddingVertical_12,
                 gutters.paddingHorizontal_16,
+                isRTL && { alignItems: 'flex-end' },
               ]}>
               <View style={[layout.justifyBetween, { columnGap: 8 }]}>
                 <Text
@@ -90,6 +108,7 @@ const BestDealsSection = ({
                     fonts.size_18,
                     fonts.textLight,
                     { lineHeight: moderateScale(32) },
+                    { textAlign: isRTL ? 'right' : 'left' },
                   ]}>
                   {isRTL
                     ? offersList[item].title?.ar
@@ -101,8 +120,9 @@ const BestDealsSection = ({
                     fontSize: moderateScale(14),
                     lineHeight: moderateScale(24),
                     fontFamily: 'IBMPlexSans-Regular',
-                    textAlign: 'left',
                     width: '73%',
+                    textAlign: isRTL ? 'right' : 'left',
+                    alignSelf: isRTL ? 'flex-end' : 'flex-start',
                     height: moderateScale(74),
                   }}
                   contentWidth={Dim.getFullWidth() - 40}
@@ -129,12 +149,47 @@ const BestDealsSection = ({
     );
   };
 
-  return (
-    offersList?.length > 0 && (
-      <View style={[style]}>
+  if (isOffersListLoading) {
+    return (
+      <View style={[borders.rounded_24, gutters.padding_30]}>
+        <SkeletonCard
+          height={moderateScale(150)}
+          width={layout.fullWidth as unknown as DimensionValue}
+        />
+        <View
+          style={[layout.row, layout.justifyCenter, gutters.marginVertical_10]}>
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+          <SkeletonCard
+            height={moderateScale(30)}
+            width={moderateScale(30)}
+            style={gutters.marginHorizontal_5}
+          />
+        </View>
+      </View>
+    );
+  }
+
+  if (offersList?.length > 0) {
+    return (
+      <Animated.View
+        style={[style]}
+        entering={FadeInRight.delay(100)
+          .duration(300)
+          .easing(Easing.inOut(Easing.quad))}
+        exiting={FadeOutRight.delay(100)
+          .duration(300)
+          .easing(Easing.inOut(Easing.quad))}>
         <View>
           <Carousel
-            style={{ padding: 0, margin: 0 }}
             testID={TestIDs.CAROUSEL}
             ref={carouselRef}
             loop={false}
@@ -149,6 +204,12 @@ const BestDealsSection = ({
             modeConfig={{
               parallaxScrollingScale: 1,
               parallaxScrollingOffset: 1,
+            }}
+            style={{
+              padding: 0,
+              margin: 0,
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+              transform: isRTL ? [{ scaleX: -1 }] : [{ scaleX: 1 }],
             }}
             onScrollEnd={index => {
               if (offersList.length <= 2) {
@@ -174,9 +235,11 @@ const BestDealsSection = ({
             />
           </View>
         )}
-      </View>
-    )
-  );
+      </Animated.View>
+    );
+  }
+
+  return null;
 };
 
 export default BestDealsSection;

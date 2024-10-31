@@ -25,10 +25,10 @@ export const exceptionProcessErrorEnum: {
 };
 
 export const exitReasons = [
-  'governorate_blacklist',
-  'nid_not_valid',
-  'user_already_exist',
-  'aml_blacklist',
+  ProcessErrorEnum.governorateBlacklist,
+  ProcessErrorEnum.nidNotValid,
+  ProcessErrorEnum.userAlreadyExist,
+  ProcessErrorEnum.amlBlacklist,
 ];
 
 export const businessCodes = [

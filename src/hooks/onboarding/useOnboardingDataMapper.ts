@@ -14,21 +14,26 @@ import { useCurrentUser } from '../useCurrentUser';
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
+  const { isUserAuthenticated } = useCurrentUser();
+
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
-  const [addressData, setAddressData] = useState<Record<string, string> | null>(
-    null,
-  );
-  const [newReceivedData, setNewReceivedData] = useState<any>();
+  const [addressData, setAddressData] = useState<{
+    form_updated_governorate?: string | undefined;
+    form_updated_police_station?: string | undefined;
+    form_updated_street?: string | undefined;
+    form_address_on_id: string;
+  } | null>(null);
+  const [newReceivedData, setNewReceivedData] = useState<
+    Record<string, any> | undefined
+  >();
+  const [loanRequestMapper, setLoanRequestMapper] =
+    useState<Record<string, any>>();
 
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const { factorIntervalMapper, factorMapper, formulasMapper } =
     useCalculatorConfig();
   const levelDetails = useSelector(getSelectedMerchantSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
-  const { isUserAuthenticated } = useCurrentUser();
-
-  const [loanRequestMapper, setLoanRequestMapper] =
-    useState<Record<string, any>>();
 
   useEffect(() => {
     setLoanRequestMapper({
@@ -48,13 +53,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         'S',
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount,
-      form_street: addressData?.form_street || task?.data?.form_street || '',
-      form_governorate:
-        addressData?.form_governorate || task?.data?.form_governorate || '',
-      form_police_station:
-        addressData?.form_police_station ||
-        task?.data?.form_police_station ||
-        '',
+      form_street: task?.data?.form_street || '',
+      form_governorate: task?.data?.form_governorate || '',
+      form_police_station: task?.data?.form_police_station || '',
       school_fees: Math.min(
         Number(
           newReceivedData?.data?.school_fees ??
@@ -132,7 +133,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         transactionIdFront: ocrResult.transactionIdFront || '',
         transactionIdBack: ocrResult.transactionIdBack || '',
         nbr_dependents: task?.data?.nbr_dependents || 0,
-        form_marital_status: task?.data?.form_marital_status || '',
+        form_marital_status:
+          ocrResult.maritalStatus || task?.data?.form_marital_status || '',
       }));
       dispatch(clearUserDataAction());
     }
@@ -182,7 +184,6 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         newReceivedData?.data?.nbr_dependents ||
         Number(task?.data?.nbr_dependents ?? 0),
       tenor: newReceivedData?.data?.tenor,
-      form_marital_status: task?.data?.form_marital_status || '',
       form_updated_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
@@ -210,10 +211,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   return {
     loanRequestMapper,
     setLoanRequestMapper,
-    maritalStatus,
     newReceivedData,
-    setAddressData,
+    maritalStatus,
     setMaritalStatus,
+    addressData,
+    setAddressData,
     handleCustomEvent,
   };
 };

@@ -18,13 +18,14 @@ const EditAddressBottomSheet = forwardRef<
   EditAddressBottomSheetProps
 >((props, ref) => {
   const { t } = useTranslation(['loan']);
+
   return (
     <BottomSheetContainer
       name={Modals.EDIT_ADDRESS}
       ref={ref}
       enableDismissOnClose
       onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
-      snapPoints={['72%']}>
+      snapPoints={['75%']}>
       <CombinedHeaderLayout
         isLoading={false}
         handleClose={() => (ref as BottomSheetRefType)?.current?.close()}

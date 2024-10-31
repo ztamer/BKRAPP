@@ -14,7 +14,10 @@ import { moderateScale } from '@/helpers/dim';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
 import { AlertModule } from '@/store/localStore';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
-import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import {
+  getLoanRequestSelector,
+  getLoaderSelector,
+} from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { IMerchantType } from '@/types/schemas/merchant';
@@ -30,26 +33,30 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
 import { LoanRequest } from '@/types/schemas/loan';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
+import { useMMKVBoolean } from 'react-native-mmkv';
+import { StorageKeys } from '@/enums/StorageKeys';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation('home');
   const isFocused = useIsFocused();
+  const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
   useNetworkConnectivity();
-  const { loansList } = useGetLoansMethods();
+  const { loansList, isLoanListLoading } = useGetLoansMethods();
 
   const { isUserAuthenticated } = useCurrentUser();
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
+  const isLoanRequestLoading: boolean = useSelector(getLoaderSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  console.log('TEST', t('try_loan_title'));
 
   useEffect(() => {
     if (
@@ -87,6 +94,8 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           message: 'An error has occurred while logging in. Please try again',
         }),
       );
+
+      setIsLoggedIn(false);
     }
   }, [currentUser]);
 
@@ -111,23 +120,33 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         {!isUserAuthenticated && (
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
-        {isUserAuthenticated && loanRequest && (
-          <LoanCard
-            key={loanRequest.id}
-            loan={loanRequest}
-            customStyle={[gutters.marginHorizontal_20]}
-          />
+
+        {isLoanRequestLoading || isLoanListLoading ? (
+          <LoanCardSkeleton />
+        ) : (
+          <>
+            {isUserAuthenticated && loanRequest && !isLoanRequestLoading && (
+              <LoanCard
+                key={loanRequest.id}
+                loan={loanRequest}
+                customStyle={[gutters.marginHorizontal_20]}
+              />
+            )}
+            {isUserAuthenticated &&
+              !!loansList?.length &&
+              !isLoanListLoading && (
+                <LoansListCarousel
+                  onPressViewDetails={() => {
+                    navigation.navigate(Navigator.LOANS, {
+                      initial: false,
+                      screen: Pages.LOAN_DETAILS,
+                    });
+                  }}
+                />
+              )}
+          </>
         )}
-        {isUserAuthenticated && !!loansList?.length && (
-          <LoansListCarousel
-            onPressViewDetails={() => {
-              navigation.navigate(Navigator.LOANS, {
-                initial: false,
-                screen: Pages.LOAN_DETAILS,
-              });
-            }}
-          />
-        )}
+
         <BestDealsSection showPagination onPress={() => {}} />
 
         <FeaturedSection

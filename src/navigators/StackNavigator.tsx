@@ -5,6 +5,7 @@ import {
   BranchLocatorScreen,
   CardVerificationScreen,
   ChangeMobileNumberOrEmail,
+  ChangePasswordFormScreen,
   DependentDetails,
   EditEmailMobile,
   EditPassword,
@@ -27,6 +28,7 @@ import {
   PaymentScreen,
   ProfileScreen,
   RegistrationScreen,
+  ResetPasswordScreen,
   SavedCardsScreen,
   Scanner,
   SearchMerchant,
@@ -80,6 +82,14 @@ function MainStackNavigator() {
       screenOptions={screenOptionStyle}
       initialRouteName={Pages.HOME_SCREEN}>
       <Stack.Screen name={Pages.HOME_SCREEN} component={HomeScreen} />
+      <Stack.Screen
+        name={Pages.RESET_PASSWORD}
+        component={ResetPasswordScreen}
+      />
+      <Stack.Screen
+        name={Pages.CHANGE_PASSWORD_FORM_SCREEN}
+        component={ChangePasswordFormScreen}
+      />
       <Stack.Screen
         name={Pages.NOTIFICATION_SCREEN}
         component={NotificationScreen}

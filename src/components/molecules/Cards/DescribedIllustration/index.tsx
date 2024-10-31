@@ -1,7 +1,7 @@
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
@@ -31,6 +31,8 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
 
   const isHorizontal = direction === Direction.HORIZONTAL;
 
+  const { isRTL } = useLanguageOrientation();
+
   useEffect(() => {
     if (item && item?.logo !== null) {
       handleFetch(item.logo?.uuid);
@@ -44,6 +46,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           source={{
             uri: `data:image/png;base64,${imageData.content}`,
             priority: FastImage.priority.normal,
+            cache: FastImage.cacheControl.immutable,
           }}
           style={[styles.image, borders.rounded_8]}
           onError={() => {
@@ -97,12 +100,18 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
             justifyContent: 'center',
             gap: 16,
           },
+          isRTL && { flexDirection: 'row-reverse', gap: 10 },
         ]}>
         <View style={[layout.flex_1, layout.justifyCenter]}>{Logo()}</View>
         <View
           style={{
             flex: 2,
-            alignItems: isHorizontal ? 'flex-start' : 'center',
+            // eslint-disable-next-line no-nested-ternary
+            alignItems: isHorizontal
+              ? isRTL
+                ? 'flex-end'
+                : 'flex-start'
+              : 'center',
           }}>
           <Text
             numberOfLines={3}

@@ -40,6 +40,7 @@ const OTPModal = () => {
     handleCancel,
     taskData,
     isOtpModalShown,
+    isChangeRecipientDisabled,
   } = useOTPChallengeMethods();
 
   const insets = useSafeAreaInsets();
@@ -169,38 +170,40 @@ const OTPModal = () => {
               </BaseText>
             </BaseText>
             {/* Incorrect phone or email section */}
-            <View
-              style={[
-                layout.row,
-                layout.justifyBetween,
-                gutters.marginHorizontal_5,
-                gutters.paddingHorizontal_10,
-              ]}>
-              <BaseText
-                variant={TextVariant.XM}
-                weight={TextWeight.Regular}
-                textAlign={'center'}>
-                {isMobileEdit
-                  ? t('OTPScreen.incorrect_phone_question')
-                  : t('OTPScreen.incorrect_email_question')}
-              </BaseText>
-              <TouchableWithoutFeedback
-                onPress={() => {
-                  dispatch(toggleOtpModalAction(false));
-                  navigationRef?.current?.navigate(
-                    Pages.CHANGE_MOBILE_OR_EMAIL,
-                  );
-                }}>
+            {!isChangeRecipientDisabled && (
+              <View
+                style={[
+                  layout.row,
+                  layout.justifyBetween,
+                  gutters.marginHorizontal_5,
+                  gutters.paddingHorizontal_10,
+                ]}>
                 <BaseText
-                  style={[fonts.textUnderLine, fonts.primary]}
-                  weight={TextWeight.Bold}
-                  variant={TextVariant.XM}>
+                  variant={TextVariant.XM}
+                  weight={TextWeight.Regular}
+                  textAlign={'center'}>
                   {isMobileEdit
-                    ? t('OTPScreen.change_phone')
-                    : t('OTPScreen.change_email')}
+                    ? t('OTPScreen.incorrect_phone_question')
+                    : t('OTPScreen.incorrect_email_question')}
                 </BaseText>
-              </TouchableWithoutFeedback>
-            </View>
+                <TouchableWithoutFeedback
+                  onPress={() => {
+                    dispatch(toggleOtpModalAction(false));
+                    navigationRef?.current?.navigate(
+                      Pages.CHANGE_MOBILE_OR_EMAIL,
+                    );
+                  }}>
+                  <BaseText
+                    style={[fonts.textUnderLine, fonts.primary]}
+                    weight={TextWeight.Bold}
+                    variant={TextVariant.XM}>
+                    {isMobileEdit
+                      ? t('OTPScreen.change_phone')
+                      : t('OTPScreen.change_email')}
+                  </BaseText>
+                </TouchableWithoutFeedback>
+              </View>
+            )}
 
             <BaseText
               variant={TextVariant.XM}

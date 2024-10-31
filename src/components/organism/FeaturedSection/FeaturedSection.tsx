@@ -23,6 +23,11 @@ import {
   ViewStyle,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import Animated, {
+  Easing,
+  FadeInLeft,
+  FadeOutLeft,
+} from 'react-native-reanimated';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
@@ -48,14 +53,22 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   const handleEndReached = () => {};
 
   const renderFeaturedItem: ListRenderItem<any> = ({ item }) => (
-    <DescribedIllustration
-      direction={Direction.HORIZONTAL}
-      key={item.id}
-      item={item}
-      navigateToDetails={() => {
-        onPress(item);
-      }}
-    />
+    <Animated.View
+      entering={FadeInLeft.delay(300)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}
+      exiting={FadeOutLeft.delay(300)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}>
+      <DescribedIllustration
+        direction={Direction.HORIZONTAL}
+        key={item.id}
+        item={item}
+        navigateToDetails={() => {
+          onPress(item);
+        }}
+      />
+    </Animated.View>
   );
 
   if (!features && !featuresLoading) return null;
@@ -67,6 +80,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
           style,
           {
             marginBottom: Dim.getDimension(20),
+            alignSelf: !isRTL ? 'flex-start' : 'flex-end',
           },
         ]}>
         <BaseText
@@ -81,6 +95,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
           data={features?.content ?? []}
           renderItem={renderFeaturedItem}
           horizontal
+          inverted={isRTL}
           // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
           keyExtractor={(item: any) => `featured-${item.id}`}
           showsVerticalScrollIndicator={false}

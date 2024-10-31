@@ -14,6 +14,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { useTranslation } from 'react-i18next';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: LoanRequest;
@@ -22,6 +23,8 @@ interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
 const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common']);
+  const { isUserAuthenticated } = useCurrentUser();
+
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const loanSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
   const poorSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
@@ -61,8 +64,9 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
         showMembership={false}
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         openEnhance={async () => {
+          const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
           const task: Task =
-            await CustomBusinessProcessModule.getActiveOnboarding();
+            await CustomBusinessProcessModule.getActiveOnboarding(mode);
           dispatch(
             BusinessProcessModule.actions.startProcessSuccessAction(task),
           );
@@ -85,8 +89,9 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
         }
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         onPress={async () => {
+          const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
           const task: Task =
-            await CustomBusinessProcessModule.getActiveOnboarding();
+            await CustomBusinessProcessModule.getActiveOnboarding(mode);
           dispatch(
             BusinessProcessModule.actions.startProcessSuccessAction(task),
           );

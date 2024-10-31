@@ -11,7 +11,6 @@ import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLo
 import { LoanRequest } from '@/types/schemas/loan';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { useIsFocused } from '@react-navigation/core';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { CurrentUser } from '@/types/schemas/types';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
@@ -27,7 +26,6 @@ const RequestDetailsScreen = ({
   const dispatch = useDispatch();
   useBottomTabToggle({ navigation });
 
-  const isFocused = useIsFocused();
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
@@ -36,14 +34,14 @@ const RequestDetailsScreen = ({
   );
 
   useEffect(() => {
-    if (isFocused && currentUser?.userApp?.user?.identityNumber) {
+    if (currentUser?.userApp?.user?.identityNumber) {
       dispatch(
         getLoanRequestsListAction({
           nid: currentUser?.userApp?.user?.identityNumber,
         }),
       );
     }
-  }, [currentUser, isFocused]);
+  }, [currentUser]);
 
   return (
     <SafeScreen

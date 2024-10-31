@@ -276,7 +276,8 @@
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!"
   },
   "edit_address": "Edit Address",
-  "go_back_description": " Are you sure you want to go back ? You will need to fill your personal information again",
+  "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",
+  "go_back_description_with_screen": "Are you sure you want to go back to {{screenName}}?",
   "interest_rate_description": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n\nThis rate is applied to the total loan amount, including the desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.",
   "total_loan_amount_description": "This is the amount adjusted to cover both your desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.\n",
   "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the 2.5% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",

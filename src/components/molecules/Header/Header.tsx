@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
-  I18nManager,
   StyleProp,
   StyleSheet,
   TouchableOpacity,
@@ -12,7 +10,7 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import i18next from 'i18next';
-import { isRTL, restartApp } from '@/helpers/utils';
+import { isRTL } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
@@ -42,7 +40,6 @@ const Header: React.FC<HeaderProps> = ({
   );
   const [, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
-  const [isLoading, setIsLoading] = useState<boolean>(false);
   const handleLanguageUpdate = (val: string, event: any) => {
     event.persist();
     setLanguage(val as Languages);
@@ -52,11 +49,7 @@ const Header: React.FC<HeaderProps> = ({
   };
   const updateLanguage = async () => {
     if (language !== i18next.language) {
-      await i18next.changeLanguage(language).then(() => {
-        I18nManager.forceRTL(i18next.language === Languages.AR);
-        setIsLoading(true);
-        setTimeout(() => restartApp(), 100); // TODO update loader
-      });
+      await i18next.changeLanguage(language);
       sharedLocalStorage.set(SharedStorageKeys.Lang, language);
     }
   };
@@ -74,71 +67,61 @@ const Header: React.FC<HeaderProps> = ({
         gutters.paddingVertical_10,
         isRTL && layout.rowReverse,
       ]}>
-      {isLoading ? (
-        <View style={[layout.flex_1, layout.justifyCenter]}>
-          <ActivityIndicator size={'large'} />
-        </View>
-      ) : (
-        <>
-          {showBackButton && (
-            <TouchableOpacity onPress={goBack} style={[gutters.padding_10]}>
-              <ArrowPointIcon
-                style={[layout.rotate90 as StyleProp<ViewStyle>]}
+      <>
+        {showBackButton && (
+          <TouchableOpacity onPress={goBack} style={[gutters.padding_10]}>
+            <ArrowPointIcon style={[layout.rotate90 as StyleProp<ViewStyle>]} />
+          </TouchableOpacity>
+        )}
+        {showLogo && (
+          <ImageVariant
+            source={images.completeLogo}
+            resizeMode={'contain'}
+            style={[styles.topImage]}
+          />
+        )}
+        <View style={[layout.row, layout.center, gutters.columnGap_5]}>
+          {showLanguageButton && (
+            <TouchableOpacity
+              onPress={event =>
+                handleLanguageUpdate(
+                  i18next.language === Languages.AR
+                    ? Languages.EN
+                    : Languages.AR,
+                  event,
+                )
+              }
+              style={[
+                gutters.padding_10,
+                layout.row,
+                gutters.columnGap_5,
+                layout.itemsCenter,
+              ]}>
+              <BaseText
+                variant={TextVariant.M}
+                color={'primary'}
+                style={[fonts.bold]}>
+                {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
+              </BaseText>
+              <ImageVariant
+                source={images.translate}
+                width={moderateScale(15)}
+                height={moderateScale(10)}
               />
             </TouchableOpacity>
           )}
-          {showLogo && (
-            <ImageVariant
-              source={images.completeLogo}
-              resizeMode={'contain'}
-              style={[styles.topImage]}
-            />
+          {showSkipIntro && (
+            <TouchableOpacity onPress={skipIntro} style={[layout.itemsCenter]}>
+              <BaseText
+                variant={TextVariant.M}
+                color={'primary'}
+                style={[fonts.bold]}>
+                {t('SKIP_INTRO')}
+              </BaseText>
+            </TouchableOpacity>
           )}
-          <View style={[layout.row, layout.center, gutters.columnGap_5]}>
-            {showLanguageButton && (
-              <TouchableOpacity
-                onPress={event =>
-                  handleLanguageUpdate(
-                    i18next.language === Languages.AR
-                      ? Languages.EN
-                      : Languages.AR,
-                    event,
-                  )
-                }
-                style={[
-                  gutters.padding_10,
-                  layout.row,
-                  gutters.columnGap_5,
-                  layout.itemsCenter,
-                ]}>
-                <BaseText
-                  variant={TextVariant.M}
-                  color={'primary'}
-                  style={[fonts.bold]}>
-                  {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
-                </BaseText>
-                <ImageVariant
-                  source={images.translate}
-                  width={moderateScale(15)}
-                  height={moderateScale(10)}
-                />
-              </TouchableOpacity>
-            )}
-            {showSkipIntro && (
-              <TouchableOpacity
-                onPress={skipIntro}
-                style={[layout.itemsCenter]}>
-                <BaseText
-                  variant={TextVariant.M}
-                  color={'primary'}
-                  style={[fonts.bold]}>
-                  {t('SKIP_INTRO')}
-                </BaseText>
-              </TouchableOpacity>
-            )}
-          </View>
-        </>
-      )}
+        </View>
+      </>
     </View>
   );
 };

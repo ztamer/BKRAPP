@@ -40,8 +40,6 @@ import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper'
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
-import { FactorType } from '@/store/localStore/loanStore/types';
 import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { isIOS } from '@/helpers/utils';
@@ -67,6 +65,7 @@ import TotalLoanAmountBottomSheet from './BottomSheets/TotalLoanAmountBottomShee
 import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBottomSheet';
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -110,8 +109,15 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const isFocused = useIsFocused();
-  const { t } = useTranslation(['common', 'loan', 'merchant', 'formio']);
+  const { t } = useTranslation([
+    'common',
+    'loan',
+    'merchant',
+    'formio',
+    'process',
+  ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -124,34 +130,8 @@ const LoanSimulationScreen = ({
   const triggerGoBack = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
-
-  // This section is used for the factors and calculator configuration
-
-  const calculatorConfig = useSelector(getCalculatorSelector);
-
-  const extractFactor = (
-    factorName: string,
-  ): { startValue: string; endValue: string } | string | undefined => {
-    const factor = calculatorConfig?.factors?.find(
-      factorItem => factorItem?.name === factorName,
-    );
-
-    if (!factor) {
-      return undefined;
-    }
-    if (factor?.type === FactorType.IntervalFactor) {
-      const { startValue, endValue } = factor;
-      return { startValue, endValue };
-    }
-    if (factor?.type === FactorType.UniqueValueFactor) {
-      return factor?.value;
-    }
-    return undefined;
-  };
-
-  const feesPercentage = extractFactor?.('FEES_PERCENTAGE') ?? 0;
-
-  // end of factors and calculator configuration
+  const [shouldGoBack, setShouldGoBack] = useState(false);
+  const [backScreenName, setBackScreenName] = useState<string>();
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -176,7 +156,7 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !==
         OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
   );
-  const { factorIntervalMapper } = useCalculatorConfig();
+  const { factorIntervalMapper, feesPercentage } = useCalculatorConfig();
 
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
@@ -223,6 +203,7 @@ const LoanSimulationScreen = ({
     setLoanRequestMapper,
     maritalStatus,
     newReceivedData,
+    addressData,
     setAddressData,
     setMaritalStatus,
     handleCustomEvent,
@@ -264,9 +245,11 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
   }, [continueError]);
+
   useEffect(() => {
     if (!task) return;
     if (!isFocused) return;
+
     const { form, data, businessCode, status, exitReason, successScreen } =
       task;
 
@@ -274,7 +257,7 @@ const LoanSimulationScreen = ({
       releaseNavigation();
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.navigate(Pages.PROCESS_ERROR, { errorType });
+        navigation.replace(Pages.PROCESS_ERROR, { errorType });
       }, 500);
     };
 
@@ -285,7 +268,7 @@ const LoanSimulationScreen = ({
     };
 
     const handleStatusOpened = () => {
-      if (successScreen) {
+      if (successScreen && successScreenMap[successScreen]) {
         releaseNavigation();
         setTimeout(() => {
           navigation.replace(successScreenMap[successScreen]);
@@ -430,7 +413,12 @@ const LoanSimulationScreen = ({
     }, 500);
   };
 
-  const updateAddressData = (values: Record<string, string>) => {
+  const updateAddressData = (values: {
+    form_updated_governorate?: string | undefined;
+    form_updated_police_station?: string | undefined;
+    form_updated_street?: string | undefined;
+    form_address_on_id: string;
+  }) => {
     setAddressData(values);
     editAddressRef?.current?.close();
   };
@@ -439,6 +427,20 @@ const LoanSimulationScreen = ({
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       ? () => {
           triggerGoBack?.current?.present();
+        }
+      : undefined;
+
+  const customCloseAction =
+    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+    currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+      ? () => {
+          triggerGoBack?.current?.present();
+          if (isUserAuthenticated) {
+            setShouldGoBack(true);
+            setBackScreenName(t('process:LOAN_DETAILS.title'));
+          } else {
+            setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
+          }
         }
       : undefined;
 
@@ -532,6 +534,7 @@ const LoanSimulationScreen = ({
           currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
         }
         customBackAction={customBackAction}
+        customCloseAction={customCloseAction}
         isDisplayingBottomSheet>
         {children}
 
@@ -546,9 +549,17 @@ const LoanSimulationScreen = ({
         <InterestRateBottomSheet ref={triggerInterestRate} />
         <EditAddressBottomSheet
           ref={editAddressRef}
-          defaultGov={task?.data?.form_governorate}
-          defaultArea={task?.data?.form_police_station}
-          defaultStreet={task?.data?.form_street}
+          defaultGov={
+            addressData?.form_updated_governorate ??
+            task?.data?.form_governorate
+          }
+          defaultArea={
+            addressData?.form_updated_police_station ??
+            task?.data?.form_police_station
+          }
+          defaultStreet={
+            addressData?.form_updated_street ?? task?.data?.form_street
+          }
           governorateList={governorateList}
           updateAddressData={updateAddressData}
         />
@@ -573,8 +584,10 @@ const LoanSimulationScreen = ({
         <LastEducationLevelBottomSheet
           ref={lastEducationLevelBottomSheetRef}
           defaultValue={lastAcademicYearId?.toString()}
-          onChange={value => {
-            if (value) handleLastEducationLevelSelection(value);
+          onChange={(value: string | undefined) => {
+            if (value) {
+              handleLastEducationLevelSelection(value);
+            }
             setTimeout(() => {
               lastEducationLevelBottomSheetRef?.current?.close();
             }, 2000);
@@ -595,6 +608,7 @@ const LoanSimulationScreen = ({
         />
         <GoBackBottomSheet
           ref={triggerGoBack}
+          screenName={backScreenName}
           onPress={() => {
             dispatch(
               BusinessProcessModule.actions.continueProcessAction({
@@ -611,6 +625,9 @@ const LoanSimulationScreen = ({
                 id: task && task?.taskId,
               }),
             );
+            if (shouldGoBack) {
+              navigation.pop();
+            }
           }}
         />
       </SafeScreen>
