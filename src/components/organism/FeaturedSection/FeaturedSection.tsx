@@ -67,6 +67,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
           style,
           {
             marginBottom: Dim.getDimension(20),
+            alignSelf: !isRTL ? 'flex-start' : 'flex-end',
           },
         ]}>
         <BaseText
@@ -81,6 +82,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
           data={features?.content ?? []}
           renderItem={renderFeaturedItem}
           horizontal
+          inverted={isRTL}
           // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
           keyExtractor={(item: any) => `featured-${item.id}`}
           showsVerticalScrollIndicator={false}

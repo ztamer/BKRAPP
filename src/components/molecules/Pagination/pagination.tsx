@@ -4,6 +4,7 @@ import { arrayOfNumbers } from '@/helpers/utils';
 import { View } from 'react-native';
 import { ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface PaginationProps {
   progressIndex: number;
@@ -15,9 +16,15 @@ const Pagination: React.FC<PaginationProps> = ({
   paginationLength = 3,
 }) => {
   const { layout, images } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
-    <View style={[layout.row, layout.center, { gap: 10 }]}>
+    <View
+      style={[
+        layout.row,
+        layout.center,
+        { gap: 10, transform: isRTL ? [{ scaleX: -1 }] : [{ scaleX: 1 }] },
+      ]}>
       {arrayOfNumbers(paginationLength).map(value => (
         <View
           style={[layout.relative, { width: moderateScale(32) }]}

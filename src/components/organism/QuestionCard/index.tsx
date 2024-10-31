@@ -6,6 +6,7 @@ import BaseText, {
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface IQuestionCardProps {
   title: string;
@@ -22,6 +23,7 @@ export default function QuestionCard({
   buttonStyle,
 }: IQuestionCardProps) {
   const { fonts, layout, backgrounds, gutters, borders } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <View style={[layout.flex_1, { gap: moderateScale(16) }]}>
@@ -45,6 +47,7 @@ export default function QuestionCard({
           backgrounds.primaryLight500,
           { width: moderateScale(110) },
           buttonStyle,
+          { alignSelf: !isRTL ? 'flex-start' : 'flex-end' },
         ]}>
         <BaseText
           variant={TextVariant.M}

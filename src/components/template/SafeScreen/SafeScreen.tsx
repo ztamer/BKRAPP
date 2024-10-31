@@ -39,6 +39,7 @@ export type PropsType = {
   onPressFilterIcon?: () => void;
   isDisplayingBottomSheet?: boolean;
   customBackAction?: () => void;
+  customCloseAction?: () => void;
 } & PropsWithChildren;
 
 export const EmptyViewComponent = () => <View />;
@@ -58,6 +59,7 @@ function SafeScreen({
   isDisplayingBottomSheet = true,
   onPressFilterIcon,
   customBackAction,
+  customCloseAction,
 }: PropsType) {
   const { layout, gutters, backgrounds, images } = useTheme();
   const navigation = useNavigation();
@@ -157,7 +159,11 @@ function SafeScreen({
                     gutters.marginRight_15,
                     { height: moderateScale(30), width: moderateScale(30) },
                   ]}
-                  onPress={() => navigation.goBack()}>
+                  onPress={() =>
+                    customCloseAction
+                      ? customCloseAction()
+                      : navigation.goBack()
+                  }>
                   <CloseIcon
                     height={moderateScale(20)}
                     width={moderateScale(20)}

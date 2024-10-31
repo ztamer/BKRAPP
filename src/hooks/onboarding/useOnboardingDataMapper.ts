@@ -17,10 +17,15 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const { isUserAuthenticated } = useCurrentUser();
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
-  const [addressData, setAddressData] = useState<Record<string, string> | null>(
-    null,
-  );
-  const [newReceivedData, setNewReceivedData] = useState<any>();
+  const [addressData, setAddressData] = useState<{
+    form_updated_governorate?: string | undefined;
+    form_updated_police_station?: string | undefined;
+    form_updated_street?: string | undefined;
+    form_address_on_id: string;
+  } | null>(null);
+  const [newReceivedData, setNewReceivedData] = useState<
+    Record<string, any> | undefined
+  >();
   const [loanRequestMapper, setLoanRequestMapper] =
     useState<Record<string, any>>();
 
@@ -48,13 +53,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         'S',
       form_first_name: task?.data?.form_first_name || '',
       approved_amount: task?.data?.approved_amount,
-      form_street: addressData?.form_street || task?.data?.form_street || '',
-      form_governorate:
-        addressData?.form_governorate || task?.data?.form_governorate || '',
-      form_police_station:
-        addressData?.form_police_station ||
-        task?.data?.form_police_station ||
-        '',
+      form_street: task?.data?.form_street || '',
+      form_governorate: task?.data?.form_governorate || '',
+      form_police_station: task?.data?.form_police_station || '',
       school_fees: Math.min(
         Number(
           newReceivedData?.data?.school_fees ??
@@ -210,10 +211,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   return {
     loanRequestMapper,
     setLoanRequestMapper,
-    maritalStatus,
     newReceivedData,
-    setAddressData,
+    maritalStatus,
     setMaritalStatus,
+    addressData,
+    setAddressData,
     handleCustomEvent,
   };
 };

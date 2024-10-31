@@ -15,8 +15,8 @@ function ApplicationNavigator() {
   const { user } = useCurrentUser(true);
 
   useEffect(() => {
-    if (user) {
-      OneSignal.login(user?.userApp?.user?.id?.toString?.());
+    if (user && user?.userApp?.user?.id) {
+      OneSignal.login(user.userApp.user.id.toString?.());
       OneSignal.User.addTag('deviceId', AppInfoService.getDeviceUUIDAsString());
     }
   }, [user]);

@@ -17,7 +17,6 @@ import {
 } from '@retail/rise-frontend-state-management';
 import { getI18n } from 'react-i18next';
 import { Platform } from 'react-native';
-
 import { Pages } from '@/enums/Pages';
 import { getNestedObject, isIOS } from '@/helpers/utils';
 import { navigationRef } from '@/navigators/utils';
@@ -119,14 +118,17 @@ class GlobalApplicationContext
       return;
     }
 
+    if (response?.status === 401 && url?.includes('/users/me')) {
+      storage.set(StorageKeys.IS_LOGGED_IN, false);
+      return;
+    }
+
     if (response?.status === 401 && !url?.includes('/logout')) {
-      this.globalState
-        .getStore()
-        .dispatch(AuthModule.actions.authClearSessionAction());
+      storage.set(StorageKeys.IS_LOGGED_IN, false);
+
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authLogoutRequestAction());
-      storage.set(StorageKeys.IS_LOGGED_IN, false);
       return;
     }
 
