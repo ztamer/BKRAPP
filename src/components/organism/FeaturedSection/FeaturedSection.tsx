@@ -125,6 +125,7 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
             }
             return null;
           }}
+          contentContainerStyle={{ paddingBottom: 5 }}
         />
       </View>
     </View>
