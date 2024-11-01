@@ -627,6 +627,9 @@ const LoanSimulationScreen = ({
             );
             if (shouldGoBack) {
               navigation.pop();
+              setTimeout(() => {
+                setShouldGoBack(false);
+              }, 300);
             }
           }}
         />
