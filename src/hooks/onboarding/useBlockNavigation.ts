@@ -10,7 +10,7 @@ import useTimeout from '../useTimeout';
 var lastEvent: () => void | undefined;
 
 //in case of needing to block other navigaor, use store
-const useBlockNavigation = (condition = false) => {
+const useBlockNavigation = (allowDefaultBlocking = false) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
@@ -21,7 +21,7 @@ const useBlockNavigation = (condition = false) => {
     useCallback(() => {
       lastEvent?.();
       const unsubscribe = navigation.addListener('beforeRemove', e => {
-        if (!(condition && blockGoingBack)) {
+        if (!(allowDefaultBlocking && blockGoingBack)) {
           return;
         }
 
@@ -37,7 +37,7 @@ const useBlockNavigation = (condition = false) => {
       return () => {
         unsubscribe();
       };
-    }, [navigation, condition, blockGoingBack]),
+    }, [navigation, allowDefaultBlocking, blockGoingBack]),
   );
 
   const blockNavigation = () => {
