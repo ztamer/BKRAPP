@@ -11,6 +11,7 @@ import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type IntrestRateContentProps = {
   handleClose: () => void;
@@ -19,7 +20,10 @@ export type IntrestRateContentProps = {
 const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
   const { layout, gutters, fonts } = useTheme();
   const { t } = useTranslation(['loan', 'process']);
+  const { isRTL } = useLanguageOrientation();
+
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+
   const factorMapper: { [key: string]: string } =
     calculatorConfigSelecor?.factors?.reduce?.((map: any, factor) => {
       if (factor.type === FactorType.UniqueValueFactor) {
@@ -40,13 +44,13 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     {
       label: t('process:LOAN_DETAILS.ADMIN_FEE'),
       value: t('loan:LOAN_PERCENTAGE_AMOUNT', {
-        percentage: parseFloat(factorMapper?.FEES_PERCENTAGE) * 100 ?? 0,
+        percentage: parseFloat(factorMapper?.FEES_PERCENTAGE) * 100,
       }),
     },
     {
       label: t('loan:LATE_PAYMENT'),
       value: t('loan:LATE_INSTALLMENT', {
-        installment: parseFloat(factorMapper?.LPFP) * 100 ?? '0',
+        installment: parseFloat(factorMapper?.LPFP) * 100,
       }),
     },
     {
@@ -70,6 +74,7 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
       }`,
     },
   ];
+
   return (
     <>
       <View
@@ -77,6 +82,7 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
           gutters.paddingHorizontal_20,
           layout.row,
           layout.justifyBetween,
+          isRTL ? layout.rowReverse : null,
         ]}>
         <BaseText
           weight={TextWeight.Bold}
@@ -110,7 +116,7 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
           <View style={[layout.col, layout.fullHeight, gutters.marginTop_20]}>
             {data.map((item, index) => (
               <View key={index} style={[layout.flex_1]}>
-                <View style={[layout.row]}>
+                <View style={[layout.row, isRTL && layout.rowReverse]}>
                   <Text
                     style={[
                       fonts.base,

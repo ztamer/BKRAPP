@@ -12,6 +12,7 @@ import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { ISelectLevelProps } from '../BottomSheetsContent/SelectLastYearSchoolName';
 import SelectLastEducationLevel from '../BottomSheetsContent/SelectLastEducationLevel';
 import { BottomSheetRefType } from '@/types/schemas/types';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type LastEducationLevelBottomSheetProps = ISelectLevelProps;
 const LastEducationLevelBottomSheet = forwardRef<
@@ -20,6 +21,8 @@ const LastEducationLevelBottomSheet = forwardRef<
 >((props, ref) => {
   const { gutters, layout, common } = useTheme();
   const { t } = useTranslation(['merchant']);
+  const { isRTL } = useLanguageOrientation();
+
   return (
     <BottomSheetContainer
       name={Modals.LAST_EDUCATION_LEVEL}
@@ -32,6 +35,7 @@ const LastEducationLevelBottomSheet = forwardRef<
           gutters.paddingHorizontal_20,
           layout.row,
           layout.justifyBetween,
+          isRTL ? layout.rowReverse : null,
         ]}>
         <BaseText
           weight={TextWeight.Bold}
