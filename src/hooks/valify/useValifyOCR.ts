@@ -20,10 +20,13 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLanguageOrientation } from '../useLanguageOrientation';
 
 export const useValifyOCR = (cb: () => void) => {
   const dispatch = useDispatch();
   const [authToken, setAuthToken] = useState<string | undefined>();
+
+  const { selectedLanguage } = useLanguageOrientation();
 
   // Params
   const token = useSelector(getValifyTokenSelector);
@@ -158,6 +161,7 @@ export const useValifyOCR = (cb: () => void) => {
     if (valifyConfig) {
       await startLiveness({
         ...FACEMATCH_PARAMS,
+        language: selectedLanguage,
         base_url: valifyConfig.baseUrl,
         bundle_key: valifyConfig.bundleKey,
         access_token: authToken,
@@ -196,6 +200,7 @@ export const useValifyOCR = (cb: () => void) => {
     if (valifyConfig) {
       startOCR({
         ...OCR_LAUNCHING_PARAMS,
+        language: selectedLanguage,
         base_url: valifyConfig.baseUrl,
         bundle_key: valifyConfig.bundleKey,
         access_token: authToken,
