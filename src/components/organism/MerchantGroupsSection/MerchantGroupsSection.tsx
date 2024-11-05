@@ -4,7 +4,6 @@ import { Languages } from '@/enums/Languages';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-
 import i18next from 'i18next/index';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { useTheme } from '@/theme';
@@ -16,6 +15,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { ArrowLineRight } from '@/components/atoms/Icons';
 import { useIsFocused } from '@react-navigation/native';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import Animated, {
+  Easing,
+  FadeInRight,
+  FadeOutRight,
+} from 'react-native-reanimated';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -64,7 +68,14 @@ const MerchantGroupsSection = ({
   };
 
   return (
-    <View style={[layout.flex_1, style]}>
+    <Animated.View
+      style={[layout.flex_1, style]}
+      entering={FadeInRight.delay(500)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}
+      exiting={FadeOutRight.delay(500)
+        .duration(300)
+        .easing(Easing.inOut(Easing.quad))}>
       {withTitle && (
         <BaseText
           variant={TextVariant.XL}
@@ -133,7 +144,7 @@ const MerchantGroupsSection = ({
           </TouchableOpacity>
         ))}
       </View>
-    </View>
+    </Animated.View>
   );
 };
 

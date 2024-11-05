@@ -1,4 +1,4 @@
-import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
+import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   CloseIcon,
@@ -15,7 +15,7 @@ import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isIOS, isRTL } from '@/helpers/utils';
+import { isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import {
@@ -36,7 +36,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  Image,
   Linking,
   ListRenderItem,
   ScrollView,
@@ -59,10 +58,16 @@ import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import FastImage from 'react-native-fast-image';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
-export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
+export const getInactiveLoanForm = async (
+  dispatch: Dispatch<any>,
+  isUserAuthenticated?: boolean,
+) => {
   try {
-    const task = await CustomBusinessProcessModule.getActiveOnboarding();
+    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+    const task = await CustomBusinessProcessModule.getActiveOnboarding(mode);
     dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
     if (!task) {
       throw new Error('getInactiveLoanForm: no task found');
@@ -126,7 +131,7 @@ const SelectComponent = ({
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
-          style={[{ flex: 0.9 }, layout.fullWidth]}>
+          style={[layout.fullWidth, { flex: value ? 1 : 0.9 }]}>
           {value || placeholder}
         </BaseText>
 
@@ -144,6 +149,7 @@ function MerchantDetailsScreen({
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -170,30 +176,40 @@ function MerchantDetailsScreen({
     merchantBranchDetails?.curriculumConfig
       ?.map?.(curriculum => ({
         key: curriculum.id,
-        value: curriculum.nameEn,
+        value: isRTL ? curriculum.nameAr : curriculum.nameEn,
       }))
       ?.sort((a, b) => a.value.localeCompare(b.value)) ?? [];
 
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum =>
-        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+        selectedCurriculum &&
+        (isRTL
+          ? curriculum.nameAr === selectedCurriculum
+          : curriculum.nameEn === selectedCurriculum),
     )
     ?.merchantConfig?.map(academicYear => ({
       key: academicYear.id,
-      value: academicYear.academicYear.nameEn,
+      value: isRTL
+        ? academicYear.academicYear.nameAr
+        : academicYear.academicYear.nameEn,
     }))
     ?.sort((a, b) => a.value.localeCompare(b.value));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
       curriculum =>
-        selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+        selectedCurriculum &&
+        (isRTL
+          ? curriculum.nameAr === selectedCurriculum
+          : curriculum.nameEn === selectedCurriculum),
     )
     ?.merchantConfig?.find(
       academicYear =>
         selectedAcademicYear &&
-        academicYear.academicYear.nameEn === selectedAcademicYear,
+        (isRTL
+          ? academicYear.academicYear.nameAr === selectedAcademicYear
+          : academicYear.academicYear.nameEn === selectedAcademicYear),
     );
 
   useEffect(() => {
@@ -216,11 +232,15 @@ function MerchantDetailsScreen({
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
       return (
-        <Image
-          source={{ uri: `data:image/png;base64,${imageData.content}` }}
+        <FastImage
+          source={{
+            uri: `data:image/png;base64,${imageData.content}`,
+            priority: FastImage.priority.normal,
+            cache: FastImage.cacheControl.immutable,
+          }}
           style={[styles.image, borders.rounded_8]}
-          onError={e => {
-            console.error('Error loading image:', e);
+          onError={() => {
+            console.error('Error loading image');
             setErrorLoadingLogo(true);
           }}
           resizeMode={'contain'}
@@ -239,7 +259,7 @@ function MerchantDetailsScreen({
       );
     }
     return (
-      <ImageVariant
+      <FastImage
         source={require('@/__mocks__/images/home/BIS.png')}
         style={[styles.image, borders.rounded_8]}
       />
@@ -283,14 +303,14 @@ function MerchantDetailsScreen({
     };
 
     if (activeLoans?.length) {
-      getInactiveLoanForm(dispatch);
+      getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
     }
 
     if (!isUserDeviceActive) {
-      getInactiveLoanForm(dispatch);
+      getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
@@ -682,7 +702,7 @@ function MerchantDetailsScreen({
                 {curriculums && (
                   <SelectComponent
                     label={t('OrganizationDetails.Academic_Levels')}
-                    placeholder={t('education_level')}
+                    placeholder={t('loan:education_level')}
                     value={selectedCurriculum}
                     onPress={() => educationLevelSheetRef.current?.present()}
                   />
@@ -784,10 +804,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_edu_level')}
           </BaseText>
@@ -800,6 +821,7 @@ function MerchantDetailsScreen({
             />
           </View>
         </View>
+
         <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <SelectMerchantLevel
             defaultValue={selectedCurriculum}
@@ -831,10 +853,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_grade')}
           </BaseText>

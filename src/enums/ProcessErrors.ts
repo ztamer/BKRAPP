@@ -1,6 +1,6 @@
 export enum ProcessErrorEnum {
   criteria = 'criteria',
-  age = 'age',
+  age = 'INVALID_AGE',
   blocked = 'blocked',
   niid = 'niid',
   phoneNumber = 'phone_number',
@@ -22,6 +22,7 @@ export const exceptionProcessErrorEnum: {
   nid_not_valid: ProcessErrorEnum.nidNotValid,
   user_already_exist: ProcessErrorEnum.userAlreadyExist,
   aml_blacklist: ProcessErrorEnum.amlBlacklist,
+  INVALID_AGE: ProcessErrorEnum.age,
 };
 
 export const exitReasons = [
@@ -29,6 +30,7 @@ export const exitReasons = [
   ProcessErrorEnum.nidNotValid,
   ProcessErrorEnum.userAlreadyExist,
   ProcessErrorEnum.amlBlacklist,
+  ProcessErrorEnum.age,
 ];
 
 export const businessCodes = [

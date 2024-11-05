@@ -476,9 +476,16 @@ export const APIS = {
       },
     },
     ACTIVE_ONBOARDING: {
-      url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
-      method: 'GET',
-      useMock: false,
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}check/active-onboarding`,
+        method: 'GET',
+        useMock: false,
+      },
+      SECURE: {
+        url: `${API_BASIC_URL.SECURED_API}check/active-onboarding`,
+        method: 'GET',
+        useMock: false,
+      },
     },
     IS_USER_DEVICE: {
       url: `${API_BASIC_URL.PUBLIC_API}check/is-user-device`,

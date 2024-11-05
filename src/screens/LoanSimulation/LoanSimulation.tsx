@@ -65,6 +65,7 @@ import TotalLoanAmountBottomSheet from './BottomSheets/TotalLoanAmountBottomShee
 import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBottomSheet';
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -108,8 +109,15 @@ const LoanSimulationScreen = ({
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const isFocused = useIsFocused();
-  const { t } = useTranslation(['common', 'loan', 'merchant', 'formio']);
+  const { t } = useTranslation([
+    'common',
+    'loan',
+    'merchant',
+    'formio',
+    'process',
+  ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -123,6 +131,7 @@ const LoanSimulationScreen = ({
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [shouldGoBack, setShouldGoBack] = useState(false);
+  const [backScreenName, setBackScreenName] = useState<string>();
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -145,7 +154,8 @@ const LoanSimulationScreen = ({
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
       currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN &&
       currentOnboardingStep !==
-        OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS,
+        OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS &&
+      currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN,
   );
   const { factorIntervalMapper, feesPercentage } = useCalculatorConfig();
 
@@ -161,14 +171,14 @@ const LoanSimulationScreen = ({
       setLoanRequestMapper((prev: any) => ({
         ...prev,
         school_fees: Math.min(
-          Number(receivedData.data?.school_fees),
+          Number(receivedData?.data?.school_fees),
           Number(factorIntervalMapper?.MAX_AMT?.value),
         ),
         selectPayload: {
           processInstanceId: task?.processInstanceId || '',
           requestAmount: receivedData?.data?.school_fees
             ? Math.min(
-                Number(receivedData.data.school_fees),
+                Number(receivedData?.data.school_fees),
                 Number(factorIntervalMapper?.MAX_AMT?.value),
               )
             : Math.min(
@@ -185,9 +195,14 @@ const LoanSimulationScreen = ({
       lastEducationLevelBottomSheetRef?.current?.present();
     },
   };
-  const title =
-    OnboardingFormTitles[currentOnboardingStep as OnboardingForms] ??
-    'Loan calculator';
+  const currentFormTitle =
+    OnboardingFormTitles[currentOnboardingStep as OnboardingForms];
+  const title: string = currentFormTitle
+    ? t(
+        //@ts-ignore-next-line
+        currentFormTitle,
+      )
+    : t('formio:Loan calculator');
 
   const {
     loanRequestMapper: loanRequestAdditionalData,
@@ -208,7 +223,10 @@ const LoanSimulationScreen = ({
     fetchSchoolsList,
     handleLastYearSchoolSelection,
     handleLastEducationLevelSelection,
-  } = useApplicantDetailsSelectData({ newReceivedData, setLoanRequestMapper });
+  } = useApplicantDetailsSelectData({
+    newReceivedData,
+    setLoanRequestMapper,
+  });
 
   useEffect(() => {
     dispatch(
@@ -352,22 +370,6 @@ const LoanSimulationScreen = ({
         }, 500);
       }
     }
-
-    // if (
-    //   currentOnboardingStep !== OnboardingForms.PAYMENT_PLAN &&
-    //   task?.data?.approved_amount &&
-    //   Number(task?.data?.approved_amount) > 0
-    // ) {
-    //   setLoanRequestMapper((prev: any) => ({
-    //     ...prev,
-    //     selectPayload: {
-    //       processInstanceId: task?.processInstanceId || '',
-    //       requestAmount: Number(task?.data?.principal_approved_amount),
-    //     },
-    //     school_fees: Number(task?.data?.principal_approved_amount),
-    //     principal_approved_amount: task?.data?.principal_approved_amount,
-    //   }));
-    // }
   }, [
     currentOnboardingStep,
     valifySuccessResponse,
@@ -426,7 +428,12 @@ const LoanSimulationScreen = ({
     currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
       ? () => {
           triggerGoBack?.current?.present();
-          setShouldGoBack(true);
+          if (isUserAuthenticated) {
+            setShouldGoBack(true);
+            setBackScreenName(t('process:LOAN_DETAILS.title'));
+          } else {
+            setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
+          }
         }
       : undefined;
 
@@ -517,7 +524,8 @@ const LoanSimulationScreen = ({
           currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
         }
         displayCloseIcon={
-          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
+          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
+          currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
         }
         customBackAction={customBackAction}
         customCloseAction={customCloseAction}
@@ -594,6 +602,7 @@ const LoanSimulationScreen = ({
         />
         <GoBackBottomSheet
           ref={triggerGoBack}
+          screenName={backScreenName}
           onPress={() => {
             dispatch(
               BusinessProcessModule.actions.continueProcessAction({
@@ -612,6 +621,9 @@ const LoanSimulationScreen = ({
             );
             if (shouldGoBack) {
               navigation.pop();
+              setTimeout(() => {
+                setShouldGoBack(false);
+              }, 300);
             }
           }}
         />

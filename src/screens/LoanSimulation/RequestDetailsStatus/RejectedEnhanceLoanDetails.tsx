@@ -17,11 +17,13 @@ import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { StackScreenProps } from '@react-navigation/stack';
 import { useTranslation } from 'react-i18next';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan', 'process']);
+  const { isUserAuthenticated } = useCurrentUser();
 
   const currentLoanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
@@ -32,7 +34,7 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
     currentLoanRequest?.principalAccordedAmount ?? 0; //principalAccordedAmount or accordedAmount ?
 
   useEffect(() => {
-    getInactiveLoanForm(dispatch);
+    getInactiveLoanForm(dispatch, isUserAuthenticated);
   }, []);
 
   useEffect(() => {

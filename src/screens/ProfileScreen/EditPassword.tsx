@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import { TouchableWithoutFeedback, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
@@ -22,7 +22,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
 import { useTranslation } from 'react-i18next';
 
-const EditPassword = ({}: UserProfileScreenProps<Pages.EDIT_PASSWORD>) => {
+const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const { gutters, borders, layout, fonts, colors } = useTheme();
   const [password, setPassword] = useState<string>('');
 

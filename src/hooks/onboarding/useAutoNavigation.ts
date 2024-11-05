@@ -6,10 +6,12 @@ import { useNavigation } from '@react-navigation/native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useCurrentUser } from '../useCurrentUser';
 
 const useAutoNavigation = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const { isUserAuthenticated } = useCurrentUser();
 
   const hasNavigated = useRef(false);
 
@@ -33,7 +35,10 @@ const useAutoNavigation = () => {
 
   const getActiveLoanForm = async () => {
     try {
-      const taskForm = await CustomBusinessProcessModule.getActiveOnboarding();
+      const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+      const taskForm = await CustomBusinessProcessModule.getActiveOnboarding(
+        mode,
+      );
       dispatch(
         BusinessProcessModule.actions.getProcessFormSuccessAction(taskForm),
       );

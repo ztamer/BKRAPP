@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { View } from 'react-native';
 import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
@@ -11,7 +11,7 @@ import { IllustratedCardItemCustom } from '@/components/organism';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTranslation } from 'react-i18next';
 
-const HowItWorks = ({}: UserProfileScreenProps<Pages.HOW_IT_WORKS>) => {
+const HowItWorks: FC<UserProfileScreenProps<Pages.HOW_IT_WORKS>> = () => {
   const { layout, gutters, images } = useTheme();
   const { t } = useTranslation('profile');
   const HOW_IT_WORKS_LIST_MOCK = [

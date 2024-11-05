@@ -17,9 +17,11 @@ export class BusinessProcessService {
    * Get active onboarding (get form or get response of start if you have ongoing process)
    * @returns {Promise}
    */
-  getActiveOnboarding() {
+  getActiveOnboarding(mode: 'PUBLIC' | 'SECURE') {
     return this.apiService.invoke(
-      this.applicationContext.getApiConfig().BUSINESS_PROCESS.ACTIVE_ONBOARDING,
+      this.applicationContext.getApiConfig().BUSINESS_PROCESS.ACTIVE_ONBOARDING[
+        mode
+      ],
       {},
     );
   }

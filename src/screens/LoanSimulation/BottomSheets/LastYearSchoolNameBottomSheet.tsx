@@ -13,6 +13,7 @@ import SelectLastYearSchoolName, {
   ISelectLevelProps,
 } from '../BottomSheetsContent/SelectLastYearSchoolName';
 import { BottomSheetRefType } from '@/types/schemas/types';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type LastYearSchoolNameBottomSheetProps = ISelectLevelProps;
 
@@ -22,6 +23,7 @@ const LastYearSchoolNameBottomSheet = forwardRef<
 >((props, ref) => {
   const { gutters, layout, common } = useTheme();
   const { t } = useTranslation(['merchant']);
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <BottomSheetContainer
@@ -35,6 +37,7 @@ const LastYearSchoolNameBottomSheet = forwardRef<
           gutters.paddingHorizontal_20,
           layout.row,
           layout.justifyBetween,
+          isRTL ? layout.rowReverse : null,
         ]}>
         <BaseText
           weight={TextWeight.Bold}

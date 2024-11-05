@@ -1,7 +1,7 @@
 {
   "Dashboard": "Dashboard",
   "Accounts": "Accounts",
-  "SKIP_INTRO": "skip intro",
+  "SKIP_INTRO": "Skip intro",
   "Featured": "Featured entities",
   "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
@@ -162,7 +162,7 @@
         "section1": "You have not met all required criteria. Please reapply within 6 months."
       }
     },
-    "age": {
+    "INVALID_AGE": {
       "title": "Sorry, we are unable to proceed with your loan application now.",
       "body": {
         "section1": "You are currently below the minimum age required to apply for a loan. You can re-apply once you are 30 years old!"

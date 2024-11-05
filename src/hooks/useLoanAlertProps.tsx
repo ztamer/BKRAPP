@@ -33,14 +33,15 @@ export const useLoanAlertProps = (
 ): Omit<AlertCardProps, 'customStyle'> => {
   const { t, i18n } = useTranslation(['loan']);
   const { layout, gutters, colors } = useTheme();
-  const { user } = useCurrentUser();
+  const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
 
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
   const enhancementOnPress = async (): Promise<void> => {
-    const activeTask =
-      (await CustomBusinessProcessModule.getActiveOnboarding()) as Task;
+    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+    const activeTask: Task =
+      await CustomBusinessProcessModule.getActiveOnboarding(mode);
     dispatch(
       BusinessProcessModule.actions.startProcessSuccessAction(activeTask),
     );

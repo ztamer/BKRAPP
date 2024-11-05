@@ -1,7 +1,7 @@
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { AlertModule } from '@/store/localStore';
-import { useNavigation } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import useTimeout from '../useTimeout';
 
@@ -10,33 +10,35 @@ import useTimeout from '../useTimeout';
 var lastEvent: () => void | undefined;
 
 //in case of needing to block other navigaor, use store
-const useBlockNavigation = (condition = false) => {
+const useBlockNavigation = (allowDefaultBlocking = false) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
 
   const [blockGoingBack, setBlockGoingBack] = useState(true);
 
-  useEffect(() => {
-    lastEvent?.();
-    const unsubscribe = navigation.addListener('beforeRemove', e => {
-      if (!(condition && blockGoingBack)) {
-        return;
-      }
+  useFocusEffect(
+    useCallback(() => {
+      lastEvent?.();
+      const unsubscribe = navigation.addListener('beforeRemove', e => {
+        if (!(allowDefaultBlocking && blockGoingBack)) {
+          return;
+        }
 
-      e.preventDefault();
-      dispatch(
-        AlertModule.actions.showAlertAction({
-          type: ErrorMsgTypes.Info,
-          message: "You can't go back",
-        }),
-      );
-    });
-    lastEvent = unsubscribe;
-    return () => {
-      unsubscribe();
-    };
-  }, [navigation, condition, blockGoingBack]);
+        e.preventDefault();
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Info,
+            message: "You can't go back",
+          }),
+        );
+      });
+      lastEvent = unsubscribe;
+      return () => {
+        unsubscribe();
+      };
+    }, [navigation, allowDefaultBlocking, blockGoingBack]),
+  );
 
   const blockNavigation = () => {
     setTimeout(() => {
