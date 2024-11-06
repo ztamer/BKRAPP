@@ -1,7 +1,7 @@
 {
   "Dashboard": "الرئيسية",
-  "Featured": "المؤسسة التعليمية المتوفرة/المتاحة",
-  "ExplorePerCategory": "عرض حسب الفئة",
+  "Featured": "أبرز المؤسسات التعليمية",
+  "ExplorePerCategory": "اختار حسب الفئة",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
   "App_Description": "اكتشف عروضنا، واختار أفضل المؤسسات التعليمية، وقدم طلبك فورا!",
@@ -11,7 +11,7 @@
   "Home": "الصفحة الرئيسية",
   "Calculator": "احسبها",
   "Loans": "القروض",
-  "HELLO": "مرحبا",
+  "HELLO": "اهلا بيك",
   "Converter": "تحويل",
   "Simulator": "محاكي",
   "Agencies": "فروع",

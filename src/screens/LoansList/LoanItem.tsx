@@ -116,7 +116,9 @@ const LoanItem = ({
         return `${t('overdue')} ${Math.abs(itemData?.dueDays ?? 0)} ago`;
       case InstallmentStatus.DUE:
       case InstallmentStatus.GRACE_PERIOD:
-        return `${t('due')} ${t('in')} ${Math.abs(itemData?.dueDays ?? 0)}d`;
+        return `${t('due')} ${t('in_x', {
+          x: Math.abs(itemData?.dueDays ?? 0),
+        })} `;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');
       case InstallmentStatus.PAID:
