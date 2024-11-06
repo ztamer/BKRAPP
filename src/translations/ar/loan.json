@@ -101,6 +101,7 @@
     "title": "القيام بالدفع",
     "early_settlement": "التسوية المبكرة",
     "payment_method": "طريقة الدفع",
+    "payment_amount": "مبلغ الدفع",
     "settle_loan_early": "قم بتسوية قرضك مبكرًا",
     "total_settlement_amount": "إجمالي مبلغ التسوية",
     "pay_upcoming_installment": "دفع القسط القادم",

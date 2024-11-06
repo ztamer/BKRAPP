@@ -42,24 +42,20 @@ import {
   IGetLoanDetailsRequest,
   IGetLoanSupportingDocsPayload,
   IGetLoanSupportingDocsResponse,
-  IGetLoansPayload,
   ILoanDetails,
   IPaymentPayload,
   IPaymentResponse,
   IStartPaymentSession,
 } from './types';
 
-function* getLoansListSaga({
-  payload,
-}: SagaPayload<IGetLoansPayload>): Generator<any, any, any> {
+function* getLoansListSaga(): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const loanServices = new LoanServices(
       globalApplicationContext as IApplicationContext,
     );
-    const response: DetailedFinanceRequest[] = yield loanServices.getLoansList(
-      payload,
-    );
+    const response: DetailedFinanceRequest[] =
+      yield loanServices.getLoansList();
     yield put(getLoansListSuccessAction(response));
   } catch (e) {
     yield put(getLoansListFailed(e));

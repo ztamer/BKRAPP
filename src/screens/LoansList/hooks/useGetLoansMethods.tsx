@@ -30,17 +30,13 @@ const useGetLoansMethods = () => {
     );
   };
 
-  const triggerGetLoansList = (nid: string) => {
-    dispatch(
-      getLoansListAction({
-        nid,
-      }),
-    );
+  const triggerGetLoansList = () => {
+    dispatch(getLoansListAction());
   };
 
   const handleRefresh = () => {
-    if (currentUser && currentUser.userApp?.user?.identityNumber) {
-      triggerGetLoansList(currentUser.userApp.user.identityNumber);
+    if (currentUser) {
+      triggerGetLoansList();
     }
   };
 
@@ -56,7 +52,7 @@ const useGetLoansMethods = () => {
 
   useEffect(() => {
     if (identityNumber && !loansList?.length) {
-      triggerGetLoansList(identityNumber);
+      triggerGetLoansList();
     }
   }, [identityNumber]);
 

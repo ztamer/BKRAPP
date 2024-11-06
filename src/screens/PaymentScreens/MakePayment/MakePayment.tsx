@@ -91,6 +91,7 @@ const RegularPaymentContent = (props: RegularPaymentContentProps) => {
     totalAmountWithoutFees,
     isPaymentAmountValid,
   } = props;
+
   return (
     <View style={[gutters.rowGap_10]}>
       <TextInput
@@ -120,6 +121,7 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
     isEarlySettlement,
     selectedEarlySettlementDetails,
   } = useLoanInstallments();
+
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmountWithoutFees?.toString(),
   );
@@ -128,8 +130,9 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
     if (isEarlySettlement) {
       const { totalAmount } = selectedEarlySettlementDetails || {};
       if (totalAmount) {
+        const totlaAmountWithFees = totalAmount + loanFees;
         navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
-          enteredPaymentAmount: totalAmount?.toString(),
+          enteredPaymentAmount: totlaAmountWithFees?.toString(),
         });
       }
     } else if (paymentAmount) {
@@ -177,7 +180,10 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
             )}
           </View>
           <View style={[common.dividerLarge, layout.fullWidth]} />
-          <PaymentSummary containerStyle={[gutters.paddingHorizontal_20]} />
+          <PaymentSummary
+            paymentAmount={paymentAmount}
+            containerStyle={[gutters.paddingHorizontal_20]}
+          />
         </View>
         <View
           style={[

@@ -137,6 +137,7 @@ const PaymentConfirmation = ({
             layout.justifyBetween,
           ]}>
           <PaymentSummary
+            paymentAmount={enteredPaymentAmount}
             title={t('make_payment.payment_confirmation.payment_breakdown')}
             displayAmount={false}>
             <Closure
