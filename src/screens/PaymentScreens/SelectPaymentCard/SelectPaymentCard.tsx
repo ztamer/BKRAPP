@@ -208,7 +208,7 @@ const SelectPaymentCard = ({
             layout.flex_1,
             gutters.paddingHorizontal_20,
           ]}>
-          <PaymentSummary />
+          <PaymentSummary paymentAmount={enteredPaymentAmount} />
           <BaseButton
             onPress={handlePayBtn}
             label={t('make_payment.confirm_payment')}
