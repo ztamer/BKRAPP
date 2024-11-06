@@ -20,7 +20,7 @@ function ResetPasswordScreen({
   const { gutters, layout, colors } = useTheme();
   const { t } = useTranslation(['login']);
   useBottomTabToggle({ navigation });
-  const {} = useOTPChallengeMethods();
+  useOTPChallengeMethods();
   const dispatch = useDispatch();
 
   const getPasswordResponse = useSelector(

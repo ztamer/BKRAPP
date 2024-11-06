@@ -159,7 +159,7 @@
         "section1": "You have not met all required criteria. Please reapply within 6 months."
       }
     },
-    "age": {
+    "INVALID_AGE": {
       "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
       "body": {
         "section1": "أنت الآن أقل من السن الأدنى المطلوب للتقدم بطلب للحصول على قرض. يمكنك إعادة التقدم بطلبك عندما تبلغ 30 عامًا!"

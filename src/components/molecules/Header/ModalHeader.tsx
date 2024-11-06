@@ -10,6 +10,7 @@ import { CloseIcon } from '@/components/atoms/Icons';
 import { TestIDs } from '@/enums/TestIDs';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type ModalHeaderProps = Partial<BottomSheetHandleProps> & {
   title: string;
@@ -20,6 +21,7 @@ type ModalHeaderProps = Partial<BottomSheetHandleProps> & {
   closeIconDimension?: number;
   customStyle?: ViewStyle[];
 };
+
 const ModalHeader = ({
   title,
   whiteBackground,
@@ -31,6 +33,8 @@ const ModalHeader = ({
 }: ModalHeaderProps) => {
   const { layout, common, gutters } = useTheme();
   const { dismissAll } = useBottomSheetModal();
+  const { isRTL } = useLanguageOrientation();
+
   return (
     <View
       testID={TestIDs.MODAL_HEADER_COMPONENT}
@@ -40,6 +44,7 @@ const ModalHeader = ({
         gutters.paddingHorizontal_20,
         layout.justifyBetween,
         gutters.marginBottom_20,
+        isRTL ? layout.rowReverse : null,
         customStyle,
       ]}>
       <View>
@@ -62,4 +67,5 @@ const ModalHeader = ({
     </View>
   );
 };
+
 export default ModalHeader;

@@ -1,4 +1,5 @@
 import React, {
+  FC,
   useCallback,
   useEffect,
   useMemo,
@@ -99,481 +100,481 @@ const getOpeningTime = (scheduleList: ScheduleListType) => {
   return '';
 };
 
-const BranchLocatorScreen =
-  ({}: UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>) => {
-    const dispatch = useDispatch();
-    const { layout, gutters, fonts, common, images, borders } = useTheme();
-    const { t } = useTranslation(['branches']);
+const BranchLocatorScreen: FC<
+  UserProfileScreenProps<Pages.BRANCH_LOCATOR_SCREEN>
+> = () => {
+  const dispatch = useDispatch();
+  const { layout, gutters, fonts, common, images, borders } = useTheme();
+  const { t } = useTranslation(['branches']);
 
-    const { isRTL } = useLanguageOrientation();
-    const { handleFetch } = useFetchImage();
+  const { isRTL } = useLanguageOrientation();
+  const { handleFetch } = useFetchImage();
 
-    const selectCityRef = useRef<BottomSheetModalMethods>(null);
-    const selectAreaRef = useRef<BottomSheetModalMethods>(null);
+  const selectCityRef = useRef<BottomSheetModalMethods>(null);
+  const selectAreaRef = useRef<BottomSheetModalMethods>(null);
 
-    const governorateList = useSelector(
-      LookupModule.selectors.governorateListSelector,
+  const governorateList = useSelector(
+    LookupModule.selectors.governorateListSelector,
+  );
+
+  const isLoading = useSelector(
+    LookupModule.selectors.isGettingGovernorateSelector,
+  );
+
+  const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
+
+  const [branchesWimages, setBranchesWimages] = useState<BranchList>([]);
+  const [governorate, setGovernorate] = useState<string>('');
+  const [area, setArea] = useState<string>('');
+  const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
+  // const BranchsDataItem = [
+  //   {
+  //     key: 'orouba',
+  //     label: 'Lime Orouba',
+  //     openingTime: 'From 8:30 am to 4am',
+  //     status: 'Closing soon',
+  //     branchImg: images.branches.orouba,
+  //   },
+  //   {
+  //     key: 'Marghany',
+  //     label: 'Lime Marghany',
+  //     openingTime: 'From 8:30 am to 4am',
+  //     status: 'Open',
+  //     branchImg: images.branches.marghany,
+  //   },
+  //   {
+  //     key: 'Maadi',
+  //     label: 'Lime Maadi',
+  //     openingTime: 'From 8:30 am to 3am',
+  //     status: 'Closing soon',
+  //     branchImg: images.branches.maadi,
+  //   },
+  //   {
+  //     key: 'Cairo',
+  //     label: 'Lime New Cairo',
+  //     openingTime: 'From 8:30 am to 3am',
+  //     status: 'Closed',
+  //     branchImg: images.branches.new_cairo,
+  //   },
+  // ];
+  const getStatusColor = (status: string): string => {
+    switch (status) {
+      case 'OPENED':
+        return '#C3D72D';
+      case 'Closing soon':
+        return '#CC7E22';
+      case 'CLOSED':
+        return '#006A73';
+      default:
+        return 'primary';
+    }
+  };
+  const getStatusBgColor = (status: string): string => {
+    switch (status) {
+      case 'OPENED':
+        return '#006A73';
+      case 'Closing soon':
+        return '#F8EBDC';
+      case 'CLOSED':
+        return '#DEEBED';
+      default:
+        return 'primary';
+    }
+  };
+
+  useEffect(() => {
+    dispatch(
+      LookupModule.actions.getGovernorateAction({
+        category: 'governorate_list',
+        name: 'governorates',
+        depth: 1,
+      }),
+    );
+    dispatch(getBranchesAction());
+  }, []);
+
+  const handleOpenMap = (item: Branch) => {
+    try {
+      if (item?.latitude && item?.longitude) {
+        Linking.openURL(
+          `https://www.google.com/maps/search/?api=1&query=${item?.latitude},${item?.longitude}`,
+        );
+      }
+    } catch (e) {
+      console.error('Error opening methods:', e);
+    }
+  };
+
+  const fetchImages = useCallback(async () => {
+    // Use map to create an array of Promises
+    const updatedList = await Promise.all(
+      branchesList.map(async obj => {
+        const imageData =
+          obj && obj.image ? await handleFetch(obj.image) : undefined;
+
+        return {
+          ...obj,
+          image: imageData?.content ?? images.branches.orouba,
+        };
+      }),
     );
 
-    const isLoading = useSelector(
-      LookupModule.selectors.isGettingGovernorateSelector,
-    );
+    setBranchesWimages(updatedList);
+  }, [branchesList]);
 
-    const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
+  useEffect(() => {
+    if (branchesList && !isLoading) {
+      fetchImages();
+    }
+  }, [branchesList]);
 
-    const [branchesWimages, setBranchesWimages] = useState<BranchList>([]);
-    const [governorate, setGovernorate] = useState<string>('');
-    const [area, setArea] = useState<string>('');
-    const [openBranchesStatus, setOpenBranchesStatus] =
-      useState<boolean>(false);
-    // const BranchsDataItem = [
-    //   {
-    //     key: 'orouba',
-    //     label: 'Lime Orouba',
-    //     openingTime: 'From 8:30 am to 4am',
-    //     status: 'Closing soon',
-    //     branchImg: images.branches.orouba,
-    //   },
-    //   {
-    //     key: 'Marghany',
-    //     label: 'Lime Marghany',
-    //     openingTime: 'From 8:30 am to 4am',
-    //     status: 'Open',
-    //     branchImg: images.branches.marghany,
-    //   },
-    //   {
-    //     key: 'Maadi',
-    //     label: 'Lime Maadi',
-    //     openingTime: 'From 8:30 am to 3am',
-    //     status: 'Closing soon',
-    //     branchImg: images.branches.maadi,
-    //   },
-    //   {
-    //     key: 'Cairo',
-    //     label: 'Lime New Cairo',
-    //     openingTime: 'From 8:30 am to 3am',
-    //     status: 'Closed',
-    //     branchImg: images.branches.new_cairo,
-    //   },
-    // ];
-    const getStatusColor = (status: string): string => {
-      switch (status) {
-        case 'OPENED':
-          return '#C3D72D';
-        case 'Closing soon':
-          return '#CC7E22';
-        case 'CLOSED':
-          return '#006A73';
-        default:
-          return 'primary';
-      }
-    };
-    const getStatusBgColor = (status: string): string => {
-      switch (status) {
-        case 'OPENED':
-          return '#006A73';
-        case 'Closing soon':
-          return '#F8EBDC';
-        case 'CLOSED':
-          return '#DEEBED';
-        default:
-          return 'primary';
-      }
-    };
+  const citiesList = useMemo(
+    () =>
+      governorateList?.values?.map((gov: any) => {
+        return {
+          key: gov?.key,
+          value: gov?.value,
+          /* eslint-disable @typescript-eslint/no-shadow */
+          areas: gov?.children?.content?.map((area: any) => {
+            return {
+              key: area?.key,
+              value: area?.value,
+            };
+          }),
+        };
+      }),
+    [JSON.stringify(governorateList?.length)],
+  );
 
-    useEffect(() => {
-      dispatch(
-        LookupModule.actions.getGovernorateAction({
-          category: 'governorate_list',
-          name: 'governorates',
-          depth: 1,
-        }),
-      );
-      dispatch(getBranchesAction());
-    }, []);
-
-    const handleOpenMap = (item: Branch) => {
-      try {
-        if (item?.latitude && item?.longitude) {
-          Linking.openURL(
-            `https://www.google.com/maps/search/?api=1&query=${item?.latitude},${item?.longitude}`,
-          );
+  const selectedAreaS = useMemo(
+    () =>
+      citiesList?.find((city: any) => {
+        if (governorate) {
+          return city?.value === governorate;
         }
-      } catch (e) {
-        console.error('Error opening methods:', e);
-      }
-    };
 
-    const fetchImages = useCallback(async () => {
-      // Use map to create an array of Promises
-      const updatedList = await Promise.all(
-        branchesList.map(async obj => {
-          const imageData =
-            obj && obj.image ? await handleFetch(obj.image) : undefined;
+        return false;
+      })?.areas ?? [],
+    [JSON.stringify(citiesList), governorate],
+  );
 
-          return {
-            ...obj,
-            image: imageData?.content ?? images.branches.orouba,
-          };
-        }),
-      );
-
-      setBranchesWimages(updatedList);
-    }, [branchesList]);
-
-    useEffect(() => {
-      if (branchesList && !isLoading) {
-        fetchImages();
-      }
-    }, [branchesList]);
-
-    const citiesList = useMemo(
-      () =>
-        governorateList?.values?.map((gov: any) => {
-          return {
-            key: gov?.key,
-            value: gov?.value,
-            /* eslint-disable @typescript-eslint/no-shadow */
-            areas: gov?.children?.content?.map((area: any) => {
-              return {
-                key: area?.key,
-                value: area?.value,
-              };
-            }),
-          };
-        }),
-      [JSON.stringify(governorateList?.length)],
-    );
-
-    const selectedAreaS = useMemo(
-      () =>
-        citiesList?.find((city: any) => {
-          if (governorate) {
-            return city?.value === governorate;
-          }
-
-          return false;
-        })?.areas ?? [],
-      [JSON.stringify(citiesList), governorate],
-    );
-
-    const renderItem = (item: Branch) => {
-      return (
+  const renderItem = (item: Branch) => {
+    return (
+      <View
+        key={item.branchID}
+        style={[
+          layout.row,
+          layout.justifyBetween,
+          gutters.marginBottom_15,
+          gutters.paddingBottom_16,
+          {
+            flex: 1,
+            borderBottomWidth: 1,
+            borderBottomColor: '#DEEBED',
+            flexDirection: isRTL ? 'row-reverse' : 'row',
+          },
+        ]}>
+        <ImageVariant
+          source={{
+            uri: item?.image
+              ? `data:image/png;base64,${item?.image}`
+              : images.branches.orouba,
+          }}
+          style={{
+            flex: 1,
+            maxHeight: moderateScale(80),
+            maxWidth: moderateScale(80),
+          }}
+          resizeMode={'contain'}
+        />
         <View
-          key={item.branchID}
           style={[
             layout.row,
             layout.justifyBetween,
-            gutters.marginBottom_15,
-            gutters.paddingBottom_16,
+            layout.itemsCenter,
             {
-              flex: 1,
-              borderBottomWidth: 1,
-              borderBottomColor: '#DEEBED',
+              flex: 3,
+              paddingHorizontal: 13,
               flexDirection: isRTL ? 'row-reverse' : 'row',
             },
           ]}>
-          <ImageVariant
-            source={{
-              uri: item?.image
-                ? `data:image/png;base64,${item?.image}`
-                : images.branches.orouba,
-            }}
-            style={{
-              flex: 1,
-              maxHeight: moderateScale(80),
-              maxWidth: moderateScale(80),
-            }}
-            resizeMode={'contain'}
+          <View>
+            <BaseText
+              variant={TextVariant.H3}
+              textAlign={isRTL ? 'right' : 'left'}>
+              {isRTL ? item?.branchName?.ar : item?.branchName?.en}
+            </BaseText>
+            <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
+              {getOpeningTime(item?.scheduleList)}
+            </BaseText>
+            <View
+              style={[
+                borders.rounded_20,
+                {
+                  backgroundColor: getStatusBgColor(item.status),
+                  alignSelf: isRTL ? 'flex-end' : 'flex-start',
+                },
+                gutters.paddingHorizontal_12,
+                gutters.paddingBottom_5,
+                gutters.marginTop_10,
+                isRTL && layout.rowReverse,
+              ]}>
+              <BaseText
+                variant={TextVariant.M}
+                textAlign={isRTL ? 'right' : 'left'}
+                style={[
+                  {
+                    color: getStatusColor(item.status),
+                  },
+                ]}>
+                {item.status?.toLocaleLowerCase()}
+              </BaseText>
+            </View>
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={() => {
+            handleOpenMap(item);
+          }}
+          style={[
+            layout.row,
+            layout.center,
+            gutters.columnGap_5,
+            isRTL && layout.rowReverse,
+            { flex: 1 },
+          ]}>
+          <BaseText
+            variant={TextVariant.M}
+            weight={TextWeight.Bold}
+            color={'primary'}>
+            {t('visit')}
+          </BaseText>
+          <SendIcon
+            width={18}
+            height={18}
+            style={isRTL ? { transform: [{ rotate: '270deg' }] } : {}}
           />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  return (
+    <SafeScreen title={t('title')} displayBackIcon>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View
+          style={[
+            layout.colVCenter,
+            gutters.marginBottom_80,
+            gutters.paddingHorizontal_16,
+          ]}>
+          <View style={[layout.row, gutters.columnGap_5]}>
+            <View style={[layout.col, layout.flex_1]}>
+              <BaseText variant={TextVariant.M}>{t('city')}</BaseText>
+              <Spacer height={moderateScale(10)} />
+              <TouchableOpacity
+                onPress={() => {
+                  selectCityRef.current?.present();
+                }}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#8ABABF',
+                  borderRadius: 12,
+                  padding: 10,
+                  paddingHorizontal: 20,
+                  height: moderateScale(56),
+                  justifyContent: 'center',
+                }}>
+                <View
+                  style={[layout.row, layout.center, layout.justifyBetween]}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    style={{ fontWeight: '700' }}>
+                    {governorate || t('city')}
+                  </BaseText>
+
+                  <DropDownArrowIcon
+                    style={{
+                      alignSelf: 'center',
+                      marginLeft: 10,
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={[layout.col, layout.flex_1]}>
+              <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
+              <Spacer height={moderateScale(10)} />
+
+              <TouchableOpacity
+                onPress={() => {
+                  selectAreaRef.current?.present();
+                }}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#8ABABF',
+                  borderRadius: 12,
+                  padding: 10,
+                  paddingHorizontal: 20,
+                  height: moderateScale(56),
+                  justifyContent: 'center',
+                }}>
+                <View
+                  style={[layout.row, layout.center, layout.justifyBetween]}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    style={{ fontWeight: '700' }}>
+                    {area || t('area')}
+                  </BaseText>
+
+                  <DropDownArrowIcon
+                    style={{
+                      alignSelf: 'center',
+                      marginLeft: 10,
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View
+            style={[
+              layout.rowHCenter,
+              layout.fullWidth,
+              layout.justifyBetween,
+              gutters.marginVertical_20,
+              isRTL && layout.rowReverse,
+            ]}>
+            <View style={[layout.width75]}>
+              <BaseText variant={TextVariant.M} color={'gray500'}>
+                {t('open_on_weekends')}
+              </BaseText>
+            </View>
+            <View style={isRTL ? { transform: [{ rotate: '180deg' }] } : {}}>
+              <ToggleSwitch
+                isOn={openBranchesStatus}
+                circleColor={openBranchesStatus ? '#f4f3f4' : '#006A73'}
+                size={'medium'}
+                trackOnStyle={{
+                  backgroundColor: '#006A73',
+                  borderWidth: 1,
+                  borderColor: '#006A73',
+                }}
+                thumbOnStyle={{
+                  backgroundColor: '#C3D72D',
+                  borderWidth: 1,
+                  borderColor: '#C3D72D',
+                }}
+                trackOffStyle={{
+                  backgroundColor: 'white',
+                  borderWidth: 1,
+                  borderColor: '#006A73',
+                }}
+                onToggle={isOn => {
+                  setOpenBranchesStatus(isOn);
+                }}
+              />
+            </View>
+          </View>
           <View
             style={[
               layout.row,
-              layout.justifyBetween,
-              layout.itemsCenter,
-              {
-                flex: 3,
-                paddingHorizontal: 13,
-                flexDirection: isRTL ? 'row-reverse' : 'row',
-              },
-            ]}>
-            <View>
-              <BaseText
-                variant={TextVariant.H3}
-                textAlign={isRTL ? 'right' : 'left'}>
-                {isRTL ? item?.branchName?.ar : item?.branchName?.en}
-              </BaseText>
-              <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
-                {getOpeningTime(item?.scheduleList)}
-              </BaseText>
-              <View
-                style={[
-                  borders.rounded_20,
-                  {
-                    backgroundColor: getStatusBgColor(item.status),
-                    alignSelf: isRTL ? 'flex-end' : 'flex-start',
-                  },
-                  gutters.paddingHorizontal_12,
-                  gutters.paddingBottom_5,
-                  gutters.marginTop_10,
-                  isRTL && layout.rowReverse,
-                ]}>
-                <BaseText
-                  variant={TextVariant.M}
-                  textAlign={isRTL ? 'right' : 'left'}
-                  style={[
-                    {
-                      color: getStatusColor(item.status),
-                    },
-                  ]}>
-                  {item.status?.toLocaleLowerCase()}
-                </BaseText>
-              </View>
-            </View>
-          </View>
-          <TouchableOpacity
-            onPress={() => {
-              handleOpenMap(item);
-            }}
-            style={[
-              layout.row,
-              layout.center,
               gutters.columnGap_5,
+              layout.fullWidth,
+              layout.itemsCenter,
+              gutters.marginBottom_16,
               isRTL && layout.rowReverse,
-              { flex: 1 },
             ]}>
+            <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
             <BaseText
               variant={TextVariant.M}
-              weight={TextWeight.Bold}
-              color={'primary'}>
-              {t('visit')}
+              color={'gray500'}
+              textAlign={'left'}>
+              {t('help')}
             </BaseText>
-            <SendIcon
-              width={18}
-              height={18}
-              style={isRTL ? { transform: [{ rotate: '270deg' }] } : {}}
-            />
-          </TouchableOpacity>
-        </View>
-      );
-    };
-
-    return (
-      <SafeScreen title={t('title')} displayBackIcon>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View
-            style={[
-              layout.colVCenter,
-              gutters.marginBottom_80,
-              gutters.paddingHorizontal_16,
-            ]}>
-            <View style={[layout.row, gutters.columnGap_5]}>
-              <View style={[layout.col, layout.flex_1]}>
-                <BaseText variant={TextVariant.M}>{t('city')}</BaseText>
-                <Spacer height={moderateScale(10)} />
-                <TouchableOpacity
-                  onPress={() => {
-                    selectCityRef.current?.present();
-                  }}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: '#8ABABF',
-                    borderRadius: 12,
-                    padding: 10,
-                    paddingHorizontal: 20,
-                    height: moderateScale(56),
-                    justifyContent: 'center',
-                  }}>
-                  <View
-                    style={[layout.row, layout.center, layout.justifyBetween]}>
-                    <BaseText
-                      variant={TextVariant.M}
-                      style={{ fontWeight: '700' }}>
-                      {governorate || t('city')}
-                    </BaseText>
-
-                    <DropDownArrowIcon
-                      style={{
-                        alignSelf: 'center',
-                        marginLeft: 10,
-                      }}
-                    />
-                  </View>
-                </TouchableOpacity>
-              </View>
-              <View style={[layout.col, layout.flex_1]}>
-                <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
-                <Spacer height={moderateScale(10)} />
-
-                <TouchableOpacity
-                  onPress={() => {
-                    selectAreaRef.current?.present();
-                  }}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: '#8ABABF',
-                    borderRadius: 12,
-                    padding: 10,
-                    paddingHorizontal: 20,
-                    height: moderateScale(56),
-                    justifyContent: 'center',
-                  }}>
-                  <View
-                    style={[layout.row, layout.center, layout.justifyBetween]}>
-                    <BaseText
-                      variant={TextVariant.M}
-                      style={{ fontWeight: '700' }}>
-                      {area || t('area')}
-                    </BaseText>
-
-                    <DropDownArrowIcon
-                      style={{
-                        alignSelf: 'center',
-                        marginLeft: 10,
-                      }}
-                    />
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View
-              style={[
-                layout.rowHCenter,
-                layout.fullWidth,
-                layout.justifyBetween,
-                gutters.marginVertical_20,
-                isRTL && layout.rowReverse,
-              ]}>
-              <View style={[layout.width75]}>
-                <BaseText variant={TextVariant.M} color={'gray500'}>
-                  {t('open_on_weekends')}
-                </BaseText>
-              </View>
-              <View style={isRTL ? { transform: [{ rotate: '180deg' }] } : {}}>
-                <ToggleSwitch
-                  isOn={openBranchesStatus}
-                  circleColor={openBranchesStatus ? '#f4f3f4' : '#006A73'}
-                  size={'medium'}
-                  trackOnStyle={{
-                    backgroundColor: '#006A73',
-                    borderWidth: 1,
-                    borderColor: '#006A73',
-                  }}
-                  thumbOnStyle={{
-                    backgroundColor: '#C3D72D',
-                    borderWidth: 1,
-                    borderColor: '#C3D72D',
-                  }}
-                  trackOffStyle={{
-                    backgroundColor: 'white',
-                    borderWidth: 1,
-                    borderColor: '#006A73',
-                  }}
-                  onToggle={isOn => {
-                    setOpenBranchesStatus(isOn);
-                  }}
-                />
-              </View>
-            </View>
-            <View
-              style={[
-                layout.row,
-                gutters.columnGap_5,
-                layout.fullWidth,
-                layout.itemsCenter,
-                gutters.marginBottom_16,
-                isRTL && layout.rowReverse,
-              ]}>
-              <PhoneIcon width={moderateScale(18)} height={moderateScale(18)} />
-              <BaseText
-                variant={TextVariant.M}
-                color={'gray500'}
-                textAlign={'left'}>
-                {t('help')}
-              </BaseText>
-              <BaseText
-                variant={TextVariant.M}
-                textAlign={'left'}
-                color={'primary'}
-                style={[fonts.textUnderLine, fonts.bold]}>
-                {t('call')}
-              </BaseText>
-            </View>
-            {branchesWimages.map(renderItem)}
+            <BaseText
+              variant={TextVariant.M}
+              textAlign={'left'}
+              color={'primary'}
+              style={[fonts.textUnderLine, fonts.bold]}>
+              {t('call')}
+            </BaseText>
           </View>
-        </ScrollView>
-        <BottomSheetContainer
-          name={Modals.SELECT_CITY}
-          ref={selectCityRef}
-          enableDismissOnClose
-          onDismiss={() =>
-            selectCityRef &&
-            selectCityRef.current &&
-            selectCityRef.current.close()
-          }
-          snapPoints={['50%']}>
-          <BottomSheetScrollView
-            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-            <CombinedHeaderLayout
-              isLoading={false}
-              handleClose={() => {
-                selectCityRef.current?.close();
-              }}
-              actionText={t('city')}>
-              {isLoading ? (
-                <ActivityIndicator size={'large'} />
-              ) : (
-                <SelectAreaCity
-                  onChange={value => {
-                    if (value) {
-                      setGovernorate(value);
-                      setTimeout(() => {
-                        selectCityRef.current?.close();
-                      }, 1300);
-                    }
-                  }}
-                  options={citiesList ?? []}
-                />
-              )}
-            </CombinedHeaderLayout>
-          </BottomSheetScrollView>
-        </BottomSheetContainer>
-
-        <BottomSheetContainer
-          name={Modals.SELECT_AREA}
-          ref={selectAreaRef}
-          enableDismissOnClose
-          onDismiss={() =>
-            selectAreaRef &&
-            selectAreaRef.current &&
-            selectAreaRef.current.close()
-          }
-          snapPoints={['50%']}>
-          <BottomSheetScrollView
-            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-            <CombinedHeaderLayout
-              isLoading={false}
-              handleClose={() => {
-                selectAreaRef.current?.close();
-              }}
-              actionText={t('area')}>
+          {branchesWimages.map(renderItem)}
+        </View>
+      </ScrollView>
+      <BottomSheetContainer
+        name={Modals.SELECT_CITY}
+        ref={selectCityRef}
+        enableDismissOnClose
+        onDismiss={() =>
+          selectCityRef &&
+          selectCityRef.current &&
+          selectCityRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              selectCityRef.current?.close();
+            }}
+            actionText={t('city')}>
+            {isLoading ? (
+              <ActivityIndicator size={'large'} />
+            ) : (
               <SelectAreaCity
                 onChange={value => {
                   if (value) {
-                    setArea(value);
+                    setGovernorate(value);
                     setTimeout(() => {
-                      selectAreaRef.current?.close();
+                      selectCityRef.current?.close();
                     }, 1300);
                   }
                 }}
-                options={selectedAreaS ?? []}
+                options={citiesList ?? []}
               />
-            </CombinedHeaderLayout>
-          </BottomSheetScrollView>
-        </BottomSheetContainer>
-      </SafeScreen>
-    );
-  };
+            )}
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.SELECT_AREA}
+        ref={selectAreaRef}
+        enableDismissOnClose
+        onDismiss={() =>
+          selectAreaRef &&
+          selectAreaRef.current &&
+          selectAreaRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              selectAreaRef.current?.close();
+            }}
+            actionText={t('area')}>
+            <SelectAreaCity
+              onChange={value => {
+                if (value) {
+                  setArea(value);
+                  setTimeout(() => {
+                    selectAreaRef.current?.close();
+                  }, 1300);
+                }
+              }}
+              options={selectedAreaS ?? []}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+    </SafeScreen>
+  );
+};
 
 export default BranchLocatorScreen;

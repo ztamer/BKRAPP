@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { ExpandableView } from '@/components/molecules';
@@ -22,7 +22,7 @@ type Topic = {
   en: string;
 };
 
-const FAQsScreen = ({}: UserProfileScreenProps<Pages.FAQ_SCREEN>) => {
+const FAQsScreen: FC<UserProfileScreenProps<Pages.FAQ_SCREEN>> = () => {
   const { layout, gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
   const storedFAQs: FAQDto[] | null = useSelector(getFAQsList);

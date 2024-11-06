@@ -35,7 +35,6 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
   const { releaseNavigation } = useBlockNavigation(true);
   const onSuccess = () => {
     releaseNavigation();
-
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,

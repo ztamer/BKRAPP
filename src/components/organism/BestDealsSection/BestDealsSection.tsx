@@ -7,7 +7,12 @@ import Carousel, {
   ICarouselInstance,
   TCarouselProps,
 } from 'react-native-reanimated-carousel';
-import { useSharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeInRight,
+  FadeOutRight,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
 import { BaseButton } from '@/components/atoms';
@@ -175,7 +180,14 @@ const BestDealsSection: FC<CheckNowProps> = ({
 
   if (offersList?.length > 0) {
     return (
-      <View style={[style]}>
+      <Animated.View
+        style={[style]}
+        entering={FadeInRight.delay(100)
+          .duration(300)
+          .easing(Easing.inOut(Easing.quad))}
+        exiting={FadeOutRight.delay(100)
+          .duration(300)
+          .easing(Easing.inOut(Easing.quad))}>
         <View>
           <Carousel
             testID={TestIDs.CAROUSEL}
@@ -223,7 +235,7 @@ const BestDealsSection: FC<CheckNowProps> = ({
             />
           </View>
         )}
-      </View>
+      </Animated.View>
     );
   }
 

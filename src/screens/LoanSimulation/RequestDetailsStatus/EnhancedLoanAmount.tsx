@@ -21,12 +21,14 @@ import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
-  const { t } = useTranslation(['loan', 'process']);
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
+  const { t } = useTranslation(['loan', 'process']);
+  const { isUserAuthenticated } = useCurrentUser();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
@@ -36,13 +38,12 @@ export default function EnhancedLoanAmount({ navigation }: any) {
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
-
   const amountApplied: number =
     currentLoanRequest?.incomes?.find(income => income.isEnhancedIncome)
       ?.principalPreApprovedAmount ?? 0;
 
   useEffect(() => {
-    getInactiveLoanForm(dispatch);
+    getInactiveLoanForm(dispatch, isUserAuthenticated);
   }, []);
 
   const selectPaymentPlan = () => {

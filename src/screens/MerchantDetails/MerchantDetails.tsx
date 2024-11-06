@@ -1,4 +1,4 @@
-import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
+import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   CloseIcon,
@@ -36,7 +36,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  Image,
   Linking,
   ListRenderItem,
   ScrollView,
@@ -59,11 +58,16 @@ import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import FastImage from 'react-native-fast-image';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
-export const getInactiveLoanForm = async (dispatch: Dispatch<any>) => {
+export const getInactiveLoanForm = async (
+  dispatch: Dispatch<any>,
+  isUserAuthenticated?: boolean,
+) => {
   try {
-    const task = await CustomBusinessProcessModule.getActiveOnboarding();
+    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+    const task = await CustomBusinessProcessModule.getActiveOnboarding(mode);
     dispatch(BusinessProcessModule.actions.getProcessFormSuccessAction(task));
     if (!task) {
       throw new Error('getInactiveLoanForm: no task found');
@@ -228,11 +232,15 @@ function MerchantDetailsScreen({
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
       return (
-        <Image
-          source={{ uri: `data:image/png;base64,${imageData.content}` }}
+        <FastImage
+          source={{
+            uri: `data:image/png;base64,${imageData.content}`,
+            priority: FastImage.priority.normal,
+            cache: FastImage.cacheControl.immutable,
+          }}
           style={[styles.image, borders.rounded_8]}
-          onError={e => {
-            console.error('Error loading image:', e);
+          onError={() => {
+            console.error('Error loading image');
             setErrorLoadingLogo(true);
           }}
           resizeMode={'contain'}
@@ -251,7 +259,7 @@ function MerchantDetailsScreen({
       );
     }
     return (
-      <ImageVariant
+      <FastImage
         source={require('@/__mocks__/images/home/BIS.png')}
         style={[styles.image, borders.rounded_8]}
       />
@@ -295,14 +303,14 @@ function MerchantDetailsScreen({
     };
 
     if (activeLoans?.length) {
-      getInactiveLoanForm(dispatch);
+      getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
     }
 
     if (!isUserDeviceActive) {
-      getInactiveLoanForm(dispatch);
+      getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
       return;
@@ -814,10 +822,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_edu_level')}
           </BaseText>
@@ -830,6 +839,7 @@ function MerchantDetailsScreen({
             />
           </View>
         </View>
+
         <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <SelectMerchantLevel
             defaultValue={selectedCurriculum}
@@ -861,10 +871,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_grade')}
           </BaseText>

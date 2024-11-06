@@ -1,6 +1,11 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
-import { BackIcon, CloseIcon, FilterIcon } from '@/components/atoms/Icons';
+import {
+  ArrowLineIcon,
+  BackIcon,
+  CloseIcon,
+  FilterIcon,
+} from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
@@ -19,6 +24,7 @@ import {
 } from 'react-native';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type PropsType = {
   title?: string;
@@ -63,6 +69,7 @@ function SafeScreen({
 }: PropsType) {
   const { layout, gutters, backgrounds, images } = useTheme();
   const navigation = useNavigation();
+  const { isRTL } = useLanguageOrientation();
 
   const filterModalRef = useRef<BottomSheetModal>(null);
 
@@ -70,7 +77,11 @@ function SafeScreen({
     <SafeAreaView style={[layout.flex_1, backgrounds.base, style]}>
       {/* title section */}
       <View
-        style={[layout.rowHCenter, displayLogo && gutters.marginHorizontal_20]}>
+        style={[
+          layout.rowHCenter,
+          displayLogo && gutters.marginHorizontal_20,
+          isRTL && { flexDirection: 'row-reverse' },
+        ]}>
         {displayLogo && (
           <View
             style={[
@@ -92,6 +103,7 @@ function SafeScreen({
               layout.itemsCenter,
               layout.fullWidth,
               gutters.marginVertical_20,
+              isRTL && { flexDirection: 'row-reverse' },
             ]}>
             {/* Left section - Flex 1 */}
             <View style={{ flex: 1 }}>
@@ -107,10 +119,17 @@ function SafeScreen({
                   onPress={() =>
                     customBackAction ? customBackAction() : navigation.goBack()
                   }>
-                  <BackIcon
-                    height={moderateScale(20)}
-                    width={moderateScale(20)}
-                  />
+                  {isRTL ? (
+                    <ArrowLineIcon
+                      height={moderateScale(30)}
+                      width={moderateScale(30)}
+                    />
+                  ) : (
+                    <BackIcon
+                      height={moderateScale(20)}
+                      width={moderateScale(20)}
+                    />
+                  )}
                 </TouchableWithoutFeedback>
               ) : (
                 <View style={{ width: '25%' }} />
@@ -139,7 +158,10 @@ function SafeScreen({
             {/* Right section - Flex 1 */}
             <View
               pointerEvents={filterIconPointerEvents}
-              style={[layout.row, { flex: 1, justifyContent: 'flex-end' }]}>
+              style={[
+                layout.row,
+                { flex: 1, justifyContent: isRTL ? 'flex-start' : 'flex-end' },
+              ]}>
               {displayFilterIcon && (
                 <FilterIcon
                   style={[gutters.marginRight_15]}
@@ -196,6 +218,7 @@ function SafeScreen({
     </SafeAreaView>
   );
 }
+
 const styles = StyleSheet.create({
   topImage: {
     height: moderateScale(60),
@@ -203,4 +226,5 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
 });
+
 export default SafeScreen;

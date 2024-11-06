@@ -1,5 +1,6 @@
 import RadioCircle from '@/components/atoms/RadioCircle';
 import FontFamilyType from '@/enums/FontFamily';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
 import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
@@ -41,9 +42,10 @@ const Option: FC<IOptionProps> = ({
 }) => {
   const { fonts, layout, gutters, backgrounds } = useTheme();
   const styles = useStyles(fonts);
+  const { isRTL } = useLanguageOrientation();
 
   const opacity = useSharedValue(0);
-  const translateX = useSharedValue(-400);
+  const translateX = useSharedValue(isRTL ? 400 : -400);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -64,7 +66,8 @@ const Option: FC<IOptionProps> = ({
 
   useEffect(() => {
     opacity.value = !isSelected ? 0 : 1;
-    translateX.value = !isSelected ? -400 : 0;
+    // eslint-disable-next-line no-nested-ternary
+    translateX.value = !isSelected ? (isRTL ? 400 : -400) : 0;
   }, [isSelected]);
 
   return (
@@ -82,6 +85,7 @@ const Option: FC<IOptionProps> = ({
         <View
           style={[
             layout.rowHCenter,
+            isRTL && { flexDirection: 'row-reverse' },
             layout.justifyBetween,
             gutters.paddingVertical_10,
             gutters.paddingHorizontal_20,

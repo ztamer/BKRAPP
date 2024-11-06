@@ -84,11 +84,7 @@ const PaymentPage = ({
             dispatch(getSavedCardsAction());
           }
           if (currentUser?.userApp?.user?.identityNumber && !isTestPayment) {
-            dispatch(
-              getLoansListAction({
-                nid: currentUser?.userApp?.user?.identityNumber,
-              }),
-            );
+            dispatch(getLoansListAction());
           }
         } else {
           onPaymentError();
