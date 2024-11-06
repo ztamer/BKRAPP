@@ -102,6 +102,7 @@
     "title": "Make a Payment",
     "early_settlement": "Early settlement",
     "payment_method": "Payment method",
+    "payment_amount": "Payment amount",
     "settle_loan_early": "Settle your loan early",
     "total_settlement_amount": "Total settlement amount",
     "pay_upcoming_installment": "Pay upcoming installment",

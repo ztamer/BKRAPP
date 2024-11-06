@@ -804,10 +804,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_edu_level')}
           </BaseText>
@@ -820,6 +821,7 @@ function MerchantDetailsScreen({
             />
           </View>
         </View>
+
         <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <SelectMerchantLevel
             defaultValue={selectedCurriculum}
@@ -851,10 +853,11 @@ function MerchantDetailsScreen({
             gutters.paddingTop_20,
             layout.row,
             layout.justifyBetween,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
           ]}>
           <BaseText
             weight={TextWeight.Bold}
-            textAlign={'left'}
+            textAlign={isRTL ? 'right' : 'left'}
             style={[{ fontSize: moderateScale(24) }]}>
             {t('merchant:select_grade')}
           </BaseText>

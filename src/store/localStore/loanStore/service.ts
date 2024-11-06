@@ -6,7 +6,6 @@ import {
   IGetLoanDetailsRequest,
   IGetLoanSupportingDocsPayload,
   IGetLoanSupportingDocsResponse,
-  IGetLoansPayload,
   ILoanDetails,
 } from './types';
 
@@ -38,13 +37,11 @@ export class LoanServices {
     });
   }
 
-  getLoansList(payload: IGetLoansPayload): DetailedFinanceRequest[] {
+  getLoansList(): DetailedFinanceRequest[] {
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.LOANS.GET_LOANS_LIST;
 
-    return this.apiService.invoke(endpoint, null, {
-      queryParams: payload,
-    });
+    return this.apiService.invoke(endpoint, null, {});
   }
 
   fetchCalculatorConfig({ name }: { name: string }) {

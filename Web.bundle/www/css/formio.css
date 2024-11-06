@@ -58,6 +58,11 @@ body {
 
 }
 
+[dir="rtl"] .input-group .input-group-append {
+    position: absolute;
+    left: 0;
+    right: unset;
+}
 .input-group .input-group-append {
     position: absolute;
     right: 0;
@@ -156,6 +161,11 @@ body {
     flex:none !important;
 }
 
+[dir="rtl"] .field-content {
+    margin-left: 0 !important;
+}
+
+
 .simulator-school-name .field-content {
     flex: none !important;
 }
@@ -239,6 +249,13 @@ body {
     padding-left: 10px !important;
     font-weight: bold;
 }
+[dir="rtl"] .total-section-value .input-group-append {
+    position: relative !important;
+    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    padding-left: unset !important;
+    padding-right: 10px !important;
+    font-weight: bold;
+}
 
 
 /* Slider styles */
@@ -247,6 +264,10 @@ body {
     width: 92% !important;
     left: 4%;
 }
+[dir="rtl"] .chakra-slider {
+    left: auto;
+    right: 4%;
+  }
 
 .chakra-slider__track {
     width: calc(100% + 30px) !important;
@@ -702,9 +723,22 @@ button.recalculate-button {
     right: -16px;
     top: 20px;
  }
+ [dir="rtl"] .monthly-amount-image {
+    position: absolute;
+    right: unset;
+    left: -16px;
+    top: 20px;
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+ }
 .input-tooltip-label{
     width: fit-content;
 }
 .formio-component-form_address_on_id {
     flex:2;
+}
+
+
+[dir="rtl"] .formio-component-htmlelement {
+    padding-right: 10px;
 }

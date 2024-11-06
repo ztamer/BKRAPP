@@ -8,7 +8,7 @@ import useLoanInstallments from '@/hooks/useLoanInstallments';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
-import React, { PropsWithChildren, useRef, useState } from 'react';
+import React, { PropsWithChildren, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ScrollView,
@@ -22,6 +22,7 @@ interface PaymentSummaryProps {
   title?: string;
   displayAmount?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
+  paymentAmount?: string;
 }
 
 const PaymentSummary = ({
@@ -29,17 +30,20 @@ const PaymentSummary = ({
   displayAmount = true,
   children,
   containerStyle,
+  paymentAmount,
 }: PropsWithChildren<PaymentSummaryProps>) => {
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
     useState(true);
   const {
     loanInstallmentsToBePaid,
-    totalAmountIncludingFees,
     overdueFees,
     selectedLoanItem,
     isEarlySettlement,
     selectedEarlySettlementDetails,
+    loanFees,
+    hasOverdueFees,
+    totalAmountWithoutFees,
   } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
   const { layout, common, gutters, fonts } = useTheme();
@@ -50,6 +54,16 @@ const PaymentSummary = ({
       setPaymentSummaryAccordionOpen(_prev => !_prev);
     }
   };
+
+  const totalAmountIncludingFees = useMemo(() => {
+    let total =
+      (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
+      (paymentAmount ? Number(paymentAmount) : totalAmountWithoutFees);
+    if (hasOverdueFees && overdueFees !== null) {
+      total += overdueFees;
+    }
+    return total;
+  }, [overdueFees, paymentAmount, loanFees, totalAmountWithoutFees]);
 
   return (
     <View style={[gutters.rowGap_10, containerStyle]}>
@@ -89,6 +103,10 @@ const PaymentSummary = ({
                   selectedEarlySettlementDetails?.interestAmount,
                 )}
               />
+              <Closure
+                label={t('make_payment.fees.service_fee')}
+                value={formatCurrency(selectedLoanItem?.serviceFee)}
+              />
             </>
           ) : (
             <>
@@ -103,6 +121,10 @@ const PaymentSummary = ({
                   )}
                 />
               ))}
+              <Closure
+                label={t('make_payment.payment_amount')}
+                value={formatCurrency(Number(paymentAmount ?? '0'))}
+              />
               <Closure
                 label={t('make_payment.fees.service_fee')}
                 value={formatCurrency(selectedLoanItem?.serviceFee)}
@@ -132,7 +154,8 @@ const PaymentSummary = ({
             <BaseText weight={TextWeight.Bold} variant={TextVariant.H2}>
               {formatCurrency(
                 isEarlySettlement
-                  ? selectedEarlySettlementDetails?.totalAmount
+                  ? (selectedEarlySettlementDetails?.totalAmount ?? 0) +
+                      (loanFees ?? 0)
                   : totalAmountIncludingFees,
               )}
             </BaseText>
