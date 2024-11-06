@@ -16,6 +16,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import { useSelector } from 'react-redux';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { useLanguageOrientation } from '../useLanguageOrientation';
 
 interface IUseApplicantDetailsSelectDataProps {
   newReceivedData: Record<string, any> | undefined;
@@ -31,6 +32,8 @@ const useApplicantDetailsSelectData = ({
   newReceivedData,
   setLoanRequestMapper,
 }: IUseApplicantDetailsSelectDataProps) => {
+  const { isRTL } = useLanguageOrientation();
+
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnBoardingStep = useSelector(getCurrentStepSelector);
 
@@ -127,9 +130,9 @@ const useApplicantDetailsSelectData = ({
 
         const distinctDefaultAcademicYearsListObjects =
           distinctDefaultAcademicYearsList?.map?.(
-            (item: { id: number; nameEn: string }) => ({
+            (item: { id: number; nameEn: string; nameAr: string }) => ({
               value: item?.id,
-              key: item?.nameEn,
+              key: isRTL ? item?.nameAr : item?.nameEn,
             }),
           );
         setDefaultAcademicYears(distinctDefaultAcademicYearsListObjects);
@@ -147,7 +150,9 @@ const useApplicantDetailsSelectData = ({
         selectedSchool[0]?.merchantBranchAcademicYears?.map?.(
           (item: MerchantBranchAcademicYear) => ({
             value: item?.academicYear?.id,
-            key: item?.academicYear?.nameEn,
+            key: isRTL
+              ? item?.academicYear?.nameAr
+              : item?.academicYear?.nameEn,
           }),
         );
 
@@ -184,8 +189,11 @@ const useApplicantDetailsSelectData = ({
         });
         setSchoolsList([
           ...sortedPayload,
-          { id: OTHERS, merchant: { nameEn: OTHERS } },
-          { id: NEW_TO_SCHOOL, merchant: { nameEn: NEW_TO_SCHOOL } },
+          { id: OTHERS, merchant: { nameEn: OTHERS, nameAr: OTHERS } },
+          {
+            id: NEW_TO_SCHOOL,
+            merchant: { nameEn: NEW_TO_SCHOOL, nameAr: NEW_TO_SCHOOL },
+          },
         ]);
       }
     } catch (error) {
