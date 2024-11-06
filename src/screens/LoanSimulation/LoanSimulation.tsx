@@ -66,6 +66,7 @@ import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBo
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -118,6 +119,7 @@ const LoanSimulationScreen = ({
   ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
   const { isUserAuthenticated } = useCurrentUser();
+  const { isRTL } = useLanguageOrientation();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -197,12 +199,9 @@ const LoanSimulationScreen = ({
   };
   const currentFormTitle =
     OnboardingFormTitles[currentOnboardingStep as OnboardingForms];
-  const title: string = currentFormTitle
-    ? t(
-        //@ts-ignore-next-line
-        currentFormTitle,
-      )
-    : t('formio:Loan calculator');
+  const title = currentFormTitle
+    ? t('Create an account', { ns: 'formio' })
+    : t('Loan calculator', { ns: 'formio' });
 
   const {
     loanRequestMapper: loanRequestAdditionalData,
@@ -570,7 +569,7 @@ const LoanSimulationScreen = ({
             schoolsList
               ? schoolsList?.map((item: MerchantBranch) => ({
                   value: item.id,
-                  key: item.merchant.nameEn,
+                  key: isRTL ? item.merchant.nameAr : item.merchant.nameEn,
                 }))
               : []
           }
@@ -628,12 +627,10 @@ const LoanSimulationScreen = ({
           }}
         />
       </SafeScreen>
-      {finalLoaderSelector && (
-        <ProcessPaymentLoader
-          isVisible={finalLoaderSelector}
-          title={t('processing_infos')}
-        />
-      )}
+      <ProcessPaymentLoader
+        isVisible={finalLoaderSelector}
+        title={t('processing_infos')}
+      />
     </>
   );
 };

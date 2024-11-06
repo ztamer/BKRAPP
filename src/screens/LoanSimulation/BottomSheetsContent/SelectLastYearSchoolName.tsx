@@ -2,6 +2,7 @@ import { FC } from 'react';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
+import { useTranslation } from 'react-i18next';
 
 export interface ISelectLevelProps {
   onChange: (value: string | undefined) => void;
@@ -18,9 +19,12 @@ const SelectLastYearSchoolName: FC<ISelectLevelProps> = ({
   options,
 }) => {
   const { layout, gutters } = useTheme();
+  const { t } = useTranslation('common');
 
   const optionsData = options?.map?.(option => ({
-    label: option?.key?.toString?.(),
+    //@ts-ignore-next-line
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+    label: t(option?.key?.toString?.()) as string,
     value: option?.value?.toString?.(),
   }));
 

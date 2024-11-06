@@ -275,5 +275,13 @@
     "WELL_PLACE": "Make sure you're in a well-lit place."
   },
   "EDIT_MARITAL_STATUS": "Edit marital status",
-  "STUDENT_REGISTRATION_DOCUMENT": "Student registration document"
+  "STUDENT_REGISTRATION_DOCUMENT": "Student registration document",
+  "stepper": {
+    "Personal info": "Personal info",
+    "National ID": "National ID",
+    "Applicant info": "Applicant info"
+  },
+  "Governorate is required": "Governorate is required",
+  "Area is required": "Area is required",
+  "Street address is required": "Street address is required"
 }

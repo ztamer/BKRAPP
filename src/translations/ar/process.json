@@ -22,7 +22,7 @@
   },
   "requestDetails": {
     "schoolName": "اسم المدرسة",
-    "studentName": "اسم الطالب",
+    "studentName": "اسم المتقدم",
     "currentStudentGrade": "الصف الحالي للطالب",
     "applicationDate": "تاريخ التقديم"
   },

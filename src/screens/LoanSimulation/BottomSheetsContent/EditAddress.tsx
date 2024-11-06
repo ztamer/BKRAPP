@@ -24,6 +24,7 @@ import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectMerchantLevel from '@/screens/MerchantDetails/MerchantDetailsComponents/SelectMerchantLevel';
 import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
+import { isRTL } from '@/helpers/utils';
 
 interface SelectProps {
   name: string;
@@ -94,7 +95,7 @@ const SelectComponent: FC<SelectProps> = memo(
 
     return (
       <View style={[layout.col]}>
-        <View style={layout.row}>
+        <View style={isRTL ? layout.rowReverse : layout.row}>
           <BaseText
             variant={TextVariant.XM}
             color={'gray500'}
@@ -107,6 +108,7 @@ const SelectComponent: FC<SelectProps> = memo(
           onPress={handlePress}
           style={[
             layout.row,
+            isRTL && layout.rowReverse,
             layout.center,
             layout.justifyBetween,
             gutters.paddingHorizontal_16,
@@ -129,7 +131,10 @@ const SelectComponent: FC<SelectProps> = memo(
           <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
         </TouchableOpacity>
         {error && (
-          <BaseText variant={TextVariant.S} color={'error'}>
+          <BaseText
+            variant={TextVariant.S}
+            color={'error'}
+            style={isRTL && { textAlign: 'right' }}>
             {error}
           </BaseText>
         )}
@@ -144,7 +149,7 @@ const SelectComponent: FC<SelectProps> = memo(
             style={[
               gutters.paddingHorizontal_20,
               gutters.paddingTop_20,
-              layout.row,
+              isRTL ? layout.rowReverse : layout.row,
               layout.justifyBetween,
             ]}>
             <BaseText
@@ -211,9 +216,9 @@ const EditAddress: FC<EditAddressProps> = ({
   }, [governorateList?.values]);
 
   const validationSchema = Yup.object().shape({
-    governorate: Yup.string().required('Governorate is required'),
-    policeStation: Yup.string().required('Area is required'),
-    street: Yup.string().required('Street address is required'),
+    governorate: Yup.string().required(t('Governorate is required')),
+    policeStation: Yup.string().required(t('Area is required')),
+    street: Yup.string().required(t('Street address is required')),
   });
 
   const handleSubmitForm = useCallback(
@@ -310,8 +315,9 @@ const EditAddress: FC<EditAddressProps> = ({
                   handlePoliceStationChange(val as string, setFieldValue)
                 }
               />
-              <View style={[layout.col, gutters.rowGap_5]}>
-                <View style={layout.row}>
+              <View
+                style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
+                <View style={isRTL ? layout.rowReverse : layout.row}>
                   <BaseText
                     variant={TextVariant.XM}
                     color={'gray500'}
@@ -339,7 +345,10 @@ const EditAddress: FC<EditAddressProps> = ({
                   }}
                 />
                 {touched.street && errors.street && (
-                  <BaseText variant={TextVariant.S} color={'error'}>
+                  <BaseText
+                    variant={TextVariant.S}
+                    color={'error'}
+                    style={isRTL && { textAlign: 'right' }}>
                     {errors.street}
                   </BaseText>
                 )}
