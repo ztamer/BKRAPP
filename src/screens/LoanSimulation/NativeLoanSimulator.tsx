@@ -348,7 +348,7 @@ const NativeLoanSimulator = ({
                   isRTL && fonts.textRight,
                   { color: '#565656' },
                 ]}>
-                {t('SimulatorScreen.Tenure_Label')}
+                {t('loan:SimulatorScreen.Tenure_Label')}
               </Text>
               <Slider
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}

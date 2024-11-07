@@ -481,6 +481,7 @@ function MerchantDetailsScreen({
                 layout.justifyAround,
                 gutters.paddingTop_20,
                 gutters.columnGap_12,
+                { flexWrap: 'wrap' },
               ]}>
               <BaseButton
                 type={'primary'}
@@ -491,8 +492,9 @@ function MerchantDetailsScreen({
                       `tel:${merchantBranchDetails?.phoneNumber}`,
                     );
                 }}
-                leftIcon={<PhoneStyledIcon size={moderateScale(20)} />}
-                style={[common.borderNone]}
+                leftIcon={!isRTL && <PhoneStyledIcon size={20} />}
+                rightIcon={isRTL && <PhoneStyledIcon size={20} />}
+                style={[common.borderNone, isRTL && { width: '40%' }]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
@@ -502,8 +504,9 @@ function MerchantDetailsScreen({
                   if (merchantBranchDetails)
                     handleOpenMethods(`mailto:${merchantBranchDetails?.email}`);
                 }}
-                leftIcon={<MailStyledIcon size={20} />}
-                style={[common.borderNone]}
+                leftIcon={!isRTL && <MailStyledIcon size={20} />}
+                rightIcon={isRTL && <MailStyledIcon size={20} />}
+                style={[common.borderNone, isRTL && { width: '40%' }]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
@@ -513,13 +516,28 @@ function MerchantDetailsScreen({
                   if (merchantBranchDetails)
                     handleOpenMethods(merchantBranchDetails?.website, true);
                 }}
+                width={isRTL && moderateScale(150)}
                 leftIcon={
-                  <NetworkIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                  />
+                  !isRTL && (
+                    <NetworkIcon
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
                 }
-                style={[common.borderNone]}
+                rightIcon={
+                  isRTL && (
+                    <NetworkIcon
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
+                }
+                style={[
+                  common.borderNone,
+                  isRTL && { marginTop: 20 },
+                  !isRTL && { width: '30%' },
+                ]}
                 labelStyle={fonts.size_16}
               />
             </View>
