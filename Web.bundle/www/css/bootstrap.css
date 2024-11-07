@@ -2834,6 +2834,11 @@ textarea.form-control-lg {
     padding-right: calc(1.5em + .75rem);
     background-position: top calc(.375em + .1875rem) right calc(.375em + .1875rem)
 }
+[dir=rtl] .was-validated textarea.form-control:invalid, textarea.form-control.is-invalid {
+    padding-right: 0;
+    padding-left: calc(1.5em + .75rem);
+    background-position: top calc(.375em + .1875rem) right calc(.375em + .1875rem)
+}
 
 .form-select.is-invalid, .was-validated .form-select:invalid {
     border-color: #dc3545
