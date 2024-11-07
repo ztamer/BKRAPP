@@ -10,8 +10,9 @@ import {
 } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
-import React, { FC, ReactNode, useMemo } from 'react';
+import { FC, ReactNode, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   View,
@@ -42,7 +43,7 @@ export interface AlertCardProps {
   bottomTipComonent?: React.ReactNode;
 }
 
-const AlertCard: React.FC<AlertCardProps> = ({
+const AlertCard: FC<AlertCardProps> = ({
   onAlertPress,
   customStyle,
   title,
@@ -55,6 +56,7 @@ const AlertCard: React.FC<AlertCardProps> = ({
 }) => {
   const { gutters, layout, borders, backgrounds, colors } = useTheme();
   const { t } = useTranslation(['loan']);
+  const { isRTL } = useLanguageOrientation();
 
   const AlertConfig: {
     [x: string]: {
@@ -107,7 +109,12 @@ const AlertCard: React.FC<AlertCardProps> = ({
           bgColor,
           customStyle,
         ]}>
-        <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+        <View
+          style={[
+            layout.rowHCenter,
+            gutters.columnGap_10,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' },
+          ]}>
           <Icon
             width={Dim.getDimension(20)}
             height={Dim.getDimension(20)}
@@ -115,7 +122,9 @@ const AlertCard: React.FC<AlertCardProps> = ({
           />
           <BaseText variant={TextVariant.H3}>{title}</BaseText>
         </View>
-        <BaseText variant={TextVariant.M}>
+        <BaseText
+          variant={TextVariant.M}
+          style={{ textAlign: isRTL ? 'right' : 'left' }}>
           <Trans
             t={t}
             i18nKey={description as any}
@@ -133,7 +142,13 @@ const AlertCard: React.FC<AlertCardProps> = ({
         {bottomTipComonent && bottomTipComonent}
         {buttonText && (
           <TouchableOpacity
-            style={[layout.row, gutters.columnGap_5, layout.justifyStart]}
+            style={[
+              layout.row,
+              gutters.columnGap_5,
+              {
+                justifyContent: isRTL ? 'flex-end' : 'flex-start',
+              },
+            ]}
             onPress={() => {
               if (onButtonPress) {
                 onButtonPress();
@@ -142,12 +157,15 @@ const AlertCard: React.FC<AlertCardProps> = ({
             <BaseText
               variant={TextVariant.H3}
               color={'primary'}
-              textAlign={'left'}>
+              style={{ textAlign: isRTL ? 'right' : 'left' }}>
               {buttonText}
             </BaseText>
             <ArrowLineIcon
               width={Dim.getDimension(20)}
               fill={backgrounds.primary.backgroundColor}
+              style={{
+                transform: isRTL ? [{ rotate: '180deg' }] : [],
+              }}
             />
           </TouchableOpacity>
         )}

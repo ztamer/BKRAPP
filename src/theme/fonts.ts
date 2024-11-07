@@ -50,6 +50,12 @@ export const staticFontStyles = {
   alignCenter: {
     textAlign: 'center',
   },
+  alignRight: {
+    textAlign: 'right',
+  },
+  alignLeft: {
+    textAlign: 'left',
+  },
   textLight: {
     color: 'white',
   },

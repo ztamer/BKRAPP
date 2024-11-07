@@ -1,5 +1,4 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   ArrowLineIcon,
   BackIcon,
@@ -103,6 +102,7 @@ function SafeScreen({
               layout.itemsCenter,
               layout.fullWidth,
               gutters.marginVertical_20,
+              gutters.paddingHorizontal_10,
               isRTL && { flexDirection: 'row-reverse' },
             ]}>
             {/* Left section - Flex 1 */}
@@ -140,7 +140,7 @@ function SafeScreen({
             <View style={{ flex: 4, alignItems: 'center' }}>
               {!loading ? (
                 <BaseText
-                  weight={TextWeight.Bold}
+                  style={{ fontFamily: 'IBMPlexSans-Bold' }}
                   textAlign={'center'}
                   ellipsizeMode={'tail'}
                   numberOfLines={1}>
