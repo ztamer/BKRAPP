@@ -23,6 +23,7 @@
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
     "Monthly_Rate": "هتدفع مبلغ شهري قيمته",
     "Total_Amount": "إجمالي مبلغ القرض",
+    "Go_back": "الرجوع إلى تفاصيل القرض ؟",
     "bottom_sheet": {
       "title": "الرسوم والفوائد والتكاليف",
       "interest_rate": "سعر الفائدة"
@@ -135,6 +136,9 @@
     },
     "processing_payment": "جاري سداد الدفعة الخاصة بك.",
     "processing_payment_timing": "قد تستغرق هذه العملية بضع ثوان.",
+    "take_some_time": "ده ممكن ياخد شوية وقت.",
+    "treat_yourself_w_some_drink": "دلّع نفسك بمشروب.",
+    "almost_there": "فاضل قليل ونخلص...",
     "payment_confirmation": {
       "payment_success": "تم الدفع بنجاح!",
       "payment_success_description_part1": "الدفع ل ",
@@ -165,17 +169,17 @@
     },
     "ENHANCED_PRE_APPROVED_AMOUNT": {
       "title": "تم زيادة القرض! حدد خطتك.",
-      "description": "مبروك, {{userName}}! Your pre-approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
+      "description": "مبروك, {{userName}}! لقد تم زيادة قرضك بنجاح وأصبح مبلغ القرض اللي اتوافق عليه الآن <strong>{{amount}} EGP</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "حدد خطة الدفع"
     },
     "INITIAL_PRE_APPROVED_AMOUNT": {
       "title": "تمت الموافقة على القرض! اختر خطتك.",
-      "description": "مبروك, {{userName}}! تمت الموافقة على قرض يصل إلى <strong>جنيه مصري {{amount}}</strong>! Choose your preferred installment plan to begin your journey!",
+      "description": "مبروك, {{userName}}! تمت الموافقة على قرض يصل إلى <strong>{{amount}} جنيه مصري</strong>! اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "حدد خطة الدفع"
     },
     "SIGN_CONTRACT": {
       "title": "Your loan is approved",
-      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, {{userName}}! لقد تم زيادة قرضك بنجاح وأصبح مبلغ القرض اللي اتوافق عليه الآن <strong>{{amount}} EGP</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "View Required Documents"
     },
     "BLOCKED": {
@@ -195,7 +199,7 @@
     },
     "DOCUMENT_REQUESTED": {
       "title": "المستندات الداعمة المطلوبة!",
-      "description": "Kindly submit the required documennts for us to proceed with your loan application.",
+      "description": "قدم المستندات المطلوبة علشان نقدر نكمل طلب القرض اللي انت عايزه.",
       "button_text": "تحميل المستندات"
     },
     "ASSESSMENT_PRE_APPROVED_AMOUNT": {
@@ -225,22 +229,22 @@
     },
     "GENERATE_CONTRACT": {
       "title": "Your loan is approved",
-      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, {{userName}}! لقد تم زيادة قرضك بنجاح وأصبح مبلغ القرض اللي اتوافق عليه الآن <strong>{{amount}} EGP</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "View Required Documents"
     },
     "DOWNLOAD_CONTRACT": {
       "title": "Your loan is approved",
-      "description": "Congrats, {{userName}}! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, {{userName}}! لقد تم زيادة قرضك بنجاح وأصبح مبلغ القرض اللي اتوافق عليه الآن <strong>{{amount}} EGP</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "View Required Documents"
     },
     "UPLOAD_CONTRACT": {
       "title": "Your loan is approved",
-      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount has been enhanced to <strong>EGP {{amount}}</strong>. Choose your preferred installment plan to begin your journey!",
+      "description": "Congrats, <strong>{{userName}}</strong>! لقد تم زيادة قرضك بنجاح وأصبح مبلغ القرض اللي اتوافق عليه الآن <strong>{{amount}} EGP</strong>. اختار خطة التقسيط اللي تناسبك وابدأ رحلتك!",
       "button_text": "View Required Documents"
     },
     "DOCUMENTS_REQUIRED": {
       "title": "Your loan is approved",
-      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount is <strong>EGP {{amount}}</strong>. Visit your nearest Lime branch with the necessary documents within 30 days of approval, before {{date}}",
+      "description": "Congrats, <strong>{{userName}}</strong>! Your approved loan amount is <strong>{{amount}} EGP</strong>. Visit your nearest Lime branch with the necessary documents within 30 days of approval, before {{date}}",
       "button_text": "View Required Documents"
     },
     "SCHOOL_CODING": {
