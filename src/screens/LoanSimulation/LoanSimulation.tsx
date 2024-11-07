@@ -199,8 +199,9 @@ const LoanSimulationScreen = ({
   };
   const currentFormTitle =
     OnboardingFormTitles[currentOnboardingStep as OnboardingForms];
-  const title = currentFormTitle
-    ? t('Create an account', { ns: 'formio' })
+  const title: string = currentFormTitle
+    ? //@ts-ignore-next-line
+      t(currentFormTitle, { ns: 'formio' })
     : t('Loan calculator', { ns: 'formio' });
 
   const {
@@ -558,7 +559,7 @@ const LoanSimulationScreen = ({
         />
         <LastYearSchoolNameBottomSheet
           ref={lastYearSchoolNameBottomSheetRef}
-          onChange={(value?: string) => {
+          onChange={value => {
             if (value) handleLastYearSchoolSelection(value);
             setTimeout(() => {
               lastYearSchoolNameBottomSheetRef?.current?.close();
@@ -577,7 +578,7 @@ const LoanSimulationScreen = ({
         <LastEducationLevelBottomSheet
           ref={lastEducationLevelBottomSheetRef}
           defaultValue={lastAcademicYearId?.toString()}
-          onChange={(value: string | undefined) => {
+          onChange={value => {
             if (value) {
               handleLastEducationLevelSelection(value);
             }

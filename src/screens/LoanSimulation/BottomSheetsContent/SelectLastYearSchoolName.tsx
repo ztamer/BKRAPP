@@ -25,13 +25,13 @@ const SelectLastYearSchoolName: FC<ISelectLevelProps> = ({
     //@ts-ignore-next-line
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     label: t(option?.key?.toString?.()) as string,
-    value: option?.value?.toString?.(),
+    value: { en: option?.value?.toString?.(), ar: option?.value?.toString?.() },
   }));
 
   return (
     <View
       style={[layout.fullHeight, layout.fullWidth, gutters.marginVertical_16]}>
-      <AnimatedSelect<string>
+      <AnimatedSelect<{ en: string; ar: string }>
         defaultValue={defaultValue}
         options={optionsData}
         onChange={selectedValue => {
