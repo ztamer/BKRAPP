@@ -123,9 +123,7 @@ export const useLoanAlertProps = (
       }
       case LoanStatusEnum.ENHANCED_PRE_APPROVED_AMOUNT: {
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
-        const principalPreApprovedAmount = loan?.incomes?.find(
-          income => income.isEnhancedIncome,
-        )?.principalPreApprovedAmount;
+        const principalPreApprovedAmount = loan?.principalAccordedAmount;
         statusProps.descriptionValues = {
           userName:
             user?.userApp?.user?.firstName ?? user?.userApp?.user?.firstNameAr,

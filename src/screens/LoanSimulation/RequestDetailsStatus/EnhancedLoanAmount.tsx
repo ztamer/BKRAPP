@@ -39,7 +39,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
+  const amountApplied: number = loanRequest?.principalAccordedAmount ?? 0;
 
   useEffect(() => {
     getInactiveLoanForm(dispatch, isUserAuthenticated);
