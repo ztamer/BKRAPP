@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';

@@ -9,8 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { View } from 'react-native';
 import { BaseButton, BaseText } from '@/components/atoms';
-import { BackArrowIcon } from '@/components/atoms/Icons';
+import { BackArrowIcon, NextArrowIcon } from '@/components/atoms/Icons';
 import { BottomSheetRefType } from '@/types/schemas/types';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type GoBackBottomSheetProps = {
   onPress: () => void;
@@ -22,7 +23,8 @@ const GoBackBottomSheet = forwardRef<
   GoBackBottomSheetProps
 >(({ onPress, screenName }, ref) => {
   const { t } = useTranslation(['loan', 'common']);
-  const { gutters, layout, backgrounds, fonts } = useTheme();
+  const { gutters, layout, backgrounds, fonts, colors } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <BottomSheetContainer
@@ -30,7 +32,7 @@ const GoBackBottomSheet = forwardRef<
       ref={ref}
       enableDismissOnClose
       indicatorStyle={{ backgroundColor: '#DEEBED' }}
-      snapPoints={['40%']}>
+      snapPoints={['35%']}>
       <CombinedHeaderLayout
         actionText={t('SimulatorScreen.Go_back')}
         isLoading={false}
@@ -57,7 +59,8 @@ const GoBackBottomSheet = forwardRef<
               ]}
               labelStyle={[fonts.size_18]}
               withShadow
-              leftIcon={<BackArrowIcon />}
+              leftIcon={!isRTL && <BackArrowIcon />}
+              rightIcon={isRTL && <NextArrowIcon color={colors.primary} />}
             />
           </View>
         </View>

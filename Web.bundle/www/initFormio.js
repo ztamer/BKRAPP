@@ -46,7 +46,7 @@ function initializeForm() {
   const formioElement = document.getElementById('formio');
 
   if (window.languageParam.toLowerCase() === "ar") {
-    formioElement.classList.add('rtl');
+    formioElement.setAttribute("dir",'rtl')
   }
 
   Formio.createForm(formioElement, window.formioData, {

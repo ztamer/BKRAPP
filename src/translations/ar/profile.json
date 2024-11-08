@@ -53,8 +53,8 @@
   "not_signed_in": {
     "title": "ملفي الشخصي",
     "description": "لم يتم تسجيل دخولك حاليًا.",
-    "already_memeber": "هل أنت مشترك في Lime بالفعل؟",
-    "login_into_account": "تسجيل الدخول إلى حسابك.",
+    "already_memeber": "هل أنت عضو في Lime بالفعل؟",
+    "login_into_account": "سجل الدخول لحسابك.",
     "login_button": "تسجيل الدخول"
   }
 }

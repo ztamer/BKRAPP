@@ -1,7 +1,7 @@
 {
   "Dashboard": "الرئيسية",
-  "Featured": "المؤسسة التعليمية المتوفرة/المتاحة",
-  "ExplorePerCategory": "عرض حسب الفئة",
+  "Featured": "أبرز المؤسسات التعليمية",
+  "ExplorePerCategory": "اختار حسب الفئة",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
   "App_Description": "اكتشف عروضنا، واختار أفضل المؤسسات التعليمية، وقدم طلبك فورا!",
@@ -11,7 +11,7 @@
   "Home": "الصفحة الرئيسية",
   "Calculator": "احسبها",
   "Loans": "القروض",
-  "HELLO": "مرحبا",
+  "HELLO": "اهلا بيك",
   "Converter": "تحويل",
   "Simulator": "محاكي",
   "Agencies": "فروع",
@@ -209,10 +209,20 @@
   "identityScanner": {
     "NATIONAL_ID": "بطاقة الرقم القومى",
     "PERSONAL_INFO": "معلومات شخصية",
-    "STUDENT_INFO": "معلومات الطالب",
+    "STUDENT_INFO": "معلومات المتقدم",
     "SCAN_NATIONAL_ID": "مسح بطاقة الرقم القومى ",
     "WELL_PLACE": "تأكد من أنك في مكان جيد الإضاءة."
   },
   "EDIT_MARITAL_STATUS": "تعديل الحالة الاجتماعية",
-  "STUDENT_REGISTRATION_DOCUMENT": "وثيقة تسجيل الطالب"
+  "STUDENT_REGISTRATION_DOCUMENT": "وثيقة تسجيل المتقدم",
+  "stepper": {
+    "Personal info": "معلومات شخصية",
+    "National ID": "بطاقة الرقم القومى",
+    "Applicant info": "معلومات المتقدم"
+  },
+  "Governorate is required": "المحافظة اجبارية",
+  "Area is required": "المنطقة اجبارية",
+  "Street address is required": "الشارع اجباري",
+  "Other school": "اخرى",
+  "New to school": "جديد"
 }

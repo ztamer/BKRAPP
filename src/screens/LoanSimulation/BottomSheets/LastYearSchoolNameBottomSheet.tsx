@@ -9,13 +9,15 @@ import { View } from 'react-native';
 import { moderateScale } from '@/helpers/dim';
 import { CloseIcon } from '@/components/atoms/Icons';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import SelectLastYearSchoolName, {
-  ISelectLevelProps,
-} from '../BottomSheetsContent/SelectLastYearSchoolName';
+import SelectLastYearSchoolName from '../BottomSheetsContent/SelectLastYearSchoolName';
 import { BottomSheetRefType } from '@/types/schemas/types';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
-type LastYearSchoolNameBottomSheetProps = ISelectLevelProps;
+type LastYearSchoolNameBottomSheetProps = {
+  options: Array<{ value: number; key: string; arabic_key: string }>;
+  onChange: (value: { en: string; ar: string }) => void;
+  defaultValue?: string;
+};
 
 const LastYearSchoolNameBottomSheet = forwardRef<
   BottomSheetModalMethods,

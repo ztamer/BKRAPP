@@ -11,8 +11,10 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { ConnectivityService } from '@/store/localStore/connectivity/service';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
+import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useDispatch } from 'react-redux';
 
 const connectivityService = new ConnectivityService(globalApplicationContext);
 
@@ -21,6 +23,7 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
   const setTimeout = useTimeout();
+  const dispatch = useDispatch();
   useBottomTabToggle({ navigation });
 
   const reconnect = () => {
@@ -29,6 +32,7 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
       .then((res: boolean) => {
         if (typeof res === 'boolean') {
           releaseNavigation();
+          dispatch(AuthModule.actions.whoAmiAction());
           setTimeout(() => {
             navigation.goBack();
           }, 500);

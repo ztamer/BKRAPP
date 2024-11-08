@@ -104,7 +104,8 @@ const SelectComponent = ({
   placeholder,
   onPress,
 }: SelectProps) => {
-  const { layout, gutters } = useTheme();
+  const { layout, gutters, fonts } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <View style={[layout.col, layout.flex_1]}>
@@ -116,6 +117,8 @@ const SelectComponent = ({
         }}
         style={[
           layout.row,
+          isRTL && layout.rowReverse,
+
           layout.center,
           layout.justifyBetween,
           gutters.paddingHorizontal_16,
@@ -131,7 +134,11 @@ const SelectComponent = ({
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
-          style={[layout.fullWidth, { flex: value ? 1 : 0.9 }]}>
+          style={[
+            layout.fullWidth,
+            isRTL && fonts.alignRight,
+            { flex: value ? 1 : 0.9 },
+          ]}>
           {value || placeholder}
         </BaseText>
 
@@ -474,6 +481,7 @@ function MerchantDetailsScreen({
                 layout.justifyAround,
                 gutters.paddingTop_20,
                 gutters.columnGap_12,
+                { flexWrap: 'wrap' },
               ]}>
               <BaseButton
                 type={'primary'}
@@ -484,8 +492,9 @@ function MerchantDetailsScreen({
                       `tel:${merchantBranchDetails?.phoneNumber}`,
                     );
                 }}
-                leftIcon={<PhoneStyledIcon size={moderateScale(20)} />}
-                style={[common.borderNone]}
+                leftIcon={!isRTL && <PhoneStyledIcon size={20} />}
+                rightIcon={isRTL && <PhoneStyledIcon size={20} />}
+                style={[common.borderNone, isRTL && { width: '40%' }]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
@@ -495,8 +504,9 @@ function MerchantDetailsScreen({
                   if (merchantBranchDetails)
                     handleOpenMethods(`mailto:${merchantBranchDetails?.email}`);
                 }}
-                leftIcon={<MailStyledIcon size={20} />}
-                style={[common.borderNone]}
+                leftIcon={!isRTL && <MailStyledIcon size={20} />}
+                rightIcon={isRTL && <MailStyledIcon size={20} />}
+                style={[common.borderNone, isRTL && { width: '40%' }]}
                 labelStyle={fonts.size_16}
               />
               <BaseButton
@@ -506,13 +516,28 @@ function MerchantDetailsScreen({
                   if (merchantBranchDetails)
                     handleOpenMethods(merchantBranchDetails?.website, true);
                 }}
+                width={isRTL && moderateScale(150)}
                 leftIcon={
-                  <NetworkIcon
-                    width={moderateScale(18)}
-                    height={moderateScale(18)}
-                  />
+                  !isRTL && (
+                    <NetworkIcon
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
                 }
-                style={[common.borderNone]}
+                rightIcon={
+                  isRTL && (
+                    <NetworkIcon
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
+                }
+                style={[
+                  common.borderNone,
+                  isRTL && { marginTop: 20 },
+                  !isRTL && { width: '30%' },
+                ]}
                 labelStyle={fonts.size_16}
               />
             </View>

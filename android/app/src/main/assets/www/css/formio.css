@@ -738,7 +738,3 @@ button.recalculate-button {
     flex:2;
 }
 
-
-[dir="rtl"] .formio-component-htmlelement {
-    padding-right: 10px;
-}

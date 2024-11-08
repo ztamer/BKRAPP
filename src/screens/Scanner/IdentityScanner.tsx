@@ -17,7 +17,6 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { LightIcon, ScanIcon } from '@/components/atoms/Icons';
 import { Stepper } from '@/components/molecules';
-import { StepsProp } from '@/components/molecules/Stepper';
 import { useValifyOCR } from '@/hooks/valify/useValifyOCR';
 import { getValifyTokenSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { Mock } from '@/__mocks__';
@@ -27,6 +26,7 @@ import ScanConfirm from '@/components/organism/ScanConfirm/ScanConfirm';
 import useTimeout from '@/hooks/useTimeout';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { identityScannerStepper } from '@/enums/Workflows';
 
 function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, colors, borders } = useTheme();
@@ -60,17 +60,11 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
     }
   };
 
-  const steps: StepsProp = [
-    { label: t('common:identityScanner.NATIONAL_ID'), status: 'current' },
-    { label: t('common:identityScanner.PERSONAL_INFO'), status: 'future' },
-    { label: t('common:identityScanner.STUDENT_INFO'), status: 'future' },
-  ];
-
   return (
     <SafeScreen title={t('common:APPLICANT_DETAILS')}>
       <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
         <View style={{ paddingHorizontal: 20 }}>
-          <Stepper steps={steps} />
+          <Stepper steps={identityScannerStepper} />
         </View>
         <View style={[gutters.marginVertical_20]}>
           <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
@@ -134,7 +128,7 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
         onDismiss={() => scanConfirmRef.current?.close()}
         snapPoints={['58%']}>
         <CombinedHeaderLayout
-          actionText={'For a faster process'}
+          actionText={t('scanner:FASTER_PROCESS')}
           isLoading={false}
           handleClose={() => scanConfirmRef?.current?.close()}>
           <View
