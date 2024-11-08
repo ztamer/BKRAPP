@@ -30,7 +30,13 @@ const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
   const rtlSteps = isRTL ? [...steps].reverse() : steps;
 
   return (
-    <View style={[layout.row, layout.rowHCenter, gutters.columnGap_14]}>
+    <View
+      style={[
+        layout.row,
+        layout.rowHCenter,
+        gutters.columnGap_14,
+        { justifyContent: 'space-evenly' },
+      ]}>
       {rtlSteps.map((step, index) => (
         <View key={index} style={[layout.col, layout.itemsCenter]}>
           <View style={borders.rounded_12}>
