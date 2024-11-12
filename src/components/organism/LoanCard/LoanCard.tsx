@@ -1,4 +1,4 @@
-import { FC, useRef } from 'react';
+import { FC, useRef, useState } from 'react';
 import AlertCard, { AlertCardProps } from '@/components/molecules/AlertCard';
 import { useLoanAlertProps } from '@/hooks/useLoanAlertProps';
 import EnhanceLoanBottomSheet from '../BottomSheets/EnhanceLoanBottomSheet';
@@ -15,6 +15,7 @@ import { Task } from '@retail/rise-frontend-state-management/lib/modules/busines
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { OnboardingForms, Workflows } from '@/enums/Workflows';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: LoanRequest;
@@ -28,6 +29,8 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
   const loanSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
   const poorSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
+
+  const [enhanceDisabled, setEnhanceDisabled] = useState(false);
 
   const presentEnhanceDocs = () => {
     enhanceBottomSheetRef.current?.present();
@@ -52,6 +55,69 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
     presentPoorRequiredDocs,
   });
 
+  const openEnhance = async () => {
+    setEnhanceDisabled(true);
+
+    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+    const activeTask: Task =
+      await CustomBusinessProcessModule.getActiveOnboarding(mode);
+
+    if (
+      activeTask?.form &&
+      typeof activeTask.form === 'string' &&
+      JSON.parse(activeTask.form)?.name !==
+        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
+    ) {
+      //we are not in congrats, don't continue process
+      dispatch(
+        BusinessProcessModule.actions.startProcessSuccessAction(activeTask),
+      );
+
+      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneEnhancingPoor: true,
+      });
+      closeEnhanceToast();
+      setEnhanceDisabled(false);
+      return;
+    }
+
+    //we are in congrats screen, continue process
+    dispatch(BusinessProcessModule.actions.clearTask());
+    setTimeout(() => {
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: { ...activeTask.data, plan: 'false' },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId: activeTask.taskId,
+          },
+          id: activeTask.taskId,
+        }),
+      );
+
+      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        isDoneEnhancingPoor: true,
+      });
+      closeEnhanceToast();
+      setEnhanceDisabled(false);
+    }, 500);
+  };
+
+  const openSupportingDocs = async () => {
+    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+    const task: Task = await CustomBusinessProcessModule.getActiveOnboarding(
+      mode,
+    );
+    dispatch(BusinessProcessModule.actions.startProcessSuccessAction(task));
+    navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+      isDoneEnhancingPoor: true,
+    });
+    closePoorRequiredDocs();
+  };
+
   if (!alertProps?.status) {
     return null;
   }
@@ -61,20 +127,10 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
       <AlertCard {...alertProps} customStyle={props?.customStyle} />
       <EnhanceLoanBottomSheet
         ref={enhanceBottomSheetRef}
-        showMembership={false}
+        showMembership
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
-        openEnhance={async () => {
-          const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
-          const task: Task =
-            await CustomBusinessProcessModule.getActiveOnboarding(mode);
-          dispatch(
-            BusinessProcessModule.actions.startProcessSuccessAction(task),
-          );
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-            isDoneEnhancingPoor: true,
-          });
-          closeEnhanceToast();
-        }}
+        openEnhance={openEnhance}
+        disabled={enhanceDisabled}
       />
       <LoanSupportingDocsBottomSheet ref={loanSupportingDocsBottomSheetRef} />
       <PoorSupportingDocsBottomSheet
@@ -88,18 +144,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
           loan.status === LoanStatusEnum.ENHANCE_RETURNED_TO_CUSTOMER
         }
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
-        onPress={async () => {
-          const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
-          const task: Task =
-            await CustomBusinessProcessModule.getActiveOnboarding(mode);
-          dispatch(
-            BusinessProcessModule.actions.startProcessSuccessAction(task),
-          );
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-            isDoneEnhancingPoor: true,
-          });
-          closePoorRequiredDocs();
-        }}
+        onPress={openSupportingDocs}
       />
     </>
   );

@@ -13,7 +13,7 @@ import { ExpiredIcon } from '@/components/atoms/Icons';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
@@ -36,10 +36,9 @@ export const useLoanAlertProps = (
   const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
 
-  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
 
   const enhancementOnPress = async (): Promise<void> => {
-    const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
     const activeTask: Task =
       await CustomBusinessProcessModule.getActiveOnboarding(mode);
     dispatch(
@@ -159,22 +158,12 @@ export const useLoanAlertProps = (
       }
       case LoanStatusEnum.RETURNED_TO_CUSTOMER: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
-        statusProps.onButtonPress = () => {
-          dispatch(
-            BusinessProcessModule.actions.startProcessSuccessAction(task),
-          );
-          props?.presentPoorRequiredDocs?.();
-        };
+        statusProps.onButtonPress = props?.presentPoorRequiredDocs;
         break;
       }
       case LoanStatusEnum.ENHANCE_RETURNED_TO_CUSTOMER: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
-        statusProps.onButtonPress = () => {
-          dispatch(
-            BusinessProcessModule.actions.startProcessSuccessAction(task),
-          );
-          props?.presentPoorRequiredDocs?.();
-        };
+        statusProps.onButtonPress = props?.presentEnhanceDocs;
         break;
       }
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
