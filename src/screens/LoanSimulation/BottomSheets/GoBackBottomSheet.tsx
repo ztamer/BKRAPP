@@ -34,7 +34,11 @@ const GoBackBottomSheet = forwardRef<
       indicatorStyle={{ backgroundColor: '#DEEBED' }}
       snapPoints={['35%']}>
       <CombinedHeaderLayout
-        actionText={t('SimulatorScreen.Go_back')}
+        actionText={
+          screenName
+            ? t('SimulatorScreen.Go_back_with_screen', { screenName })
+            : t('SimulatorScreen.Go_back')
+        }
         isLoading={false}
         handleClose={() => {
           (ref as BottomSheetRefType)?.current?.close();

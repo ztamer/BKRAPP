@@ -24,6 +24,7 @@
     "Monthly_Rate": "القسط الشهري اللي هتدفعه",
     "Total_Amount": "إجمالي مبلغ القرض",
     "Go_back": "الرجوع إلى تفاصيل القرض ؟",
+    "Go_back_with_screen": "الرجوع إلى {{screenName}}؟",
     "bottom_sheet": {
       "title": "الرسوم والفوائد والتكاليف",
       "interest_rate": "سعر الفائدة"
