@@ -87,7 +87,7 @@ class GlobalApplicationContext
 
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
-    const responseMessage = response?.data?.message;
+    const responseMessage = response?.data?.message ?? response?.data?.error;
     const url = response?.config?.url;
     const otpRemainingAttempts: number | undefined =
       response?.data?.remainingAttempts;
@@ -118,17 +118,17 @@ class GlobalApplicationContext
       return;
     }
 
-    if (response?.status === 401 && url?.includes('/users/me')) {
-      storage.set(StorageKeys.IS_LOGGED_IN, false);
-      return;
-    }
-
     if (response?.status === 401 && !url?.includes('/logout')) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authLogoutRequestAction());
+      return;
+    }
+
+    if (response?.status === 401) {
+      storage.set(StorageKeys.IS_LOGGED_IN, false);
       return;
     }
 

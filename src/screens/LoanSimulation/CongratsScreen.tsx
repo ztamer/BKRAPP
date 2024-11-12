@@ -113,8 +113,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       );
     }
 
-    enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
+      enhanceBottomSheetRef.current?.close();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
       });
