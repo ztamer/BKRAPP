@@ -1,5 +1,7 @@
 {
   "select_edu_level": "اختر مستوى التعليم",
   "select_school_year": "اختر السنة الدراسية",
-  "select_grade": "اختر الصف"
+  "select_grade": "اختر الصف",
+  "select_last_year_school": "اسم المدرسة في العام الماضي",
+  "select_last_year_school_grade": "المستوى التعليمي الأخير"
 }

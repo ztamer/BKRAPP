@@ -19,7 +19,7 @@ import {
   LocationRequest,
 } from '@/components/atoms/Icons';
 
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import {
@@ -198,7 +198,9 @@ export default function RequestDetailsLimeBranch({
           leftIcon={<LocationRequest />}
           width={moderateScale(350)}
           onPress={() => {
-            navigation.navigate(Pages.BRANCH_LOCATOR_SCREEN);
+            navigation.navigate(Navigator.PROFILE, {
+              screen: Pages.BRANCH_LOCATOR_SCREEN,
+            });
           }}
           label={t('LIME_BRANCH.FIND_NEAREST_BRANCH')}
         />

@@ -141,5 +141,7 @@
   "Loan request": "Loan request",
   "Select payment plan": "Select payment plan",
   "Enhance loan": "Enhance loan",
-  "Supporting documents": "Supporting documents"
+  "Supporting documents": "Supporting documents",
+  "Upload at least one of the following documents.$": "Upload at least one of the following documents.",
+  "EGP$": "EGP"
 }

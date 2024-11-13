@@ -48,7 +48,15 @@ const TotalLoanAmountBottomSheet = forwardRef<
                 feesPercentage: Number(feesPercentage ?? 0) * 100,
               }}
               components={{
-                strong: <Text style={[fonts.bold, { color: 'black' }]} />,
+                strong: (
+                  <Text
+                    style={[
+                      fonts.bold,
+                      gutters.marginHorizontal_10,
+                      { color: 'black' },
+                    ]}
+                  />
+                ),
               }}
             />
           </BaseText>

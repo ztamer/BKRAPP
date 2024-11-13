@@ -104,7 +104,8 @@ const SelectComponent = ({
   placeholder,
   onPress,
 }: SelectProps) => {
-  const { layout, gutters } = useTheme();
+  const { layout, gutters, fonts } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <View style={[layout.col, layout.flex_1]}>
@@ -116,6 +117,8 @@ const SelectComponent = ({
         }}
         style={[
           layout.row,
+          isRTL && layout.rowReverse,
+
           layout.center,
           layout.justifyBetween,
           gutters.paddingHorizontal_16,
@@ -131,7 +134,11 @@ const SelectComponent = ({
           variant={TextVariant.M}
           numberOfLines={1}
           ellipsizeMode={'tail'}
-          style={[layout.fullWidth, { flex: value ? 1 : 0.9 }]}>
+          style={[
+            layout.fullWidth,
+            isRTL && fonts.alignRight,
+            { flex: value ? 1 : 0.9 },
+          ]}>
           {value || placeholder}
         </BaseText>
 

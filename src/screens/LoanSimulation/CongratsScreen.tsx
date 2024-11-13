@@ -26,7 +26,7 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'loan']);
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
   const [isVisible, setIsVisible] = useState(true);
@@ -113,8 +113,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       );
     }
 
-    enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
+      enhanceBottomSheetRef.current?.close();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
       });
@@ -198,7 +198,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             variant={TextVariant.XM}
             weight={TextWeight.Bold}
             style={[gutters.marginTop_15]}>
-            EGP
+            {t('loan:EGP')}
           </BaseText>
         </View>
 
@@ -223,7 +223,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
               style={[layout.flex_1, { height: 1, backgroundColor: '#DEEBED' }]}
             />
             <BaseText variant={TextVariant.XM} color={'gray500'}>
-              Or
+              {t('common:or')}
             </BaseText>
             <View
               style={[layout.flex_1, { height: 1, backgroundColor: '#DEEBED' }]}

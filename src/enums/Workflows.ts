@@ -82,3 +82,9 @@ export const defaultStepper = (
     { label: 'Personal info', status: 'current' },
     { label: 'Applicant info', status: 'future' },
   ]);
+
+export const identityScannerStepper: StepsProp = [
+  { label: 'National ID', status: 'current' },
+  { label: 'Personal info', status: 'future' },
+  { label: 'Applicant info', status: 'future' },
+];

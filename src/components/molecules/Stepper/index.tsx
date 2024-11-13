@@ -5,6 +5,8 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { useTranslation } from 'react-i18next';
 
 interface Step {
   label?: string;
@@ -21,7 +23,11 @@ interface StepperProps {
 
 const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
   const { gutters, layout, borders } = useTheme();
-  const initalWidth = (SCREEN_WIDTH / steps.length) * 0.8;
+  const { isRTL } = useLanguageOrientation();
+  const { t } = useTranslation('common');
+
+  const initialWidth = (SCREEN_WIDTH / steps.length) * 0.8;
+  const rtlSteps = isRTL ? [...steps].reverse() : steps;
 
   return (
     <View
@@ -31,12 +37,19 @@ const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
         gutters.columnGap_14,
         { justifyContent: 'space-evenly' },
       ]}>
-      {steps.map((step, index) => (
+      {rtlSteps.map((step, index) => (
         <View key={index} style={[layout.col, layout.itemsCenter]}>
           <View style={borders.rounded_12}>
             {step.status === 'done' ? <View style={[styles.done]} /> : <View />}
             {index < steps.length && (
-              <View style={styles.lineContainer}>
+              <View
+                style={[
+                  styles.lineContainer,
+                  isRTL &&
+                    step.status === 'current' && {
+                      flexDirection: 'row-reverse',
+                    },
+                ]}>
                 <View
                   style={[
                     styles.line,
@@ -47,7 +60,7 @@ const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
                     isLoanCard && {
                       width: width
                         ? moderateScale(width)
-                        : moderateScale(initalWidth),
+                        : moderateScale(initialWidth),
                     },
                   ]}
                 />
@@ -74,7 +87,8 @@ const Stepper: React.FC<StepperProps> = ({ steps, width, isLoanCard }) => {
                   ? TextWeight.Regular
                   : TextWeight.SemiBold
               }>
-              {step.label}
+              {/**@ts-ignore-next-line */}
+              {t(`stepper.${step.label}`)}
             </BaseText>
           )}
         </View>

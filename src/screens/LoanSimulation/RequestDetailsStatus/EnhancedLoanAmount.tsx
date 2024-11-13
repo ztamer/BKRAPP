@@ -32,15 +32,14 @@ export default function EnhancedLoanAmount({ navigation }: any) {
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
+  const loanRequest = useSelector(getLoanRequestSelector);
   const currentLoanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
-  const amountApplied: number =
-    currentLoanRequest?.incomes?.find(income => income.isEnhancedIncome)
-      ?.principalPreApprovedAmount ?? 0;
+  const amountApplied: number = loanRequest?.principalAccordedAmount ?? 0;
 
   useEffect(() => {
     getInactiveLoanForm(dispatch, isUserAuthenticated);

@@ -28,7 +28,6 @@ interface TaskProps {
 export const Task: FunctionComponent<TaskProps> = ({
   task,
   submit,
-  change,
   onProcessEnd,
   processName,
   bgColor,
@@ -148,7 +147,6 @@ export const Task: FunctionComponent<TaskProps> = ({
       onCustomEvent={props.onCustomEvent}
       submission={submission}
       bgColor={bgColor}
-      onChange={change}
       onSubmit={(data: any) => {
         if (submit) {
           submit(data);

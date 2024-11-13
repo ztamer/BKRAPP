@@ -38,13 +38,20 @@ const useApplicantDetailsSelectData = ({
   const [lastMerchantBranchId, setLastMerchantBranchId] = useState<string>('');
   const [lastMerchantBranchName, setLastMerchantBranchName] =
     useState<string>('');
+  const [lastMerchantBranchNameAr, setLastMerchantBranchNameAr] =
+    useState<string>('');
   const [lastAcademicYearId, setLastAcademicYearId] = useState<number>();
-  const [academicYear, setAcademicYear] = useState<any>([]);
+  const [academicYear, setAcademicYear] = useState<
+    Array<{ value: number; key: string; arabic_key: string }>
+  >([]);
   const [schoolsList, setSchoolsList] = useState<any>([]);
   const [isNew, setIsNew] = useState(false);
-  const [defaultAcademicYears, setDefaultAcademicYears] = useState<any>([]);
-  const [selectedMerchantName, setSelectedMerchantName] = useState<any>('');
-  const [selectedGrade, setSelectedGrade] = useState<any>('');
+  const [defaultAcademicYears, setDefaultAcademicYears] = useState<
+    Array<{ value: number; key: string; arabic_key: string }>
+  >([]);
+  const [selectedMerchantName, setSelectedMerchantName] = useState('');
+  const [selectedGrade, setSelectedGrade] = useState('');
+  const [selectedGradeAr, setSelectedGradeAr] = useState('');
 
   useEffect(() => {
     if (currentOnBoardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
@@ -64,6 +71,7 @@ const useApplicantDetailsSelectData = ({
         }
 
         finalDependent.form_dependent_selectedGrade = selectedGrade;
+        finalDependent.form_dependent_selectedGrade_ar = selectedGradeAr;
         finalDependent.form_dependent_form_last_educational_level =
           lastAcademicYearId?.toString() ?? selectedGrade;
         finalDependent.form_dependent_currentAcademicYearId =
@@ -72,6 +80,8 @@ const useApplicantDetailsSelectData = ({
 
       finalDependent.form_dependent_lastMerchantBranchName =
         lastMerchantBranchName;
+      finalDependent.form_dependent_lastMerchantBranchName_ar =
+        lastMerchantBranchNameAr;
 
       finalDependent.form_dependent_dependent_first_name =
         newReceivedData?.form_dependents?.[0]?.dependent_first_name;
@@ -94,30 +104,43 @@ const useApplicantDetailsSelectData = ({
     selectedGrade,
   ]);
 
-  const handleLastYearSchoolSelection = async (value: string) => {
-    setLastMerchantBranchId(value);
+  const handleLastYearSchoolSelection = async (value: {
+    en: string;
+    ar: string;
+  }) => {
+    setLastMerchantBranchId(value.en);
     //reset last educ lvl when changing last year school name
     setSelectedGrade('');
     setLastAcademicYearId(undefined);
 
     setLastMerchantBranchName(
       // eslint-disable-next-line no-nested-ternary
-      value === OTHERS
+      value.en === OTHERS
         ? OTHERS
-        : value === NEW_TO_SCHOOL
+        : value.en === NEW_TO_SCHOOL
         ? NEW_TO_SCHOOL
         : (schoolsList?.find(
-            (school: MerchantBranch) => school.id === Number(value),
+            (school: MerchantBranch) => school.id === Number(value.en),
           )?.merchant?.nameEn as string),
     );
-    setIsNew(value === NEW_TO_SCHOOL);
+    setLastMerchantBranchNameAr(
+      // eslint-disable-next-line no-nested-ternary
+      value.en === OTHERS
+        ? OTHERS
+        : value.en === NEW_TO_SCHOOL
+        ? NEW_TO_SCHOOL
+        : (schoolsList?.find(
+            (school: MerchantBranch) => school.id === Number(value.en),
+          )?.merchant?.nameAr as string),
+    );
+    setIsNew(value.en === NEW_TO_SCHOOL);
     const selectedSchool: any =
       // eslint-disable-next-line no-nested-ternary
-      value === OTHERS
+      value.en === OTHERS
         ? OTHERS
-        : value === NEW_TO_SCHOOL
+        : value.en === NEW_TO_SCHOOL
         ? NEW_TO_SCHOOL
-        : schoolsList?.filter((item: any) => item?.id === Number(value));
+        : schoolsList?.filter((item: any) => item?.id === Number(value.en));
 
     if (selectedSchool === OTHERS) {
       const defaultAcademicYearsList = await fetchDefaultAcademicYears();
@@ -125,13 +148,17 @@ const useApplicantDetailsSelectData = ({
         const distinctDefaultAcademicYearsList =
           getDistinctDefaultAcademicYears(defaultAcademicYearsList);
 
-        const distinctDefaultAcademicYearsListObjects =
-          distinctDefaultAcademicYearsList?.map?.(
-            (item: { id: number; nameEn: string }) => ({
-              value: item?.id,
-              key: item?.nameEn,
-            }),
-          );
+        const distinctDefaultAcademicYearsListObjects: Array<{
+          value: number;
+          key: string;
+          arabic_key: string;
+        }> = distinctDefaultAcademicYearsList?.map?.(
+          (item: { id: number; nameEn: string; nameAr: string }) => ({
+            value: item?.id,
+            key: item?.nameEn,
+            arabic_key: item?.nameAr,
+          }),
+        );
         setDefaultAcademicYears(distinctDefaultAcademicYearsListObjects);
         setAcademicYear([]);
       }
@@ -140,27 +167,35 @@ const useApplicantDetailsSelectData = ({
       setDefaultAcademicYears([]);
     } else {
       setSelectedMerchantName(
-        selectedSchool[0]?.displayNameAr ?? selectedSchool,
+        (selectedSchool[0]?.displayNameAr ?? selectedSchool) as string,
       );
       setDefaultAcademicYears([]);
-      const academicYearList =
-        selectedSchool[0]?.merchantBranchAcademicYears?.map?.(
-          (item: MerchantBranchAcademicYear) => ({
-            value: item?.academicYear?.id,
-            key: item?.academicYear?.nameEn,
-          }),
-        );
+      const academicYearList: Array<{
+        value: number;
+        key: string;
+        arabic_key: string;
+      }> = selectedSchool[0]?.merchantBranchAcademicYears?.map?.(
+        (item: MerchantBranchAcademicYear) => ({
+          value: item?.academicYear?.id,
+          key: item?.academicYear?.nameEn,
+          arabic_key: item?.academicYear?.nameAr,
+        }),
+      );
 
       setAcademicYear(academicYearList);
     }
   };
 
-  const handleLastEducationLevelSelection = (value: string) => {
-    setSelectedGrade(value);
+  const handleLastEducationLevelSelection = (value: {
+    en: string;
+    ar: string;
+  }) => {
+    setSelectedGrade(value.en);
+    setSelectedGradeAr(value.ar);
 
-    const newSelectedGradeValue: number = academicYear?.find(
+    const newSelectedGradeValue: number | undefined = academicYear?.find(
       (item: { key: string; value: number }) => {
-        return item?.key === value;
+        return item?.key === value.en;
       },
     )?.value;
     setLastAcademicYearId(newSelectedGradeValue);
@@ -184,8 +219,11 @@ const useApplicantDetailsSelectData = ({
         });
         setSchoolsList([
           ...sortedPayload,
-          { id: OTHERS, merchant: { nameEn: OTHERS } },
-          { id: NEW_TO_SCHOOL, merchant: { nameEn: NEW_TO_SCHOOL } },
+          { id: OTHERS, merchant: { nameEn: OTHERS, nameAr: OTHERS } },
+          {
+            id: NEW_TO_SCHOOL,
+            merchant: { nameEn: NEW_TO_SCHOOL, nameAr: NEW_TO_SCHOOL },
+          },
         ]);
       }
     } catch (error) {

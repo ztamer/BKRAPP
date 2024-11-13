@@ -152,6 +152,7 @@ export default function LoanDetailsItem() {
         </View>
       </View>
 
+      {/* TODO: move to components */}
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
@@ -159,7 +160,7 @@ export default function LoanDetailsItem() {
         indicatorStyle={{ backgroundColor: '#DEEBED' }}
         backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['50%']}>
+        snapPoints={['35%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
@@ -177,6 +178,7 @@ export default function LoanDetailsItem() {
         </CombinedHeaderLayout>
       </BottomSheetContainer>
 
+      {/* TODO: move to components */}
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={TotalAmountModalRef}
@@ -184,7 +186,7 @@ export default function LoanDetailsItem() {
         enableDismissOnClose
         backDropColor={'black'}
         onDismiss={() => {}}
-        snapPoints={['50%']}>
+        snapPoints={['45%']}>
         <CombinedHeaderLayout
           actionText={t('loan:SimulatorScreen.Total_Amount')}
           isLoading={false}
@@ -192,7 +194,7 @@ export default function LoanDetailsItem() {
           <View style={gutters.marginHorizontal_16}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('LOAN_DETAILS.AMOUNT_ADJUSTED')}
+              {t('LOAN_DETAILS.AMOUNT_ADJUSTED')}{' '}
               <Text style={[fonts.bold, { color: 'black' }]}>{parsedFee}%</Text>
               {'\n'}
             </BaseText>
