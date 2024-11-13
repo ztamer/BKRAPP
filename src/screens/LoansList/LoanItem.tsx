@@ -151,7 +151,7 @@ const LoanItem = ({
                 fonts.bold,
                 { color: isActive ? statusColor[status] : colors.primary },
               ]}>
-              {isActive ? getDueStatus() : 'Fully Settled'}
+              {isActive ? getDueStatus() : t('fully_settled')}
             </BaseText>
             <InstallmentStatusIcon size={20} status={status} />
           </View>

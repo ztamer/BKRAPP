@@ -642,7 +642,7 @@ const NativeLoanSimulator = ({
 
               <BaseButton
                 onPress={backToHome}
-                label={t('SimulatorScreen.Apply_BTN')}
+                label={t('loan:SimulatorScreen.Apply_BTN')}
                 style={[
                   gutters.marginTop_24,
                   gutters.marginBottom_16,
