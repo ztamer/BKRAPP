@@ -54,7 +54,7 @@
   "Confirm": "تأكيد",
   "decline": "رفض",
   "TUITION_FEES": "مصاريف الدراسة",
-  "TUITION_FEE_RANGE": "Tuition fee range",
+  "TUITION_FEE_RANGE": " مصاريف الدراسة تتراوح من",
   "DescriptionDemo": "كل ما تحتاج لمعرفته حول المنتج والفواتير",
   "CurrencyRate": "أسعار العملات",
   "CAR": "سيارة",
@@ -183,6 +183,7 @@
     "pre_approved_amount_success": "تهانينا، {{username}}!\nتم الموافقة المسبقة على طلب القرض.",
     "list_end": "لقد وصلت إلى نهاية القائمة."
   },
+  "list_end": "لقد وصلت إلى نهاية القائمة.",
   "no_internet_screen": {
     "title": "لا يوجد اتصال بالإنترنت",
     "body": "تم قطع اتصال بالإنترنت حاليًا. يُرجى محاولة الاتصال مرة أخرى للحصول على أفضل تجربة.",

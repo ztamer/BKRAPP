@@ -7,6 +7,7 @@ import Animated, {
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useTheme } from '@/theme';
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 interface RangeSliderProps {
   sliderWidth: number;
@@ -25,6 +26,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   label = '',
 }) => {
   const { layout, fonts, gutters } = useTheme();
+  const { t } = useTranslation(['filter']);
 
   const minValue = min ?? 0;
   const maxValue = max ?? 0;
@@ -145,14 +147,14 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         {minValue !== null && maxValue !== null && (
           <>
             <Text style={[fonts.size_16, { color: '#565656' }]}>
-              {`${label ? `${label} ` : ''}min. ${minValue?.toLocaleString(
-                'en-US',
-              )}`}
+              {`${label ? `${label} ` : ''}${t(
+                'filter:MIN',
+              )}. ${minValue?.toLocaleString('en-US')}`}
             </Text>
             <Text style={[fonts.size_16, { color: '#565656' }]}>
-              {`${label ? `${label} ` : ''}max. ${maxValue?.toLocaleString(
-                'en-US',
-              )}`}
+              {`${label ? `${label} ` : ''}${t(
+                'filter:MAX',
+              )}. ${maxValue?.toLocaleString('en-US')}`}
             </Text>
           </>
         )}

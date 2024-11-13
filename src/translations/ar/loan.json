@@ -12,7 +12,7 @@
   },
   "SimulatorScreen": {
     "Title": "حاسبة القروض",
-    "Loan_Amount": "عايز قرض قيمته",
+    "Loan_Amount": "محتاج تمويل قيمنه",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
     "description": "عرض الرسوم والفوائد والتكاليف.",
     "Apply_BTN": "عودة للصفحة الرئيسية",
@@ -71,7 +71,7 @@
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "قسطك هو",
-    "requested_loan_amount": "مبلغ القرض المطلوب",
+    "requested_loan_amount": "مبلغ القرض اللي محتاجه",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",

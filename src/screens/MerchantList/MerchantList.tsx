@@ -118,6 +118,7 @@ const MerchantList = ({
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
+
   const areasRef = useRef();
   const citiesRef = useRef();
   const educationalSystemRef = useRef();
