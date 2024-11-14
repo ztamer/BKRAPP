@@ -6,6 +6,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import Animated, { EntryExitTransition } from 'react-native-reanimated';
 import { moderateScale } from '@/helpers/dim';
 import { StyledCheckBox } from '@/components/atoms/Icons/styled-icons/StyledCheckBox';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface FilterButtonProps {
   label: string;
@@ -20,6 +21,7 @@ const FilterButton: React.FC<FilterButtonProps> = ({
   type = 'radio',
 }) => {
   const { colors, layout, gutters, backgrounds } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <TouchableOpacity
@@ -28,6 +30,7 @@ const FilterButton: React.FC<FilterButtonProps> = ({
         layout.row,
         layout.justifyBetween,
         gutters.padding_12,
+        isRTL && layout.rowReverse,
         { backgroundColor: isSelected ? '#C3D72D' : 'transparent' },
       ]}>
       <BaseText

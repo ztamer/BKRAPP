@@ -1,5 +1,9 @@
 {
   "FILTER": "Filter",
   "EDUCATIONAL_SYSTEM": "Educational system",
-  "APPLY_FILTER": "Apply Filters {{result}}"
+  "APPLY_FILTER": "Apply Filters {{result}}",
+  "SORT_BY": "Sort by",
+  "VIEW_MORE": "View More",
+  "MAX": "max",
+  "MIN": "min"
 }

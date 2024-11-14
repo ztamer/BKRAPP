@@ -112,7 +112,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
               color: isActive ? statusColor[item?.status] : colors.primary,
             },
           ]}>
-          {isActive ? getDueStatus() : 'Fully Settled'}
+          {isActive ? getDueStatus() : t('fully_settled')}
         </BaseText>
         <InstallmentStatusIcon size={20} status={item?.status} />
       </View>
