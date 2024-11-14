@@ -29,6 +29,7 @@ interface BaseButtonProps {
   leftIconStyle?: StyleProp<ViewStyle>;
   rightIconStyle?: StyleProp<ViewStyle>;
   isLoading?: boolean;
+  isLoadingWithText?: boolean;
 }
 
 const BaseButton: React.FC<BaseButtonProps> = ({
@@ -47,6 +48,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   leftIconStyle,
   rightIconStyle,
   isLoading = false,
+  isLoadingWithText = false,
 }) => {
   const { layout, backgrounds, borders, gutters } = useTheme();
 
@@ -109,6 +111,11 @@ const BaseButton: React.FC<BaseButtonProps> = ({
           {rightIcon && (
             <View style={[gutters.marginLeft_10, rightIconStyle]}>
               {rightIcon}
+            </View>
+          )}
+          {isLoadingWithText && (
+            <View style={[gutters.marginLeft_10, rightIconStyle]}>
+              <Loader />
             </View>
           )}
         </View>

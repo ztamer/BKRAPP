@@ -22,6 +22,7 @@ import RangeSlider from './RangeSlider';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import { SortingCriteria } from '../MerchantList/MerchantList';
 import { useTranslation } from 'react-i18next';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type Filter = {
   id: string;
@@ -74,6 +75,7 @@ const FilterModal = ({
   const { forceClose } = useBottomSheet();
   const { gutters, layout, fonts, backgrounds, common } = useTheme();
   const { t } = useTranslation(['common', 'filter', 'loan']);
+  const { isRTL } = useLanguageOrientation();
   const [selectedCriteriaLocalState, setSelectedCriteriaLocalState] =
     useState<string>(() => {
       return selectedCriteria ?? SortingCriteria.AtoZ;
@@ -160,7 +162,11 @@ const FilterModal = ({
       if (item.merchantBranchAcademicYears) {
         item.merchantBranchAcademicYears.forEach(year => {
           if (year.academicYear && year.academicYear.curriculum) {
-            educationalSystemsSet.add(year.academicYear.curriculum.nameEn);
+            educationalSystemsSet.add(
+              isRTL
+                ? year.academicYear.curriculum.nameAr
+                : year.academicYear.curriculum.nameEn,
+            );
           }
         });
       }
@@ -248,13 +254,13 @@ const FilterModal = ({
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
             style={[gutters.marginHorizontal_14, gutters.marginVertical_12]}>
-            Sort by
+            {t('filter:SORT_BY')}
           </BaseText>
           {SortingCriteriaMock &&
             SortingCriteriaMock.map(criteria => (
               <FilterButton
                 key={criteria.id}
-                label={criteria.labelEn}
+                label={isRTL ? criteria.labelAr : criteria.labelEn}
                 isSelected={selectedCriteriaLocalState === criteria.id}
                 onSelect={() => setSelectedCriteriaLocalState(criteria.id)}
               />
@@ -305,7 +311,7 @@ const FilterModal = ({
               return null;
             })}
 
-          {showMoreLengthCity < areas.length ? (
+          {showMoreLengthCity < areas.length - 1 ? (
             <TouchableOpacity
               style={[
                 gutters.marginHorizontal_14,
@@ -320,7 +326,7 @@ const FilterModal = ({
                 weight={TextWeight.Bold}
                 color={'primary'}
                 style={[{ fontSize: moderateScale(16) }]}>
-                View More
+                {t('filter:VIEW_MORE')}
               </BaseText>
               <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
             </TouchableOpacity>
@@ -337,7 +343,7 @@ const FilterModal = ({
           variant={TextVariant.H3}
           weight={TextWeight.Bold}
           style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
-          Area
+          {t('loan:LocatorScreen.Area')}
         </BaseText>
         {areas &&
           areas.map((area, index) => {
@@ -368,7 +374,7 @@ const FilterModal = ({
               );
             return null;
           })}
-        {showMoreLength < areas.length ? (
+        {showMoreLength < areas.length - 1 ? (
           <TouchableOpacity
             style={[
               gutters.marginHorizontal_14,
@@ -383,7 +389,7 @@ const FilterModal = ({
               weight={TextWeight.Bold}
               color={'primary'}
               style={[{ fontSize: moderateScale(16) }]}>
-              View More
+              {t('filter:VIEW_MORE')}
             </BaseText>
             <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
           </TouchableOpacity>
@@ -400,7 +406,7 @@ const FilterModal = ({
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
-            Educational system
+            {t('filter:EDUCATIONAL_SYSTEM')}
           </BaseText>
           {educationalSystems &&
             educationalSystems.map((system, index) => {
@@ -453,7 +459,7 @@ const FilterModal = ({
                 weight={TextWeight.Bold}
                 color={'primary'}
                 style={[{ fontSize: moderateScale(16) }]}>
-                View More
+                {t('filter:VIEW_MORE')}
               </BaseText>
               <DownArrowIcon fill={'#006A73'} height={moderateScale(20)} />
             </TouchableOpacity>
@@ -469,7 +475,7 @@ const FilterModal = ({
             variant={TextVariant.H3}
             weight={TextWeight.Bold}
             style={[gutters.marginHorizontal_14, gutters.marginVertical_15]}>
-            {t('common:TUITIONEE_RANGE')}
+            {t('common:TUITION_FEE_RANGE')}
           </BaseText>
 
           {minValue !== null && maxValue !== null && (

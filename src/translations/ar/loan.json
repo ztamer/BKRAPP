@@ -12,7 +12,7 @@
   },
   "SimulatorScreen": {
     "Title": "حاسبة القروض",
-    "Loan_Amount": "عايز قرض قيمته",
+    "Loan_Amount": "محتاج تمويل قيمنه",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
     "description": "عرض الرسوم والفوائد والتكاليف.",
     "Apply_BTN": "عودة للصفحة الرئيسية",
@@ -24,6 +24,7 @@
     "Monthly_Rate": "القسط الشهري اللي هتدفعه",
     "Total_Amount": "إجمالي مبلغ القرض",
     "Go_back": "الرجوع إلى تفاصيل القرض ؟",
+    "Go_back_with_screen": "الرجوع إلى {{screenName}}؟",
     "bottom_sheet": {
       "title": "الرسوم والفوائد والتكاليف",
       "interest_rate": "سعر الفائدة"
@@ -54,7 +55,7 @@
   "paid": "الدفع",
   "fully_settled": "تم تسويته بالكامل",
   "remaining": "متبقي",
-  "upcoming": "القادمة",
+  "upcoming": "القادم",
   "in_x": "في {{x}}د",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
@@ -67,10 +68,10 @@
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
     "installments_paid": "الأقساط مدفوعة",
-    "total_remaining": "المبلغ المتبقي",
+    "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "قسطك هو",
-    "requested_loan_amount": "مبلغ القرض المطلوب",
+    "requested_loan_amount": "مبلغ القرض اللي محتاجه",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
@@ -100,7 +101,7 @@
   },
   "make_payment": {
     "title": "القيام بالدفع",
-    "early_settlement": "التسوية المبكرة",
+    "early_settlement": "تسوية مبكرة",
     "payment_method": "طريقة الدفع",
     "payment_amount": "مبلغ الدفع",
     "settle_loan_early": "قم بتسوية قرضك مبكرًا",
@@ -131,7 +132,7 @@
       "service_fee": "رسوم الخدمة",
       "early_payment_fee": "رسوم الدفع المبكر",
       "outstanding_principal": "رسوم رأس المال المستحقة",
-      "outstanding_interest": "رسوم الفائدة المستحقة",
+      "outstanding_interest": "الفائدة المتبقية",
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "جاري سداد الدفعة الخاصة بك.",
@@ -145,7 +146,7 @@
       "payment_success_description_part2": "يُقرض #",
       "payment_success_description_part3": "تمت معالجتها بنجاح. ",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
-      "payment_breakdown": "خطأ في الدفع ",
+      "payment_breakdown": "عطل فى الدفع",
       "back_to_loan": "العودة إلى القرض",
       "download_receipt": "تحميل الإيصال PDF"
     },

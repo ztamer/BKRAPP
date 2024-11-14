@@ -24,6 +24,7 @@
     "Monthly_Rate": "You’ll pay a monthly amount of",
     "Total_Amount": "Total loan amount",
     "Go_back": "Return to Personal Information ?",
+    "Go_back_with_screen": "Return to {{screenName}}?",
     "bottom_sheet": {
       "title": "Fees, interest & charges",
       "interest_rate": "Interest rate"

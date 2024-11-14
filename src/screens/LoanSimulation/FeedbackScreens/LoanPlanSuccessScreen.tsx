@@ -19,17 +19,21 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { useSelector } from 'react-redux';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
+  useBottomTabToggle({ navigation });
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
+
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
   const navigateToMerchantBranch = () => {
     navigation.navigate(Navigator.PROFILE, {
       screen: Pages.BRANCH_LOCATOR_SCREEN,

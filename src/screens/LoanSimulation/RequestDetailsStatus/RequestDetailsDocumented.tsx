@@ -1,60 +1,37 @@
 import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
-import React from 'react';
 import { BaseButton, ImageVariant } from '@/components/atoms';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { CalendarIconYellow, WaitingIcon } from '@/components/atoms/Icons';
-import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-
-import { useDispatch, useSelector } from 'react-redux';
-import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { useSelector } from 'react-redux';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
-import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { formatCurrency, isRTL } from '@/helpers/utils';
 import { useTranslation } from 'react-i18next';
+import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
+import { Pages } from '@/enums/Pages';
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation('process');
-  const dispatch = useDispatch();
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
   const currentLoanRequest = useSelector(getLoanRequestSelector);
+
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number =
     currentLoanRequest?.principalAccordedAmount ?? 0;
 
-  const selectPaymentPlan = () => {
-    if (
-      task?.form &&
-      typeof task.form === 'string' &&
-      JSON.parse(task.form as string)?.name ===
-        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-    ) {
-      dispatch(
-        BusinessProcessModule.actions.continueProcessAction({
-          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-          request: {
-            additionalData: {
-              plan: 'true',
-            },
-          },
-          queryParams: {
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            taskId: task.taskId,
-          },
-          id: task.taskId,
-        }),
-      );
-    }
-
+  const onPaymentPlanSuccess = () => {
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     }, 500);
   };
+  const { selectPaymentPlan } = useRequestDetailsMethods({
+    onPaymentPlanSuccess,
+  });
 
   return (
     <ScrollView>

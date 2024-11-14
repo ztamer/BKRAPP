@@ -1,5 +1,9 @@
 {
   "FILTER": "بحث مفصل",
   "EDUCATIONAL_SYSTEM": "نظام تعليمي",
-  "APPLY_FILTER": "تأكيد مجال البحث {{result}}"
+  "APPLY_FILTER": "تأكيد مجال البحث {{result}}",
+  "SORT_BY": "الترتيب حسب",
+  "VIEW_MORE": "عرض المزيد",
+  "MAX": "الحد الأقصى",
+  "MIN": "الحد الأدنى"
 }

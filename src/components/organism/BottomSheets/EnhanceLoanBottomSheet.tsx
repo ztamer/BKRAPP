@@ -16,12 +16,13 @@ import { View } from 'react-native';
 interface IEnhanceLoanBottomSheetProps {
   openEnhance: () => void;
   showMembership?: boolean;
+  disabled?: boolean;
 }
 
 const EnhanceLoanBottomSheet = forwardRef<
   BottomSheetModal,
   IEnhanceLoanBottomSheetProps
->(({ openEnhance, showMembership = true }, ref) => {
+>(({ openEnhance, disabled, showMembership = true }, ref) => {
   const { t } = useTranslation('common');
   const { gutters, layout, fonts, colors, common } = useTheme();
 
@@ -93,6 +94,8 @@ const EnhanceLoanBottomSheet = forwardRef<
                 width={'100%'}
                 type={'darkPrimary'}
                 onPress={openEnhance}
+                disabled={disabled}
+                isLoadingWithText={disabled}
               />
             </View>
           </View>

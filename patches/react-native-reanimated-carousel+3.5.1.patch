@@ -1,0 +1,92 @@
+diff --git a/node_modules/react-native-reanimated-carousel/src/ScrollViewGesture.tsx b/node_modules/react-native-reanimated-carousel/src/ScrollViewGesture.tsx
+index ae2a123..ed284c0 100644
+--- a/node_modules/react-native-reanimated-carousel/src/ScrollViewGesture.tsx
++++ b/node_modules/react-native-reanimated-carousel/src/ScrollViewGesture.tsx
+@@ -1,8 +1,9 @@
+ import type { PropsWithChildren } from "react";
+ import React from "react";
+-import type { StyleProp, ViewStyle } from "react-native";
++import { I18nManager, type StyleProp, type ViewStyle } from "react-native";
+ import type { PanGestureHandlerGestureEvent } from "react-native-gesture-handler";
+ import { PanGestureHandler } from "react-native-gesture-handler";
++
+ import Animated, {
+   cancelAnimation,
+   measure,
+@@ -19,6 +20,7 @@ import { Easing } from "./constants";
+ import { CTX } from "./store";
+ import type { WithTimingAnimation } from "./types";
+ import { dealWithAnimation } from "./utils/dealWithAnimation";
++import { useLanguageOrientation } from "react-native-reanimated-carousel/src/useLanguageOrientation";
+ 
+ interface GestureContext extends Record<string, unknown> {
+   validStart: boolean
+@@ -39,6 +41,10 @@ interface Props {
+ }
+ 
+ const IScrollViewGesture: React.FC<PropsWithChildren<Props>> = (props) => {
++
++  const {isRTL} = useLanguageOrientation()
++
++  
+   const {
+     props: {
+       vertical,
+@@ -283,7 +289,7 @@ const IScrollViewGesture: React.FC<PropsWithChildren<Props>> = (props) => {
+         touching.value = true;
+         let { translationX, translationY } = e;
+ 
+-        const totalTranslation = isHorizontal.value ? translationX : translationY;
++        const totalTranslation = isHorizontal.value ?  translationX * -1 : translationY;
+ 
+         if (typeof maxScrollDistancePerSwipe === "number" && Math.abs(totalTranslation) > maxScrollDistancePerSwipe) {
+           const overSwipe = Math.abs(totalTranslation) - maxScrollDistancePerSwipe;
+@@ -293,12 +299,12 @@ const IScrollViewGesture: React.FC<PropsWithChildren<Props>> = (props) => {
+           translationY = !isHorizontal.value ? dampedTranslation * Math.sign(translationY) : translationY;
+         }
+ 
+-        const panTranslation = isHorizontal.value ? translationX : translationY;
++        const panTranslation = isHorizontal.value ? translationX *(isRTL ? -1: 1) : translationY;
+         if (!infinite) {
+           if ((translation.value > 0 || translation.value < -ctx.max)) {
+             const boundary = translation.value > 0 ? 0 : -ctx.max;
+             const fixed = boundary - ctx.panOffset;
+-            const dynamic = panTranslation - fixed;
++            const dynamic = isRTL ? panTranslation + fixed: panTranslation - fixed;
+             translation.value = boundary + dynamic * 0.5;
+             return;
+           }
+@@ -314,8 +320,8 @@ const IScrollViewGesture: React.FC<PropsWithChildren<Props>> = (props) => {
+           ? velocityX
+           : velocityY;
+         scrollEndTranslation.value = isHorizontal.value
+-          ? translationX
+-          : translationY;
++        ? translationX * (isRTL ? -1: 1)
++        : translationY;
+ 
+         const totalTranslation = isHorizontal.value ? translationX : translationY;
+ 
+diff --git a/node_modules/react-native-reanimated-carousel/src/useLanguageOrientation.ts b/node_modules/react-native-reanimated-carousel/src/useLanguageOrientation.ts
+new file mode 100644
+index 0000000..7a937c9
+--- /dev/null
++++ b/node_modules/react-native-reanimated-carousel/src/useLanguageOrientation.ts
+@@ -0,0 +1,17 @@
++import i18next from 'i18next';
++ enum Languages {
++  EN = 'en',
++  AR = 'ar',
++}
++
++export const useLanguageOrientation = () => {
++  const isRTL = i18next.language === Languages.AR;
++
++  const selectedLanguage = i18next.language;
++
++  // Result
++  return {
++    isRTL,
++    selectedLanguage,
++  };
++};

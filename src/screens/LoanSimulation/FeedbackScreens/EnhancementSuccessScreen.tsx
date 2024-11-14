@@ -3,6 +3,7 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Pages } from '@/enums/Pages';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
@@ -15,6 +16,7 @@ const LoanEnhancementSuccessScreen = ({
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { isUserAuthenticated } = useCurrentUser();
+  useBottomTabToggle({ navigation });
 
   const navigateToHome = () => {
     navigation.navigate(Pages.HOME_SCREEN);
