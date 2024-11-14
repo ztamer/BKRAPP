@@ -4,6 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import useTimeout from '../useTimeout';
+import { useTranslation } from 'react-i18next';
 
 //TODO: use ref instead
 // eslint-disable-next-line no-var
@@ -14,6 +15,7 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const setTimeout = useTimeout();
+  const { t } = useTranslation('common');
 
   const [blockGoingBack, setBlockGoingBack] = useState(true);
 
@@ -28,8 +30,10 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
         e.preventDefault();
         dispatch(
           AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Info,
-            message: "You can't go back",
+            type: ErrorMsgTypes.BottomSheet,
+            title: t('YOU_CANT_GO_BACK'),
+            message: t('YOU_CANT_GO_BACK_DESCRIPTION'),
+            duration: 3000,
           }),
         );
       });

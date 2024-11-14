@@ -61,7 +61,8 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
             ]}>
             {t('profile:not_signed_in.already_memeber')}
           </Text>
-          <Text style={[fonts.textDark, fonts.textLeft]}>
+          <Text
+            style={[fonts.textDark, fonts.textLeft, isRTL && fonts.textRight]}>
             {t('profile:not_signed_in.login_into_account')}
           </Text>
         </View>

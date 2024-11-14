@@ -50,7 +50,10 @@ const GreetingSection = ({
           </Text>
         </View>
         {isHomeScreen && (
-          <ImageVariant source={images.welcome.headerBg} style={styles.img} />
+          <ImageVariant
+            source={images.welcome.headerBg}
+            style={[styles.img, isRTL && { transform: [{ scaleX: -1 }] }]}
+          />
         )}
       </View>
     );

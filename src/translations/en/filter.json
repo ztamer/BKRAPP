@@ -4,6 +4,7 @@
   "APPLY_FILTER": "Apply Filters {{result}}",
   "SORT_BY": "Sort by",
   "VIEW_MORE": "View More",
+  "VIEW_LESS": "View Less",
   "MAX": "max",
   "MIN": "min"
 }
