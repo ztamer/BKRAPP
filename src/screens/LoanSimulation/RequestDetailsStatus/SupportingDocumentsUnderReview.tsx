@@ -54,6 +54,7 @@ export default function SupportingDocumentsUnderReview() {
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     padding: moderateScale(10),

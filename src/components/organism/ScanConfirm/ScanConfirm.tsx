@@ -14,6 +14,9 @@ import { Image, ImageSourcePropType, StyleSheet, View } from 'react-native';
 interface IScanConfirmProps {
   onPress: () => void;
 }
+
+const IMAGE_SIZE = 72;
+
 const ScanSection = ({
   imageNid,
   title,
@@ -23,11 +26,16 @@ const ScanSection = ({
   title: string;
   descritpion: string;
 }) => {
+  const { t } = useTranslation(['scanner', 'common']);
   const { layout, gutters, fonts } = useTheme();
+
   return (
     <View style={[layout.row, gutters.columnGap_10]}>
       <View style={styles.logoContainer}>
-        <Image source={imageNid} style={[styles.logo, styles.nid]} />
+        <Image
+          source={imageNid}
+          style={[styles.logo, title === t('confirm.nid.title') && styles.nid]}
+        />
       </View>
       <View style={{ flexShrink: 1, width: '100%' }}>
         <BaseText variant={TextVariant.XM} weight={TextWeight.Bold}>
@@ -42,6 +50,7 @@ const ScanSection = ({
 const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
   const { t } = useTranslation(['scanner', 'common']);
   const { gutters, layout, images, fonts, backgrounds } = useTheme();
+
   const scanSections = [
     {
       imageNid: images.scan.nid,
@@ -54,6 +63,7 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
       descritpion: t('confirm.lit.text'),
     },
   ];
+
   return (
     <View
       style={[
@@ -92,20 +102,20 @@ const styles = StyleSheet.create({
   },
   firstSection: {},
   logoContainer: {
-    height: moderateScale(72),
-    width: moderateScale(72),
+    height: moderateScale(IMAGE_SIZE),
+    width: moderateScale(IMAGE_SIZE),
     backgroundColor: '#E3DAD6',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     borderRadius: moderateScale(12),
   },
   logo: {
-    height: moderateScale(72),
-    width: moderateScale(72),
+    height: moderateScale(IMAGE_SIZE),
+    width: moderateScale(IMAGE_SIZE),
     resizeMode: 'contain',
   },
   nid: {
-    height: moderateScale(62),
-    width: moderateScale(62),
+    height: moderateScale(IMAGE_SIZE - 10),
+    width: moderateScale(IMAGE_SIZE - 10),
   },
   buttonContainer: {
     alignItems: 'center',

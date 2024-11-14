@@ -6,27 +6,23 @@ import EnhanceLoanBottomSheet from '@/components/organism/BottomSheets/EnhanceLo
 import { useTheme } from '@/theme';
 import RequestLoanStatus from '../FeedbackScreens/RequestLoanStatus';
 import { CalendarIconYellow } from '@/components/atoms/Icons';
-import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
 import { formatCurrency } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { LoanRequest } from '@/types/schemas/loan';
 import { getInactiveLoanForm } from '@/screens/MerchantDetails/MerchantDetails';
-import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { useTranslation } from 'react-i18next';
-import useTimeout from '@/hooks/useTimeout';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
+import { Pages } from '@/enums/Pages';
 
 export default function EnhancedLoanAmount({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const dispatch = useDispatch();
-  const setTimeout = useTimeout();
   const { t } = useTranslation(['loan', 'process']);
   const { isUserAuthenticated } = useCurrentUser();
 
@@ -38,83 +34,25 @@ export default function EnhancedLoanAmount({ navigation }: any) {
   );
   const firstName: string =
     currentLoanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
-  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const amountApplied: number = loanRequest?.principalAccordedAmount ?? 0;
 
-  useEffect(() => {
-    getInactiveLoanForm(dispatch, isUserAuthenticated);
-  }, []);
-
-  const selectPaymentPlan = () => {
-    if (!task) {
-      return;
-    }
-
-    if (
-      task.form &&
-      typeof task.form === 'string' &&
-      JSON.parse(task.form)?.name ===
-        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-    ) {
-      const { taskId } = task;
-      dispatch(BusinessProcessModule.actions.clearTask());
-      setTimeout(() => {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {
-                plan: 'true',
-              },
-            },
-            queryParams: {
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId,
-            },
-            id: taskId,
-          }),
-        );
-      }, 300);
-    }
-
-    setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
-    }, 500);
-  };
-
-  const openEnhance = () => {
-    if (
-      task?.form &&
-      typeof task.form === 'string' &&
-      JSON.parse(task.form)?.name ===
-        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-    ) {
-      const { taskId } = task;
-      dispatch(BusinessProcessModule.actions.clearTask());
-      setTimeout(() => {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {
-                plan: 'false',
-              },
-            },
-            queryParams: {
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId,
-            },
-            id: taskId,
-          }),
-        );
-      }, 300);
-    }
-
+  const onEnhanceSuccess = () => {
     enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
     }, 500);
   };
+  const onPaymentPlanSuccess = () => {
+    setTimeout(() => {
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+    }, 500);
+  };
+  const { openEnhance, selectPaymentPlan, isPaymentPlanLoading } =
+    useRequestDetailsMethods({ onEnhanceSuccess, onPaymentPlanSuccess });
+
+  useEffect(() => {
+    getInactiveLoanForm(dispatch, isUserAuthenticated);
+  }, []);
 
   return (
     <ScrollView>
@@ -185,6 +123,8 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
             label={'Select Payment Plan'}
+            isLoadingWithText={isPaymentPlanLoading}
+            disabled={isPaymentPlanLoading}
           />
         </View>
 

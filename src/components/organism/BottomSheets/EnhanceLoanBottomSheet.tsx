@@ -95,7 +95,7 @@ const EnhanceLoanBottomSheet = forwardRef<
                 type={'darkPrimary'}
                 onPress={openEnhance}
                 disabled={disabled}
-                isLoading={disabled}
+                isLoadingWithText={disabled}
               />
             </View>
           </View>
