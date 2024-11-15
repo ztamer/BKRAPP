@@ -3,7 +3,6 @@ export enum ErrorMsgTypes {
   Info = 'Info',
   Success = 'Success',
   Process = 'PROCESS',
-  Cant_Go_Back = 'Cant_Go_Back',
 }
 
 export type AlertState = {
