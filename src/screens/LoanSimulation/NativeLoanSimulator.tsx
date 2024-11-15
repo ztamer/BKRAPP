@@ -320,18 +320,34 @@ const NativeLoanSimulator = ({
                     fontFamily: FontFamily.primaryBold,
                   },
                 }}
-                rightAccessory={() => (
-                  <Text
-                    style={[
-                      {
-                        color: '#2C2C2C',
-                        fontFamily: FontFamily.primaryExtraBold,
-                        fontSize: 16,
-                        marginTop: 15,
-                      },
-                      gutters.marginHorizontal_5,
-                    ]}>{`${CURRENCY.EGP}`}</Text>
-                )}
+                rightAccessory={() =>
+                  !isRTL && (
+                    <Text
+                      style={[
+                        {
+                          color: '#2C2C2C',
+                          fontFamily: FontFamily.primaryExtraBold,
+                          fontSize: 16,
+                          marginTop: 15,
+                        },
+                        gutters.marginHorizontal_5,
+                      ]}>{`${CURRENCY.EGP}`}</Text>
+                  )
+                }
+                leftAccessory={() =>
+                  isRTL && (
+                    <Text
+                      style={[
+                        {
+                          color: '#2C2C2C',
+                          fontFamily: FontFamily.primaryExtraBold,
+                          fontSize: 16,
+                          marginTop: 15,
+                        },
+                        gutters.marginHorizontal_5,
+                      ]}>{`${CURRENCY.EGP}`}</Text>
+                  )
+                }
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={''}

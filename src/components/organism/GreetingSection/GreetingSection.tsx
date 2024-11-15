@@ -2,7 +2,7 @@ import { BaseText } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
-import { maskEmail } from '@/helpers/utils';
+import { isIOS, maskEmail } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
@@ -34,16 +34,27 @@ const GreetingSection = ({
     return (
       <View
         style={[
-          isRTL && layout.rowReverse,
           styles.header,
+          isRTL && layout.rowReverse,
           { backgroundColor: isHomeScreen ? '#C3D72D' : '#E3DAD6' },
           !isHomeScreen && { paddingTop: moderateScale(75) },
         ]}>
         <View style={[layout.width70]}>
-          <Text style={[fonts.textDark, fonts.bold, fonts.size_24]}>
+          <Text
+            style={[
+              fonts.textDark,
+              fonts.bold,
+              fonts.size_24,
+              isIOS && fonts.alignRight,
+            ]}>
             {isHomeScreen ? t('Greeting') : t('profile:not_signed_in.title')}
           </Text>
-          <Text style={[fonts.textDark, { lineHeight: 24 }]}>
+          <Text
+            style={[
+              fonts.textDark,
+              { lineHeight: 24 },
+              isIOS && fonts.alignRight,
+            ]}>
             {isHomeScreen
               ? t('App_Description')
               : t('profile:not_signed_in.description')}
