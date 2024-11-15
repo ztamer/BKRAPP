@@ -67,6 +67,7 @@ import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+// import ApplicantDetailsScreen from './ApplicantDetailsScreen';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -127,9 +128,9 @@ const LoanSimulationScreen = ({
   const triggerInterestRate = useRef<BottomSheetModal>(null);
   const lastEducationLevelBottomSheetRef = useRef<BottomSheetModal>(null);
   const lastYearSchoolNameBottomSheetRef = useRef<BottomSheetModal>(null);
-  const triggerIndicativeInterestRate = useRef<BottomSheetModal>(null);
-  const triggerTotalLoanAmount = useRef<BottomSheetModal>(null);
-  const triggerGoBack = useRef<BottomSheetModal>(null);
+  const triggerIndicativeInterestRateRef = useRef<BottomSheetModal>(null);
+  const triggerTotalLoanAmountRef = useRef<BottomSheetModal>(null);
+  const triggerGoBackRef = useRef<BottomSheetModal>(null);
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [shouldGoBack, setShouldGoBack] = useState(false);
@@ -166,8 +167,8 @@ const LoanSimulationScreen = ({
     editAddress: () => editAddressRef?.current?.present(),
     triggerInterestRateEvent: () => triggerInterestRate?.current?.present(),
     triggerIndicativeInterestRate: () =>
-      triggerIndicativeInterestRate?.current?.present(),
-    triggerTotalLoanAmount: () => triggerTotalLoanAmount?.current?.present(),
+      triggerIndicativeInterestRateRef?.current?.present(),
+    triggerTotalLoanAmount: () => triggerTotalLoanAmountRef?.current?.present(),
     triggerTermsAndConditions: () => termsAndConditionsRef?.current?.present(),
     recalculatePaymentPlan: (receivedData: any) => {
       setLoanRequestMapper((prev: any) => ({
@@ -237,7 +238,20 @@ const LoanSimulationScreen = ({
   }, []);
 
   useEffect(() => {
-    const showTab = navigation.addListener('blur', () => {
+    const hideTab = navigation.addListener('focus', () => {
+      if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
+        navigation.getParent()?.setOptions({
+          tabBarStyle: {
+            display: 'none',
+          },
+        });
+      }
+    });
+    return hideTab;
+  }, [navigation, currentOnboardingStep]);
+
+  useEffect(() => {
+    const showTab = navigation.addListener('beforeRemove', () => {
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
@@ -376,19 +390,6 @@ const LoanSimulationScreen = ({
     route?.params?.isDoneScanning,
   ]);
 
-  useEffect(() => {
-    const hideTab = navigation.addListener('focus', () => {
-      if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
-        navigation.getParent()?.setOptions({
-          tabBarStyle: {
-            display: 'none',
-          },
-        });
-      }
-    });
-    return hideTab;
-  }, [navigation, currentOnboardingStep]);
-
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
@@ -419,7 +420,7 @@ const LoanSimulationScreen = ({
   const customBackAction =
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
       ? () => {
-          triggerGoBack?.current?.present();
+          triggerGoBackRef?.current?.present();
         }
       : undefined;
 
@@ -427,7 +428,7 @@ const LoanSimulationScreen = ({
     currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
     currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
       ? () => {
-          triggerGoBack?.current?.present();
+          triggerGoBackRef?.current?.present();
           if (isUserAuthenticated) {
             setShouldGoBack(true);
             setBackScreenName(t('process:LOAN_DETAILS.title'));
@@ -438,6 +439,22 @@ const LoanSimulationScreen = ({
       : undefined;
 
   const children = (
+    // currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ? (
+    //   <View
+    //     style={{
+    //       flex: 1,
+    //     }}>
+    //     {stepper && task && checkTaskNameToEnableStepper(task) && (
+    //       <View
+    //         style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
+    //         <Stepper steps={stepper} />
+    //       </View>
+    //     )}
+    //     <ApplicantDetailsScreen
+    //       loanRequestAdditionalData={loanRequestAdditionalData}
+    //     />
+    //   </View>
+    // ) : (
     <View
       style={{
         marginTop:
@@ -593,15 +610,15 @@ const LoanSimulationScreen = ({
           }
         />
         <TotalLoanAmountBottomSheet
-          ref={triggerTotalLoanAmount}
+          ref={triggerTotalLoanAmountRef}
           feesPercentage={feesPercentage}
         />
         <IndicativeInterestRateSheet
-          ref={triggerIndicativeInterestRate}
+          ref={triggerIndicativeInterestRateRef}
           feesPercentage={feesPercentage}
         />
         <GoBackBottomSheet
-          ref={triggerGoBack}
+          ref={triggerGoBackRef}
           screenName={backScreenName}
           onPress={() => {
             dispatch(
@@ -619,6 +636,7 @@ const LoanSimulationScreen = ({
                 id: task && task?.taskId,
               }),
             );
+            triggerGoBackRef.current?.close();
             if (shouldGoBack) {
               navigation.pop();
               setTimeout(() => {
