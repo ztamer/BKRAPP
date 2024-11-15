@@ -210,7 +210,7 @@
   "identityScanner": {
     "NATIONAL_ID": "بطاقة الرقم القومى",
     "PERSONAL_INFO": "معلومات شخصية",
-    "STUDENT_INFO": "معلومات الطالب",
+    "STUDENT_INFO": "معلومات المتقدم",
     "SCAN_NATIONAL_ID": "مسح بطاقة الرقم القومى ",
     "WELL_PLACE": "تأكد من أنك في مكان جيد الإضاءة."
   },
