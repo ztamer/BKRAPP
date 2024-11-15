@@ -700,8 +700,7 @@ button.recalculate-button {
     background-color: #EBEBEB !important;
 }
 
-.form-control {
-}
+
 
 @layer {
     .national-id-details-row input {
@@ -738,3 +737,7 @@ button.recalculate-button {
     flex:2;
 }
 
+.input[type="text"] {
+    direction: ltr;
+    text-align: right;
+}
