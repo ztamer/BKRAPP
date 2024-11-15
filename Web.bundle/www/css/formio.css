@@ -9,9 +9,7 @@ body {
     font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
 }
 
-* {
-    font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
-}
+
 
 
 .card-body {
@@ -700,8 +698,7 @@ button.recalculate-button {
     background-color: #EBEBEB !important;
 }
 
-.form-control {
-}
+
 
 @layer {
     .national-id-details-row input {
@@ -738,3 +735,7 @@ button.recalculate-button {
     flex:2;
 }
 
+[dir="rtl"] input[type="text"] {
+    direction: ltr !important;
+    text-align: right !important;
+}
