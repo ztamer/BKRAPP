@@ -55,7 +55,7 @@ const AppAlert = () => {
             : alert?.message || '';
         case ErrorMsgTypes.Process:
           return alert?.message === 'OPENED'
-            ? 'You have a loan request associated to the same device! please login to your account. '
+            ? t('ALREADY_HAVE_LOAN_REQUEST')
             : alert?.message;
         default:
           return alert?.message;
@@ -81,9 +81,6 @@ const AppAlert = () => {
       // hide loader in case global laoder was on run status
       dispatch(LoaderModule.actions.hideLoaderAction());
       switch (alert?.type) {
-        case ErrorMsgTypes.BottomSheet:
-          setType({ title: ErrorMsgTypes.BottomSheet, color: 'success' });
-          break;
         case ErrorMsgTypes.Error:
           setType({ title: ErrorMsgTypes.Error, color: 'danger' });
           break;
@@ -104,11 +101,7 @@ const AppAlert = () => {
   }, [alert]);
 
   useEffect(() => {
-    if (
-      alert &&
-      type.title === ErrorMsgTypes.BottomSheet &&
-      alertBottomSheet?.current
-    ) {
+    if (alert && alert.isBottomSheet && alertBottomSheet?.current) {
       alertBottomSheet?.current?.present();
 
       if (alert.duration) {
@@ -145,9 +138,23 @@ const AppAlert = () => {
                   isRTL && layout.rowReverse,
                   { width: '80%' },
                 ]}>
-                <InfoIcon style={[layout.selfCenter]} height={30} width={30} />
+                {type.title === ErrorMsgTypes.Error && (
+                  <ImageVariant
+                    source={require('@/__mocks__/images/home/ErrorImage.png')}
+                    style={[
+                      layout.selfCenter,
+                      { height: moderateScale(70), width: moderateScale(70) },
+                    ]}
+                  />
+                )}
+                {type.title === ErrorMsgTypes.Info && (
+                  <InfoIcon style={layout.selfCenter} height={30} width={30} />
+                )}
+                {type.title === ErrorMsgTypes.Success && (
+                  <SuccessIcon style={layout.selfCenter} />
+                )}
                 <BaseText textAlign={isRTL ? 'right' : 'left'}>
-                  {alert.message}
+                  {alert.message ?? getAlertMsg()}
                 </BaseText>
               </View>
             </CombinedHeaderLayout>
@@ -155,7 +162,7 @@ const AppAlert = () => {
         </BottomSheetContainer>
       )}
 
-      {alert && type.title !== ErrorMsgTypes.BottomSheet && (
+      {alert && !alert.isBottomSheet && (
         <Modal isVisible={showAlertSelector} onBackdropPress={() => onCancel()}>
           <View
             style={[
