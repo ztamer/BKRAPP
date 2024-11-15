@@ -13,6 +13,7 @@ import {
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
 import { Modals, Navigator, Pages } from '@/enums/Pages';
+import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
@@ -25,6 +26,7 @@ const EnhancedLoanPlanSuccessScreeen = ({
 }: AppScreenProps<Pages.LOAN_SIMULATION_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors, common } = useTheme();
+  useBottomTabToggle({ navigation });
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
   const loanSupportingDocumentsRef = useRef<BottomSheetModal>(null);

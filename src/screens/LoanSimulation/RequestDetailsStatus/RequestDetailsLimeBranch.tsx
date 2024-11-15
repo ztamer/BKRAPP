@@ -50,9 +50,7 @@ export default function RequestDetailsLimeBranch({
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
-
   const formatter = new Intl.NumberFormat('EGP');
-
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
 
   return (

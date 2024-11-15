@@ -6,7 +6,6 @@ import { useTheme } from '@/theme';
 import RequestLoanStatus from '../FeedbackScreens/RequestLoanStatus';
 import { CalendarIconYellow } from '@/components/atoms/Icons';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
-import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
@@ -18,6 +17,7 @@ import { Task } from '@retail/rise-frontend-state-management/lib/modules/busines
 import { StackScreenProps } from '@react-navigation/stack';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
 
 const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
   const { fonts, layout, gutters } = useTheme();
@@ -33,6 +33,15 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
   const amountApplied: number =
     currentLoanRequest?.principalAccordedAmount ?? 0; //principalAccordedAmount or accordedAmount ?
 
+  const onPaymentPlanSuccess = () => {
+    setTimeout(() => {
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+    }, 500);
+  };
+  const { selectPaymentPlan, isPaymentPlanLoading } = useRequestDetailsMethods({
+    onPaymentPlanSuccess,
+  });
+
   useEffect(() => {
     getInactiveLoanForm(dispatch, isUserAuthenticated);
   }, []);
@@ -42,42 +51,6 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
       dispatch(BusinessProcessModule.actions.getProcessTaskSuccessAction(task));
     }
   }, [task]);
-
-  const selectPaymentPlan = () => {
-    if (!task) {
-      return;
-    }
-
-    if (
-      task.form &&
-      typeof task.form === 'string' &&
-      JSON.parse(task.form)?.name ===
-        OnboardingForms.CONGRATULATION_SCREEN_MOBILE
-    ) {
-      dispatch(BusinessProcessModule.actions.clearTask());
-      setTimeout(() => {
-        dispatch(
-          BusinessProcessModule.actions.continueProcessAction({
-            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-            request: {
-              additionalData: {
-                plan: 'true',
-              },
-            },
-            queryParams: {
-              processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
-              taskId: task.taskId,
-            },
-            id: task.taskId,
-          }),
-        );
-      }, 300);
-    }
-
-    setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
-    }, 500);
-  };
 
   return (
     <ScrollView>
@@ -147,6 +120,8 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
             label={'Select Payment Plan'}
+            isLoadingWithText={isPaymentPlanLoading}
+            disabled={isPaymentPlanLoading}
           />
         </View>
 
