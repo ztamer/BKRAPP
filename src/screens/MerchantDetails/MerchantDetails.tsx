@@ -152,7 +152,7 @@ function MerchantDetailsScreen({
   navigation,
   route,
 }: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
-  const { t } = useTranslation(['loan', 'merchant', 'common']);
+  const { t } = useTranslation(['loan', 'merchant', 'common', 'filter']);
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
@@ -676,7 +676,7 @@ function MerchantDetailsScreen({
                           gutters.paddingTop_16,
                           common.borderSecondaryReset,
                           gutters.columnGap_5,
-
+                          isRTL && layout.rowReverse,
                           {
                             width: Dim.getHorizontalDimension(90),
                           },
@@ -686,7 +686,9 @@ function MerchantDetailsScreen({
                           weight={TextWeight.Bold}
                           color={'primary'}
                           style={{ fontSize: moderateScale(16) }}>
-                          {isExpanded ? 'View Less' : 'View More'}
+                          {isExpanded
+                            ? t('filter:VIEW_LESS')
+                            : t('filter:VIEW_MORE')}
                         </BaseText>
                         <SmallerDownArrowIcon
                           style={[

@@ -225,5 +225,7 @@
   "Area is required": "المنطقة اجبارية",
   "Street address is required": "الشارع اجباري",
   "Other school": "اخرى",
-  "New to school": "جديد"
+  "New to school": "جديد",
+  "YOU_CANT_GO_BACK": "لا يمكنك العودة",
+  "YOU_CANT_GO_BACK_DESCRIPTION": "لا يمكنك العودة إلى الخطوة السابقة"
 }

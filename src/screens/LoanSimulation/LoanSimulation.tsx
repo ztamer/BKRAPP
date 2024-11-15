@@ -232,7 +232,7 @@ const LoanSimulationScreen = ({
   useEffect(() => {
     dispatch(
       UserIdentityModule.actions.getTermsConditionsByNameAction({
-        name: 'ACCOUNT REGISTRATION AND USE',
+        name: 'ACCOUNT REGISTRATION AND USE OLD',
       }),
     );
   }, []);

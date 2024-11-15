@@ -283,5 +283,7 @@
   },
   "Governorate is required": "Governorate is required",
   "Area is required": "Area is required",
-  "Street address is required": "Street address is required"
+  "Street address is required": "Street address is required",
+  "YOU_CANT_GO_BACK": "You can't go back",
+  "YOU_CANT_GO_BACK_DESCRIPTION": "you can’t return to the previous step"
 }
