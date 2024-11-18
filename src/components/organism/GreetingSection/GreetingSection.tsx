@@ -45,7 +45,7 @@ const GreetingSection = ({
               fonts.textDark,
               fonts.bold,
               fonts.size_24,
-              isIOS && fonts.alignRight,
+              isIOS && isRTL && fonts.alignRight,
             ]}>
             {isHomeScreen ? t('Greeting') : t('profile:not_signed_in.title')}
           </Text>
@@ -53,7 +53,7 @@ const GreetingSection = ({
             style={[
               fonts.textDark,
               { lineHeight: 24 },
-              isIOS && fonts.alignRight,
+              isIOS && isRTL && fonts.alignRight,
             ]}>
             {isHomeScreen
               ? t('App_Description')

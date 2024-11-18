@@ -3,6 +3,7 @@ import { useTheme } from '@/theme';
 import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
 import FontFamilyType from '@/enums/FontFamily';
 import { FontColors } from '@/types/theme/fonts';
+import { isIOS, isRTL } from '@/helpers/utils';
 
 export enum TextVariant {
   H1 = 'H1',
@@ -166,6 +167,8 @@ export function BaseText({
             fontFamily,
             ...textStyles,
             ...textAlignStyle,
+            ...(isRTL && isIOS && { textAlign: 'right' }),
+
             backgroundColor: line === 'through' ? 'white' : 'transparent',
           },
           style,
