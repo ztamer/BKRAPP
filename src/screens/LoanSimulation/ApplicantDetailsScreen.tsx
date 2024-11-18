@@ -87,9 +87,11 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     return Yup.object().shape({
       dependent_first_name: Yup.string()
         .nullable(false)
+        .matches(/^[\p{L}]+$/u, t('First name should only contain letters.'))
         .required(t('Please enter the applicant’s first name.')),
       dependent_last_name: Yup.string()
         .nullable(false)
+        .matches(/^[\p{L}]+$/u, t('Last name should only contain letters.'))
         .required(t('Please enter the applicant’s last name')),
       lastAcademicYearId: Yup.string().when([], {
         is: () => !isNewToSchool,
