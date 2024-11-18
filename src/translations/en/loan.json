@@ -259,6 +259,10 @@
     "RISK_AGENT_REVIEW": {
       "title": "Loan Booking in Transit!",
       "description": "You will be notified shortyly once the booking is done to check your installments schedule"
+    },
+    "RESTRICTED_OCCUPATION": {
+      "title": "Informations under review.",
+      "description": "We're currently reviewing your information to ensure everything is in order. This process may take a short while. You'll receive an update as soon as possible. Thank you for your patience!"
     }
   },
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
