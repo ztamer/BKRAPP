@@ -67,7 +67,9 @@ import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
-// import ApplicantDetailsScreen from './ApplicantDetailsScreen';
+import ApplicantDetailsScreen, {
+  ApplicantDetailsInitialValue,
+} from './ApplicantDetailsScreen';
 
 type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
 
@@ -438,67 +440,71 @@ const LoanSimulationScreen = ({
         }
       : undefined;
 
-  const children = (
-    // currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ? (
-    //   <View
-    //     style={{
-    //       flex: 1,
-    //     }}>
-    //     {stepper && task && checkTaskNameToEnableStepper(task) && (
-    //       <View
-    //         style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
-    //         <Stepper steps={stepper} />
-    //       </View>
-    //     )}
-    //     <ApplicantDetailsScreen
-    //       loanRequestAdditionalData={loanRequestAdditionalData}
-    //     />
-    //   </View>
-    // ) : (
-    <View
-      style={{
-        marginTop:
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? moderateScale(-27)
-            : undefined,
-        flex: 1,
-      }}>
-      {stepper && task && checkTaskNameToEnableStepper(task) && (
-        <View style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
-          <Stepper steps={stepper} />
-        </View>
-      )}
-      <View style={{}}>
-        <TaskLoading
-          fallback={
-            <View
-              style={[
-                layout.fullHeight,
-                layout.fullWidth,
-                layout.justifyCenter,
-                layout.itemsCenter,
-              ]}>
-              <Loader />
-            </View>
-          }>
-          <TaskScreen
-            taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
-            task={task}
-            ocrUser={loanRequestAdditionalData}
-            onCustomEvent={handleCustomEvent}
-            bgColor={
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-                ? colors.surfaceLime
-                : undefined
-            }
-            submissionData={{
-              ...loanRequestAdditionalData,
-            }}
-          />
-        </TaskLoading>
+  const children =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ? (
+      <View
+        style={{
+          flex: 1,
+        }}>
+        {stepper && task && checkTaskNameToEnableStepper(task) && (
+          <View
+            style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
+            <Stepper steps={stepper} />
+          </View>
+        )}
+        <ApplicantDetailsScreen
+          initialValues={
+            loanRequestAdditionalData as ApplicantDetailsInitialValue
+          }
+          handleCustomEvent={handleCustomEvent}
+        />
       </View>
-    </View>
-  );
+    ) : (
+      <View
+        style={{
+          marginTop:
+            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+              ? moderateScale(-27)
+              : undefined,
+          flex: 1,
+        }}>
+        {stepper && task && checkTaskNameToEnableStepper(task) && (
+          <View
+            style={[gutters.paddingHorizontal_20, gutters.paddingBottom_16]}>
+            <Stepper steps={stepper} />
+          </View>
+        )}
+        <View style={{}}>
+          <TaskLoading
+            fallback={
+              <View
+                style={[
+                  layout.fullHeight,
+                  layout.fullWidth,
+                  layout.justifyCenter,
+                  layout.itemsCenter,
+                ]}>
+                <Loader />
+              </View>
+            }>
+            <TaskScreen
+              taskName={Workflows.FAB_ONBOARDING_WORKFLOW}
+              task={task}
+              ocrUser={loanRequestAdditionalData}
+              onCustomEvent={handleCustomEvent}
+              bgColor={
+                currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
+                  ? colors.surfaceLime
+                  : undefined
+              }
+              submissionData={{
+                ...loanRequestAdditionalData,
+              }}
+            />
+          </TaskLoading>
+        </View>
+      </View>
+    );
 
   if (
     task?.data?.form_name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE ||
@@ -530,7 +536,8 @@ const LoanSimulationScreen = ({
           {
             paddingBottom:
               currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
-              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
+              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+              currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
                 ? 0
                 : moderateScale(50),
           },
