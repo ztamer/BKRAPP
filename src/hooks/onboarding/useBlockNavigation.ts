@@ -30,7 +30,7 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
         e.preventDefault();
         dispatch(
           AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.BottomSheet,
+            type: ErrorMsgTypes.Info,
             title: t('YOU_CANT_GO_BACK'),
             message: t('YOU_CANT_GO_BACK_DESCRIPTION'),
             duration: 3000,

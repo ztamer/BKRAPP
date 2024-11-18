@@ -227,5 +227,6 @@
   "Other school": "اخرى",
   "New to school": "جديد",
   "YOU_CANT_GO_BACK": "لا يمكنك العودة",
-  "YOU_CANT_GO_BACK_DESCRIPTION": "لا يمكنك العودة إلى الخطوة السابقة"
+  "YOU_CANT_GO_BACK_DESCRIPTION": "لا يمكنك العودة إلى الخطوة السابقة",
+  "ALREADY_HAVE_LOAN_REQUEST": "لديك طلب قرض مرتبط بنفس الجهاز! يرجى تسجيل الدخول إلى حسابك."
 }

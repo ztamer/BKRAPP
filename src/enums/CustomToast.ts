@@ -8,5 +8,4 @@ export enum ErrorMsgTypes {
   Info = 'Info',
   Success = 'Success',
   Process = 'PROCESS',
-  BottomSheet = 'BOTTOM_SHEET',
 }

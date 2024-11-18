@@ -3,7 +3,6 @@ export enum ErrorMsgTypes {
   Info = 'Info',
   Success = 'Success',
   Process = 'PROCESS',
-  BottomSheet = 'BOTTOM_SHEET',
 }
 
 export type AlertState = {
@@ -19,6 +18,7 @@ export type ErrorMessagePayload = {
   status?: number;
   businessCode?: string;
   type: ErrorMsgTypes;
+  isBottomSheet?: boolean;
   header?: {
     errorMsg?: string;
   };
