@@ -4,7 +4,7 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import TextInput from '@/components/atoms/TextInput/TextInput';
+// import TextInput from '@/components/atoms/TextInput/TextInput';
 import { Formik, useFormikContext } from 'formik';
 import * as Yup from 'yup';
 import { CloseIcon, DropDownArrowIcon } from '@/components/atoms/Icons';
@@ -25,6 +25,7 @@ import SelectMerchantLevel from '@/screens/MerchantDetails/MerchantDetailsCompon
 import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
 import { isRTL } from '@/helpers/utils';
+import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 
 interface SelectProps {
   name: string;
@@ -277,10 +278,10 @@ const EditAddress: FC<EditAddressProps> = ({
         {({
           handleSubmit,
           setFieldValue,
-          setFieldTouched,
+          // setFieldTouched,
           values,
-          errors,
-          touched,
+          // errors,
+          // touched,
           isValid,
           dirty,
         }) => {
@@ -315,7 +316,7 @@ const EditAddress: FC<EditAddressProps> = ({
                   handlePoliceStationChange(val as string, setFieldValue)
                 }
               />
-              <View
+              {/* <View
                 style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
                 <View style={isRTL ? layout.rowReverse : layout.row}>
                   <BaseText
@@ -352,7 +353,14 @@ const EditAddress: FC<EditAddressProps> = ({
                     {errors.street}
                   </BaseText>
                 )}
-              </View>
+              </View> */}
+
+              <FormikTextInput
+                name={'street'}
+                label={t('edit_address.full_address')}
+                placeholder={t('edit_address.full_address')}
+                isBottomSheet
+              />
 
               <BaseButton
                 label={t('edit_address.update')}

@@ -98,6 +98,10 @@ export const useLoanAlertProps = (
           navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
         break;
       }
+      case LoanStatusEnum.RESTRICTED_OCCUPATION: {
+        statusProps.status = AlertCardStatusEnum.INFO;
+        break;
+      }
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT:
       case LoanStatusEnum.ENHANCE_UNDER_REVIEW:
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT_CALCULATION: {
