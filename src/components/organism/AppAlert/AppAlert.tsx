@@ -128,7 +128,9 @@ const AppAlert = () => {
               handleClose={() => {
                 alertBottomSheet?.current?.close();
               }}
-              actionText={alert.title}>
+              actionText={
+                type.title === ErrorMsgTypes.Error ? t('ERROR') : alert.title
+              }>
               <View
                 style={[
                   layout.center,
@@ -143,7 +145,7 @@ const AppAlert = () => {
                     source={require('@/__mocks__/images/home/ErrorImage.png')}
                     style={[
                       layout.selfCenter,
-                      { height: moderateScale(70), width: moderateScale(70) },
+                      { height: moderateScale(50), width: moderateScale(50) },
                     ]}
                   />
                 )}
@@ -153,7 +155,9 @@ const AppAlert = () => {
                 {type.title === ErrorMsgTypes.Success && (
                   <SuccessIcon style={layout.selfCenter} />
                 )}
-                <BaseText textAlign={isRTL ? 'right' : 'left'}>
+                <BaseText
+                  variant={TextVariant.M}
+                  textAlign={isRTL ? 'right' : 'left'}>
                   {alert.message ?? getAlertMsg()}
                 </BaseText>
               </View>
