@@ -17,5 +17,8 @@
   "entity_not_found_button_text": "Contact Us",
   "try_loan_title": "Didn’t settle yet?",
   "try_loan_description": "Try our loan calculator and explore how flexible our payment plans are!",
-  "try_loan_button_text": "Try Loan Calculator"
+  "try_loan_button_text": "Try Loan Calculator",
+  "mark_all_as_read": "Mark all as read",
+  "unread": "Unread",
+  "previous": "Previous"
 }
