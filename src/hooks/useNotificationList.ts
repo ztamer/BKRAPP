@@ -16,7 +16,7 @@ export const useNotificationList = () => {
       try {
         const response = await serviceRef.current.fetchNotifications({
           deviceId: !isUserAuthenticated
-            ? AppInfoService.getDeviceID()
+            ? AppInfoService.getDeviceUUIDAsString()
             : undefined,
           page,
           size: 10,
