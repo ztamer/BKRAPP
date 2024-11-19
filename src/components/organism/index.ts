@@ -9,3 +9,4 @@ export { default as GreetingSection } from './GreetingSection/GreetingSection';
 export { default as IllustratedCardItem } from './IllustratedCardItem/IllustratedCardItem';
 export { default as IllustratedCardItemCustom } from './IllustratedCardItem/IllustratedCardItemCustom';
 export { default as AppAlert } from './AppAlert/AppAlert';
+export { default as NotificationCard } from './NotificationCard/NotificationCard';

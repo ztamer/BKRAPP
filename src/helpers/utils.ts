@@ -52,6 +52,11 @@ export const formatDate = (inputDate: string) => {
   // Return the formatted date as MM/DD/YYYY
   return `${paddedMonth}/${paddedDay}/${year}`;
 };
+
+export const formatTimeStamp = (timestamp: number) => {
+  return moment(timestamp).format('DD MMM YYYY');
+};
+
 export const generateRandomString = (length: number) => {
   const characters = '0123456789';
   const charactersLength = characters.length;
