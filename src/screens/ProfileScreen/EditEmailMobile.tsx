@@ -6,10 +6,7 @@ import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  setOtpEmailAction,
-  updateProfileAction,
-} from '@/store/localStore/userIdentityStore/action';
+import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
 import { useTranslation } from 'react-i18next';
 import { moderateScale } from '@/helpers/dim';
 import * as Yup from 'yup';
@@ -61,7 +58,6 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
     }),
     validateOnMount: true,
     onSubmit: () => {
-      dispatch(setOtpEmailAction(form.values.email));
       handleOTPVerification();
     },
   });

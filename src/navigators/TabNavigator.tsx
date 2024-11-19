@@ -110,6 +110,11 @@ function BottomTabNavigator() {
           <Tab.Screen
             name={Navigator.PROFILE}
             component={ProfileStackNavigator}
+            options={{ unmountOnBlur: true }}
+            listeners={({ navigation }) => ({
+              blur: () =>
+                navigation.setParams({ screen: undefined, params: undefined }),
+            })}
           />
           <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
           <Tab.Screen
@@ -129,6 +134,11 @@ function BottomTabNavigator() {
           <Tab.Screen
             name={Navigator.PROFILE}
             component={ProfileStackNavigator}
+            options={{ unmountOnBlur: true }}
+            listeners={({ navigation }) => ({
+              blur: () =>
+                navigation.setParams({ screen: undefined, params: undefined }),
+            })}
           />
           <Tab.Screen
             name={Navigator.PAYMENT}

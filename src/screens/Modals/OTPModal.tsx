@@ -32,20 +32,18 @@ const OTPModal = () => {
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
   const {
-    otpEmail: email,
-    otpPhone: mobileNumber,
     otpType,
     submitOTPChallenge,
     expiryPeriod,
     handleCancel,
-    taskData,
     isOtpModalShown,
     isChangeRecipientDisabled,
+    recipient,
   } = useOTPChallengeMethods();
 
   const insets = useSafeAreaInsets();
 
-  const isMobileEdit = otpType === 'phone';
+  const isMobileEdit = otpType === 'SMS';
 
   const handleFulfill = (code: string) => {
     submitOTPChallenge(code, () => {
@@ -54,16 +52,6 @@ const OTPModal = () => {
         dispatch(setFinalLoaderAction(true));
       }
     });
-  };
-
-  const formatMobileNumber = (phoneNumber: string | null) => {
-    return phoneNumber ? `****${phoneNumber.slice(-4)}` : '';
-  };
-
-  const formatEmail = (emailAddress: string | null) => {
-    if (!emailAddress) return '';
-    const [localPart, domain] = emailAddress.split('@');
-    return `${localPart[0]}****${localPart[localPart.length - 1]}@${domain}`;
   };
 
   return (
@@ -153,19 +141,15 @@ const OTPModal = () => {
                 variant={TextVariant.XM}
                 weight={TextWeight.Regular}
                 textAlign={'center'}>
-                {t('OTPScreen.phone_description')}
+                {isMobileEdit
+                  ? t('OTPScreen.phone_description')
+                  : t('OTPScreen.email_description')}
                 <BaseText
                   style={{ marginTop: Dim.getDimension(5) }}
                   weight={TextWeight.Bold}
                   variant={TextVariant.XM}
                   textAlign={'center'}>
-                  {isMobileEdit
-                    ? formatMobileNumber(
-                        (taskData?.form_mobile_number ??
-                          mobileNumber) as string,
-                      )
-                    : formatEmail((taskData?.form_email ?? email) as string)}
-                  .
+                  {recipient}.
                 </BaseText>
               </BaseText>
             </BaseText>

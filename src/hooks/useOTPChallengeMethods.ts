@@ -2,7 +2,6 @@ import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { UserIdentityModule } from '@/store/localStore';
 import {
-  setOtpTypeAction,
   setTaskDataToBeSubmittedAction,
   toggleOtpModalAction,
 } from '@/store/localStore/userIdentityStore/action';
@@ -52,14 +51,8 @@ const useOTPChallengeMethods = () => {
   // Task selectors
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
-  const otpType = useSelector(UserIdentityModule.selectors.getOtpTypeSelector);
-  const otpEmail: string | null = useSelector(
-    UserIdentityModule.selectors.getOtpEmailSelector,
-  );
-
-  const otpPhone: string | null = useSelector(
-    UserIdentityModule.selectors.getOtpPhoneSelector,
-  );
+  const otpType: OtpType = otpChallenge?.initialResponse?.targetChannel;
+  const recipient: string = otpChallenge?.initialResponse?.recipient;
 
   const isOtpModalShown = useSelector(getOtpModalShownSelector);
 
@@ -98,14 +91,8 @@ const useOTPChallengeMethods = () => {
     );
   };
 
-  const handleChangeEmailOrPhone = (type: OtpType, value: string) => {
+  const handleChangeEmailOrPhone = () => {
     globalApplicationContext.disableOtpChallengeError = true;
-    dispatch(setOtpTypeAction(type));
-    dispatch(
-      type === 'email'
-        ? UserIdentityModule.actions.setOtpEmailAction(value)
-        : UserIdentityModule.actions.setOtpPhoneAction(value),
-    );
   };
 
   // const handleChangeEmailAction = async (email: string) => {
@@ -126,15 +113,22 @@ const useOTPChallengeMethods = () => {
   //   }
   // };
 
-  const handleRecipientChange = (cb?: () => void) => {
+  const handleRecipientChange = ({
+    email,
+    phoneNumber,
+    cb,
+  }: {
+    email?: string;
+    phoneNumber?: string;
+    cb?: () => void;
+  }) => {
     globalApplicationContext.disableOtpChallengeError = true;
     setIsChangingRecipient(true);
     const newData = {
       ...taskData,
-      form_mobile_number:
-        otpType === 'phone' ? otpPhone : taskData.form_mobile_number,
-      form_email: otpType === 'email' ? otpEmail : taskData.form_email,
-      user_identity_email: otpType === 'email' ? otpEmail : taskData.form_email,
+      form_mobile_number: phoneNumber ?? taskData.form_mobile_number,
+      form_email: email ?? taskData.form_email,
+      user_identity_email: email ?? taskData.form_email,
     };
 
     dispatch(setTaskDataToBeSubmittedAction(newData));
@@ -164,8 +158,7 @@ const useOTPChallengeMethods = () => {
     submitOTPChallenge,
     handleChangeEmailOrPhone,
     otpType,
-    otpEmail,
-    otpPhone,
+    recipient,
     taskData,
     handleRecipientChange,
     expiryPeriod,
