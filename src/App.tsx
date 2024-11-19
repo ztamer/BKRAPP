@@ -17,6 +17,7 @@ import { defaultDeeplinkHandle } from './navigators/utils';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import env from '../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
+import * as AppInfoService from '@/services/appInfo';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -36,6 +37,7 @@ const configureOneSignal = () => {
     OneSignal.Notifications.requestPermission(true).then(response => {
       LoggerService.log('OneSignal: requestPermission:', response);
     });
+    OneSignal.User.addTag('deviceId', AppInfoService.getDeviceUUIDAsString());
   }
 };
 
