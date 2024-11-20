@@ -91,7 +91,10 @@ const Option: FC<IOptionProps> = ({
             gutters.paddingHorizontal_20,
             itemStyle,
           ]}>
-          <Text style={isSelected ? styles.optionSelected : styles.option}>
+          <Text
+            numberOfLines={1}
+            ellipsizeMode={'tail'}
+            style={isSelected ? styles.optionSelected : styles.option}>
             {renderCustomComponent
               ? renderCustomComponent({ label, value })
               : label}
@@ -156,11 +159,13 @@ const useStyles = (fonts: Fonts) =>
       fontFamily: FontFamilyType.primaryLight,
       fontSize: fonts.size_16.fontSize,
       color: '#565656',
+      width: '85%',
     },
     optionSelected: {
       fontFamily: FontFamilyType.primaryBold,
       fontSize: fonts.size_16.fontSize,
       color: '#2C2C2C',
+      width: '85%',
     },
   });
 
