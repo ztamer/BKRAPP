@@ -554,30 +554,16 @@ export const APIS = {
     },
   },
   NOTIFICATIONS: {
-    SAVE_PUSH_TOKEN: {
-      url: `${GATEWAY_URL}/notification/register-device`,
-      method: 'POST',
-    },
-    DISABLE_PUSH_TOKEN: {
-      url: `${API_BASIC_URL.SECURED_API}remove`,
-      method: 'GET',
-    },
-    GET_TOPICS: {
-      url: `${API_BASIC_URL.SECURED_API}notification/preferences`,
-      method: 'GET',
-    },
     GET_NOTIFICATION_HISTORY: {
-      url: `${API_BASIC_URL.SECURED_API}notification/displayNotifications`,
+      url: `${API_BASIC_URL.PUBLIC_API}notifications-management/get-notifications`,
       method: 'GET',
-      useMock: USE_MOCK,
-      mock: Mock.NotificationsMock.Notifications,
-    },
-    SAVA_NOTIF: {
-      url: `${API_BASIC_URL.SECURED_API}notification/preferences`,
-      method: 'POST',
     },
     UPDATE_NOTIF_STATUS: {
-      url: `${API_BASIC_URL.SECURED_API}notification/notificationStatus`,
+      url: `${API_BASIC_URL.PUBLIC_API}notifications-management/update-status`,
+      method: 'PUT',
+    },
+    UPDATE_ALL_READ: {
+      url: `${API_BASIC_URL.PUBLIC_API}notifications-management/update-all-status`,
       method: 'PUT',
     },
   },

@@ -179,7 +179,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       ...prev,
       form_email: newReceivedData?.data?.form_email,
       requested_amount: newReceivedData?.data?.requested_amount,
-      form_employment_type: newReceivedData?.data?.form_employment_type || 'S',
+      ...(newReceivedData?.data?.form_employment_type
+        ? {
+            form_employment_type: newReceivedData?.data?.form_employment_type,
+          }
+        : {}),
       nbr_dependents:
         newReceivedData?.data?.nbr_dependents ||
         Number(task?.data?.nbr_dependents ?? 0),

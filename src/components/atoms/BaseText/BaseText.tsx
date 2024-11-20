@@ -149,7 +149,7 @@ export function BaseText({
       {line && (
         <View
           style={{
-            borderBottomColor: '#DEEBED',
+            borderBottomColor: fonts[color ?? 'dark'].color,
             borderBottomWidth: 1,
             position: 'absolute',
             left: 0,

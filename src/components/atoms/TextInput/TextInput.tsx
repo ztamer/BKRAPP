@@ -32,8 +32,8 @@ export type TextInputAccessoryProps = {
   rightAccessory?: AccessoryRenderFunction;
 };
 
-type TextProps = TextInputProps & {
-  value: string;
+export type TextProps = TextInputProps & {
+  value?: string;
   placeholder?: string;
   onChangeText?: (text: string) => void;
   autoFocus?: boolean;

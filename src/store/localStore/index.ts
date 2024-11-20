@@ -7,6 +7,7 @@ import * as LoanModule from './loanStore';
 import * as LookupModule from './lookups';
 import * as PaymentCardsModule from './paymentCards';
 import * as AuthLocalModule from './authLocalStore';
+import * as NotificationsModule from './notificationStore';
 
 export {
   ChallengeModule,
@@ -18,4 +19,5 @@ export {
   LookupModule,
   PaymentCardsModule,
   AuthLocalModule,
+  NotificationsModule,
 };
