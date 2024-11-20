@@ -37,11 +37,18 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const amountRef = useRef<string>();
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const taskSelector: Task = useSelector(
+    BusinessProcessModule.selectors.taskSelector,
+  );
+  const continueTaskSelector: Task = useSelector(
+    BusinessProcessModule.selectors.continueProcessSelector,
+  );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
   );
+
+  const task = taskSelector ?? continueTaskSelector;
 
   if (task?.data?.principal_approved_amount) {
     amountRef.current = task.data.principal_approved_amount;

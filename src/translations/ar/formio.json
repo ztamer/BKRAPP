@@ -258,5 +258,6 @@
   "No plan to be displayed.": "لا توجد خطة تقسيط",
   "-month plan": "عدد الأشهر-",
   "/ month": "/ شهر",
-  "Error getting installments": "خطأ في الحصول على الأقساط"
+  "Error getting installments": "خطأ في الحصول على الأقساط",
+  "Skip upload": "تخطي التحميل"
 }
