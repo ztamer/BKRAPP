@@ -16,6 +16,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import { useSelector } from 'react-redux';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
+import { useLanguageOrientation } from '../useLanguageOrientation';
 
 interface IUseApplicantDetailsSelectDataProps {
   newReceivedData: Record<string, any> | undefined;
@@ -31,6 +32,8 @@ const useApplicantDetailsSelectData = ({
   newReceivedData,
   setLoanRequestMapper,
 }: IUseApplicantDetailsSelectDataProps) => {
+  const { isRTL } = useLanguageOrientation();
+
   const task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const currentOnBoardingStep = useSelector(getCurrentStepSelector);
 
@@ -121,7 +124,7 @@ const useApplicantDetailsSelectData = ({
         ? NEW_TO_SCHOOL
         : (schoolsList?.find(
             (school: MerchantBranch) => school.id === Number(value.en),
-          )?.merchant?.nameEn as string),
+          )?.branchNameEn as string),
     );
     setLastMerchantBranchNameAr(
       // eslint-disable-next-line no-nested-ternary
@@ -131,7 +134,7 @@ const useApplicantDetailsSelectData = ({
         ? NEW_TO_SCHOOL
         : (schoolsList?.find(
             (school: MerchantBranch) => school.id === Number(value.en),
-          )?.merchant?.nameAr as string),
+          )?.branchNameAr as string),
     );
     setIsNew(value.en === NEW_TO_SCHOOL);
     const selectedSchool: any =
@@ -212,17 +215,28 @@ const useApplicantDetailsSelectData = ({
         } as MerchantListQueryParams,
       )) as MerchantBranchResponse;
       if (merchantList) {
-        const sortedPayload = merchantList.content.sort((a, b) => {
-          if (a.merchant.nameEn < b.merchant.nameEn) return -1;
-          if (a.merchant.nameEn > b.merchant.nameEn) return 1;
-          return 0;
-        });
+        const sortedPayload = isRTL
+          ? merchantList.content.sort((a, b) => {
+              if (a.branchNameAr < b.branchNameAr) return -1;
+              if (a.branchNameAr > b.branchNameAr) return 1;
+              return 0;
+            })
+          : merchantList.content.sort((a, b) => {
+              if (a.branchNameEn < b.branchNameEn) return -1;
+              if (a.branchNameEn > b.branchNameEn) return 1;
+              return 0;
+            });
         setSchoolsList([
           ...sortedPayload,
-          { id: OTHERS, merchant: { nameEn: OTHERS, nameAr: OTHERS } },
+          {
+            id: OTHERS,
+            branchNameEn: OTHERS,
+            branchNameAr: OTHERS,
+          },
           {
             id: NEW_TO_SCHOOL,
-            merchant: { nameEn: NEW_TO_SCHOOL, nameAr: NEW_TO_SCHOOL },
+            branchNameEn: NEW_TO_SCHOOL,
+            branchNameAr: NEW_TO_SCHOOL,
           },
         ]);
       }
