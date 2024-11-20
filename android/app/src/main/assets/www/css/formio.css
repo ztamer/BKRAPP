@@ -739,3 +739,14 @@ button.recalculate-button {
     direction: ltr !important;
     text-align: right !important;
 }
+
+.skip-upload-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+[dir="rtl"] .skip-upload-container {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
