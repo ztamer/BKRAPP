@@ -7,7 +7,11 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 // import TextInput from '@/components/atoms/TextInput/TextInput';
 import { Formik, useFormikContext } from 'formik';
 import * as Yup from 'yup';
-import { CloseIcon, DropDownArrowIcon } from '@/components/atoms/Icons';
+import {
+  CloseIcon,
+  DropDownArrowIcon,
+  InfoIcon,
+} from '@/components/atoms/Icons';
 import { Spacer } from '@/components/molecules';
 import { BottomSheetContainer } from '@/components/template';
 import {
@@ -53,7 +57,7 @@ const SelectComponent: FC<SelectProps> = memo(
   }) => {
     const setTimeout = useTimeout();
     const { t } = useTranslation();
-    const { layout, gutters, common, backgrounds } = useTheme();
+    const { layout, gutters, common, backgrounds, colors } = useTheme();
     const { touched, errors, setFieldTouched } = useFormikContext<any>();
     const selectBottomSheetRef = useRef<BottomSheetModalMethods>(null);
     const [selectedValue, setSelectedValue] = useState<string | undefined>(
@@ -132,12 +136,24 @@ const SelectComponent: FC<SelectProps> = memo(
           <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
         </TouchableOpacity>
         {error && (
-          <BaseText
-            variant={TextVariant.S}
-            color={'error'}
-            style={isRTL && { textAlign: 'right' }}>
-            {error}
-          </BaseText>
+          <View
+            style={[
+              layout.row,
+              isRTL && layout.rowReverse,
+              layout.itemsCenter,
+              gutters.columnGap_5,
+              gutters.marginTop_12,
+            ]}>
+            <InfoIcon
+              width={12}
+              height={12}
+              color={colors.error}
+              style={{ flex: 0.1 }}
+            />
+            <BaseText variant={TextVariant.S} color={'error'}>
+              {error}
+            </BaseText>
+          </View>
         )}
         <BottomSheetContainer
           name={'select'}
@@ -346,12 +362,24 @@ const EditAddress: FC<EditAddressProps> = ({
                   }}
                 />
                 {touched.street && errors.street && (
-                  <BaseText
-                    variant={TextVariant.S}
-                    color={'error'}
-                    style={isRTL && { textAlign: 'right' }}>
-                    {errors.street}
-                  </BaseText>
+                  <View
+                    style={[
+                      layout.row,
+                      isRTL && layout.rowReverse,
+                      layout.itemsCenter,
+                      gutters.columnGap_5,
+                      gutters.marginTop_12,
+                    ]}>
+                    <InfoIcon
+                      width={12}
+                      height={12}
+                      color={colors.error}
+                      style={{ flex: 0.1 }}
+                    />
+                    <BaseText variant={TextVariant.S} color={'error'}>
+                      {errors.street}
+                    </BaseText>
+                  </View>
                 )}
               </View> */}
 

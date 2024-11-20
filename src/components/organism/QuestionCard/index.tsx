@@ -28,7 +28,7 @@ export default function QuestionCard({
   return (
     <View style={[layout.flex_1, { gap: moderateScale(16) }]}>
       <View style={[layout.flex_1, { gap: moderateScale(8) }]}>
-        <BaseText style={[fonts.bold, fonts.size_20]} color={'dark'}>
+        <BaseText style={[fonts.size_20]} color={'dark'}>
           {title}
         </BaseText>
         <BaseText style={[fonts.regular, fonts.size_16, { color: '#565656' }]}>
