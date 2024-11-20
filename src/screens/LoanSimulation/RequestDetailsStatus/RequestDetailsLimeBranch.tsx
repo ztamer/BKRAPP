@@ -34,6 +34,7 @@ import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaym
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
 import RequestDetailsAccordion from './RequestDetailsAccordion';
+import { LoanRequest } from '@/types/schemas/loan';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -41,10 +42,12 @@ export default function RequestDetailsLimeBranch({
   navigation: any;
 }) {
   const { fonts, layout, gutters } = useTheme();
-  const loanRequest = useSelector(getLoanRequestSelector);
+  const loanRequest: LoanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+
   const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
   const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
+
   const { t } = useTranslation(['process']);
 
   const firstName: string =
@@ -52,6 +55,10 @@ export default function RequestDetailsLimeBranch({
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const formatter = new Intl.NumberFormat('EGP');
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
+  const isAddressUpdated =
+    loanRequest.iscoreDetails.fabCustomer.customerAddList.some(
+      address => address.addressType === 'UPDATED_ON_ID_ADDRESS',
+    );
 
   return (
     <ScrollView>
@@ -145,6 +152,23 @@ export default function RequestDetailsLimeBranch({
               <InfoIcon height={15} width={15} />
             </TouchableOpacity>
           </View>
+
+          {loanRequest.iscoreDetails.isDelinquent && (
+            <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
+              <FabFileIcon style={{ height: 24, width: 24 }} />
+              <Text style={[fonts.bold, fonts.size_16]}>
+                {t('LIME_BRANCH.PROOF_OF_PAYMENT')}
+              </Text>
+            </View>
+          )}
+          {isAddressUpdated && (
+            <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
+              <FabFileIcon style={{ height: 24, width: 24 }} />
+              <Text style={[fonts.bold, fonts.size_16]}>
+                {t('LIME_BRANCH.PROOF_OF_RESIDENCY')}
+              </Text>
+            </View>
+          )}
 
           {loanSupportingDocs?.length !== 0 && (
             <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>

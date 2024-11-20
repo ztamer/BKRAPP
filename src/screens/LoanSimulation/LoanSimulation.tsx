@@ -324,7 +324,16 @@ const LoanSimulationScreen = ({
       if (successScreen && successScreenMap[successScreen]) {
         releaseNavigation();
         setTimeout(() => {
-          navigation.replace(successScreenMap[successScreen]);
+          navigation.replace(
+            successScreenMap[successScreen],
+            successScreen === ('payment_plan' as SuccessScreenKey)
+              ? {
+                  isDelinquent: loanRequestAdditionalData?.isDelinquent,
+                  hasUpdatedAddress:
+                    loanRequestAdditionalData?.hasUpdatedAddress,
+                }
+              : undefined,
+          );
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }

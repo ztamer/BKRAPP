@@ -43,6 +43,8 @@
     "VISIT_BRANCH_WITH_DOCS": "مبروك، برجاء زيارة أقرب فرع Lime خلال 30 يومًا مع المستندات التالية:",
     "VALID_NATIONAL_ID": "بطاقة هوية وطنية سارية",
     "SCHOOL_PAYMENT_REQUEST": "طلب دفع المدرسة الأصلي",
+    "PROOF_OF_PAYMENT": "شهادة الخلاص",
+    "PROOF_OF_RESIDENCY": "شهادة الإقامة",
     "LOAN_SUPPORTING_DOCS": "مستندات دعم القرض",
     "REQUEST_DETAILS": "تفاصيل الطلب",
     "FIND_NEAREST_BRANCH": "لمعرفة أقرب فرع",
