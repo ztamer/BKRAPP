@@ -22,7 +22,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const AppAlert = () => {
   const { t } = useTranslation(['common']);
-  const { layout, borders, gutters, backgrounds, common } = useTheme();
+  const { layout, borders, gutters, backgrounds, common, colors } = useTheme();
   const alert: ErrorMessagePayload = useSelector(
     AlertModule.selectors.getAlertSelector,
   );
@@ -128,32 +128,40 @@ const AppAlert = () => {
               handleClose={() => {
                 alertBottomSheet?.current?.close();
               }}
-              actionText={alert.title}>
+              actionText={
+                type.title === ErrorMsgTypes.Error ? t('ERROR') : alert.title
+              }>
               <View
                 style={[
-                  layout.center,
                   layout.row,
                   layout.itemsCenter,
-                  gutters.columnGap_15,
+                  gutters.columnGap_10,
                   isRTL && layout.rowReverse,
-                  { width: '80%' },
+                  gutters.marginHorizontal_40,
                 ]}>
                 {type.title === ErrorMsgTypes.Error && (
                   <ImageVariant
                     source={require('@/__mocks__/images/home/ErrorImage.png')}
                     style={[
                       layout.selfCenter,
-                      { height: moderateScale(70), width: moderateScale(70) },
+                      { height: moderateScale(50), width: moderateScale(50) },
                     ]}
                   />
                 )}
                 {type.title === ErrorMsgTypes.Info && (
-                  <InfoIcon style={layout.selfCenter} height={30} width={30} />
+                  <InfoIcon
+                    color={colors.primary}
+                    style={layout.selfCenter}
+                    height={30}
+                    width={30}
+                  />
                 )}
                 {type.title === ErrorMsgTypes.Success && (
                   <SuccessIcon style={layout.selfCenter} />
                 )}
-                <BaseText textAlign={isRTL ? 'right' : 'left'}>
+                <BaseText
+                  variant={TextVariant.L}
+                  textAlign={isRTL ? 'right' : 'left'}>
                   {alert.message ?? getAlertMsg()}
                 </BaseText>
               </View>
