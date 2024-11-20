@@ -45,7 +45,7 @@ const TermsAndConditionsScreen: FC<
   return (
     <SafeScreen title={'Terms & conditions'} displayBackIcon>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={[gutters.paddingHorizontal_20, gutters.marginBottom_100]}>
+        <View style={[gutters.marginHorizontal_20, gutters.marginBottom_100]}>
           <BaseText
             style={{
               fontSize: moderateScale(16),
@@ -57,6 +57,7 @@ const TermsAndConditionsScreen: FC<
           {termsAndConditions &&
             termsAndConditions.map((term, index) => (
               <IllustratedCardItem
+                textAlign={'justify'}
                 key={term.id}
                 title={
                   i18next.language === Languages.AR
@@ -70,7 +71,7 @@ const TermsAndConditionsScreen: FC<
                 }
                 showNumbering
                 index={index}
-                viewContainerStyle={gutters.marginBottom_14}
+                viewContainerStyle={[gutters.marginBottom_14]}
               />
             ))}
         </View>
