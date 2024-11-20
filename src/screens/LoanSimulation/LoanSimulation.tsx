@@ -70,14 +70,14 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import ApplicantDetailsScreen, {
   ApplicantDetailsInitialValue,
 } from './ApplicantDetailsScreen';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { LoanRequest } from '@/types/schemas/loan';
+import {
+  SuccessScreenKey,
+  successScreenMap,
+} from '@/types/schemas/processSuccess';
 
-type SuccessScreenKey = 'enhance_doc' | 'upload_doc' | 'payment_plan';
-
-type SuccessScreenPages =
-  | Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN
-  | Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS
-  | Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN;
-
+//TODO: move to helpers or utils
 const checkTaskNameToEnableStepper = (taskFn: any) => {
   const formObj =
     typeof taskFn?.form === 'string'
@@ -98,12 +98,6 @@ const checkTaskNameToEnableStepper = (taskFn: any) => {
       return false;
       break;
   }
-};
-
-const successScreenMap: Record<SuccessScreenKey, SuccessScreenPages> = {
-  enhance_doc: Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN,
-  upload_doc: Pages.LOAN_ONBOARDING_FEEDBACK_SUCCESS,
-  payment_plan: Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN,
 };
 
 const LoanSimulationScreen = ({
@@ -142,7 +136,6 @@ const LoanSimulationScreen = ({
   const governorateList = useSelector(
     LookupModule.selectors.governorateListSelector,
   );
-
   const task: Task & {
     businessCode?: ProcessExceptionBusinessCode;
     exitReason?: ProcessErrorExitReason;
@@ -153,6 +146,9 @@ const LoanSimulationScreen = ({
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
   const finalLoaderSelector = useSelector(getFinalLoaderSelector);
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
 
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
@@ -164,6 +160,7 @@ const LoanSimulationScreen = ({
   );
   const { factorIntervalMapper, feesPercentage } = useCalculatorConfig();
 
+  //TODO: move to constants.ts
   const customEvents: { [key: string]: (receivedData: any) => void } = {
     editMaritalStatus: () => editMartialStatusRef?.current?.present(),
     editAddress: () => editAddressRef?.current?.present(),
@@ -206,6 +203,37 @@ const LoanSimulationScreen = ({
     ? //@ts-ignore-next-line
       t(currentFormTitle, { ns: 'formio' })
     : t('Loan calculator', { ns: 'formio' });
+  const shouldSkipUpload = loanRequest?.incomes.length !== 0;
+  const shouldFetchSchoolsList =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
+  const isValifyStep = currentOnboardingStep === OnboardingForms.VALIFY_FORM;
+  const shouldNotGoBackSteps =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
+  const shouldGoBackSteps =
+    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+    currentOnboardingStep === OnboardingForms.ENHANCE_LOAN;
+  const shouldChangeBGColor =
+    currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM;
+  const shouldNotAddPaddingBottom =
+    currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
+    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
+  const shouldDisplayBackIcon =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
+    currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM;
+  const shouldDisplayCloseIcon =
+    currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
+    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
+    currentOnboardingStep === OnboardingForms.POOR_UPLOAD_DOC ||
+    currentOnboardingStep === OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS;
+  const shouldDisplayLoader =
+    task?.data?.form_name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE ||
+    (currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
+      !route?.params?.isDoneScanning) ||
+    (task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
+      route?.params?.isDoneScanning);
+  const shouldDisplayAdditionalDetailsForm =
+    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
 
   const {
     loanRequestMapper: loanRequestAdditionalData,
@@ -262,7 +290,7 @@ const LoanSimulationScreen = ({
   }, [navigation]);
 
   useEffect(() => {
-    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+    if (shouldFetchSchoolsList) {
       fetchSchoolsList();
     }
   }, [currentOnboardingStep]);
@@ -378,7 +406,7 @@ const LoanSimulationScreen = ({
   }, []);
 
   useEffect(() => {
-    if (currentOnboardingStep === OnboardingForms.VALIFY_FORM) {
+    if (isValifyStep) {
       if (valifySuccessResponse === null && !route?.params?.isDoneScanning) {
         releaseNavigation();
         setTimeout(() => {
@@ -419,29 +447,26 @@ const LoanSimulationScreen = ({
     editAddressRef?.current?.close();
   };
 
-  const customBackAction =
-    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
-      ? () => {
-          triggerGoBackRef?.current?.present();
-        }
-      : undefined;
+  const customBackAction = shouldNotGoBackSteps
+    ? () => {
+        triggerGoBackRef?.current?.present();
+      }
+    : undefined;
 
-  const customCloseAction =
-    currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
-    currentOnboardingStep === OnboardingForms.ENHANCE_LOAN
-      ? () => {
-          triggerGoBackRef?.current?.present();
-          if (isUserAuthenticated) {
-            setShouldGoBack(true);
-            setBackScreenName(t('process:LOAN_DETAILS.title'));
-          } else {
-            setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
-          }
+  const customCloseAction = shouldGoBackSteps
+    ? () => {
+        triggerGoBackRef?.current?.present();
+        if (isUserAuthenticated) {
+          setShouldGoBack(true);
+          setBackScreenName(t('process:LOAN_DETAILS.title'));
+        } else {
+          setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
         }
-      : undefined;
+      }
+    : undefined;
 
   const children =
-    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ? (
+    shouldDisplayAdditionalDetailsForm && loanRequestAdditionalData ? (
       <View
         style={{
           flex: 1,
@@ -462,10 +487,7 @@ const LoanSimulationScreen = ({
     ) : (
       <View
         style={{
-          marginTop:
-            currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-              ? moderateScale(-27)
-              : undefined,
+          marginTop: shouldChangeBGColor ? moderateScale(-27) : undefined,
           flex: 1,
         }}>
         {stepper && task && checkTaskNameToEnableStepper(task) && (
@@ -492,13 +514,10 @@ const LoanSimulationScreen = ({
               task={task}
               ocrUser={loanRequestAdditionalData}
               onCustomEvent={handleCustomEvent}
-              bgColor={
-                currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-                  ? colors.surfaceLime
-                  : undefined
-              }
+              bgColor={shouldChangeBGColor ? colors.surfaceLime : undefined}
               submissionData={{
                 ...loanRequestAdditionalData,
+                ...(shouldSkipUpload ? { shouldSkipUpload: true } : {}),
               }}
             />
           </TaskLoading>
@@ -506,13 +525,7 @@ const LoanSimulationScreen = ({
       </View>
     );
 
-  if (
-    task?.data?.form_name === OnboardingForms.CONGRATULATION_SCREEN_MOBILE ||
-    (currentOnboardingStep === OnboardingForms.VALIFY_FORM &&
-      !route?.params?.isDoneScanning) ||
-    (task?.data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
-      route?.params?.isDoneScanning)
-  ) {
+  if (shouldDisplayLoader) {
     return (
       <View
         style={[
@@ -530,27 +543,14 @@ const LoanSimulationScreen = ({
     <>
       <SafeScreen
         style={[
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-            ? backgrounds.surfaceLime
-            : undefined,
+          shouldChangeBGColor ? backgrounds.surfaceLime : undefined,
           {
-            paddingBottom:
-              currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM ||
-              currentOnboardingStep === OnboardingForms.PAYMENT_PLAN ||
-              currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0
-                ? 0
-                : moderateScale(50),
+            paddingBottom: shouldNotAddPaddingBottom ? 0 : moderateScale(50),
           },
         ]}
         title={title}
-        displayBackIcon={
-          currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0 ||
-          currentOnboardingStep === OnboardingForms.LOAN_SIMULATION_FORM
-        }
-        displayCloseIcon={
-          currentOnboardingStep === OnboardingForms.ENHANCE_LOAN ||
-          currentOnboardingStep === OnboardingForms.PAYMENT_PLAN
-        }
+        displayBackIcon={shouldDisplayBackIcon}
+        displayCloseIcon={shouldDisplayCloseIcon}
         customBackAction={customBackAction}
         customCloseAction={customCloseAction}
         isDisplayingBottomSheet>
@@ -594,7 +594,7 @@ const LoanSimulationScreen = ({
             schoolsList
               ? schoolsList?.map((item: MerchantBranch) => ({
                   value: item.id,
-                  key: isRTL ? item.merchant.nameAr : item.merchant.nameEn,
+                  key: isRTL ? item.branchNameAr : item.branchNameEn,
                 }))
               : []
           }
