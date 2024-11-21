@@ -24,13 +24,18 @@ export type ApplicationStackParamList = {
   [Pages.LOAN_SIMULATION_SCREEN]: {
     isDoneScanning?: boolean;
     isDoneEnhancingPoor?: boolean;
+    previousScreenName?: string;
   };
   [Pages.LOAN_VALIDATION_SCREEN]: { requestedAmount: string };
   [Pages.MERCHANT_DETAILS_SCREEN]: { orgDetails: MerchantBranchDto };
   [Modals.PIN_CODE_MODAL]: undefined;
   [Pages.NOTIFICATION_SCREEN]: undefined;
   [Pages.CHANGE_MOBILE_OR_EMAIL]: undefined;
-  [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: undefined;
+  [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: {
+    isDelinquent: boolean;
+    hasUpdatedAddress: boolean;
+    userName: string;
+  };
   [Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN]: undefined;
   [Pages.RESET_PASSWORD]: undefined;

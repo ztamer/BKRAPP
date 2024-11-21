@@ -43,6 +43,8 @@
     "VISIT_BRANCH_WITH_DOCS": "Congrats,  Please visit the nearest Lime branch within 30 days with the following documents::",
     "VALID_NATIONAL_ID": "Valid personal National ID",
     "SCHOOL_PAYMENT_REQUEST": "Original school payment request",
+    "PROOF_OF_PAYMENT": "Original proof of payment",
+    "PROOF_OF_RESIDENCY": "Proof of residency",
     "LOAN_SUPPORTING_DOCS": "Loan supporting documents",
     "REQUEST_DETAILS": "Request details",
     "FIND_NEAREST_BRANCH": "Find Nearest Branch",

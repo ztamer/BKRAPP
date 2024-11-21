@@ -77,7 +77,8 @@
     "change_email": "Change Email",
     "change_phone": "Change Number",
     "enter_code": "Enter code",
-    "send_otp": "Send OTP"
+    "send_otp": "Send OTP",
+    "remainingAttempts": "remaining attempts {{x}}"
   },
   "ChangeRecipient": {
     "send_otp": "Send OTP",

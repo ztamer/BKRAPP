@@ -259,5 +259,6 @@
   "-month plan": "عدد الأشهر-",
   "/ month": "/ شهر",
   "Error getting installments": "خطأ في الحصول على الأقساط",
-  "Skip upload": "تخطي التحميل"
+  "Skip upload": "تخطي التحميل",
+  "File must not exceed 5 MB": "لا يمكن للملف أن يتجاوز 5 Mb"
 }

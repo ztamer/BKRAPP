@@ -312,14 +312,24 @@ function MerchantDetailsScreen({
     if (activeLoans?.length) {
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName:
+          i18next.language === Languages.AR
+            ? merchantBranchDetails?.displayNameAr
+            : merchantBranchDetails?.displayNameEn,
+      });
       return;
     }
 
     if (!isUserDeviceActive) {
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName:
+          i18next.language === Languages.AR
+            ? merchantBranchDetails?.displayNameAr
+            : merchantBranchDetails?.displayNameEn,
+      });
       return;
     }
 

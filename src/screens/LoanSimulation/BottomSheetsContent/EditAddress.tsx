@@ -59,7 +59,9 @@ const SelectComponent: FC<SelectProps> = memo(
     const { t } = useTranslation();
     const { layout, gutters, common, backgrounds, colors } = useTheme();
     const { touched, errors, setFieldTouched } = useFormikContext<any>();
+
     const selectBottomSheetRef = useRef<BottomSheetModalMethods>(null);
+
     const [selectedValue, setSelectedValue] = useState<string | undefined>(
       defaultValue,
     );

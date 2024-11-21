@@ -130,7 +130,6 @@ const LoanSimulationScreen = ({
 
   const [stepper, setStepper] = useState<StepsProp | null>(null);
   const [shouldGoBack, setShouldGoBack] = useState(false);
-  const [backScreenName, setBackScreenName] = useState<string>();
 
   const valifySuccessResponse = useSelector(getValifyUserObjectSelector);
   const governorateList = useSelector(
@@ -324,7 +323,17 @@ const LoanSimulationScreen = ({
       if (successScreen && successScreenMap[successScreen]) {
         releaseNavigation();
         setTimeout(() => {
-          navigation.replace(successScreenMap[successScreen]);
+          navigation.replace(
+            successScreenMap[successScreen],
+            successScreen === ('payment_plan' as SuccessScreenKey)
+              ? {
+                  isDelinquent: loanRequestAdditionalData?.isDelinquent,
+                  hasUpdatedAddress:
+                    loanRequestAdditionalData?.hasUpdatedAddress,
+                  userName: loanRequestAdditionalData?.form_first_name,
+                }
+              : undefined,
+          );
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
@@ -419,7 +428,6 @@ const LoanSimulationScreen = ({
     valifySuccessResponse,
     route?.params?.isDoneScanning,
   ]);
-
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
@@ -458,9 +466,6 @@ const LoanSimulationScreen = ({
         triggerGoBackRef?.current?.present();
         if (isUserAuthenticated) {
           setShouldGoBack(true);
-          setBackScreenName(t('process:LOAN_DETAILS.title'));
-        } else {
-          setBackScreenName(t('common:CONGRATULATION_SCREEN_MOBILE'));
         }
       }
     : undefined;
@@ -626,7 +631,7 @@ const LoanSimulationScreen = ({
         />
         <GoBackBottomSheet
           ref={triggerGoBackRef}
-          screenName={backScreenName}
+          screenName={route?.params?.previousScreenName}
           onPress={() => {
             dispatch(
               BusinessProcessModule.actions.continueProcessAction({
