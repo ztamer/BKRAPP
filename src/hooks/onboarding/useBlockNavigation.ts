@@ -34,6 +34,7 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
             title: t('YOU_CANT_GO_BACK'),
             message: t('YOU_CANT_GO_BACK_DESCRIPTION'),
             duration: 3000,
+            isBottomSheet: true,
           }),
         );
       });

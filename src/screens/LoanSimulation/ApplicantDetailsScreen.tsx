@@ -9,6 +9,7 @@ import { DropDownArrowIcon, InfoIcon } from '@/components/atoms/Icons';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { Workflows } from '@/enums/Workflows';
 import { moderateScale } from '@/helpers/dim';
+import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
@@ -55,6 +56,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   const dispatch = useDispatch();
   const { isRTL } = useLanguageOrientation();
   const { colors, layout, gutters, backgrounds } = useTheme();
+  useBlockNavigation(false);
 
   const [lastMerchantBranchIdError, setLastMerchantBranchIdError] = useState<
     string | undefined

@@ -14,7 +14,6 @@ import {
 import { CURRENCY } from '@/enums/Currencies';
 import { TestIDs } from '@/enums/TestIDs';
 import { Dim } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { BottomSheetTextInput, BottomSheetView } from '@gorhom/bottom-sheet';
 import CurrencyInput from 'react-native-currency-input';
@@ -22,6 +21,7 @@ import { TextInput as GestureTextInput } from 'react-native-gesture-handler';
 import { NUMBER_MASK } from '../../../helpers/constants';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -65,6 +65,8 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
   (props: TextProps, ref) => {
     const { fonts, common, layout, gutters, backgrounds } = useTheme();
     const [isFocused, setIsFocused] = useState<boolean>(false);
+    const { isRTL } = useLanguageOrientation();
+
     const handleFocus = useCallback(() => {
       if (props.isBottomSheet) {
         props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(true);
@@ -97,7 +99,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
       style: [
-        props?.customStyle?.text,
+        !isRTL && props?.customStyle?.text,
         props.isError && fonts.textError,
         fonts.size_16,
         layout.flex_1,

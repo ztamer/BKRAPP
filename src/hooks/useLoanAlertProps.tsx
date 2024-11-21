@@ -173,7 +173,10 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
-          if (loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR') {
+          if (
+            loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR' ||
+            loan?.iscoreDetails?.iscoreCustomerCategory === 'NOT_HIT'
+          ) {
             props?.presentPoorRequiredDocs?.();
             return;
           }

@@ -30,7 +30,10 @@ export type ApplicationStackParamList = {
   [Modals.PIN_CODE_MODAL]: undefined;
   [Pages.NOTIFICATION_SCREEN]: undefined;
   [Pages.CHANGE_MOBILE_OR_EMAIL]: undefined;
-  [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: undefined;
+  [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: {
+    isDelinquent: boolean;
+    hasUpdatedAddress: boolean;
+  };
   [Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN]: undefined;
   [Pages.RESET_PASSWORD]: undefined;

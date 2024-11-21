@@ -117,7 +117,9 @@
       "section3": "with the following documents:",
       "section4": "Valid personal National ID",
       "section5": "Original school payment request",
-      "section6": "Loan supporting documents"
+      "section6": "Loan supporting documents",
+      "section7": "Original proof of payment",
+      "section8": "Proof of residency"
     },
     "modal": {
       "title": "Original school payment req.",

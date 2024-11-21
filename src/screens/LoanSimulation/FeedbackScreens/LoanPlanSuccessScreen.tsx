@@ -23,10 +23,12 @@ import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
+  route,
 }: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
   useBottomTabToggle({ navigation });
+  const { isDelinquent, hasUpdatedAddress } = route.params;
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
 
@@ -135,6 +137,23 @@ const LoanPaymentPlanSuccessScreen = ({
                 <InfoIcon height={15} width={15} />
               </Pressable>
             </View>
+
+            {isDelinquent && (
+              <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+                <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
+                <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
+                  {t('loan_plan_success_screen.body.section7')}
+                </BaseText>
+              </View>
+            )}
+            {hasUpdatedAddress && (
+              <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+                <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
+                <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
+                  {t('loan_plan_success_screen.body.section8')}
+                </BaseText>
+              </View>
+            )}
           </View>
         </View>
       </FeedbackScreen>
