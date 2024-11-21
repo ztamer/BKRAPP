@@ -61,12 +61,30 @@ const useOTPChallengeMethods = () => {
     code: string,
     toggleFinalLoader?: () => void,
     successCallback?: () => void,
+    errorCallback?: () => void,
   ) => {
     otpChallenge?.customSubmitChallengeAnswer(
       code,
       toggleFinalLoader,
-      successCallback,
-      undefined,
+      () => successCallback && successCallback(),
+      (error: any) => {
+        if (
+          error?.response?.data &&
+          'remainingAttempts' in error.response.data
+        ) {
+          const newOtpChallenge = Object.create(otpChallenge as object);
+          newOtpChallenge.initialResponse = {
+            ...otpChallenge.initialResponse,
+            remainingAttempts: error?.response?.data?.remainingAttempts,
+          };
+
+          dispatch(
+            CommonModule.actions.commonStartOtpChallengeAction(newOtpChallenge),
+          );
+
+          errorCallback && errorCallback();
+        }
+      },
       disableLoader,
     );
   };

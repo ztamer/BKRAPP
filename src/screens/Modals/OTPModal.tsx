@@ -39,6 +39,7 @@ const OTPModal = () => {
     isOtpModalShown,
     isChangeRecipientDisabled,
     recipient,
+    otpChallenge,
   } = useOTPChallengeMethods();
 
   const insets = useSafeAreaInsets();
@@ -197,12 +198,17 @@ const OTPModal = () => {
             </BaseText>
           </View>
           <View style={{ flex: 1, marginTop: moderateScale(30) }}>
-            <PinCodeInput
-              onFulfill={handleFulfill}
-              showTimer
-              timeToReach={expiryPeriod ? Number(expiryPeriod) : 30}
-              submitTimeout={700}
-            />
+            {expiryPeriod && (
+              <PinCodeInput
+                onFulfill={handleFulfill}
+                showTimer
+                timeToReach={Number(expiryPeriod)}
+                submitTimeout={700}
+                remainingAttempts={
+                  otpChallenge?.initialResponse?.remainingAttempts
+                }
+              />
+            )}
           </View>
         </View>
       </SafeAreaView>
