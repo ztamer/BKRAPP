@@ -204,8 +204,8 @@ export const useLoanAlertProps = (
             Number(loan?.['principalApprovedAmount']),
             true,
           ),
-          date: loan?.createdDate
-            ? moment(loan.createdDate, 'DD/MM/YYYY HH:mm')
+          date: loan?.iscoreDetails?.createdDate
+            ? moment(loan.iscoreDetails.createdDate, 'DD/MM/YYYY HH:mm')
                 .add(30, 'days')
                 .format('D MMM')
             : '-',

@@ -331,6 +331,7 @@ const LoanSimulationScreen = ({
                   isDelinquent: loanRequestAdditionalData?.isDelinquent,
                   hasUpdatedAddress:
                     loanRequestAdditionalData?.hasUpdatedAddress,
+                  userName: loanRequestAdditionalData?.form_first_name,
                 }
               : undefined,
           );

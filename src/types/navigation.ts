@@ -33,6 +33,7 @@ export type ApplicationStackParamList = {
   [Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN]: {
     isDelinquent: boolean;
     hasUpdatedAddress: boolean;
+    userName: string;
   };
   [Pages.LOAN_ENHANCEMENT_SUCCESS_SCREEN]: undefined;
   [Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN]: undefined;

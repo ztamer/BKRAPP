@@ -28,7 +28,7 @@ const LoanPaymentPlanSuccessScreen = ({
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
   useBottomTabToggle({ navigation });
-  const { isDelinquent, hasUpdatedAddress } = route.params;
+  const { isDelinquent, hasUpdatedAddress, userName } = route.params;
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
 
@@ -96,7 +96,7 @@ const LoanPaymentPlanSuccessScreen = ({
           ]}>
           <BaseText variant={TextVariant.M} style={fonts.alignCenter}>
             {`${t('loan_plan_success_screen.body.section1', {
-              userName: currentUser?.userApp?.user?.firstName,
+              userName: userName ?? currentUser?.userApp?.user?.firstName,
             })} `}
             <BaseText
               variant={TextVariant.M}
