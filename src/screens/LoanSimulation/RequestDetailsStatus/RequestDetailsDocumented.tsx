@@ -26,7 +26,9 @@ export default function RequestDetailsDocumented({ navigation }: any) {
 
   const onPaymentPlanSuccess = () => {
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('LOAN_DETAILS.title'),
+      });
     }, 500);
   };
   const { selectPaymentPlan } = useRequestDetailsMethods({

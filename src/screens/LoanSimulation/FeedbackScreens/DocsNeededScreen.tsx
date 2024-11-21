@@ -41,6 +41,7 @@ const DocsNeededScreen = ({
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneEnhancingPoor: true,
+        previousScreenName: t('enhancement_needed_screen.modal.action1'),
       });
     }, 500);
   };

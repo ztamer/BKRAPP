@@ -36,13 +36,17 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
 
   const onPaymentPlanSuccess = () => {
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('LOAN_DETAILS.title'),
+      });
     }, 500);
   };
   const onEnhanceSuccess = () => {
     enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('LOAN_DETAILS.title'),
+      });
     }, 500);
   };
   const { selectPaymentPlan, openEnhance, isPaymentPlanLoading } =

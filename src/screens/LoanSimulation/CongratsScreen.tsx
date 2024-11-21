@@ -84,6 +84,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     setTimeout(() => {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
+        previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
       });
     }, 500);
   };
@@ -124,6 +125,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       enhanceBottomSheetRef.current?.close();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
+        previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
       });
     }, 500);
   };
