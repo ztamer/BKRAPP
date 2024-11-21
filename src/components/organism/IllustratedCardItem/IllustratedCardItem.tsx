@@ -117,6 +117,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
               lineHeight: 21,
               fontFamily: 'IBMPlexSans-Regular',
               textAlign,
+              marginHorizontal: 20,
             }}
           />
         </View>

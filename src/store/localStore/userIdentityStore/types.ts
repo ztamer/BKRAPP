@@ -16,4 +16,4 @@ export interface Term {
   };
 }
 
-export type OtpType = 'email' | 'phone';
+export type OtpType = 'EMAIL' | 'SMS';

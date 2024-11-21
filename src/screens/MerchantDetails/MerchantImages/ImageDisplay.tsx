@@ -52,7 +52,7 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileName }) => {
               height: moderateScale(200),
             },
           ]}
-          resizeMode={'contain'}
+          resizeMode={'cover'}
         />
       )}
     </View>

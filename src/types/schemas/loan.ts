@@ -67,25 +67,16 @@ interface FabCustomer {
   updatedEmploymentType: string;
   updatedOccupationTitle: string;
   updatedNbDependents: number;
-  customerAddList: {
-    customerAddressID: number;
-    customerID: number;
-    address: {
-      address1: string;
-      address2: string;
-      address3: string;
-      postalCode: number;
-      townCity: string;
-      countryID: number;
-      stateID: string;
-      state: string;
-      country: string;
-    };
-    addressTypeID: number;
-    dateMovedIn: string;
-    dateMovedOut: string;
-    primary: boolean;
-  }[];
+  customerAddList: Array<{
+    addressType: string;
+    fullAddress: string;
+    govAbacusId: number;
+    governorate: string;
+    id: number;
+    negativeArea: false;
+    policeStation: string;
+    street: string;
+  }>;
   customerContacts: {
     id: number;
     contactWay: string;
@@ -100,6 +91,7 @@ interface IscoreDetails {
   customerSecurityIndicator: string;
   fabCustomer: FabCustomer;
   iscoreCustomerCategory: string;
+  isDelinquent: boolean;
 }
 export interface Facility {
   id: number;
@@ -133,7 +125,7 @@ export interface LoanRequest {
   status: LoanStatusEnum;
   tenorApplied: number;
   transactionRef: string;
-  principalApprovedAmount: string;
+  principalApprovedAmount: number;
 }
 interface LoanHeader {
   statusCode: string;

@@ -56,27 +56,36 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   }, [task]);
 
   const submit = (data: Record<string, any>) => {
-    if (data.form_updated_marital_status === data.form_marital_status) {
-      delete data['form_updated_marital_status'];
-    }
-    if (data.form_updated_street === data.form_street) {
-      delete data['form_updated_street'];
-    }
-    if (data.form_updated_police_station === data.form_police_station) {
-      delete data['form_updated_police_station'];
-    }
-    if (data.form_updated_governorate === data.form_governorate) {
-      delete data['form_updated_governorate'];
-    }
-    if (
-      data.form_marital_status &&
-      !Object.values(MARITAL_STATUSES).includes(
-        data.form_marital_status as MARITAL_STATUSES,
-      )
-    ) {
-      data['form_marital_status'] = mapMaritalStatus(
-        data.form_marital_status as string,
-      );
+    //TODO: move elsewhere
+    try {
+      if (data.form_updated_marital_status === data.form_marital_status) {
+        delete data['form_updated_marital_status'];
+      }
+      if (data.form_updated_street === data.form_street) {
+        delete data['form_updated_street'];
+      }
+      if (data.form_updated_police_station === data.form_police_station) {
+        delete data['form_updated_police_station'];
+      }
+      if (data.form_updated_governorate === data.form_governorate) {
+        delete data['form_updated_governorate'];
+      }
+      if (
+        data.form_marital_status &&
+        !Object.values(MARITAL_STATUSES).includes(
+          data.form_marital_status as MARITAL_STATUSES,
+        )
+      ) {
+        data['form_marital_status'] = mapMaritalStatus(
+          data.form_marital_status as string,
+        );
+      }
+      if (data.skip_container?.skip) {
+        delete data['skip_container'];
+        data['skip'] = true;
+      }
+    } catch (error) {
+      console.error('error in submit: task container: ', error);
     }
 
     if (complete) {

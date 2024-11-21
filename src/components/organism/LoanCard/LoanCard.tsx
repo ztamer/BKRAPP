@@ -75,6 +75,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
 
       navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneEnhancingPoor: true,
+        previousScreenName: t('common:HomeScreen'),
       });
       closeEnhanceToast();
       setEnhanceDisabled(false);
@@ -100,6 +101,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
 
       navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneEnhancingPoor: true,
+        previousScreenName: t('common:HomeScreen'),
       });
       closeEnhanceToast();
       setEnhanceDisabled(false);
@@ -114,6 +116,7 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
     dispatch(BusinessProcessModule.actions.startProcessSuccessAction(task));
     navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
       isDoneEnhancingPoor: true,
+      previousScreenName: t('common:HomeScreen'),
     });
     closePoorRequiredDocs();
   };
