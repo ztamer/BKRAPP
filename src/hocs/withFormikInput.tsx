@@ -49,6 +49,7 @@ const withFormikInput = <P extends TextProps>(
         <Component
           {...({ ...props, label: undefined } as P)}
           value={field.value}
+          withShadow
           placeholder={placeholder}
           onChange={event => {
             const { text } = event.nativeEvent;
