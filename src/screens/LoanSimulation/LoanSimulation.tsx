@@ -658,10 +658,12 @@ const LoanSimulationScreen = ({
           }}
         />
       </SafeScreen>
-      <ProcessPaymentLoader
-        isVisible={finalLoaderSelector}
-        title={t('processing_infos')}
-      />
+      {finalLoaderSelector && (
+        <ProcessPaymentLoader
+          isVisible={finalLoaderSelector}
+          title={t('processing_infos')}
+        />
+      )}
     </>
   );
 };
