@@ -39,12 +39,16 @@ export default function EnhancedLoanAmount({ navigation }: any) {
   const onEnhanceSuccess = () => {
     enhanceBottomSheetRef.current?.close();
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('process:LOAN_DETAILS.title'),
+      });
     }, 500);
   };
   const onPaymentPlanSuccess = () => {
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('process:LOAN_DETAILS.title'),
+      });
     }, 500);
   };
   const { openEnhance, selectPaymentPlan, isPaymentPlanLoading } =

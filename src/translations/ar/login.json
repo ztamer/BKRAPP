@@ -76,7 +76,8 @@
     "send_otp": "إرسال كلمة السر لمرة واحدة ( OTP)",
     "incorrect_phone_question": "رقم الموبايل غير صحيح؟",
     "change_phone": "تغيير الرقم",
-    "enter_code": "ادخل الرمز"
+    "enter_code": "ادخل الرمز",
+    "remainingAttempts": "المحاولات المتبقية {{x}}"
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {

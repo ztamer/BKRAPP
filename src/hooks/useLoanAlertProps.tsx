@@ -31,7 +31,7 @@ export const useLoanAlertProps = (
     presentPoorRequiredDocs?: () => void;
   },
 ): Omit<AlertCardProps, 'customStyle'> => {
-  const { t, i18n } = useTranslation(['loan']);
+  const { t, i18n } = useTranslation(['loan', 'common']);
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
@@ -51,7 +51,9 @@ export const useLoanAlertProps = (
       JSON.parse(activeTask.form)?.name !==
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('common:HomeScreen'),
+      });
     } else {
       navigationRef?.current?.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
         loan,
@@ -95,7 +97,9 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.EXPIRED: {
         statusProps.status = AlertCardStatusEnum.EXPIRED;
         statusProps.onButtonPress = () =>
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+            previousScreenName: t('common:HomeScreen'),
+          });
         break;
       }
       case LoanStatusEnum.RESTRICTED_OCCUPATION: {
