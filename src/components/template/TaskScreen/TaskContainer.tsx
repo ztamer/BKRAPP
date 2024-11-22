@@ -4,7 +4,6 @@ import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
-import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
 import { TaskView } from '@/components/molecules';
 import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
@@ -41,8 +40,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   const getProcessTaskSelector: any = useSelector(
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
-
-  const { handleChangeEmailOrPhone } = useOTPChallengeMethods();
 
   useEffect(() => {
     if (task?.processInstanceId) {
@@ -139,20 +136,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0 ||
           parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
         ) {
-          const field =
-            parsedForm.name === OnboardingForms.REGISTRATION_FORM
-              ? 'phone'
-              : 'email';
-
-          const value: string =
-            // eslint-disable-next-line no-nested-ternary
-            parsedForm.name === OnboardingForms.REGISTRATION_FORM
-              ? data.form_mobile_number
-              : data?.form_email
-              ? data?.form_email
-              : task?.data?.form_email;
-
-          handleChangeEmailOrPhone(field, value);
           dispatch(setTaskDataToBeSubmittedAction(data));
         }
       }

@@ -39,6 +39,7 @@ export type TextProps = TextInputProps & {
   autoFocus?: boolean;
   editable?: boolean;
   required?: boolean;
+  withShadow?: boolean;
   date?: boolean;
   email?: boolean;
   customStyle?: {
@@ -105,7 +106,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         layout.flex_1,
         fonts.bold,
         fonts.dark,
-        fonts.semiBold,
+        props?.value ? fonts.semiBold : fonts.regular,
         {
           fontWeight: '100',
         },
