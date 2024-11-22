@@ -49,7 +49,7 @@ const OTPModal = () => {
   const handleFulfill = (code: string) => {
     submitOTPChallenge(code, () => {
       if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
-        dispatch(toggleOtpModalAction(false));
+        // dispatch(toggleOtpModalAction(false));
         dispatch(setFinalLoaderAction(true));
       }
     });
