@@ -9,6 +9,8 @@ export enum ProcessErrorEnum {
   nidNotValid = 'nid_not_valid',
   userAlreadyExist = 'user_already_exist',
   amlBlacklist = 'aml_blacklist',
+  outRightReject = 'out_right_reject',
+  amountUnderMin = 'eligible_amount_under_min_configured',
 }
 
 export const exceptionProcessErrorEnum: {
@@ -23,6 +25,8 @@ export const exceptionProcessErrorEnum: {
   user_already_exist: ProcessErrorEnum.userAlreadyExist,
   aml_blacklist: ProcessErrorEnum.amlBlacklist,
   INVALID_AGE: ProcessErrorEnum.age,
+  out_right_reject: ProcessErrorEnum.outRightReject,
+  eligible_amount_under_min_configured: ProcessErrorEnum.amountUnderMin,
 };
 
 export const exitReasons = [
@@ -31,6 +35,8 @@ export const exitReasons = [
   ProcessErrorEnum.userAlreadyExist,
   ProcessErrorEnum.amlBlacklist,
   ProcessErrorEnum.age,
+  ProcessErrorEnum.outRightReject,
+  ProcessErrorEnum.amountUnderMin,
 ];
 
 export const businessCodes = [
