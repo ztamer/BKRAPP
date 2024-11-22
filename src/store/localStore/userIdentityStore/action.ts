@@ -57,7 +57,7 @@ export const getTermsConditionsByNameSuccessAction = (response: any) => ({
   payload: response,
 });
 
-export const updateOnboardingProcessStepAction = (step: string) => ({
+export const updateOnboardingProcessStepAction = (step: string | null) => ({
   type: PROCESS_STEP,
   payload: step,
 });

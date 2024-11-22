@@ -202,7 +202,9 @@ const LoanSimulationScreen = ({
     ? //@ts-ignore-next-line
       t(currentFormTitle, { ns: 'formio' })
     : t('Loan calculator', { ns: 'formio' });
-  const shouldSkipUpload = loanRequest?.incomes.length !== 0;
+  const shouldSkipUpload = loanRequest?.incomes
+    ? loanRequest.incomes.length !== 0
+    : task?.data?.calculated_income === 'true';
   const shouldFetchSchoolsList =
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
   const isValifyStep = currentOnboardingStep === OnboardingForms.VALIFY_FORM;
@@ -316,6 +318,7 @@ const LoanSimulationScreen = ({
     const handleStatusFinished = () => {
       if (exitReason && exitReasons.includes(exitReason)) {
         handleProcessError(exceptionProcessErrorEnum[exitReason]);
+        dispatch(updateOnboardingProcessStepAction(null));
       }
     };
 
@@ -428,6 +431,7 @@ const LoanSimulationScreen = ({
     valifySuccessResponse,
     route?.params?.isDoneScanning,
   ]);
+
   const setStepperObj = (
     taskName: string,
     stepperSetter: Dispatch<SetStateAction<StepsProp | null>>,
@@ -522,7 +526,7 @@ const LoanSimulationScreen = ({
               bgColor={shouldChangeBGColor ? colors.surfaceLime : undefined}
               submissionData={{
                 ...loanRequestAdditionalData,
-                ...(shouldSkipUpload ? { shouldSkipUpload: true } : {}),
+                shouldSkipUpload,
               }}
             />
           </TaskLoading>
