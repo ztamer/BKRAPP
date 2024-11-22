@@ -14,13 +14,14 @@ import { View } from 'react-native';
 
 export interface IProcessErrorScreenProps {
   errorType: ProcessErrorEnum;
+  errorMessage?: string;
 }
 
 const ProcessErrorScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.PROCESS_ERROR>) => {
-  const { errorType } = route.params;
+  const { errorType, errorMessage } = route.params;
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
@@ -69,7 +70,7 @@ const ProcessErrorScreen = ({
           variant={TextVariant.M}
           style={fonts.alignCenter}
           color={'gray500'}>
-          {t(`process_error_screen.${errorType}.body.section1`)}
+          {errorMessage ?? t(`process_error_screen.${errorType}.body.section1`)}
         </BaseText>
       </View>
     </FeedbackScreen>

@@ -139,6 +139,7 @@ const LoanSimulationScreen = ({
     businessCode?: ProcessExceptionBusinessCode;
     exitReason?: ProcessErrorExitReason;
     successScreen?: SuccessScreenKey;
+    message?: string;
   } = useSelector(BusinessProcessModule.selectors.taskSelector);
   const continueError = useSelector(
     BusinessProcessModule.selectors.continueProcessErrorSelector,
@@ -302,14 +303,24 @@ const LoanSimulationScreen = ({
     if (!task) return;
     if (!isFocused) return;
 
-    const { form, data, businessCode, status, exitReason, successScreen } =
-      task;
+    const {
+      form,
+      data,
+      businessCode,
+      message,
+      status,
+      exitReason,
+      successScreen,
+    } = task;
 
-    const handleProcessError = (errorType: ProcessErrorEnum) => {
+    const handleProcessError = (
+      errorType: ProcessErrorEnum,
+      errorMessage?: string,
+    ) => {
       releaseNavigation();
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.replace(Pages.PROCESS_ERROR, { errorType });
+        navigation.replace(Pages.PROCESS_ERROR, { errorType, errorMessage });
       }, 500);
     };
 
@@ -378,7 +389,7 @@ const LoanSimulationScreen = ({
 
     const handleBusinessCodeProcessError = () => {
       if (businessCode && businessCodes.includes(businessCode) && !form) {
-        handleProcessError(exceptionProcessErrorEnum[businessCode]);
+        handleProcessError(exceptionProcessErrorEnum[businessCode], message);
       }
     };
 
