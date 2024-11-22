@@ -84,8 +84,8 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
   customSubmitChallengeAnswer(
     answer: any,
     toggleFinalLoader?: () => void,
-    successCallback?: () => void,
-    errorCallback?: () => void,
+    successCallback?: (challengeResponse: any) => void,
+    errorCallback?: (err: any) => void,
     disableLoader?: boolean,
   ): any {
     !disableLoader &&
@@ -107,7 +107,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
             .getStore()
             .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
           this.globalState.getStore().dispatch(toggleOtpModalAction(false));
-          successCallback?.();
+          successCallback?.(challengeResponse);
         },
         (err: any) => {
           // OTP.304 represent OTP max attempts reached
@@ -124,7 +124,7 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
               .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
             this.globalState.getStore().dispatch(toggleOtpModalAction(false));
           }
-          errorCallback?.();
+          errorCallback?.(err);
         },
       )
       .finally(() => {

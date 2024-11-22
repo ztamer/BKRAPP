@@ -27,17 +27,20 @@ import useTimeout from '@/hooks/useTimeout';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { identityScannerStepper } from '@/enums/Workflows';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
   const { gutters, layout, colors, borders } = useTheme();
   const { t } = useTranslation(['scanner', 'common']);
   const dispatch = useDispatch();
+  const { isRTL } = useLanguageOrientation();
   const { releaseNavigation } = useBlockNavigation(true);
   const onSuccess = () => {
     releaseNavigation();
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
+        previousScreenName: t('common:APPLICANT_DETAILS'),
       });
     }, 500);
   };
@@ -68,13 +71,15 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
         </View>
         <View style={[gutters.marginVertical_20]}>
           <View style={[gutters.marginHorizontal_18, gutters.rowGap_10]}>
-            <BaseText variant={TextVariant.H1} textAlign={'left'}>
+            <BaseText
+              variant={TextVariant.H1}
+              textAlign={isRTL ? 'right' : 'left'}>
               {t('scanner:subtitle')}
             </BaseText>
             <BaseText
               variant={TextVariant.M}
               color={'gray200'}
-              textAlign={'left'}>
+              textAlign={isRTL ? 'right' : 'left'}>
               {t('scanner:description')}
             </BaseText>
             <View
@@ -84,6 +89,7 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
                 borders.rounded_12,
                 gutters.paddingVertical_12,
                 gutters.marginTop_20,
+                isRTL && layout.rowReverse,
                 { backgroundColor: colors.primaryLight100 },
               ]}>
               <LightIcon style={gutters.marginHorizontal_12} />
@@ -115,7 +121,20 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
             labelStyle={[{ color: '#C3D72D' }]}
             withShadow
             leftIcon={
-              <ScanIcon width={moderateScale(18)} height={moderateScale(18)} />
+              !isRTL && (
+                <ScanIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              )
+            }
+            rightIcon={
+              isRTL && (
+                <ScanIcon
+                  width={moderateScale(18)}
+                  height={moderateScale(18)}
+                />
+              )
             }
           />
         </View>

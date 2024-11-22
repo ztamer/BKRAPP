@@ -50,7 +50,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   isLoading = false,
   isLoadingWithText = false,
 }) => {
-  const { layout, backgrounds, borders, gutters } = useTheme();
+  const { layout, backgrounds, borders, gutters, colors } = useTheme();
 
   const getBackgroundColor = (ButtonType: string | undefined) => {
     switch (ButtonType) {
@@ -115,7 +115,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
           )}
           {isLoadingWithText && (
             <View style={[gutters.marginLeft_10, rightIconStyle]}>
-              <Loader />
+              <Loader color={light ? colors.primary : colors.primaryLight} />
             </View>
           )}
         </View>

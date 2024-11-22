@@ -3589,6 +3589,10 @@ dialog.fixed {
 .has-feedback .form-control {
   padding-right: 10px;
 }
+[dir="rtl"] .has-feedback .form-control {
+  padding-right: 0;
+  padding-left: 10px;
+}
 
 .has-feedback .form-control[type=hidden] {
   padding-right: 0px;

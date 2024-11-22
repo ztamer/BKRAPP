@@ -208,6 +208,8 @@
   "Email verification will be required.": "سوف يكون التأكد من البريد الإلكتروني مطلوبًا.",
   "Please enter the applicant’s first name.": "الرجاء إدخال اسم المتقدم.",
   "Please enter the applicant’s last name": "الرجاء إدخال لقب المتقدم.",
+  "First name should only contain letters.": "يجب أن يتكون اسم المتقدم من حروف فقط.",
+  "Last name should only contain letters.": "يجب أن يتكون لقب المتقدم من حروف فقط.",
   "Please enter the last education level.": "الرجاء إدخال المستوى التعليمي الأخير.",
   "Please enter the Last Academic Year Grade.": "الرجاء إدخال اسم المدرسة في العام الماضي.",
   "Applicant ID is required.": "الرجاء إدخال معرّف المتقدم.",
@@ -256,5 +258,7 @@
   "No plan to be displayed.": "لا توجد خطة تقسيط",
   "-month plan": "عدد الأشهر-",
   "/ month": "/ شهر",
-  "Error getting installments": "خطأ في الحصول على الأقساط"
+  "Error getting installments": "خطأ في الحصول على الأقساط",
+  "Skip upload": "تخطي التحميل",
+  "File must not exceed 5 MB": "لا يمكن للملف أن يتجاوز 5 Mb"
 }

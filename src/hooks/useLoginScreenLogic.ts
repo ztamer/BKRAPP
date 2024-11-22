@@ -35,7 +35,13 @@ export function useLoginScreenLogic() {
   useEffect(() => {
     const openLogoutBrowse = async () => {
       if (logoutUrl?.redirectUrl) {
-        await WebBrowser.openBrowserAsync(logoutUrl?.redirectUrl as string);
+        await WebBrowser.openAuthSessionAsync(
+          logoutUrl?.redirectUrl as string,
+          null,
+          {
+            preferEphemeralSession: true,
+          },
+        );
         globalApplicationContext.setIsLoggedIn(false);
         navigation.navigate(Pages.HOME_SCREEN);
       }
@@ -86,7 +92,7 @@ export function useLoginScreenLogic() {
             showInRecents: false,
             showTitle: false,
             windowName: 'signup/login',
-
+            preferEphemeralSession: true,
             presentationStyle:
               WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
           },

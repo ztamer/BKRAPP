@@ -56,10 +56,7 @@ function ResetPasswordScreen({
     validateOnMount: true,
     onSubmit: values => {
       dispatch(UserIdentityModule.actions.disableChangeRecipientAction(true));
-      dispatch(UserIdentityModule.actions.setOtpTypeAction('phone'));
-      dispatch(
-        UserIdentityModule.actions.setOtpPhoneAction(values.mobileNumber),
-      );
+
       dispatch(
         AuthLocalModule.actions.startResetPasswordAction({
           username: values.mobileNumber,

@@ -44,7 +44,7 @@ const ModalHeader = ({
         gutters.paddingHorizontal_20,
         layout.justifyBetween,
         gutters.marginBottom_20,
-        isRTL ? layout.rowReverse : null,
+        isRTL && layout.rowReverse,
         customStyle,
       ]}>
       <View>

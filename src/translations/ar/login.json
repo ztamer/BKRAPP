@@ -76,7 +76,8 @@
     "send_otp": "إرسال كلمة السر لمرة واحدة ( OTP)",
     "incorrect_phone_question": "رقم الموبايل غير صحيح؟",
     "change_phone": "تغيير الرقم",
-    "enter_code": "ادخل الرمز"
+    "enter_code": "ادخل الرمز",
+    "remainingAttempts": "المحاولات المتبقية {{x}}"
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {
@@ -91,9 +92,9 @@
     "send_otp": "إرسال كلمة السر لمرة واحدة (OTP)",
     "change_number": "تغيير رقم",
     "change_email": "تغيير البريد الإلكتروني",
-    "change_number_title": "Change phone number",
+    "change_number_title": "تغيير رقم الموبايل",
     "change_email_title": "Change email address",
-    "change_number_description": "Enter the correct mobile number to receive an OTP.",
+    "change_number_description": "أدخل رقم الموبايل الصحيح لكي تتلقى كلمة السر لمرة واحدة (OTP).",
     "change_email_description": "سوف تتلقى كلمة السر لمرة واحدة (OTP) على البريد الإلكتروني الذي أدخلته للتحقق من عنوان بريدك الإلكتروني الجديد."
   },
   "ResetPasswordScreen": {

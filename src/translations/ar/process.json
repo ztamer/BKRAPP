@@ -43,11 +43,13 @@
     "VISIT_BRANCH_WITH_DOCS": "مبروك، برجاء زيارة أقرب فرع Lime خلال 30 يومًا مع المستندات التالية:",
     "VALID_NATIONAL_ID": "بطاقة هوية وطنية سارية",
     "SCHOOL_PAYMENT_REQUEST": "طلب دفع المدرسة الأصلي",
+    "PROOF_OF_PAYMENT": "شهادة الخلاص",
+    "PROOF_OF_RESIDENCY": "شهادة الإقامة",
     "LOAN_SUPPORTING_DOCS": "مستندات دعم القرض",
     "REQUEST_DETAILS": "تفاصيل الطلب",
     "FIND_NEAREST_BRANCH": "لمعرفة أقرب فرع",
     "SCHOOL_REQUEST_PAYMENT": "طلب الدفع الأصلي للمدرسة",
-    "SCHOOL_PAYMENT_INFO": "طلب الدفع الأصلي للمدرسة هو إثبات تسجيل الطالب في المدرسة.",
+    "SCHOOL_PAYMENT_INFO": "طلب الدفع الأصلي للمدرسة هو إثبات تسجيل المتقدم في المدرسة.",
     "LOAN_SUPPORTING_DOCS_MODAL": {
       "title": "مستندات دعم القرض",
       "description": "يرجى التأكد من إحضار الأصول لأي مستندات داعمة للقرض قمت بتحميلها. (عقد الملكية، رخصة السيارة، عضوية النادي، إلخ.)"

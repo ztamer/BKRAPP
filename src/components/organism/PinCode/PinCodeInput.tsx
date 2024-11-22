@@ -12,7 +12,7 @@ import { useTheme } from '@/theme';
 import { BaseText, TextInputField } from '@/components/atoms';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
-import { TextWeight } from '@/components/atoms/BaseText/BaseText';
+import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   ChallengesModule,
@@ -29,6 +29,7 @@ type PinCodeProps = {
   isBottomSheet?: boolean;
   showTimer?: boolean;
   submitTimeout?: number;
+  remainingAttempts?: number;
 };
 
 const PinCodeInput = ({
@@ -38,6 +39,7 @@ const PinCodeInput = ({
   isBottomSheet,
   showTimer = true,
   submitTimeout = 0,
+  remainingAttempts,
 }: PinCodeProps) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['login']);
@@ -177,7 +179,14 @@ const PinCodeInput = ({
         customStyle={{ container: styles.hiddenCodeInput }}
         isBottomSheet={isBottomSheet}
       />
-
+      {typeof remainingAttempts !== 'undefined' && (
+        <BaseText
+          variant={TextVariant.S}
+          style={{ lineHeight: 24 }}
+          textAlign={'center'}>
+          {t('OTPScreen.remainingAttempts', { x: remainingAttempts + 1 })}
+        </BaseText>
+      )}
       {showTimer && (
         <>
           {timer ? (

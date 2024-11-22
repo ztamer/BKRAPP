@@ -19,7 +19,6 @@ export { default as LoadingScreen } from './LoadingScreen/LoadingScreen';
 export { default as LoansDetailsScreen } from './LoanDetails/LoanDetails';
 export { default as LoanRequestDetails } from './LoanRequestDetails/LoanRequestDetails';
 export { default as LoanSimulationScreen } from './LoanSimulation/LoanSimulation';
-export { default as LoanValidationScreen } from './LoanSimulation/LoanValidation';
 export { default as NativeLoanSimulator } from './LoanSimulation/NativeLoanSimulator';
 export { default as LoansListScreen } from './LoansList/LoansList';
 export { default as MerchantDetailsScreen } from './MerchantDetails/MerchantDetails';

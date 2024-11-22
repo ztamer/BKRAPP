@@ -85,6 +85,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       formula: formulasMapper?.['Education Simulator'],
       principal_approved_amount: task?.data?.principal_approved_amount,
       back: task?.data?.back || 'false',
+      isDelinquent: task?.data?.is_delinquent,
+      hasUpdatedAddress:
+        !!task?.data?.form_updated_street ||
+        !!task?.data?.form_updated_governorate ||
+        !!task?.data?.form_updated_police_station,
     });
   }, [
     levelDetails,
@@ -179,7 +184,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       ...prev,
       form_email: newReceivedData?.data?.form_email,
       requested_amount: newReceivedData?.data?.requested_amount,
-      form_employment_type: newReceivedData?.data?.form_employment_type || 'S',
+      ...(newReceivedData?.data?.form_employment_type
+        ? {
+            form_employment_type: newReceivedData?.data?.form_employment_type,
+          }
+        : {}),
       nbr_dependents:
         newReceivedData?.data?.nbr_dependents ||
         Number(task?.data?.nbr_dependents ?? 0),

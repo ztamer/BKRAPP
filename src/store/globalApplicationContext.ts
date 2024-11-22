@@ -96,6 +96,7 @@ class GlobalApplicationContext
       status: alertStatus,
       businessCode,
       type: ErrorMsgTypes.Error,
+      isBottomSheet: true,
       message: '',
     };
 
@@ -155,6 +156,7 @@ class GlobalApplicationContext
     const data: ErrorMessagePayload = {
       type: ErrorMsgTypes.Info,
       message: response || ' Something went wrong, please try again later',
+      isBottomSheet: true,
     };
     this.globalState.getStore().dispatch(showAlertAction(data));
   }
