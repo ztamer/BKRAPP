@@ -1,7 +1,7 @@
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 import { useTheme } from '@/theme';
 import BaseText, { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,7 @@ import { BottomSheetRefType } from '@/types/schemas/types';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type LastYearSchoolNameBottomSheetProps = {
-  options: Array<{ value: number; key: string; arabic_key: string }>;
+  options: Array<{ value: string; key: number }>;
   onChange: (value: { en: string; ar: string }) => void;
   defaultValue?: string;
 };
@@ -62,4 +62,9 @@ const LastYearSchoolNameBottomSheet = forwardRef<
     </BottomSheetContainer>
   );
 });
-export default LastYearSchoolNameBottomSheet;
+export default memo(
+  LastYearSchoolNameBottomSheet,
+  (prev, curr) =>
+    prev.defaultValue === curr.defaultValue &&
+    JSON.stringify(prev.options) === JSON.stringify(curr.options),
+);

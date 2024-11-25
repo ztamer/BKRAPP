@@ -22,12 +22,12 @@ import Animated, {
 
 interface IOptionProps {
   label: string;
-  value: string;
+  value: string | object;
   isSelected: boolean;
   onSelect: () => void;
   renderCustomComponent?: (option: {
     label: string;
-    value: string;
+    value: string | object;
   }) => ReactNode;
   itemStyle?: StyleProp<ViewStyle>;
 }
@@ -106,41 +106,48 @@ const Option: FC<IOptionProps> = ({
   );
 };
 
-interface IAnimatedSelectProps<R extends string> {
+interface IAnimatedSelectProps<R extends string | object> {
   options: Array<{ label: string; value: R }>;
   onChange: (value: R) => void;
-  defaultValue?: R;
+  defaultValue?: R | string;
   renderCustomComponent?: (option: {
     label: string;
-    value: string;
+    value: string | object;
   }) => ReactNode;
   containerStyle?: StyleProp<ViewStyle>;
   itemStyle?: StyleProp<ViewStyle>;
+  customIsSelected?: (option: { label: string; value: R }) => boolean;
 }
 
-const AnimatedSelect = <R extends string>({
+const AnimatedSelect = <R extends string | object>({
   options,
   onChange,
   defaultValue,
   renderCustomComponent,
   containerStyle,
   itemStyle,
+  customIsSelected,
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
   const selectOptions = useMemo(() => options, [JSON.stringify(options)]);
 
+  const isSelected = (option: { label: string; value: R }) => {
+    if (customIsSelected) {
+      return customIsSelected(option);
+    }
+    return selectedOption
+      ? selectedOption === option.value
+      : defaultValue === option.value;
+  };
+
   return (
     <ScrollView contentContainerStyle={[containerStyle]}>
-      {selectOptions.map(option => (
+      {selectOptions.map((option, index) => (
         <Option
-          key={option.value + Math.random().toString(36).substr(2, 9)}
+          key={option.value + index.toString()}
           label={option.label}
           value={option.value}
-          isSelected={
-            selectedOption
-              ? selectedOption === option.value
-              : defaultValue === option.value
-          }
+          isSelected={isSelected(option)}
           onSelect={() => {
             setSelectedOption(option.value);
             onChange(option.value);

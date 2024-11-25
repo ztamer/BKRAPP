@@ -210,7 +210,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     task?.data?.nbr_dependents,
   ]);
 
-  const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
+  const handleCustomEvent = (eventName: string, data?: Record<string, any>) => {
     if (data && eventName !== 'triggerTermsAndConditions')
       setNewReceivedData(data);
     if (customEvents?.[eventName]) customEvents[eventName](data);

@@ -39,8 +39,6 @@ import { moderateScale } from '@/helpers/dim';
 import useOnboardingDataMapper from '@/hooks/onboarding/useOnboardingDataMapper';
 import { tabNavigatorStyles } from '@/navigators/TabNavigator';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
-import { MerchantBranch } from '@/types/schemas/applicantDetailsTypes';
-import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import { isIOS } from '@/helpers/utils';
 import useCalculatorConfig from '@/hooks/onboarding/useCalculatorConfig';
@@ -59,14 +57,11 @@ import MaritalStatusBottomSheet from './BottomSheets/MaritalStatusBottomSheet';
 import TermsAndConditionsBottomSheet from './BottomSheets/TermsAndConditionsBottomSheet';
 import InterestRateBottomSheet from './BottomSheets/InterestRateBottomSheet';
 import EditAddressBottomSheet from './BottomSheets/EditAddressBottomSheet';
-import LastYearSchoolNameBottomSheet from './BottomSheets/LastYearSchoolNameBottomSheet';
-import LastEducationLevelBottomSheet from './BottomSheets/LastEducationLevelBottomSheet';
 import TotalLoanAmountBottomSheet from './BottomSheets/TotalLoanAmountBottomSheet';
 import IndicativeInterestRateSheet from './BottomSheets/IndicativeInterestRateBottomSheet';
 import GoBackBottomSheet from './BottomSheets/GoBackBottomSheet';
 import { useIsFocused } from '@react-navigation/core';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import ApplicantDetailsScreen, {
   ApplicantDetailsInitialValue,
 } from './ApplicantDetailsScreen';
@@ -116,7 +111,6 @@ const LoanSimulationScreen = ({
   ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
   const { isUserAuthenticated } = useCurrentUser();
-  const { isRTL } = useLanguageOrientation();
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -203,11 +197,11 @@ const LoanSimulationScreen = ({
     ? //@ts-ignore-next-line
       t(currentFormTitle, { ns: 'formio' })
     : t('Loan calculator', { ns: 'formio' });
-  const shouldSkipUpload = loanRequest?.incomes
-    ? loanRequest.incomes.length !== 0
-    : task?.data?.calculated_income === 'true';
-  const shouldFetchSchoolsList =
-    currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
+  const shouldSkipUpload =
+    task?.data?.calculated_income !== undefined
+      ? task?.data?.calculated_income === 'true'
+      : loanRequest?.incomes?.length !== 0;
+
   const isValifyStep = currentOnboardingStep === OnboardingForms.VALIFY_FORM;
   const shouldNotGoBackSteps =
     currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0;
@@ -247,19 +241,6 @@ const LoanSimulationScreen = ({
     setMaritalStatus,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
-  const {
-    schoolsList,
-    academicYear,
-    lastAcademicYearId,
-    lastMerchantBranchId,
-    defaultAcademicYears,
-    fetchSchoolsList,
-    handleLastYearSchoolSelection,
-    handleLastEducationLevelSelection,
-  } = useApplicantDetailsSelectData({
-    newReceivedData,
-    setLoanRequestMapper,
-  });
 
   useEffect(() => {
     dispatch(
@@ -290,12 +271,6 @@ const LoanSimulationScreen = ({
     });
     return showTab;
   }, [navigation]);
-
-  useEffect(() => {
-    if (shouldFetchSchoolsList) {
-      fetchSchoolsList();
-    }
-  }, [currentOnboardingStep]);
 
   useEffect(() => {
     dispatch(setFinalLoaderAction(false));
@@ -502,6 +477,10 @@ const LoanSimulationScreen = ({
             loanRequestAdditionalData as ApplicantDetailsInitialValue
           }
           handleCustomEvent={handleCustomEvent}
+          lastEducationLevelBottomSheetRef={lastEducationLevelBottomSheetRef}
+          lastYearSchoolNameBottomSheetRef={lastYearSchoolNameBottomSheetRef}
+          newReceivedData={newReceivedData}
+          setLoanRequestMapper={setLoanRequestMapper}
         />
       </View>
     ) : (
@@ -600,41 +579,6 @@ const LoanSimulationScreen = ({
           }
           governorateList={governorateList}
           updateAddressData={updateAddressData}
-        />
-        <LastYearSchoolNameBottomSheet
-          ref={lastYearSchoolNameBottomSheetRef}
-          onChange={value => {
-            if (value) handleLastYearSchoolSelection(value);
-            setTimeout(() => {
-              lastYearSchoolNameBottomSheetRef?.current?.close();
-            }, 2000);
-          }}
-          defaultValue={lastMerchantBranchId}
-          options={
-            schoolsList
-              ? schoolsList?.map((item: MerchantBranch) => ({
-                  value: item.id,
-                  key: isRTL ? item.branchNameAr : item.branchNameEn,
-                }))
-              : []
-          }
-        />
-        <LastEducationLevelBottomSheet
-          ref={lastEducationLevelBottomSheetRef}
-          defaultValue={lastAcademicYearId?.toString()}
-          onChange={value => {
-            if (value) {
-              handleLastEducationLevelSelection(value);
-            }
-            setTimeout(() => {
-              lastEducationLevelBottomSheetRef?.current?.close();
-            }, 2000);
-          }}
-          options={
-            defaultAcademicYears && defaultAcademicYears.length !== 0
-              ? defaultAcademicYears
-              : academicYear ?? []
-          }
         />
         <TotalLoanAmountBottomSheet
           ref={triggerTotalLoanAmountRef}
