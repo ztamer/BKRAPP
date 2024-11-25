@@ -31,7 +31,7 @@ export const useLoanAlertProps = (
     presentPoorRequiredDocs?: () => void;
   },
 ): Omit<AlertCardProps, 'customStyle'> => {
-  const { t, i18n } = useTranslation(['loan']);
+  const { t, i18n } = useTranslation(['loan', 'common']);
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
@@ -51,7 +51,9 @@ export const useLoanAlertProps = (
       JSON.parse(activeTask.form)?.name !==
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
-      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+      navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t('common:HomeScreen'),
+      });
     } else {
       navigationRef?.current?.navigate(Pages.LOAN_ONBOARDING_REQUEST_DETAILS, {
         loan,
@@ -95,7 +97,13 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.EXPIRED: {
         statusProps.status = AlertCardStatusEnum.EXPIRED;
         statusProps.onButtonPress = () =>
-          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN);
+          navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+            previousScreenName: t('common:HomeScreen'),
+          });
+        break;
+      }
+      case LoanStatusEnum.RESTRICTED_OCCUPATION: {
+        statusProps.status = AlertCardStatusEnum.INFO;
         break;
       }
       case LoanStatusEnum.ASSESSMENT_PRE_APPROVED_AMOUNT:
@@ -169,7 +177,10 @@ export const useLoanAlertProps = (
       case LoanStatusEnum.DOCUMENT_REQUESTED: {
         statusProps.status = AlertCardStatusEnum.UPLOAD;
         statusProps.onButtonPress = () => {
-          if (loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR') {
+          if (
+            loan?.iscoreDetails?.iscoreCustomerCategory === 'POOR' ||
+            loan?.iscoreDetails?.iscoreCustomerCategory === 'NOT_HIT'
+          ) {
             props?.presentPoorRequiredDocs?.();
             return;
           }
@@ -197,8 +208,8 @@ export const useLoanAlertProps = (
             Number(loan?.['principalApprovedAmount']),
             true,
           ),
-          date: loan?.createdDate
-            ? moment(loan.createdDate, 'DD/MM/YYYY HH:mm')
+          date: loan?.iscoreDetails?.createdDate
+            ? moment(loan.iscoreDetails.createdDate, 'DD/MM/YYYY HH:mm')
                 .add(30, 'days')
                 .format('D MMM')
             : '-',

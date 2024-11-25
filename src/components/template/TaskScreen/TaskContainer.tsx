@@ -4,7 +4,6 @@ import { View } from 'react-native';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
-import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { setTaskDataToBeSubmittedAction } from '@/store/localStore/userIdentityStore/action';
 import { TaskView } from '@/components/molecules';
 import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
@@ -42,8 +41,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
     BusinessProcessModule.selectors.getProcessTaskSelector,
   );
 
-  const { handleChangeEmailOrPhone } = useOTPChallengeMethods();
-
   useEffect(() => {
     if (task?.processInstanceId) {
       dispatch(
@@ -56,27 +53,36 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
   }, [task]);
 
   const submit = (data: Record<string, any>) => {
-    if (data.form_updated_marital_status === data.form_marital_status) {
-      delete data['form_updated_marital_status'];
-    }
-    if (data.form_updated_street === data.form_street) {
-      delete data['form_updated_street'];
-    }
-    if (data.form_updated_police_station === data.form_police_station) {
-      delete data['form_updated_police_station'];
-    }
-    if (data.form_updated_governorate === data.form_governorate) {
-      delete data['form_updated_governorate'];
-    }
-    if (
-      data.form_marital_status &&
-      !Object.values(MARITAL_STATUSES).includes(
-        data.form_marital_status as MARITAL_STATUSES,
-      )
-    ) {
-      data['form_marital_status'] = mapMaritalStatus(
-        data.form_marital_status as string,
-      );
+    //TODO: move elsewhere
+    try {
+      if (data.form_updated_marital_status === data.form_marital_status) {
+        delete data['form_updated_marital_status'];
+      }
+      if (data.form_updated_street === data.form_street) {
+        delete data['form_updated_street'];
+      }
+      if (data.form_updated_police_station === data.form_police_station) {
+        delete data['form_updated_police_station'];
+      }
+      if (data.form_updated_governorate === data.form_governorate) {
+        delete data['form_updated_governorate'];
+      }
+      if (
+        data.form_marital_status &&
+        !Object.values(MARITAL_STATUSES).includes(
+          data.form_marital_status as MARITAL_STATUSES,
+        )
+      ) {
+        data['form_marital_status'] = mapMaritalStatus(
+          data.form_marital_status as string,
+        );
+      }
+      if (data.skip_container?.skip) {
+        delete data['skip_container'];
+        data['skip'] = true;
+      }
+    } catch (error) {
+      console.error('error in submit: task container: ', error);
     }
 
     if (complete) {
@@ -130,20 +136,6 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
           parsedForm.name === OnboardingForms.APPLICANT_DETAILS_V0 ||
           parsedForm.name === OnboardingForms.CUSTOMER_ADDITIONAL_DETAILS_FORM
         ) {
-          const field =
-            parsedForm.name === OnboardingForms.REGISTRATION_FORM
-              ? 'phone'
-              : 'email';
-
-          const value: string =
-            // eslint-disable-next-line no-nested-ternary
-            parsedForm.name === OnboardingForms.REGISTRATION_FORM
-              ? data.form_mobile_number
-              : data?.form_email
-              ? data?.form_email
-              : task?.data?.form_email;
-
-          handleChangeEmailOrPhone(field, value);
           dispatch(setTaskDataToBeSubmittedAction(data));
         }
       }

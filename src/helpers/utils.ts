@@ -135,3 +135,25 @@ export function formatCurrency(
     maximumFractionDigits: 0,
   }).format(Math.floor(amount));
 }
+type ExtractedParts = {
+  prefix: string;
+  number: number;
+};
+
+const extractParts = (str: string): ExtractedParts => {
+  const match = str.match(/^(\D+)(\d+)?$/);
+  return {
+    prefix: match?.[1]?.trim() || '',
+    number: parseInt(match?.[2] || '0', 10),
+  };
+};
+//Helper function that compare string based on the string part and the number part ex: Grade 1, Grade 2
+export const sortByPrefixAndNumber = (a: string, b: string): number => {
+  const partA = extractParts(a);
+  const partB = extractParts(b);
+
+  const prefixComparison = partA.prefix.localeCompare(partB.prefix);
+  if (prefixComparison !== 0) return prefixComparison;
+
+  return partA.number - partB.number;
+};

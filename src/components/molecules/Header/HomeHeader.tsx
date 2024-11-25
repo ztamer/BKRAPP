@@ -3,7 +3,7 @@ import { StyleSheet, TouchableWithoutFeedback, View } from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
-import { isIOS, isRTL } from '@/helpers/utils';
+import { isIOS } from '@/helpers/utils';
 import Animated, {
   clamp,
   SharedValue,
@@ -17,6 +17,7 @@ import { Pages } from '@/enums/Pages';
 import { useNavigation } from '@react-navigation/native';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface HomeHeaderProps {
   scroll?: SharedValue<number>;
@@ -29,7 +30,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
-        height: clamp(scroll.value - (isIOS ? 80 : 90), 0, 80),
+        height: clamp(scroll.value - (isIOS ? 105 : 90), 0, 80),
       }) ||
       {}
     );
@@ -37,6 +38,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const { images, layout, gutters } = useTheme();
   const navigation =
     useNavigation<StackNavigationProp<ApplicationStackParamList>>();
+
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <View
@@ -87,6 +90,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
               onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
               <View
                 style={{
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 5 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 5,
                   elevation: 5,
                   borderRadius: 50,
                 }}>
@@ -102,6 +109,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             style={{ elevation: 5 }}>
             <View
               style={{
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 5 },
+                shadowOpacity: 0.1,
+                shadowRadius: 5,
                 elevation: 5,
                 borderRadius: 50,
               }}>

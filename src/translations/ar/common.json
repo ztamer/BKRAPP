@@ -108,7 +108,9 @@
       "section3": "مع الوثائق التالية:",
       "section4": "بطاقة الرقم القومي سارية ",
       "section5": "Original school payment request",
-      "section6": "Loan supporting documents"
+      "section6": "Loan supporting documents",
+      "section7": "شهادة الخلاص",
+      "section8": "شهادة الإقامة"
     },
     "modal": {
       "title": "Original school payment req.",
@@ -154,15 +156,69 @@
   },
   "process_error_screen": {
     "criteria": {
-      "title": "Sorry we are unable to approve your loan at present.",
+      "title": "نعتذر، لا يمكننا الموافقة على قرضك في الوقت الحالي.",
       "body": {
-        "section1": "You have not met all required criteria. Please reapply within 6 months."
+        "section1": "لم تستكمل كافة المعايير المطلوبة في الوقت الحالي. يُرجى إعادة التقديم خلال 6 أشهر."
       }
     },
     "INVALID_AGE": {
       "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
       "body": {
         "section1": "أنت الآن أقل من السن الأدنى المطلوب للتقدم بطلب للحصول على قرض. يمكنك إعادة التقدم بطلبك عندما تبلغ 30 عامًا!"
+      }
+    },
+    "blocked": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "أنت محظور!"
+      }
+    },
+    "niid": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "رقم هويتك الوطنية مُستخدم"
+      }
+    },
+    "phone_number": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "رقم هاتفك مستخدم."
+      }
+    },
+    "account_exist": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "رقم هويتك الوطنية غير صالح!"
+      }
+    },
+    "governorate_blacklist": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "محافظتك مدرجة في القائمة السوداء!"
+      }
+    },
+    "nid_not_valid": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "رقم هويتك الوطنية غير صالح!"
+      }
+    },
+    "user_already_exist": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "لديك حساب بالفعل"
+      }
+    },
+    "aml_blacklist": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "أنت محظور!"
+      }
+    },
+    "customer_blacklist": {
+      "title": "نأسف، لا يمكننا الاستمرار في طلب القرض الخاص بك الآن.",
+      "body": {
+        "section1": "أنت محظور!"
       }
     }
   },
@@ -228,5 +284,6 @@
   "New to school": "جديد",
   "YOU_CANT_GO_BACK": "لا يمكنك العودة",
   "YOU_CANT_GO_BACK_DESCRIPTION": "لا يمكنك العودة إلى الخطوة السابقة",
-  "ALREADY_HAVE_LOAN_REQUEST": "لديك طلب قرض مرتبط بنفس الجهاز! يرجى تسجيل الدخول إلى حسابك."
+  "ALREADY_HAVE_LOAN_REQUEST": "لديك طلب قرض مرتبط بنفس الجهاز! يرجى تسجيل الدخول إلى حسابك.",
+  "ERROR": "خطأ"
 }

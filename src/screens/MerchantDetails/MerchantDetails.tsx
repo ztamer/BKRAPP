@@ -15,7 +15,7 @@ import { BottomSheetContainer, SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isIOS } from '@/helpers/utils';
+import { isIOS, sortByPrefixAndNumber } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import {
@@ -185,7 +185,7 @@ function MerchantDetailsScreen({
         key: curriculum.id,
         value: isRTL ? curriculum.nameAr : curriculum.nameEn,
       }))
-      ?.sort((a, b) => a.value.localeCompare(b.value)) ?? [];
+      ?.sort((a, b) => sortByPrefixAndNumber(a.value, b.value)) ?? [];
 
   const academicYears = merchantBranchDetails?.curriculumConfig
     ?.find(
@@ -201,7 +201,7 @@ function MerchantDetailsScreen({
         ? academicYear.academicYear.nameAr
         : academicYear.academicYear.nameEn,
     }))
-    ?.sort((a, b) => a.value.localeCompare(b.value));
+    ?.sort((a, b) => sortByPrefixAndNumber(a.value, b.value));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(
@@ -312,14 +312,24 @@ function MerchantDetailsScreen({
     if (activeLoans?.length) {
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName:
+          i18next.language === Languages.AR
+            ? merchantBranchDetails?.displayNameAr
+            : merchantBranchDetails?.displayNameEn,
+      });
       return;
     }
 
     if (!isUserDeviceActive) {
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {});
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName:
+          i18next.language === Languages.AR
+            ? merchantBranchDetails?.displayNameAr
+            : merchantBranchDetails?.displayNameEn,
+      });
       return;
     }
 

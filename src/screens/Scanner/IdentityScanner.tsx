@@ -40,6 +40,7 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneScanning: true,
+        previousScreenName: t('common:APPLICANT_DETAILS'),
       });
     }, 500);
   };

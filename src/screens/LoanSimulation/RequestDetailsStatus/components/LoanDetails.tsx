@@ -25,6 +25,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 
 export default function LoanDetailsItem() {
+  const { colors } = useTheme();
   const loanRequest = useSelector(getLoanRequestSelector);
   const calculatorConfigSelecor = useSelector(getCalculatorSelector);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
@@ -102,7 +103,7 @@ export default function LoanDetailsItem() {
                 handleTotalAmountInfo();
               }}
               style={[{ alignSelf: 'center' }]}>
-              <InfoIcon height={15} width={15} />
+              <InfoIcon height={15} width={15} color={colors.primary} />
             </TouchableOpacity>
           </View>
           <Text style={styles.valueDetails}>
@@ -125,7 +126,7 @@ export default function LoanDetailsItem() {
                 handleIntersetRate();
               }}
               style={{ alignSelf: 'center' }}>
-              <InfoIcon height={15} width={15} />
+              <InfoIcon height={15} width={15} color={colors.primary} />
             </TouchableOpacity>
           </View>
           <Text style={styles.valueDetails}>

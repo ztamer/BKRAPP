@@ -117,7 +117,9 @@
       "section3": "with the following documents:",
       "section4": "Valid personal National ID",
       "section5": "Original school payment request",
-      "section6": "Loan supporting documents"
+      "section6": "Loan supporting documents",
+      "section7": "Original proof of payment",
+      "section8": "Proof of residency"
     },
     "modal": {
       "title": "Original school payment req.",
@@ -286,5 +288,6 @@
   "Street address is required": "Street address is required",
   "YOU_CANT_GO_BACK": "You can't go back",
   "YOU_CANT_GO_BACK_DESCRIPTION": "you can’t return to the previous step",
-  "ALREADY_HAVE_LOAN_REQUEST": "You have a loan request associated to the same device! please login to your account."
+  "ALREADY_HAVE_LOAN_REQUEST": "You have a loan request associated to the same device! please login to your account.",
+  "ERROR": "Error"
 }

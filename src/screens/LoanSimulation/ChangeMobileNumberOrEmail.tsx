@@ -21,17 +21,16 @@ const ChangeMobileNumberOrEmail = ({
   const {
     otpType,
     handleChangeEmailOrPhone,
-    otpPhone,
-    otpEmail,
+    recipient,
     handleRecipientChange,
   } = useOTPChallengeMethods();
 
-  const [mobileNumber, setMobileNumber] = useState<string>(otpPhone ?? '');
-  const [email, setEmail] = useState<string>(otpEmail ?? '');
+  const [mobileNumber, setMobileNumber] = useState<string>(recipient ?? '');
+  const [email, setEmail] = useState<string>(recipient ?? '');
   const [submitting, setSubmitting] = useState<boolean>(false);
   const dispatch = useDispatch();
 
-  const isMobileEdit = otpType === 'phone';
+  const isMobileEdit = otpType === 'SMS';
 
   // Function to validate the mobile number or email
   const isValidInput = (mobileEdit: boolean, value: string) => {
@@ -44,17 +43,27 @@ const ChangeMobileNumberOrEmail = ({
   // computed
   useEffect(() => {
     if (isValidInput(isMobileEdit, isMobileEdit ? mobileNumber : email)) {
-      handleChangeEmailOrPhone(otpType, isMobileEdit ? mobileNumber : email);
+      handleChangeEmailOrPhone();
     }
   }, [mobileNumber, email]);
 
-  const handleSubmittion = () => {
-    handleRecipientChange(() => {
-      setSubmitting(false);
-      setTimeout(() => {
-        navigation.goBack();
-        dispatch(toggleOtpModalAction(true));
-      }, 500);
+  const handleSubmittion = ({
+    newPhoneNumber,
+    newEmail,
+  }: {
+    newPhoneNumber?: string;
+    newEmail?: string;
+  }) => {
+    handleRecipientChange({
+      email: newEmail,
+      phoneNumber: newPhoneNumber,
+      cb: () => {
+        setSubmitting(false);
+        setTimeout(() => {
+          navigation.goBack();
+          dispatch(toggleOtpModalAction(true));
+        }, 500);
+      },
     });
   };
 
@@ -132,7 +141,10 @@ const ChangeMobileNumberOrEmail = ({
           <BaseButton
             onPress={() => {
               setSubmitting(true);
-              handleSubmittion();
+              handleSubmittion({
+                newEmail: isMobileEdit ? undefined : email,
+                newPhoneNumber: isMobileEdit ? mobileNumber : undefined,
+              });
             }}
             isLoading={submitting}
             width={layout.fullWidth}

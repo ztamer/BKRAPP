@@ -3,6 +3,8 @@ import { useTheme } from '@/theme';
 import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
 import FontFamilyType from '@/enums/FontFamily';
 import { FontColors } from '@/types/theme/fonts';
+import { isIOS } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export enum TextVariant {
   H1 = 'H1',
@@ -49,6 +51,8 @@ export function BaseText({
   ...textProps
 }: PropsType) {
   const { fonts } = useTheme();
+
+  const { isRTL } = useLanguageOrientation();
 
   const fontFamily = useMemo(() => {
     switch (weight) {
@@ -166,6 +170,8 @@ export function BaseText({
             fontFamily,
             ...textStyles,
             ...textAlignStyle,
+            ...(isRTL && isIOS && { textAlign: 'right' }),
+
             backgroundColor: line === 'through' ? 'white' : 'transparent',
           },
           style,
