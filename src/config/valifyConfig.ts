@@ -1,4 +1,5 @@
 import i18next from 'i18next/index';
+import * as env from '../../env.json';
 
 export const OCR_LAUNCHING_PARAMS = {
   access_token: null,
@@ -11,8 +12,10 @@ export const OCR_LAUNCHING_PARAMS = {
   capture_only_mode: false,
   headers: {},
   enable_logging: true,
+  document_verification: env.VALIFY_VERIFICATION,
   document_verification_plus: true,
   advanced_confidence: true,
+  primaryColor: '#006A73',
 };
 
 export const FACEMATCH_PARAMS = {
