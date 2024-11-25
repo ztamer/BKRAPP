@@ -18,6 +18,7 @@ import { LogLevel, OneSignal } from 'react-native-onesignal';
 import env from '../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 import * as AppInfoService from '@/services/appInfo';
+import { ScrollProvider } from './store/ScrollContext';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -57,16 +58,18 @@ function App() {
   return (
     <BiometricProvider>
       <SafeAreaProvider>
-        <GestureHandlerRootView style={[{ flex: 1 }]}>
-          <ThemeProvider storage={storage}>
-            <Provider store={store}>
-              <BottomSheetModalProvider>
-                <ApplicationNavigator />
-                <GlobalLoader />
-              </BottomSheetModalProvider>
-            </Provider>
-          </ThemeProvider>
-        </GestureHandlerRootView>
+        <ScrollProvider>
+          <GestureHandlerRootView style={[{ flex: 1 }]}>
+            <ThemeProvider storage={storage}>
+              <Provider store={store}>
+                <BottomSheetModalProvider>
+                  <ApplicationNavigator />
+                  <GlobalLoader />
+                </BottomSheetModalProvider>
+              </Provider>
+            </ThemeProvider>
+          </GestureHandlerRootView>
+        </ScrollProvider>
       </SafeAreaProvider>
     </BiometricProvider>
   );

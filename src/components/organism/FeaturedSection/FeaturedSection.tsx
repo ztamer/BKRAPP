@@ -23,11 +23,6 @@ import {
   ViewStyle,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import Animated, {
-  Easing,
-  FadeInLeft,
-  FadeOutLeft,
-} from 'react-native-reanimated';
 
 type FeaturedProps = {
   onPress: (item: any) => void;
@@ -53,22 +48,15 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
   const handleEndReached = () => {};
 
   const renderFeaturedItem: ListRenderItem<any> = ({ item }) => (
-    <Animated.View
-      entering={FadeInLeft.delay(300)
-        .duration(300)
-        .easing(Easing.inOut(Easing.quad))}
-      exiting={FadeOutLeft.delay(300)
-        .duration(300)
-        .easing(Easing.inOut(Easing.quad))}>
-      <DescribedIllustration
-        direction={Direction.HORIZONTAL}
-        key={item.id}
-        item={item}
-        navigateToDetails={() => {
-          onPress(item);
-        }}
-      />
-    </Animated.View>
+    <DescribedIllustration
+      direction={Direction.HORIZONTAL}
+      key={item.id}
+      item={item}
+      navigateToDetails={() => {
+        onPress(item);
+      }}
+      withAnimation
+    />
   );
 
   if (!features && !featuresLoading) return null;
