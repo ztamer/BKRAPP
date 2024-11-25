@@ -140,6 +140,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         nbr_dependents: task?.data?.nbr_dependents || 0,
         form_marital_status:
           ocrResult.maritalStatus || task?.data?.form_marital_status || '',
+        valify_marital_status:
+          ocrResult.maritalStatus || task?.data?.form_marital_status || '',
       }));
       dispatch(clearUserDataAction());
     }
@@ -210,7 +212,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     task?.data?.nbr_dependents,
   ]);
 
-  const handleCustomEvent = (eventName: string, data: Record<string, any>) => {
+  const handleCustomEvent = (eventName: string, data?: Record<string, any>) => {
     if (data && eventName !== 'triggerTermsAndConditions')
       setNewReceivedData(data);
     if (customEvents?.[eventName]) customEvents[eventName](data);

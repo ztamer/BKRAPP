@@ -41,7 +41,7 @@ export default function RequestDetailsLimeBranch({
 }: {
   navigation: any;
 }) {
-  const { fonts, layout, gutters } = useTheme();
+  const { fonts, layout, gutters, colors } = useTheme();
   const loanRequest: LoanRequest = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
 
@@ -149,7 +149,7 @@ export default function RequestDetailsLimeBranch({
                 originalSchoolPaymentRef?.current?.present();
               }}
               style={{ alignSelf: 'center' }}>
-              <InfoIcon height={15} width={15} />
+              <InfoIcon height={15} width={15} color={colors.primary} />
             </TouchableOpacity>
           </View>
 
@@ -181,7 +181,7 @@ export default function RequestDetailsLimeBranch({
                   supportingDocsBottomSheetRef?.current?.present();
                 }}
                 style={{ alignSelf: 'center' }}>
-                <InfoIcon height={15} width={15} />
+                <InfoIcon height={15} width={15} color={colors.primary} />
               </TouchableOpacity>
             </View>
           )}

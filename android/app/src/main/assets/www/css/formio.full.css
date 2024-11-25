@@ -3586,10 +3586,11 @@ dialog.fixed {
   background-color: #fff;
 }
 
-[dir="ltr"] .has-feedback .form-control {
+.has-feedback .form-control {
   padding-right: 10px;
 }
 [dir="rtl"] .has-feedback .form-control {
+  padding-right: 0;
   padding-left: 10px;
 }
 

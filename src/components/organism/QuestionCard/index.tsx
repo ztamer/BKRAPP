@@ -7,6 +7,14 @@ import BaseText, {
 } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import Animated, {
+  Extrapolate,
+  interpolate,
+  useAnimatedStyle,
+  withSpring,
+} from 'react-native-reanimated';
+import { SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
+import { useScrollY } from '@/store/ScrollContext';
 
 interface IQuestionCardProps {
   title: string;
@@ -14,6 +22,7 @@ interface IQuestionCardProps {
   buttonText: string;
   onButtonPress?: () => void;
   buttonStyle?: StyleProp<ViewStyle>;
+  withAnimation?: boolean;
 }
 export default function QuestionCard({
   title,
@@ -21,12 +30,50 @@ export default function QuestionCard({
   buttonText,
   onButtonPress,
   buttonStyle,
+  withAnimation = false,
 }: IQuestionCardProps) {
   const { fonts, layout, backgrounds, gutters, borders } = useTheme();
   const { isRTL } = useLanguageOrientation();
+  const scrollY = useScrollY();
+
+  const faqAnimation = useAnimatedStyle(() => {
+    const triggerScroll = SCREEN_HEIGHT * 0.85;
+
+    const translateY = interpolate(
+      scrollY.value,
+      [triggerScroll - 50, triggerScroll],
+      [20, 0],
+      Extrapolate.CLAMP,
+    );
+
+    const scale = interpolate(
+      scrollY.value,
+      [triggerScroll - 100, triggerScroll],
+      [0.8, 1],
+      Extrapolate.CLAMP,
+    );
+
+    return {
+      transform: [
+        { translateY: withSpring(translateY, { damping: 12, stiffness: 80 }) },
+        { scale },
+      ],
+      opacity: interpolate(
+        scrollY.value,
+        [triggerScroll - 100, triggerScroll],
+        [0.5, 1],
+        Extrapolate.CLAMP,
+      ),
+    };
+  });
 
   return (
-    <View style={[layout.flex_1, { gap: moderateScale(16) }]}>
+    <Animated.View
+      style={[
+        layout.flex_1,
+        { gap: moderateScale(16) },
+        withAnimation && faqAnimation,
+      ]}>
       <View style={[layout.flex_1, { gap: moderateScale(8) }]}>
         <BaseText style={[fonts.size_20]} color={'dark'}>
           {title}
@@ -56,6 +103,6 @@ export default function QuestionCard({
           {buttonText}
         </BaseText>
       </TouchableOpacity>
-    </View>
+    </Animated.View>
   );
 }

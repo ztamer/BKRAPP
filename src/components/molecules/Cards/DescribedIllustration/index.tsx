@@ -7,6 +7,11 @@ import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import Animated, {
+  Easing,
+  FadeInLeft,
+  FadeOutLeft,
+} from 'react-native-reanimated';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -18,11 +23,13 @@ interface ClauseProps {
   // fullName?: boolean;
   direction: Direction;
   item?: MerchantBranchDto;
+  withAnimation?: boolean;
 }
 const DescribedIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
   direction,
   item,
+  withAnimation = false,
 }) => {
   const { fonts, layout, borders, backgrounds, gutters } = useTheme();
   const { handleFetch, imageData, loading } = useFetchImage();
@@ -89,7 +96,21 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
         isHorizontal ? styles.containerHorizontal : styles.containerVertical,
         { elevation: 7 },
       ]}>
-      <View
+      <Animated.View
+        entering={
+          withAnimation
+            ? FadeInLeft.delay(500)
+                .duration(1000)
+                .easing(Easing.inOut(Easing.quad))
+            : undefined
+        }
+        exiting={
+          withAnimation
+            ? FadeOutLeft.delay(500)
+                .duration(1000)
+                .easing(Easing.inOut(Easing.quad))
+            : undefined
+        }
         style={[
           layout.flex_1,
           { alignItems: 'center' },
@@ -140,7 +161,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
             {isRTL ? item?.branchNameAr : item?.branchNameEn}
           </Text>
         </View>
-      </View>
+      </Animated.View>
     </TouchableOpacity>
   );
 };

@@ -15,7 +15,17 @@ import { useTheme } from '@/theme';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { FormikProvider, useFormik } from 'formik';
-import { FC, useEffect, useState } from 'react';
+import {
+  Dispatch,
+  FC,
+  memo,
+  RefObject,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ScrollView,
@@ -26,6 +36,11 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
+import LastEducationLevelBottomSheet from './BottomSheets/LastEducationLevelBottomSheet';
+import LastYearSchoolNameBottomSheet from './BottomSheets/LastYearSchoolNameBottomSheet';
+import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
+import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import * as _ from 'lodash';
 
 export type ApplicantDetailsInitialValue = {
   form_dependent_isNew: boolean;
@@ -44,19 +59,39 @@ export type ApplicantDetailsInitialValue = {
 
 interface IApplicantDetailsProps {
   initialValues: ApplicantDetailsInitialValue;
-  handleCustomEvent: (eventName: string, data: Record<string, any>) => void;
-  //   isSingle?: boolean;
+  handleCustomEvent: (eventName: string, data?: Record<string, any>) => void;
+  lastYearSchoolNameBottomSheetRef: RefObject<BottomSheetModalMethods>;
+  lastEducationLevelBottomSheetRef: RefObject<BottomSheetModalMethods>;
+  newReceivedData: Record<string, any> | undefined;
+  setLoanRequestMapper: Dispatch<SetStateAction<Record<string, any>>>;
 }
 
 const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   initialValues,
   handleCustomEvent,
+  lastYearSchoolNameBottomSheetRef,
+  lastEducationLevelBottomSheetRef,
+  newReceivedData,
+  setLoanRequestMapper,
 }) => {
   const { t } = useTranslation<any>('formio');
   const dispatch = useDispatch();
   const { isRTL } = useLanguageOrientation();
   const { colors, layout, gutters, backgrounds } = useTheme();
   useBlockNavigation(false);
+  const {
+    schoolsList,
+    academicYear,
+    lastAcademicYearId,
+    lastMerchantBranchId,
+    defaultAcademicYears,
+    fetchSchoolsList,
+    handleLastYearSchoolSelection,
+    handleLastEducationLevelSelection,
+  } = useApplicantDetailsSelectData({
+    newReceivedData,
+    setLoanRequestMapper,
+  });
 
   const [lastMerchantBranchIdError, setLastMerchantBranchIdError] = useState<
     string | undefined
@@ -85,15 +120,48 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     form_dependent_studentId,
   } = initialValues;
 
+  const lastYearSchoolOptions = useMemo(
+    () =>
+      schoolsList
+        ? schoolsList?.map(item => ({
+            value: item.id,
+            key: isRTL ? item.branchNameAr : item.branchNameEn,
+          }))
+        : [],
+    [schoolsList],
+  );
+
+  const handleLastYearSchoolChange = useCallback(
+    (value: { en: string; ar: string }) => {
+      if (value) handleLastYearSchoolSelection(value);
+      setTimeout(() => {
+        lastYearSchoolNameBottomSheetRef?.current?.close();
+      }, 2000);
+    },
+    [handleLastYearSchoolSelection],
+  );
+
+  const handleLastEducationLevelChange = useCallback(
+    (value: { en: string; ar: string }) => {
+      if (value) {
+        handleLastEducationLevelSelection(value);
+      }
+      setTimeout(() => {
+        lastEducationLevelBottomSheetRef?.current?.close();
+      }, 2000);
+    },
+    [handleLastEducationLevelSelection],
+  );
+
   const formSchema = (isNewToSchool: boolean, isOtherSchool: boolean) => {
     return Yup.object().shape({
       dependent_first_name: Yup.string()
         .nullable(false)
-        .matches(/^[\p{L}]+$/u, t('First name should only contain letters.'))
+        .matches(/^[\p{L} ]+$/u, t('First name should only contain letters.'))
         .required(t('Please enter the applicant’s first name.')),
       dependent_last_name: Yup.string()
         .nullable(false)
-        .matches(/^[\p{L}]+$/u, t('Last name should only contain letters.'))
+        .matches(/^[\p{L} ]+$/u, t('Last name should only contain letters.'))
         .required(t('Please enter the applicant’s last name')),
       lastAcademicYearId: Yup.string().when([], {
         is: () => !isNewToSchool,
@@ -206,6 +274,12 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   };
 
   useEffect(() => {
+    if (!(schoolsList && schoolsList.length)) {
+      fetchSchoolsList();
+    }
+  }, []);
+
+  useEffect(() => {
     if (form_dependent_lastMerchantBranchId) {
       formik.setFieldValue(
         'lastMerchantBranchId',
@@ -315,7 +389,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                 true,
               );
               formik.validateField('lastMerchantBranchId');
-              handleCustomEvent('lastYearSchoolNameBottomSheet', initialValues);
+              handleCustomEvent('lastYearSchoolNameBottomSheet');
               formik.setFieldTouched('lastMerchantBranchId', true);
             }}>
             <BaseText
@@ -403,10 +477,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                     true,
                   );
                   formik.validateField('lastAcademicYearId');
-                  handleCustomEvent(
-                    'lastEducationLevelBottomSheet',
-                    initialValues,
-                  );
+                  handleCustomEvent('lastEducationLevelBottomSheet');
                   formik.setFieldTouched('lastAcademicYearId', true);
                 }}>
                 <BaseText
@@ -496,6 +567,24 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           {t('Email verification will be required.')}
         </BaseText>
       </View>
+
+      <LastYearSchoolNameBottomSheet
+        ref={lastYearSchoolNameBottomSheetRef}
+        onChange={handleLastYearSchoolChange}
+        defaultValue={lastMerchantBranchId}
+        //@ts-ignore-next-line
+        options={lastYearSchoolOptions}
+      />
+      <LastEducationLevelBottomSheet
+        ref={lastEducationLevelBottomSheetRef}
+        defaultValue={lastAcademicYearId?.toString()}
+        onChange={handleLastEducationLevelChange}
+        options={
+          defaultAcademicYears && defaultAcademicYears.length !== 0
+            ? defaultAcademicYears
+            : academicYear ?? []
+        }
+      />
     </ScrollView>
   );
 };
@@ -516,4 +605,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ApplicantDetailsScreen;
+export default memo(
+  ApplicantDetailsScreen,
+  (prev, curr) =>
+    _.isEqual(prev.initialValues, curr.initialValues) &&
+    _.isEqual(prev.newReceivedData, curr.newReceivedData),
+);
