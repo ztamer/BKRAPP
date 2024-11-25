@@ -169,6 +169,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             onButtonPress={() =>
               navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
             }
+            withAnimation
           />
           <QuestionCard
             title={t('entity_not_found_title')}
@@ -176,6 +177,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             buttonText={t('entity_not_found_button_text')}
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+            withAnimation
           />
           <Spacer height={moderateScale(120)} />
         </View>

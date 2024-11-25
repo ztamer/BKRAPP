@@ -1,7 +1,7 @@
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 import { useTheme } from '@/theme';
 import BaseText, { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useTranslation } from 'react-i18next';
@@ -62,4 +62,9 @@ const LastEducationLevelBottomSheet = forwardRef<
     </BottomSheetContainer>
   );
 });
-export default LastEducationLevelBottomSheet;
+export default memo(
+  LastEducationLevelBottomSheet,
+  (prev, curr) =>
+    prev.defaultValue === curr.defaultValue &&
+    JSON.stringify(prev.options) === JSON.stringify(curr.options),
+);

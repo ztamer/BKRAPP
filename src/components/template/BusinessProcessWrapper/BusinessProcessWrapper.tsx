@@ -4,12 +4,10 @@ import type { ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
 import { GreetingSection } from '@/components/organism';
 import React, { forwardRef } from 'react';
-import Animated, {
-  useAnimatedScrollHandler,
-  useSharedValue,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { isIOS } from '@/helpers/utils';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
+import { useScrollY } from '@/store/ScrollContext';
 
 interface BusinessProcessWrapperProps {
   children: ReactNode;
@@ -39,17 +37,17 @@ const BusinessProcessWrapper = forwardRef<
     ref,
   ) => {
     const { layout, gutters, backgrounds } = useTheme();
-    const translationY = useSharedValue(0);
+    const scrollY = useScrollY();
 
     const scrollHandler = useAnimatedScrollHandler(event => {
-      translationY.value = event.contentOffset.y;
+      scrollY.value = event.contentOffset.y;
     });
 
     const renderHeader = (showGreetingHeader: boolean) => {
       if (showGreetingHeader) {
         return (
           <>
-            <HomeHeader showSearchBtn={showSearchBtn} scroll={translationY} />
+            <HomeHeader showSearchBtn={showSearchBtn} scroll={scrollY} />
             <GreetingSection
               isHomeScreen={isHomeScreen}
               isProfileScreen={isProfileScreen}
@@ -78,6 +76,7 @@ const BusinessProcessWrapper = forwardRef<
           <Animated.ScrollView
             ref={ref}
             onScroll={scrollHandler}
+            scrollEventThrottle={16}
             showsVerticalScrollIndicator={false}
             style={[
               layout.fullHeight,

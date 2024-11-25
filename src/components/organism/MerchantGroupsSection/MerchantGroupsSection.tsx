@@ -16,10 +16,12 @@ import { ArrowLineRight } from '@/components/atoms/Icons';
 import { useIsFocused } from '@react-navigation/native';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import Animated, {
-  Easing,
-  FadeInRight,
-  FadeOutRight,
+  Extrapolate,
+  interpolate,
+  useAnimatedStyle,
 } from 'react-native-reanimated';
+import { useScrollY } from '@/store/ScrollContext';
+import { SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
@@ -34,12 +36,16 @@ const MerchantGroupsSection = ({
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
   const { isRTL } = useLanguageOrientation();
-  const merchantCategories = useSelector(selectMerchantCategoriesList);
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+  const scrollY = useScrollY();
+
   const [merchantTypes, setMerchantTypes] = useState<
     IMerchantType[] | undefined
   >();
-  const dispatch = useDispatch();
-  const isFocused = useIsFocused();
+
+  const merchantCategories = useSelector(selectMerchantCategoriesList);
+
   useEffect(() => {
     if (!merchantCategories) {
       dispatch(getMerchantCategoriesAction());
@@ -47,6 +53,7 @@ const MerchantGroupsSection = ({
       setMerchantTypes(merchantCategories);
     }
   }, [merchantCategories, isFocused]);
+
   const handleSelectCategory = (id: IMerchantType) => {
     onPress(id);
   };
@@ -67,15 +74,41 @@ const MerchantGroupsSection = ({
     }
   };
 
+  const MerchantGroupsAnimation = useAnimatedStyle(() => {
+    const triggerScroll = SCREEN_HEIGHT * 0.28;
+
+    const translateY = interpolate(
+      scrollY.value,
+      [triggerScroll - 100, triggerScroll],
+      [10, 0],
+      Extrapolate.CLAMP,
+    );
+
+    const rotate = interpolate(
+      scrollY.value,
+      [triggerScroll - 100, triggerScroll],
+      [-5, 0], // Start rotated at 45 degrees
+      Extrapolate.CLAMP,
+    );
+
+    const opacity = interpolate(
+      scrollY.value,
+      [triggerScroll - 100, triggerScroll],
+      [0, 1],
+      Extrapolate.CLAMP,
+    );
+
+    return {
+      transform: [
+        { translateY },
+        { rotate: `${rotate}deg` }, // Apply rotation
+      ],
+      opacity,
+    };
+  });
+
   return (
-    <Animated.View
-      style={[layout.flex_1, style]}
-      entering={FadeInRight.delay(500)
-        .duration(300)
-        .easing(Easing.inOut(Easing.quad))}
-      exiting={FadeOutRight.delay(500)
-        .duration(300)
-        .easing(Easing.inOut(Easing.quad))}>
+    <View style={[layout.flex_1, style]}>
       {withTitle && (
         <BaseText
           variant={TextVariant.XL}
@@ -95,56 +128,58 @@ const MerchantGroupsSection = ({
           marginTop: 20,
         }}>
         {merchantTypes?.map(item => (
-          <TouchableOpacity
-            key={item.id}
-            onPress={() => handleSelectCategory(item)}
-            style={[
-              borders.rounded_20,
-              {
-                width: Dim.getFullWidth() / 2 - moderateScale(26),
-                height: Dim.getFullWidth() / 2 - moderateScale(26),
-                backgroundColor: '#E3DAD6',
-                flexDirection: 'row',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-              },
-            ]}>
-            <View style={[layout.flex_1, layout.justifyBetween]}>
-              <View
-                style={[
-                  layout.row,
-                  layout.justifyBetween,
-                  gutters.padding_10,
-                  { alignItems: 'center' },
-                  isRTL && { flexDirection: 'row-reverse' },
-                ]}>
-                <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
-                  {item?.title?.[i18next.language as 'fr' | 'ar'] ??
-                    item?.title?.[Languages.AR]}
-                </BaseText>
-                <ArrowLineRight scaleX={isRTL ? -1 : 1} />
-              </View>
-              <View
-                style={{
-                  flex: 1,
-                  justifyContent: 'flex-end',
-                  alignItems: isRTL ? 'flex-start' : 'flex-end',
-                }}>
-                <ImageVariant
-                  source={getMerchantImage(item.key)}
+          <Animated.View style={MerchantGroupsAnimation} key={item.id}>
+            <TouchableOpacity
+              key={item.id}
+              onPress={() => handleSelectCategory(item)}
+              style={[
+                borders.rounded_20,
+                {
+                  width: Dim.getFullWidth() / 2 - moderateScale(26),
+                  height: Dim.getFullWidth() / 2 - moderateScale(26),
+                  backgroundColor: '#E3DAD6',
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                },
+              ]}>
+              <View style={[layout.flex_1, layout.justifyBetween]}>
+                <View
+                  style={[
+                    layout.row,
+                    layout.justifyBetween,
+                    gutters.padding_10,
+                    { alignItems: 'center' },
+                    isRTL && { flexDirection: 'row-reverse' },
+                  ]}>
+                  <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
+                    {item?.title?.[i18next.language as 'fr' | 'ar'] ??
+                      item?.title?.[Languages.AR]}
+                  </BaseText>
+                  <ArrowLineRight scaleX={isRTL ? -1 : 1} />
+                </View>
+                <View
                   style={{
-                    objectFit: 'fill',
-                    width: '100%',
+                    flex: 1,
+                    justifyContent: 'flex-end',
+                    alignItems: isRTL ? 'flex-start' : 'flex-end',
+                  }}>
+                  <ImageVariant
+                    source={getMerchantImage(item.key)}
+                    style={{
+                      objectFit: 'fill',
+                      width: '100%',
 
-                    borderBottomRightRadius: 20,
-                  }}
-                />
+                      borderBottomRightRadius: 20,
+                    }}
+                  />
+                </View>
               </View>
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
+          </Animated.View>
         ))}
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

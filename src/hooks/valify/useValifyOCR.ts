@@ -21,10 +21,13 @@ import { Platform } from 'react-native';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLanguageOrientation } from '../useLanguageOrientation';
+import { useTranslation } from 'react-i18next';
+import * as env from '../../../env.json';
 
 export const useValifyOCR = (cb: () => void) => {
   const dispatch = useDispatch();
   const [authToken, setAuthToken] = useState<string | undefined>();
+  const { t } = useTranslation('scanner');
 
   const { selectedLanguage } = useLanguageOrientation();
 
@@ -138,7 +141,6 @@ export const useValifyOCR = (cb: () => void) => {
           dispatch(UserIdentityModule.actions.getValifyTokenAction());
         }, 2000);
         break;
-
       case 7005:
       case 5027:
         console.error('message ', message);
@@ -156,7 +158,6 @@ export const useValifyOCR = (cb: () => void) => {
     throw new Error(`code: ${code}, message: ${message}`);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleFaceMatchingAction = async (response: OCRResponseRoot) => {
     if (valifyConfig) {
       await startLiveness({
@@ -207,6 +208,7 @@ export const useValifyOCR = (cb: () => void) => {
       })
         .then((ocrResponse: string) => {
           const response: OCRResponseRoot = JSON.parse(ocrResponse);
+
           const valifyValidityTest =
             response &&
             response?.nameValuePairs &&
@@ -223,14 +225,35 @@ export const useValifyOCR = (cb: () => void) => {
               );
             }
 
+            const frontValidity =
+              response?.nameValuePairs?.ocrResult?.ocrResult
+                ?.documentVerificationPlus?.front_data_validity;
+            const backValidity =
+              response?.nameValuePairs?.ocrResult?.ocrResult
+                ?.documentVerificationPlus?.back_data_validity;
+
+            if (!(frontValidity && backValidity)) {
+              console.error(
+                'Validation failed: Front or Back NID data is invalid.',
+              );
+              dispatch(
+                AlertModule.actions.showAlertAction({
+                  type: ErrorMsgTypes.Error,
+                  message: t('ocr_errors.unmatch'),
+                }),
+              );
+              return;
+            }
+
             if (
               response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
             ) {
-              // IMPORTANT (MRM) : Remember to enable the facematch again after testing
-              // const delay = Platform.OS === 'ios' ? 400 : 0;
-              // setTimeout(() => {
-              //   handleFaceMatchingAction(response);
-              // }, delay);
+              if (env.ENABLE_FACE_MATCH) {
+                const delay = Platform.OS === 'ios' ? 400 : 0;
+                setTimeout(() => {
+                  handleFaceMatchingAction(response);
+                }, delay);
+              }
               dispatch(successGetScanDataAction(response));
               cb?.();
             }
@@ -239,10 +262,13 @@ export const useValifyOCR = (cb: () => void) => {
             dispatch(errorGetScanDataAction(response));
             const { code, message } =
               response.nameValuePairs?.errors?.[0] ?? {};
-            handleOCRErrors({
-              code,
-              message,
-            });
+
+            if (response.nameValuePairs.state !== 'EXIT') {
+              handleOCRErrors({
+                code,
+                message,
+              });
+            }
           }
         })
         .catch(error => {
@@ -250,7 +276,7 @@ export const useValifyOCR = (cb: () => void) => {
           dispatch(
             AlertModule.actions.showAlertAction({
               type: ErrorMsgTypes.Error,
-              message: 'OCR Error',
+              message: t('ocr_errors.generic'),
             }),
           );
         });

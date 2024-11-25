@@ -220,6 +220,18 @@
       "body": {
         "section1": "أنت محظور!"
       }
+    },
+    "out_right_reject": {
+      "title": "رفض قطعي",
+      "body": {
+        "section1": "ليس لديك الحق في المتابعة، وتم رفض طلبك بشكل كامل."
+      }
+    },
+    "eligible_amount_under_min_configured": {
+      "title": "المبلغ أقل من الحد الأدنى المسموح",
+      "body": {
+        "section1": "المبلغ المؤهل لا يلبي الحد الأدنى المطلوب للإعدادات ولا يمكن معالجته."
+      }
     }
   },
   "enhance_bottom_sheet": {

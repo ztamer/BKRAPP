@@ -47,7 +47,7 @@ const useApplicantDetailsSelectData = ({
   const [academicYear, setAcademicYear] = useState<
     Array<{ value: number; key: string; arabic_key: string }>
   >([]);
-  const [schoolsList, setSchoolsList] = useState<any>([]);
+  const [schoolsList, setSchoolsList] = useState<Array<MerchantBranch>>([]);
   const [isNew, setIsNew] = useState(false);
   const [defaultAcademicYears, setDefaultAcademicYears] = useState<
     Array<{ value: number; key: string; arabic_key: string }>
@@ -81,10 +81,14 @@ const useApplicantDetailsSelectData = ({
           task?.data?.academic_year_id;
       }
 
-      finalDependent.form_dependent_lastMerchantBranchName =
-        lastMerchantBranchName;
-      finalDependent.form_dependent_lastMerchantBranchName_ar =
-        lastMerchantBranchNameAr;
+      if (lastMerchantBranchName) {
+        finalDependent.form_dependent_lastMerchantBranchName =
+          lastMerchantBranchName;
+      }
+      if (lastMerchantBranchNameAr) {
+        finalDependent.form_dependent_lastMerchantBranchName_ar =
+          lastMerchantBranchNameAr;
+      }
 
       finalDependent.form_dependent_dependent_first_name =
         newReceivedData?.form_dependents?.[0]?.dependent_first_name;
@@ -103,6 +107,7 @@ const useApplicantDetailsSelectData = ({
     lastAcademicYearId,
     lastMerchantBranchId,
     lastMerchantBranchName,
+    lastMerchantBranchNameAr,
     isNew,
     selectedGrade,
   ]);
@@ -227,13 +232,16 @@ const useApplicantDetailsSelectData = ({
               return 0;
             });
         setSchoolsList([
+          //@ts-ignore-next-line
           ...sortedPayload,
           {
+            //@ts-ignore-next-line
             id: OTHERS,
             branchNameEn: OTHERS,
             branchNameAr: OTHERS,
           },
           {
+            //@ts-ignore-next-line
             id: NEW_TO_SCHOOL,
             branchNameEn: NEW_TO_SCHOOL,
             branchNameAr: NEW_TO_SCHOOL,

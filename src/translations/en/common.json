@@ -223,6 +223,18 @@
       "body": {
         "section1": "You are blacklisted!"
       }
+    },
+    "out_right_reject": {
+      "title": "Outright Rejection",
+      "body": {
+        "section1": "You do not have the right to proceed, and your request has been rejected completely."
+      }
+    },
+    "eligible_amount_under_min_configured": {
+      "title": "Amount Below Minimum Threshold",
+      "body": {
+        "section1": "The eligible amount does not meet the required minimum configuration and cannot be processed."
+      }
     }
   },
   "enhance_bottom_sheet": {

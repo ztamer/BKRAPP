@@ -9,7 +9,7 @@ import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { OnboardingStackParamList } from '@/types/navigation';
 import useTheme from '@/theme/hooks/useTheme';
-import { arrayOfNumbers, isIOS } from '@/helpers/utils';
+import { arrayOfNumbers } from '@/helpers/utils';
 import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ImageVariant, BaseText } from '@/components/atoms';
@@ -32,7 +32,7 @@ export type TipsScreenNavigationProp = StackNavigationProp<
 >;
 
 function TipsScreen() {
-  const { layout, gutters, fonts, images, backgrounds, colors } = useTheme();
+  const { layout, gutters, fonts, images, backgrounds } = useTheme();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common', 'welcome']);
