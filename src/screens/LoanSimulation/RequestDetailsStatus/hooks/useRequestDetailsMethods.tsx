@@ -1,5 +1,6 @@
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
 import useTimeout from '@/hooks/useTimeout';
+import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { useEffect, useState } from 'react';
@@ -59,6 +60,7 @@ const useRequestDetailsMethods = ({
       }, 300);
     }
 
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
     onPaymentPlanSuccess?.();
   };
 
