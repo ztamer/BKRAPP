@@ -301,11 +301,15 @@ const LoanSimulationScreen = ({
       }, 500);
     };
 
-    const handleStatusFinished = () => {
+    const handleExitReason = () => {
       if (exitReason && exitReasons.includes(exitReason)) {
         handleProcessError(exceptionProcessErrorEnum[exitReason]);
         dispatch(updateOnboardingProcessStepAction(null));
       }
+    };
+
+    const handleStatusFinished = () => {
+      handleExitReason();
     };
 
     const handleStatusOpened = () => {
@@ -326,6 +330,8 @@ const LoanSimulationScreen = ({
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
+
+      handleExitReason();
     };
 
     const handleAlertForStatus = () => {

@@ -5,7 +5,12 @@ import Carousel, {
   TCarouselProps,
 } from 'react-native-reanimated-carousel';
 import { Dim, moderateScale } from '@/helpers/dim';
-import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  SlideInLeft,
+  SlideInRight,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { OnboardingStackParamList } from '@/types/navigation';
 import useTheme from '@/theme/hooks/useTheme';
@@ -33,25 +38,17 @@ export type TipsScreenNavigationProp = StackNavigationProp<
 
 function TipsScreen() {
   const { layout, gutters, fonts, images, backgrounds } = useTheme();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [_onBoarding, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
+  const [, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common', 'welcome']);
   const { isRTL } = useLanguageOrientation();
 
-  const handleButtonPress = () => {
-    if (progressIndex === 2) {
-      setOnBoarding(true);
-    } else {
-      carouselRef.current?.scrollTo({ index: progressIndex + 1 });
-    }
-  };
-  const handleButtonBackPress = () => {
-    carouselRef.current?.scrollTo({ index: progressIndex - 1 });
-  };
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const textCarouselRef = useRef<ICarouselInstance | null>(null);
   const progressValue = useSharedValue<number>(0);
   const [progressIndex, setProgressIndex] = useState(0);
+  const previousIndex = useRef(0);
+  const [enteringAnimation, setEnteringAnimation] = useState(() => SlideInLeft);
+
   const TIPS_DATA = [
     {
       id: 1,
@@ -82,9 +79,23 @@ function TipsScreen() {
     },
   ];
 
+  const handleButtonPress = () => {
+    if (progressIndex === 2) {
+      setOnBoarding(true);
+    } else {
+      carouselRef.current?.scrollTo({ index: progressIndex + 1 });
+    }
+  };
+
+  const handleButtonBackPress = () => {
+    carouselRef.current?.scrollTo({ index: progressIndex - 1 });
+  };
+
   const RenderText = ({ item }: { item: number }) => {
     return (
-      <View style={[layout.center, gutters.paddingHorizontal_20]}>
+      <Animated.View
+        style={[layout.center, gutters.paddingHorizontal_20]}
+        entering={enteringAnimation}>
         <View>
           <Text
             key={`tip-title-${item}`}
@@ -121,7 +132,7 @@ function TipsScreen() {
               : TIPS_DATA[item].description}
           </BaseText>
         </View>
-      </View>
+      </Animated.View>
     );
   };
 
@@ -158,6 +169,7 @@ function TipsScreen() {
       </View>
     );
   };
+
   return (
     <SafeAreaView style={[layout.flex_1]}>
       <View style={[backgrounds.light]}>
@@ -195,10 +207,19 @@ function TipsScreen() {
                 duration: 200,
               });
               const currentIndex = carouselRef.current?.getCurrentIndex();
-              if (currentIndex === TIPS_DATA.length - 1) {
-                setProgressIndex(2);
-              } else {
-                setProgressIndex(currentIndex === 0 ? 0 : 1);
+              if (currentIndex !== undefined) {
+                if (currentIndex > previousIndex.current) {
+                  setEnteringAnimation(() =>
+                    isRTL ? SlideInLeft : SlideInRight,
+                  );
+                } else if (currentIndex < previousIndex.current) {
+                  setEnteringAnimation(() =>
+                    isRTL ? SlideInRight : SlideInLeft,
+                  );
+                }
+
+                previousIndex.current = currentIndex;
+                setProgressIndex(currentIndex);
               }
               textCarouselRef?.current?.scrollTo({ index: currentIndex });
             }}
@@ -257,16 +278,15 @@ function TipsScreen() {
                   width={moderateScale(16)}
                   height={moderateScale(16)}
                   color={'#C3D72D'}
-                  scaleX={isRTL ? -1 : 1}
                 />
               )
             }
             leftIcon={
               isRTL && (
-                <NextArrowIcon
-                  width={moderateScale(16)}
-                  height={moderateScale(16)}
-                  scaleX={isRTL ? -1 : 1}
+                <BackArrowIcon
+                  width={moderateScale(20)}
+                  height={moderateScale(20)}
+                  color={'#C3D72D'}
                 />
               )
             }
