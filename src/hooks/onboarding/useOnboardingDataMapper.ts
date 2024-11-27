@@ -85,7 +85,10 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       formula: formulasMapper?.['Education Simulator'],
       principal_approved_amount: task?.data?.principal_approved_amount,
       back: task?.data?.back || 'false',
-      isDelinquent: task?.data?.is_delinquent,
+      isDelinquent:
+        task?.data?.is_delinquent === 'false'
+          ? false
+          : task?.data?.is_delinquent,
       hasUpdatedAddress:
         !!task?.data?.form_updated_street ||
         !!task?.data?.form_updated_governorate ||
