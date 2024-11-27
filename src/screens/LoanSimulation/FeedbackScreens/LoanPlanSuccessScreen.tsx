@@ -53,6 +53,7 @@ const LoanPaymentPlanSuccessScreen = ({
   return (
     <>
       <FeedbackScreen
+        flexGrow={0.7}
         title={t('loan_plan_success_screen.title')}
         image={images.illustration[IllustrationName.ONBOARDING_SUCCESS]}
         actions={
@@ -128,7 +129,7 @@ const LoanPaymentPlanSuccessScreen = ({
                 style={[
                   layout.itemsCenter,
                   {
-                    height: 35,
+                    height: 25,
                     width: 30,
                     paddingTop: 3,
                   },
