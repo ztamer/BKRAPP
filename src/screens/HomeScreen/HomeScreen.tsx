@@ -92,6 +92,8 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         AlertModule.actions.showAlertAction({
           type: ErrorMsgTypes.Error,
           message: 'An error has occurred while logging in. Please try again',
+          isBottomSheet: true,
+          duration: 3000,
         }),
       );
 

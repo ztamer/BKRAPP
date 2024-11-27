@@ -1,17 +1,18 @@
-import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { Loader } from '@/components/molecules';
-import { moderateScale } from '@/helpers/dim';
-import { useTheme } from '@/theme';
 import React from 'react';
 import {
   StyleProp,
   StyleSheet,
   TextStyle,
-  TouchableOpacity,
   View,
   ViewStyle,
+  TouchableOpacity,
 } from 'react-native';
+import Animated, { Layout } from 'react-native-reanimated';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { Loader } from '@/components/molecules';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
 
 interface BaseButtonProps {
   label: string;
@@ -68,8 +69,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   };
 
   return (
-    <TouchableOpacity
-      disabled={disabled || isLoading}
+    <Animated.View
+      layout={Layout.springify()}
       style={[
         borders.rounded_24,
         getBackgroundColor(type),
@@ -85,44 +86,64 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         (disabled || isLoading) && {
           backgroundColor: '#E6F0F1',
         },
-      ]}
-      onPress={onPress}>
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <View style={[layout.rowHCenter]}>
-          {leftIcon && (
-            <View style={[gutters.marginRight_10, leftIconStyle]}>
-              {leftIcon}
-            </View>
-          )}
-          <BaseText
-            variant={TextVariant.H3}
-            textAlign={'center'}
-            color={light ? 'primaryLight' : 'primary'}
-            style={[
-              labelStyle,
-              disabled && {
-                color: '#8ABABF',
-              },
-            ]}>
-            {label}
-          </BaseText>
-          {rightIcon && (
-            <View style={[gutters.marginLeft_10, rightIconStyle]}>
-              {rightIcon}
-            </View>
-          )}
-          {isLoadingWithText && (
-            <View style={[gutters.marginLeft_10, rightIconStyle]}>
-              <Loader color={light ? colors.primary : colors.primaryLight} />
-            </View>
-          )}
-        </View>
-      )}
-    </TouchableOpacity>
+      ]}>
+      <TouchableOpacity
+        disabled={disabled || isLoading}
+        style={[
+          borders.rounded_24,
+          getBackgroundColor(type),
+          layout.center,
+          leftIcon || rightIcon ? layout.row : layout.col,
+          {
+            width: width ?? moderateScale(100),
+            height: height ?? moderateScale(48),
+          },
+          style,
+
+          withShadow ? styles.container : {},
+          (disabled || isLoading) && {
+            backgroundColor: '#E6F0F1',
+          },
+        ]}
+        onPress={onPress}>
+        {isLoading ? (
+          <Loader />
+        ) : (
+          <View style={[layout.rowHCenter]}>
+            {leftIcon && (
+              <View style={[gutters.marginRight_10, leftIconStyle]}>
+                {leftIcon}
+              </View>
+            )}
+            <BaseText
+              variant={TextVariant.H3}
+              textAlign={'center'}
+              color={light ? 'primaryLight' : 'primary'}
+              style={[
+                labelStyle,
+                disabled && {
+                  color: '#8ABABF',
+                },
+              ]}>
+              {label}
+            </BaseText>
+            {rightIcon && (
+              <View style={[gutters.marginLeft_10, rightIconStyle]}>
+                {rightIcon}
+              </View>
+            )}
+            {isLoadingWithText && (
+              <View style={[gutters.marginLeft_10, rightIconStyle]}>
+                <Loader color={light ? colors.primary : colors.primaryLight} />
+              </View>
+            )}
+          </View>
+        )}
+      </TouchableOpacity>
+    </Animated.View>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     shadowColor: '#006A73',
@@ -132,4 +153,5 @@ const styles = StyleSheet.create({
     elevation: 15,
   },
 });
+
 export default BaseButton;
