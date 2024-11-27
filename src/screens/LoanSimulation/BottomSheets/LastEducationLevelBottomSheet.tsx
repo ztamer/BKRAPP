@@ -33,7 +33,7 @@ const LastEducationLevelBottomSheet = forwardRef<
       ref={ref}
       enableDismissOnClose
       onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
-      snapPoints={['60%']}>
+      snapPoints={['62%']}>
       <View
         style={[
           gutters.paddingHorizontal_20,
