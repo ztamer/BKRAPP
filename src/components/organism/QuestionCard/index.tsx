@@ -37,7 +37,7 @@ export default function QuestionCard({
   const scrollY = useScrollY();
 
   const faqAnimation = useAnimatedStyle(() => {
-    const triggerScroll = SCREEN_HEIGHT * 0.85;
+    const triggerScroll = SCREEN_HEIGHT * 0.7;
 
     const translateY = interpolate(
       scrollY.value,
