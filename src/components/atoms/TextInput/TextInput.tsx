@@ -100,6 +100,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       editable: props.editable,
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
+
       style: [
         !isRTL && props?.customStyle?.text,
         props.isError && fonts.textError,
@@ -121,6 +122,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             { height: props.height },
             gutters.paddingVertical_10,
           ],
+        isIOS && { color: colors.dark },
       ],
     };
 
@@ -161,7 +163,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             <CustomTextInput
               {...props}
               {...sharedProps}
-              style={[isIOS && { color: colors.dark }]}
               testID={TestIDs.CUSTOM_TEXT_INPUT}
               ref={ref}
               value={props.value ?? props.defaultValue}
