@@ -6,15 +6,21 @@ import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
-import React from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, View } from 'react-native';
 import EmptyLoansList from './EmptyLoansList';
 import { RenderLoanItem } from './LoanItem';
 import useGetLoansMethods from './hooks/useGetLoansMethods';
+import { useIsFocused } from '@react-navigation/native';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { CurrentUser } from '@/types/schemas/types';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useSelector } from 'react-redux';
 
 const LoansListLoader = () => {
   const { gutters } = useTheme();
+
   return (
     <View style={[gutters.rowGap_10]}>
       <SkeletonCard height={moderateScale(10)} width={Dim.getFullWidth() / 2} />
@@ -31,6 +37,22 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
   const { layout, gutters, colors, fonts } = useTheme();
   const { t } = useTranslation(['loan', 'common']);
   const { isLoanListLoading, loansList, handleRefresh } = useGetLoansMethods();
+  const isFocused = useIsFocused();
+  const { isUserAuthenticated } = useCurrentUser();
+
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
+
+  useEffect(() => {
+    if (
+      isUserAuthenticated &&
+      currentUser?.userApp?.user?.identityNumber &&
+      isFocused
+    ) {
+      handleRefresh();
+    }
+  }, [currentUser, isUserAuthenticated, isFocused]);
 
   return (
     <SafeScreen
@@ -88,4 +110,5 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
     </SafeScreen>
   );
 };
+
 export default LoansList;
