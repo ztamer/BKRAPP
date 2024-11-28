@@ -34,7 +34,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
         handleClose={() => {
           (ref as BottomSheetRefType)?.current?.close();
         }}
-        actionText={title ?? t('enhancement_needed_screen.modal.title')}>
+        actionText={title ?? t('poor_enhancement_needed_screen.modal.title')}>
         <View
           style={[
             layout.justifyBetween,
@@ -45,7 +45,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
             <BaseText
               color={'gray500'}
               style={[fonts.size_16, { textAlign: isRTL ? 'right' : 'left' }]}>
-              {t('enhancement_needed_screen.modal.body.section1')}
+              {t('poor_enhancement_needed_screen.modal.body.section1')}
             </BaseText>
           </View>
 
@@ -53,7 +53,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
             <BaseText
               weight={TextWeight.Bold}
               style={[fonts.size_16, { textAlign: isRTL ? 'right' : 'left' }]}>
-              {t('enhancement_needed_screen.modal.body.section2')}
+              {t('poor_enhancement_needed_screen.modal.body.section2')}
             </BaseText>
             <View style={[gutters.paddingHorizontal_10]}>
               <View
@@ -69,7 +69,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
                     fonts.size_16,
                     { textAlign: isRTL ? 'right' : 'left' },
                   ]}>
-                  {t('enhancement_needed_screen.modal.body.section3')}
+                  {t('poor_enhancement_needed_screen.modal.body.section3')}
                 </BaseText>
               </View>
               <View
@@ -85,7 +85,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
                     fonts.size_16,
                     { textAlign: isRTL ? 'right' : 'left' },
                   ]}>
-                  {t('enhancement_needed_screen.modal.body.section4')}
+                  {t('poor_enhancement_needed_screen.modal.body.section4')}
                 </BaseText>
               </View>
               {showMembership && (
@@ -111,7 +111,7 @@ const PoorSupportingDocsBottomSheet = forwardRef<
 
           <View>
             <BaseButton
-              label={t('enhancement_needed_screen.modal.action1')}
+              label={t('poor_enhancement_needed_screen.modal.action1')}
               withShadow
               labelStyle={{ color: colors.primaryLight }}
               width={'100%'}

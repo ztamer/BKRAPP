@@ -38,18 +38,18 @@ import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
+  const { t } = useTranslation(['home', 'login']);
   const { gutters, borders, backgrounds } = useTheme();
   const dispatch = useDispatch();
-  const { t } = useTranslation('home');
   const isFocused = useIsFocused();
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
+  const { loansList, isLoanListLoading, triggerGetLoansList } =
+    useGetLoansMethods();
+  const { isUserAuthenticated } = useCurrentUser();
+  useNetworkConnectivity();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
-  useNetworkConnectivity();
-  const { loansList, isLoanListLoading } = useGetLoansMethods();
-
-  const { isUserAuthenticated } = useCurrentUser();
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
@@ -69,6 +69,8 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           nid: currentUser.userApp.user.identityNumber,
         }),
       );
+
+      triggerGetLoansList();
     }
   }, [currentUser, isUserAuthenticated, isFocused]);
 
@@ -83,15 +85,10 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
 
   useEffect(() => {
     if (currentUser && 'error' in currentUser) {
-      // const errorUser = currentUser as unknown as {
-      //   error: string;
-      //   message: string;
-      //   provider: string;
-      // };
       dispatch(
         AlertModule.actions.showAlertAction({
           type: ErrorMsgTypes.Error,
-          message: 'An error has occurred while logging in. Please try again',
+          message: t('login:errors.unknown'),
           isBottomSheet: true,
           duration: 3000,
         }),
@@ -164,9 +161,9 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         />
         <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
           <QuestionCard
-            title={t('try_loan_title')}
-            description={t('try_loan_description')}
-            buttonText={t('try_loan_button_text')}
+            title={t('home:try_loan_title')}
+            description={t('home:try_loan_description')}
+            buttonText={t('home:try_loan_button_text')}
             buttonStyle={{ width: moderateScale(165) }}
             onButtonPress={() =>
               navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
@@ -174,9 +171,9 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             withAnimation
           />
           <QuestionCard
-            title={t('entity_not_found_title')}
-            description={t('entity_not_found_description')}
-            buttonText={t('entity_not_found_button_text')}
+            title={t('home:entity_not_found_title')}
+            description={t('home:entity_not_found_description')}
+            buttonText={t('home:entity_not_found_button_text')}
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onButtonPress={() => Linking.openURL(`tel:${999999}`)}
             withAnimation

@@ -97,5 +97,8 @@
     "button_title": "Send OTP",
     "mobile_number_validation": "Mobile number must be 11 digits that starts with 01",
     "mobile_required": "Mobile number is required"
+  },
+  "errors": {
+    "unknown": "An error has occurred while logging in. Please try again"
   }
 }
