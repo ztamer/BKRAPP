@@ -301,11 +301,17 @@ const LoanSimulationScreen = ({
       }, 500);
     };
 
-    const handleStatusFinished = () => {
-      if (exitReason && exitReasons.includes(exitReason)) {
-        handleProcessError(exceptionProcessErrorEnum[exitReason]);
+    const handleExitReason = (
+      currentExitReason: ProcessErrorExitReason | undefined,
+    ) => {
+      if (currentExitReason && exitReasons.includes(currentExitReason)) {
+        handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
         dispatch(updateOnboardingProcessStepAction(null));
       }
+    };
+
+    const handleStatusFinished = () => {
+      handleExitReason(exitReason);
     };
 
     const handleStatusOpened = () => {
@@ -326,6 +332,8 @@ const LoanSimulationScreen = ({
         }, 500);
         dispatch(BusinessProcessModule.actions.clearTask());
       }
+
+      handleExitReason(exitReason);
     };
 
     const handleAlertForStatus = () => {
@@ -365,9 +373,20 @@ const LoanSimulationScreen = ({
       }
     };
 
-    const handleBusinessCodeProcessError = () => {
-      if (businessCode && businessCodes.includes(businessCode) && !form) {
-        handleProcessError(exceptionProcessErrorEnum[businessCode], message);
+    const handleBusinessCodeProcessError = (
+      currentBusinessCode: ProcessExceptionBusinessCode | undefined,
+      currentForm: string | undefined,
+      currentMessage: string | undefined,
+    ) => {
+      if (
+        currentBusinessCode &&
+        businessCodes.includes(currentBusinessCode) &&
+        !currentForm
+      ) {
+        handleProcessError(
+          exceptionProcessErrorEnum[currentBusinessCode],
+          currentMessage,
+        );
       }
     };
 
@@ -382,7 +401,7 @@ const LoanSimulationScreen = ({
       }, 500);
     } else {
       handleTaskForm();
-      handleBusinessCodeProcessError();
+      handleBusinessCodeProcessError(businessCode, form, message);
       if (status === 'FINISHED') {
         handleStatusFinished();
       } else if (status === 'OPENED') {

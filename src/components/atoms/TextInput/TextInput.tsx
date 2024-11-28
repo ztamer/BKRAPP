@@ -22,6 +22,7 @@ import { NUMBER_MASK } from '../../../helpers/constants';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { isIOS } from '@/helpers/utils';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -64,7 +65,7 @@ export type TextProps = TextInputProps & {
 const TEXT_MULTILINE_HEIGHT = Dim.getDimension(110);
 const TextInput = React.forwardRef<GestureTextInput, TextProps>(
   (props: TextProps, ref) => {
-    const { fonts, common, layout, gutters, backgrounds } = useTheme();
+    const { fonts, common, layout, gutters, colors, backgrounds } = useTheme();
     const [isFocused, setIsFocused] = useState<boolean>(false);
     const { isRTL } = useLanguageOrientation();
 
@@ -99,6 +100,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       editable: props.editable,
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
+
       style: [
         !isRTL && props?.customStyle?.text,
         props.isError && fonts.textError,
@@ -120,6 +122,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             { height: props.height },
             gutters.paddingVertical_10,
           ],
+        isIOS && { color: colors.dark },
       ],
     };
 

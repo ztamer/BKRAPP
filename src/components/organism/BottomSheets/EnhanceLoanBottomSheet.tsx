@@ -88,7 +88,7 @@ const EnhanceLoanBottomSheet = forwardRef<
 
             <View>
               <BaseButton
-                label={t('enhancement_needed_screen.modal.action1')}
+                label={t('poor_enhancement_needed_screen.modal.action1')}
                 withShadow
                 labelStyle={{ color: colors.primaryLight }}
                 width={'100%'}

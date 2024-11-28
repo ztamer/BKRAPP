@@ -1,17 +1,17 @@
-import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { Loader } from '@/components/molecules';
-import { moderateScale } from '@/helpers/dim';
-import { useTheme } from '@/theme';
 import React from 'react';
 import {
   StyleProp,
   StyleSheet,
   TextStyle,
-  TouchableOpacity,
   View,
   ViewStyle,
+  TouchableOpacity,
 } from 'react-native';
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { Loader } from '@/components/molecules';
+import { moderateScale } from '@/helpers/dim';
+import { useTheme } from '@/theme';
 
 interface BaseButtonProps {
   label: string;
@@ -123,6 +123,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
     </TouchableOpacity>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     shadowColor: '#006A73',
@@ -132,4 +133,5 @@ const styles = StyleSheet.create({
     elevation: 15,
   },
 });
+
 export default BaseButton;

@@ -4,7 +4,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import layout from '@/theme/layout';
 import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
-import { useSharedValue } from 'react-native-reanimated';
+import Animated, {
+  LightSpeedInLeft,
+  LightSpeedOutLeft,
+  useSharedValue,
+} from 'react-native-reanimated';
 import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { RenderLoanItem } from '../LoansList/LoanItem';
@@ -23,7 +27,7 @@ const LoansListCarousel = ({
   const progressValue = useSharedValue<number>(0);
   const { gutters } = useTheme();
   return (
-    <View>
+    <Animated.View entering={LightSpeedInLeft} exiting={LightSpeedOutLeft}>
       <View>
         <Carousel
           style={{ padding: 0, margin: 0 }}
@@ -70,7 +74,7 @@ const LoansListCarousel = ({
           />
         </View>
       )}
-    </View>
+    </Animated.View>
   );
 };
 

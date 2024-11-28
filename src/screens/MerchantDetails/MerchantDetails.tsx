@@ -1,8 +1,6 @@
 import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
-  CloseIcon,
-  DropDownArrowIcon,
   NetworkIcon,
   SendIcon,
   SmallerDownArrowIcon,
@@ -11,11 +9,11 @@ import { MailStyledIcon } from '@/components/atoms/Icons/styled-icons/MailStyled
 import { PhoneStyledIcon } from '@/components/atoms/Icons/styled-icons/PhoneStyledIcon';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Spacer } from '@/components/molecules';
-import { BottomSheetContainer, SafeScreen } from '@/components/template';
+import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
-import { Modals, Pages } from '@/enums/Pages';
+import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isIOS, sortByPrefixAndNumber } from '@/helpers/utils';
+import { isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import {
@@ -29,10 +27,9 @@ import {
   MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
-import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import i18next from 'i18next/index';
-import React, { useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -47,7 +44,6 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
-import SelectMerchantLevel from './MerchantDetailsComponents/SelectMerchantLevel';
 import { ImageDisplay } from './MerchantImages/ImageDisplay';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
 import { BusinessProcessService } from '@/store/localStore/businessProcessStore/service';
@@ -60,6 +56,7 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import FastImage from 'react-native-fast-image';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import useMerchantSelects from '@/hooks/useMerchantSelects';
 
 export const getInactiveLoanForm = async (
   dispatch: Dispatch<any>,
@@ -87,137 +84,104 @@ export const getInactiveLoanForm = async (
   }
 };
 
+export const getIsUserDevice = async () => {
+  try {
+    const isUserDevice = await CustomBusinessProcessModule.getIsUserDevice();
+    return isUserDevice;
+  } catch (error) {
+    console.error('error getIsUserDevice: ', error);
+    return false;
+  }
+};
+
 export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
 );
 
-interface SelectProps {
-  label: string;
-  onPress: () => void;
-  value?: string;
-  placeholder: string;
-}
+const Logo: FC = () => {
+  const { handleFetch, imageData, loading } = useFetchImage();
+  const { borders } = useTheme();
 
-const SelectComponent = ({
-  label,
-  value,
-  placeholder,
-  onPress,
-}: SelectProps) => {
-  const { layout, gutters, fonts } = useTheme();
-  const { isRTL } = useLanguageOrientation();
+  const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
+    getMerchantBranchDetailsSelector,
+  );
 
-  return (
-    <View style={[layout.col, layout.flex_1]}>
-      <BaseText variant={TextVariant.M}>{label}</BaseText>
-      <Spacer height={moderateScale(10)} />
-      <TouchableOpacity
-        onPress={() => {
-          onPress();
+  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
+
+  useEffect(() => {
+    if (merchantBranchDetails && merchantBranchDetails?.logo) {
+      handleFetch(merchantBranchDetails.logo);
+    }
+  }, [merchantBranchDetails]);
+
+  if (imageData && !errorLoadingLogo) {
+    return (
+      <FastImage
+        source={{
+          uri: `data:image/png;base64,${imageData.content}`,
+          priority: FastImage.priority.normal,
+          cache: FastImage.cacheControl.immutable,
         }}
-        style={[
-          layout.row,
-          isRTL && layout.rowReverse,
-
-          layout.center,
-          layout.justifyBetween,
-          gutters.paddingHorizontal_16,
-          {
-            borderWidth: 1,
-            borderColor: '#8ABABF',
-            borderRadius: 12,
-            height: moderateScale(56),
-          },
-        ]}>
-        <BaseText
-          weight={value ? TextWeight.SemiBold : TextWeight.Regular}
-          variant={TextVariant.M}
-          numberOfLines={1}
-          ellipsizeMode={'tail'}
-          style={[
-            layout.fullWidth,
-            isRTL && fonts.alignRight,
-            { flex: value ? 1 : 0.9 },
-          ]}>
-          {value || placeholder}
-        </BaseText>
-
-        <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
-      </TouchableOpacity>
-    </View>
+        style={[styles.image, borders.rounded_8]}
+        onError={() => {
+          console.error('Error loading image');
+          setErrorLoadingLogo(true);
+        }}
+        resizeMode={'contain'}
+      />
+    );
+  }
+  if (loading) {
+    return (
+      <SkeletonCard
+        height={moderateScale(60)}
+        width={moderateScale(50)}
+        style={{
+          borderRadius: 8,
+        }}
+      />
+    );
+  }
+  return (
+    <FastImage
+      source={require('@/__mocks__/images/home/BIS.png')}
+      style={[styles.image, borders.rounded_8]}
+    />
   );
 };
 
-function MerchantDetailsScreen({
-  navigation,
-  route,
-}: ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>) {
+const MerchantDetailsScreen: FC<
+  ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>
+> = ({ navigation, route }) => {
   const { t } = useTranslation(['loan', 'merchant', 'common', 'filter']);
   const dispatch = useDispatch();
   const { fonts, gutters, layout, common, borders, backgrounds, colors } =
     useTheme();
   const { isRTL } = useLanguageOrientation();
+  const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
-  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedCurriculum, setSelectedCurriculum] = useState<string>();
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState<string>();
 
-  const scrollViewRef = React.useRef<ScrollView>(null);
-  const educationLevelSheetRef = useRef<BottomSheetModal>(null);
-  const gradeBottomSheetRef = useRef<BottomSheetModal>(null);
+  const scrollViewRef = useRef<ScrollView>(null);
+
+  const {
+    selectedAcademicLevel,
+    merchantBranchDetails,
+    selectedCurriculum,
+    selectedAcademicYear,
+    bottomSheets,
+    selects,
+  } = useMerchantSelects({ scrollViewRef });
 
   const { isUserAuthenticated } = useCurrentUser();
-  const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
-    getMerchantBranchDetailsSelector,
+  const isBPLoading: boolean = useSelector(
+    BusinessProcessModule.selectors.loadingSelector,
   );
   const { startKeyClockLogin } = useLoginScreenLogic();
-  const { handleFetch, imageData, loading } = useFetchImage();
 
   // const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const merchantDetailsLoading = useSelector(getMerchantLoaderSelector);
   const { activeLoans } = useGetLoansMethods();
-
-  const orgDetails: MerchantBranchDto = route.params?.orgDetails;
-  const curriculums =
-    merchantBranchDetails?.curriculumConfig
-      ?.map?.(curriculum => ({
-        key: curriculum.id,
-        value: isRTL ? curriculum.nameAr : curriculum.nameEn,
-      }))
-      ?.sort((a, b) => sortByPrefixAndNumber(a.value, b.value)) ?? [];
-
-  const academicYears = merchantBranchDetails?.curriculumConfig
-    ?.find(
-      curriculum =>
-        selectedCurriculum &&
-        (isRTL
-          ? curriculum.nameAr === selectedCurriculum
-          : curriculum.nameEn === selectedCurriculum),
-    )
-    ?.merchantConfig?.map(academicYear => ({
-      key: academicYear.id,
-      value: isRTL
-        ? academicYear.academicYear.nameAr
-        : academicYear.academicYear.nameEn,
-    }))
-    ?.sort((a, b) => sortByPrefixAndNumber(a.value, b.value));
-
-  const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
-    ?.find(
-      curriculum =>
-        selectedCurriculum &&
-        (isRTL
-          ? curriculum.nameAr === selectedCurriculum
-          : curriculum.nameEn === selectedCurriculum),
-    )
-    ?.merchantConfig?.find(
-      academicYear =>
-        selectedAcademicYear &&
-        (isRTL
-          ? academicYear.academicYear.nameAr === selectedAcademicYear
-          : academicYear.academicYear.nameEn === selectedAcademicYear),
-    );
 
   useEffect(() => {
     dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
@@ -230,61 +194,8 @@ function MerchantDetailsScreen({
     };
   }, []);
 
-  useEffect(() => {
-    if (merchantBranchDetails && merchantBranchDetails?.logo) {
-      handleFetch(merchantBranchDetails.logo);
-    }
-  }, [merchantBranchDetails]);
-
-  const Logo = () => {
-    if (imageData && !errorLoadingLogo) {
-      return (
-        <FastImage
-          source={{
-            uri: `data:image/png;base64,${imageData.content}`,
-            priority: FastImage.priority.normal,
-            cache: FastImage.cacheControl.immutable,
-          }}
-          style={[styles.image, borders.rounded_8]}
-          onError={() => {
-            console.error('Error loading image');
-            setErrorLoadingLogo(true);
-          }}
-          resizeMode={'contain'}
-        />
-      );
-    }
-    if (loading) {
-      return (
-        <SkeletonCard
-          height={moderateScale(60)}
-          width={moderateScale(50)}
-          style={{
-            borderRadius: 8,
-          }}
-        />
-      );
-    }
-    return (
-      <FastImage
-        source={require('@/__mocks__/images/home/BIS.png')}
-        style={[styles.image, borders.rounded_8]}
-      />
-    );
-  };
-
   const handleToggle = () => {
     setIsExpanded(!isExpanded);
-  };
-
-  const getIsUserDevice = async () => {
-    try {
-      const isUserDevice = await CustomBusinessProcessModule.getIsUserDevice();
-      return isUserDevice;
-    } catch (error) {
-      console.error('error getIsUserDevice: ', error);
-      return false;
-    }
   };
 
   const handleLoanSimulatorRequest = async () => {
@@ -335,12 +246,12 @@ function MerchantDetailsScreen({
 
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
-      return;
     }
 
-    if (isUserDeviceActive && isUserAuthenticated) {
-      navigation.navigate(Pages.HOME_SCREEN);
-    }
+    //when uncommenting this, add "return" to if (isUserDeviceActive && !isUserAuthenticated) block
+    // if (isUserDeviceActive && isUserAuthenticated) {
+    //     navigation.navigate(Pages.HOME_SCREEN);
+    // }
   };
 
   const renderMerchantImage: ListRenderItem<string> = ({ item }) => (
@@ -360,7 +271,7 @@ function MerchantDetailsScreen({
 
   const merchantDetailsTab = [
     {
-      label: t('common:merchantDetailsTab.address'), // Translated label
+      label: t('common:merchantDetailsTab.address'),
       description: merchantBranchDetails?.address,
       icon: (
         <TouchableOpacity
@@ -384,20 +295,20 @@ function MerchantDetailsScreen({
       },
     },
     {
-      label: t('common:merchantDetailsTab.curriculum'), // Translated label
+      label: t('common:merchantDetailsTab.curriculum'),
       description: merchantBranchDetails?.curriculums?.join(', '),
     },
     {
-      label: t('common:merchantDetailsTab.grades'), // Translated label
+      label: t('common:merchantDetailsTab.grades'),
       description: merchantBranchDetails?.strGrades,
       expand: true,
     },
     {
-      label: t('common:merchantDetailsTab.numberOfStudents'), // Translated label
+      label: t('common:merchantDetailsTab.numberOfStudents'),
       description: merchantBranchDetails?.studentNumber,
     },
     {
-      label: t('common:merchantDetailsTab.annualFees'), // Translated label
+      label: t('common:merchantDetailsTab.annualFees'),
       description: `EGP ${
         new Intl.NumberFormat('EGP')
           .format(merchantBranchDetails?.minimumFees ?? 0)
@@ -410,7 +321,7 @@ function MerchantDetailsScreen({
       expand: true,
     },
     {
-      label: t('common:merchantDetailsTab.admissionStartDate'), // Translated label
+      label: t('common:merchantDetailsTab.admissionStartDate'),
       description: merchantBranchDetails?.admissionStartDate
         ? new Date(merchantBranchDetails?.admissionStartDate).toLocaleString(
             'en-US',
@@ -480,7 +391,7 @@ function MerchantDetailsScreen({
               </View>
               <View
                 style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                {Logo()}
+                <Logo />
               </View>
             </View>
             <View
@@ -736,24 +647,7 @@ function MerchantDetailsScreen({
                   { gap: 10 },
                   isRTL && layout.rowReverse,
                 ]}>
-                {curriculums && (
-                  <SelectComponent
-                    label={t('OrganizationDetails.Academic_Levels')}
-                    placeholder={t('loan:education_level')}
-                    value={selectedCurriculum}
-                    onPress={() => educationLevelSheetRef.current?.present()}
-                  />
-                )}
-                <View style={[layout.col, layout.flex_1]}>
-                  {academicYears && (
-                    <SelectComponent
-                      label={t('OrganizationDetails.School_year')}
-                      placeholder={t('school_year')}
-                      value={selectedAcademicYear}
-                      onPress={() => gradeBottomSheetRef?.current?.present()}
-                    />
-                  )}
-                </View>
+                {selects}
               </View>
             </View>
           </View>
@@ -810,8 +704,7 @@ function MerchantDetailsScreen({
           <BaseButton
             label={t('Apply_btn')}
             disabled={!selectedAcademicYear}
-            // eslint-disable-next-line @typescript-eslint/no-misused-promises
-            onPress={handleLoanSimulatorRequest}
+            onPress={isBPLoading ? () => {} : handleLoanSimulatorRequest}
             style={[
               gutters.marginBottom_40,
               layout.center,
@@ -821,110 +714,14 @@ function MerchantDetailsScreen({
             width={Dim.getFullWidth() * 0.9}
             height={moderateScale(56)}
             withShadow
+            isLoadingWithText={isBPLoading}
           />
         </View>
       </ScrollView>
-      <BottomSheetContainer
-        name={Modals.EDUCATION_LEVEL_SELECTION}
-        ref={educationLevelSheetRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() =>
-          educationLevelSheetRef &&
-          educationLevelSheetRef.current &&
-          educationLevelSheetRef.current.close()
-        }
-        snapPoints={['50%']}>
-        <View
-          style={[
-            gutters.paddingHorizontal_20,
-            gutters.paddingTop_20,
-            layout.row,
-            layout.justifyBetween,
-            { flexDirection: isRTL ? 'row-reverse' : 'row' },
-          ]}>
-          <BaseText
-            weight={TextWeight.Bold}
-            textAlign={isRTL ? 'right' : 'left'}
-            style={[{ fontSize: moderateScale(24) }]}>
-            {t('merchant:select_edu_level')}
-          </BaseText>
-          <View style={[{ alignSelf: 'center' }]}>
-            <CloseIcon
-              height={moderateScale(20)}
-              width={moderateScale(20)}
-              onPress={() => educationLevelSheetRef.current?.close()}
-              style={[layout.center]}
-            />
-          </View>
-        </View>
-
-        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
-          <SelectMerchantLevel
-            defaultValue={selectedCurriculum}
-            onChange={value => {
-              setSelectedCurriculum(value);
-              setSelectedAcademicYear('');
-              setTimeout(() => {
-                educationLevelSheetRef.current?.close();
-              }, 1500);
-            }}
-            options={curriculums ?? []}
-          />
-        </BottomSheetScrollView>
-      </BottomSheetContainer>
-      <BottomSheetContainer
-        name={Modals.GRADE_SELECTION}
-        ref={gradeBottomSheetRef}
-        handleComponent={() => null}
-        enableDismissOnClose
-        onDismiss={() =>
-          gradeBottomSheetRef &&
-          gradeBottomSheetRef.current &&
-          gradeBottomSheetRef.current.close()
-        }
-        snapPoints={['50%']}>
-        <View
-          style={[
-            gutters.paddingHorizontal_20,
-            gutters.paddingTop_20,
-            layout.row,
-            layout.justifyBetween,
-            { flexDirection: isRTL ? 'row-reverse' : 'row' },
-          ]}>
-          <BaseText
-            weight={TextWeight.Bold}
-            textAlign={isRTL ? 'right' : 'left'}
-            style={[{ fontSize: moderateScale(24) }]}>
-            {t('merchant:select_grade')}
-          </BaseText>
-          <View style={[{ alignSelf: 'center' }]}>
-            <CloseIcon
-              height={moderateScale(20)}
-              width={moderateScale(20)}
-              onPress={() => gradeBottomSheetRef.current?.close()}
-              style={[layout.center]}
-            />
-          </View>
-        </View>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <SelectMerchantLevel
-            defaultValue={selectedAcademicYear}
-            onChange={value => {
-              setSelectedAcademicYear(value);
-              setTimeout(() => {
-                gradeBottomSheetRef.current?.close();
-                scrollViewRef.current?.scrollToEnd({ animated: true });
-              }, 1500);
-            }}
-            options={academicYears ?? []}
-          />
-        </BottomSheetScrollView>
-      </BottomSheetContainer>
+      {bottomSheets}
     </SafeScreen>
   );
-}
+};
 
 const styles = StyleSheet.create({
   image: {

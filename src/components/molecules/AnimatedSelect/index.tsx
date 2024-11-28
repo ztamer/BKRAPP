@@ -85,16 +85,19 @@ const Option: FC<IOptionProps> = ({
         <View
           style={[
             layout.rowHCenter,
-            isRTL && { flexDirection: 'row-reverse' },
             layout.justifyBetween,
             gutters.paddingVertical_10,
             gutters.paddingHorizontal_20,
             itemStyle,
+            isRTL && layout.rowReverse,
           ]}>
           <Text
             numberOfLines={1}
             ellipsizeMode={'tail'}
-            style={isSelected ? styles.optionSelected : styles.option}>
+            style={[
+              isSelected ? styles.optionSelected : styles.option,
+              isRTL && { textAlign: 'right' },
+            ]}>
             {renderCustomComponent
               ? renderCustomComponent({ label, value })
               : label}

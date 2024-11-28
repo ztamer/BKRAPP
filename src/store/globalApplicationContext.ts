@@ -28,6 +28,7 @@ import { showAlertAction } from './localStore/alertStore/action';
 import { ErrorMessagePayload } from './localStore/alertStore/types';
 import { storage } from '@/App';
 import { StorageKeys } from '@/enums/StorageKeys';
+import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -89,8 +90,6 @@ class GlobalApplicationContext
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message ?? response?.data?.error;
     const url = response?.config?.url;
-    const otpRemainingAttempts: number | undefined =
-      response?.data?.remainingAttempts;
 
     const data: ErrorMessagePayload = {
       status: alertStatus,
@@ -133,13 +132,10 @@ class GlobalApplicationContext
       return;
     }
 
-    if (response?.data && 'remainingAttempts' in (response.data as object)) {
-      if (otpRemainingAttempts) {
-        data.message = `Invalid OTP. Remaining attempts: ${otpRemainingAttempts}`;
-      } else {
-        data.message = 'Please resend OTP';
-      }
-    } else {
+    if (response?.data && !('remainingAttempts' in (response.data as object))) {
+      //if other error (exp.500) hide otp modal to show alert
+      this.globalState.getStore().dispatch(toggleOtpModalAction(false));
+
       data.message =
         responseMessage || 'Something went wrong, please try again later';
     }
@@ -149,6 +145,7 @@ class GlobalApplicationContext
       return;
     }
 
+    //error alert
     this.globalState.getStore().dispatch(showAlertAction(data));
   }
 

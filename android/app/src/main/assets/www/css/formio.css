@@ -740,6 +740,10 @@ button.recalculate-button {
     direction: ltr !important;
     text-align: right !important;
 }
+[dir="rtl"] input[type="email"] {
+    direction: ltr !important;
+    text-align: right !important;
+}
 
 .skip-upload-container {
     display: flex;
@@ -749,6 +753,6 @@ button.recalculate-button {
 [dir="rtl"] .skip-upload-container {
     display: flex;
     flex-direction: row-reverse;
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 

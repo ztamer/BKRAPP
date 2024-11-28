@@ -9,12 +9,13 @@ export enum ProcessErrorEnum {
   nidNotValid = 'nid_not_valid',
   userAlreadyExist = 'user_already_exist',
   amlBlacklist = 'aml_blacklist',
-  outRightReject = 'out_right_reject',
+  outRightReject = 'OUT_RIGHT_REJECT',
   amountUnderMin = 'eligible_amount_under_min_configured',
+  occupationBlacklist = 'occupation_blacklist',
 }
 
 export const exceptionProcessErrorEnum: {
-  [x: string]: ProcessErrorEnum;
+  [key: string]: ProcessErrorEnum;
 } = {
   'FAB.ONBOARDING.4': ProcessErrorEnum.blocked,
   'FAB.ONBOARDING.7': ProcessErrorEnum.niid,
@@ -25,8 +26,9 @@ export const exceptionProcessErrorEnum: {
   user_already_exist: ProcessErrorEnum.userAlreadyExist,
   aml_blacklist: ProcessErrorEnum.amlBlacklist,
   INVALID_AGE: ProcessErrorEnum.age,
-  out_right_reject: ProcessErrorEnum.outRightReject,
+  OUT_RIGHT_REJECT: ProcessErrorEnum.outRightReject,
   eligible_amount_under_min_configured: ProcessErrorEnum.amountUnderMin,
+  occupation_blacklist: ProcessErrorEnum.occupationBlacklist,
 };
 
 export const exitReasons = [
@@ -37,6 +39,7 @@ export const exitReasons = [
   ProcessErrorEnum.age,
   ProcessErrorEnum.outRightReject,
   ProcessErrorEnum.amountUnderMin,
+  ProcessErrorEnum.occupationBlacklist,
 ];
 
 export const businessCodes = [
