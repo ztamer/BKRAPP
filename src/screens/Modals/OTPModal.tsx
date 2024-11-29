@@ -24,12 +24,14 @@ import {
 } from 'react-native-safe-area-context';
 import { navigationRef } from '@/navigators/utils';
 import { isIOS } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const OTPModal = () => {
   const { gutters, layout, fonts, images } = useTheme();
   const { t } = useTranslation(['login']);
   const dispatch = useDispatch();
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
+  const { isRTL } = useLanguageOrientation();
 
   const {
     otpType,
@@ -162,6 +164,8 @@ const OTPModal = () => {
                   layout.justifyBetween,
                   gutters.marginHorizontal_5,
                   gutters.paddingHorizontal_10,
+                  isRTL && layout.rowReverse,
+                  isRTL && gutters.columnGap_10,
                 ]}>
                 <BaseText
                   variant={TextVariant.XM}

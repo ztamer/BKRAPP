@@ -1,6 +1,9 @@
 import { type PropsWithChildren } from 'react';
 import { useSelector } from 'react-redux';
-import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import {
+  BusinessProcessModule,
+  CommonModule,
+} from '@retail/rise-frontend-state-management';
 
 interface ITaskLoadingProps {
   fallback: JSX.Element;
@@ -24,8 +27,13 @@ const TaskLoading = ({
   const startProcessLoading: boolean = useSelector(
     BusinessProcessModule.selectors.startProcessLoadingSelector,
   );
+  const otpSelector = useSelector(CommonModule.selectors.getOtpSelector);
 
-  if (getFormLoading || getTaskFormLoading || continueProcessLoading) {
+  if (
+    getFormLoading ||
+    getTaskFormLoading ||
+    (continueProcessLoading && !otpSelector)
+  ) {
     return fallback;
   }
   if (fallbackForStartProcess && startProcessLoading) {
