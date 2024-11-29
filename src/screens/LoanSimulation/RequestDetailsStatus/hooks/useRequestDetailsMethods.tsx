@@ -9,11 +9,13 @@ import { useDispatch, useSelector } from 'react-redux';
 interface IRequestDetailsMethods {
   onEnhanceSuccess?: () => void;
   onPaymentPlanSuccess?: () => void;
+  onSkipUploadSuccess?: () => void;
 }
 
 const useRequestDetailsMethods = ({
   onEnhanceSuccess,
   onPaymentPlanSuccess,
+  onSkipUploadSuccess,
 }: IRequestDetailsMethods) => {
   const setTimeout = useTimeout();
   const dispatch = useDispatch();
@@ -22,6 +24,7 @@ const useRequestDetailsMethods = ({
 
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
+  const { taskId } = task;
   const formName: string =
     task?.form && typeof task.form === 'string'
       ? JSON.parse(task.form)?.name
@@ -39,7 +42,6 @@ const useRequestDetailsMethods = ({
     }
 
     if (formName === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-      const { taskId } = task;
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
         dispatch(
@@ -66,7 +68,6 @@ const useRequestDetailsMethods = ({
 
   const openEnhance = () => {
     if (formName === OnboardingForms.CONGRATULATION_SCREEN_MOBILE) {
-      const { taskId } = task;
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
         dispatch(
@@ -90,9 +91,30 @@ const useRequestDetailsMethods = ({
     onEnhanceSuccess?.();
   };
 
+  const skipUpload = () => {
+    dispatch(
+      BusinessProcessModule.actions.continueProcessAction({
+        processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+        request: {
+          additionalData: {
+            skip: 'true',
+          },
+        },
+        queryParams: {
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          taskId,
+        },
+        id: taskId,
+      }),
+    );
+
+    onSkipUploadSuccess?.();
+  };
+
   return {
     selectPaymentPlan,
     openEnhance,
+    skipUpload,
     isPaymentPlanLoading,
   };
 };

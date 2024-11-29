@@ -37,16 +37,17 @@ export type TipsScreenNavigationProp = StackNavigationProp<
 >;
 
 function TipsScreen() {
-  const { layout, gutters, fonts, images, backgrounds } = useTheme();
+  const { layout, gutters, fonts, images, backgrounds, colors } = useTheme();
   const [, setOnBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
   const { t } = useTranslation(['common', 'welcome']);
   const { isRTL } = useLanguageOrientation();
+  const progressValue = useSharedValue<number>(0);
 
   const carouselRef = useRef<ICarouselInstance | null>(null);
   const textCarouselRef = useRef<ICarouselInstance | null>(null);
-  const progressValue = useSharedValue<number>(0);
-  const [progressIndex, setProgressIndex] = useState(0);
   const previousIndex = useRef(0);
+
+  const [progressIndex, setProgressIndex] = useState(0);
   const [enteringAnimation, setEnteringAnimation] = useState(() => SlideInLeft);
 
   const TIPS_DATA = [
@@ -250,6 +251,7 @@ function TipsScreen() {
                     width={moderateScale(18)}
                     height={moderateScale(18)}
                     scaleX={isRTL ? -1 : 1}
+                    color={colors.primaryLight}
                   />
                 )
               }
@@ -259,6 +261,7 @@ function TipsScreen() {
                     width={moderateScale(18)}
                     height={moderateScale(18)}
                     scaleX={isRTL ? -1 : 1}
+                    color={colors.primaryLight}
                   />
                 )
               }

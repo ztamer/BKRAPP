@@ -139,10 +139,11 @@
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }
   },
-  "enhancement_needed_screen": {
+  "poor_enhancement_needed_screen": {
     "close": "Upload Later",
     "title": "Supporting documents needed to complete your loan approval",
     "action1": "Review & Upload Now",
+    "action2": "Skip upload",
     "body": {
       "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
     },
