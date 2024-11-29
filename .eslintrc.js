@@ -3,6 +3,7 @@ module.exports = {
     'jest/globals': true,
   },
   root: true,
+  plugins: ['eslint-plugin-react-compiler'],
   extends: [
     '@react-native',
     'airbnb',
@@ -48,6 +49,7 @@ module.exports = {
     },
   },
   rules: {
+    'react-compiler/react-compiler': 'error',
     '@typescript-eslint/no-unused-vars': 'error',
     'global-require': 0,
     '@typescript-eslint/no-var-requires': 0,
