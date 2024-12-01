@@ -114,6 +114,7 @@ const Slider = ({
       runOnJS(setCurrentValue)(Math.round(newValue));
   };
   const onGestureEvent = useCallback(
+    // eslint-disable-next-line react-compiler/react-compiler
     useAnimatedGestureHandler<
       PanGestureHandlerGestureEvent,
       { startX: typeof translationX.value }

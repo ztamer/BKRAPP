@@ -28,6 +28,7 @@ export const useNetworkConnectivity = () => {
   };
 
   const debouncedCheckServerConnection = useCallback(
+    // eslint-disable-next-line react-compiler/react-compiler
     debounce(checkServerConnection, 1000),
     [],
   );

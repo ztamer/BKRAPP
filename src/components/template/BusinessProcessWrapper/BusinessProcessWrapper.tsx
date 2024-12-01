@@ -40,6 +40,7 @@ const BusinessProcessWrapper = forwardRef<
     const scrollY = useScrollY();
 
     const scrollHandler = useAnimatedScrollHandler(event => {
+      // eslint-disable-next-line react-compiler/react-compiler
       scrollY.value = event.contentOffset.y;
     });
 

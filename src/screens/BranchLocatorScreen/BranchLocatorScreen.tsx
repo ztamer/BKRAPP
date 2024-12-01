@@ -243,7 +243,7 @@ const BranchLocatorScreen: FC<
           }),
         };
       }),
-    [JSON.stringify(governorateList?.length)],
+    [governorateList?.length],
   );
 
   const selectedAreaS = useMemo(
@@ -255,7 +255,7 @@ const BranchLocatorScreen: FC<
 
         return false;
       })?.areas ?? [],
-    [JSON.stringify(citiesList), governorate],
+    [citiesList?.length, governorate],
   );
 
   const renderItem = (item: Branch) => {

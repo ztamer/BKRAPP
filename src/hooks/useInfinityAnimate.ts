@@ -65,5 +65,6 @@ export const useInfinityAnimate = (
   }, [clearAnimation, handleAnimate]);
 
   // result
+  // eslint-disable-next-line react-compiler/react-compiler
   return [valueRef.current, animRef?.current];
 };

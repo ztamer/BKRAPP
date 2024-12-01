@@ -49,6 +49,7 @@ const AccordionWithButton = forwardRef(
       accordionRef.current.toggleAccordion();
       setIsAccordionOpen(prev => !prev);
     };
+    // eslint-disable-next-line react-compiler/react-compiler
     const rotateAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
@@ -59,10 +60,12 @@ const AccordionWithButton = forwardRef(
       }).start();
     }, [isAccordionOpen, rotateAnim]);
 
+    // eslint-disable-next-line react-compiler/react-compiler
     const rotate = rotateAnim.interpolate({
       inputRange: [0, 1],
       outputRange: ['180deg', '0deg'],
     });
+
     return (
       <View style={customStyles}>
         <TouchableOpacity

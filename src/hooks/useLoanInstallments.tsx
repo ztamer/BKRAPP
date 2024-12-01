@@ -19,16 +19,11 @@ const useLoanInstallments = () => {
 
   const loanFees = selectedLoanItem?.serviceFee;
 
-  const isEarlySettlement = useMemo(
-    () => selectedLoanItem?.loans[0]?.earlySettlementEnabled,
-    [selectedLoanItem?.loans[0]?.earlySettlementEnabled],
-  );
+  const isEarlySettlement = selectedLoanItem?.loans[0]?.earlySettlementEnabled;
 
-  const isActive = useMemo(
-    () => selectedLoanItem?.loans[0]?.active,
-    [selectedLoanItem?.loans[0]?.active],
-  );
+  const isActive = selectedLoanItem?.loans[0]?.active;
 
+  const loanSchedule = selectedLoanItem?.loans?.[0]?.loanSchedule;
   const loanInstallments = useMemo(() => {
     const unpaid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
       installment => installment.status !== InstallmentStatus?.PAID,
@@ -41,7 +36,7 @@ const useLoanInstallments = () => {
       unpaidInstallments: unpaid,
       paidInstallments: paid,
     };
-  }, [selectedLoanItem?.loans?.[0]?.loanSchedule]);
+  }, [loanSchedule]);
 
   const loansToBePaid = useMemo(
     () =>
