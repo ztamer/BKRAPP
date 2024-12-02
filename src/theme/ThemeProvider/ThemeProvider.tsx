@@ -1,12 +1,4 @@
-import {
-  createContext,
-  PropsWithChildren,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-
-import { config } from '@/theme/_config';
+import { createContext, PropsWithChildren, useEffect, useState } from 'react';
 import {
   generateFontSizes,
   generateFontColors,
@@ -65,68 +57,46 @@ function ThemeProvider({ children, storage }: Props) {
   };
 
   // Flatten config with current variant
-  const fullConfig = useMemo(() => {
-    return generateConfig(variant) satisfies FulfilledThemeConfiguration;
-  }, [variant, config]);
-
-  const fonts = useMemo(() => {
-    return {
-      ...generateFontSizes(),
-      ...generateFontColors(fullConfig),
-      ...generateFontFamilies(),
-      ...staticFontStyles,
-    };
-  }, [fullConfig]);
-
-  const backgrounds = useMemo(() => {
-    return generateBackgrounds(fullConfig);
-  }, [fullConfig]);
-
-  const borders = useMemo(() => {
-    return {
-      ...generateBorderColors(fullConfig),
-      ...generateBorderRadius(),
-      ...generateBorderWidths(),
-    };
-  }, [fullConfig]);
-
-  const navigationTheme = useMemo(() => {
-    return {
-      dark: variant === 'dark',
-      colors: fullConfig.navigationColors,
-    };
-  }, [variant, fullConfig.navigationColors]);
-
-  const theme = useMemo(() => {
-    return {
-      colors: fullConfig.colors,
-      variant,
-      gutters: generateGutters(),
-      layout,
-      images: images(),
-      fonts,
-      common: getCommon(),
-      backgrounds,
-      borders,
-    } as ComponentTheme;
-  }, [
+  const fullConfig = generateConfig(
     variant,
+  ) satisfies FulfilledThemeConfiguration;
+
+  const fonts = {
+    ...generateFontSizes(),
+    ...generateFontColors(fullConfig),
+    ...generateFontFamilies(),
+    ...staticFontStyles,
+  };
+
+  const backgrounds = generateBackgrounds(fullConfig);
+
+  const borders = {
+    ...generateBorderColors(fullConfig),
+    ...generateBorderRadius(),
+    ...generateBorderWidths(),
+  };
+
+  const navigationTheme = {
+    dark: variant === 'dark',
+    colors: fullConfig.navigationColors,
+  };
+
+  const theme = {
+    colors: fullConfig.colors,
+    variant,
+    gutters: generateGutters(),
     layout,
-    images,
+    images: images(),
     fonts,
-    getCommon,
+    common: getCommon(),
     backgrounds,
     borders,
-    fullConfig.colors,
-  ]);
+  } as ComponentTheme;
 
-  const components = useMemo(() => {
-    return componentsGenerator(theme);
-  }, [theme]);
+  const components = componentsGenerator(theme);
 
-  const value = useMemo(() => {
-    return { ...theme, components, navigationTheme, changeTheme };
-  }, [theme, components, navigationTheme, changeTheme]);
+  // eslint-disable-next-line react/jsx-no-constructed-context-values
+  const value = { ...theme, components, navigationTheme, changeTheme };
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

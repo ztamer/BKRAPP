@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
 import * as Network from 'expo-network';
 import { useNavigation } from '@react-navigation/native';
 import { Pages } from '@/enums/Pages';
@@ -27,11 +27,8 @@ export const useNetworkConnectivity = () => {
     // }
   };
 
-  const debouncedCheckServerConnection = useCallback(
-    // eslint-disable-next-line react-compiler/react-compiler
-    debounce(checkServerConnection, 1000),
-    [],
-  );
+  const debouncedCheckServerConnection = debounce(checkServerConnection, 1000);
+
   useEffect(() => {
     const checkNetwork = async () => {
       try {

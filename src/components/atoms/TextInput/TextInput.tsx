@@ -1,4 +1,4 @@
-import React, { ReactNode, useCallback, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import {
   NativeSyntheticEvent,
   TextInput as NativeTextInput,
@@ -69,23 +69,20 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
     const [isFocused, setIsFocused] = useState<boolean>(false);
     const { isRTL } = useLanguageOrientation();
 
-    const handleFocus = useCallback(() => {
+    const handleFocus = () => {
       if (props.isBottomSheet) {
         props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(true);
       }
       props.onFocus && props?.onFocus();
       setIsFocused(true);
-    }, [props.onFocus, props.isBottomSheet]);
-    const handleBlur = useCallback(
-      (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
-        props.onBlur && props.onBlur(e);
-        if (props.isBottomSheet) {
-          props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(false);
-        }
-        setIsFocused(false);
-      },
-      [props.onBlur, props.isBottomSheet],
-    );
+    };
+    const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+      props.onBlur && props.onBlur(e);
+      if (props.isBottomSheet) {
+        props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(false);
+      }
+      setIsFocused(false);
+    };
     const CustomTextInput = props.isBottomSheet
       ? BottomSheetTextInput
       : NativeTextInput;

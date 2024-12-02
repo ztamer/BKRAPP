@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { AlertModule, LoaderModule } from '@/store/localStore';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import Modal from 'react-native-modal';
 import { Pressable, View } from 'react-native';
@@ -36,7 +36,7 @@ const AppAlert = () => {
   const [type, setType] = useState({ title: 'Success', color: 'success' });
 
   // eslint-disable-next-line consistent-return
-  const getAlertMsg = useCallback(() => {
+  const getAlertMsg = () => {
     if (alert) {
       switch (alert?.type) {
         case ErrorMsgTypes.Error: {
@@ -61,7 +61,7 @@ const AppAlert = () => {
           return alert?.message;
       }
     }
-  }, [alert]);
+  };
 
   const onCancel = () => {
     if (alert?.status === 403 || alert?.status === 401) {

@@ -41,7 +41,7 @@ import {
   ListRenderItemInfo,
 } from '@shopify/flash-list';
 import i18next from 'i18next/index';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -280,15 +280,12 @@ const MerchantList = ({
       index,
     });
   };
-  const ALPHABET_STATE = useMemo(
-    () =>
-      selectedCriteria === SortingCriteria.ZtoA
-        ? [...ALPHABETS].reverse()
-        : ALPHABETS,
-    [selectedCriteria],
-  );
+  const ALPHABET_STATE =
+    selectedCriteria === SortingCriteria.ZtoA
+      ? [...ALPHABETS].reverse()
+      : ALPHABETS;
 
-  const groupMerchantsByAlphabet = useMemo(() => {
+  const groupMerchantsByAlphabet = (() => {
     const groupedMerchants: (string | MerchantBranchDto)[] = [];
     const merchants = universitiesListState;
     if (!merchants?.length) return [];
@@ -307,20 +304,16 @@ const MerchantList = ({
     });
 
     return groupedMerchants;
-  }, [universitiesListState?.length, ALPHABET_STATE, selectedCriteria]);
+  })();
 
-  const stickyHeaderIndices = useMemo(
-    () =>
-      groupMerchantsByAlphabet
-        .map((item, index) => {
-          if (typeof item === 'string') {
-            return index;
-          }
-          return null;
-        })
-        .filter(item => item !== null) as number[],
-    [groupMerchantsByAlphabet?.length],
-  );
+  const stickyHeaderIndices = groupMerchantsByAlphabet
+    .map((item, index) => {
+      if (typeof item === 'string') {
+        return index;
+      }
+      return null;
+    })
+    .filter(item => item !== null) as number[];
 
   return (
     <SafeScreen

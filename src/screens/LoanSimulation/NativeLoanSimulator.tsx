@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -42,7 +42,7 @@ const NativeLoanSimulator = ({
     toNumber('100.000'),
   );
 
-  const formatAmount = useMemo(() => {
+  const formatAmount = (() => {
     return (amount: number) => {
       const formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -55,7 +55,7 @@ const NativeLoanSimulator = ({
       const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
       return isAValidNumber;
     };
-  }, []);
+  })();
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);

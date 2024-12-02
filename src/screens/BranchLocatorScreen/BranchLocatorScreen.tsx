@@ -1,11 +1,4 @@
-import React, {
-  FC,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Linking,
@@ -205,7 +198,7 @@ const BranchLocatorScreen: FC<
     }
   };
 
-  const fetchImages = useCallback(async () => {
+  const fetchImages = async () => {
     // Use map to create an array of Promises
     const updatedList = await Promise.all(
       branchesList.map(async obj => {
@@ -220,7 +213,7 @@ const BranchLocatorScreen: FC<
     );
 
     setBranchesWimages(updatedList);
-  }, [branchesList]);
+  };
 
   useEffect(() => {
     if (branchesList && !isLoading) {
@@ -228,35 +221,28 @@ const BranchLocatorScreen: FC<
     }
   }, [branchesList]);
 
-  const citiesList = useMemo(
-    () =>
-      governorateList?.values?.map((gov: any) => {
+  const citiesList = governorateList?.values?.map((gov: any) => {
+    return {
+      key: gov?.key,
+      value: gov?.value,
+      /* eslint-disable @typescript-eslint/no-shadow */
+      areas: gov?.children?.content?.map((area: any) => {
         return {
-          key: gov?.key,
-          value: gov?.value,
-          /* eslint-disable @typescript-eslint/no-shadow */
-          areas: gov?.children?.content?.map((area: any) => {
-            return {
-              key: area?.key,
-              value: area?.value,
-            };
-          }),
+          key: area?.key,
+          value: area?.value,
         };
       }),
-    [governorateList?.length],
-  );
+    };
+  });
 
-  const selectedAreaS = useMemo(
-    () =>
-      citiesList?.find((city: any) => {
-        if (governorate) {
-          return city?.value === governorate;
-        }
+  const selectedAreaS =
+    citiesList?.find((city: any) => {
+      if (governorate) {
+        return city?.value === governorate;
+      }
 
-        return false;
-      })?.areas ?? [],
-    [citiesList?.length, governorate],
-  );
+      return false;
+    })?.areas ?? [];
 
   const renderItem = (item: Branch) => {
     return (

@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
@@ -12,20 +12,14 @@ const SelectLastEducationLevel: FC<{
   const { layout, gutters } = useTheme();
   const { isRTL } = useLanguageOrientation();
 
-  const optionsData = useMemo(
-    () =>
-      options?.map?.(option => ({
-        label: isRTL
-          ? option?.arabic_key?.toString?.()
-          : option?.key?.toString?.(),
-        value: {
-          en: option?.key?.toString?.(),
-          ar: option?.arabic_key?.toString?.(),
-          originalValue: option.value,
-        },
-      })),
-    [options, isRTL],
-  );
+  const optionsData = options?.map?.(option => ({
+    label: isRTL ? option?.arabic_key?.toString?.() : option?.key?.toString?.(),
+    value: {
+      en: option?.key?.toString?.(),
+      ar: option?.arabic_key?.toString?.(),
+      originalValue: option.value,
+    },
+  }));
 
   return (
     <View

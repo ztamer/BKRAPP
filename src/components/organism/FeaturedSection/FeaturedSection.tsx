@@ -12,7 +12,6 @@ import {
 } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -39,11 +38,9 @@ const FeaturedSection = ({ onPress, style }: FeaturedProps) => {
 
   const { isRTL } = useLanguageOrientation();
 
-  useFocusEffect(
-    useCallback(() => {
-      dispatch(getFeaturedAction({ pageable: false }));
-    }, []),
-  );
+  useFocusEffect(() => {
+    dispatch(getFeaturedAction({ pageable: false }));
+  });
 
   const handleEndReached = () => {};
 

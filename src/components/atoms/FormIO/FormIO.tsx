@@ -1,3 +1,7 @@
+'use no memo';
+
+/* eslint-disable no-restricted-imports */
+
 import React, {
   FunctionComponent,
   useEffect,

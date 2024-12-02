@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import React from 'react';
 import { useTheme } from '@/theme';
 import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
 import FontFamilyType from '@/enums/FontFamily';
@@ -49,7 +49,7 @@ export function BaseTextFlatList({
 }: PropsType) {
   const { fonts } = useTheme();
 
-  const fontFamily = useMemo(() => {
+  const fontFamily = (() => {
     switch (weight) {
       case TextWeight.Bold:
         return FontFamilyType.primaryBold;
@@ -63,9 +63,9 @@ export function BaseTextFlatList({
       default:
         return FontFamilyType.primary;
     }
-  }, [weight, fonts]);
+  })();
 
-  const FontWeight: TextStyles = useMemo(() => {
+  const FontWeight: TextStyles = (() => {
     switch (weight) {
       case TextWeight.Bold:
         return {
@@ -92,9 +92,9 @@ export function BaseTextFlatList({
           fontWeight: '400',
         };
     }
-  }, [weight]);
+  })();
 
-  const textStyles: TextStyles = useMemo(() => {
+  const textStyles: TextStyles = (() => {
     switch (variant) {
       case TextVariant.H1:
         return {
@@ -136,9 +136,9 @@ export function BaseTextFlatList({
           fontSize: fonts.size_16.fontSize,
         };
     }
-  }, [variant, fonts]);
+  })();
 
-  const textAlignStyle: TextAlignStyle = useMemo(() => {
+  const textAlignStyle: TextAlignStyle = (() => {
     switch (textAlign) {
       case 'auto':
         return {
@@ -165,7 +165,7 @@ export function BaseTextFlatList({
           textAlign: 'auto',
         };
     }
-  }, [textAlign]);
+  })();
 
   return (
     <View style={{ position: 'relative' }}>
@@ -218,4 +218,4 @@ export function BaseTextFlatList({
   );
 }
 
-export default memo(BaseTextFlatList);
+export default BaseTextFlatList;
