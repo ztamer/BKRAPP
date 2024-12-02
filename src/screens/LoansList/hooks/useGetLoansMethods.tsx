@@ -5,7 +5,7 @@ import {
   getLoansListAction,
 } from '@/store/localStore/loanStore/action';
 import { getLoansListSelector } from '@/store/localStore/loanStore/selectors';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 const useGetLoansMethods = () => {
@@ -40,15 +40,9 @@ const useGetLoansMethods = () => {
     }
   };
 
-  const pastLoans = useMemo(
-    () => loansList?.filter(loan => !loan?.loans[0]?.active),
-    [loansList?.length],
-  );
+  const pastLoans = loansList?.filter(loan => !loan?.loans[0]?.active);
 
-  const activeLoans = useMemo(
-    () => loansList?.filter(loan => loan?.loans[0]?.active),
-    [loansList?.length],
-  );
+  const activeLoans = loansList?.filter(loan => loan?.loans[0]?.active);
 
   useEffect(() => {
     if (identityNumber && !loansList?.length) {

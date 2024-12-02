@@ -12,6 +12,7 @@ interface IFeedbackScreenProps {
   bgColor?: string;
   cancelText?: string;
   cancelAction?: () => void;
+  flexGrow?: number;
 }
 
 const FeedbackScreen = ({
@@ -21,6 +22,7 @@ const FeedbackScreen = ({
   children,
   bgColor,
   cancelText,
+  flexGrow = 0.8,
   cancelAction,
 }: PropsWithChildren<IFeedbackScreenProps>) => {
   const { layout, gutters, backgrounds, fonts } = useTheme();
@@ -40,7 +42,7 @@ const FeedbackScreen = ({
           layout.flex_1,
           layout.itemsEnd,
           gutters.padding_10,
-          { flexGrow: 0.8 },
+          { flexGrow },
         ]}>
         {cancelText && (
           <Pressable

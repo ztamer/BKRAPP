@@ -22,6 +22,7 @@ const useOTPChallengeMethods = () => {
   const dispatch = useDispatch();
 
   const [isChangingRecipient, setIsChangingRecipient] = useState(false);
+  const [changeEmailOrPhone, setChangeEmailOrPhone] = useState(false);
 
   const taskData = useSelector(
     UserIdentityModule.selectors.getTaskDataSelector,
@@ -110,8 +111,12 @@ const useOTPChallengeMethods = () => {
   };
 
   const handleChangeEmailOrPhone = () => {
-    globalApplicationContext.disableOtpChallengeError = true;
+    setChangeEmailOrPhone(prev => !prev);
   };
+
+  useEffect(() => {
+    globalApplicationContext.disableOtpChallengeError = true;
+  }, [changeEmailOrPhone, globalApplicationContext]);
 
   // const handleChangeEmailAction = async (email: string) => {
   //   try {
@@ -140,7 +145,7 @@ const useOTPChallengeMethods = () => {
     phoneNumber?: string;
     cb?: () => void;
   }) => {
-    globalApplicationContext.disableOtpChallengeError = true;
+    handleChangeEmailOrPhone();
     setIsChangingRecipient(true);
     const newData = {
       ...taskData,

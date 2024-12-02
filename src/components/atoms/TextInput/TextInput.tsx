@@ -1,4 +1,4 @@
-import React, { ReactNode, useCallback, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import {
   NativeSyntheticEvent,
   TextInput as NativeTextInput,
@@ -69,23 +69,20 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
     const [isFocused, setIsFocused] = useState<boolean>(false);
     const { isRTL } = useLanguageOrientation();
 
-    const handleFocus = useCallback(() => {
+    const handleFocus = () => {
       if (props.isBottomSheet) {
         props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(true);
       }
       props.onFocus && props?.onFocus();
       setIsFocused(true);
-    }, [props.onFocus, props.isBottomSheet]);
-    const handleBlur = useCallback(
-      (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
-        props.onBlur && props.onBlur(e);
-        if (props.isBottomSheet) {
-          props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(false);
-        }
-        setIsFocused(false);
-      },
-      [props.onBlur, props.isBottomSheet],
-    );
+    };
+    const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+      props.onBlur && props.onBlur(e);
+      if (props.isBottomSheet) {
+        props.onHandleKeyboardEvents && props.onHandleKeyboardEvents(false);
+      }
+      setIsFocused(false);
+    };
     const CustomTextInput = props.isBottomSheet
       ? BottomSheetTextInput
       : NativeTextInput;
@@ -100,6 +97,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
       editable: props.editable,
       returnKeyType: props.returnKeyType ?? 'done',
       textAlign: isRTL ? 'right' : 'left',
+
       style: [
         !isRTL && props?.customStyle?.text,
         props.isError && fonts.textError,
@@ -121,6 +119,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             { height: props.height },
             gutters.paddingVertical_10,
           ],
+        isIOS && { color: colors.dark },
       ],
     };
 
@@ -161,7 +160,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             <CustomTextInput
               {...props}
               {...sharedProps}
-              style={[isIOS && { color: colors.dark }]}
               testID={TestIDs.CUSTOM_TEXT_INPUT}
               ref={ref}
               value={props.value ?? props.defaultValue}

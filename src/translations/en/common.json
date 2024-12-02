@@ -139,10 +139,11 @@
       "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
     }
   },
-  "enhancement_needed_screen": {
+  "poor_enhancement_needed_screen": {
     "close": "Upload Later",
     "title": "Supporting documents needed to complete your loan approval",
     "action1": "Review & Upload Now",
+    "action2": "Skip upload",
     "body": {
       "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
     },
@@ -224,16 +225,22 @@
         "section1": "You are blacklisted!"
       }
     },
-    "out_right_reject": {
-      "title": "Outright Rejection",
+    "OUT_RIGHT_REJECT": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
       "body": {
-        "section1": "You do not have the right to proceed, and your request has been rejected completely."
+        "section1": "Outright Rejection"
       }
     },
     "eligible_amount_under_min_configured": {
-      "title": "Amount Below Minimum Threshold",
+      "title": "Sorry, we are unable to proceed with your loan application now.",
       "body": {
-        "section1": "The eligible amount does not meet the required minimum configuration and cannot be processed."
+        "section1": "Amount Below Minimum Threshold"
+      }
+    },
+    "occupation_blacklist": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "Occupation Blacklisted"
       }
     }
   },

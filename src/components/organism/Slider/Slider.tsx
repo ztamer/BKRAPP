@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   PanGestureHandler,
   PanGestureHandlerGestureEvent,
@@ -76,14 +76,9 @@ const Slider = ({
     numericWidth = 0; // Default or fallback value
   }
 
-  const SEGMENT_COUNT = useMemo(() => {
-    return min && max ? Math.abs(max - min) + 1 : 6;
-  }, [max, min]);
+  const SEGMENT_COUNT = min && max ? Math.abs(max - min) + 1 : 6;
 
-  const segmentWidth = useMemo(
-    () => numericWidth / SEGMENT_COUNT,
-    [numericWidth, SEGMENT_COUNT],
-  );
+  const segmentWidth = numericWidth / SEGMENT_COUNT;
 
   const translationX = useSharedValue(
     interpolate(
@@ -113,69 +108,53 @@ const Slider = ({
     Math.round(newValue) !== currentValue &&
       runOnJS(setCurrentValue)(Math.round(newValue));
   };
-  const onGestureEvent = useCallback(
-    useAnimatedGestureHandler<
-      PanGestureHandlerGestureEvent,
-      { startX: typeof translationX.value }
-    >({
-      onStart: (_, ctx) => {
-        ctx.startX = translationX.value;
-      },
-      onActive: (event, ctx) => {
-        const invertedTranslation = event.translationX;
-        const newX = interpolate(
-          ctx.startX + invertedTranslation,
-          [0, numericWidth - BASE_MARKER_SIZE],
-          [0, numericWidth - BASE_MARKER_SIZE],
-          Extrapolate.CLAMP,
-        );
-        const nearestSegment =
-          Math.round(newX / segmentWidth) * segmentWidth + 7;
-        translationX.value = nearestSegment;
-        handleChange();
-      },
-      onEnd: () => {
-        const newValue = interpolate(
-          translationX.value,
-          [0, numericWidth - BASE_MARKER_SIZE],
+  const onGestureEvent = useAnimatedGestureHandler<
+    PanGestureHandlerGestureEvent,
+    { startX: typeof translationX.value }
+  >({
+    onStart: (_, ctx) => {
+      ctx.startX = translationX.value;
+    },
+    onActive: (event, ctx) => {
+      const invertedTranslation = event.translationX;
+      const newX = interpolate(
+        ctx.startX + invertedTranslation,
+        [0, numericWidth - BASE_MARKER_SIZE],
+        [0, numericWidth - BASE_MARKER_SIZE],
+        Extrapolate.CLAMP,
+      );
+      const nearestSegment = Math.round(newX / segmentWidth) * segmentWidth + 7;
+      translationX.value = nearestSegment;
+      handleChange();
+    },
+    onEnd: () => {
+      const newValue = interpolate(
+        translationX.value,
+        [0, numericWidth - BASE_MARKER_SIZE],
+        [min, max],
+        Extrapolate.CLAMP,
+      );
+      translationX.value = withSpring(
+        interpolate(
+          newValue,
           [min, max],
+          [0, numericWidth - BASE_MARKER_SIZE],
           Extrapolate.CLAMP,
-        );
-        translationX.value = withSpring(
-          interpolate(
-            newValue,
-            [min, max],
-            [0, numericWidth - BASE_MARKER_SIZE],
-            Extrapolate.CLAMP,
-          ),
-          { overshootClamping: false },
-        );
-      },
-    }),
-    [
-      currentValue,
-      max,
-      min,
-      onChange,
-      BASE_MARKER_SIZE,
-      translationX.value,
-      numericWidth,
-      segmentWidth,
-    ],
-  );
-  const memoizedGestureHandler = useMemo(
-    () => onGestureEvent,
-    [onGestureEvent],
-  );
+        ),
+        { overshootClamping: false },
+      );
+    },
+  });
+  const memoizedGestureHandler = onGestureEvent;
   const animatedStyle = useAnimatedStyle(() => {
     return {
       transform: [{ translateX: translationX.value }],
     };
   });
 
-  const handleAmountChange = useCallback(() => {
+  const handleAmountChange = () => {
     onChange({ unit: Period.MONTH, value: currentValue });
-  }, [currentValue]);
+  };
 
   // Create segments for the slider track
   const renderSegments = () => {

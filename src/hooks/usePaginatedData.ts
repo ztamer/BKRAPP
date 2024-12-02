@@ -1,5 +1,5 @@
 import { Paginated } from '@/types/schemas/common';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export type PaginationMergeType =
   | 'REPLACE'
@@ -41,46 +41,33 @@ export const usePaginatedList = <T, K = undefined>(
   const [data, setData] = useState<Paginated<T>>(initList);
 
   // computed
-  const hasMore = useMemo(
-    () => !isLoading && data.number < data.totalPages - 1,
-    [isLoading, data.number, data.totalPages],
-  );
+  const hasMore = !isLoading && data.number < data.totalPages - 1;
 
-  const isEmpty = useMemo(
-    () => !isLoading && data.content.length === 0,
-    [isLoading, data.content.length],
-  );
+  const isEmpty = !isLoading && data.content.length === 0;
 
-  const isInitialLoading = useMemo(
-    () => isLoading && data.content.length === 0,
-    [isLoading, data.content.length],
-  );
+  const isInitialLoading = isLoading && data.content.length === 0;
 
   // actions
-  const fetchData = useCallback(
-    async (page = 0) => {
-      setIsLoading(true);
-      try {
-        if (page === 0) {
-          setData(prev => ({ ...prev, content: [], number: 0 }));
-        }
-        const response = await handleFetch(page);
-
-        setData(prev => mergePaginated(response, prev, mergeType));
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsLoading(false);
+  const fetchData = async (page = 0) => {
+    setIsLoading(true);
+    try {
+      if (page === 0) {
+        setData(prev => ({ ...prev, content: [], number: 0 }));
       }
-    },
-    [handleFetch, mergeType],
-  );
+      const response = await handleFetch(page);
 
-  const fetchNextPage = useCallback(() => {
+      setData(prev => mergePaginated(response, prev, mergeType));
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  const fetchNextPage = () => {
     if (hasMore) {
       fetchData(data.number + 1);
     }
-  }, [hasMore, data.number]);
+  };
 
   // listeners
   useEffect(() => {

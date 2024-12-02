@@ -1,3 +1,7 @@
+'use no memo';
+
+/* eslint-disable no-restricted-imports */
+
 import React, {
   FunctionComponent,
   useEffect,
@@ -16,6 +20,7 @@ import { formio as formioEn } from '@/translations/en';
 import { downloadPdf } from '@/services/downloadFile';
 import * as env from '../../../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { OnboardingForms } from '@/enums/Workflows';
 
 interface Props {
   taskForm?: any;
@@ -192,9 +197,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default memo(
-  FormIo,
-  (prev, curr) =>
-    _.isEqual(prev.taskForm, curr.taskForm) &&
-    _.isEqual(prev.submission, curr.submission),
+export default memo(FormIo, (prev, curr) =>
+  curr.taskForm.name === OnboardingForms.PAYMENT_PLAN
+    ? false
+    : _.isEqual(prev.taskForm, curr.taskForm) &&
+      _.isEqual(prev.submission, curr.submission),
 );

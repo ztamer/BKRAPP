@@ -20,7 +20,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import LottieView from 'lottie-react-native';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -50,9 +50,11 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
   const task = taskSelector ?? continueTaskSelector;
 
-  if (task?.data?.principal_approved_amount) {
-    amountRef.current = task.data.principal_approved_amount;
-  }
+  useEffect(() => {
+    if (task?.data?.principal_approved_amount) {
+      amountRef.current = task.data.principal_approved_amount;
+    }
+  }, [task?.data?.principal_approved_amount]);
 
   const selectPaymentPlan = () => {
     releaseNavigation();
@@ -130,6 +132,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     }, 500);
   };
 
+  //? useLayoutEffect acts as useEffect in the old rn architecture
   useLayoutEffect(() => {
     setTimeout(() => {
       ref.current?.present();
@@ -201,6 +204,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
 
         <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
           <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
+            {/* eslint-disable-next-line react-compiler/react-compiler*/}
             {formatCurrency(parseFloat(amountRef.current ?? '0'), true)}
           </Text>
           <BaseText

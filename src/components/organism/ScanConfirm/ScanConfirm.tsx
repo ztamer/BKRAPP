@@ -4,8 +4,9 @@ import {
   TextVariant,
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
-import { NextArrowIcon } from '@/components/atoms/Icons';
+import { BackArrowIcon, NextArrowIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -50,6 +51,7 @@ const ScanSection = ({
 const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
   const { t } = useTranslation(['scanner', 'common']);
   const { gutters, layout, images, fonts, backgrounds } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   const scanSections = [
     {
@@ -88,8 +90,23 @@ const ScanConfirm: FC<IScanConfirmProps> = ({ onPress }) => {
         ]}
         labelStyle={[fonts.size_18, { color: '#C3D72D' }]}
         withShadow
+        leftIcon={
+          isRTL && (
+            <BackArrowIcon
+              width={moderateScale(20)}
+              height={moderateScale(20)}
+              color={'#C3D72D'}
+            />
+          )
+        }
         rightIcon={
-          <NextArrowIcon width={moderateScale(16)} height={moderateScale(16)} />
+          !isRTL && (
+            <NextArrowIcon
+              width={moderateScale(16)}
+              height={moderateScale(16)}
+              color={'#C3D72D'}
+            />
+          )
         }
       />
     </View>

@@ -111,6 +111,8 @@ export const useValifyOCR = (cb: () => void) => {
           showAlertAction({
             type: ErrorMsgTypes.Error,
             message: 'Face does not match the NID picture',
+            isBottomSheet: true,
+            duration: 3000,
           }),
         );
         break;
@@ -240,6 +242,8 @@ export const useValifyOCR = (cb: () => void) => {
                 AlertModule.actions.showAlertAction({
                   type: ErrorMsgTypes.Error,
                   message: t('ocr_errors.unmatch'),
+                  isBottomSheet: true,
+                  duration: 3000,
                 }),
               );
               return;

@@ -90,7 +90,7 @@ const useAutoNavigation = () => {
         setFinished(true);
       }
       hasNavigated.current = true;
-    } else if (task?.status === 'OPENED') {
+    } else if (task?.status === 'OPENED' && !task.form) {
       setShouldNavigateToHome(true);
       hasNavigated.current = true;
       setFinished(true);

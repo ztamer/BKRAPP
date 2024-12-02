@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
@@ -21,19 +21,15 @@ const SelectLastYearSchoolName: FC<ISelectLevelProps> = ({
   const { layout, gutters } = useTheme();
   const { t } = useTranslation('common');
 
-  const optionsData = useMemo(
-    () =>
-      options?.map?.(option => ({
-        //@ts-ignore-next-line
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-        label: t(option?.key?.toString?.()) as string,
-        value: {
-          en: option?.value?.toString?.(),
-          ar: option?.value?.toString?.(),
-        },
-      })),
-    [options],
-  );
+  const optionsData = options?.map?.(option => ({
+    //@ts-ignore-next-line
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+    label: t(option?.key?.toString?.()) as string,
+    value: {
+      en: option?.value?.toString?.(),
+      ar: option?.value?.toString?.(),
+    },
+  }));
 
   return (
     <View

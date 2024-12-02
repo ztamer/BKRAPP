@@ -3,6 +3,7 @@ module.exports = {
     'jest/globals': true,
   },
   root: true,
+  plugins: ['eslint-plugin-react-compiler'],
   extends: [
     '@react-native',
     'airbnb',
@@ -48,6 +49,19 @@ module.exports = {
     },
   },
   rules: {
+    'react-compiler/react-compiler': 'error',
+    'no-restricted-imports': [
+      'warn',
+      {
+        paths: [
+          {
+            name: 'react',
+            importNames: ['useMemo', 'useCallback'],
+            message: 'This is useless, we have react compiler.',
+          },
+        ],
+      },
+    ],
     '@typescript-eslint/no-unused-vars': 'error',
     'global-require': 0,
     '@typescript-eslint/no-var-requires': 0,

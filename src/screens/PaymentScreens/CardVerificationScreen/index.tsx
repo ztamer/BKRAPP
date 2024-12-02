@@ -74,7 +74,7 @@ const CardVerificationScreen = ({
         <WebView
           ref={webViewRef}
           source={{
-            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?token=${token}&amount=${amount}&financeRequestId=${loanId}`,
+            uri: `${env.GATEWAY_URL}/public/payment/view/html/pwt?username=${userObject?.userApp?.user?.name}&token=${token}&amount=${amount}&financeRequestId=${loanId}`,
           }}
           onError={(e: any) => {
             console.error(e);

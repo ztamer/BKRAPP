@@ -1,5 +1,5 @@
 import { Dim } from '@/helpers/dim';
-import React, { memo } from 'react';
+import React from 'react';
 import {
   Insets,
   StyleProp,
@@ -100,4 +100,4 @@ const CheckBox = ({
   );
 };
 
-export default memo(CheckBox);
+export default CheckBox;

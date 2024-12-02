@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import React from 'react';
 import { useTheme } from '@/theme';
 import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
 import FontFamilyType from '@/enums/FontFamily';
@@ -54,7 +54,7 @@ export function BaseText({
 
   const { isRTL } = useLanguageOrientation();
 
-  const fontFamily = useMemo(() => {
+  const fontFamily = (() => {
     switch (weight) {
       case TextWeight.Bold:
         return FontFamilyType.primaryBold;
@@ -68,9 +68,9 @@ export function BaseText({
       default:
         return FontFamilyType.primary;
     }
-  }, [weight, fonts]);
+  })();
 
-  const textStyles: TextStyles = useMemo(() => {
+  const textStyles: TextStyles = (() => {
     switch (variant) {
       case TextVariant.H1:
         return {
@@ -116,9 +116,9 @@ export function BaseText({
           fontSize: fonts.size_16.fontSize,
         };
     }
-  }, [variant, fonts]);
+  })();
 
-  const textAlignStyle: TextAlignStyle = useMemo(() => {
+  const textAlignStyle: TextAlignStyle = (() => {
     switch (textAlign) {
       case 'auto':
         return {
@@ -145,7 +145,7 @@ export function BaseText({
           textAlign: 'auto',
         };
     }
-  }, [textAlign]);
+  })();
 
   return (
     <>
@@ -182,4 +182,4 @@ export function BaseText({
   );
 }
 
-export default memo(BaseText);
+export default BaseText;

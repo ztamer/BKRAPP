@@ -1,5 +1,5 @@
 /* eslint-disable no-underscore-dangle */
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const useTimeout = () => {
   const [_setTimeout] = useTimeoutWithClear();
@@ -13,13 +13,13 @@ export const useTimeoutWithClear = (): [
 ] => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const _setTimeout = useCallback((callback: () => void, duration?: number) => {
+  const _setTimeout = (callback: () => void, duration?: number) => {
     timeoutRef.current = setTimeout(callback, duration);
-  }, []);
+  };
 
-  const _clearTimeout = useCallback(() => {
+  const _clearTimeout = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-  }, []);
+  };
 
   useEffect(() => {
     return () => {

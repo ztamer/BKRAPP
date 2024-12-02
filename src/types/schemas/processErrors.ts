@@ -4,7 +4,10 @@ export type ProcessErrorExitReason =
   | ProcessErrorEnum.governorateBlacklist
   | ProcessErrorEnum.nidNotValid
   | ProcessErrorEnum.userAlreadyExist
-  | ProcessErrorEnum.amlBlacklist;
+  | ProcessErrorEnum.amlBlacklist
+  | ProcessErrorEnum.age
+  | ProcessErrorEnum.outRightReject
+  | ProcessErrorEnum.amountUnderMin;
 
 export type ProcessExceptionBusinessCode =
   | 'FAB.ONBOARDING.4'

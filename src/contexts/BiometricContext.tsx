@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { ReactNativeBiometricsLegacy } from 'react-native-biometrics/index';
 import ReactNativeBiometrics from 'react-native-biometrics';
 
@@ -43,13 +43,11 @@ export function BiometricProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const value = useMemo<BiometricContextValue>(
-    () => ({
-      biometricSecret,
-      authenticateAndGenerateSecret,
-    }),
-    [biometricSecret, authenticateAndGenerateSecret],
-  );
+  // eslint-disable-next-line react/jsx-no-constructed-context-values
+  const value: BiometricContextValue = {
+    biometricSecret,
+    authenticateAndGenerateSecret,
+  };
 
   return (
     <BiometricContext.Provider value={value}>

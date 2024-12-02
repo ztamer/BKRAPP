@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, TextStyle, View, ViewStyle } from 'react-native';
 import Animated, {
   interpolate,
@@ -38,9 +38,9 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
   const heightValue = useSharedValue(collapsedBoxHeight);
   const { isRTL } = useLanguageOrientation();
 
-  const animateRotation = useCallback(() => {
+  const animateRotation = () => {
     rotationValue.value = withTiming(expanded ? 1 : 0, { duration: 200 });
-  }, [expanded, rotationValue]);
+  };
 
   useEffect(() => {
     animateRotation();
@@ -54,9 +54,7 @@ const ExpandableView: React.FC<ExpandableViewProps> = ({
     heightValue.value = withTiming(toValue, { duration: 200 });
   };
 
-  const descriptionHeight = useMemo(() => {
-    return description.split('\n').length * 20;
-  }, [description]);
+  const descriptionHeight = description.split('\n').length * 20;
 
   const rotationStyle = useAnimatedStyle(() => ({
     transform: [

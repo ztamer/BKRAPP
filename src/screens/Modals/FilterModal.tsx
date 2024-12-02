@@ -156,7 +156,7 @@ const FilterModal = ({
   }
 
   function extractDistinctEducationalSystems() {
-    const educationalSystemsSet = new Set();
+    const educationalSystemsSet = new Set<string>();
 
     universitiesList?.forEach(item => {
       if (item.merchantBranchAcademicYears) {
@@ -233,7 +233,7 @@ const FilterModal = ({
   }
 
   useEffect(() => {
-    // eslint-disable-next-line no-param-reassign
+    // eslint-disable-next-line no-param-reassign, react-compiler/react-compiler
     areasRef.current = selectedAreas;
     // eslint-disable-next-line no-param-reassign
     citiesRef.current = selectedCities;

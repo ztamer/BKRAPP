@@ -1,3 +1,5 @@
+'use no memo';
+
 import { BottomSheetContainer } from '@/components/template';
 import { Modals } from '@/enums/Pages';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
@@ -62,6 +64,7 @@ const LastYearSchoolNameBottomSheet = forwardRef<
     </BottomSheetContainer>
   );
 });
+
 export default memo(
   LastYearSchoolNameBottomSheet,
   (prev, curr) =>

@@ -12,6 +12,7 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { BackArrowIcon, NextArrowIcon } from '@/components/atoms/Icons';
 import { BottomSheetRefType } from '@/types/schemas/types';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { moderateScale } from '@/helpers/dim';
 
 type GoBackBottomSheetProps = {
   onPress: () => void;
@@ -63,8 +64,24 @@ const GoBackBottomSheet = forwardRef<
               ]}
               labelStyle={[fonts.size_18]}
               withShadow
-              leftIcon={!isRTL && <BackArrowIcon />}
-              rightIcon={isRTL && <NextArrowIcon color={colors.primary} />}
+              leftIcon={
+                !isRTL && (
+                  <BackArrowIcon
+                    color={colors.primary}
+                    height={moderateScale(20)}
+                    width={moderateScale(20)}
+                  />
+                )
+              }
+              rightIcon={
+                isRTL && (
+                  <NextArrowIcon
+                    color={colors.primary}
+                    height={moderateScale(16)}
+                    width={moderateScale(16)}
+                  />
+                )
+              }
             />
           </View>
         </View>

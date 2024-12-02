@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type UseTimeoutOptions = {
   cancelOnUnmount?: boolean;
@@ -20,13 +20,13 @@ export const useTimeout = <T extends (...args: any[]) => any>(
   const callback = useRef<T>(fn);
   const [isCleared, setIsCleared] = useState<boolean>(false);
   // the clear method
-  const clear = useCallback(() => {
+  const clear = () => {
     if (timeout.current) {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       clearTimeout(timeout.current);
       setIsCleared(true);
     }
-  }, []);
+  };
   // if the provided function changes, change its reference
   useEffect(() => {
     if (typeof fn === 'function') {

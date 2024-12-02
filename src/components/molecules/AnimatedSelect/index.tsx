@@ -3,7 +3,7 @@ import FontFamilyType from '@/enums/FontFamily';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
-import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import {
   ScrollView,
   StyleProp,
@@ -85,16 +85,19 @@ const Option: FC<IOptionProps> = ({
         <View
           style={[
             layout.rowHCenter,
-            isRTL && { flexDirection: 'row-reverse' },
             layout.justifyBetween,
             gutters.paddingVertical_10,
             gutters.paddingHorizontal_20,
             itemStyle,
+            isRTL && layout.rowReverse,
           ]}>
           <Text
             numberOfLines={1}
             ellipsizeMode={'tail'}
-            style={isSelected ? styles.optionSelected : styles.option}>
+            style={[
+              isSelected ? styles.optionSelected : styles.option,
+              isRTL && { textAlign: 'right' },
+            ]}>
             {renderCustomComponent
               ? renderCustomComponent({ label, value })
               : label}
@@ -120,7 +123,7 @@ interface IAnimatedSelectProps<R extends string | object> {
 }
 
 const AnimatedSelect = <R extends string | object>({
-  options,
+  options: selectOptions,
   onChange,
   defaultValue,
   renderCustomComponent,
@@ -129,7 +132,6 @@ const AnimatedSelect = <R extends string | object>({
   customIsSelected,
 }: IAnimatedSelectProps<R>) => {
   const [selectedOption, setSelectedOption] = useState<R | null>(null);
-  const selectOptions = useMemo(() => options, [JSON.stringify(options)]);
 
   const isSelected = (option: { label: string; value: R }) => {
     if (customIsSelected) {

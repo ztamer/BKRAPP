@@ -1,7 +1,7 @@
 import { TouchableOpacity } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
-import React, { memo } from 'react';
+import React from 'react';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 
@@ -40,7 +40,4 @@ const AlphabetButton = ({
     </TouchableOpacity>
   );
 };
-export default memo(
-  AlphabetButton,
-  (prevProps, nextProps) => prevProps.selectedChar === nextProps.selectedChar,
-);
+export default AlphabetButton;

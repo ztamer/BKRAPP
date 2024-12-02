@@ -1,8 +1,5 @@
-import { useMemo } from 'react';
 import { Image, ImageProps, ImageSourcePropType } from 'react-native';
-
 import { useTheme } from '@/theme';
-
 import type { Variant } from '@/types/theme/config';
 
 type VariantSource = `source${Capitalize<Exclude<Variant, 'default'>>}`;
@@ -14,7 +11,7 @@ type Props = ImageProps & {
 function ImageVariant({ source: defaultSource, ...props }: Props) {
   const { variant } = useTheme();
 
-  const source = useMemo(() => {
+  const source = (() => {
     const sourceVariant = `source${variant
       .charAt(0)
       .toUpperCase()}${variant.slice(1)}` as VariantSource;
@@ -27,7 +24,7 @@ function ImageVariant({ source: defaultSource, ...props }: Props) {
       }
     }
     return defaultSource;
-  }, [variant]);
+  })();
 
   return <Image testID={'variant-image'} source={source} {...props} />;
 }

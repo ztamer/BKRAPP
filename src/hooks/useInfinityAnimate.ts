@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Animated, Easing, EasingFunction } from 'react-native';
 
 export type UseInfinityAnimateArgs = {
@@ -32,7 +32,7 @@ export const useInfinityAnimate = (
   const animRef = useRef<Animated.CompositeAnimation | null>(null);
 
   // actions
-  const handleAnimate = useCallback(() => {
+  const handleAnimate = () => {
     const baseTimingArgs = {
       duration,
       delay,
@@ -52,11 +52,11 @@ export const useInfinityAnimate = (
       ]),
     );
     animRef.current.start();
-  }, [duration, delay, useNativeDriver, easing, fromValue, toValue]);
+  };
 
-  const clearAnimation = useCallback(() => {
+  const clearAnimation = () => {
     animRef.current?.reset();
-  }, []);
+  };
 
   // listeners
   useEffect(() => {
@@ -65,5 +65,6 @@ export const useInfinityAnimate = (
   }, [clearAnimation, handleAnimate]);
 
   // result
+  // eslint-disable-next-line react-compiler/react-compiler
   return [valueRef.current, animRef?.current];
 };

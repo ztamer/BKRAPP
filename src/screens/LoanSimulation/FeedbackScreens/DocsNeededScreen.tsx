@@ -13,6 +13,12 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import useRequestDetailsMethods from '../RequestDetailsStatus/hooks/useRequestDetailsMethods';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import { useSelector } from 'react-redux';
+import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
+import { LoanRequest } from '@/types/schemas/loan';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 
 export const BulletPoint = () => (
   <View style={styles.pointContainer}>
@@ -23,13 +29,34 @@ export const BulletPoint = () => (
 const DocsNeededScreen = ({
   navigation,
 }: AppScreenProps<Pages.LOAN_SUPPORTING_DOCUMENT_SCREEN>) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'process']);
   const setTimeout = useTimeout();
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
   useBottomTabToggle({ navigation });
+  const onSkipUploadSuccess = () => {
+    releaseNavigation();
+    setTimeout(() => {
+      navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName: t(
+          'process:LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title',
+        ),
+      });
+    }, 500);
+  };
+  const { skipUpload } = useRequestDetailsMethods({ onSkipUploadSuccess });
 
   const supportingDocumentsRef = useRef<BottomSheetModal>(null);
+
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
+
+  const shouldSkipUpload =
+    task?.data?.calculated_income !== undefined
+      ? task?.data?.calculated_income === 'true'
+      : loanRequest?.incomes?.length !== 0;
 
   const openBottomSheet = () => {
     supportingDocumentsRef.current?.present();
@@ -41,7 +68,9 @@ const DocsNeededScreen = ({
     setTimeout(() => {
       navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         isDoneEnhancingPoor: true,
-        previousScreenName: t('enhancement_needed_screen.modal.action1'),
+        previousScreenName: t(
+          'common:poor_enhancement_needed_screen.modal.action1',
+        ),
       });
     }, 500);
   };
@@ -49,7 +78,7 @@ const DocsNeededScreen = ({
   return (
     <>
       <FeedbackScreen
-        cancelText={t('enhancement_needed_screen.close')}
+        cancelText={t('common:poor_enhancement_needed_screen.close')}
         cancelAction={() => {
           releaseNavigation();
           setTimeout(() => {
@@ -57,7 +86,7 @@ const DocsNeededScreen = ({
           }, 500);
         }}
         bgColor={colors.primaryLimeLight}
-        title={t('enhancement_needed_screen.title')}
+        title={t('common:poor_enhancement_needed_screen.title')}
         image={
           images.illustration[IllustrationName.SUPPORTING_DOCUMENTS_NEEDED]
         }
@@ -70,13 +99,21 @@ const DocsNeededScreen = ({
               gutters.rowGap_10,
             ]}>
             <BaseButton
-              label={t('enhancement_needed_screen.action1')}
+              label={t('common:poor_enhancement_needed_screen.action1')}
               withShadow
               labelStyle={{ color: colors.primaryLight }}
               width={'100%'}
               type={'darkPrimary'}
               onPress={openBottomSheet}
             />
+            {shouldSkipUpload && (
+              <BaseButton
+                type={'primaryLight'}
+                label={t('common:poor_enhancement_needed_screen.action2')}
+                width={'100%'}
+                onPress={skipUpload}
+              />
+            )}
           </View>
         }>
         <View
@@ -91,7 +128,7 @@ const DocsNeededScreen = ({
             variant={TextVariant.M}
             style={fonts.alignCenter}
             color={'gray500'}>
-            {t('enhancement_needed_screen.body.section1')}
+            {t('common:poor_enhancement_needed_screen.body.section1')}
           </BaseText>
         </View>
       </FeedbackScreen>
