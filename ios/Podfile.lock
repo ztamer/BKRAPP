@@ -487,9 +487,9 @@ PODS:
   - react-native-vidvliveness (1.4.1):
     - React-Core
     - VIDVLiveness (= 2.2.0)
-  - react-native-vidvocr (3.0.2):
+  - react-native-vidvocr (3.1.5):
     - React-Core
-    - VIDVOCR (= 3.0.0)
+    - VIDVOCR (= 3.1.1)
   - react-native-webview (13.12.3):
     - RCT-Folly (= 2021.07.22.00)
     - React-Core
@@ -641,7 +641,7 @@ PODS:
   - TouchID (4.4.1):
     - React
   - VIDVLiveness (2.2.0)
-  - VIDVOCR (3.0.0)
+  - VIDVOCR (3.1.1)
   - Yoga (1.14.0)
   - YogaKit (1.18.1):
     - Yoga (~> 1.14)
@@ -972,7 +972,7 @@ SPEC CHECKSUMS:
   react-native-restart: 7595693413fe3ca15893702f2c8306c62a708162
   react-native-safe-area-context: 5141f11858b033636f1788b14f32eaba92cee810
   react-native-vidvliveness: 40b8117f61e654fe15ef2ee545b9671121623d57
-  react-native-vidvocr: 526da67f25914856e39ffd7afd398ce434ee282c
+  react-native-vidvocr: 842f243c174b561c2bf0d91266b1a1ec5ef999c8
   react-native-webview: 670ee27ecc5d11a56e82ce6f03182896b368d37c
   react-native-worklets-core: 2efe80a3ee87fe5e6fefa814e0e20c2708d3ad25
   React-NativeModulesApple: 2edfcbb25329e3eb5f76eb79d89010de7c1c6f1f
@@ -1006,7 +1006,7 @@ SPEC CHECKSUMS:
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   TouchID: ba4c656d849cceabc2e4eef722dea5e55959ecf4
   VIDVLiveness: f14a49ce60c84d019a70197883507dca614f0f4f
-  VIDVOCR: 233aa7efd779ce955624a28168b3a0d40baa9845
+  VIDVOCR: 362c36ac53d078df62b3752058ad6ac2c9bf7a85
   Yoga: ef534101bb891fb09bae657417f34d399c1efe38
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
