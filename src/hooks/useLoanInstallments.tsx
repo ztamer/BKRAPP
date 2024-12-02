@@ -3,7 +3,6 @@ import {
   getLoanItemSelector,
 } from '@/store/localStore/loanStore/selectors';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 const useLoanInstallments = () => {
@@ -12,24 +11,15 @@ const useLoanInstallments = () => {
     getEarlySettlementDetailsSelector,
   );
 
-  const loanId = useMemo(
-    () => selectedLoanItem?.loans[0]?.financeReqId,
-    [selectedLoanItem?.loans?.length],
-  );
+  const loanId = selectedLoanItem?.loans[0]?.financeReqId;
 
   const loanFees = selectedLoanItem?.serviceFee;
 
-  const isEarlySettlement = useMemo(
-    () => selectedLoanItem?.loans[0]?.earlySettlementEnabled,
-    [selectedLoanItem?.loans[0]?.earlySettlementEnabled],
-  );
+  const isEarlySettlement = selectedLoanItem?.loans[0]?.earlySettlementEnabled;
 
-  const isActive = useMemo(
-    () => selectedLoanItem?.loans[0]?.active,
-    [selectedLoanItem?.loans[0]?.active],
-  );
+  const isActive = selectedLoanItem?.loans[0]?.active;
 
-  const loanInstallments = useMemo(() => {
+  const loanInstallments = (() => {
     const unpaid = selectedLoanItem?.loans?.[0]?.loanSchedule.filter(
       installment => installment.status !== InstallmentStatus?.PAID,
     );
@@ -41,51 +31,32 @@ const useLoanInstallments = () => {
       unpaidInstallments: unpaid,
       paidInstallments: paid,
     };
-  }, [selectedLoanItem?.loans?.[0]?.loanSchedule]);
+  })();
 
-  const loansToBePaid = useMemo(
-    () =>
-      loanInstallments?.unpaidInstallments?.filter(
-        installment =>
-          installment?.status === InstallmentStatus.DUE ||
-          installment?.status === InstallmentStatus.OVERDUE ||
-          (isEarlySettlement &&
-            installment?.status === InstallmentStatus.UPCOMING),
-      ),
-    [loanInstallments?.unpaidInstallments],
+  const loansToBePaid = loanInstallments?.unpaidInstallments?.filter(
+    installment =>
+      installment?.status === InstallmentStatus.DUE ||
+      installment?.status === InstallmentStatus.OVERDUE ||
+      (isEarlySettlement && installment?.status === InstallmentStatus.UPCOMING),
   );
 
-  const overdueFees = useMemo(
-    () =>
-      loanInstallments?.unpaidInstallments
-        ?.filter(
-          installment => installment?.status === InstallmentStatus?.OVERDUE,
-        )
-        ?.reduce(
-          (partialSum, installment) =>
-            partialSum + (installment.penaltyDue ?? 0),
-          0,
-        ),
-    [loanInstallments?.unpaidInstallments],
+  const overdueFees = loanInstallments?.unpaidInstallments
+    ?.filter(installment => installment?.status === InstallmentStatus?.OVERDUE)
+    ?.reduce(
+      (partialSum, installment) => partialSum + (installment.penaltyDue ?? 0),
+      0,
+    );
+
+  const hasOverdueFees = loanInstallments?.unpaidInstallments?.some(
+    installment => installment?.status === InstallmentStatus?.OVERDUE,
   );
 
-  const hasOverdueFees = useMemo(
-    () =>
-      loanInstallments?.unpaidInstallments?.some(
-        installment => installment?.status === InstallmentStatus?.OVERDUE,
-      ),
-    [loanInstallments?.unpaidInstallments],
+  const totalAmountWithoutFees = loansToBePaid?.reduce(
+    (partialSum, installment) =>
+      partialSum + installment.remainingPaymentAmount,
+    0,
   );
 
-  const totalAmountWithoutFees = useMemo(
-    () =>
-      loansToBePaid?.reduce(
-        (partialSum, installment) =>
-          partialSum + installment.remainingPaymentAmount,
-        0,
-      ),
-    [loansToBePaid],
-  );
   return {
     loanId,
     loanInstallments,

@@ -6,7 +6,7 @@ import {
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { Loan } from '@/types/schemas/loan';
-import { FC, useEffect, useMemo } from 'react';
+import { FC, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -30,7 +30,7 @@ const SupportingDocs: FC = () => {
       );
   }, [currentLoanRequest?.transactionRef]);
 
-  const filtredSupportingDocs = useMemo(() => {
+  const filtredSupportingDocs = (() => {
     if (!loanSupportingDocs) return [];
     if (
       loanSupportingDocs?.filter(doc => doc.metaData.source === 'ENHANCEMENT')
@@ -41,9 +41,9 @@ const SupportingDocs: FC = () => {
       );
     }
     return loanSupportingDocs;
-  }, [loanSupportingDocs]);
+  })();
 
-  const groupedSupportingDocs = useMemo(() => {
+  const groupedSupportingDocs = (() => {
     const suppDocs = filtredSupportingDocs ?? [];
 
     const grouped = suppDocs.reduce(
@@ -62,7 +62,7 @@ const SupportingDocs: FC = () => {
       title: category,
       data: docs,
     }));
-  }, [filtredSupportingDocs]);
+  })();
 
   if (groupedSupportingDocs.length > 0) {
     return (

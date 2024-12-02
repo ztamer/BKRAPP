@@ -1,8 +1,7 @@
 import { createContext, PropsWithChildren, useContext } from 'react';
 import { SharedValue, useSharedValue } from 'react-native-reanimated';
 
-//@ts-ignore-next-line
-const ScrollContext = createContext<SharedValue<number>>();
+const ScrollContext = createContext<SharedValue<number> | null>(null);
 
 export const ScrollProvider = ({ children }: PropsWithChildren) => {
   const scrollY = useSharedValue(0);
@@ -11,4 +10,10 @@ export const ScrollProvider = ({ children }: PropsWithChildren) => {
   );
 };
 
-export const useScrollY = () => useContext(ScrollContext);
+export const useScrollY = (): SharedValue<number> => {
+  const context = useContext(ScrollContext);
+  if (!context) {
+    throw new Error('useScrollY must be used within a ScrollProvider');
+  }
+  return context;
+};

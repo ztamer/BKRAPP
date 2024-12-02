@@ -9,7 +9,6 @@ import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
 import moment from 'moment-timezone';
-import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   StyleProp,
@@ -95,10 +94,7 @@ const LoanItem = ({
     currentStatus: status,
   } = itemData;
 
-  const isActive = useMemo(
-    () => itemData?.loans[0]?.active,
-    [itemData?.loans[0]?.active],
-  );
+  const isActive = itemData?.loans[0]?.active;
 
   const statusColor = {
     DUE: colors.alertingOrange,

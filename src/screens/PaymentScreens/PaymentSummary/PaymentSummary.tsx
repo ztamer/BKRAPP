@@ -7,7 +7,7 @@ import useLoanInstallments from '@/hooks/useLoanInstallments';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { useTheme } from '@/theme';
 import moment from 'moment-timezone';
-import React, { PropsWithChildren, useMemo, useRef, useState } from 'react';
+import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -54,7 +54,7 @@ const PaymentSummary = ({
     }
   };
 
-  const totalAmountIncludingFees = useMemo(() => {
+  const totalAmountIncludingFees = (() => {
     let total =
       (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
       (paymentAmount ? Number(paymentAmount) : totalAmountWithoutFees);
@@ -62,7 +62,7 @@ const PaymentSummary = ({
       total += overdueFees;
     }
     return total;
-  }, [overdueFees, paymentAmount, loanFees, totalAmountWithoutFees]);
+  })();
 
   return (
     <View style={[gutters.rowGap_10, containerStyle]}>

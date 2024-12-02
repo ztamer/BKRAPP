@@ -12,7 +12,7 @@ import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
-import { FC, ReactNode, useMemo } from 'react';
+import { FC, ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   View,
@@ -91,10 +91,7 @@ const AlertCard: FC<AlertCardProps> = ({
       bgColor: { backgroundColor: '#F8EBDB' },
     },
   };
-  const { Icon, bgColor, iconColor } = useMemo(
-    () => AlertConfig[status],
-    [status],
-  );
+  const { Icon, bgColor, iconColor } = AlertConfig[status];
 
   return (
     <TouchableOpacity

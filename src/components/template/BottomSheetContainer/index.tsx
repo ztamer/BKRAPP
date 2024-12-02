@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React from 'react';
 import {
   BottomSheetBackdropProps,
   BottomSheetHandleProps,
@@ -62,10 +62,11 @@ export const CustomBackdrop = ({
     ),
     backgroundColor: modalBackground ?? 'rgba(128, 128, 128, 1 )',
   }));
-  const containerStyle = useMemo(
-    () => [style, common.borderSecondaryReset, containerAnimatedStyle],
-    [style, containerAnimatedStyle],
-  );
+  const containerStyle = [
+    style,
+    common.borderSecondaryReset,
+    containerAnimatedStyle,
+  ];
   return (
     <Animated.View style={containerStyle}>
       <TouchableOpacity
@@ -87,15 +88,12 @@ const BottomSheetContainer = React.forwardRef<
   const tabBarHeight = 50; // Adjust this value based on your actual tab bar height
   const totalTopInset = top + tabBarHeight;
   // variables
-  const snapPoints = useMemo(() => props.snapPoints, [props.snapPoints]);
+  const { snapPoints } = props;
 
   // callbacks
-  const handleSheetChanges = useCallback(
-    (index: number) => {
-      !!props.handleChange && props.handleChange(index);
-    },
-    [props],
-  );
+  const handleSheetChanges = (index: number) => {
+    !!props.handleChange && props.handleChange(index);
+  };
   return (
     <Portal>
       <BottomSheetModalProvider>

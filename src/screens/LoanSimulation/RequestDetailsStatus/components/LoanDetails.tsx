@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   I18nManager,
 } from 'react-native';
-import React, { useMemo, useRef } from 'react';
+import React, { useRef } from 'react';
 import { formatCurrency, isRTL } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import {
@@ -38,19 +38,15 @@ export default function LoanDetailsItem() {
   const tenorApplied: number = loanRequest?.term ?? 0;
   const expectedInstallment: number = loanRequest?.installmentAmount ?? 0;
   const interestRate: number = loanRequest?.interestRate ?? 0;
-  const fee = useMemo(
-    () =>
-      calculatorConfigSelecor?.factors.filter(
-        factor => factor?.name === 'FEES_PERCENTAGE',
-      )?.[0]?.value,
-    [calculatorConfigSelecor?.factors],
-  );
-  const parsedFee = useMemo(() => {
+  const fee = calculatorConfigSelecor?.factors.filter(
+    factor => factor?.name === 'FEES_PERCENTAGE',
+  )?.[0]?.value;
+  const parsedFee = (() => {
     if (fee) {
       return (Number.parseFloat(fee as string) * 100).toString();
     }
     return '0';
-  }, [fee]);
+  })();
 
   const handleTotalAmountInfo = () => {
     TotalAmountModalRef?.current?.present();

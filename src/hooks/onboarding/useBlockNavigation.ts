@@ -1,7 +1,7 @@
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { AlertModule } from '@/store/localStore';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import useTimeout from '../useTimeout';
 import { useTranslation } from 'react-i18next';
@@ -19,31 +19,29 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
 
   const [blockGoingBack, setBlockGoingBack] = useState(true);
 
-  useFocusEffect(
-    useCallback(() => {
-      lastEvent?.();
-      const unsubscribe = navigation.addListener('beforeRemove', e => {
-        if (!(allowDefaultBlocking && blockGoingBack)) {
-          return;
-        }
+  useFocusEffect(() => {
+    lastEvent?.();
+    const unsubscribe = navigation.addListener('beforeRemove', e => {
+      if (!(allowDefaultBlocking && blockGoingBack)) {
+        return;
+      }
 
-        e.preventDefault();
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Info,
-            title: t('YOU_CANT_GO_BACK'),
-            message: t('YOU_CANT_GO_BACK_DESCRIPTION'),
-            duration: 3000,
-            isBottomSheet: true,
-          }),
-        );
-      });
-      lastEvent = unsubscribe;
-      return () => {
-        unsubscribe();
-      };
-    }, [navigation, allowDefaultBlocking, blockGoingBack]),
-  );
+      e.preventDefault();
+      dispatch(
+        AlertModule.actions.showAlertAction({
+          type: ErrorMsgTypes.Info,
+          title: t('YOU_CANT_GO_BACK'),
+          message: t('YOU_CANT_GO_BACK_DESCRIPTION'),
+          duration: 3000,
+          isBottomSheet: true,
+        }),
+      );
+    });
+    lastEvent = unsubscribe;
+    return () => {
+      unsubscribe();
+    };
+  });
 
   const blockNavigation = () => {
     setTimeout(() => {

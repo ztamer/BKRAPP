@@ -2,7 +2,6 @@ import {
   AlertCardProps,
   AlertCardStatusEnum,
 } from '@/components/molecules/AlertCard';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
@@ -31,7 +30,7 @@ export const useLoanAlertProps = (
     presentPoorRequiredDocs?: () => void;
   },
 ): Omit<AlertCardProps, 'customStyle'> => {
-  const { t, i18n } = useTranslation(['loan', 'common']);
+  const { t } = useTranslation(['loan', 'common']);
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
@@ -61,7 +60,7 @@ export const useLoanAlertProps = (
     }
   };
 
-  const alertProps = useMemo(() => {
+  const alertProps = () => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
       title: t(`status_card.${loan.status}.title`, ''),
       description: t(`status_card.${loan.status}.description`, ''),
@@ -259,7 +258,7 @@ export const useLoanAlertProps = (
       buttonText:
         statusProps.buttonText === '' ? undefined : statusProps.buttonText,
     };
-  }, [loan.status, i18n, user, navigationRef?.current]);
+  };
 
-  return alertProps;
+  return alertProps();
 };

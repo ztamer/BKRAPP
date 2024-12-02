@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React from 'react';
 import { Image, ImageProps } from 'react-native';
 import { useTheme } from '@/theme';
 import { IllustrationName, IllustrationSize } from '@/enums/Illustration';
@@ -49,4 +49,4 @@ export const Illustration = ({
   );
 };
 
-export default memo(Illustration);
+export default Illustration;

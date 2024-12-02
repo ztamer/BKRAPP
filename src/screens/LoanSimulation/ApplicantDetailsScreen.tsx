@@ -1,3 +1,7 @@
+'use no memo';
+
+/* eslint-disable no-restricted-imports */
+
 //! this was transformed directly from formio custom component => it's always open for enhancement
 import { BaseButton } from '@/components/atoms';
 import {

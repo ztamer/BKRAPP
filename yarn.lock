@@ -1399,7 +1399,7 @@
     "@babel/helper-validator-identifier" "^7.24.7"
     to-fast-properties "^2.0.0"
 
-"@babel/types@^7.25.9", "@babel/types@^7.26.0":
+"@babel/types@^7.19.0", "@babel/types@^7.25.9", "@babel/types@^7.26.0":
   version "7.26.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/@babel/types/-/types-7.26.0.tgz#deabd08d6b753bc8e0f198f8709fb575e31774ff"
   integrity sha512-Z/yiTPj+lDVnF7lWeKCIJzaIkI0vYO87dMpZ4bg4TDrFe4XXLFWL1TbXU27gBP3QccxV9mZICCrnjnYlJjXHOA==
@@ -3165,10 +3165,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.4.1.tgz"
   integrity sha1-Bs6dML00//9xeX+drP/CqUYRgn4=
 
-"@valifysolutions/react-native-vidvocr@3.0.2":
-  version "3.0.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.0.2.tgz"
-  integrity sha512-jRXiruc8gVGGxj4UK9WIXQh19HmxYntoL3oZrlviezO40ptiu4sZ0ttmi5edohNiM6i8SbfKA2nisa81aykB3Q==
+"@valifysolutions/react-native-vidvocr@3.1.5":
+  version "3.1.5"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.5.tgz#c25d9c7c0bb21c4e13413185864f76247a7e05e1"
+  integrity sha512-PLsmHbDe8C0YivQw7GDKM9oKGegIzFKTY3Y8AHVHarWyyoJmvtwbwVBX0BYAbtOW7aPE73VvS7D2b7xGftpxYQ==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"
@@ -3606,6 +3606,13 @@ babel-plugin-polyfill-regenerator@^0.6.1:
   integrity sha512-2R25rQZWP63nGwaAswvDazbPXfrM3HwVoBXK6HcqeKrSrL/JqcC/rDcf95l4r7LXLyxDXc8uQDa064GubtCABg==
   dependencies:
     "@babel/helper-define-polyfill-provider" "^0.6.2"
+
+babel-plugin-react-compiler@^19.0.0-beta-df7b47d-20241124:
+  version "19.0.0-beta-df7b47d-20241124"
+  resolved "https://repos.proxym-group.net/repository/npm-group/babel-plugin-react-compiler/-/babel-plugin-react-compiler-19.0.0-beta-df7b47d-20241124.tgz#1da10ca50123079458f957956db1070cf22624bb"
+  integrity sha512-93iSASR20HNsotcOTQ+KPL0zpgfRFVWL86AtXpmHp995HuMVnC9femd8Winr3GxkPEh8lEOyaw3nqY4q2HUm5w==
+  dependencies:
+    "@babel/types" "^7.19.0"
 
 babel-plugin-react-native-web@~0.18.10:
   version "0.18.12"
@@ -9176,6 +9183,11 @@ rc@~1.2.7:
     ini "~1.3.0"
     minimist "^1.2.0"
     strip-json-comments "~2.0.1"
+
+react-compiler-runtime@^19.0.0-beta-df7b47d-20241124:
+  version "19.0.0-beta-df7b47d-20241124"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-compiler-runtime/-/react-compiler-runtime-19.0.0-beta-df7b47d-20241124.tgz#0b0585bf4d97682c83c5d7b5685a2866e86c1ef3"
+  integrity sha512-HLFbEf5rEhynZNxI/f1y26Hw0SCvFWh9aS0gCaDndak202oOAvRhy0qsUhmVyaeuRYqIxvPeltMvqDfvO+9/Fw==
 
 react-devtools-core@^4.27.2:
   version "4.28.5"

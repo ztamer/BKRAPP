@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -65,22 +65,12 @@ const NotificationScreen = ({
       : dispatch(hideLoaderAction());
   }, [isInitialLoading]);
 
-  const filteredReadNotifications = useMemo(
-    () =>
-      notificationData.filter(
-        notification =>
-          notification.notificationStatus === NotificationStatus.READ,
-      ),
-    [notificationData],
+  const filteredReadNotifications = notificationData.filter(
+    notification => notification.notificationStatus === NotificationStatus.READ,
   );
 
-  const filteredUnreadNotifications = useMemo(
-    () =>
-      notificationData.filter(
-        notification =>
-          notification.notificationStatus === NotificationStatus.SENT,
-      ),
-    [notificationData],
+  const filteredUnreadNotifications = notificationData.filter(
+    notification => notification.notificationStatus === NotificationStatus.SENT,
   );
 
   const handleUpdateSingle = (id: number) => {
