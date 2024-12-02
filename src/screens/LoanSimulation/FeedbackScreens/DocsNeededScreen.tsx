@@ -35,8 +35,9 @@ const DocsNeededScreen = ({
   const { releaseNavigation } = useBlockNavigation(true);
   useBottomTabToggle({ navigation });
   const onSkipUploadSuccess = () => {
+    releaseNavigation();
     setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+      navigation.replace(Pages.LOAN_SIMULATION_SCREEN, {
         previousScreenName: t(
           'process:LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title',
         ),
