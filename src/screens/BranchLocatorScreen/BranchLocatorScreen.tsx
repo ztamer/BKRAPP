@@ -1,8 +1,8 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   Linking,
-  ScrollView,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -35,12 +35,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectAreaCity from './SelectAreaCity';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { getBranchesAction } from '@/store/localStore/lookups/action';
-import { branchesListSelector } from '@/store/localStore/lookups/selectors';
 import { Branch, BranchList, ScheduleListType } from '@/types/schemas/branches';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import i18next from 'i18next';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import { useGeoLocation } from '@/hooks/useGeoLocation';
+import { useBranchesList } from '@/hooks/useBranchesList';
 
 export interface BranchsDataItem {
   key: string;
@@ -114,42 +114,28 @@ const BranchLocatorScreen: FC<
     LookupModule.selectors.isGettingGovernorateSelector,
   );
 
-  const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
+  // const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
 
-  const [branchesWimages, setBranchesWimages] = useState<BranchList>([]);
-  const [governorate, setGovernorate] = useState<string>('');
-  const [area, setArea] = useState<string>('');
+  const {
+    data: branchesList,
+    fetchNextPage,
+    fetchData,
+    isLoading: isRefreshing,
+  } = useBranchesList();
+
+  const [branchesWimages, setBranchesWimages] = useState<BranchList>(
+    branchesList?.content,
+  );
+  const [governorate, setGovernorate] = useState<string>();
+  const [area, setArea] = useState<string>();
   const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
-  // const BranchsDataItem = [
-  //   {
-  //     key: 'orouba',
-  //     label: 'Lime Orouba',
-  //     openingTime: 'From 8:30 am to 4am',
-  //     status: 'Closing soon',
-  //     branchImg: images.branches.orouba,
-  //   },
-  //   {
-  //     key: 'Marghany',
-  //     label: 'Lime Marghany',
-  //     openingTime: 'From 8:30 am to 4am',
-  //     status: 'Open',
-  //     branchImg: images.branches.marghany,
-  //   },
-  //   {
-  //     key: 'Maadi',
-  //     label: 'Lime Maadi',
-  //     openingTime: 'From 8:30 am to 3am',
-  //     status: 'Closing soon',
-  //     branchImg: images.branches.maadi,
-  //   },
-  //   {
-  //     key: 'Cairo',
-  //     label: 'Lime New Cairo',
-  //     openingTime: 'From 8:30 am to 3am',
-  //     status: 'Closed',
-  //     branchImg: images.branches.new_cairo,
-  //   },
-  // ];
+  const [userPosition, setUserPosition] = useState<{
+    lat?: number;
+    lng?: number;
+  }>({});
+
+  const { getCurrentLocation } = useGeoLocation();
+
   const getStatusColor = (status: string): string => {
     switch (status) {
       case 'OPENED':
@@ -175,6 +161,13 @@ const BranchLocatorScreen: FC<
     }
   };
 
+  const getUserCurrentPosition = getCurrentLocation(position => {
+    setUserPosition({
+      lat: position.coords.latitude,
+      lng: position.coords.longitude,
+    });
+  });
+
   useEffect(() => {
     dispatch(
       LookupModule.actions.getGovernorateAction({
@@ -183,8 +176,19 @@ const BranchLocatorScreen: FC<
         depth: 1,
       }),
     );
-    dispatch(getBranchesAction());
+    getUserCurrentPosition();
   }, []);
+
+  useEffect(() => {
+    fetchData(0, {
+      openOnWeekend: true,
+      Lat: userPosition.lat,
+      Lng: userPosition.lng,
+      city: governorate,
+      area,
+      size: 5,
+    });
+  }, [governorate, area, openBranchesStatus, userPosition]);
 
   const handleOpenMap = (item: Branch) => {
     try {
@@ -201,7 +205,7 @@ const BranchLocatorScreen: FC<
   const fetchImages = async () => {
     // Use map to create an array of Promises
     const updatedList = await Promise.all(
-      branchesList.map(async obj => {
+      branchesList?.content.map(async obj => {
         const imageData =
           obj && obj.image ? await handleFetch(obj.image) : undefined;
 
@@ -216,7 +220,11 @@ const BranchLocatorScreen: FC<
   };
 
   useEffect(() => {
-    if (branchesList && !isLoading) {
+    if (
+      branchesList?.content &&
+      branchesList?.content.length > 0 &&
+      !isLoading
+    ) {
       fetchImages();
     }
   }, [branchesList]);
@@ -252,6 +260,7 @@ const BranchLocatorScreen: FC<
           layout.row,
           layout.justifyBetween,
           gutters.marginBottom_15,
+          gutters.paddingHorizontal_16,
           gutters.paddingBottom_16,
           {
             flex: 1,
@@ -345,15 +354,10 @@ const BranchLocatorScreen: FC<
     );
   };
 
-  return (
-    <SafeScreen title={t('title')} displayBackIcon>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View
-          style={[
-            layout.colVCenter,
-            gutters.marginBottom_80,
-            gutters.paddingHorizontal_16,
-          ]}>
+  const renderHeader = () => {
+    return (
+      <View>
+        <View style={[layout.colVCenter, gutters.paddingHorizontal_16]}>
           <View style={[layout.row, gutters.columnGap_5]}>
             <View style={[layout.col, layout.flex_1]}>
               <BaseText variant={TextVariant.M}>{t('city')}</BaseText>
@@ -487,78 +491,105 @@ const BranchLocatorScreen: FC<
               {t('call')}
             </BaseText>
           </View>
-          {branchesWimages.map(renderItem)}
         </View>
-      </ScrollView>
-      <BottomSheetContainer
-        name={Modals.SELECT_CITY}
-        ref={selectCityRef}
-        enableDismissOnClose
-        onDismiss={() =>
-          selectCityRef &&
-          selectCityRef.current &&
-          selectCityRef.current.close()
-        }
-        snapPoints={['50%']}>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              selectCityRef.current?.close();
-            }}
-            actionText={t('city')}>
-            {isLoading ? (
-              <ActivityIndicator size={'large'} />
-            ) : (
+      </View>
+    );
+  };
+
+  return (
+    <SafeScreen title={t('title')} displayBackIcon>
+      <View>
+        <FlatList
+          ListHeaderComponent={renderHeader}
+          data={branchesWimages}
+          renderItem={({ item }) => renderItem(item)}
+          keyExtractor={(item, index) =>
+            `branch${item?.branchID?.toString() ?? index}`
+          }
+          refreshing={isRefreshing}
+          onRefresh={() => {
+            setBranchesWimages([]);
+            fetchData(0, {
+              openOnWeekend: openBranchesStatus,
+              Lat: userPosition.lat,
+              Lng: userPosition.lng,
+              city: governorate,
+              area,
+              size: 5,
+            });
+          }}
+          onEndReached={() => fetchNextPage()}
+        />
+        <BottomSheetContainer
+          name={Modals.SELECT_CITY}
+          ref={selectCityRef}
+          enableDismissOnClose
+          onDismiss={() =>
+            selectCityRef &&
+            selectCityRef.current &&
+            selectCityRef.current.close()
+          }
+          snapPoints={['50%']}>
+          <BottomSheetScrollView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                selectCityRef.current?.close();
+              }}
+              actionText={t('city')}>
+              {isLoading ? (
+                <ActivityIndicator size={'large'} />
+              ) : (
+                <SelectAreaCity
+                  onChange={value => {
+                    if (value) {
+                      setGovernorate(value);
+                      setTimeout(() => {
+                        selectCityRef.current?.close();
+                      }, 1300);
+                    }
+                  }}
+                  options={citiesList ?? []}
+                />
+              )}
+            </CombinedHeaderLayout>
+          </BottomSheetScrollView>
+        </BottomSheetContainer>
+
+        <BottomSheetContainer
+          name={Modals.SELECT_AREA}
+          ref={selectAreaRef}
+          enableDismissOnClose
+          onDismiss={() =>
+            selectAreaRef &&
+            selectAreaRef.current &&
+            selectAreaRef.current.close()
+          }
+          snapPoints={['50%']}>
+          <BottomSheetScrollView
+            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                selectAreaRef.current?.close();
+              }}
+              actionText={t('area')}>
               <SelectAreaCity
                 onChange={value => {
                   if (value) {
-                    setGovernorate(value);
+                    setArea(value);
                     setTimeout(() => {
-                      selectCityRef.current?.close();
+                      selectAreaRef.current?.close();
                     }, 1300);
                   }
                 }}
-                options={citiesList ?? []}
+                options={selectedAreaS ?? []}
               />
-            )}
-          </CombinedHeaderLayout>
-        </BottomSheetScrollView>
-      </BottomSheetContainer>
-
-      <BottomSheetContainer
-        name={Modals.SELECT_AREA}
-        ref={selectAreaRef}
-        enableDismissOnClose
-        onDismiss={() =>
-          selectAreaRef &&
-          selectAreaRef.current &&
-          selectAreaRef.current.close()
-        }
-        snapPoints={['50%']}>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-          <CombinedHeaderLayout
-            isLoading={false}
-            handleClose={() => {
-              selectAreaRef.current?.close();
-            }}
-            actionText={t('area')}>
-            <SelectAreaCity
-              onChange={value => {
-                if (value) {
-                  setArea(value);
-                  setTimeout(() => {
-                    selectAreaRef.current?.close();
-                  }, 1300);
-                }
-              }}
-              options={selectedAreaS ?? []}
-            />
-          </CombinedHeaderLayout>
-        </BottomSheetScrollView>
-      </BottomSheetContainer>
+            </CombinedHeaderLayout>
+          </BottomSheetScrollView>
+        </BottomSheetContainer>
+      </View>
     </SafeScreen>
   );
 };
