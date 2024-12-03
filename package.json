@@ -53,7 +53,7 @@
     "@retail/rise-frontend-state-management": "1.1.4",
     "@shopify/flash-list": "^1.7.1",
     "@valifysolutions/react-native-vidvliveness": "1.4.1",
-    "@valifysolutions/react-native-vidvocr": "3.1.5",
+    "@valifysolutions/react-native-vidvocr": "3.1.6",
     "expo": "^49.0.0",
     "expo-network": "~5.4.0",
     "expo-web-browser": "~12.3.2",
