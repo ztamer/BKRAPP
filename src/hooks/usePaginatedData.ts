@@ -48,13 +48,13 @@ export const usePaginatedList = <T, K = undefined>(
   const isInitialLoading = isLoading && data.content.length === 0;
 
   // actions
-  const fetchData = async (page = 0) => {
+  const fetchData = async (page = 0, params?: K) => {
     setIsLoading(true);
     try {
       if (page === 0) {
         setData(prev => ({ ...prev, content: [], number: 0 }));
       }
-      const response = await handleFetch(page);
+      const response = await handleFetch(page, params);
 
       setData(prev => mergePaginated(response, prev, mergeType));
     } catch (err) {
@@ -63,9 +63,10 @@ export const usePaginatedList = <T, K = undefined>(
       setIsLoading(false);
     }
   };
-  const fetchNextPage = () => {
+
+  const fetchNextPage = (params?: K) => {
     if (hasMore) {
-      fetchData(data.number + 1);
+      fetchData(data.number + 1, params);
     }
   };
 

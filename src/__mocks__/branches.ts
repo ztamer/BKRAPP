@@ -23,7 +23,7 @@ export const BranchesMock: BranchList = [
       longitude: '31.235712',
       area: 'Downtown',
     },
-    image: '246de765-d7f4-5055-9134-g6795g92e82d',
+    image: '135ce654-c6f3-4044-8023-f5684f81d71c',
     scheduleList: [
       {
         days: 'From Saturday to Wednesday',
@@ -189,7 +189,7 @@ export const BranchesMock: BranchList = [
       longitude: '31.219440',
       area: 'Zamalek',
     },
-    image: '789de123-d4f5-6789-0123-h4567h89i012',
+    image: '135ce654-c6f3-4044-8023-f5684f81d71c',
     scheduleList: [
       {
         days: 'From Sunday to Thursday',
