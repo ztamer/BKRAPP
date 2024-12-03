@@ -1,8 +1,11 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  FlatList,
   Linking,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  RefreshControl,
+  ScrollView,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -126,8 +129,8 @@ const BranchLocatorScreen: FC<
   const [branchesWimages, setBranchesWimages] = useState<BranchList>(
     branchesList?.content,
   );
-  const [governorate, setGovernorate] = useState<string>();
-  const [area, setArea] = useState<string>();
+  const [governorate, setGovernorate] = useState<string | undefined>(undefined);
+  const [area, setArea] = useState<string | undefined>(undefined);
   const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
   const [userPosition, setUserPosition] = useState<{
     lat?: number;
@@ -178,8 +181,11 @@ const BranchLocatorScreen: FC<
   }, []);
 
   useEffect(() => {
+    if (governorate && !area) return;
+
+    setBranchesWimages([]);
     fetchData(0, {
-      openOnWeekend: true,
+      openOnWeekend: openBranchesStatus,
       Lat: userPosition.lat,
       Lng: userPosition.lng,
       city: governorate,
@@ -197,6 +203,15 @@ const BranchLocatorScreen: FC<
       }
     } catch (e) {
       console.error('Error opening methods:', e);
+    }
+  };
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
+    const isCloseToBottom =
+      layoutMeasurement.height + contentOffset.y >= contentSize.height - 20;
+    if (isCloseToBottom) {
+      fetchNextPage();
     }
   };
 
@@ -390,40 +405,42 @@ const BranchLocatorScreen: FC<
                 </View>
               </TouchableOpacity>
             </View>
-            <View style={[layout.col, layout.flex_1]}>
-              <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
-              <Spacer height={moderateScale(10)} />
+            {governorate && (
+              <View style={[layout.col, layout.flex_1]}>
+                <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
+                <Spacer height={moderateScale(10)} />
 
-              <TouchableOpacity
-                onPress={() => {
-                  selectAreaRef.current?.present();
-                }}
-                style={{
-                  borderWidth: 1,
-                  borderColor: '#8ABABF',
-                  borderRadius: 12,
-                  padding: 10,
-                  paddingHorizontal: 20,
-                  height: moderateScale(56),
-                  justifyContent: 'center',
-                }}>
-                <View
-                  style={[layout.row, layout.center, layout.justifyBetween]}>
-                  <BaseText
-                    variant={TextVariant.M}
-                    style={{ fontWeight: '700' }}>
-                    {area || t('area')}
-                  </BaseText>
+                <TouchableOpacity
+                  onPress={() => {
+                    selectAreaRef.current?.present();
+                  }}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: '#8ABABF',
+                    borderRadius: 12,
+                    padding: 10,
+                    paddingHorizontal: 20,
+                    height: moderateScale(56),
+                    justifyContent: 'center',
+                  }}>
+                  <View
+                    style={[layout.row, layout.center, layout.justifyBetween]}>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={{ fontWeight: '700' }}>
+                      {area || t('area')}
+                    </BaseText>
 
-                  <DropDownArrowIcon
-                    style={{
-                      alignSelf: 'center',
-                      marginLeft: 10,
-                    }}
-                  />
-                </View>
-              </TouchableOpacity>
-            </View>
+                    <DropDownArrowIcon
+                      style={{
+                        alignSelf: 'center',
+                        marginLeft: 10,
+                      }}
+                    />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
 
           <View
@@ -496,98 +513,105 @@ const BranchLocatorScreen: FC<
 
   return (
     <SafeScreen title={t('title')} displayBackIcon>
-      <View>
-        <FlatList
-          ListHeaderComponent={renderHeader}
-          data={branchesWimages}
-          renderItem={({ item }) => renderItem(item)}
-          keyExtractor={(item, index) =>
-            `branch${item?.branchID?.toString() ?? index}`
-          }
-          refreshing={isRefreshing}
-          onRefresh={() => {
-            setBranchesWimages([]);
-            fetchData(0, {
-              openOnWeekend: openBranchesStatus,
-              Lat: userPosition.lat,
-              Lng: userPosition.lng,
-              city: governorate,
-              area,
-              size: 5,
-            });
-          }}
-          onEndReached={() => fetchNextPage()}
-        />
-        <BottomSheetContainer
-          name={Modals.SELECT_CITY}
-          ref={selectCityRef}
-          enableDismissOnClose
-          onDismiss={() =>
-            selectCityRef &&
-            selectCityRef.current &&
-            selectCityRef.current.close()
-          }
-          snapPoints={['50%']}>
-          <BottomSheetScrollView
-            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-            <CombinedHeaderLayout
-              isLoading={false}
-              handleClose={() => {
-                selectCityRef.current?.close();
-              }}
-              actionText={t('city')}>
-              {isLoading ? (
-                <ActivityIndicator size={'large'} />
-              ) : (
-                <SelectAreaCity
-                  onChange={value => {
-                    if (value) {
-                      setGovernorate(value);
-                      setTimeout(() => {
-                        selectCityRef.current?.close();
-                      }, 1300);
-                    }
-                  }}
-                  options={citiesList ?? []}
-                />
-              )}
-            </CombinedHeaderLayout>
-          </BottomSheetScrollView>
-        </BottomSheetContainer>
+      <ScrollView
+        onScroll={handleScroll}
+        scrollEventThrottle={400}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => {
+              setBranchesWimages([]);
+              fetchData(0, {
+                openOnWeekend: openBranchesStatus,
+                Lat: userPosition.lat,
+                Lng: userPosition.lng,
+                city: governorate,
+                area,
+                size: 5,
+              });
+            }}
+          />
+        }>
+        {renderHeader()}
+        {branchesWimages.map((item, index) => (
+          <View key={`branch${item?.branchID?.toString() ?? index}`}>
+            {renderItem(item)}
+          </View>
+        ))}
+      </ScrollView>
 
-        <BottomSheetContainer
-          name={Modals.SELECT_AREA}
-          ref={selectAreaRef}
-          enableDismissOnClose
-          onDismiss={() =>
-            selectAreaRef &&
-            selectAreaRef.current &&
-            selectAreaRef.current.close()
-          }
-          snapPoints={['50%']}>
-          <BottomSheetScrollView
-            style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
-            <CombinedHeaderLayout
-              isLoading={false}
-              handleClose={() => {
-                selectAreaRef.current?.close();
-              }}
-              actionText={t('area')}>
+      <BottomSheetContainer
+        name={Modals.SELECT_CITY}
+        ref={selectCityRef}
+        enableDismissOnClose
+        onDismiss={() =>
+          selectCityRef &&
+          selectCityRef.current &&
+          selectCityRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              selectCityRef.current?.close();
+            }}
+            actionText={t('city')}>
+            {isLoading ? (
+              <ActivityIndicator size={'large'} />
+            ) : (
               <SelectAreaCity
                 onChange={value => {
                   if (value) {
-                    setArea(value);
+                    setGovernorate(value);
+                    setArea(undefined);
                     setTimeout(() => {
-                      selectAreaRef.current?.close();
+                      selectCityRef.current?.close();
                     }, 1300);
                   }
                 }}
-                options={selectedAreaS ?? []}
+                options={citiesList ?? []}
+                defaultValue={governorate}
               />
-            </CombinedHeaderLayout>
-          </BottomSheetScrollView>
-        </BottomSheetContainer>
-      </View>
+            )}
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
+
+      <BottomSheetContainer
+        name={Modals.SELECT_AREA}
+        ref={selectAreaRef}
+        enableDismissOnClose
+        onDismiss={() =>
+          selectAreaRef &&
+          selectAreaRef.current &&
+          selectAreaRef.current.close()
+        }
+        snapPoints={['50%']}>
+        <BottomSheetScrollView
+          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+          <CombinedHeaderLayout
+            isLoading={false}
+            handleClose={() => {
+              selectAreaRef.current?.close();
+            }}
+            actionText={t('area')}>
+            <SelectAreaCity
+              onChange={value => {
+                if (value) {
+                  setArea(value);
+                  setTimeout(() => {
+                    selectAreaRef.current?.close();
+                  }, 1300);
+                }
+              }}
+              defaultValue={area}
+              options={selectedAreaS ?? []}
+            />
+          </CombinedHeaderLayout>
+        </BottomSheetScrollView>
+      </BottomSheetContainer>
     </SafeScreen>
   );
 };
