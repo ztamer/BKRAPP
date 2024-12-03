@@ -161,13 +161,6 @@ const BranchLocatorScreen: FC<
     }
   };
 
-  const getUserCurrentPosition = getCurrentLocation(position => {
-    setUserPosition({
-      lat: position.coords.latitude,
-      lng: position.coords.longitude,
-    });
-  });
-
   useEffect(() => {
     dispatch(
       LookupModule.actions.getGovernorateAction({
@@ -176,7 +169,12 @@ const BranchLocatorScreen: FC<
         depth: 1,
       }),
     );
-    getUserCurrentPosition();
+    getCurrentLocation(position => {
+      setUserPosition({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+      });
+    });
   }, []);
 
   useEffect(() => {
