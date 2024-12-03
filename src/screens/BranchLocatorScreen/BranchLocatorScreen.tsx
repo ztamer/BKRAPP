@@ -2,6 +2,9 @@ import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Linking,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  RefreshControl,
   ScrollView,
   TouchableOpacity,
   View,
@@ -35,12 +38,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectAreaCity from './SelectAreaCity';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { getBranchesAction } from '@/store/localStore/lookups/action';
-import { branchesListSelector } from '@/store/localStore/lookups/selectors';
 import { Branch, BranchList, ScheduleListType } from '@/types/schemas/branches';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import i18next from 'i18next';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import { useGeoLocation } from '@/hooks/useGeoLocation';
+import { useBranchesList } from '@/hooks/useBranchesList';
 
 export interface BranchsDataItem {
   key: string;
@@ -114,42 +117,28 @@ const BranchLocatorScreen: FC<
     LookupModule.selectors.isGettingGovernorateSelector,
   );
 
-  const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
+  // const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
 
-  const [branchesWimages, setBranchesWimages] = useState<BranchList>([]);
-  const [governorate, setGovernorate] = useState<string>('');
-  const [area, setArea] = useState<string>('');
+  const {
+    data: branchesList,
+    fetchNextPage,
+    fetchData,
+    isLoading: isRefreshing,
+  } = useBranchesList();
+
+  const [branchesWimages, setBranchesWimages] = useState<BranchList>(
+    branchesList?.content,
+  );
+  const [governorate, setGovernorate] = useState<string | undefined>(undefined);
+  const [area, setArea] = useState<string | undefined>(undefined);
   const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
-  // const BranchsDataItem = [
-  //   {
-  //     key: 'orouba',
-  //     label: 'Lime Orouba',
-  //     openingTime: 'From 8:30 am to 4am',
-  //     status: 'Closing soon',
-  //     branchImg: images.branches.orouba,
-  //   },
-  //   {
-  //     key: 'Marghany',
-  //     label: 'Lime Marghany',
-  //     openingTime: 'From 8:30 am to 4am',
-  //     status: 'Open',
-  //     branchImg: images.branches.marghany,
-  //   },
-  //   {
-  //     key: 'Maadi',
-  //     label: 'Lime Maadi',
-  //     openingTime: 'From 8:30 am to 3am',
-  //     status: 'Closing soon',
-  //     branchImg: images.branches.maadi,
-  //   },
-  //   {
-  //     key: 'Cairo',
-  //     label: 'Lime New Cairo',
-  //     openingTime: 'From 8:30 am to 3am',
-  //     status: 'Closed',
-  //     branchImg: images.branches.new_cairo,
-  //   },
-  // ];
+  const [userPosition, setUserPosition] = useState<{
+    lat?: number;
+    lng?: number;
+  }>({});
+
+  const { getCurrentLocation } = useGeoLocation();
+
   const getStatusColor = (status: string): string => {
     switch (status) {
       case 'OPENED':
@@ -183,8 +172,27 @@ const BranchLocatorScreen: FC<
         depth: 1,
       }),
     );
-    dispatch(getBranchesAction());
+    getCurrentLocation(position => {
+      setUserPosition({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+      });
+    });
   }, []);
+
+  useEffect(() => {
+    if (governorate && !area) return;
+
+    setBranchesWimages([]);
+    fetchData(0, {
+      openOnWeekend: openBranchesStatus,
+      Lat: userPosition.lat,
+      Lng: userPosition.lng,
+      city: governorate,
+      area,
+      size: 5,
+    });
+  }, [governorate, area, openBranchesStatus, userPosition]);
 
   const handleOpenMap = (item: Branch) => {
     try {
@@ -198,10 +206,19 @@ const BranchLocatorScreen: FC<
     }
   };
 
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
+    const isCloseToBottom =
+      layoutMeasurement.height + contentOffset.y >= contentSize.height - 20;
+    if (isCloseToBottom) {
+      fetchNextPage();
+    }
+  };
+
   const fetchImages = async () => {
     // Use map to create an array of Promises
     const updatedList = await Promise.all(
-      branchesList.map(async obj => {
+      branchesList?.content.map(async obj => {
         const imageData =
           obj && obj.image ? await handleFetch(obj.image) : undefined;
 
@@ -216,7 +233,11 @@ const BranchLocatorScreen: FC<
   };
 
   useEffect(() => {
-    if (branchesList && !isLoading) {
+    if (
+      branchesList?.content &&
+      branchesList?.content.length > 0 &&
+      !isLoading
+    ) {
       fetchImages();
     }
   }, [branchesList]);
@@ -252,6 +273,7 @@ const BranchLocatorScreen: FC<
           layout.row,
           layout.justifyBetween,
           gutters.marginBottom_15,
+          gutters.paddingHorizontal_16,
           gutters.paddingBottom_16,
           {
             flex: 1,
@@ -345,15 +367,10 @@ const BranchLocatorScreen: FC<
     );
   };
 
-  return (
-    <SafeScreen title={t('title')} displayBackIcon>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View
-          style={[
-            layout.colVCenter,
-            gutters.marginBottom_80,
-            gutters.paddingHorizontal_16,
-          ]}>
+  const renderHeader = () => {
+    return (
+      <View>
+        <View style={[layout.colVCenter, gutters.paddingHorizontal_16]}>
           <View style={[layout.row, gutters.columnGap_5]}>
             <View style={[layout.col, layout.flex_1]}>
               <BaseText variant={TextVariant.M}>{t('city')}</BaseText>
@@ -388,40 +405,42 @@ const BranchLocatorScreen: FC<
                 </View>
               </TouchableOpacity>
             </View>
-            <View style={[layout.col, layout.flex_1]}>
-              <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
-              <Spacer height={moderateScale(10)} />
+            {governorate && (
+              <View style={[layout.col, layout.flex_1]}>
+                <BaseText variant={TextVariant.M}>{t('area')}</BaseText>
+                <Spacer height={moderateScale(10)} />
 
-              <TouchableOpacity
-                onPress={() => {
-                  selectAreaRef.current?.present();
-                }}
-                style={{
-                  borderWidth: 1,
-                  borderColor: '#8ABABF',
-                  borderRadius: 12,
-                  padding: 10,
-                  paddingHorizontal: 20,
-                  height: moderateScale(56),
-                  justifyContent: 'center',
-                }}>
-                <View
-                  style={[layout.row, layout.center, layout.justifyBetween]}>
-                  <BaseText
-                    variant={TextVariant.M}
-                    style={{ fontWeight: '700' }}>
-                    {area || t('area')}
-                  </BaseText>
+                <TouchableOpacity
+                  onPress={() => {
+                    selectAreaRef.current?.present();
+                  }}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: '#8ABABF',
+                    borderRadius: 12,
+                    padding: 10,
+                    paddingHorizontal: 20,
+                    height: moderateScale(56),
+                    justifyContent: 'center',
+                  }}>
+                  <View
+                    style={[layout.row, layout.center, layout.justifyBetween]}>
+                    <BaseText
+                      variant={TextVariant.M}
+                      style={{ fontWeight: '700' }}>
+                      {area || t('area')}
+                    </BaseText>
 
-                  <DropDownArrowIcon
-                    style={{
-                      alignSelf: 'center',
-                      marginLeft: 10,
-                    }}
-                  />
-                </View>
-              </TouchableOpacity>
-            </View>
+                    <DropDownArrowIcon
+                      style={{
+                        alignSelf: 'center',
+                        marginLeft: 10,
+                      }}
+                    />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
 
           <View
@@ -487,9 +506,40 @@ const BranchLocatorScreen: FC<
               {t('call')}
             </BaseText>
           </View>
-          {branchesWimages.map(renderItem)}
         </View>
+      </View>
+    );
+  };
+
+  return (
+    <SafeScreen title={t('title')} displayBackIcon>
+      <ScrollView
+        onScroll={handleScroll}
+        scrollEventThrottle={400}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => {
+              setBranchesWimages([]);
+              fetchData(0, {
+                openOnWeekend: openBranchesStatus,
+                Lat: userPosition.lat,
+                Lng: userPosition.lng,
+                city: governorate,
+                area,
+                size: 5,
+              });
+            }}
+          />
+        }>
+        {renderHeader()}
+        {branchesWimages.map((item, index) => (
+          <View key={`branch${item?.branchID?.toString() ?? index}`}>
+            {renderItem(item)}
+          </View>
+        ))}
       </ScrollView>
+
       <BottomSheetContainer
         name={Modals.SELECT_CITY}
         ref={selectCityRef}
@@ -515,12 +565,14 @@ const BranchLocatorScreen: FC<
                 onChange={value => {
                   if (value) {
                     setGovernorate(value);
+                    setArea(undefined);
                     setTimeout(() => {
                       selectCityRef.current?.close();
                     }, 1300);
                   }
                 }}
                 options={citiesList ?? []}
+                defaultValue={governorate}
               />
             )}
           </CombinedHeaderLayout>
@@ -554,6 +606,7 @@ const BranchLocatorScreen: FC<
                   }, 1300);
                 }
               }}
+              defaultValue={area}
               options={selectedAreaS ?? []}
             />
           </CombinedHeaderLayout>

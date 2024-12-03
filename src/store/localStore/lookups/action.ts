@@ -9,6 +9,7 @@ import {
   GET_BRANCHES_LIST_SUCCESS,
   GET_BRANCHES_LIST_ERROR,
 } from './constant';
+import { BranchesOptions } from './types';
 
 export const getGovernorateAction = (req?: any) => ({
   type: GET_GOVERNORATE_LIST,
@@ -39,8 +40,9 @@ export const getOffersErrorAction = (error: any) => ({
   payload: error,
 });
 
-export const getBranchesAction = () => ({
+export const getBranchesAction = (options?: BranchesOptions) => ({
   type: GET_BRANCHES_LIST,
+  payload: options,
 });
 
 export const getBranchesSuccessAction = (response: any) => ({
