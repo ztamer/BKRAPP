@@ -25,7 +25,7 @@
 		66AFB74B0C5D4337B043EF67 /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3DD0D8CF322437CA45379E2 /* IBMPlexSansArabic-SemiBold.ttf */; };
 		67BA8271638A415286F030B4 /* IBMPlexSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */; };
 		801DC7F32C3346A3A0E6F092 /* IBMPlexSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */; };
-		8097CDB196F62828AA2CC20B /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		839F7D002C64D3AA00DC5B1A /* ios-video-splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */; };
 		83B0F35D2CCFA09000900C87 /* NotificationService.m in Sources */ = {isa = PBXBuildFile; fileRef = 83B0F35C2CCFA09000900C87 /* NotificationService.m */; };
@@ -152,7 +152,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8097CDB196F62828AA2CC20B /* (null) in Frameworks */,
+				8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */,
 				AD6A27061059865969A9E78D /* libPods-FabMisr.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1025,7 +1025,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CFLAGS = "$(inherited)  ";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -1095,7 +1098,10 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_CFLAGS = "$(inherited)  ";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",

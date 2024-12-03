@@ -1,4 +1,5 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
+import { BranchesOptions } from './types';
 
 export class LookupServices {
   private apiService: ApiService;
@@ -39,12 +40,12 @@ export class LookupServices {
     });
   }
 
-  fetchBranches() {
+  fetchBranches(options?: BranchesOptions) {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.BRANCHES.GET_BRANCHES,
-          {},
+          { ...options },
         )
         .then((data: any) => {
           resolve(data);
