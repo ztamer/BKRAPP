@@ -3170,10 +3170,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.4.1.tgz"
   integrity sha1-Bs6dML00//9xeX+drP/CqUYRgn4=
 
-"@valifysolutions/react-native-vidvocr@3.0.2":
-  version "3.0.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.0.2.tgz"
-  integrity sha512-jRXiruc8gVGGxj4UK9WIXQh19HmxYntoL3oZrlviezO40ptiu4sZ0ttmi5edohNiM6i8SbfKA2nisa81aykB3Q==
+"@valifysolutions/react-native-vidvocr@3.1.5":
+  version "3.1.5"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.5.tgz#c25d9c7c0bb21c4e13413185864f76247a7e05e1"
+  integrity sha512-PLsmHbDe8C0YivQw7GDKM9oKGegIzFKTY3Y8AHVHarWyyoJmvtwbwVBX0BYAbtOW7aPE73VvS7D2b7xGftpxYQ==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"

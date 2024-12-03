@@ -229,10 +229,10 @@ export const useValifyOCR = (cb: () => void) => {
 
             const frontValidity =
               response?.nameValuePairs?.ocrResult?.ocrResult
-                ?.documentVerificationPlus?.front_data_validity;
+                ?.documentVerificationPlus?.frontDataValidity;
             const backValidity =
               response?.nameValuePairs?.ocrResult?.ocrResult
-                ?.documentVerificationPlus?.back_data_validity;
+                ?.documentVerificationPlus?.backDataValidity;
 
             if (!(frontValidity && backValidity)) {
               console.error(

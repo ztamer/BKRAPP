@@ -80,12 +80,12 @@ export type FraudDetectionDetails = {
 };
 
 export type DocumentVerificationPlus = {
-  back_data_validity: boolean;
+  frontDataValidity: boolean;
+  backDataValidity: boolean;
   expired: boolean;
-  front_data_validity: boolean;
-  is_back_greyscale: boolean;
-  is_front_greyscale: boolean;
-  review_required: any[];
+  isFrontGreyscale: boolean;
+  isBackGreyscale: boolean;
+  reviewRequired: [];
 };
 
 export type CapturedImage = {
