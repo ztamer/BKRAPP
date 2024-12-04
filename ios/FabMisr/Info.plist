@@ -49,7 +49,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Lime needs to use your camera</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>Lime needs to use your location</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>IBMPlexSans-Bold.ttf</string>

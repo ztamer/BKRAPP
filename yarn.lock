@@ -2422,6 +2422,11 @@
     prompts "^2.4.0"
     semver "^7.5.2"
 
+"@react-native-community/geolocation@^3.4.0":
+  version "3.4.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-community/geolocation/-/geolocation-3.4.0.tgz#8b6ee024a71cf94526ab796af1e9ae140684802c"
+  integrity sha512-bzZH89/cwmpkPMKKveoC72C4JH0yF4St5Ceg/ZM9pA1SqX9MlRIrIrrOGZ/+yi++xAvFDiYfihtn9TvXWU9/rA==
+
 "@react-native-masked-view/masked-view@^0.3.0":
   version "0.3.1"
   resolved "https://repos.proxym-group.net/repository/npm-group/@react-native-masked-view/masked-view/-/masked-view-0.3.1.tgz#5bd76f17004a6ccbcec03856893777ee91f23d29"
@@ -3165,10 +3170,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.4.1.tgz"
   integrity sha1-Bs6dML00//9xeX+drP/CqUYRgn4=
 
-"@valifysolutions/react-native-vidvocr@3.0.2":
-  version "3.0.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.0.2.tgz"
-  integrity sha512-jRXiruc8gVGGxj4UK9WIXQh19HmxYntoL3oZrlviezO40ptiu4sZ0ttmi5edohNiM6i8SbfKA2nisa81aykB3Q==
+"@valifysolutions/react-native-vidvocr@3.1.6":
+  version "3.1.6"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.6.tgz#17ea5a5266aac211882165c94abd3e3b2c605712"
+  integrity sha512-4ds1Z3tOgsaqSdI5RFWbddmY5ey31P6EzTEEsRBayYNan1bKsvjBc6wIZk6n+bok4Apg1E9JnFrpyPNSKXlYEw==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"
@@ -9286,6 +9291,19 @@ react-native-gesture-handler@^2.14.0:
     hoist-non-react-statics "^3.3.0"
     invariant "^2.2.4"
     prop-types "^15.7.2"
+
+react-native-iphone-x-helper@^1.0.3:
+  version "1.3.1"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-iphone-x-helper/-/react-native-iphone-x-helper-1.3.1.tgz#20c603e9a0e765fd6f97396638bdeb0e5a60b010"
+  integrity sha512-HOf0jzRnq2/aFUcdCJ9w9JGzN3gdEg0zFE4FyYlp4jtidqU03D5X7ZegGKfT1EWteR0gPBGp9ye5T5FvSWi9Yg==
+
+react-native-keyboard-aware-scroll-view@^0.9.5:
+  version "0.9.5"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-keyboard-aware-scroll-view/-/react-native-keyboard-aware-scroll-view-0.9.5.tgz#e2e9665d320c188e6b1f22f151b94eb358bf9b71"
+  integrity sha512-XwfRn+T/qBH9WjTWIBiJD2hPWg0yJvtaEw6RtPCa5/PYHabzBaWxYBOl0usXN/368BL1XktnZPh8C2lmTpOREA==
+  dependencies:
+    prop-types "^15.6.2"
+    react-native-iphone-x-helper "^1.0.3"
 
 react-native-linear-gradient@^2.8.3:
   version "2.8.3"

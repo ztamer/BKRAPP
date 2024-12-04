@@ -67,7 +67,9 @@ export const Task: FunctionComponent<TaskProps> = ({
   const rejectedTask = () => {
     if (rejectionForm) {
       setTaskForm(rejectionForm);
-      setSubmission({ data: { content: task.error.message } });
+      setSubmission({
+        data: { content: task?.error?.message || 'Unexpected error' },
+      });
     }
   };
   const defaultProcessTask = (defaultTask: any) => {
@@ -102,32 +104,36 @@ export const Task: FunctionComponent<TaskProps> = ({
     }
   };
   const prepareTask = () => {
-    const form = task.form || null;
-    const status = task?.status;
+    try {
+      const form = task.form || null;
+      const status = task?.status;
 
-    if (!form?.formMetaData) {
-      // show success modal and goback if no errors
-      if (!task.businessCode && !task.message) {
-        dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
+      if (!form?.formMetaData) {
+        // show success modal and goback if no errors
+        if (!task.businessCode && !task.message) {
+          dispatch(updateOnboardingProcessStepAction(OnboardingForms.FINISH));
+        }
       }
-    }
 
-    switch (status) {
-      case 'WAITING':
-        task !== null && waitingTask(task);
-        break;
-      case 'PROCESSING':
-        processingTask();
-        break;
-      case 'FINISHED':
-        finishedTask();
-        break;
-      case 'REJECTED':
-        rejectedTask();
-        break;
-      default:
-        task !== null && defaultProcessTask(task);
-        break;
+      switch (status) {
+        case 'WAITING':
+          task !== null && waitingTask(task);
+          break;
+        case 'PROCESSING':
+          processingTask();
+          break;
+        case 'FINISHED':
+          finishedTask();
+          break;
+        case 'REJECTED':
+          rejectedTask();
+          break;
+        default:
+          task !== null && defaultProcessTask(task);
+          break;
+      }
+    } catch (error) {
+      console.error('prepareTask error: ', error);
     }
   };
 
