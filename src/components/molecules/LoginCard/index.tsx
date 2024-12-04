@@ -17,12 +17,12 @@ interface LoginCardProps {
 const LoginCard = ({ extraStyle }: LoginCardProps) => {
   const { layout, gutters, borders, backgrounds, fonts } = useTheme();
   const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
-  const { startKeyClockLogin } = useLoginScreenLogic();
-  const handleLoginPress = () => {
-    void startKeyClockLogin();
-  };
-
   const { isRTL } = useLanguageOrientation();
+  const { startKeyClockLogin } = useLoginScreenLogic();
+
+  const handleLoginPress = () => {
+    startKeyClockLogin();
+  };
 
   return (
     <Animated.View
