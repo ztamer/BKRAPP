@@ -18,8 +18,8 @@ export function useLoginScreenLogic() {
   const dispatch = useDispatch();
   const navigation = useNavigation<AppScreenProps<any>['navigation']>();
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
-
   const { isUserAuthenticated } = useCurrentUser();
+
   const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
   const logoutUrl = useSelector(AuthModule.selectors.getLogoutUrl);
   const currentUser: CurrentUser | undefined = useSelector(
@@ -45,6 +45,7 @@ export function useLoginScreenLogic() {
         globalApplicationContext.setIsLoggedIn(false);
         navigation.navigate(Pages.HOME_SCREEN);
       }
+      dispatch(AuthModule.actions.clearAuthLogoutAction());
     };
 
     openLogoutBrowse();
