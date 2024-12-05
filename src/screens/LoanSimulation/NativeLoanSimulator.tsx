@@ -31,7 +31,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 const NativeLoanSimulator = ({
   navigation,
 }: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, backgrounds } = useTheme();
+  const { fonts, layout, gutters, borders, backgrounds, colors } = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan', 'process']);
   const [resultSet, setResultSet] = useState<any>(null);
@@ -42,20 +42,18 @@ const NativeLoanSimulator = ({
     toNumber('100.000'),
   );
 
-  const formatAmount = (() => {
-    return (amount: number) => {
-      const formatter = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'EGP',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-      });
+  const formatAmount = (amount: number) => {
+    const formatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'EGP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
 
-      const value = formatter.format(amount).replace('EGP', '').trim();
-      const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
-      return isAValidNumber;
-    };
-  })();
+    const value = formatter.format(amount).replace('EGP', '').trim();
+    const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
+    return isAValidNumber;
+  };
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);
@@ -511,6 +509,7 @@ const NativeLoanSimulator = ({
                   <InfoIcon
                     onPress={() => TotalAmountModalRef?.current?.present()}
                     style={{ alignSelf: 'center' }}
+                    color={colors.primary}
                     height={15}
                     width={15}
                   />
@@ -576,6 +575,7 @@ const NativeLoanSimulator = ({
                     onPress={() => infoModalRef?.current?.present()}
                     style={{ alignSelf: 'center' }}
                     height={15}
+                    color={colors.primary}
                     width={15}
                   />
                 </View>
