@@ -136,6 +136,7 @@ export interface PaymentLoan {
   penalty: number;
   paymentStatus: PaymentStatus;
   paymentDate: string;
+  channel?: string;
 }
 
 export interface ILoanDetails {

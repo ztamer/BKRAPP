@@ -77,7 +77,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     UPCOMING: colors.grayLight,
   };
 
-  const isPartialPayment = item?.paymentLoan?.length > 0;
+  const isPartialPayment = item?.paymentLoan?.length > 1;
 
   const getDueStatus = () => {
     switch (item?.status) {
@@ -165,7 +165,12 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                       isPartialPayment
                         ? 'make_payment.paid_in_increments'
                         : 'make_payment.paid_with',
-                      { cardType: 'N/A' },
+                      {
+                        cardType:
+                          item.paymentLoan[0]?.channel === 'FABGATEWAY'
+                            ? 'bank card'
+                            : 'Fawry',
+                      },
                     )}
                   </BaseText>
                 </View>
@@ -186,7 +191,13 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                       Number(item?.totalRepayment) -
                       Number(item?.remainingPaymentAmount)
                     }
-                    cardType={'masterCard'}
+                    cardType={
+                      item?.paymentLoan[0]?.channel
+                        ? item?.paymentLoan[0]?.channel === 'FABGATEWAY'
+                          ? 'masterCard'
+                          : 'fawriLogo'
+                        : 'masterCard'
+                    }
                   />
                 )
               ) : !isPartialPayment ? (
@@ -227,6 +238,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                       amountPaid={payment?.amount}
                       paymentDate={payment?.paymentDate}
                       index={_index + 1}
+                      channel={payment?.channel}
                     />
                   ))
                   ?.reverse()}
