@@ -124,7 +124,7 @@ const BranchLocatorScreen: FC<
 
   const [governorate, setGovernorate] = useState<string | undefined>(undefined);
   const [area, setArea] = useState<string | undefined>(undefined);
-  const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(true);
+  const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
 
   const { getCurrentLocation, userLocation } = useGeoLocation();
 
