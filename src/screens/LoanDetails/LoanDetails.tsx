@@ -19,6 +19,11 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoanAccordionDetails from './LoanAcordionDetails';
+import { CurrentUser } from '@/types/schemas/types';
+import { useSelector } from 'react-redux';
+import { AuthModule } from '@retail/rise-frontend-state-management';
+import { useIsFocused } from '@react-navigation/native';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
@@ -29,9 +34,18 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
     selectedLoanItem,
     isEarlySettlement,
   } = useLoanInstallments();
+  const { handleRefresh } = useGetLoansMethods();
+
   const { t } = useTranslation(['loan', 'process']);
+  const isFocused = useIsFocused();
+  const { isUserAuthenticated } = useCurrentUser();
+
   const { triggerGetEarlySettlementDetails, isEarlySettlementDetailsLoading } =
     useGetLoansMethods();
+  const currentUser: CurrentUser | undefined = useSelector(
+    AuthModule.selectors.getAuthUserSelector,
+  );
+
   const statusColor = {
     DUE: colors.alertingOrange,
     GRACE_PERIOD: colors.alertingOrange,
@@ -74,6 +88,16 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
       triggerGetEarlySettlementDetails(selectedLoanItem?.loans[0]?.cuAccountID);
     }
   }, [isEarlySettlement, selectedLoanItem?.loans[0]?.cuAccountID]);
+
+  useEffect(() => {
+    if (
+      isUserAuthenticated &&
+      currentUser?.userApp?.user?.identityNumber &&
+      isFocused
+    ) {
+      handleRefresh();
+    }
+  }, [currentUser, isUserAuthenticated, isFocused]);
 
   if (!selectedLoanItem) return <View />;
 
@@ -293,7 +317,6 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     key={`unpaid-installment-${index}`}
                     item={{
                       ...item,
-                      dueDays: selectedLoanItem?.dueDays,
                     }}
                     index={index}
                     isActive

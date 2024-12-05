@@ -2,9 +2,14 @@ import { LoggerService } from '@platform/rise-frontend-core';
 import Geolocation, {
   GeolocationResponse,
 } from '@react-native-community/geolocation';
+import { useState } from 'react';
 import { PermissionsAndroid, Platform } from 'react-native';
 
 export const useGeoLocation = () => {
+  const [userLocation, setUserLocation] = useState<
+    { lat: number; lng: number } | undefined
+  >(undefined);
+
   const checkLocationPermission = async () => {
     if (Platform.OS === 'android') {
       const granted = await PermissionsAndroid.check(
@@ -34,13 +39,17 @@ export const useGeoLocation = () => {
   };
 
   const getCurrentLocation = async (
-    successCb: (geoLocation: GeolocationResponse) => void,
+    successCb?: (geoLocation: GeolocationResponse) => void,
   ) => {
     const hasPermission = await requestLocationPermission();
     if (hasPermission) {
       Geolocation.getCurrentPosition(
         position => {
-          successCb(position);
+          successCb?.(position);
+          setUserLocation({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          });
         },
         error => {
           LoggerService.error(error);
@@ -55,5 +64,6 @@ export const useGeoLocation = () => {
 
   return {
     getCurrentLocation,
+    userLocation,
   };
 };

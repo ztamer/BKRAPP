@@ -251,7 +251,7 @@ function TipsScreen() {
                     width={moderateScale(18)}
                     height={moderateScale(18)}
                     scaleX={isRTL ? -1 : 1}
-                    color={colors.primaryLight}
+                    color={colors.primary}
                   />
                 )
               }
@@ -261,7 +261,7 @@ function TipsScreen() {
                     width={moderateScale(18)}
                     height={moderateScale(18)}
                     scaleX={isRTL ? -1 : 1}
-                    color={colors.primaryLight}
+                    color={colors.primary}
                   />
                 )
               }
@@ -273,14 +273,14 @@ function TipsScreen() {
             style={[gutters.marginVertical_20, { flex: 2 }]}
             height={moderateScale(48)}
             type={'darkPrimary'}
-            labelStyle={[{ color: '#C3D72D' }]}
+            labelStyle={[{ color: colors.primaryLight }]}
             withShadow
             rightIcon={
               !isRTL && (
                 <NextArrowIcon
                   width={moderateScale(16)}
                   height={moderateScale(16)}
-                  color={'#C3D72D'}
+                  color={colors.primaryLight}
                 />
               )
             }
