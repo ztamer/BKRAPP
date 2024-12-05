@@ -38,10 +38,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectAreaCity from './SelectAreaCity';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
-import { Branch, BranchList, ScheduleListType } from '@/types/schemas/branches';
+import { Branch, ScheduleListType } from '@/types/schemas/branches';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import i18next from 'i18next';
-import { useFetchImage } from '@/hooks/useFetchImage';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useBranchesList } from '@/hooks/useBranchesList';
 
@@ -104,7 +103,6 @@ const BranchLocatorScreen: FC<
   const { t } = useTranslation(['branches']);
 
   const { isRTL } = useLanguageOrientation();
-  const { handleFetch } = useFetchImage();
 
   const selectCityRef = useRef<BottomSheetModalMethods>(null);
   const selectAreaRef = useRef<BottomSheetModalMethods>(null);
@@ -117,8 +115,6 @@ const BranchLocatorScreen: FC<
     LookupModule.selectors.isGettingGovernorateSelector,
   );
 
-  // const branchesList: BranchList = useSelector(branchesListSelector) ?? [];
-
   const {
     data: branchesList,
     fetchNextPage,
@@ -126,18 +122,11 @@ const BranchLocatorScreen: FC<
     isLoading: isRefreshing,
   } = useBranchesList();
 
-  const [branchesWimages, setBranchesWimages] = useState<BranchList>(
-    branchesList?.content,
-  );
   const [governorate, setGovernorate] = useState<string | undefined>(undefined);
   const [area, setArea] = useState<string | undefined>(undefined);
-  const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
-  const [userPosition, setUserPosition] = useState<{
-    lat?: number;
-    lng?: number;
-  }>({});
+  const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(true);
 
-  const { getCurrentLocation } = useGeoLocation();
+  const { getCurrentLocation, userLocation } = useGeoLocation();
 
   const getStatusColor = (status: string): string => {
     switch (status) {
@@ -172,27 +161,32 @@ const BranchLocatorScreen: FC<
         depth: 1,
       }),
     );
-    getCurrentLocation(position => {
-      setUserPosition({
-        lat: position.coords.latitude,
-        lng: position.coords.longitude,
-      });
+    getCurrentLocation();
+  }, []);
+
+  useEffect(() => {
+    fetchData(0, {
+      openOnWeekend: openBranchesStatus,
+      Lat: userLocation?.lat,
+      Lng: userLocation?.lng,
+      city: governorate,
+      area,
+      size: 5,
     });
   }, []);
 
   useEffect(() => {
     if (governorate && !area) return;
 
-    setBranchesWimages([]);
     fetchData(0, {
       openOnWeekend: openBranchesStatus,
-      Lat: userPosition.lat,
-      Lng: userPosition.lng,
+      Lat: userLocation?.lat,
+      Lng: userLocation?.lng,
       city: governorate,
       area,
       size: 5,
     });
-  }, [governorate, area, openBranchesStatus, userPosition]);
+  }, [governorate, area, openBranchesStatus, userLocation]);
 
   const handleOpenMap = (item: Branch) => {
     try {
@@ -214,33 +208,6 @@ const BranchLocatorScreen: FC<
       fetchNextPage();
     }
   };
-
-  const fetchImages = async () => {
-    // Use map to create an array of Promises
-    const updatedList = await Promise.all(
-      branchesList?.content.map(async obj => {
-        const imageData =
-          obj && obj.image ? await handleFetch(obj.image) : undefined;
-
-        return {
-          ...obj,
-          image: imageData?.content ?? images.branches.orouba,
-        };
-      }),
-    );
-
-    setBranchesWimages(updatedList);
-  };
-
-  useEffect(() => {
-    if (
-      branchesList?.content &&
-      branchesList?.content.length > 0 &&
-      !isLoading
-    ) {
-      fetchImages();
-    }
-  }, [branchesList]);
 
   const citiesList = governorateList?.values?.map((gov: any) => {
     return {
@@ -520,11 +487,10 @@ const BranchLocatorScreen: FC<
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={() => {
-              setBranchesWimages([]);
               fetchData(0, {
                 openOnWeekend: openBranchesStatus,
-                Lat: userPosition.lat,
-                Lng: userPosition.lng,
+                Lat: userLocation?.lat,
+                Lng: userLocation?.lng,
                 city: governorate,
                 area,
                 size: 5,
@@ -533,7 +499,7 @@ const BranchLocatorScreen: FC<
           />
         }>
         {renderHeader()}
-        {branchesWimages.map((item, index) => (
+        {branchesList?.content?.map((item: Branch, index) => (
           <View key={`branch${item?.branchID?.toString() ?? index}`}>
             {renderItem(item)}
           </View>
