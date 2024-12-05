@@ -79,7 +79,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       }
       if (data.skip_container?.skip) {
         delete data['skip_container'];
-        data['skip'] = true;
+        data['skip'] = 'true';
       }
     } catch (error) {
       console.error('error in submit: task container: ', error);

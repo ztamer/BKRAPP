@@ -87,22 +87,19 @@ const MerchantGroupsSection = ({
     const rotate = interpolate(
       scrollY.value,
       [triggerScroll - 100, triggerScroll],
-      [-5, 0], // Start rotated at 45 degrees
+      [-5, 0],
       Extrapolate.CLAMP,
     );
 
     const opacity = interpolate(
       scrollY.value,
       [triggerScroll - 100, triggerScroll],
-      [0, 1],
+      [0.2, 1],
       Extrapolate.CLAMP,
     );
 
     return {
-      transform: [
-        { translateY },
-        { rotate: `${rotate}deg` }, // Apply rotation
-      ],
+      transform: [{ translateY }, { rotate: `${rotate}deg` }],
       opacity,
     };
   });
