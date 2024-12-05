@@ -18,6 +18,7 @@ import {
   GET_GOVERNORATE_LIST,
   GET_OFFERS_LIST,
 } from './constant';
+import { BranchesOptions } from './types';
 
 function* fetchGovernorate(data: AnyAction): Generator<any, any, any> {
   try {
@@ -45,13 +46,15 @@ function* fetchOffers(): Generator<any, any, any> {
     LoggerService.error(e);
   }
 }
-function* fetchBranches(): Generator<any, any, any> {
+function* fetchBranches(data: AnyAction): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
     const lookupServices = new LookupServices(
       globalApplicationContext as IApplicationContext,
     );
-    const response = yield lookupServices.fetchBranches();
+    const response = yield lookupServices.fetchBranches(
+      data?.payload as BranchesOptions,
+    );
     yield put(getBranchesSuccessAction(response));
   } catch (e) {
     yield put(getBranchesErrorAction(e));

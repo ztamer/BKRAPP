@@ -11,10 +11,11 @@ interface InstallmentHistoryItemProps {
   paymentDate: string;
   amountPaid: number;
   index: number;
+  channel?: string;
 }
 
 const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
-  const { amountPaid, paymentDate, index } = props;
+  const { amountPaid, paymentDate, index, channel } = props;
   const { layout } = useTheme();
   const { t } = useTranslation('common');
   return (
@@ -29,7 +30,7 @@ const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
       </View>
       <InstallmentPaymentCardType
         amountPaid={amountPaid}
-        cardType={'masterCard'}
+        cardType={channel === 'FAWRY' ? 'fawriLogo' : 'masterCard'}
       />
     </View>
   );

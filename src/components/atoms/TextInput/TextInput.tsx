@@ -106,8 +106,10 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         fonts.bold,
         fonts.dark,
         props?.value ? fonts.semiBold : fonts.regular,
+
         {
-          fontWeight: '100',
+          fontWeight: '400',
+          color: colors.dark,
         },
         props.multiline && [
           gutters.marginVertical_10,
@@ -119,7 +121,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             { height: props.height },
             gutters.paddingVertical_10,
           ],
-        isIOS && { color: colors.dark },
       ],
     };
 

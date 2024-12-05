@@ -31,13 +31,7 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import LastEducationLevelBottomSheet from './BottomSheets/LastEducationLevelBottomSheet';
@@ -45,6 +39,7 @@ import LastYearSchoolNameBottomSheet from './BottomSheets/LastYearSchoolNameBott
 import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetailsSelectData';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import * as _ from 'lodash';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export type ApplicantDetailsInitialValue = {
   form_dependent_isNew: boolean;
@@ -105,6 +100,9 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   >();
 
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
+
+  console.log('taskkk ', task);
+
   const loading: boolean = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
@@ -546,7 +544,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   );
 
   return (
-    <ScrollView>
+    <KeyboardAwareScrollView>
       <View style={styles.container}>
         {formSection}
 
@@ -589,7 +587,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
             : academicYear ?? []
         }
       />
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 };
 

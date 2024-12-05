@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+'use no memo';
+
+import { useCallback, useEffect } from 'react';
 import * as Network from 'expo-network';
 import { useNavigation } from '@react-navigation/native';
 import { Pages } from '@/enums/Pages';
 import { ConnectivityService } from '@/store/localStore/connectivity/service';
 import globalApplicationContext from '@/store/globalApplicationContext';
-import { debounce } from 'lodash';
+import { throttle } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
 
 const connectivityService = new ConnectivityService(globalApplicationContext);
@@ -27,7 +29,11 @@ export const useNetworkConnectivity = () => {
     // }
   };
 
-  const debouncedCheckServerConnection = debounce(checkServerConnection, 1000);
+  const debouncedCheckServerConnection = useCallback(
+    // eslint-disable-next-line react-compiler/react-compiler
+    throttle(checkServerConnection, 3000, { trailing: false }),
+    [],
+  );
 
   useEffect(() => {
     const checkNetwork = async () => {

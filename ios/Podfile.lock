@@ -472,6 +472,9 @@ PODS:
     - React-Core
   - react-native-flipper (0.202.0):
     - React-Core
+  - react-native-geolocation (3.4.0):
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
   - react-native-mmkv (2.8.0):
     - MMKV (>= 1.2.13)
     - React-Core
@@ -487,7 +490,7 @@ PODS:
   - react-native-vidvliveness (1.4.1):
     - React-Core
     - VIDVLiveness (= 2.2.0)
-  - react-native-vidvocr (3.1.5):
+  - react-native-vidvocr (3.1.6):
     - React-Core
     - VIDVOCR (= 3.1.1)
   - react-native-webview (13.12.3):
@@ -705,6 +708,7 @@ DEPENDENCIES:
   - react-native-config (from `../node_modules/react-native-config`)
   - react-native-document-picker (from `../node_modules/react-native-document-picker`)
   - react-native-flipper (from `../node_modules/react-native-flipper`)
+  - "react-native-geolocation (from `../node_modules/@react-native-community/geolocation`)"
   - react-native-mmkv (from `../node_modules/react-native-mmkv`)
   - react-native-onesignal (from `../node_modules/react-native-onesignal`)
   - react-native-render-html (from `../node_modules/react-native-render-html`)
@@ -838,6 +842,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-document-picker"
   react-native-flipper:
     :path: "../node_modules/react-native-flipper"
+  react-native-geolocation:
+    :path: "../node_modules/@react-native-community/geolocation"
   react-native-mmkv:
     :path: "../node_modules/react-native-mmkv"
   react-native-onesignal:
@@ -966,13 +972,14 @@ SPEC CHECKSUMS:
   react-native-config: 8f7283449bbb048902f4e764affbbf24504454af
   react-native-document-picker: 5b97e24a7f1a1e4a50a72c540a043f32d29a70a2
   react-native-flipper: 54df9001d6236e4048d941043b41a9ef47f85981
+  react-native-geolocation: f15de0c094e0613c9da8a800c647c07c9799dc7b
   react-native-mmkv: 7da5e18e55c04a9af9a7e0ab9792a1e8d33765a1
   react-native-onesignal: 505a974a74b97e81d7ab090a63ea065566e2339f
   react-native-render-html: 984dfe2294163d04bf5fe25d7c9f122e60e05ebe
   react-native-restart: 7595693413fe3ca15893702f2c8306c62a708162
   react-native-safe-area-context: 5141f11858b033636f1788b14f32eaba92cee810
   react-native-vidvliveness: 40b8117f61e654fe15ef2ee545b9671121623d57
-  react-native-vidvocr: 842f243c174b561c2bf0d91266b1a1ec5ef999c8
+  react-native-vidvocr: 3cc806907df40c83fef8ee13f4f8294c082c53b7
   react-native-webview: 670ee27ecc5d11a56e82ce6f03182896b368d37c
   react-native-worklets-core: 2efe80a3ee87fe5e6fefa814e0e20c2708d3ad25
   React-NativeModulesApple: 2edfcbb25329e3eb5f76eb79d89010de7c1c6f1f
