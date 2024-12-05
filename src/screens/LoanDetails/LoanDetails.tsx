@@ -317,7 +317,6 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     key={`unpaid-installment-${index}`}
                     item={{
                       ...item,
-                      dueDays: selectedLoanItem?.dueDays,
                     }}
                     index={index}
                     isActive
