@@ -22,7 +22,6 @@ import { NUMBER_MASK } from '../../../helpers/constants';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
-import { isIOS } from '@/helpers/utils';
 
 export type AccessoryRenderFunction = (
   size: number,
