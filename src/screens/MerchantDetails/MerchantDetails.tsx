@@ -205,12 +205,15 @@ const MerchantDetailsScreen: FC<
     }
 
     const isUserDeviceActive = await getIsUserDevice();
+
     const selectedMerchantAction: MerchantBranchAcademicYearDto = {
       id: orgDetails.id,
       merchantName: orgDetails.displayNameEn,
       merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
         curriculum =>
-          selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+          isRTL
+            ? curriculum.nameAr === selectedCurriculum
+            : curriculum.nameEn === selectedCurriculum,
       )?.id,
       academicYear: selectedAcademicLevel.academicYear,
       tuitionFees: {
