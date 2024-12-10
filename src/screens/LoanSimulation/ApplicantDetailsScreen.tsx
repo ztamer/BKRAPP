@@ -101,8 +101,6 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
 
   const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
 
-  console.log('taskkk ', task);
-
   const loading: boolean = useSelector(
     BusinessProcessModule.selectors.continueProcessLoadingSelector,
   );
