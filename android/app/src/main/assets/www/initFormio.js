@@ -159,6 +159,15 @@ function setupFormListeners(form) {
       }));
     }
   });
+
+  form.on('maritalStatusBottomSheet', function (data) {
+    if (window.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        eventType: 'maritalStatusBottomSheet',
+        data
+      }));
+    }
+  });
 }
 
 window.onload = function () {
