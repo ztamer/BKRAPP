@@ -7,6 +7,7 @@ import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useCurrentUser } from '../useCurrentUser';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 
 const useAutoNavigation = () => {
   const navigation = useNavigation();
@@ -18,11 +19,20 @@ const useAutoNavigation = () => {
   const [shouldNavigateToHome, setShouldNavigateToHome] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const task = useSelector(BusinessProcessModule.selectors.taskSelector);
-
+  const task: Task = useSelector(BusinessProcessModule.selectors.taskSelector);
   const getFormError = useSelector(
     BusinessProcessModule.selectors.getProcessFormErrorSelector,
   );
+
+  const parsedForm = task?.form ? JSON.parse(task.form) : {};
+  const shouldOpenOnboarding =
+    parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
+    parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
+    parsedForm.key !== OnboardingForms.FINISH &&
+    parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
+    parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
+    parsedForm.key !== OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS &&
+    task?.status !== 'OPENED';
 
   useEffect(() => {
     if (!getFormError) {
@@ -51,6 +61,10 @@ const useAutoNavigation = () => {
     if (hasNavigated.current) {
       return;
     }
+    if (!shouldOpenOnboarding) {
+      return;
+    }
+
     getActiveLoanForm();
     dispatch(getCalculatorConfigAction('EDUCATION_LOAN', false));
   }, []);
@@ -58,16 +72,7 @@ const useAutoNavigation = () => {
   useEffect(() => {
     if (task && task.form && !hasNavigated.current) {
       //has process in progress
-      const parsedForm = JSON.parse(task.form as string);
-      if (
-        parsedForm.key !== OnboardingForms.LOAN_SIMULATION_FORM &&
-        parsedForm.key !== OnboardingForms.CONGRATULATION_SCREEN_MOBILE &&
-        parsedForm.key !== OnboardingForms.FINISH &&
-        parsedForm.key !== OnboardingForms.PAYMENT_PLAN &&
-        parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
-        parsedForm.key !== OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS &&
-        task?.status !== 'OPENED'
-      ) {
+      if (shouldOpenOnboarding) {
         dispatch(
           BusinessProcessModule.actions.startProcessAction({
             processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
