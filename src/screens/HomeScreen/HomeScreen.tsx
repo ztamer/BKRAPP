@@ -45,7 +45,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
   const { loansList, isLoanListLoading, triggerGetLoansList } =
     useGetLoansMethods();
-  const { isUserAuthenticated } = useCurrentUser();
+  const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
   useNetworkConnectivity();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
@@ -116,7 +116,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           gutters.paddingVertical_20,
           gutters.rowGap_20,
         ]}>
-        {!isUserAuthenticated && (
+        {!isUserAuthenticated && !isAuthLoading && (
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
 
