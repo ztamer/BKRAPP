@@ -5,7 +5,6 @@ import { Spacer } from '@/components/molecules';
 import Stepper from '@/components/molecules/Stepper';
 import { InstallmentItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
-import { CURRENCY } from '@/enums/Currencies';
 import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
@@ -24,6 +23,8 @@ import { useSelector } from 'react-redux';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useIsFocused } from '@react-navigation/native';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import FontFamily from '@/enums/FontFamily';
 
 const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
@@ -39,6 +40,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { t } = useTranslation(['loan', 'process']);
   const isFocused = useIsFocused();
   const { isUserAuthenticated } = useCurrentUser();
+  const { isRTL } = useLanguageOrientation();
 
   const { triggerGetEarlySettlementDetails, isEarlySettlementDetailsLoading } =
     useGetLoansMethods();
@@ -139,7 +141,10 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     gutters.columnGap_5,
                     layout.justifyBetween,
                   ]}>
-                  <View>
+                  <View
+                    style={{
+                      flexDirection: isRTL ? 'column-reverse' : 'column',
+                    }}>
                     <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
                       {formatCurrency(selectedLoanItem?.totalRequestedAmount)}
                     </BaseText>
@@ -148,7 +153,10 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     </BaseText>
                   </View>
 
-                  <View>
+                  <View
+                    style={{
+                      flexDirection: isRTL ? 'column-reverse' : 'column',
+                    }}>
                     <BaseText
                       variant={TextVariant.M}
                       weight={TextWeight.Bold}
@@ -160,33 +168,60 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     </BaseText>
                   </View>
                 </View>
+
                 <View>
                   <Stepper steps={selectedLoanItem?.loansSteps} isLoanCard />
-                  <Text
-                    style={[
-                      gutters.paddingTop_5,
-                      fonts.textLeft,
-                      fonts.gray500,
-                    ]}>
-                    <Text style={[fonts.bold, fonts.dark]}>
-                      {selectedLoanItem?.paidInstallments} of{' '}
+                  <View
+                    style={{
+                      flexDirection: isRTL ? 'row-reverse' : 'row',
+                      alignItems: 'flex-end',
+                      columnGap: 5,
+                      marginTop: 5,
+                    }}>
+                    <Text
+                      style={{
+                        fontFamily: FontFamily.primaryBold,
+                        color: '#2C2C2C',
+                      }}>
+                      {selectedLoanItem?.paidInstallments}{' '}
+                      {t('loan_details.of')}{' '}
                       {selectedLoanItem?.totalInstallments}
-                    </Text>{' '}
-                    {t('loan_details.installments_paid')} (
-                    {formatCurrency(selectedLoanItem?.totalPaid, true)} EGP/mo.)
-                  </Text>
+                    </Text>
+                    <Text
+                      style={[
+                        gutters.paddingTop_5,
+                        { fontFamily: FontFamily.primary, color: '#565656' },
+                      ]}>
+                      {t('loan_details.installments_paid')?.toLowerCase()} (
+                      {formatCurrency(selectedLoanItem?.totalPaid, true)}{' '}
+                      {t('loan_details.EGP/mo')}.)
+                    </Text>
+                  </View>
                 </View>
               </View>
-              <View style={[layout.row, layout.justifyBetween]}>
+
+              <View
+                style={[
+                  isRTL ? layout.rowReverse : layout.row,
+                  layout.justifyBetween,
+                ]}>
                 <View>
-                  <BaseText variant={TextVariant.M} textAlign={'left'}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    textAlign={isRTL ? 'right' : 'left'}>
                     {t('loan_details.due_amount')} (
                     {moment(selectedLoanItem?.nextRepaymentDate).format(
                       'DD MMM',
                     )}
                     )
                   </BaseText>
-                  <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                  <View
+                    style={[
+                      layout.rowHCenter,
+                      isRTL && layout.rowReverse,
+                      layout.itemsEnd,
+                      gutters.columnGap_5,
+                    ]}>
                     <BaseText
                       variant={TextVariant.XL}
                       style={[
@@ -204,10 +239,10 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                       style={[
                         fonts.size_14,
                         fonts.bold,
-                        layout.selfEnd,
+                        gutters.paddingBottom_10,
                         { lineHeight: moderateScale(35) },
                       ]}>
-                      {CURRENCY.EGP}
+                      {t('loan:EGP')}
                     </Text>
                   </View>
                 </View>
@@ -218,13 +253,16 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     { width: moderateScale(100), marginRight: -20 },
                     layout.absolute,
                     layout.right0,
+                    isRTL && { transform: [{ scaleX: -1 }] },
                   ]}
                 />
               </View>
+
               <View style={[layout.colVCenter, gutters.rowGap_10]}>
                 <View
                   style={[
                     layout.rowHCenter,
+                    isRTL && layout.rowReverse,
                     layout.justifyStart,
                     gutters.padding_10,
                     borders.rounded_12,
@@ -238,7 +276,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     size={20}
                     status={selectedLoanItem?.currentStatus}
                   />
-                  <View style={[layout.rowHCenter]}>
+                  <View style={[layout.rowHCenter, isRTL && layout.rowReverse]}>
                     <BaseText variant={TextVariant.M}>
                       {t('loan_details.installment_due')}{' '}
                     </BaseText>
@@ -256,6 +294,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     </BaseText>
                   </View>
                 </View>
+
                 {isLoanActive &&
                   selectedLoanItem?.currentStatus !== InstallmentStatus.PAID &&
                   (isEarlySettlement ||
@@ -283,7 +322,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
           <View>
             <View
               style={[
-                layout.row,
+                isRTL ? layout.rowReverse : layout.row,
                 gutters.columnGap_5,
                 layout.justifyBetween,
                 gutters.paddingHorizontal_20,
@@ -296,7 +335,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
             <View>
               <View
                 style={[
-                  layout.row,
+                  isRTL ? layout.rowReverse : layout.row,
                   gutters.columnGap_12,
                   gutters.paddingHorizontal_20,
                   layout.itemsCenter,
@@ -325,7 +364,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
               <View style={[gutters.paddingVertical_10]} />
               <View
                 style={[
-                  layout.row,
+                  isRTL ? layout.rowReverse : layout.row,
                   gutters.columnGap_12,
                   gutters.paddingHorizontal_20,
                   layout.itemsCenter,
@@ -365,6 +404,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
     </SafeScreen>
   );
 };
+
 const styles = StyleSheet.create({
   boxShadow: {
     shadowColor: '#003A3F',

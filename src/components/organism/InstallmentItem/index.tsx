@@ -7,7 +7,7 @@ import {
   InstallmentStatusIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, isRTL } from '@/helpers/utils';
 import { LoanSchedule } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
@@ -132,6 +132,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
           <View
             style={[
               layout.rowHCenter,
+              isRTL && layout.rowReverse,
               layout.flex_1,
               gutters.padding_14,
               layout.justifyBetween,
@@ -139,14 +140,14 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
             <View style={[gutters.marginHorizontal_5]}>
               <BaseText
                 variant={TextVariant.M}
-                textAlign={'left'}
+                textAlign={isRTL ? 'right' : 'left'}
                 weight={TextWeight.Bold}>
                 {moment(item?.repaymentDate).format('DD MMM YYYY')}
               </BaseText>
               {item?.status !== 'PAID' ? (
                 <BaseText
                   variant={TextVariant.M}
-                  textAlign={'left'}
+                  textAlign={isRTL ? 'right' : 'left'}
                   color={'gray200'}>
                   {formatCurrency(Number(item?.totalRepayment))}{' '}
                 </BaseText>
@@ -159,7 +160,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                   />
                   <BaseText
                     variant={TextVariant.M}
-                    textAlign={'left'}
+                    textAlign={isRTL ? 'right' : 'left'}
                     color={'gray200'}>
                     {t(
                       isPartialPayment
@@ -176,7 +177,12 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                 </View>
               )}
             </View>
-            <View style={[layout.flex_1, layout.justifyEnd, layout.itemsEnd]}>
+            <View
+              style={[
+                layout.flex_1,
+                layout.justifyEnd,
+                isRTL ? layout.itemsStart : layout.itemsEnd,
+              ]}>
               {item?.status === InstallmentStatus.PAID ? (
                 isPartialPayment ? (
                   <InstallmentStatusOrPaidAmount

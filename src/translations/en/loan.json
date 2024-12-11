@@ -76,7 +76,9 @@
     "total_loan_amount": "Total loan amount",
     "interest_rate": "Interest rate",
     "loan_duration": "Loan duration",
-    "monthly_installment": "Monthly installment"
+    "monthly_installment": "Monthly installment",
+    "of": "of",
+    "EGP/mo": "EGP/mo"
   },
   "request_details": {
     "title": "Request Details"

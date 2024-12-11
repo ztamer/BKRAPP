@@ -55,7 +55,7 @@
   "paid": "الدفع",
   "fully_settled": "تم تسويته بالكامل",
   "remaining": "متبقي",
-  "upcoming": "القادم",
+  "upcoming": "قادم",
   "in_x": "في {{x}}د",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
@@ -64,10 +64,10 @@
   "no_loans_details": "تم التحقق من جميع المستندات. يرجى الانتظار لبضعة أيام لمعالجة تحويل الرسوم الدراسية الخاصة بك إلى الكيان الذي اخترته.",
   "loan_details": {
     "title": "تفاصيل القرض",
-    "due_amount": "مبلغ مستحق",
+    "due_amount": "المبلغ المستحق",
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
-    "installments_paid": "الأقساط مدفوعة",
+    "installments_paid": "أقساط مدفوعة",
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "قسطك هو",
@@ -76,7 +76,9 @@
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
     "loan_duration": "مدة القرض",
-    "monthly_installment": "القسط الشهري"
+    "monthly_installment": "القسط الشهري",
+    "of": "من",
+    "EGP/mo": "ج.م/شهر"
   },
   "request_details": {
     "title": "تفاصيل الطلب"
@@ -86,7 +88,7 @@
     "categories": {
       "PROPERTY_CONTRACT": "عقد ملكية عقار",
       "CAR_LICENCE": "رخصة السيارة",
-      "CLUB_MEMEBER_SHIP": "Club Membership"
+      "CLUB_MEMEBER_SHIP": "عضوية النادي"
     },
     "files": {
       "property_contract_info": "عقد ملكية عقار",
@@ -146,7 +148,7 @@
       "payment_success_description_part2": "يُقرض #",
       "payment_success_description_part3": "تمت معالجتها بنجاح. ",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
-      "payment_breakdown": "عطل فى الدفع",
+      "payment_breakdown": "تفاصيل الدفع",
       "back_to_loan": "العودة إلى القرض",
       "download_receipt": "تحميل الإيصال PDF"
     },

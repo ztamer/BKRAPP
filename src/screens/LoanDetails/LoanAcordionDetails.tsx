@@ -15,6 +15,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import DetailsSection from './DetailsSection';
 import { FactorType } from '@/store/localStore/loanStore/types';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const LoanDetailInfo = ({
   title,
@@ -24,8 +25,16 @@ const LoanDetailInfo = ({
   content: string | number;
 }) => {
   const { layout } = useTheme();
+  const { isRTL } = useLanguageOrientation();
+
   return (
-    <View style={[layout.rowHCenter, layout.justifyBetween, layout.fullWidth]}>
+    <View
+      style={[
+        layout.rowHCenter,
+        isRTL && layout.rowReverse,
+        layout.justifyBetween,
+        layout.fullWidth,
+      ]}>
       <BaseText variant={TextVariant.M}>{title}</BaseText>
       <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
         {content}
