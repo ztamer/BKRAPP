@@ -242,6 +242,12 @@
       "body": {
         "section1": "Occupation Blacklisted"
       }
+    },
+    "not_allowed": {
+      "title": "Sorry, we are unable to proceed with your loan application now.",
+      "body": {
+        "section1": "You are not allowed to launch a new request since your last loan hasnt been closed 12 months"
+      }
     }
   },
   "enhance_bottom_sheet": {
