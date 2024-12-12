@@ -1,5 +1,7 @@
 'use no memo';
 
+/* eslint-disable no-restricted-imports */
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   PanGestureHandler,
@@ -38,7 +40,8 @@ const BASE_MARKER_SIZE = 30; // Increased size for better visibility
 
 export type SliderProps = {
   initialValue: number;
-  label?: string;
+  minLabel?: string;
+  maxLabel?: string;
   labelStyle?: TextStyle;
   max: number;
   min: number;
@@ -55,7 +58,8 @@ const Slider = ({
   initialValue = min,
   onChange,
   width,
-  label = '',
+  minLabel = '',
+  maxLabel = '',
   pointer = false,
   displayInterval = false,
   labelStyle,
@@ -285,11 +289,11 @@ const Slider = ({
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[min ?? '', label].join(' ')}
+            {[min ?? '', minLabel].join(' ')}
           </Text>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[max ?? '', label].join(' ')}
+            {[max ?? '', maxLabel].join(' ')}
           </Text>
         </View>
       )}
