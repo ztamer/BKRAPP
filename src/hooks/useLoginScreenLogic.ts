@@ -88,9 +88,9 @@ export function useLoginScreenLogic() {
       dispatch(LoaderModule.actions.hideLoaderAction());
       if (!isUserAuthenticated && path && path.redirectUrl) {
         const result = await WebBrowser.openAuthSessionAsync(
-          `${path.redirectUrl as string}&kc_locale=${encodeURIComponent(
-            i18next.language ?? Languages.EN,
-          )}`,
+          `${path.redirectUrl as string}&ui_locales=
+          ${encodeURIComponent(i18next.language ?? Languages.EN)}
+          `,
           'mob://',
           {
             enableBarCollapsing: true,
