@@ -722,8 +722,10 @@ const NativeLoanSimulator = ({
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This rate is applied to the total loan amount, including the
-              desired disbursed amount and the 2.5% admin fee.
+              {`This rate is applied to the total loan amount, including the
+              desired disbursed amount and the ${
+                Number(feesPercentage) * 100
+              }% admin fee.`}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
@@ -744,7 +746,9 @@ const NativeLoanSimulator = ({
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
-              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text>{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage) * 100}%
+              </Text>
               {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
             </BaseText>

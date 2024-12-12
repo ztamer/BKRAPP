@@ -198,7 +198,7 @@ const LoanSimulationScreen = ({
       lastEducationLevelBottomSheetRef?.current?.present();
     },
     maritalStatusBottomSheet: () => {
-      throw new Error('To be implemented');
+      console.log('to be implemented');
     },
   };
   const currentFormTitle =
