@@ -158,6 +158,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
         <MerchantGroupsSection
           onPress={id => handleMerchantSelected(id)}
           style={[gutters.marginHorizontal_20]}
+          animateOnScroll
         />
         <View style={[gutters.marginHorizontal_20, gutters.rowGap_20]}>
           <QuestionCard

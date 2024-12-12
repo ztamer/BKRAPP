@@ -29,11 +29,13 @@ type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
   withTitle?: boolean;
   style?: StyleProp<ViewStyle>[];
+  animateOnScroll?: boolean;
 };
 const MerchantGroupsSection = ({
   onPress,
   withTitle = true,
   style,
+  animateOnScroll = false,
 }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
@@ -78,6 +80,10 @@ const MerchantGroupsSection = ({
   };
 
   const MerchantGroupsAnimation = useAnimatedStyle(() => {
+    if (!animateOnScroll) {
+      return {};
+    }
+
     const triggerScroll = offersList?.length ? SCREEN_HEIGHT * 0.28 : 0;
 
     const translateY = interpolate(
