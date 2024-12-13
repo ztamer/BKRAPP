@@ -276,7 +276,7 @@ const ProfileScreen = ({
             style={[
               gutters.marginVertical_16,
               isRTL ? layout.rowReverse : layout.row,
-              isRTL ? layout.justifyEnd : layout.justifyStart,
+              layout.justifyStart,
             ]}>
             <LabeledIcon
               leftIcon={
