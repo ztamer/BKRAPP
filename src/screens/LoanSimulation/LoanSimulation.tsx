@@ -198,7 +198,7 @@ const LoanSimulationScreen = ({
       lastEducationLevelBottomSheetRef?.current?.present();
     },
     maritalStatusBottomSheet: () => {
-      console.log('to be implemented');
+      martialStatusRef.current?.present();
     },
   };
   const currentFormTitle =
@@ -247,7 +247,9 @@ const LoanSimulationScreen = ({
     maritalStatus,
     newReceivedData,
     addressData,
+    valifyMaritalStatus,
     setAddressData,
+    setValifyMaritalStatus,
     setMaritalStatus,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
@@ -613,8 +615,10 @@ const LoanSimulationScreen = ({
               }}
               actionText={'Edit martial'}>
               <ApplicantDetailsEditMaritalStatus
+                defaultValue={valifyMaritalStatus}
                 onChange={(value: string) => {
-                  console.log('VALUE: ', value);
+                  setValifyMaritalStatus(value);
+                  martialStatusRef.current?.close();
                 }}
               />
             </CombinedHeaderLayout>
