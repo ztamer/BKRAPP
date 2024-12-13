@@ -1,6 +1,6 @@
 {
   "Check_Offer": "التحقق من عروض القروض",
-  "loan": "يُقرض",
+  "loan": "القرض",
   "Starting_Price": "سعر البداية",
   "Loan_List_Title": "قروضي",
   "Loan_Details": "تفاصيل القرض",
@@ -50,13 +50,15 @@
   },
   "due_installments": "الأقساط المستحقة ({{x}})",
   "past_loans": "القروض السابقة ({{x}})",
-  "due": "تستحق ",
+  "due": "مستحق",
+  "in": "خلال",
+  "d": "يوم",
   "overdue": "تأخرت",
   "paid": "الدفع",
   "fully_settled": "تم تسويته بالكامل",
   "remaining": "متبقي",
-  "upcoming": "القادم",
-  "in_x": "في {{x}}د",
+  "upcoming": "قادم",
+  "in_x": "خلال {{x}} يوم ",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
   "loan_installments": "أقساط القرض",
@@ -64,19 +66,21 @@
   "no_loans_details": "تم التحقق من جميع المستندات. يرجى الانتظار لبضعة أيام لمعالجة تحويل الرسوم الدراسية الخاصة بك إلى الكيان الذي اخترته.",
   "loan_details": {
     "title": "تفاصيل القرض",
-    "due_amount": "مبلغ مستحق",
+    "due_amount": "المبلغ المستحق",
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
-    "installments_paid": "الأقساط مدفوعة",
+    "installments_paid": "أقساط مدفوعة",
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
-    "installment_due": "قسطك هو",
+    "installment_due": "قسطك",
     "requested_loan_amount": "مبلغ القرض اللي محتاجه",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
     "total_loan_amount": "إجمالي مبلغ القرض",
     "interest_rate": "سعر الفائدة",
     "loan_duration": "مدة القرض",
-    "monthly_installment": "القسط الشهري"
+    "monthly_installment": "القسط الشهري",
+    "of": "من",
+    "EGP/mo": "ج.م/شهر"
   },
   "request_details": {
     "title": "تفاصيل الطلب"
@@ -86,7 +90,7 @@
     "categories": {
       "PROPERTY_CONTRACT": "عقد ملكية عقار",
       "CAR_LICENCE": "رخصة السيارة",
-      "CLUB_MEMEBER_SHIP": "Club Membership"
+      "CLUB_MEMEBER_SHIP": "عضوية النادي"
     },
     "files": {
       "property_contract_info": "عقد ملكية عقار",
@@ -143,10 +147,10 @@
     "payment_confirmation": {
       "payment_success": "تم الدفع بنجاح!",
       "payment_success_description_part1": "الدفع ل ",
-      "payment_success_description_part2": "يُقرض #",
-      "payment_success_description_part3": "تمت معالجتها بنجاح. ",
+      "payment_success_description_part2": "القرض #",
+      "payment_success_description_part3": "تمت معالجته بنجاح. ",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
-      "payment_breakdown": "عطل فى الدفع",
+      "payment_breakdown": "تفاصيل الدفع",
       "back_to_loan": "العودة إلى القرض",
       "download_receipt": "تحميل الإيصال PDF"
     },

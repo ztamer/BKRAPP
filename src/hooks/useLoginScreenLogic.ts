@@ -13,6 +13,8 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { useCurrentUser } from './useCurrentUser';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
@@ -86,7 +88,9 @@ export function useLoginScreenLogic() {
       dispatch(LoaderModule.actions.hideLoaderAction());
       if (!isUserAuthenticated && path && path.redirectUrl) {
         const result = await WebBrowser.openAuthSessionAsync(
-          path.redirectUrl as string,
+          `${path.redirectUrl as string}&ui_locales=
+          ${encodeURIComponent(i18next.language ?? Languages.EN)}
+          `,
           'mob://',
           {
             enableBarCollapsing: true,

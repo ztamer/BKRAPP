@@ -151,7 +151,12 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
     : false;
 
   return (
-    <SafeScreen title={t('make_payment.title')} displayBackIcon>
+    <SafeScreen
+      title={t('make_payment.title')}
+      displayBackIcon
+      customBackAction={() => {
+        navigation.navigate(Pages.LOAN_DETAILS);
+      }}>
       <View
         style={[gutters.marginBottom_10, layout.flex_1, layout.justifyBetween]}>
         <View style={[gutters.rowGap_20]}>

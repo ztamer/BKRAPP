@@ -1,6 +1,8 @@
+import { StorageKeys } from '@/enums/StorageKeys';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useEffect } from 'react';
+import { useMMKVBoolean } from 'react-native-mmkv';
 import { useDispatch, useSelector } from 'react-redux';
 
 //TODO: uncomment in we want to save session when leaving app (doesnt work ios)
@@ -29,9 +31,10 @@ import { useDispatch, useSelector } from 'react-redux';
 //   };
 // };
 
-// This hook provides access to the currently connected user and its company
 export const useCurrentUser = (logoutOnInit = false) => {
   const dispatch = useDispatch();
+
+  const [isLoggedIn, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
 
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
@@ -39,14 +42,20 @@ export const useCurrentUser = (logoutOnInit = false) => {
   const isUserAuthenticated: boolean | undefined = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+  const isAuthLoading: boolean | undefined = useSelector(
+    AuthModule.selectors.getAuthLoadingSelector,
+  );
 
   useEffect(() => {
     if (!logoutOnInit) return;
+    if (!isLoggedIn) return;
     dispatch(AuthModule.actions.authLogoutRequestAction());
+    setIsLoggedIn(false);
   }, [logoutOnInit]);
 
   return {
     user: currentUser,
     isUserAuthenticated,
+    isAuthLoading,
   };
 };

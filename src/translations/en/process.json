@@ -14,6 +14,7 @@
     "INTEREST_RATE": "Interest rate",
     "LOAN_DURATION": "Loan duration",
     "MONTHS": "months",
+    "MONTH": "month",
     "MONTHLY_INSTALMENT": "Monthly installment",
     "ACTUAL_INTEREST_RATE": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n",
     "RATE_APPLIED": "This rate is applied to the total loan amount, including the desired disbursed amount and the 2.5% admin fee",

@@ -41,6 +41,7 @@ const DocsNeededScreen = ({
         previousScreenName: t(
           'process:LIME_BRANCH.LOAN_SUPPORTING_DOCS_MODAL.title',
         ),
+        isDoneEnhancingPoor: true,
       });
     }, 500);
   };

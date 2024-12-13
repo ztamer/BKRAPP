@@ -91,17 +91,20 @@ const Option: FC<IOptionProps> = ({
             itemStyle,
             isRTL && layout.rowReverse,
           ]}>
-          <Text
-            numberOfLines={1}
-            ellipsizeMode={'tail'}
-            style={[
-              isSelected ? styles.optionSelected : styles.option,
-              isRTL && { textAlign: 'right' },
-            ]}>
-            {renderCustomComponent
-              ? renderCustomComponent({ label, value })
-              : label}
-          </Text>
+          {renderCustomComponent ? (
+            renderCustomComponent({ label, value })
+          ) : (
+            <Text
+              numberOfLines={1}
+              ellipsizeMode={'tail'}
+              style={[
+                isSelected ? styles.optionSelected : styles.option,
+                isRTL && { textAlign: 'right' },
+              ]}>
+              {label}
+            </Text>
+          )}
+
           <RadioCircle checked={isSelected} />
         </View>
       </TouchableWithoutFeedback>

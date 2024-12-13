@@ -17,6 +17,7 @@ import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import { useSelector } from 'react-redux';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useLanguageOrientation } from '../useLanguageOrientation';
+import { sortByPrefixAndNumber } from '@/helpers/utils';
 
 interface IUseApplicantDetailsSelectDataProps {
   newReceivedData: Record<string, any> | undefined;
@@ -153,8 +154,15 @@ const useApplicantDetailsSelectData = ({
     if (selectedSchool === OTHERS) {
       const defaultAcademicYearsList = await fetchDefaultAcademicYears();
       if (defaultAcademicYearsList) {
+        const sortedDefaultAcademicYearsList = isRTL
+          ? defaultAcademicYearsList.sort((a, b) =>
+              sortByPrefixAndNumber(a.nameAr, b.nameAr),
+            )
+          : defaultAcademicYearsList.sort((a, b) =>
+              sortByPrefixAndNumber(a.nameEn, b.nameEn),
+            );
         const distinctDefaultAcademicYearsList =
-          getDistinctDefaultAcademicYears(defaultAcademicYearsList);
+          getDistinctDefaultAcademicYears(sortedDefaultAcademicYearsList);
 
         const distinctDefaultAcademicYearsListObjects: Array<{
           value: number;
@@ -189,8 +197,12 @@ const useApplicantDetailsSelectData = ({
           arabic_key: item?.academicYear?.nameAr,
         }),
       );
-
-      setAcademicYear(academicYearList);
+      const sortedAcademicYearList = isRTL
+        ? academicYearList.sort((a, b) =>
+            sortByPrefixAndNumber(a.arabic_key, b.arabic_key),
+          )
+        : academicYearList.sort((a, b) => sortByPrefixAndNumber(a.key, b.key));
+      setAcademicYear(sortedAcademicYearList);
     }
   };
 
@@ -221,16 +233,12 @@ const useApplicantDetailsSelectData = ({
       )) as MerchantBranchResponse;
       if (merchantList) {
         const sortedPayload = isRTL
-          ? merchantList.content.sort((a, b) => {
-              if (a.branchNameAr < b.branchNameAr) return -1;
-              if (a.branchNameAr > b.branchNameAr) return 1;
-              return 0;
-            })
-          : merchantList.content.sort((a, b) => {
-              if (a.branchNameEn < b.branchNameEn) return -1;
-              if (a.branchNameEn > b.branchNameEn) return 1;
-              return 0;
-            });
+          ? merchantList.content.sort((a, b) =>
+              sortByPrefixAndNumber(a.branchNameAr, b.branchNameAr),
+            )
+          : merchantList.content.sort((a, b) =>
+              sortByPrefixAndNumber(a.branchNameEn, b.branchNameEn),
+            );
         setSchoolsList([
           //@ts-ignore-next-line
           ...sortedPayload,
@@ -257,11 +265,11 @@ const useApplicantDetailsSelectData = ({
     try {
       const jsonResponse: DefaultAcademicYears =
         await merchantServices.getAcademicYear();
-      const sortedJsonResponse = jsonResponse.sort((a, b) => {
-        if (a.nameEn < b.nameEn) return -1;
-        if (a.nameEn > b.nameEn) return 1;
-        return 0;
-      });
+      const sortedJsonResponse = isRTL
+        ? jsonResponse.sort((a, b) => sortByPrefixAndNumber(a.nameAr, b.nameAr))
+        : jsonResponse.sort((a, b) =>
+            sortByPrefixAndNumber(a.nameEn, b.nameEn),
+          );
       return sortedJsonResponse;
     } catch (error) {
       console.error('Error ', error);

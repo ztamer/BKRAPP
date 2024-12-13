@@ -197,6 +197,9 @@ const LoanSimulationScreen = ({
     lastEducationLevelBottomSheet: () => {
       lastEducationLevelBottomSheetRef?.current?.present();
     },
+    maritalStatusBottomSheet: () => {
+      throw new Error('To be implemented');
+    },
   };
   const currentFormTitle =
     OnboardingFormTitles[currentOnboardingStep as OnboardingForms];
@@ -304,7 +307,10 @@ const LoanSimulationScreen = ({
       releaseNavigation();
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.replace(Pages.PROCESS_ERROR, { errorType, errorMessage });
+        navigation.replace(Pages.PROCESS_ERROR, {
+          errorType,
+          errorMessage,
+        });
       }, 500);
     };
 

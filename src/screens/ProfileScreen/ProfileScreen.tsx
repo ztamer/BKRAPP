@@ -21,7 +21,7 @@ import {
 import { Languages } from '@/enums/Languages';
 import { Modals, Pages } from '@/enums/Pages';
 import { StorageKeys } from '@/enums/StorageKeys';
-import { Dim, moderateScale } from '@/helpers/dim';
+import { moderateScale } from '@/helpers/dim';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
@@ -34,6 +34,7 @@ import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { useDispatch } from 'react-redux';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type ProfileSettingsItem = {
   id: number;
@@ -67,10 +68,11 @@ const ProfileScreen = ({
   const dispatch = useDispatch();
   const { t } = useTranslation(['profile', 'login', 'common', 'loan']);
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
+  const { isRTL } = useLanguageOrientation();
 
   const logoutBottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const { isUserAuthenticated } = useCurrentUser();
+  const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
 
   const WIDTH_ICON = moderateScale(20);
   const TopBlocs: BlocsItem[] = [
@@ -83,10 +85,7 @@ const ProfileScreen = ({
           width={moderateScale(48)}
           height={moderateScale(48)}
           color={'white'}
-          style={[
-            gutters.marginBottom_20,
-            i18next.language === Languages.AR && layout.selfEnd,
-          ]}
+          style={[gutters.marginBottom_20, isRTL && layout.selfEnd]}
         />
       ),
       imgSource: images.ProfileScreen.profileInfo,
@@ -101,10 +100,7 @@ const ProfileScreen = ({
         <CardsIcon
           width={moderateScale(48)}
           height={moderateScale(48)}
-          style={[
-            gutters.marginBottom_20,
-            i18next.language === Languages.AR && layout.selfEnd,
-          ]}
+          style={[gutters.marginBottom_20, isRTL && layout.selfEnd]}
         />
       ),
       imgSource: images.ProfileScreen.paymentCard,
@@ -181,10 +177,11 @@ const ProfileScreen = ({
           gutters.paddingHorizontal_20,
           gutters.paddingVertical_14,
           borders.rounded_24,
-          { height: Dim.getDimension(1000) },
+          layout.flex_1,
+          gutters.marginBottom_200,
         ]}
         showsVerticalScrollIndicator={false}>
-        {!isUserAuthenticated && <LoginCard />}
+        {!isUserAuthenticated && !isAuthLoading && <LoginCard />}
         {isUserAuthenticated && (
           <View
             style={[
@@ -192,7 +189,7 @@ const ProfileScreen = ({
               layout.justifyBetween,
               layout.fullWidth,
               gutters.marginBottom_16,
-              i18next.language === Languages.AR && layout.rowReverse,
+              isRTL && layout.rowReverse,
             ]}>
             {TopBlocs.map(item => (
               <TouchableOpacity
@@ -244,14 +241,14 @@ const ProfileScreen = ({
             layout.row,
             layout.justifyBetween,
             gutters.marginVertical_16,
-            i18next.language === Languages.AR && layout.rowReverse,
+            isRTL && layout.rowReverse,
           ]}>
           <View
             style={[
               layout.row,
               layout.itemsCenter,
               gutters.columnGap_10,
-              i18next.language === Languages.AR && layout.rowReverse,
+              isRTL && layout.rowReverse,
             ]}>
             <LanguageIcon width={WIDTH_ICON} />
             <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
@@ -262,9 +259,7 @@ const ProfileScreen = ({
           <TouchableOpacity
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onPress={async () => {
-              await i18next.changeLanguage(
-                i18next.language === Languages.AR ? Languages.EN : Languages.AR,
-              );
+              await i18next.changeLanguage(isRTL ? Languages.EN : Languages.AR);
               sharedLocalStorage.set(SharedStorageKeys.Lang, i18next.language);
             }}
             style={[layout.row, layout.center]}>
@@ -272,7 +267,7 @@ const ProfileScreen = ({
               weight={TextWeight.Bold}
               variant={TextVariant.M}
               color={'primary'}>
-              {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
+              {isRTL ? Languages.EN : 'عربي'}
             </BaseText>
           </TouchableOpacity>
         </View>
@@ -280,8 +275,8 @@ const ProfileScreen = ({
           <View
             style={[
               gutters.marginVertical_16,
-              layout.itemsStart,
-              i18next.language === Languages.AR && layout.rowReverse,
+              isRTL ? layout.rowReverse : layout.row,
+              layout.justifyStart,
             ]}>
             <LabeledIcon
               leftIcon={
