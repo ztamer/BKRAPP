@@ -3,6 +3,7 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import Closure from '@/components/molecules/Closure';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
 import { formatCurrency } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { useTheme } from '@/theme';
@@ -46,6 +47,7 @@ const PaymentSummary = ({
   } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
   const { layout, common, gutters, fonts } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   const handleToggleAccordion = () => {
     if (summaryPaymentAccordionRef.current) {
@@ -138,7 +140,12 @@ const PaymentSummary = ({
       {displayAmount && <View style={[common.divider, layout.fullWidth]} />}
       {displayAmount && (
         <View
-          style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
+          style={[
+            layout.rowHCenter,
+            isRTL && layout.rowReverse,
+            layout.fullWidth,
+            layout.justifyBetween,
+          ]}>
           <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
             {t('make_payment.total_amount')}
           </BaseText>

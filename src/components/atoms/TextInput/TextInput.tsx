@@ -11,7 +11,6 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { CURRENCY } from '@/enums/Currencies';
 import { TestIDs } from '@/enums/TestIDs';
 import { Dim } from '@/helpers/dim';
 import useTheme from '@/theme/hooks/useTheme';
@@ -22,6 +21,7 @@ import { NUMBER_MASK } from '../../../helpers/constants';
 import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { useTranslation } from 'react-i18next';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -67,6 +67,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
     const { fonts, common, layout, gutters, colors, backgrounds } = useTheme();
     const [isFocused, setIsFocused] = useState<boolean>(false);
     const { isRTL } = useLanguageOrientation();
+    const { t } = useTranslation('loan');
 
     const handleFocus = () => {
       if (props.isBottomSheet) {
@@ -136,7 +137,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           <Text
             style={[
               fonts.gray500,
-              fonts.textLeft,
+              !isRTL && fonts.textLeft,
               fonts.size_14,
               props.labelStyle,
             ]}>
@@ -147,6 +148,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           style={[
             common.textInputContainer,
             layout.rowHCenter,
+            isRTL && layout.rowReverse,
             common.roundedInputContainer,
             gutters.paddingHorizontal_10,
             isFocused && common.borderSecondary,
@@ -194,7 +196,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
           )}
           {props?.currency ? (
             <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-              {CURRENCY.EGP}
+              {t('EGP')}
             </BaseText>
           ) : null}
           {props.rightAccessory && props.rightAccessory(20)}

@@ -145,10 +145,25 @@ const LoanItem = ({
         { overflow: 'hidden' },
         itemStyle,
       ]}>
-      <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
-        <View style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-          <View />
-          <View style={[layout.row, gutters.columnGap_5]}>
+      <View
+        style={[
+          layout.col,
+          gutters.rowGap_10,
+          layout.justifyBetween,
+          gutters.marginBottom_10,
+        ]}>
+        <View
+          style={[
+            isRTL ? layout.rowReverse : layout.row,
+            gutters.columnGap_5,
+            layout.justifyEnd,
+          ]}>
+          <View
+            style={[
+              isRTL ? layout.rowReverse : layout.row,
+              layout.itemsCenter,
+              gutters.columnGap_5,
+            ]}>
             <BaseText
               variant={TextVariant.M}
               style={[
@@ -173,7 +188,7 @@ const LoanItem = ({
             <BaseText variant={TextVariant.H3}>
               {isRTL
                 ? moment(dueDate).locale('ar-eg').format('DD MMM YYYY')
-                : moment(dueDate).format('DD MMM YYYY')}
+                : moment(dueDate).locale('en-us').format('DD MMM YYYY')}
             </BaseText>
           </View>
           <View

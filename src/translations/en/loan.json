@@ -51,6 +51,8 @@
   "due_installments": "Due installments ({{x}})",
   "past_loans": "Past loans ({{x}})",
   "due": "Due",
+  "in": "in",
+  "d": "d",
   "overdue": "Overdue",
   "paid": "Paid",
   "fully_settled": "Fully settled",

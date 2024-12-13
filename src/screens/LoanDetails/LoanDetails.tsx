@@ -2,7 +2,7 @@ import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { InstallmentStatusIcon } from '@/components/atoms/Icons';
 import { Spacer } from '@/components/molecules';
-import Stepper from '@/components/molecules/Stepper';
+import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { InstallmentItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
 import { Navigator, Pages } from '@/enums/Pages';
@@ -25,6 +25,43 @@ import { useIsFocused } from '@react-navigation/native';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import FontFamily from '@/enums/FontFamily';
+import { TFunction } from 'i18next';
+import {
+  DetailedFinanceRequest,
+  LoanSchedule,
+} from '@/store/localStore/loanStore/types';
+
+export const getDueStatus = (
+  item:
+    | (LoanSchedule & {
+        dueDays?: number;
+      })
+    | (DetailedFinanceRequest & {
+        paidInstallments: number;
+        totalInstallments: number;
+        loansSteps: StepsProp;
+      }),
+  t: TFunction,
+): string => {
+  const dueDays = Math.abs(item?.dueDays ?? 0);
+  const status = 'status' in item ? item.status : item.currentStatus;
+
+  switch (status) {
+    case InstallmentStatus.OVERDUE:
+      return `${String(t('overdue'))} ${dueDays} ${String(t('ago'))}`;
+    case InstallmentStatus.DUE:
+    case InstallmentStatus.GRACE_PERIOD:
+      return `${String(t('due'))} ${String(t('in'))} ${dueDays} ${String(
+        t('d'),
+      )}`;
+    case InstallmentStatus.UPCOMING:
+      return String(t('upcoming'));
+    case InstallmentStatus.PAID:
+      return String(t('paid'));
+    default:
+      return 'N/A'; // Handle unexpected status values
+  }
+};
 
 const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
   const { layout, fonts, borders, colors, gutters, common, backgrounds } =
@@ -56,26 +93,6 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
     PAID: colors.primary,
     FULLY_PAID: colors.primary,
     UPCOMING: colors.grayLight,
-  };
-
-  const getDueStatus = () => {
-    switch (selectedLoanItem?.currentStatus) {
-      case InstallmentStatus.OVERDUE:
-        return `${t('overdue')} ${Math.abs(
-          selectedLoanItem?.dueDays ?? 0,
-        )} ago`;
-      case InstallmentStatus.DUE:
-      case InstallmentStatus.GRACE_PERIOD:
-        return `${t('due')} ${t('in')} ${Math.abs(
-          selectedLoanItem?.dueDays ?? 0,
-        )}d`;
-      case InstallmentStatus.UPCOMING:
-        return t('upcoming');
-      case InstallmentStatus.PAID:
-        return t('paid');
-      default:
-        return 'N/A'; // Handle unexpected status values
-    }
   };
 
   const handlePayBtn = (loanId: number | undefined) => () => {
@@ -210,9 +227,13 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     variant={TextVariant.M}
                     textAlign={isRTL ? 'right' : 'left'}>
                     {t('loan_details.due_amount')} (
-                    {moment(selectedLoanItem?.nextRepaymentDate).format(
-                      'DD MMM',
-                    )}
+                    {isRTL
+                      ? moment(selectedLoanItem?.nextRepaymentDate)
+                          .locale('ar-eg')
+                          .format('DD MMM')
+                      : moment(selectedLoanItem?.nextRepaymentDate)
+                          .locale('en-us')
+                          .format('DD MMM')}
                     )
                   </BaseText>
                   <View
@@ -290,7 +311,9 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                             : colors.primary,
                         },
                       ]}>
-                      {isLoanActive ? getDueStatus() : t('fully_settled')}
+                      {isLoanActive
+                        ? getDueStatus(selectedLoanItem, t)
+                        : t('fully_settled')}
                     </BaseText>
                   </View>
                 </View>
