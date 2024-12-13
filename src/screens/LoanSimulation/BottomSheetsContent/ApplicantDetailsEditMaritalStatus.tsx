@@ -1,13 +1,12 @@
 import { FC } from 'react';
 import AnimatedSelect from '@/components/molecules/AnimatedSelect';
 import { StyleSheet, View } from 'react-native';
-import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { moderateScale } from '@/helpers/dim';
 import { MARTIAL_STATUS_OPTIONS } from '@/helpers/constants';
 
 export interface IEditMartialStatusProps {
   onChange: (value: string) => void;
-  defaultValue?: MARITAL_STATUSES;
+  defaultValue?: string;
 }
 
 const ApplicantDetailsEditMaritalStatus: FC<IEditMartialStatusProps> = ({
