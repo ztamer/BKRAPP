@@ -222,6 +222,39 @@ build:android-uat:
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
 
+build:android-prod:
+  stage: build
+  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  before_script:
+    - echo "Extracting versionCode and versionName from CI_COMMIT_TAG"
+    # Extract versionName (e.g., X.Y.Z) from CI_COMMIT_TAG
+    - export versionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-prod-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    # Generate versionCode by removing dots from versionName (e.g., X.Y.Z -> XYZ)
+    - export versionCode=$(echo "$versionName" | sed 's/\.//g')
+    # Update versionCode and versionName in build.gradle
+    - sed -i "s/versionCode [0-9]\+/versionCode $versionCode/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
+      android/app/build.gradle
+  script:
+    - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  tags:
+    - docker
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  artifacts:
+    when: always
+    expose_as: 'Android'
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+    expire_in: 8 hours
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+
 # build:huawei:
 #   <<: *build_android
 #   before_script:
@@ -405,6 +438,36 @@ ios_build_uat:
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
 
+ios_build_prod:
+  <<: *ios-build
+  variables:
+    # this var wil be one for each flavor dev or whatever the env
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    # this variable is used to disable flipper in release mode
+    NO_FLIPPER: 1
+    # this variable is used to enable/disable Fabric arch
+    RCT_NEW_ARCH_ENABLED: 0
+    # this selects the xcode version to use
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - echo "Changing versionName from the GitLab Tag"
+    # Extract digits from CI_COMMIT_TAG and create newVersionName
+    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-prod-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    # Update the Info.plist for staging
+    - plutil -replace CFBundleShortVersionString -string "$newVersionName"
+      "$PROJECT_DIR/FabMisr/Info.plist"
+    - mv "$CI_PROJECT_DIR/env.prod.json" "$CI_PROJECT_DIR/env.json"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+
 .deliver_android: &deliver_android
   stage: deliver
   variables:
@@ -472,6 +535,20 @@ deliver_android-uat:firebase:
     - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
       when: always
 
+deliver_android-prod:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-prod
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "Production release"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+      when: always
+
 # deliver_huawei:firebase:
 #   <<: *deliver_android
 #   needs:
@@ -528,4 +605,18 @@ deliver_ios_uat:firebase:
       --release-notes "UAT release"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_ios_prod:firebase:
+  <<: *deliver_ios
+  needs:
+    - job: ios_build_prod
+      artifacts: true
+  script:
+    #- cd $CI_PROJECT_DIR/ios
+    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
+      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "Production release"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
