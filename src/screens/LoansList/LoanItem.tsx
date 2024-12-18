@@ -13,7 +13,6 @@ import { getLoanItemAction } from '@/store/localStore/loanStore/action';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import moment from 'moment-timezone';
 import { useTranslation } from 'react-i18next';
 import {
   StyleProp,
@@ -26,6 +25,7 @@ import {
 import { useDispatch } from 'react-redux';
 import 'moment/locale/ar';
 import FontFamily from '@/enums/FontFamily';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 
 type LoanItemProps = {
   showDetails: (loanItem?: DetailedFinanceRequest) => void;
@@ -186,9 +186,7 @@ const LoanItem = ({
               {formatCurrency(dueAmount)}
             </BaseText>
             <BaseText variant={TextVariant.H3}>
-              {isRTL
-                ? moment(dueDate).locale('ar-eg').format('DD MMM YYYY')
-                : moment(dueDate).locale('en-us').format('DD MMM YYYY')}
+              {formatDateWithLocale(dueDate, isRTL)}
             </BaseText>
           </View>
           <View

@@ -4,7 +4,6 @@ import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import 'dayjs/locale/ar';
-
 import duration from 'dayjs/plugin/duration';
 import { clamp, isRTL } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
@@ -79,3 +78,28 @@ export const getEndOfDay = (date: string) =>
   dayjs(date).endOf('day').toISOString();
 export const getStartOfDay = (date: string) =>
   dayjs(date).startOf('day').toISOString();
+
+/**
+ * Formats a date based on the provided locale using Day.js.
+ * @param date - The date to format (string, Date, or number).
+ * @param _isRTL - If true, formats the date in Arabic (ar-eg); otherwise, in English (en-us).
+ * @param customFormat - Optional custom format string. Defaults to 'DD MMM YYYY'.
+ * @returns The formatted date string.
+ */
+export const formatDateWithLocale = (
+  date: string | Date | number,
+  _isRTL: boolean,
+  customFormat?: string,
+): string => {
+  try {
+    const locale = _isRTL ? Languages.AR : Languages.EN;
+    return dayjs(date)
+      .utc()
+      .locale(locale)
+      .format(customFormat ?? 'DD MMM YYYY');
+  } catch (error) {
+    console.error('errrr ', error);
+
+    return dayjs(date).format('DD MMM YYYY');
+  }
+};
