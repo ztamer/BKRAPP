@@ -3,13 +3,17 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import 'dayjs/locale/ar';
 import duration from 'dayjs/plugin/duration';
 import { clamp, isRTL } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
+import preParsePostFormat from 'dayjs/plugin/preParsePostFormat';
+
+require('dayjs/locale/ar');
+require('dayjs/locale/en');
 
 dayjs.extend(customParseFormat);
 dayjs.extend(localizedFormat);
+dayjs.extend(preParsePostFormat);
 dayjs.extend(duration);
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -93,13 +97,12 @@ export const formatDateWithLocale = (
 ): string => {
   try {
     const locale = _isRTL ? Languages.AR : Languages.EN;
+
     return dayjs(date)
-      .utc()
       .locale(locale)
       .format(customFormat ?? 'DD MMM YYYY');
   } catch (error) {
-    console.error('errrr ', error);
-
+    console.error('Error formatting date: ', error);
     return dayjs(date).format('DD MMM YYYY');
   }
 };
