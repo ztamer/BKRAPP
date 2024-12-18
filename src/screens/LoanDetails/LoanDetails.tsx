@@ -12,7 +12,6 @@ import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import moment from 'moment-timezone';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -30,6 +29,7 @@ import {
   DetailedFinanceRequest,
   LoanSchedule,
 } from '@/store/localStore/loanStore/types';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 
 export const getDueStatus = (
   item:
@@ -226,15 +226,11 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                   <BaseText
                     variant={TextVariant.M}
                     textAlign={isRTL ? 'right' : 'left'}>
-                    {t('loan_details.due_amount')} (
-                    {isRTL
-                      ? moment(selectedLoanItem?.nextRepaymentDate)
-                          .locale('ar-eg')
-                          .format('DD MMM')
-                      : moment(selectedLoanItem?.nextRepaymentDate)
-                          .locale('en-us')
-                          .format('DD MMM')}
-                    )
+                    {`${t('loan_details.due_amount')} ${formatDateWithLocale(
+                      selectedLoanItem?.nextRepaymentDate,
+                      isRTL,
+                      'DD MMM',
+                    )}`}
                   </BaseText>
                   <View
                     style={[

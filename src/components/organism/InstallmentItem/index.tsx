@@ -11,7 +11,6 @@ import { formatCurrency } from '@/helpers/utils';
 import { LoanSchedule } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import moment from 'moment-timezone';
 import { rgba } from 'polished';
 import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +20,7 @@ import InstallmentHistoryItem from './InstallmentHistoryItem';
 import InstallmentPaymentCardType from './InstallmentPaymentCardType';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getDueStatus } from '@/screens/LoanDetails/LoanDetails';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 
 type InstallmentItemProps = {
   index: number;
@@ -132,13 +132,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                 variant={TextVariant.M}
                 textAlign={isRTL ? 'right' : 'left'}
                 weight={TextWeight.Bold}>
-                {isRTL
-                  ? moment(item?.repaymentDate)
-                      .locale('ar-eg')
-                      .format('DD MMM YYYY')
-                  : moment(item?.repaymentDate)
-                      .locale('en-us')
-                      .format('DD MMM YYYY')}
+                {formatDateWithLocale(item?.repaymentDate, isRTL)}
               </BaseText>
               {item?.status !== 'PAID' ? (
                 <BaseText

@@ -2,12 +2,12 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import Closure from '@/components/molecules/Closure';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 import { formatCurrency } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import DetailsSection from '@/screens/LoanDetails/DetailsSection';
 import { useTheme } from '@/theme';
-import moment from 'moment-timezone';
 import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -84,7 +84,11 @@ const PaymentSummary = ({
                 <Closure
                   key={index}
                   label={t('make_payment.total_installments', {
-                    date: moment(item?.repaymentDate).format('DD MMM'),
+                    date: formatDateWithLocale(
+                      item?.repaymentDate,
+                      isRTL,
+                      'DD MMM',
+                    ),
                   })}
                   value={formatCurrency(Number(item.remainingPaymentAmount))}
                 />
