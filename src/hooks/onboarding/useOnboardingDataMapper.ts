@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Platform } from 'react-native';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
-import { formatDate, generateRandomString, isRTL } from '@/helpers/utils';
+import { formatDate, generateRandomString } from '@/helpers/utils';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
 import {
@@ -143,7 +143,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         form_address_on_id: `${ocrResult.street} ${ocrResult.policeStation} ${ocrResult.governorate}`,
         form_date_of_birth: formatDateWithLocale(
           ocrResult.dateOfBirth,
-          isRTL,
+          false,
           'MM/DD/YYYY',
         ),
         form_gender: ocrResult.gender || '',
@@ -156,7 +156,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
           : ocrResult.backNid,
         form_expiration_date: formatDateWithLocale(
           ocrResult.expiryDate,
-          isRTL,
+          false,
           'MM/DD/YYYY',
         ),
         form_profession: ocrResult.profession || '',
