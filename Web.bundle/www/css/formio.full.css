@@ -3773,6 +3773,16 @@ td>.form-group {
   text-overflow: ellipsis;
 }
 
+[dir=ltr] .choices__item.choices__item--selectable {
+  padding-right: 25px;
+  padding-left: 0;
+}
+[dir=rtl] .choices__item.choices__item--selectable {
+  padding-left: 25px;
+  padding-right: 0;
+
+}
+
 .choices__input {
   padding: 2px;
 }

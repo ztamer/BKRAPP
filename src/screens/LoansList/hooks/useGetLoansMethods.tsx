@@ -40,9 +40,9 @@ const useGetLoansMethods = () => {
     }
   };
 
-  const pastLoans = loansList?.filter(loan => !loan?.loans[0]?.active);
+  const pastLoans = loansList?.filter?.(loan => !loan?.loans[0]?.active) ?? [];
 
-  const activeLoans = loansList?.filter(loan => loan?.loans[0]?.active);
+  const activeLoans = loansList?.filter?.(loan => loan?.loans[0]?.active) ?? [];
 
   useEffect(() => {
     if (identityNumber && !loansList?.length) {
