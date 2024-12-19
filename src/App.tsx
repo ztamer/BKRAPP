@@ -19,6 +19,8 @@ import env from '../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 import * as AppInfoService from '@/services/appInfo';
 import { ScrollProvider } from './store/ScrollContext';
+import FlagSecure from 'react-native-flag-secure-android';
+import Config from 'react-native-config';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -41,6 +43,11 @@ const configureOneSignal = () => {
     OneSignal.User.addTag('deviceId', AppInfoService.getDeviceUUIDAsString());
   }
 };
+const configureScreenShot = () => {
+  if (Config.ENABLE_SCREENSHOT_PROTECTION) {
+    FlagSecure.activate();
+  }
+};
 
 function App() {
   const store = globalState.getStore();
@@ -48,6 +55,7 @@ function App() {
   useEffect(() => {
     configureIstana();
     configureOneSignal();
+    configureScreenShot();
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {
