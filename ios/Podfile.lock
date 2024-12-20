@@ -93,6 +93,8 @@ PODS:
     - React-Core
   - InstanaAgent (1.6.9):
     - GzipSwift
+  - jail-monkey (2.8.2):
+    - React-Core
   - libevent (2.1.12)
   - lottie-ios (4.4.1)
   - lottie-react-native (6.7.2):
@@ -666,6 +668,7 @@ DEPENDENCIES:
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
   - "instana_react-native-agent (from `../node_modules/@instana/react-native-agent`)"
+  - jail-monkey (from `../node_modules/jail-monkey`)
   - libevent (~> 2.1.12)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
   - OneSignalXCFramework (< 6.0, >= 5.0.0)
@@ -782,6 +785,8 @@ EXTERNAL SOURCES:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
   instana_react-native-agent:
     :path: "../node_modules/@instana/react-native-agent"
+  jail-monkey:
+    :path: "../node_modules/jail-monkey"
   lottie-react-native:
     :path: "../node_modules/lottie-react-native"
   RCT-Folly:
@@ -926,6 +931,7 @@ SPEC CHECKSUMS:
   hermes-engine: 982096772bd947125ee3b4f72ace6cb9a33f1d02
   instana_react-native-agent: 3b12cd759715c9a9c3825c5572075a63d1a28ba2
   InstanaAgent: c295dde8ff8e43cfd459c83eaa8ffaceefa0fc9f
+  jail-monkey: 6e853b6f89ac808e0c85adaa33b36aeb0a51ab01
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   lottie-ios: e047b1d2e6239b787cc5e9755b988869cf190494
   lottie-react-native: 17547b2f3c7034e2ae8672833fdb63262164d18a
