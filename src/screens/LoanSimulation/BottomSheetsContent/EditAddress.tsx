@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, TouchableOpacity, View } from 'react-native';
 import { BaseButton, BaseText } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
@@ -66,8 +66,10 @@ const SelectComponent: FC<SelectProps> = ({
     if (touched[name] && errors[name]) {
       setTimeout(() => {
         setError(errors[name] as string);
+        console.log('setting error: ', errors[name]);
       }, 1000);
     } else if (error) {
+      console.log('setting error null');
       setTimeout(() => {
         setError(undefined);
       }, 1000);
@@ -258,8 +260,8 @@ const EditAddress: FC<EditAddressProps> = ({
     <View style={[layout.fullWidth, layout.fullHeight]}>
       <Formik
         initialValues={{
-          governorate: '',
-          policeStation: '',
+          governorate: defaultGov ?? '',
+          policeStation: defaultArea ?? '',
           street: defaultStreet ?? '',
         }}
         validationSchema={validationSchema}
@@ -269,7 +271,6 @@ const EditAddress: FC<EditAddressProps> = ({
           setFieldValue,
           // setFieldTouched,
           values,
-          // errors,
           // touched,
           isValid,
           dirty,
@@ -281,31 +282,32 @@ const EditAddress: FC<EditAddressProps> = ({
                 gutters.marginHorizontal_20,
                 gutters.rowGap_20,
               ]}>
-              <SelectComponent
-                name={'governorate'}
-                label={t('edit_address.governorate')}
-                placeholder={t('edit_address.default_select_placeholder')}
-                defaultValue={defaultGov}
-                optionList={citiesList}
-                onChange={val => handleGovernorateChange(val, setFieldValue)}
-              />
-              <SelectComponent
-                name={'policeStation'}
-                label={t('edit_address.area')}
-                placeholder={t('edit_address.default_select_placeholder')}
-                defaultValue={defaultAreaState}
-                optionList={
-                  citiesList?.find(
-                    (city: any) =>
-                      city?.value === values.governorate ||
-                      city?.value === defaultGov,
-                  )?.areas
-                }
-                onChange={val =>
-                  handlePoliceStationChange(val as string, setFieldValue)
-                }
-              />
-              {/* <View
+              <KeyboardAvoidingView style={{ flex: 1 }} behavior={'padding'}>
+                <SelectComponent
+                  name={'governorate'}
+                  label={t('edit_address.governorate')}
+                  placeholder={t('edit_address.default_select_placeholder')}
+                  defaultValue={defaultGov}
+                  optionList={citiesList}
+                  onChange={val => handleGovernorateChange(val, setFieldValue)}
+                />
+                <SelectComponent
+                  name={'policeStation'}
+                  label={t('edit_address.area')}
+                  placeholder={t('edit_address.default_select_placeholder')}
+                  defaultValue={defaultAreaState}
+                  optionList={
+                    citiesList?.find(
+                      (city: any) =>
+                        city?.value === values.governorate ||
+                        city?.value === defaultGov,
+                    )?.areas
+                  }
+                  onChange={val =>
+                    handlePoliceStationChange(val as string, setFieldValue)
+                  }
+                />
+                {/* <View
                 style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
                 <View style={isRTL ? layout.rowReverse : layout.row}>
                   <BaseText
@@ -355,13 +357,13 @@ const EditAddress: FC<EditAddressProps> = ({
                   </View>
                 )}
               </View> */}
-
-              <FormikTextInput
-                name={'street'}
-                label={t('edit_address.full_address')}
-                placeholder={t('edit_address.full_address')}
-                isBottomSheet
-              />
+                <FormikTextInput
+                  name={'street'}
+                  label={t('edit_address.full_address')}
+                  placeholder={t('edit_address.full_address')}
+                  isBottomSheet
+                />
+              </KeyboardAvoidingView>
 
               <BaseButton
                 label={t('edit_address.update')}
