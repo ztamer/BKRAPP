@@ -21,6 +21,8 @@ import * as AppInfoService from '@/services/appInfo';
 import { ScrollProvider } from './store/ScrollContext';
 import FlagSecure from 'react-native-flag-secure-android';
 import Config from 'react-native-config';
+import { isIOS } from './helpers/utils';
+import ScreenGuardModule from 'react-native-screenguard';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -44,10 +46,17 @@ const configureOneSignal = () => {
   }
 };
 const configureScreenShot = () => {
-  if (Config.ENABLE_SCREENSHOT_PROTECTION) {
+  if (Config.ENABLE_SCREENSHOT_PROTECTION && !isIOS) {
     FlagSecure.activate();
   }
 };
+
+if (Config.ENABLE_SCREENSHOT_PROTECTION && isIOS) {
+  ScreenGuardModule.register({
+    backgroundColor: '#C3D72D',
+    timeAfterResume: 2000,
+  });
+}
 
 function App() {
   const store = globalState.getStore();
