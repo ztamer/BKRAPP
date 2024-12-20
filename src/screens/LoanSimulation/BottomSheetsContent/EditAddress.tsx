@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { BaseButton, BaseText } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
@@ -282,88 +282,36 @@ const EditAddress: FC<EditAddressProps> = ({
                 gutters.marginHorizontal_20,
                 gutters.rowGap_20,
               ]}>
-              <KeyboardAvoidingView style={{ flex: 1 }} behavior={'padding'}>
-                <SelectComponent
-                  name={'governorate'}
-                  label={t('edit_address.governorate')}
-                  placeholder={t('edit_address.default_select_placeholder')}
-                  defaultValue={defaultGov}
-                  optionList={citiesList}
-                  onChange={val => handleGovernorateChange(val, setFieldValue)}
-                />
-                <SelectComponent
-                  name={'policeStation'}
-                  label={t('edit_address.area')}
-                  placeholder={t('edit_address.default_select_placeholder')}
-                  defaultValue={defaultAreaState}
-                  optionList={
-                    citiesList?.find(
-                      (city: any) =>
-                        city?.value === values.governorate ||
-                        city?.value === defaultGov,
-                    )?.areas
-                  }
-                  onChange={val =>
-                    handlePoliceStationChange(val as string, setFieldValue)
-                  }
-                />
-                {/* <View
-                style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
-                <View style={isRTL ? layout.rowReverse : layout.row}>
-                  <BaseText
-                    variant={TextVariant.XM}
-                    color={'gray500'}
-                    weight={TextWeight.Regular}>
-                    {t('edit_address.full_address')}
-                  </BaseText>
-                </View>
-                <TextInput
-                  value={values.street}
-                  isBottomSheet
-                  customStyle={{
-                    textContainer: {
-                      borderColor: '#8ABABF',
-                      borderRadius: 12,
-                      height: moderateScale(56),
-                    },
-                    text: {
-                      color: colors.dark,
-                    },
-                  }}
-                  onChange={event => {
-                    const { text } = event.nativeEvent;
-                    setFieldValue('street', text, true);
-                    setFieldTouched('street', true);
-                  }}
-                />
-                {touched.street && errors.street && (
-                  <View
-                    style={[
-                      layout.row,
-                      isRTL && layout.rowReverse,
-                      layout.itemsCenter,
-                      gutters.columnGap_5,
-                      gutters.marginTop_12,
-                    ]}>
-                    <InfoIcon
-                      width={12}
-                      height={12}
-                      color={colors.error}
-                      style={{ flex: 0.1 }}
-                    />
-                    <BaseText variant={TextVariant.S} color={'error'}>
-                      {errors.street}
-                    </BaseText>
-                  </View>
-                )}
-              </View> */}
-                <FormikTextInput
-                  name={'street'}
-                  label={t('edit_address.full_address')}
-                  placeholder={t('edit_address.full_address')}
-                  isBottomSheet
-                />
-              </KeyboardAvoidingView>
+              <SelectComponent
+                name={'governorate'}
+                label={t('edit_address.governorate')}
+                placeholder={t('edit_address.default_select_placeholder')}
+                defaultValue={defaultGov}
+                optionList={citiesList}
+                onChange={val => handleGovernorateChange(val, setFieldValue)}
+              />
+              <SelectComponent
+                name={'policeStation'}
+                label={t('edit_address.area')}
+                placeholder={t('edit_address.default_select_placeholder')}
+                defaultValue={defaultAreaState}
+                optionList={
+                  citiesList?.find(
+                    (city: any) =>
+                      city?.value === values.governorate ||
+                      city?.value === defaultGov,
+                  )?.areas
+                }
+                onChange={val =>
+                  handlePoliceStationChange(val as string, setFieldValue)
+                }
+              />
+              <FormikTextInput
+                name={'street'}
+                label={t('edit_address.full_address')}
+                placeholder={t('edit_address.full_address')}
+                isBottomSheet
+              />
 
               <BaseButton
                 label={t('edit_address.update')}
