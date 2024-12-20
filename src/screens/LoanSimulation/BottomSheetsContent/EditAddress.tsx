@@ -66,10 +66,8 @@ const SelectComponent: FC<SelectProps> = ({
     if (touched[name] && errors[name]) {
       setTimeout(() => {
         setError(errors[name] as string);
-        console.log('setting error: ', errors[name]);
       }, 1000);
     } else if (error) {
-      console.log('setting error null');
       setTimeout(() => {
         setError(undefined);
       }, 1000);
