@@ -26,6 +26,7 @@ import ScreenGuardModule from 'react-native-screenguard';
 import JailMonkey from 'jail-monkey';
 import { BaseText } from './components/atoms';
 import { TextVariant } from './components/atoms/BaseText/BaseText';
+import DeviceInfo from 'react-native-device-info';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
@@ -49,22 +50,28 @@ const configureOneSignal = () => {
   }
 };
 const configureScreenShotAndroid = () => {
-  if (Config.ENABLE_SCREENSHOT_PROTECTION && !isIOS) {
+  if (isIOS) {
+    return;
+  }
+
+  if (Config.ENABLE_SCREENSHOT_PROTECTION === 'true') {
     FlagSecure.activate();
+  } else {
+    FlagSecure.deactivate();
   }
 };
 const configureScreenShotIOS = () => {
-  if (Config.ENABLE_SCREENSHOT_PROTECTION && isIOS) {
+  if (Config.ENABLE_SCREENSHOT_PROTECTION === 'true' && isIOS) {
     ScreenGuardModule.register({
       backgroundColor: '#C3D72D',
       timeAfterResume: 2000,
     });
   }
 };
-const configureJailBreak = () => {
+const configureJailBreak = async () => {
   let isJailBroken = false;
 
-  if (!Config.ENABLE_JAILBREAK_PROTECTION) {
+  if (Config.ENABLE_JAILBREAK_PROTECTION !== 'true') {
     return false;
   }
 
@@ -78,6 +85,11 @@ const configureJailBreak = () => {
   }
   // (ANDROID ONLY) Check if application is running on external storage
   if (!isIOS && JailMonkey.isOnExternalStorage()) {
+    isJailBroken = true;
+  }
+  //check if app is running on emlator
+  const isEmulator = await DeviceInfo.isEmulator();
+  if (isEmulator) {
     isJailBroken = true;
   }
 
@@ -95,10 +107,12 @@ function App() {
     configureIstana();
     configureOneSignal();
     configureScreenShotAndroid();
-    const jailBroken = configureJailBreak();
-    if (jailBroken) {
-      setIsJailBroken(jailBroken);
-    }
+    (async () => {
+      const jailBroken = await configureJailBreak();
+      if (jailBroken) {
+        setIsJailBroken(jailBroken);
+      }
+    })();
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {
