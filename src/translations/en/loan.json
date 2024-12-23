@@ -146,9 +146,7 @@
     "almost_there": "Almost there...",
     "payment_confirmation": {
       "payment_success": "Your payment was successful!",
-      "payment_success_description_part1": "Payment for ",
-      "payment_success_description_part2": "Loan #",
-      "payment_success_description_part3": "processed successfully. Review your payment details below.",
+      "payment_success_description_part": "Payment has been processed successfully. Review your payment details below",
       "total_paid_amount": "Total paid amount",
       "payment_breakdown": "Payment breakdown",
       "back_to_loan": "Back to Loan",
