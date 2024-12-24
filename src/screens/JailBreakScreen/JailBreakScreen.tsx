@@ -1,0 +1,35 @@
+import { BaseText } from '@/components/atoms';
+import { TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useTheme } from '@/theme';
+import { View } from 'react-native';
+
+const JailBreakScreen = () => {
+  const { backgrounds, layout, gutters } = useTheme();
+
+  return (
+    <View
+      style={[
+        layout.flex_1,
+        backgrounds.primaryLime,
+        layout.justifyCenter,
+        layout.itemsCenter,
+        gutters.padding_18,
+        gutters.rowGap_40,
+      ]}>
+      <BaseText variant={TextVariant.H1} color={'error'} textAlign={'center'}>
+        Device is Rooted/JailBroken
+      </BaseText>
+      <BaseText variant={TextVariant.L} color={'gray500'} textAlign={'justify'}>
+        For security reasons, this app doesn&apos;t run on rooted android
+        devices or jailbroken IOS devices, emulators or in debug mode. It
+        won&apos;t allow screenshots nor mocking locations or running it from
+        external storage.
+      </BaseText>
+      <BaseText variant={TextVariant.H2} color={'gray500'} textAlign={'center'}>
+        Please use this app as it meant to be used.
+      </BaseText>
+    </View>
+  );
+};
+
+export default JailBreakScreen;

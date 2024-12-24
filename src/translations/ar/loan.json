@@ -146,9 +146,7 @@
     "almost_there": "فاضل قليل ونخلص...",
     "payment_confirmation": {
       "payment_success": "تم الدفع بنجاح!",
-      "payment_success_description_part1": "الدفع ل ",
-      "payment_success_description_part2": "القرض #",
-      "payment_success_description_part3": "تمت معالجته بنجاح. ",
+      "payment_success_description_part": "تمت عملية الدفع بنجاح. راجع تفاصيل الدفع الخاصة بك أدناه",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
       "payment_breakdown": "تفاصيل الدفع",
       "back_to_loan": "العودة إلى القرض",

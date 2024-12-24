@@ -258,8 +258,8 @@ const EditAddress: FC<EditAddressProps> = ({
     <View style={[layout.fullWidth, layout.fullHeight]}>
       <Formik
         initialValues={{
-          governorate: '',
-          policeStation: '',
+          governorate: defaultGov ?? '',
+          policeStation: defaultArea ?? '',
           street: defaultStreet ?? '',
         }}
         validationSchema={validationSchema}
@@ -269,7 +269,6 @@ const EditAddress: FC<EditAddressProps> = ({
           setFieldValue,
           // setFieldTouched,
           values,
-          // errors,
           // touched,
           isValid,
           dirty,
@@ -305,57 +304,6 @@ const EditAddress: FC<EditAddressProps> = ({
                   handlePoliceStationChange(val as string, setFieldValue)
                 }
               />
-              {/* <View
-                style={[layout.col, gutters.rowGap_5, gutters.marginTop_20]}>
-                <View style={isRTL ? layout.rowReverse : layout.row}>
-                  <BaseText
-                    variant={TextVariant.XM}
-                    color={'gray500'}
-                    weight={TextWeight.Regular}>
-                    {t('edit_address.full_address')}
-                  </BaseText>
-                </View>
-                <TextInput
-                  value={values.street}
-                  isBottomSheet
-                  customStyle={{
-                    textContainer: {
-                      borderColor: '#8ABABF',
-                      borderRadius: 12,
-                      height: moderateScale(56),
-                    },
-                    text: {
-                      color: colors.dark,
-                    },
-                  }}
-                  onChange={event => {
-                    const { text } = event.nativeEvent;
-                    setFieldValue('street', text, true);
-                    setFieldTouched('street', true);
-                  }}
-                />
-                {touched.street && errors.street && (
-                  <View
-                    style={[
-                      layout.row,
-                      isRTL && layout.rowReverse,
-                      layout.itemsCenter,
-                      gutters.columnGap_5,
-                      gutters.marginTop_12,
-                    ]}>
-                    <InfoIcon
-                      width={12}
-                      height={12}
-                      color={colors.error}
-                      style={{ flex: 0.1 }}
-                    />
-                    <BaseText variant={TextVariant.S} color={'error'}>
-                      {errors.street}
-                    </BaseText>
-                  </View>
-                )}
-              </View> */}
-
               <FormikTextInput
                 name={'street'}
                 label={t('edit_address.full_address')}

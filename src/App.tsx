@@ -6,7 +6,7 @@ import './translations';
 import { Provider } from 'react-redux';
 import globalState from '@/store';
 import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
 import Instana from '@instana/react-native-agent';
