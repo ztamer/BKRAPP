@@ -118,13 +118,15 @@ class GlobalApplicationContext
       return;
     }
 
-    if (response?.status === 401 && !url?.includes('/logout')) {
+    if (
+      (response?.status === 401 && !url?.includes('/logout')) ||
+      (url as string)?.includes('/login')
+    ) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 
       this.globalState
         .getStore()
         .dispatch(AuthModule.actions.authLogoutRequestAction());
-      return;
     }
 
     if (response?.status === 401) {
