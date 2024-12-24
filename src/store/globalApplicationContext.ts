@@ -89,7 +89,7 @@ class GlobalApplicationContext
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message ?? response?.data?.error;
-    const url = response?.config?.url;
+    const url: string | undefined = response?.config?.url;
 
     const data: ErrorMessagePayload = {
       status: alertStatus,
@@ -100,7 +100,7 @@ class GlobalApplicationContext
     };
 
     const isExcludedEndpoint = ignoredEndpoints?.some(endpoint =>
-      (url as string)?.includes(endpoint),
+      url?.includes(endpoint),
     );
 
     if (isExcludedEndpoint) {
@@ -120,7 +120,7 @@ class GlobalApplicationContext
 
     if (
       (response?.status === 401 && !url?.includes('/logout')) ||
-      (url as string)?.includes('/login')
+      url?.includes('/login')
     ) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 
