@@ -6,7 +6,6 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
-import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +19,6 @@ const PaymentConfirmation = ({
 }: AppScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
-  const { loanId } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
   const { isRTL } = useLanguageOrientation();
 
@@ -75,19 +73,8 @@ const PaymentConfirmation = ({
           <View style={[gutters.rowGap_10]}>
             <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
               {t(
-                'make_payment.payment_confirmation.payment_success_description_part1',
+                'make_payment.payment_confirmation.payment_success_description_part',
               )}
-              <Text style={[fonts.bold, fonts.dark]}>
-                {t(
-                  'make_payment.payment_confirmation.payment_success_description_part2',
-                )}
-                {loanId}{' '}
-              </Text>
-              <Text style={[fonts.gray500]}>
-                {t(
-                  'make_payment.payment_confirmation.payment_success_description_part3',
-                )}
-              </Text>
             </BaseText>
           </View>
 
