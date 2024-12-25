@@ -225,7 +225,14 @@ function TipsScreen() {
               textCarouselRef?.current?.scrollTo({ index: currentIndex });
             }}
           />
-          {!!progressValue && <Pagination progressIndex={progressIndex} />}
+          <Pagination
+            progressIndex={progressIndex}
+            paginationArray={
+              isRTL
+                ? arrayOfNumbers(TIPS_DATA.length).reverse()
+                : arrayOfNumbers(TIPS_DATA.length)
+            }
+          />
           <RenderText item={progressIndex} />
         </View>
 
