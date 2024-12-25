@@ -66,7 +66,7 @@ const PaymentPage = ({
   useEffect(() => {
     if (payloadSuccessPayload || hasPaymentFailed) {
       init().finally(() => {
-        setIsLoading?.(false);
+        setIsLoading(false);
         if (
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
           (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
@@ -75,6 +75,7 @@ const PaymentPage = ({
           if (isTestPayment) {
             navigation.navigate(Pages.SAVED_CARDS_SCREEN);
           } else {
+            dispatch(resetMakePaymentState());
             navigation.navigate(Pages.PAYMENT_CONFIRMATION, {
               enteredPaymentAmount:
                 intObjPayment?.amount ?? enteredPaymentAmount ?? '0',

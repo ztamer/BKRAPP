@@ -10,6 +10,7 @@ import EditAddress, {
 } from '../BottomSheetsContent/EditAddress';
 import { BottomSheetRefType } from '@/types/schemas/types';
 import { useTranslation } from 'react-i18next';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 type EditAddressBottomSheetProps = EditAddressProps;
 
@@ -25,13 +26,15 @@ const EditAddressBottomSheet = forwardRef<
       ref={ref}
       enableDismissOnClose
       onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
-      snapPoints={['80%']}>
-      <CombinedHeaderLayout
-        isLoading={false}
-        handleClose={() => (ref as BottomSheetRefType)?.current?.close()}
-        actionText={t('edit_address')}>
-        <EditAddress {...props} />
-      </CombinedHeaderLayout>
+      snapPoints={['70%']}>
+      <KeyboardAwareScrollView>
+        <CombinedHeaderLayout
+          isLoading={false}
+          handleClose={() => (ref as BottomSheetRefType)?.current?.close()}
+          actionText={t('edit_address')}>
+          <EditAddress {...props} />
+        </CombinedHeaderLayout>
+      </KeyboardAwareScrollView>
     </BottomSheetContainer>
   );
 });

@@ -29,6 +29,7 @@ import { isIOS } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
 import { StyleSheet } from 'react-native';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import FontFamily from '@/enums/FontFamily';
 
 const Tab = createBottomTabNavigator();
 const TAB_ICON_WIDTH = moderateScale(25);
@@ -83,6 +84,7 @@ function BottomTabNavigator() {
       },
       tabBarLabelStyle: {
         flex: 0.6,
+        fontFamily: FontFamily.primary,
       },
 
       tabBarIconStyle: {

@@ -24,6 +24,7 @@ import {
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import FontFamily from '@/enums/FontFamily';
 
 export type PropsType = {
   title?: string;
@@ -140,7 +141,7 @@ function SafeScreen({
             <View style={{ flex: 4, alignItems: 'center' }}>
               {!loading ? (
                 <BaseText
-                  style={{ fontFamily: 'IBMPlexSans-Bold' }}
+                  style={{ fontFamily: FontFamily.primaryBold }}
                   textAlign={'center'}
                   ellipsizeMode={'tail'}
                   numberOfLines={1}>

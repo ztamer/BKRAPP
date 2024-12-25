@@ -22,16 +22,20 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useScrollY } from '@/store/ScrollContext';
 import { SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
+import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import { Offers } from '@/types/schemas/lookups';
 
 type MerchantGroupsProps = {
   onPress: (id: IMerchantType) => void;
   withTitle?: boolean;
   style?: StyleProp<ViewStyle>[];
+  animateOnScroll?: boolean;
 };
 const MerchantGroupsSection = ({
   onPress,
   withTitle = true,
   style,
+  animateOnScroll = false,
 }: MerchantGroupsProps) => {
   const { t } = useTranslation('common');
   const { images, layout, borders, gutters, fonts } = useTheme();
@@ -45,6 +49,7 @@ const MerchantGroupsSection = ({
   >();
 
   const merchantCategories = useSelector(selectMerchantCategoriesList);
+  const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
 
   useEffect(() => {
     if (!merchantCategories) {
@@ -75,7 +80,11 @@ const MerchantGroupsSection = ({
   };
 
   const MerchantGroupsAnimation = useAnimatedStyle(() => {
-    const triggerScroll = SCREEN_HEIGHT * 0.28;
+    if (!animateOnScroll) {
+      return {};
+    }
+
+    const triggerScroll = offersList?.length ? SCREEN_HEIGHT * 0.28 : 0;
 
     const translateY = interpolate(
       scrollY.value,

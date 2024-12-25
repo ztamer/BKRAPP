@@ -1,5 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  PropsWithChildren,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -8,7 +14,6 @@ import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
-import { CURRENCY } from '@/enums/Currencies';
 import { toNumber } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
 import {
@@ -19,7 +24,6 @@ import {
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCalculatorConfigAction } from '@/store/localStore/loanStore/action';
-import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { Parser } from 'expr-eval';
 import { FactorType } from '@/store/localStore/loanStore/types';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -27,47 +31,93 @@ import IntrestRateContent from '@/components/organism/Simulator/IntrestRateConte
 import { InfoIcon } from '@/components/atoms/Icons';
 import FontFamily from '@/enums/FontFamily';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+
+const CalculatorSection = ({
+  children,
+  label,
+  infoIcon,
+}: PropsWithChildren<{ label: string; infoIcon?: ReactNode }>) => {
+  const { fonts, layout, gutters } = useTheme();
+  const { isRTL } = useLanguageOrientation();
+
+  return (
+    <View
+      style={[
+        gutters.marginVertical_5,
+        isRTL ? layout.rowReverse : layout.row,
+        layout.justifyBetween,
+        { flex: 1 },
+      ]}>
+      <View
+        style={[
+          isRTL ? layout.rowReverse : layout.row,
+          gutters.marginHorizontal_16,
+          layout.justifyStart,
+          gutters.columnGap_5,
+        ]}>
+        <Text
+          style={[
+            fonts.size_16,
+            fonts.textLeft,
+            fonts.regular,
+            { color: '#565656' },
+          ]}>
+          {label}
+        </Text>
+        {infoIcon}
+      </View>
+      <View
+        style={[
+          isRTL ? layout.rowReverse : layout.row,
+          gutters.columnGap_5,
+          gutters.marginHorizontal_16,
+        ]}>
+        {children}
+      </View>
+    </View>
+  );
+};
 
 const NativeLoanSimulator = ({
   navigation,
 }: AppScreenProps<Pages.NATIVE_LOAN_SIMULATION_SCREEN>) => {
-  const { fonts, layout, gutters, borders, backgrounds } = useTheme();
+  const { fonts, layout, gutters, borders, backgrounds, colors } = useTheme();
   const dispatch = useDispatch();
-  const { t } = useTranslation(['loan', 'process']);
-  const [resultSet, setResultSet] = useState<any>(null);
+  const { t } = useTranslation(['loan', 'process', 'common']);
   const { isRTL } = useLanguageOrientation();
-  const calculatorConfig = useSelector(getCalculatorSelector);
+
+  const [resultSet, setResultSet] = useState<any>(null);
   const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
   const [requestedAmount, setRequestedAmount] = useState<number>(
     toNumber('100.000'),
   );
-
-  const formatAmount = (() => {
-    return (amount: number) => {
-      const formatter = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'EGP',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-      });
-
-      const value = formatter.format(amount).replace('EGP', '').trim();
-      const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
-      return isAValidNumber;
-    };
-  })();
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
 
   const [tenur, setTenur] = useState<number>(3);
-
   const [factors, setFactors] = useState<{ [key: string]: string }>({});
+
+  const calculatorConfig = useSelector(getCalculatorSelector);
 
   useEffect(() => {
     dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
   }, []);
+
+  const formatAmount = (amount: number) => {
+    const formatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'EGP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+
+    const value = formatter.format(amount).replace('EGP', '').trim();
+    const isAValidNumber = Number.isNaN(parseFloat(value)) ? '' : value;
+    return isAValidNumber;
+  };
 
   const extractFactor = (
     factorName: string,
@@ -273,7 +323,7 @@ const NativeLoanSimulator = ({
 
   return (
     <SafeScreen
-      title={Pages.CALCULATOR}
+      title={t('common:Calculator')}
       displayLogo
       style={{ backgroundColor: '#F9FBEA' }}>
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
@@ -320,34 +370,20 @@ const NativeLoanSimulator = ({
                     fontFamily: FontFamily.primaryBold,
                   },
                 }}
-                rightAccessory={() =>
-                  !isRTL && (
-                    <Text
-                      style={[
-                        {
-                          color: '#2C2C2C',
-                          fontFamily: FontFamily.primaryExtraBold,
-                          fontSize: 16,
-                          marginTop: 15,
-                        },
-                        gutters.marginHorizontal_5,
-                      ]}>{`${CURRENCY.EGP}`}</Text>
-                  )
-                }
-                leftAccessory={() =>
-                  isRTL && (
-                    <Text
-                      style={[
-                        {
-                          color: '#2C2C2C',
-                          fontFamily: FontFamily.primaryExtraBold,
-                          fontSize: 16,
-                          marginTop: 15,
-                        },
-                        gutters.marginHorizontal_5,
-                      ]}>{`${CURRENCY.EGP}`}</Text>
-                  )
-                }
+                rightAccessory={() => (
+                  <Text
+                    style={[
+                      {
+                        color: '#2C2C2C',
+                        fontFamily: FontFamily.primaryExtraBold,
+                        fontSize: 16,
+                        marginTop: 15,
+                      },
+                      gutters.marginHorizontal_5,
+                    ]}>
+                    {t('loan:EGP')}
+                  </Text>
+                )}
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={''}
@@ -370,7 +406,12 @@ const NativeLoanSimulator = ({
                 initialValue={Number.isNaN(tenur) ? 0 : tenur}
                 max={!Number.isNaN(maxVal) ? maxVal : 0}
                 min={!Number.isNaN(minVal) ? minVal : 0}
-                label={t('process:LOAN_DETAILS.MONTHS')}
+                minLabel={t('process:LOAN_DETAILS.MONTHS')}
+                maxLabel={
+                  maxVal > 10
+                    ? t('process:LOAN_DETAILS.MONTH')
+                    : t('process:LOAN_DETAILS.MONTHS')
+                }
                 width={Dim.getFullWidth() - 40}
                 displayInterval
                 labelStyle={{ color: '#2C2C2C' }}
@@ -388,37 +429,9 @@ const NativeLoanSimulator = ({
                 borders.rounded_20,
               ]}>
               {/* Requested Amount section */}
-              <View
-                style={[
-                  layout.row,
-                  gutters.marginVertical_5,
-                  { marginTop: 20 },
-                  isRTL && layout.rowReverse,
-                ]}>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.marginHorizontal_16,
-                    !isRTL && { flex: 1 },
-                  ]}>
-                  <Text
-                    style={[
-                      fonts.size_16,
-                      fonts.textLeft,
-                      fonts.regular,
-                      { color: '#565656' },
-                      !isRTL && { flex: 1 },
-                    ]}>
-                    {t('loan:loan_details.requested_loan_amount')}
-                  </Text>
-                </View>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.columnGap_5,
-                    gutters.marginHorizontal_16,
-                    isRTL && { flex: 1 },
-                  ]}>
+              <CalculatorSection
+                label={t('loan:loan_details.requested_loan_amount')}>
+                <>
                   <Text
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
@@ -430,43 +443,16 @@ const NativeLoanSimulator = ({
                       : 0}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {CURRENCY.EGP}
+                    {t('loan:EGP')}
                   </Text>
-                </View>
-              </View>
+                </>
+              </CalculatorSection>
 
-              <View
-                style={[
-                  layout.row,
-                  layout.justifyBetween,
-                  { flex: 1 },
-                  isRTL && layout.rowReverse,
-                ]}>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.marginHorizontal_16,
-                    !isRTL && { flex: 1 },
-                  ]}>
-                  <Text
-                    style={[
-                      fonts.size_16,
-                      fonts.textLeft,
-                      fonts.regular,
-                      { color: '#565656' },
-                      !isRTL && { flex: 1 },
-                    ]}>
-                    {t('loan:loan_details.admin_fee', {
-                      percentage: Number(feesPercentage) * 100,
-                    })}
-                  </Text>
-                </View>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.columnGap_5,
-                    gutters.marginHorizontal_16,
-                  ]}>
+              <CalculatorSection
+                label={t('loan:loan_details.admin_fee', {
+                  percentage: Number(feesPercentage) * 100,
+                })}>
+                <>
                   <Text
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
@@ -480,49 +466,23 @@ const NativeLoanSimulator = ({
                     )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {CURRENCY.EGP}
+                    {t('loan:EGP')}
                   </Text>
-                </View>
-              </View>
+                </>
+              </CalculatorSection>
 
-              <View
-                style={[
-                  layout.row,
-                  gutters.marginVertical_5,
-                  isRTL && layout.rowReverse,
-                ]}>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.columnGap_10,
-                    gutters.marginHorizontal_16,
-                    isRTL && { flex: 1 },
-                    isRTL && layout.rowReverse,
-                  ]}>
-                  <Text
-                    style={[
-                      fonts.size_16,
-                      fonts.textLeft,
-                      fonts.regular,
-                      { color: '#565656' },
-                    ]}>
-                    {t('SimulatorScreen.Total_Amount')}
-                  </Text>
+              <CalculatorSection
+                label={t('SimulatorScreen.Total_Amount')}
+                infoIcon={
                   <InfoIcon
                     onPress={() => TotalAmountModalRef?.current?.present()}
                     style={{ alignSelf: 'center' }}
+                    color={colors.primary}
                     height={15}
                     width={15}
                   />
-                </View>
-
-                <View
-                  style={[
-                    layout.row,
-                    gutters.columnGap_5,
-                    gutters.marginHorizontal_16,
-                    { flex: 1 },
-                  ]}>
+                }>
+                <>
                   <Text
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
@@ -545,59 +505,35 @@ const NativeLoanSimulator = ({
                         )}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {CURRENCY.EGP}
+                    {t('loan:EGP')}
                   </Text>
-                </View>
-              </View>
-              <View
-                style={[
-                  layout.row,
-                  layout.justifyBetween,
-                  isRTL && layout.rowReverse,
-                ]}>
-                <View
-                  style={[
-                    layout.row,
-                    gutters.columnGap_5,
-                    gutters.marginHorizontal_16,
-                    isRTL && layout.rowReverse,
-                    { flex: 1 },
-                  ]}>
-                  <Text
-                    style={[
-                      fonts.size_16,
-                      fonts.textLeft,
-                      fonts.regular,
-                      { color: '#565656' },
-                    ]}>
-                    {t('SimulatorScreen.Indicative_Interest_Rate')}
-                  </Text>
+                </>
+              </CalculatorSection>
+
+              <CalculatorSection
+                label={t('SimulatorScreen.Indicative_Interest_Rate')}
+                infoIcon={
                   <InfoIcon
                     onPress={() => infoModalRef?.current?.present()}
                     style={{ alignSelf: 'center' }}
                     height={15}
+                    color={colors.primary}
                     width={15}
                   />
-                </View>
-                <View
-                  style={[
-                    layout.row,
-                    !isRTL && gutters.marginRight_16,
-                    isRTL && gutters.marginLeft_16,
-                  ]}>
-                  <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {Number.isNaN(interestRateValue) ? 0 : interestRateValue}%
-                  </Text>
-                </View>
-              </View>
+                }>
+                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
+                  {Number.isNaN(interestRateValue) ? 0 : interestRateValue}%
+                </Text>
+              </CalculatorSection>
 
               <View
                 style={[
                   gutters.rowGap_18,
-                  gutters.marginLeft_16,
-                  layout.row,
+                  isRTL ? gutters.marginRight_16 : gutters.marginLeft_16,
+                  isRTL ? gutters.paddingLeft_16 : gutters.paddingRight_16,
+                  isRTL ? layout.rowReverse : layout.row,
+
                   { marginTop: 30 },
-                  isRTL && layout.rowReverse,
                 ]}>
                 <View>
                   <Text
@@ -612,7 +548,7 @@ const NativeLoanSimulator = ({
                   </Text>
                   <View
                     style={{
-                      flexDirection: 'row',
+                      flexDirection: isRTL ? 'row-reverse' : 'row',
                       columnGap: 5,
                       alignItems: 'center',
                     }}>
@@ -637,9 +573,10 @@ const NativeLoanSimulator = ({
                       style={[
                         fonts.bold,
                         fonts.dark,
+                        gutters.paddingBottom_10,
                         { alignSelf: 'flex-end', marginBottom: 7 },
                       ]}>
-                      {CURRENCY.EGP}
+                      {t('loan:EGP')}
                     </Text>
                   </View>
                 </View>
@@ -651,6 +588,7 @@ const NativeLoanSimulator = ({
                       width: moderateScale(110),
                       position: 'absolute',
                       right: isRTL ? -20 : 0,
+                      transform: [{ scaleX: isRTL ? -1 : 1 }],
                     },
                   ]}
                 />
@@ -682,7 +620,7 @@ const NativeLoanSimulator = ({
               />
               <View
                 style={[
-                  layout.row,
+                  isRTL ? layout.rowReverse : layout.row,
                   gutters.marginHorizontal_16,
                   gutters.columnGap_5,
                   isRTL && layout.rowReverse,
@@ -702,6 +640,7 @@ const NativeLoanSimulator = ({
           </View>
         </View>
       </ScrollView>
+
       <BottomSheetContainer
         name={Modals.INFORMATION_MODAL}
         ref={infoModalRef}
@@ -722,8 +661,10 @@ const NativeLoanSimulator = ({
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              This rate is applied to the total loan amount, including the
-              desired disbursed amount and the 2.5% admin fee.
+              {`This rate is applied to the total loan amount, including the
+              desired disbursed amount and the ${
+                Number(feesPercentage) * 100
+              }% admin fee.`}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
@@ -744,7 +685,9 @@ const NativeLoanSimulator = ({
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
-              <Text style={[fonts.bold, { color: 'black' }]}>2.5%</Text>{' '}
+              <Text style={[fonts.bold, { color: 'black' }]}>
+                {Number(feesPercentage) * 100}%
+              </Text>
               {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
             </BaseText>

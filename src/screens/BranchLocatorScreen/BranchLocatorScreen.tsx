@@ -356,7 +356,12 @@ const BranchLocatorScreen: FC<
                   justifyContent: 'center',
                 }}>
                 <View
-                  style={[layout.row, layout.center, layout.justifyBetween]}>
+                  style={[
+                    layout.row,
+                    layout.center,
+                    layout.justifyBetween,
+                    isRTL && layout.rowReverse,
+                  ]}>
                   <BaseText
                     variant={TextVariant.M}
                     style={{ fontWeight: '700' }}>
@@ -391,7 +396,12 @@ const BranchLocatorScreen: FC<
                     justifyContent: 'center',
                   }}>
                   <View
-                    style={[layout.row, layout.center, layout.justifyBetween]}>
+                    style={[
+                      layout.row,
+                      layout.center,
+                      layout.justifyBetween,
+                      isRTL && layout.rowReverse,
+                    ]}>
                     <BaseText
                       variant={TextVariant.M}
                       style={{ fontWeight: '700' }}>

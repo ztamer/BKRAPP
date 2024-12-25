@@ -3,11 +3,12 @@ import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { TickIcon } from '@/components/atoms/Icons';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { UserLoansScreenProps } from '@/types/navigation';
 import { Installment } from '@/types/schemas/loan';
-import moment from 'moment-timezone';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -29,11 +30,15 @@ const AdvancePayment = ({
     colors,
   } = useTheme();
   const loanId = route.params?.paymentDetails;
+
+  const { isRTL } = useLanguageOrientation();
+
   const handlePayBtn = () => {
     navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
       enteredPaymentAmount: '0',
     });
   };
+
   const advancedInstallmentMock: Installment[] = [
     {
       paymentDate: '2024-08-22T15:45:30.000Z',
@@ -46,6 +51,7 @@ const AdvancePayment = ({
       status: 'UNPAID',
     },
   ];
+
   return (
     <SafeScreen title={'Pay in advance'} displayBackIcon>
       <View style={layout.flex_1}>
@@ -75,7 +81,7 @@ const AdvancePayment = ({
             ]}>
             <View>
               <BaseText variant={TextVariant.M} textAlign={'left'}>
-                Due date {moment(item.paymentDate).format('DD MMM YYYY')}
+                Due date {formatDateWithLocale(item.paymentDate, isRTL)}
               </BaseText>
               <BaseText variant={TextVariant.S} textAlign={'left'}>
                 Amount: AGP {item.paymentAmount}

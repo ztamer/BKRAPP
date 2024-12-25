@@ -1,5 +1,7 @@
 'use no memo';
 
+/* eslint-disable no-restricted-imports */
+
 import { useCallback, useEffect } from 'react';
 import * as Network from 'expo-network';
 import { useNavigation } from '@react-navigation/native';

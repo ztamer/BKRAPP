@@ -33,6 +33,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
+  Image,
   Linking,
   ListRenderItem,
   ScrollView,
@@ -54,7 +55,6 @@ import { type Dispatch } from 'redux';
 import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import FastImage from 'react-native-fast-image';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useMerchantSelects from '@/hooks/useMerchantSelects';
 
@@ -116,11 +116,9 @@ const Logo: FC = () => {
 
   if (imageData && !errorLoadingLogo) {
     return (
-      <FastImage
+      <Image
         source={{
           uri: `data:image/png;base64,${imageData.content}`,
-          priority: FastImage.priority.normal,
-          cache: FastImage.cacheControl.immutable,
         }}
         style={[styles.image, borders.rounded_8]}
         onError={() => {
@@ -143,7 +141,7 @@ const Logo: FC = () => {
     );
   }
   return (
-    <FastImage
+    <Image
       source={require('@/__mocks__/images/home/BIS.png')}
       style={[styles.image, borders.rounded_8]}
     />
@@ -205,12 +203,15 @@ const MerchantDetailsScreen: FC<
     }
 
     const isUserDeviceActive = await getIsUserDevice();
+
     const selectedMerchantAction: MerchantBranchAcademicYearDto = {
       id: orgDetails.id,
       merchantName: orgDetails.displayNameEn,
       merchantBranchId: merchantBranchDetails?.curriculumConfig?.find(
         curriculum =>
-          selectedCurriculum && curriculum.nameEn === selectedCurriculum,
+          isRTL
+            ? curriculum.nameAr === selectedCurriculum
+            : curriculum.nameEn === selectedCurriculum,
       )?.id,
       academicYear: selectedAcademicLevel.academicYear,
       tuitionFees: {

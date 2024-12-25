@@ -1,5 +1,10 @@
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
-import { SafeScreen, TaskScreen } from '@/components/template';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+  SafeScreen,
+  TaskScreen,
+} from '@/components/template';
 import { AppScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,7 +33,7 @@ import {
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { useTranslation } from 'react-i18next';
 import { Loader, Spacer, Stepper } from '@/components/molecules';
@@ -71,6 +76,7 @@ import {
   SuccessScreenKey,
   successScreenMap,
 } from '@/types/schemas/processSuccess';
+import ApplicantDetailsEditMaritalStatus from './BottomSheetsContent/ApplicantDetailsEditMaritalStatus';
 
 //TODO: move to helpers or utils
 const checkTaskNameToEnableStepper = (taskFn: any) => {
@@ -111,6 +117,7 @@ const LoanSimulationScreen = ({
   ]);
   const { layout, backgrounds, colors, gutters } = useTheme();
   const { isUserAuthenticated } = useCurrentUser();
+  const martialStatusRef = useRef<BottomSheetModal>(null);
 
   const termsAndConditionsRef = useRef<BottomSheetModal>(null);
   const editMartialStatusRef = useRef<BottomSheetModal>(null);
@@ -190,6 +197,9 @@ const LoanSimulationScreen = ({
     lastEducationLevelBottomSheet: () => {
       lastEducationLevelBottomSheetRef?.current?.present();
     },
+    maritalStatusBottomSheet: () => {
+      martialStatusRef.current?.present();
+    },
   };
   const currentFormTitle =
     OnboardingFormTitles[currentOnboardingStep as OnboardingForms];
@@ -237,7 +247,9 @@ const LoanSimulationScreen = ({
     maritalStatus,
     newReceivedData,
     addressData,
+    valifyMaritalStatus,
     setAddressData,
+    setValifyMaritalStatus,
     setMaritalStatus,
     handleCustomEvent,
   } = useOnboardingDataMapper(customEvents);
@@ -297,7 +309,10 @@ const LoanSimulationScreen = ({
       releaseNavigation();
       dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
-        navigation.replace(Pages.PROCESS_ERROR, { errorType, errorMessage });
+        navigation.replace(Pages.PROCESS_ERROR, {
+          errorType,
+          errorMessage,
+        });
       }, 500);
     };
 
@@ -581,6 +596,34 @@ const LoanSimulationScreen = ({
           defaultValue={maritalStatus ?? task?.data?.form_marital_status}
           onChange={updateMaritalStatus}
         />
+
+        <BottomSheetContainer
+          name={'TEST'}
+          ref={martialStatusRef}
+          enableDismissOnClose
+          onDismiss={() =>
+            martialStatusRef &&
+            martialStatusRef.current &&
+            martialStatusRef.current.close()
+          }
+          snapPoints={['50%']}>
+          <BottomSheetScrollView style={[layout.flex_1]}>
+            <CombinedHeaderLayout
+              isLoading={false}
+              handleClose={() => {
+                martialStatusRef.current?.close();
+              }}
+              actionText={'Edit martial'}>
+              <ApplicantDetailsEditMaritalStatus
+                defaultValue={valifyMaritalStatus}
+                onChange={(value: string) => {
+                  setValifyMaritalStatus(value);
+                  martialStatusRef.current?.close();
+                }}
+              />
+            </CombinedHeaderLayout>
+          </BottomSheetScrollView>
+        </BottomSheetContainer>
         <TermsAndConditionsBottomSheet ref={termsAndConditionsRef} />
         <InterestRateBottomSheet ref={triggerInterestRate} />
         <EditAddressBottomSheet

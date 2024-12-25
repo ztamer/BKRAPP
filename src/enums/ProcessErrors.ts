@@ -12,13 +12,15 @@ export enum ProcessErrorEnum {
   outRightReject = 'OUT_RIGHT_REJECT',
   amountUnderMin = 'eligible_amount_under_min_configured',
   occupationBlacklist = 'occupation_blacklist',
+  notAllowed = 'not_allowed',
 }
 
 export const exceptionProcessErrorEnum: {
   [key: string]: ProcessErrorEnum;
 } = {
-  'FAB.ONBOARDING.4': ProcessErrorEnum.blocked,
+  'FAB.ONBOARDING.8': ProcessErrorEnum.notAllowed,
   'FAB.ONBOARDING.7': ProcessErrorEnum.niid,
+  'FAB.ONBOARDING.4': ProcessErrorEnum.blocked,
   'FAB.ONBOARDING.3': ProcessErrorEnum.phoneNumber,
   'FAB.ONBOARDING.1': ProcessErrorEnum.accountExist,
   governorate_blacklist: ProcessErrorEnum.governorateBlacklist,
@@ -47,4 +49,5 @@ export const businessCodes = [
   'FAB.ONBOARDING.3',
   'FAB.ONBOARDING.4',
   'FAB.ONBOARDING.7',
+  'FAB.ONBOARDING.8',
 ];

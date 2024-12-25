@@ -15,6 +15,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
 import { useScrollY } from '@/store/ScrollContext';
+import { useSelector } from 'react-redux';
+import { offersListSelector } from '@/store/localStore/lookups/selectors';
+import { Offers } from '@/types/schemas/lookups';
 
 interface IQuestionCardProps {
   title: string;
@@ -36,8 +39,12 @@ export default function QuestionCard({
   const { isRTL } = useLanguageOrientation();
   const scrollY = useScrollY();
 
+  const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
+
   const faqAnimation = useAnimatedStyle(() => {
-    const triggerScroll = SCREEN_HEIGHT * 0.7;
+    const triggerScroll = offersList?.length
+      ? SCREEN_HEIGHT * 0.7
+      : SCREEN_HEIGHT * 0.4;
 
     const translateY = interpolate(
       scrollY.value,

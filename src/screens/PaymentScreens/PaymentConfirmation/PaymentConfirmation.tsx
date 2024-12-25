@@ -3,19 +3,15 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
 import Closure from '@/components/molecules/Closure';
 import { SafeScreen } from '@/components/template';
-import { CURRENCY } from '@/enums/Currencies';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
-import useLoanInstallments from '@/hooks/useLoanInstallments';
-import { resetMakePaymentState } from '@/store/localStore/loanStore/action';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { useDispatch } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const PaymentConfirmation = ({
   navigation,
@@ -23,17 +19,14 @@ const PaymentConfirmation = ({
 }: AppScreenProps<Pages.PAYMENT_CONFIRMATION>) => {
   const { common, layout, gutters, images, borders, backgrounds, fonts } =
     useTheme();
-  const dispatch = useDispatch();
-  const { loanId } = useLoanInstallments();
   const { t } = useTranslation(['loan']);
+  const { isRTL } = useLanguageOrientation();
+
   const { enteredPaymentAmount } = route.params;
+
   const goBackToLoan = () => {
     navigation.navigate(Pages.LOANS_LIST);
   };
-
-  useEffect(() => {
-    dispatch(resetMakePaymentState());
-  }, []);
 
   return (
     <SafeScreen style={[backgrounds.primaryLimeLight, layout.fullWidth]}>
@@ -80,30 +73,24 @@ const PaymentConfirmation = ({
           <View style={[gutters.rowGap_10]}>
             <BaseText variant={TextVariant.M} style={[fonts.gray500]}>
               {t(
-                'make_payment.payment_confirmation.payment_success_description_part1',
+                'make_payment.payment_confirmation.payment_success_description_part',
               )}
-              <Text style={[fonts.bold, fonts.dark]}>
-                {t(
-                  'make_payment.payment_confirmation.payment_success_description_part2',
-                )}
-                {loanId}{' '}
-              </Text>
-              <Text style={[fonts.gray500]}>
-                {t(
-                  'make_payment.payment_confirmation.payment_success_description_part3',
-                )}
-              </Text>
             </BaseText>
           </View>
 
           <View>
             <BaseText
               variant={TextVariant.M}
-              textAlign={'left'}
+              textAlign={isRTL ? 'right' : 'left'}
               color={'gray500'}>
               {t('make_payment.payment_confirmation.total_paid_amount')}
             </BaseText>
-            <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+            <View
+              style={[
+                layout.rowHCenter,
+                isRTL && layout.rowReverse,
+                gutters.columnGap_5,
+              ]}>
               <BaseText
                 variant={TextVariant.XL}
                 style={[
@@ -119,9 +106,9 @@ const PaymentConfirmation = ({
                   fonts.size_14,
                   fonts.bold,
                   layout.selfEnd,
-                  { lineHeight: moderateScale(35) },
+                  gutters.paddingBottom_15,
                 ]}>
-                {CURRENCY.EGP}
+                {t('EGP')}
               </Text>
             </View>
           </View>

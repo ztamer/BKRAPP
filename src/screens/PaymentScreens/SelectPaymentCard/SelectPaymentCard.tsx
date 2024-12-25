@@ -19,6 +19,7 @@ import { Alert, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import SaveCardConfirmationModal from './SaveCardConfirmationModal';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export interface ICard {
   cardNumber: string;
@@ -35,14 +36,19 @@ const SelectPaymentCard = ({
   const { loanId } = useLoanInstallments();
   const { enteredPaymentAmount } = route.params;
   const { t } = useTranslation(['loan', 'common']);
-  const intObjPayment = useSelector(getPaymentInitiatorSelector);
-  const savedUserMasterCards = useSelector(getCardsSelector);
+  const { isRTL } = useLanguageOrientation();
+
+  const saveCardModalRef = useRef<BottomSheetModal>(null);
+
   const [selectedCard, setSelectedCard] = useState<string | null>();
   const dispatch = useDispatch();
-  const saveCardModalRef = useRef<BottomSheetModal>(null);
+
+  const intObjPayment = useSelector(getPaymentInitiatorSelector);
+  const savedUserMasterCards = useSelector(getCardsSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
   useEffect(() => {
     if (currentUser?.userApp?.user?.id) {
       dispatch(getSavedCardsAction());
@@ -129,12 +135,22 @@ const SelectPaymentCard = ({
                   const savedCard = savedUserMasterCards?.find(
                     item => item?.id?.toString() === value,
                   );
+                  const cardNumber = `****${
+                    savedCard?.mastercardHashedNumber?.slice(-4) ?? 'N/A'
+                  }`;
+
                   return (
                     <View>
-                      <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+                      <View
+                        style={[
+                          layout.rowHCenter,
+                          isRTL && layout.rowReverse,
+                          gutters.columnGap_5,
+                        ]}>
                         <BaseText variant={TextVariant.M} style={[fonts.bold]}>
                           {label}
                         </BaseText>
+
                         {savedCard?.isDefault && (
                           <View
                             style={[
@@ -152,12 +168,10 @@ const SelectPaymentCard = ({
                           </View>
                         )}
                       </View>
+
                       <BaseText variant={TextVariant.M}>
                         {t('make_payment.ends_with', {
-                          cardNumber: `****${
-                            savedCard?.mastercardHashedNumber?.slice(-4) ??
-                            'N/A'
-                          }`,
+                          cardNumber,
                         })}
                       </BaseText>
                     </View>
@@ -181,7 +195,12 @@ const SelectPaymentCard = ({
             <TouchableOpacity
               onPress={handlePayWithNewCard}
               style={[gutters.paddingHorizontal_20]}>
-              <View style={[layout.rowHCenter, gutters.columnGap_5]}>
+              <View
+                style={[
+                  layout.rowHCenter,
+                  isRTL && layout.rowReverse,
+                  gutters.columnGap_5,
+                ]}>
                 {savedUserMasterCards?.length > 0 && (
                   <BaseText variant={TextVariant.M}>
                     {t('or', { ns: 'common' })}

@@ -1,4 +1,8 @@
-import React, { useEffect, useState } from 'react';
+'use no memo';
+
+/* eslint-disable no-restricted-imports */
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   PanGestureHandler,
   PanGestureHandlerGestureEvent,
@@ -36,7 +40,8 @@ const BASE_MARKER_SIZE = 30; // Increased size for better visibility
 
 export type SliderProps = {
   initialValue: number;
-  label?: string;
+  minLabel?: string;
+  maxLabel?: string;
   labelStyle?: TextStyle;
   max: number;
   min: number;
@@ -53,7 +58,8 @@ const Slider = ({
   initialValue = min,
   onChange,
   width,
-  label = '',
+  minLabel = '',
+  maxLabel = '',
   pointer = false,
   displayInterval = false,
   labelStyle,
@@ -76,9 +82,14 @@ const Slider = ({
     numericWidth = 0; // Default or fallback value
   }
 
-  const SEGMENT_COUNT = min && max ? Math.abs(max - min) + 1 : 6;
+  const SEGMENT_COUNT = useMemo(() => {
+    return min && max ? Math.abs(max - min) + 1 : 6;
+  }, [max, min]);
 
-  const segmentWidth = numericWidth / SEGMENT_COUNT;
+  const segmentWidth = useMemo(
+    () => numericWidth / SEGMENT_COUNT,
+    [numericWidth, SEGMENT_COUNT],
+  );
 
   const translationX = useSharedValue(
     interpolate(
@@ -108,53 +119,70 @@ const Slider = ({
     Math.round(newValue) !== currentValue &&
       runOnJS(setCurrentValue)(Math.round(newValue));
   };
-  const onGestureEvent = useAnimatedGestureHandler<
-    PanGestureHandlerGestureEvent,
-    { startX: typeof translationX.value }
-  >({
-    onStart: (_, ctx) => {
-      ctx.startX = translationX.value;
-    },
-    onActive: (event, ctx) => {
-      const invertedTranslation = event.translationX;
-      const newX = interpolate(
-        ctx.startX + invertedTranslation,
-        [0, numericWidth - BASE_MARKER_SIZE],
-        [0, numericWidth - BASE_MARKER_SIZE],
-        Extrapolate.CLAMP,
-      );
-      const nearestSegment = Math.round(newX / segmentWidth) * segmentWidth + 7;
-      translationX.value = nearestSegment;
-      handleChange();
-    },
-    onEnd: () => {
-      const newValue = interpolate(
-        translationX.value,
-        [0, numericWidth - BASE_MARKER_SIZE],
-        [min, max],
-        Extrapolate.CLAMP,
-      );
-      translationX.value = withSpring(
-        interpolate(
-          newValue,
-          [min, max],
+  const onGestureEvent = useCallback(
+    // eslint-disable-next-line react-compiler/react-compiler
+    useAnimatedGestureHandler<
+      PanGestureHandlerGestureEvent,
+      { startX: typeof translationX.value }
+    >({
+      onStart: (_, ctx) => {
+        ctx.startX = translationX.value;
+      },
+      onActive: (event, ctx) => {
+        const invertedTranslation = event.translationX;
+        const newX = interpolate(
+          ctx.startX + invertedTranslation,
+          [0, numericWidth - BASE_MARKER_SIZE],
           [0, numericWidth - BASE_MARKER_SIZE],
           Extrapolate.CLAMP,
-        ),
-        { overshootClamping: false },
-      );
-    },
-  });
-  const memoizedGestureHandler = onGestureEvent;
+        );
+        const nearestSegment =
+          Math.round(newX / segmentWidth) * segmentWidth + 7;
+        translationX.value = nearestSegment;
+        handleChange();
+      },
+      onEnd: () => {
+        const newValue = interpolate(
+          translationX.value,
+          [0, numericWidth - BASE_MARKER_SIZE],
+          [min, max],
+          Extrapolate.CLAMP,
+        );
+        translationX.value = withSpring(
+          interpolate(
+            newValue,
+            [min, max],
+            [0, numericWidth - BASE_MARKER_SIZE],
+            Extrapolate.CLAMP,
+          ),
+          { overshootClamping: false },
+        );
+      },
+    }),
+    [
+      currentValue,
+      max,
+      min,
+      onChange,
+      BASE_MARKER_SIZE,
+      translationX.value,
+      numericWidth,
+      segmentWidth,
+    ],
+  );
+  const memoizedGestureHandler = useMemo(
+    () => onGestureEvent,
+    [onGestureEvent],
+  );
   const animatedStyle = useAnimatedStyle(() => {
     return {
       transform: [{ translateX: translationX.value }],
     };
   });
 
-  const handleAmountChange = () => {
+  const handleAmountChange = useCallback(() => {
     onChange({ unit: Period.MONTH, value: currentValue });
-  };
+  }, [currentValue]);
 
   // Create segments for the slider track
   const renderSegments = () => {
@@ -261,11 +289,11 @@ const Slider = ({
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[min ?? '', label].join(' ')}
+            {[min ?? '', minLabel].join(' ')}
           </Text>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[max ?? '', label].join(' ')}
+            {[max ?? '', maxLabel].join(' ')}
           </Text>
         </View>
       )}

@@ -9,15 +9,17 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { ClockIcon } from '@/components/atoms/Icons';
-import moment from 'moment-timezone';
 import { ExpandableView } from '@/components/molecules';
 import { useTranslation } from 'react-i18next';
+import { formatDateWithLocale } from '@/helpers/date-utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const LoanRequestDetails = ({
   route,
 }: UserLoansScreenProps<Pages.LOAN_REQUEST_DETAILS>) => {
   const { layout, borders, colors, gutters, common, backgrounds } = useTheme();
   const { t } = useTranslation(['process', 'common']);
+  const { isRTL } = useLanguageOrientation();
 
   const loan = route.params?.item;
   const [loanDetails, setLoanDetails] = useState<LoanRequest>();
@@ -117,7 +119,7 @@ const LoanRequestDetails = ({
                 {t('process:requestDetails.applicationDate')}
               </BaseText>
               <BaseText variant={TextVariant.M} textAlign={'right'}>
-                {moment(loanDetails.createdDate).format('DD MMM YYYY')}
+                {formatDateWithLocale(loanDetails.createdDate, isRTL)}
               </BaseText>
             </View>
             <View

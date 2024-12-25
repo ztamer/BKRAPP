@@ -5,8 +5,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import FastImage from 'react-native-fast-image';
+import { StyleSheet, Text, TouchableOpacity, View, Image } from 'react-native';
 import Animated, {
   Easing,
   FadeInLeft,
@@ -49,18 +48,16 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   const Logo = () => {
     if (imageData && !errorLoadingLogo) {
       return (
-        <FastImage
+        <Image
           source={{
             uri: `data:image/png;base64,${imageData.content}`,
-            priority: FastImage.priority.normal,
-            cache: FastImage.cacheControl.immutable,
           }}
           style={[styles.image, borders.rounded_8]}
           onError={() => {
             console.error('Error loading image: ', item?.logo?.uuid);
             setErrorLoadingLogo(true);
           }}
-          resizeMode={FastImage.resizeMode.contain}
+          resizeMode={'contain'}
         />
       );
     }
@@ -77,7 +74,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
       );
     }
     return (
-      <FastImage
+      <Image
         source={require('@/__mocks__/images/home/BIS.png')}
         style={[styles.image, borders.rounded_8]}
       />

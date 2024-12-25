@@ -1,11 +1,12 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
-import moment from 'moment-timezone';
 import React from 'react';
 import { View } from 'react-native';
 import InstallmentPaymentCardType from './InstallmentPaymentCardType';
 import { useTranslation } from 'react-i18next';
+import { formatDateWithLocale } from '@/helpers/date-utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface InstallmentHistoryItemProps {
   paymentDate: string;
@@ -16,8 +17,11 @@ interface InstallmentHistoryItemProps {
 
 const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
   const { amountPaid, paymentDate, index, channel } = props;
+
   const { layout } = useTheme();
   const { t } = useTranslation('common');
+  const { isRTL } = useLanguageOrientation();
+
   return (
     <View style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
       <View>
@@ -25,7 +29,7 @@ const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
           {t('PARTIAL_PAYMENT', { index })}
         </BaseText>
         <BaseText variant={TextVariant.M} color={'gray500'}>
-          {moment(paymentDate).format('DD MMM YYYY')}
+          {formatDateWithLocale(paymentDate, isRTL)}
         </BaseText>
       </View>
       <InstallmentPaymentCardType

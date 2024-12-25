@@ -1,14 +1,18 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
-import { ArrowLineIcon, InstallmentStatusIcon } from '@/components/atoms/Icons';
+import {
+  ArrowLineIcon,
+  BackArrowIcon,
+  InstallmentStatusIcon,
+} from '@/components/atoms/Icons';
 import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getLoanItemAction } from '@/store/localStore/loanStore/action';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import moment from 'moment-timezone';
 import { useTranslation } from 'react-i18next';
 import {
   StyleProp,
@@ -19,6 +23,9 @@ import {
   ViewStyle,
 } from 'react-native';
 import { useDispatch } from 'react-redux';
+import 'moment/locale/ar';
+import FontFamily from '@/enums/FontFamily';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 
 type LoanItemProps = {
   showDetails: (loanItem?: DetailedFinanceRequest) => void;
@@ -45,7 +52,7 @@ export const RenderLoanItem = ({
   const dispatch = useDispatch();
   const { gutters } = useTheme();
   const loansSteps: StepsProp = Array.from({
-    length: item?.loans[0]?.loanSchedule?.length ?? 0 ?? 0,
+    length: item?.loans[0]?.loanSchedule?.length ?? 0,
   }).map((_, index) => ({
     status:
       index + 1 <=
@@ -85,6 +92,7 @@ const LoanItem = ({
 }: LoanItemProps) => {
   const { layout, fonts, backgrounds, gutters, borders, colors } = useTheme();
   const { t } = useTranslation(['loan']);
+  const { isRTL } = useLanguageOrientation();
   const {
     nextRepaymentAmount: dueAmount,
     nextRepaymentDate: dueDate,
@@ -137,10 +145,25 @@ const LoanItem = ({
         { overflow: 'hidden' },
         itemStyle,
       ]}>
-      <View style={[layout.col, gutters.rowGap_10, layout.justifyBetween]}>
-        <View style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
-          <View />
-          <View style={[layout.row, gutters.columnGap_5]}>
+      <View
+        style={[
+          layout.col,
+          gutters.rowGap_10,
+          layout.justifyBetween,
+          gutters.marginBottom_10,
+        ]}>
+        <View
+          style={[
+            isRTL ? layout.rowReverse : layout.row,
+            gutters.columnGap_5,
+            layout.justifyEnd,
+          ]}>
+          <View
+            style={[
+              isRTL ? layout.rowReverse : layout.row,
+              layout.itemsCenter,
+              gutters.columnGap_5,
+            ]}>
             <BaseText
               variant={TextVariant.M}
               style={[
@@ -152,14 +175,18 @@ const LoanItem = ({
             <InstallmentStatusIcon size={20} status={status} />
           </View>
         </View>
-        <View style={[layout.col, layout.justifyBetween]}>
+        <View
+          style={[
+            isRTL ? layout.colReverse : layout.col,
+            layout.justifyBetween,
+          ]}>
           <View
             style={[layout.row, gutters.columnGap_5, layout.justifyBetween]}>
             <BaseText variant={TextVariant.H3}>
               {formatCurrency(dueAmount)}
             </BaseText>
             <BaseText variant={TextVariant.H3}>
-              {moment(dueDate).format('DD MMM YYYY')}
+              {formatDateWithLocale(dueDate, isRTL)}
             </BaseText>
           </View>
           <View
@@ -175,40 +202,67 @@ const LoanItem = ({
       </View>
       <View>
         <Stepper isLoanCard steps={stepper} />
-        <Text
-          style={[
-            gutters.paddingTop_5,
-            { textAlign: 'left', color: '#565656' },
-          ]}>
-          <Text style={{ fontWeight: 'bold', color: '#2C2C2C' }}>
-            {paidInstallments} of {totalInstallments}
-          </Text>{' '}
-          {t('loan_details.installments_paid')?.toLowerCase()} (
-          {formatCurrency(paidAmount, true)} EGP/mo.)
-        </Text>
+        <View
+          style={{
+            flexDirection: isRTL ? 'row-reverse' : 'row',
+            alignItems: 'flex-end',
+            columnGap: 5,
+          }}>
+          <Text
+            style={{ fontFamily: FontFamily.primaryBold, color: '#2C2C2C' }}>
+            {paidInstallments} {t('loan_details.of')} {totalInstallments}
+          </Text>
+          <Text
+            style={[
+              gutters.paddingTop_5,
+              { fontFamily: FontFamily.primary, color: '#565656' },
+            ]}>
+            {t('loan_details.installments_paid')?.toLowerCase()} (
+            {formatCurrency(paidAmount, true)} {t('loan_details.EGP/mo')}.)
+          </Text>
+        </View>
       </View>
 
-      {!disableDetails && (
-        <TouchableOpacity
-          onPress={() => {
-            if (itemData) showDetails(itemData);
-          }}
-          style={[layout.rowHCenter, gutters.columnGap_5]}>
-          <BaseText
-            variant={TextVariant.M}
-            style={[fonts.bold, { color: fonts.textPrimary.color }]}>
-            {t('loan_details.title')}
-          </BaseText>
-          <ArrowLineIcon
-            width={moderateScale(22)}
-            height={moderateScale(22)}
-            fill={fonts.textPrimary.color}
-          />
-        </TouchableOpacity>
-      )}
+      <View
+        style={{
+          flex: 1,
+          flexDirection: isRTL ? 'row-reverse' : 'row',
+        }}>
+        {!disableDetails && (
+          <TouchableOpacity
+            onPress={() => {
+              if (itemData) showDetails(itemData);
+            }}
+            style={[
+              layout.rowHCenter,
+              isRTL && layout.rowReverse,
+              gutters.columnGap_5,
+            ]}>
+            <BaseText
+              variant={TextVariant.M}
+              style={[fonts.bold, { color: fonts.textPrimary.color }]}>
+              {t('loan_details.title')}
+            </BaseText>
+            {isRTL ? (
+              <BackArrowIcon
+                width={moderateScale(18)}
+                height={moderateScale(18)}
+                color={fonts.textPrimary.color}
+              />
+            ) : (
+              <ArrowLineIcon
+                width={moderateScale(22)}
+                height={moderateScale(22)}
+                fill={fonts.textPrimary.color}
+              />
+            )}
+          </TouchableOpacity>
+        )}
+      </View>
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     shadowColor: '#003A3F26',
@@ -218,4 +272,5 @@ const styles = StyleSheet.create({
     elevation: 40,
   },
 });
+
 export default LoanItem;

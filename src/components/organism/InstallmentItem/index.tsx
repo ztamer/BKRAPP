@@ -11,7 +11,6 @@ import { formatCurrency } from '@/helpers/utils';
 import { LoanSchedule } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import moment from 'moment-timezone';
 import { rgba } from 'polished';
 import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +18,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Accordion, { AccordionRef } from '../Accordion';
 import InstallmentHistoryItem from './InstallmentHistoryItem';
 import InstallmentPaymentCardType from './InstallmentPaymentCardType';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { getDueStatus } from '@/screens/LoanDetails/LoanDetails';
+import { formatDateWithLocale } from '@/helpers/date-utils';
 
 type InstallmentItemProps = {
   index: number;
@@ -35,6 +37,7 @@ const InstallmentStatusOrPaidAmount = (
 ) => {
   const { layout, colors, gutters } = useTheme();
   const { isAccordionOpen, children } = props;
+
   return (
     <View style={[layout.rowHCenter, gutters.columnGap_5, layout.justifyEnd]}>
       {children}
@@ -54,7 +57,10 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const { layout, borders, gutters, common, backgrounds, colors, fonts } =
     useTheme();
   const { t } = useTranslation(['loan']);
+  const { isRTL } = useLanguageOrientation();
+
   const partialInstallmentAccordionRef = useRef<AccordionRef>(null);
+
   const [
     isPartialInstallmentAccordionOpen,
     setPartialInstallmentAccordionOpen,
@@ -79,22 +85,6 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
 
   const isPartialPayment = item?.paymentLoan?.length > 1;
 
-  const getDueStatus = () => {
-    switch (item?.status) {
-      case InstallmentStatus.OVERDUE:
-        return `${t('overdue')} ${Math.abs(item?.dueDays ?? 0)} ago`;
-      case InstallmentStatus.DUE:
-      case InstallmentStatus.GRACE_PERIOD:
-        return `${t('due')} ${t('in')} ${Math.abs(item?.dueDays ?? 0)}d`;
-      case InstallmentStatus.UPCOMING:
-        return t('upcoming');
-      case InstallmentStatus.PAID:
-        return t('paid');
-      default:
-        return 'N/A'; // Handle unexpected status values
-    }
-  };
-
   const ItemPress = isPartialPayment ? Pressable : View;
 
   const InstallmentStatusTag = () => (
@@ -112,7 +102,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
               color: isActive ? statusColor[item?.status] : colors.primary,
             },
           ]}>
-          {isActive ? getDueStatus() : t('fully_settled')}
+          {isActive ? getDueStatus(item, t) : t('fully_settled')}
         </BaseText>
         <InstallmentStatusIcon size={20} status={item?.status} />
       </View>
@@ -132,6 +122,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
           <View
             style={[
               layout.rowHCenter,
+              isRTL && layout.rowReverse,
               layout.flex_1,
               gutters.padding_14,
               layout.justifyBetween,
@@ -139,14 +130,14 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
             <View style={[gutters.marginHorizontal_5]}>
               <BaseText
                 variant={TextVariant.M}
-                textAlign={'left'}
+                textAlign={isRTL ? 'right' : 'left'}
                 weight={TextWeight.Bold}>
-                {moment(item?.repaymentDate).format('DD MMM YYYY')}
+                {formatDateWithLocale(item?.repaymentDate, isRTL)}
               </BaseText>
               {item?.status !== 'PAID' ? (
                 <BaseText
                   variant={TextVariant.M}
-                  textAlign={'left'}
+                  textAlign={isRTL ? 'right' : 'left'}
                   color={'gray200'}>
                   {formatCurrency(Number(item?.totalRepayment))}{' '}
                 </BaseText>
@@ -159,7 +150,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                   />
                   <BaseText
                     variant={TextVariant.M}
-                    textAlign={'left'}
+                    textAlign={isRTL ? 'right' : 'left'}
                     color={'gray200'}>
                     {t(
                       isPartialPayment
@@ -176,7 +167,12 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                 </View>
               )}
             </View>
-            <View style={[layout.flex_1, layout.justifyEnd, layout.itemsEnd]}>
+            <View
+              style={[
+                layout.flex_1,
+                layout.justifyEnd,
+                isRTL ? layout.itemsStart : layout.itemsEnd,
+              ]}>
               {item?.status === InstallmentStatus.PAID ? (
                 isPartialPayment ? (
                   <InstallmentStatusOrPaidAmount

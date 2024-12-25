@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Platform } from 'react-native';
-import moment from 'moment';
 import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { formatDate, generateRandomString } from '@/helpers/utils';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
-import { getValifyUserObjectSelector } from '@/store/localStore/userIdentityStore/selectors';
+import {
+  getCurrentStepSelector,
+  getValifyUserObjectSelector,
+} from '@/store/localStore/userIdentityStore/selectors';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import useCalculatorConfig from './useCalculatorConfig';
 import * as env from '../../../env.json';
 import { useCurrentUser } from '../useCurrentUser';
+import { formatDateWithLocale } from '@/helpers/date-utils';
+import { OnboardingForms } from '@/enums/Workflows';
 
 const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   const dispatch = useDispatch();
   const { isUserAuthenticated } = useCurrentUser();
 
   const [maritalStatus, setMaritalStatus] = useState<MARITAL_STATUSES>();
+  const [valifyMaritalStatus, setValifyMaritalStatus] = useState<string>();
   const [addressData, setAddressData] = useState<{
     form_updated_governorate?: string | undefined;
     form_updated_police_station?: string | undefined;
@@ -34,6 +39,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     useCalculatorConfig();
   const levelDetails = useSelector(getSelectedMerchantSelector);
   const OCRData = useSelector(getValifyUserObjectSelector);
+  const currentOnboardingStep = useSelector(getCurrentStepSelector);
 
   useEffect(() => {
     setLoanRequestMapper({
@@ -43,19 +49,34 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       form_school_year: levelDetails?.academicYear?.nameEn,
       academic_year_id: levelDetails?.tuitionFees?.id,
       merchant_branch_id: levelDetails?.id,
-      form_marital_status: task?.data?.form_marital_status || '',
+      form_marital_status:
+        currentOnboardingStep === OnboardingForms.VALIFY_FORM
+          ? valifyMaritalStatus
+          : task?.data?.form_marital_status || '',
       form_email:
         newReceivedData?.data?.form_email || task?.data?.form_email || '',
-      form_age: task?.data?.form_age?.toString() || '',
+      ...(task?.data?.form_age
+        ? { form_age: task?.data?.form_age?.toString() }
+        : {}),
       form_employment_type:
         newReceivedData?.data?.form_employment_type ||
         task?.data?.form_employment_type ||
         'S',
-      form_first_name: task?.data?.form_first_name || '',
+      ...(task?.data?.form_first_name
+        ? { form_first_name: task?.data?.form_first_name }
+        : {}),
       approved_amount: task?.data?.approved_amount,
-      form_street: task?.data?.form_street || '',
-      form_governorate: task?.data?.form_governorate || '',
-      form_police_station: task?.data?.form_police_station || '',
+      ...(task?.data?.form_street
+        ? {
+            form_street: task?.data?.form_street,
+          }
+        : {}),
+      ...(task?.data?.form_governorate
+        ? { form_governorate: task?.data?.form_governorate }
+        : {}),
+      ...(task?.data?.form_police_station
+        ? { form_police_station: task?.data?.form_police_station }
+        : {}),
       school_fees: Math.min(
         Number(
           newReceivedData?.data?.school_fees ??
@@ -102,6 +123,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     factorIntervalMapper?.MIN_AMT?.value,
     factorIntervalMapper?.MAX_AMT?.value,
     formulasMapper?.['Education Simulator'],
+    valifyMaritalStatus,
+    currentOnboardingStep,
   ]);
 
   useEffect(() => {
@@ -118,9 +141,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         form_police_station: ocrResult.policeStation || '',
         form_governorate: ocrResult.governorate || '',
         form_address_on_id: `${ocrResult.street} ${ocrResult.policeStation} ${ocrResult.governorate}`,
-        form_date_of_birth: moment(ocrResult.dateOfBirth, [
-          'YYYY/MM/DD',
-        ]).format('MM/DD/YYYY'),
+        form_date_of_birth: formatDateWithLocale(
+          ocrResult.dateOfBirth,
+          false,
+          'MM/DD/YYYY',
+        ),
         form_gender: ocrResult.gender || '',
         form_age: ocrResult.age || '',
         form_national_id: env.RANDOM_NID
@@ -129,9 +154,11 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         form_id_number: env.RANDOM_NID
           ? generateRandomString(14)
           : ocrResult.backNid,
-        form_expiration_date: moment(ocrResult.expiryDate, [
-          'YYYY/MM/DD',
-        ]).format('MM/DD/YYYY'),
+        form_expiration_date: formatDateWithLocale(
+          ocrResult.expiryDate,
+          false,
+          'MM/DD/YYYY',
+        ),
         form_profession: ocrResult.profession || '',
         form_nationality: 'EGP',
         form_release_date: formatDate(ocrResult.releaseDate),
@@ -187,8 +214,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
   useEffect(() => {
     setLoanRequestMapper(prev => ({
       ...prev,
-      form_email: newReceivedData?.data?.form_email,
       requested_amount: newReceivedData?.data?.requested_amount,
+      tenor: newReceivedData?.data?.tenor,
+      form_email: newReceivedData?.data?.form_email,
       ...(newReceivedData?.data?.form_employment_type
         ? {
             form_employment_type: newReceivedData?.data?.form_employment_type,
@@ -197,7 +225,6 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       nbr_dependents:
         newReceivedData?.data?.nbr_dependents ||
         Number(task?.data?.nbr_dependents ?? 0),
-      tenor: newReceivedData?.data?.tenor,
       form_updated_marital_status: maritalStatus,
       ...(addressData || {}),
       ...(newReceivedData?.data?.form_mobile_number
@@ -205,6 +232,9 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         : {}),
       ...(newReceivedData?.data?.form_password
         ? { form_password: newReceivedData.data.form_password }
+        : {}),
+      ...(newReceivedData?.mother_name
+        ? { mother_name: newReceivedData.mother_name }
         : {}),
     }));
   }, [
@@ -228,6 +258,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     newReceivedData,
     maritalStatus,
     setMaritalStatus,
+    valifyMaritalStatus,
+    setValifyMaritalStatus,
     addressData,
     setAddressData,
     handleCustomEvent,

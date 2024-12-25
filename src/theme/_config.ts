@@ -1,6 +1,7 @@
 import { DarkTheme } from '@react-navigation/native';
 
 import type { ThemeConfiguration } from '@/types/theme/config';
+import FontFamily from '@/enums/FontFamily';
 
 const colorsLight = {
   red400: '#F1E0DA',
@@ -79,20 +80,11 @@ const sizes = [
 ] as const;
 
 const fontFamilies = {
-  bold: 'IBMPlexSans-Bold',
-  italicBold: 'IBMPlexSans-BoldItalic',
-  extraLight: 'IBMPlexSans-ExtraLight',
-  italicExtraLight: 'IBMPlexSans-ExtraLightItalic',
-  italic: 'IBMPlexSans-Italic',
-  regular: 'IBMPlexSans-Regular',
-  medium: 'IBMPlexSans-Medium',
-  light: 'IBMPlexSans-Light',
-  thin: 'IBMPlexSans-Thin',
-  italicThin: 'IBMPlexSans-ThinItalic',
-  semiBold: 'IBMPlexSans-SemiBold',
-  semiBoldItalic: 'IBMPlexSans-SemiBoldItalic',
-  italicMedium: 'IBMPlexSans-MediumItalic',
-  italicLight: 'IBMPlexSans-LightItalic',
+  light: FontFamily.primaryLight,
+  regular: FontFamily.primary,
+  bold: FontFamily.primaryBold,
+  medium: FontFamily.primaryMedium,
+  semiBold: FontFamily.primarySemiBold,
 } as const;
 
 export const config = {

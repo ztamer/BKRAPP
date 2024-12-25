@@ -22,6 +22,7 @@ const ProcessErrorScreen = ({
   route,
 }: AppScreenProps<Pages.PROCESS_ERROR>) => {
   const { errorType, errorMessage } = route.params;
+
   const { t } = useTranslation('common');
   const { images, gutters, layout, fonts, colors } = useTheme();
   const { releaseNavigation } = useBlockNavigation(true);
