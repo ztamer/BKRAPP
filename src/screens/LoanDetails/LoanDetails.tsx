@@ -7,7 +7,7 @@ import { InstallmentItem } from '@/components/organism';
 import { SafeScreen } from '@/components/template';
 import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, formatNumber } from '@/helpers/utils';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
@@ -23,13 +23,13 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import { useIsFocused } from '@react-navigation/native';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
-import FontFamily from '@/enums/FontFamily';
 import { TFunction } from 'i18next';
 import {
   DetailedFinanceRequest,
   LoanSchedule,
 } from '@/store/localStore/loanStore/types';
 import { formatDateWithLocale } from '@/helpers/date-utils';
+import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
 
 export const getDueStatus = (
   item:
@@ -48,12 +48,14 @@ export const getDueStatus = (
 
   switch (status) {
     case InstallmentStatus.OVERDUE:
-      return `${String(t('overdue'))} ${dueDays} ${String(t('ago'))}`;
+      return `${String(t('overdue'))} ${formatNumber(dueDays)} ${String(
+        t('ago'),
+      )}`;
     case InstallmentStatus.DUE:
     case InstallmentStatus.GRACE_PERIOD:
-      return `${String(t('due'))} ${String(t('in'))} ${dueDays} ${String(
-        t('d'),
-      )}`;
+      return `${String(t('due'))} ${String(t('in'))} ${formatNumber(
+        dueDays,
+      )} ${String(t('d'))}`;
     case InstallmentStatus.UPCOMING:
       return String(t('upcoming'));
     case InstallmentStatus.PAID:
@@ -197,21 +199,28 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     }}>
                     <Text
                       style={{
-                        fontFamily: FontFamily.primaryBold,
+                        fontFamily: isRTL
+                          ? FontFamilyTypeAR.primaryBold
+                          : FontFamilyTypeEN.primaryBold,
                         color: '#2C2C2C',
                       }}>
-                      {selectedLoanItem?.paidInstallments}{' '}
+                      {formatNumber(selectedLoanItem?.paidInstallments)}{' '}
                       {t('loan_details.of')}{' '}
-                      {selectedLoanItem?.totalInstallments}
+                      {formatNumber(selectedLoanItem?.totalInstallments)}
                     </Text>
                     <Text
                       style={[
                         gutters.paddingTop_5,
-                        { fontFamily: FontFamily.primary, color: '#565656' },
+                        {
+                          fontFamily: isRTL
+                            ? FontFamilyTypeAR.primary
+                            : FontFamilyTypeEN.primary,
+                          color: '#565656',
+                        },
                       ]}>
                       {t('loan_details.installments_paid')?.toLowerCase()} (
                       {formatCurrency(selectedLoanItem?.totalPaid, true)}{' '}
-                      {t('loan_details.EGP/mo')}.)
+                      {t('loan_details.EGP/mo')})
                     </Text>
                   </View>
                 </View>
@@ -365,7 +374,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                   textAlign={'left'}
                   style={[fonts.gray500]}>
                   {t('upcoming')} (
-                  {loanInstallments?.unpaidInstallments?.length})
+                  {formatNumber(loanInstallments?.unpaidInstallments?.length)})
                 </BaseText>
                 <View style={[common.divider, { width: moderateScale(220) }]} />
               </View>
@@ -389,7 +398,8 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                   layout.itemsCenter,
                 ]}>
                 <BaseText variant={TextVariant.M} textAlign={'left'}>
-                  {t('paid')} ({loanInstallments?.paidInstallments?.length})
+                  {t('paid')} (
+                  {formatNumber(loanInstallments?.paidInstallments?.length)})
                 </BaseText>
                 <View style={[common.divider, { width: moderateScale(250) }]} />
               </View>
