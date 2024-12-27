@@ -1,7 +1,7 @@
 import { BaseText } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import Accordion, { AccordionRef } from '@/components/organism/Accordion';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, formatNumber } from '@/helpers/utils';
 import { getLoanDetails } from '@/store/localStore/loanStore/action';
 import {
   getCalculatorSelector,
@@ -22,7 +22,7 @@ const LoanDetailInfo = ({
   content,
 }: {
   title: string;
-  content: string | number;
+  content: string | number | null | undefined;
 }) => {
   const { layout } = useTheme();
   const { isRTL } = useLanguageOrientation();
@@ -51,8 +51,11 @@ const LoanAccordionDetails = ({
   const { t } = useTranslation(['loan']);
   const { gutters } = useTheme();
   const dispatch = useDispatch();
+  const { isRTL } = useLanguageOrientation();
+
   const loanDetails = useSelector(getLoanDetailsSelector);
   const isLoanDetailsLoading = useSelector(getLoanDetailsLoaderSelector);
+
   const loanDetailsAccordionRef = useRef<AccordionRef>(null);
   const [isLoanDetailsAccordionOpen, setLoanDetailsAccordionOpen] =
     useState(false);
@@ -110,7 +113,9 @@ const LoanAccordionDetails = ({
         />
         <LoanDetailInfo
           title={t('loan_details.admin_fee', {
-            percentage: parseFloat(feesPercentage as string) * 100,
+            percentage: formatNumber(
+              parseFloat(feesPercentage as string) * 100,
+            ),
           })}
           content={formatCurrency(loanDetails?.adminFeesAmount)}
         />
@@ -126,14 +131,17 @@ const LoanAccordionDetails = ({
         <LoanDetailInfo
           title={t('loan_details.interest_rate')}
           content={
+            // eslint-disable-next-line no-nested-ternary
             loanDetails?.interestRate
-              ? `${loanDetails.interestRate * 100}%`
+              ? isRTL
+                ? `%${formatNumber(loanDetails.interestRate * 100)}`
+                : `${formatNumber(loanDetails.interestRate * 100)}%`
               : 'N/A'
           }
         />
         <LoanDetailInfo
           title={t('loan_details.loan_duration')}
-          content={loanDetails?.term ?? 'N/A'}
+          content={loanDetails?.term ? formatNumber(loanDetails?.term) : 'N/A'}
         />
         <LoanDetailInfo
           title={t('loan_details.monthly_installment')}

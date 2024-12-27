@@ -21,6 +21,7 @@ import { LoanRequest } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
+import { useLanguageOrientation } from './useLanguageOrientation';
 
 export const useLoanAlertProps = (
   loan: LoanRequest,
@@ -34,6 +35,7 @@ export const useLoanAlertProps = (
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
   const dispatch = useDispatch();
+  const { isRTL } = useLanguageOrientation();
 
   const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
 
@@ -60,10 +62,12 @@ export const useLoanAlertProps = (
     }
   };
 
-  const alertProps = () => {
+  const alertProps = (_isRTL?: boolean) => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
       title: t(`status_card.${loan.status}.title`, ''),
-      description: t(`status_card.${loan.status}.description`, ''),
+      description: t(`status_card.${loan.status}.description`, {
+        period: loan?.nbrBlockedDays,
+      }),
       buttonText: t(`status_card.${loan.status}.button_text`, ''),
       status: AlertCardStatusEnum.INFO, // default
     };
@@ -76,9 +80,10 @@ export const useLoanAlertProps = (
           <View
             style={[
               layout.row,
-              layout.justifyStart,
-              gutters.columnGap_3,
               layout.rowHCenter,
+              layout.justifyStart,
+              _isRTL && layout.rowReverse,
+              gutters.columnGap_5,
               layout.itemsCenter,
             ]}>
             <ExpiredIcon
@@ -87,7 +92,9 @@ export const useLoanAlertProps = (
               width={moderateScale(14)}
             />
             <BaseText variant={TextVariant.S} color={'gray500'}>
-              {t(`status_card.${loan.status}.tip_text`)}
+              {t(`status_card.${loan.status}.tip_text`, {
+                period: loan?.nbrBlockedDays,
+              })}
             </BaseText>
           </View>
         );
@@ -260,5 +267,5 @@ export const useLoanAlertProps = (
     };
   };
 
-  return alertProps();
+  return alertProps(isRTL);
 };

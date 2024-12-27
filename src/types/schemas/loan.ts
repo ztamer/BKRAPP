@@ -126,6 +126,7 @@ export interface LoanRequest {
   tenorApplied: number;
   transactionRef: string;
   principalApprovedAmount: number;
+  nbrBlockedDays?: number;
 }
 interface LoanHeader {
   statusCode: string;

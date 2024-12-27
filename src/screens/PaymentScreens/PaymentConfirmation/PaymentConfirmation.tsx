@@ -129,7 +129,7 @@ const PaymentConfirmation = ({
             displayAmount={false}>
             <Closure
               label={t('make_payment.payment_method')}
-              value={'Bank card ****7899'}
+              value={'Bank card'}
             />
           </PaymentSummary>
 

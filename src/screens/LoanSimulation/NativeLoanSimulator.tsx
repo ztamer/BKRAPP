@@ -29,9 +29,9 @@ import { FactorType } from '@/store/localStore/loanStore/types';
 import { ScrollView } from 'react-native-gesture-handler';
 import IntrestRateContent from '@/components/organism/Simulator/IntrestRateContent';
 import { InfoIcon } from '@/components/atoms/Icons';
-import FontFamily from '@/enums/FontFamily';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
+import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
 
 const CalculatorSection = ({
   children,
@@ -367,7 +367,9 @@ const NativeLoanSimulator = ({
                     padding: 0,
                     lineHeight: 40,
                     color: '#2C2C2C',
-                    fontFamily: FontFamily.primaryBold,
+                    fontFamily: isRTL
+                      ? FontFamilyTypeAR.primaryBold
+                      : FontFamilyTypeEN.primaryBold,
                   },
                 }}
                 rightAccessory={() => (
@@ -375,7 +377,9 @@ const NativeLoanSimulator = ({
                     style={[
                       {
                         color: '#2C2C2C',
-                        fontFamily: FontFamily.primaryExtraBold,
+                        fontFamily: isRTL
+                          ? FontFamilyTypeAR.primaryExtraBold
+                          : FontFamilyTypeEN.primaryExtraBold,
                         fontSize: 16,
                         marginTop: 15,
                       },
@@ -653,18 +657,16 @@ const NativeLoanSimulator = ({
           actionText={t('SimulatorScreen.Indicative_Interest_Rate')}
           isLoading={false}
           handleClose={closeBottomSheet}>
-          <View style={gutters.marginHorizontal_16}>
+          <View style={[gutters.marginHorizontal_16, gutters.rowGap_20]}>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              The actual interest rate for your loan will be determined at the
-              time of loan booking, depending on your profile.{'\n'}
+              {t('SimulatorScreen.Indicative_Interest_Rate_section1')}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {`This rate is applied to the total loan amount, including the
-              desired disbursed amount and the ${
-                Number(feesPercentage) * 100
-              }% admin fee.`}
+              {t('SimulatorScreen.Indicative_Interest_Rate_section2', {
+                adminFee: `${Number(feesPercentage) * 100}%`,
+              })}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
