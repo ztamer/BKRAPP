@@ -7,7 +7,7 @@ import {
 } from '@/components/atoms/Icons';
 import Stepper, { StepsProp } from '@/components/molecules/Stepper';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, formatNumber } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getLoanItemAction } from '@/store/localStore/loanStore/action';
 import { DetailedFinanceRequest } from '@/store/localStore/loanStore/types';
@@ -24,8 +24,8 @@ import {
 } from 'react-native';
 import { useDispatch } from 'react-redux';
 import 'moment/locale/ar';
-import FontFamily from '@/enums/FontFamily';
 import { formatDateWithLocale } from '@/helpers/date-utils';
+import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
 
 type LoanItemProps = {
   showDetails: (loanItem?: DetailedFinanceRequest) => void;
@@ -117,11 +117,13 @@ const LoanItem = ({
   const getDueStatus = () => {
     switch (status) {
       case InstallmentStatus.OVERDUE:
-        return `${t('overdue')} ${Math.abs(itemData?.dueDays ?? 0)} ago`;
+        return `${t('overdue')} ${formatNumber(
+          Math.abs(itemData?.dueDays ?? 0),
+        )} ago`;
       case InstallmentStatus.DUE:
       case InstallmentStatus.GRACE_PERIOD:
         return `${t('due')} ${t('in_x', {
-          x: Math.abs(itemData?.dueDays ?? 0),
+          x: formatNumber(Math.abs(itemData?.dueDays ?? 0)),
         })} `;
       case InstallmentStatus.UPCOMING:
         return t('upcoming');
@@ -209,16 +211,27 @@ const LoanItem = ({
             columnGap: 5,
           }}>
           <Text
-            style={{ fontFamily: FontFamily.primaryBold, color: '#2C2C2C' }}>
-            {paidInstallments} {t('loan_details.of')} {totalInstallments}
+            style={{
+              fontFamily: isRTL
+                ? FontFamilyTypeAR.primaryBold
+                : FontFamilyTypeEN.primaryBold,
+              color: '#2C2C2C',
+            }}>
+            {formatNumber(paidInstallments)} {t('loan_details.of')}{' '}
+            {formatNumber(totalInstallments)}
           </Text>
           <Text
             style={[
               gutters.paddingTop_5,
-              { fontFamily: FontFamily.primary, color: '#565656' },
+              {
+                fontFamily: isRTL
+                  ? FontFamilyTypeAR.primary
+                  : FontFamilyTypeEN.primary,
+                color: '#565656',
+              },
             ]}>
             {t('loan_details.installments_paid')?.toLowerCase()} (
-            {formatCurrency(paidAmount, true)} {t('loan_details.EGP/mo')}.)
+            {formatCurrency(paidAmount, true)} {t('loan_details.EGP/mo')})
           </Text>
         </View>
       </View>

@@ -20,7 +20,7 @@ import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
-  const { t } = useTranslation('process');
+  const { t } = useTranslation(['process', 'loan']);
   const setTimeout = useTimeout();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
@@ -39,7 +39,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         previousScreenName: t('LOAN_DETAILS.title'),
       });
-    }, 500);
+    }, 1000);
   };
   const onEnhanceSuccess = () => {
     enhanceBottomSheetRef.current?.close();
@@ -47,7 +47,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
         previousScreenName: t('LOAN_DETAILS.title'),
       });
-    }, 500);
+    }, 1000);
   };
   const { selectPaymentPlan, openEnhance, isPaymentPlanLoading } =
     useRequestDetailsMethods({
@@ -81,7 +81,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             <View
               style={{
                 flex: 1,
-                flexDirection: 'row',
+                flexDirection: isRTL ? 'row-reverse' : 'row',
               }}>
               <Text style={[fonts.size_40, fonts.bold]}>
                 {formatCurrency(amountApplied, true)}
@@ -92,7 +92,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
                   fonts.bold,
                   { marginLeft: 5, alignSelf: 'flex-end', marginBottom: 5 },
                 ]}>
-                EGP
+                {t('loan:EGP')}
               </Text>
             </View>
 
@@ -102,10 +102,12 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
               style={[
                 {
                   position: 'absolute',
-                  right: moderateScale(-15),
+                  right: !isRTL ? moderateScale(-15) : undefined,
+                  left: isRTL ? moderateScale(-15) : undefined,
                   top: moderateScale(-20),
                   height: 80,
                   width: 100,
+                  transform: [{ scaleX: isRTL ? -1 : 1 }],
                 },
               ]}
             />

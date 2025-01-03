@@ -127,14 +127,33 @@ export function formatCurrency(
   amount: number | undefined | null,
   hideCurrency?: boolean,
 ) {
-  if (typeof amount !== 'number') return 'N/A';
-  return new Intl.NumberFormat(i18n.language, {
-    style: hideCurrency ? 'decimal' : 'currency',
-    currency: CURRENCY.EGP,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(Math.floor(amount));
+  try {
+    if (typeof amount !== 'number') return 'N/A';
+    return new Intl.NumberFormat(i18n.language, {
+      style: hideCurrency ? 'decimal' : 'currency',
+      currency: CURRENCY.EGP,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(Math.floor(amount));
+  } catch (error) {
+    console.error('error formatCurrency ', error);
+    return amount;
+  }
 }
+
+export function formatNumber(amount: number) {
+  try {
+    return new Intl.NumberFormat(i18n.language, {
+      style: 'decimal',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch (error) {
+    console.error('error formatNumber ', error);
+    return amount;
+  }
+}
+
 type ExtractedParts = {
   prefix: string;
   number: number;
