@@ -27,7 +27,6 @@ import {
   SetStateAction,
   useCallback,
   useEffect,
-  useMemo,
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -84,6 +83,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     lastAcademicYearId,
     lastMerchantBranchId,
     defaultAcademicYears,
+    lastYearSchoolOptions,
     fetchSchoolsList,
     handleLastYearSchoolSelection,
     handleLastEducationLevelSelection,
@@ -119,17 +119,6 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     form_dependent_dependent_last_name,
     form_dependent_studentId,
   } = initialValues;
-
-  const lastYearSchoolOptions = useMemo(
-    () =>
-      schoolsList
-        ? schoolsList?.map(item => ({
-            value: item.id,
-            key: isRTL ? item.branchNameAr : item.branchNameEn,
-          }))
-        : [],
-    [schoolsList],
-  );
 
   const handleLastYearSchoolChange = useCallback(
     (value: { en: string; ar: string }) => {
