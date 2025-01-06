@@ -242,6 +242,8 @@ build:android-prod:
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
     - gradle clean bundleRelease
+    - mv app/build/outputs/bundle/release/app-release.aab
+      app/build/outputs/bundle/release/Lime.aab
   tags:
     - docker
   needs:
@@ -252,7 +254,7 @@ build:android-prod:
     expose_as: 'Android'
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
-      - android/app/build/outputs/bundle/release/app-release.aab
+      - android/app/build/outputs/bundle/release/Lime.aab
     expire_in: 8 hours
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
@@ -544,8 +546,8 @@ deliver_android-prod:firebase:
       artifacts: true
   script:
     - firebase appdistribution:distribute
-      android/app/build/outputs/apk/release/app-release.apk \ --app
-      $FIREBASE_ANDROID_APP_ID \ --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "Production release for version $CI_COMMIT_TAG"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
