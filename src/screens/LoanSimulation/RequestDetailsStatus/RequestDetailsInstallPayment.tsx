@@ -11,17 +11,19 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { Pages } from '@/enums/Pages';
 import { Spacer } from '@/components/molecules';
-import { formatCurrency, isRTL } from '@/helpers/utils';
+import { formatCurrency } from '@/helpers/utils';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
 import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export default function RequestDetailsInstallPayment({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation(['process', 'loan']);
   const setTimeout = useTimeout();
+  const { isRTL } = useLanguageOrientation();
 
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 

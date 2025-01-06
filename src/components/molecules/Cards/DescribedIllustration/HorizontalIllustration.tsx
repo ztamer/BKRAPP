@@ -1,8 +1,8 @@
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
@@ -23,6 +23,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   navigateToDetails,
   item,
 }) => {
+  const { isRTL } = useLanguageOrientation();
   const { handleFetch, imageData, loading } = useFetchImage();
 
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);

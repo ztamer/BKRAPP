@@ -10,7 +10,6 @@ import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
 import i18next from 'i18next';
-import { isRTL } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 import { ArrowPointIcon } from '@/components/atoms/Icons';
@@ -20,6 +19,7 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { useTranslation } from 'react-i18next';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface HeaderProps {
   showLanguageButton?: boolean;
@@ -33,6 +33,7 @@ const Header: React.FC<HeaderProps> = ({
   showBackButton = true,
   showSkipIntro = false,
 }) => {
+  const { isRTL } = useLanguageOrientation();
   const { images, layout, gutters, fonts } = useTheme();
   const { t } = useTranslation('common');
   const [language, setLanguage] = useState<Languages>(
