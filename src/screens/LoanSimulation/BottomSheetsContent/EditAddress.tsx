@@ -19,8 +19,8 @@ import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import SelectMerchantLevel from '@/screens/MerchantDetails/MerchantDetailsComponents/SelectMerchantLevel';
 import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
-import { isRTL } from '@/helpers/utils';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface SelectProps {
   name: string;
@@ -45,6 +45,7 @@ const SelectComponent: FC<SelectProps> = ({
   onChange,
   closeTimeout = 1500,
 }) => {
+  const { isRTL } = useLanguageOrientation();
   const setTimeout = useTimeout();
   const { t } = useTranslation();
   const { layout, gutters, common, backgrounds, colors } = useTheme();

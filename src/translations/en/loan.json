@@ -194,8 +194,8 @@
     },
     "REJECTED": {
       "title": "You can reapply again later.",
-      "description": "You have not met all required criteria at present. Please reapply within {{period}}.",
-      "tip_text": "{{period}} left to reapply"
+      "description": "You have not met all required criteria at present. Please reapply within {{period}} days.",
+      "tip_text": "{{period}} days left to reapply"
     },
     "EXPIRED": {
       "title": "Loan approval has expired!",

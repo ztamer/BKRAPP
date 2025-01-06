@@ -14,10 +14,10 @@ import {
   ViewStyle,
 } from 'react-native';
 import Accordion, { AccordionRef } from '../Accordion';
-import { isRTL } from '@/helpers/utils';
 import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { DropDownArrowIconRequestDetails } from '@/components/atoms/Icons';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const AccordionWithButton = forwardRef(
   (
@@ -37,18 +37,24 @@ const AccordionWithButton = forwardRef(
     },
     ref,
   ) => {
-    const accordionRef = useRef<AccordionRef>(null);
-    const [isAccordionOpen, setIsAccordionOpen] = useState(defaultOpen);
     const { layout } = useTheme();
+    const { isRTL } = useLanguageOrientation();
+
+    const accordionRef = useRef<AccordionRef>(null);
+
+    const [isAccordionOpen, setIsAccordionOpen] = useState(defaultOpen);
+
     useImperativeHandle(ref, () => ({
       toggleAccordion: handleToggleAccordion,
     }));
+
     const handleToggleAccordion = () => {
       if (!accordionRef.current) return;
 
       accordionRef.current.toggleAccordion();
       setIsAccordionOpen(prev => !prev);
     };
+
     // eslint-disable-next-line react-compiler/react-compiler
     const rotateAnim = useRef(new Animated.Value(0)).current;
 

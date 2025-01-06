@@ -6,8 +6,8 @@ import {
 import { FabFileIcon } from '@/components/atoms/Icons';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { moderateScale } from '@/helpers/dim';
-import { isRTL } from '@/helpers/utils';
 import { useFetchImage } from '@/hooks/useFetchImage';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { SupportingDocument } from '@/store/localStore/loanStore/types';
 import { useTheme } from '@/theme';
 import { useEffect } from 'react';
@@ -21,6 +21,7 @@ const SingleSupportingDocItem = ({
 }) => {
   const { layout, borders } = useTheme();
   const { t } = useTranslation(['loan']);
+  const { isRTL } = useLanguageOrientation();
   const { handleFetch, imageData, loading } = useFetchImage();
 
   useEffect(() => {

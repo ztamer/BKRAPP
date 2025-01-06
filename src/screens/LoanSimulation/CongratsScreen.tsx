@@ -39,6 +39,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const amountRef = useRef<string>();
   const enhanceBottomSheetRef = useRef<BottomSheetModal>(null);
 
+  const [isPaymentPlanLoading, setIsPaymentPlanLoading] = useState(false);
+
   const taskSelector: Task = useSelector(
     BusinessProcessModule.selectors.taskSelector,
   );
@@ -46,11 +48,23 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
     BusinessProcessModule.selectors.continueProcessSelector,
   );
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const { releaseNavigation } = useBlockNavigation(
-    currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE,
-  );
+  const isCongratsStep =
+    currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE;
+  const { releaseNavigation } = useBlockNavigation(isCongratsStep);
 
   const task = taskSelector ?? continueTaskSelector;
+
+  useEffect(() => {
+    if (!isCongratsStep) {
+      setIsPaymentPlanLoading(false);
+      setTimeout(() => {
+        navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+          isDoneScanning: true,
+          previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
+        });
+      }, 500);
+    }
+  }, [task]);
 
   useEffect(() => {
     if (task?.data?.principal_approved_amount) {
@@ -66,6 +80,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       JSON.parse(task.form)?.name ===
         OnboardingForms.CONGRATULATION_SCREEN_MOBILE
     ) {
+      setIsPaymentPlanLoading(true);
       const { taskId } = task;
       dispatch(BusinessProcessModule.actions.clearTask());
       dispatch(
@@ -84,13 +99,6 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         }),
       );
     }
-
-    setTimeout(() => {
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-        isDoneScanning: true,
-        previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
-      });
-    }, 500);
   };
 
   const presentEnhanceBottomSheet = () => {
@@ -125,6 +133,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
       );
     }
 
+    //TODO: might be not needed anymore after adding useEffect[task]
     setTimeout(() => {
       enhanceBottomSheetRef.current?.close();
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
@@ -240,6 +249,8 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             onPress={selectPaymentPlan}
             label={'Select Payment Plan'}
             style={[layout.fullWidth]}
+            isLoadingWithText={isPaymentPlanLoading}
+            disabled={isPaymentPlanLoading}
           />
           <View style={[layout.row, layout.itemsCenter, gutters.columnGap_12]}>
             <View
