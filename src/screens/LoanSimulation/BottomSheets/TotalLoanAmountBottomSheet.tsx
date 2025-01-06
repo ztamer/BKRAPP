@@ -4,6 +4,7 @@ import {
   CombinedHeaderLayout,
 } from '@/components/template';
 import { Modals } from '@/enums/Pages';
+import { formatNumber } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { BottomSheetRefType } from '@/types/schemas/types';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
@@ -45,7 +46,7 @@ const TotalLoanAmountBottomSheet = forwardRef<
               t={t}
               i18nKey={'total_loan_amount_description'}
               values={{
-                feesPercentage: Number(feesPercentage ?? 0) * 100,
+                feesPercentage: formatNumber(Number(feesPercentage ?? 0) * 100),
               }}
               components={{
                 strong: (

@@ -1,5 +1,5 @@
 import RadioCircle from '@/components/atoms/RadioCircle';
-import FontFamilyType from '@/enums/FontFamily';
+import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
@@ -41,8 +41,9 @@ const Option: FC<IOptionProps> = ({
   itemStyle,
 }) => {
   const { fonts, layout, gutters, backgrounds } = useTheme();
-  const styles = useStyles(fonts);
   const { isRTL } = useLanguageOrientation();
+  const FontFamilyType = isRTL ? FontFamilyTypeAR : FontFamilyTypeEN;
+  const styles = useStyles(fonts, FontFamilyType);
 
   const opacity = useSharedValue(0);
   const translateX = useSharedValue(isRTL ? 400 : -400);
@@ -165,7 +166,10 @@ const AnimatedSelect = <R extends string | object>({
   );
 };
 
-const useStyles = (fonts: Fonts) =>
+const useStyles = (
+  fonts: Fonts,
+  FontFamilyType: typeof FontFamilyTypeAR | typeof FontFamilyTypeEN,
+) =>
   StyleSheet.create({
     option: {
       fontFamily: FontFamilyType.primaryLight,

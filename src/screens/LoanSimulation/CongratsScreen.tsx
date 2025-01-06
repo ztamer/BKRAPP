@@ -12,6 +12,7 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { formatCurrency } from '@/helpers/utils';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useTimeout from '@/hooks/useTimeout';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
@@ -32,6 +33,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const [isVisible, setIsVisible] = useState(true);
   const { layout, common, gutters, fonts, images, backgrounds } = useTheme();
   useBottomTabToggle({ navigation });
+  const { isRTL } = useLanguageOrientation();
 
   const ref = useRef<BottomSheetModal>(null);
   const amountRef = useRef<string>();
@@ -202,7 +204,15 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           {t('congrats_screen.pre_approved_amount')}
         </BaseText>
 
-        <View style={[layout.row, { gap: 7, alignItems: 'center' }]}>
+        <View
+          style={[
+            layout.row,
+            isRTL && layout.rowReverse,
+            {
+              gap: 7,
+              alignItems: 'center',
+            },
+          ]}>
           <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
             {/* eslint-disable-next-line react-compiler/react-compiler*/}
             {formatCurrency(parseFloat(amountRef.current ?? '0'), true)}
