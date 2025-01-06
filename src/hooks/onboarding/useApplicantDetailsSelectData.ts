@@ -162,7 +162,10 @@ const useApplicantDetailsSelectData = ({
               sortByPrefixAndNumber(a.nameEn, b.nameEn),
             );
         const distinctDefaultAcademicYearsList =
-          getDistinctDefaultAcademicYears(sortedDefaultAcademicYearsList);
+          getDistinctDefaultAcademicYears(
+            sortedDefaultAcademicYearsList,
+            isRTL,
+          );
 
         const distinctDefaultAcademicYearsListObjects: Array<{
           value: number;
@@ -197,11 +200,17 @@ const useApplicantDetailsSelectData = ({
           arabic_key: item?.academicYear?.nameAr,
         }),
       );
+      const distinctAcademicYearsList = getDistinctAcademicYears(
+        academicYearList,
+        isRTL,
+      );
       const sortedAcademicYearList = isRTL
-        ? academicYearList.sort((a, b) =>
+        ? distinctAcademicYearsList.sort((a, b) =>
             sortByPrefixAndNumber(a.arabic_key, b.arabic_key),
           )
-        : academicYearList.sort((a, b) => sortByPrefixAndNumber(a.key, b.key));
+        : distinctAcademicYearsList.sort((a, b) =>
+            sortByPrefixAndNumber(a.key, b.key),
+          );
       setAcademicYear(sortedAcademicYearList);
     }
   };
@@ -279,12 +288,13 @@ const useApplicantDetailsSelectData = ({
 
   const getDistinctDefaultAcademicYears = (
     duplicateDefaultAcademicYears: DefaultAcademicYears,
+    _isRTL: boolean,
   ) => {
-    const uniqueSet = new Set();
+    const uniqueSet = new Set<string>();
     const uniqueDefaultAcademicYears = duplicateDefaultAcademicYears.filter(
       item => {
-        if (!uniqueSet.has(item.nameEn)) {
-          uniqueSet.add(item.nameEn);
+        if (!uniqueSet.has(_isRTL ? item.nameAr : item.nameEn)) {
+          uniqueSet.add(_isRTL ? item.nameAr : item.nameEn);
           return true;
         }
         return false;
@@ -293,12 +303,38 @@ const useApplicantDetailsSelectData = ({
     return uniqueDefaultAcademicYears;
   };
 
+  const getDistinctAcademicYears = (
+    duplicateAcademicYears: {
+      value: number;
+      key: string;
+      arabic_key: string;
+    }[],
+    _isRTL: boolean,
+  ) => {
+    const uniqueSet = new Set<string>();
+    const uniqueAcademicYears = duplicateAcademicYears.filter(item => {
+      if (!uniqueSet.has(_isRTL ? item.arabic_key : item.key)) {
+        uniqueSet.add(_isRTL ? item.arabic_key : item.key);
+        return true;
+      }
+      return false;
+    });
+    return uniqueAcademicYears;
+  };
+
+  const lastYearSchoolOptions = schoolsList
+    ? schoolsList?.map(item => ({
+        value: item.id,
+        key: isRTL ? item.branchNameAr : item.branchNameEn,
+      }))
+    : [];
+
   return {
-    getDistinctDefaultAcademicYears,
     handleLastYearSchoolSelection,
     handleLastEducationLevelSelection,
     fetchSchoolsList,
     defaultAcademicYears,
+    lastYearSchoolOptions,
     selectedMerchantName,
     lastAcademicYearId,
     lastMerchantBranchId,

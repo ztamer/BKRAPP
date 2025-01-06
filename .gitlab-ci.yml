@@ -116,6 +116,12 @@ build:android:
       android/app/build.gradle
     - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/"
       android/app/build.gradle
+    # keystore
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
   script:
     - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -138,6 +144,13 @@ build:android:
 build:android-qa:
   stage: build
   image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  before_script:
+    # keystore
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
   script:
     - mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -171,6 +184,12 @@ build:android-sit:
       android/app/build.gradle
     - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
       android/app/build.gradle
+    # keystore
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
   script:
     - mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -204,6 +223,12 @@ build:android-uat:
       android/app/build.gradle
     - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
       android/app/build.gradle
+    # keystore
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
   script:
     - mv $CI_PROJECT_DIR/env.uat.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
@@ -237,11 +262,18 @@ build:android-prod:
       android/app/build.gradle
     - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
       android/app/build.gradle
+    # keystore
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
   script:
     - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
-    - gradle clean app:assembleRelease
     - gradle clean bundleRelease
+    - mv app/build/outputs/bundle/release/app-release.aab
+      app/build/outputs/bundle/release/Lime.aab
   tags:
     - docker
   needs:
@@ -251,8 +283,7 @@ build:android-prod:
     when: always
     expose_as: 'Android'
     paths:
-      - android/app/build/outputs/apk/release/app-release.apk
-      - android/app/build/outputs/bundle/release/app-release.aab
+      - android/app/build/outputs/bundle/release/Lime.aab
     expire_in: 8 hours
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
@@ -544,8 +575,8 @@ deliver_android-prod:firebase:
       artifacts: true
   script:
     - firebase appdistribution:distribute
-      android/app/build/outputs/apk/release/app-release.apk \ --app
-      $FIREBASE_ANDROID_APP_ID \ --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
+      android/app/build/outputs/apk/release/Lime.aab --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "Production release for version $CI_COMMIT_TAG"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'

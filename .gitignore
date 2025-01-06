@@ -80,3 +80,5 @@ Web.bundle/www/server/
 
 
 package-lock.json
+
+*.jks
