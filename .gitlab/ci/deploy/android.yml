@@ -11,21 +11,18 @@
     - set -x
     - |
       NOTES_PREFIX=""
+      ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
 
       if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
-        ARTIFACT_PATH="android/app/build/outputs/bundle/release/Lime.aab"
         NOTES_PREFIX="Production release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
+        NOTES_PREFIX="QA release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
+        NOTES_PREFIX="SIT release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
+        NOTES_PREFIX="UAT release"
       else
-        ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
-        if [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
-          NOTES_PREFIX="QA release -"
-        elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
-          NOTES_PREFIX="SIT release"
-        elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
-          NOTES_PREFIX="UAT release"
-        else
-          NOTES_PREFIX="DEV release"
-        fi
+        NOTES_PREFIX="DEV release"
       fi
 
       echo "NOTES_PREFIX: $NOTES_PREFIX"
