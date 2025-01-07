@@ -9,20 +9,22 @@
 .firebase_distribute: &firebase_distribute
   script:
     - |
-      ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
       NOTES_PREFIX=""
 
-      if [[ "$CI_JOB_NAME" == *"-prod"* ]]; then
+      if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
         ARTIFACT_PATH="android/app/build/outputs/bundle/release/Lime.aab"
         NOTES_PREFIX="Production release"
-      elif [[ "$CI_JOB_NAME" == *"-qa"* ]]; then
-        NOTES_PREFIX="QA release -"
-      elif [[ "$CI_JOB_NAME" == *"-sit"* ]]; then
-        NOTES_PREFIX="SIT release"
-      elif [[ "$CI_JOB_NAME" == *"-uat"* ]]; then
-        NOTES_PREFIX="UAT release"
       else
-        NOTES_PREFIX="DEV release -"
+        ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
+        if [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
+          NOTES_PREFIX="QA release -"
+        elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
+          NOTES_PREFIX="SIT release"
+        elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
+          NOTES_PREFIX="UAT release"
+        else
+          NOTES_PREFIX="DEV release"
+        fi
       fi
 
       firebase appdistribution:distribute "$ARTIFACT_PATH" \
