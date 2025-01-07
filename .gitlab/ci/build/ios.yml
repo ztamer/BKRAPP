@@ -1,0 +1,145 @@
+.ios_build_template: &ios_build_template
+  stage: build
+  tags:
+    - ios_xcode_$XCODE_VERSION
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}
+    - bundle install
+    - security unlock-keychain -p $CI_KEYCHAIN_PASSWORD $HOME/$CI_KEYCHAIN_PATH
+    # Prepare signature for main app
+    - |
+      bundle exec fastlane ios prepare_signature \
+        project:"$PROJECT" \
+        configuration:"$CONFIGURATION" \
+        keychain_name:"$CI_KEYCHAIN_NAME" \
+        keychain_password:"$CI_KEYCHAIN_PASSWORD" \
+        app_identifier:"$APP_IDENTIFIER" \
+        export_method:"$EXPORT_METHOD" \
+        git_branch:"ProxymIT" \
+        export_method_alias:"$EXPORT_METHOD_ALIAS" \
+        code_signing_identity:"$CODE_SIGNING_IDENTITY" \
+        type:"$EXPORT_METHOD_ALIAS" \
+        target:"$APP_TARGET"
+    # Prepare signature for OneSignal extension
+    - |
+      bundle exec fastlane ios prepare_signature \
+        project:"$PROJECT" \
+        configuration:"$CONFIGURATION" \
+        keychain_name:"$CI_KEYCHAIN_NAME" \
+        keychain_password:"$CI_KEYCHAIN_PASSWORD" \
+        app_identifier:"$ONESIGNAL_EXTENSION_IDENTIFIER" \
+        export_method:"$EXPORT_METHOD" \
+        git_branch:"ProxymIT" \
+        export_method_alias:"$EXPORT_METHOD_ALIAS" \
+        code_signing_identity:"$CODE_SIGNING_IDENTITY" \
+        type:"$EXPORT_METHOD_ALIAS" \
+        target:"$ONESIGNAL_EXTENSION_TARGET"
+    # Set build number
+    - timestamp=$(date +%Y%m%d%H%M)
+    - |
+      bundle exec fastlane run increment_build_number \
+        build_number:$timestamp \
+        xcodeproj:"$PROJECT"
+    # Prevent React Native packager from running
+    - export RCT_NO_LAUNCH_PACKAGER=1
+
+.ios_version_handling: &ios_version_handling
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - echo "Changing versionName from the GitLab Tag"
+    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-[^-]+-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - plutil -replace CFBundleShortVersionString -string "$newVersionName"
+      "$PROJECT_DIR/FabMisr/Info.plist"
+    # Include common iOS setup
+    - !reference [.ios_build_template, before_script]
+
+ios_build_dev:
+  <<: *ios_build_template
+  variables:
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    NO_FLIPPER: 1
+    RCT_NEW_ARCH_ENABLED: 0
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}
+    - |
+      if [[ $CI_COMMIT_BRANCH == "develop" ]]; then
+        mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
+      elif [[ $CI_COMMIT_BRANCH == "release/qa" ]]; then
+        mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
+      fi
+    # Include common iOS setup
+    - !reference [.ios_build_template, before_script]
+  only:
+    - develop
+    - release/qa
+
+ios_build_stg:
+  <<: *ios_build_template
+  <<: *ios_version_handling
+  variables:
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    NO_FLIPPER: 1
+    RCT_NEW_ARCH_ENABLED: 0
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - mv "$CI_PROJECT_DIR/env.stg.json" "$CI_PROJECT_DIR/env.json"
+    # Include version handling setup
+    - !reference [.ios_version_handling, before_script]
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+
+ios_build_uat:
+  <<: *ios_build_template
+  <<: *ios_version_handling
+  variables:
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    NO_FLIPPER: 1
+    RCT_NEW_ARCH_ENABLED: 0
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - mv "$CI_PROJECT_DIR/env.uat.json" "$CI_PROJECT_DIR/env.json"
+    # Include version handling setup
+    - !reference [.ios_version_handling, before_script]
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
+
+ios_build_prod:
+  <<: *ios_build_template
+  <<: *ios_version_handling
+  variables:
+    APP_IDENTIFIER: 'com.fabmisr'
+    EXPORT_METHOD: 'ad-hoc'
+    EXPORT_METHOD_ALIAS: 'adhoc'
+    SCHEME: 'FabMisr'
+    NO_FLIPPER: 1
+    RCT_NEW_ARCH_ENABLED: 0
+    XCODE_VERSION: '15_4'
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - mv "$CI_PROJECT_DIR/env.prod.json" "$CI_PROJECT_DIR/env.json"
+    # Include version handling setup
+    - !reference [.ios_version_handling, before_script]
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'

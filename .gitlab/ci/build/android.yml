@@ -1,0 +1,104 @@
+.android_build_template: &android_build_template
+  stage: build
+  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  before_script:
+    # keystore setup
+    - echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+    - export KEYSTORE_PATH=release-key.jks
+    - export KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD
+    - export KEY_ALIAS=$KEY_ALIAS
+    - export KEY_PASSWORD=$KEY_PASSWORD
+  tags:
+    - docker
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  artifacts:
+    when: always
+    expose_as: 'Android'
+    expire_in: 8 hours
+
+.version_handling: &version_handling
+  before_script:
+    - echo "Extracting versionCode and versionName from CI_COMMIT_TAG"
+    - export versionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-[^-]+-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - export versionCode=$(echo "$versionName" | sed 's/\.//g')
+    - sed -i "s/versionCode [0-9]\+/versionCode $versionCode/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$versionName\"/"
+      android/app/build.gradle
+    # Include common keystore setup
+    - !reference [.android_build_template, before_script]
+
+build:android:
+  <<: *android_build_template
+  before_script:
+    - sed -i "s/versionCode [0-9]\+/versionCode $CI_PIPELINE_IID/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/"
+      android/app/build.gradle
+    # Include common keystore setup
+    - !reference [.android_build_template, before_script]
+  script:
+    - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  only:
+    - develop
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+
+build:android-qa:
+  <<: *android_build_template
+  script:
+    - mv $CI_PROJECT_DIR/env.qa.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  only:
+    - release/qa
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+
+build:android-sit:
+  <<: *android_build_template
+  <<: *version_handling
+  script:
+    - mv $CI_PROJECT_DIR/env.stg.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+
+build:android-uat:
+  <<: *android_build_template
+  <<: *version_handling
+  script:
+    - mv $CI_PROJECT_DIR/env.uat.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
+
+build:android-prod:
+  <<: *android_build_template
+  <<: *version_handling
+  script:
+    - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean bundleRelease
+    - mv app/build/outputs/bundle/release/app-release.aab
+      app/build/outputs/bundle/release/Lime.aab
+  artifacts:
+    paths:
+      - android/app/build/outputs/bundle/release/Lime.aab
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
