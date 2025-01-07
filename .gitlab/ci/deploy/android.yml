@@ -8,6 +8,7 @@
 
 .firebase_distribute: &firebase_distribute
   script:
+    - set -x
     - |
       NOTES_PREFIX=""
 
@@ -27,10 +28,16 @@
         fi
       fi
 
+      echo "NOTES_PREFIX: $NOTES_PREFIX"
+      echo "ARTIFACT_PATH: $ARTIFACT_PATH"
+
+      ls -l "$ARTIFACT_PATH"
+
       firebase appdistribution:distribute "$ARTIFACT_PATH" \
         --app $FIREBASE_ANDROID_APP_ID \
         --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
-        --release-notes "${NOTES_PREFIX} ${CI_COMMIT_MESSAGE}"
+        --release-notes "${NOTES_PREFIX} ${CI_COMMIT_MESSAGE}" \
+        --debug
 
 deliver_android:firebase:
   <<: *deliver_android
