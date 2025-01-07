@@ -78,3 +78,11 @@ deliver_android-prod:firebase:
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
+# deliver_huawei:firebase:
+#   <<: *deliver_android
+#   needs:
+#     - job: build:huawei
+#       artifacts: true
+#   script:
+#     - firebase appdistribution:distribute android/app/build/outputs/apk/release/app-release.apk --app $FIREBASE_HUAWEI_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+#

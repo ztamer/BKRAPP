@@ -12,6 +12,7 @@ deliver_ios_dev:firebase:
     - job: ios_build_dev
       artifacts: true
   script:
+    #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}"
@@ -25,6 +26,7 @@ deliver_ios_stg:firebase:
     - job: ios_build_stg
       artifacts: true
   script:
+    #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "SIT release"
@@ -38,6 +40,7 @@ deliver_ios_uat:firebase:
     - job: ios_build_uat
       artifacts: true
   script:
+    #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "UAT release"
@@ -51,6 +54,7 @@ deliver_ios_prod:firebase:
     - job: ios_build_prod
       artifacts: true
   script:
+    #- cd $CI_PROJECT_DIR/ios
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
       --release-notes "Production release"
