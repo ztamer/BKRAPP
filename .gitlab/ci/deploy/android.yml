@@ -1,0 +1,89 @@
+.deliver_android: &deliver_android
+  stage: deliver
+  variables:
+    GIT_STRATEGY: none
+  tags:
+    - docker
+  image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
+
+.firebase_distribute: &firebase_distribute
+  script:
+    - |
+      ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
+      NOTES_PREFIX=""
+
+      if [[ "$CI_JOB_NAME" == *"-prod"* ]]; then
+        ARTIFACT_PATH="android/app/build/outputs/bundle/release/Lime.aab"
+        NOTES_PREFIX="Production release"
+      elif [[ "$CI_JOB_NAME" == *"-qa"* ]]; then
+        NOTES_PREFIX="QA release -"
+      elif [[ "$CI_JOB_NAME" == *"-sit"* ]]; then
+        NOTES_PREFIX="SIT release"
+      elif [[ "$CI_JOB_NAME" == *"-uat"* ]]; then
+        NOTES_PREFIX="UAT release"
+      else
+        NOTES_PREFIX="DEV release -"
+      fi
+
+      firebase appdistribution:distribute "$ARTIFACT_PATH" \
+        --app $FIREBASE_ANDROID_APP_ID \
+        --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
+        --release-notes "${NOTES_PREFIX} ${CI_COMMIT_MESSAGE}"
+
+deliver_android:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android
+      artifacts: true
+  <<: *firebase_distribute
+  only:
+    - develop
+    - master
+  when: manual
+
+deliver_android-qa:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-qa
+      artifacts: true
+  <<: *firebase_distribute
+  only:
+    - release/qa
+  when: manual
+
+deliver_android-sit:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-sit
+      artifacts: true
+  <<: *firebase_distribute
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_android-uat:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-uat
+      artifacts: true
+  <<: *firebase_distribute
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_android-prod:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-prod
+      artifacts: true
+  <<: *firebase_distribute
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+      when: always
+# deliver_huawei:firebase:
+#   <<: *deliver_android
+#   needs:
+#     - job: build:huawei
+#       artifacts: true
+#   script:
+#     - firebase appdistribution:distribute android/app/build/outputs/apk/release/app-release.apk --app $FIREBASE_HUAWEI_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
