@@ -1,0 +1,21 @@
+.unit_test_template: &trigger_unit_tests
+  image: gitlab-registry.proxym-group.net/docker/node:18.15.0
+  tags:
+    - docker
+  artifacts:
+    expire_in: 8 hours
+    paths:
+      - ./coverage
+  script:
+    - yarn sanity:ci
+
+unit_test:
+  stage: unit_test
+  <<: *trigger_unit_tests
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_PROTECTED
+  allow_failure: true

@@ -1,0 +1,23 @@
+variables:
+  # ios runner variables: DO NOT MODIFY
+  CI_KEYCHAIN_NAME: 'ci.keychain'
+  CI_KEYCHAIN_PATH: 'Library/Keychains/$CI_KEYCHAIN_NAME-db'
+  # ios project variables
+  APP_IDENTIFIER: 'com.fabmisr'
+  APP_TARGET: 'FabMisr'
+  ONESIGNAL_EXTENSION_IDENTIFIER: 'com.fabmisr.OneSignalNotificationServiceExtension'
+  ONESIGNAL_EXTENSION_TARGET: 'OneSignalNotificationServiceExtension'
+  SCHEME: 'FabMisr'
+  PROJECT: './ios/FabMisr.xcodeproj'
+  WORKSPACE: './ios/FabMisr.xcworkspace'
+  INFO_PLIST_PATH: 'ios/FabMisr/Info.plist'
+  CONFIGURATION: 'Release'
+  CODE_SIGNING_IDENTITY: 'Apple Distribution'
+  EXPORT_METHOD: 'ad-hoc'
+  EXPORT_METHOD_ALIAS: 'adhoc'
+  IPA_FILE_NAME: 'FabMisr'
+  #firebase variables
+  FIREBASE_ANDROID_APP_ID: '1:680434785120:android:3c4f0eef8f4a798a3c1c05'
+  FIREBASE_HUAWEI_APP_ID: '1:1020114086958:android:42739de9ee2264578283bf'
+  FIREBASE_IOS_APP_ID: '1:680434785120:ios:ff69964e219b41c33c1c05'
+  FIREBASE_INTERNAL_TESTERS_GROUP: 'proxym-testers'

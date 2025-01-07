@@ -1,0 +1,80 @@
+.deliver_android: &deliver_android
+  stage: deliver
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "Delivering android app"
+  tags:
+    - docker
+  image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
+
+deliver_android:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "DEV release - ${CI_COMMIT_MESSAGE}"
+  only:
+    - develop
+    - master
+  when: manual
+
+deliver_android-qa:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-qa
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "QA release - ${CI_COMMIT_MESSAGE}"
+  only:
+    - release/qa
+  when: manual
+
+deliver_android-sit:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-sit
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "SIT release"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_android-uat:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-uat
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/apk/release/app-release.apk --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "UAT release"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_android-prod:firebase:
+  <<: *deliver_android
+  needs:
+    - job: build:android-prod
+      artifacts: true
+  script:
+    - firebase appdistribution:distribute
+      android/app/build/outputs/bundle/release/Lime.aab --app
+      $FIREBASE_ANDROID_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "Production release for version $CI_COMMIT_TAG"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+      when: always
