@@ -1,21 +1,20 @@
 .deliver_ios: &deliver_ios
   stage: deliver
-  script:
-    - echo "Delivering ios app"
   tags:
     - docker
   image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
+  script:
+    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
+      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
+      --release-notes "${RELEASE_NOTES}"
 
 deliver_ios_dev:firebase:
   <<: *deliver_ios
   needs:
     - job: ios_build_dev
       artifacts: true
-  script:
-    #- cd $CI_PROJECT_DIR/ios
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}"
+  variables:
+    RELEASE_NOTES: 'Release - ${CI_COMMIT_BRANCH} - ${CI_COMMIT_MESSAGE}'
   only:
     - develop
   when: manual
@@ -25,11 +24,8 @@ deliver_ios_stg:firebase:
   needs:
     - job: ios_build_stg
       artifacts: true
-  script:
-    #- cd $CI_PROJECT_DIR/ios
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "SIT release"
+  variables:
+    RELEASE_NOTES: 'SIT release'
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-stg-\d+\.\d+\.\d+$/'
       when: always
@@ -39,11 +35,8 @@ deliver_ios_uat:firebase:
   needs:
     - job: ios_build_uat
       artifacts: true
-  script:
-    #- cd $CI_PROJECT_DIR/ios
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "UAT release"
+  variables:
+    RELEASE_NOTES: 'UAT release'
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-uat-\d+\.\d+\.\d+$/'
       when: always
@@ -53,11 +46,8 @@ deliver_ios_prod:firebase:
   needs:
     - job: ios_build_prod
       artifacts: true
-  script:
-    #- cd $CI_PROJECT_DIR/ios
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "Production release"
+  variables:
+    RELEASE_NOTES: 'Production release'
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
