@@ -1,35 +1,3 @@
-[16:07:19] [semantic-release] » ℹ  Running semantic-release version 24.2.1
-[16:07:19] [semantic-release] » ✔  Loaded plugin "verifyConditions" from "@semantic-release/changelog"
-[16:07:19] [semantic-release] » ✔  Loaded plugin "analyzeCommits" from "@semantic-release/commit-analyzer"
-[16:07:19] [semantic-release] » ✔  Loaded plugin "generateNotes" from "@semantic-release/release-notes-generator"
-[16:07:19] [semantic-release] » ✔  Loaded plugin "prepare" from "@semantic-release/changelog"
-[16:07:39] [semantic-release] » ⚠  Run automated release from branch release/prod on repository https://gitlab.proxym-group.net/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git in dry-run mode
-[16:07:42] [semantic-release] » ✔  Allowed to push to the Git repository
-[16:07:42] [semantic-release] » ℹ  Start step "verifyConditions" of plugin "@semantic-release/changelog"
-[16:07:42] [semantic-release] » ✔  Completed step "verifyConditions" of plugin "@semantic-release/changelog"
-[16:07:42] [semantic-release] » ℹ  Found git tag release-prod-1.0.21 associated with version 1.0.21 on branch release/prod
-[16:07:42] [semantic-release] » ℹ  Found 3 commits since last release
-[16:07:42] [semantic-release] » ℹ  Start step "analyzeCommits" of plugin "@semantic-release/commit-analyzer"
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  Analyzing commit: feat: 🎸 update readme
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  The release type for the commit is patch
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  Analyzing commit: feat: 🎸 update readme
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  The release type for the commit is patch
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  Analyzing commit: feat: 🎸 update readme
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  The release type for the commit is patch
-[16:07:42] [semantic-release] [@semantic-release/commit-analyzer] » ℹ  Analysis of 3 commits complete: patch release
-[16:07:42] [semantic-release] » ✔  Completed step "analyzeCommits" of plugin "@semantic-release/commit-analyzer"
-[16:07:42] [semantic-release] » ℹ  The next release version is 1.0.22
-[16:07:42] [semantic-release] » ℹ  Start step "generateNotes" of plugin "@semantic-release/release-notes-generator"
-[16:07:42] [semantic-release] » ✔  Completed step "generateNotes" of plugin "@semantic-release/release-notes-generator"
-[16:07:42] [semantic-release] » ⚠  Skip step "prepare" of plugin "@semantic-release/changelog" in dry-run mode
-[16:07:42] [semantic-release] » ⚠  Skip release-prod-1.0.22 tag creation in dry-run mode
-[16:07:42] [semantic-release] » ✔  Published release 1.0.22 on default channel
-[16:07:42] [semantic-release] » ℹ  Release note for version 1.0.22:
-## 1.0.22 (2025-01-08)
-
+## 1.0.23 (2025-01-08)
 ### Features
-
-    * 🎸 update readme 9d9d593
-    * 🎸 update readme b7d4dd3
-    * 🎸 update readme d86052d
-
+    * 🎸 update readme 4ed4c74
