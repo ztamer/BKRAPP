@@ -11,6 +11,7 @@
     - set -x
     - |
       NOTES_PREFIX=""
+      CHANGELOG_PATH="changelog.txt"
       ARTIFACT_PATH="android/app/build/outputs/apk/release/app-release.apk"
 
       if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
@@ -25,16 +26,20 @@
         NOTES_PREFIX="DEV release"
       fi
 
-      echo "NOTES_PREFIX: $NOTES_PREFIX"
-      echo "ARTIFACT_PATH: $ARTIFACT_PATH"
 
-      ls -l "$ARTIFACT_PATH"
+      if [[ -f "$CHANGELOG_PATH" ]]; then
+        echo "Using changelog.txt for release notes."
+        RELEASE_NOTES="$NOTES_PREFIX\n$(cat $CHANGELOG_PATH)"
+      else
+        echo "No changelog.txt found. Using prefix only."
+        RELEASE_NOTES="$NOTES_PREFIX"
+      fi
+
 
       firebase appdistribution:distribute "$ARTIFACT_PATH" \
         --app $FIREBASE_ANDROID_APP_ID \
         --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
-        --release-notes "${NOTES_PREFIX} ${CI_COMMIT_MESSAGE}" \
-        --debug
+        --release-notes "$RELEASE_NOTES"
 
 deliver_android:firebase:
   <<: *deliver_android

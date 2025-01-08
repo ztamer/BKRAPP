@@ -12,6 +12,7 @@ import {
 } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { useFocusEffect } from '@react-navigation/native';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
