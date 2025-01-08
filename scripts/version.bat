@@ -43,4 +43,5 @@ if %errorlevel% neq 0 (
     echo Error: semantic-release encountered an issue during tagging. Exiting script.
     exit /b %errorlevel%
 )
+del CHANGELOG.md
 echo Script completed successfully.
