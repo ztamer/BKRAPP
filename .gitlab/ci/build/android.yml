@@ -107,6 +107,7 @@ build:android-prod:
     paths:
       - android/app/build/outputs/bundle/release/Lime.aab
       - android/app/build/outputs/apk/release/app-release.apk
+      - changelog.txt
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
 # Commented Huawei build preserved
