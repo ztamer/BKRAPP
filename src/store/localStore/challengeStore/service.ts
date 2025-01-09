@@ -3,7 +3,6 @@ import {
   IApplicationContext,
   LoggerService,
 } from '@platform/rise-frontend-core';
-import { getTimezone } from '@/helpers/utils';
 import { ErrorResponse } from '@/types/schemas/types';
 
 export class ChallengeServices {
@@ -31,9 +30,6 @@ export class ChallengeServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -58,9 +54,6 @@ export class ChallengeServices {
           this.applicationContext.getApiConfig().AUTH.BIOMETRIC_ENROLL_PROCESS
             .START,
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -88,9 +81,6 @@ export class ChallengeServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )

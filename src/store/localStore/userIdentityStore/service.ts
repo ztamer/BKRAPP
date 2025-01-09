@@ -1,4 +1,3 @@
-import { getTimezone } from '@/helpers/utils';
 import { Document, ErrorResponse } from '@/types/schemas/types';
 import {
   ApiService,
@@ -36,9 +35,6 @@ export class UserIdentityServices {
             queryParams: {
               refresh: value,
             },
-            headers: {
-              Timezone: getTimezone(),
-            },
           },
         )
         .then((data: any) => {
@@ -63,11 +59,7 @@ export class UserIdentityServices {
           this.applicationContext.getApiConfig().PUBLIC.VALIFY
             .GET_VALIFY_CONFIG,
           {},
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: any) => {
           resolve(data);
@@ -93,9 +85,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -145,9 +134,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -174,9 +160,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -203,9 +186,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             queryParams: {
               uuid: value,
             },
@@ -235,9 +215,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -264,9 +241,6 @@ export class UserIdentityServices {
             ...value,
           },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             showLoader: true,
           },
         )
@@ -289,9 +263,6 @@ export class UserIdentityServices {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(this.applicationContext.getApiConfig().PUBLIC.FAQS.GET_FAQS, {
-          headers: {
-            Timezone: getTimezone(),
-          },
           showLoader: true,
         })
         .then((data: any) => {
