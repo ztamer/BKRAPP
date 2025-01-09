@@ -10,7 +10,7 @@ import { moderateScale } from '@/helpers/dim';
 import { BaseText, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';
 import { useTranslation } from 'react-i18next';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, formatNumber } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export type IntrestRateContentProps = {
@@ -44,33 +44,45 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     {
       label: t('process:LOAN_DETAILS.ADMIN_FEE'),
       value: t('loan:LOAN_PERCENTAGE_AMOUNT', {
-        percentage: parseFloat(factorMapper?.FEES_PERCENTAGE) * 100,
+        percentage: isRTL
+          ? formatNumber(parseFloat(factorMapper?.FEES_PERCENTAGE) * 100)
+          : parseFloat(factorMapper?.FEES_PERCENTAGE) * 100,
       }),
     },
     {
       label: t('loan:LATE_PAYMENT'),
       value: t('loan:LATE_INSTALLMENT', {
-        installment: parseFloat(factorMapper?.LPFP) * 100,
+        installment: isRTL
+          ? formatNumber(parseFloat(factorMapper?.LPFP) * 100)
+          : parseFloat(factorMapper?.LPFP) * 100,
       }),
     },
     {
       label: t('loan:EARLY_STATEMENT_FEE'),
       value: factorMapper?.ESF
         ? t('loan:STANDING_PRINCIPAL', {
-            percentage: parseInt(factorMapper?.ESF, 10),
+            percentage: isRTL
+              ? formatNumber(parseInt(factorMapper?.ESF, 10))
+              : parseInt(factorMapper?.ESF, 10),
           })
         : 0,
     },
     {
       label: t('loan:CLEARANCE_LETTER'),
       value: `${t('loan:EGP')} ${
-        formatCurrency(parseFloat(factorMapper?.CL), true) ?? 0
+        isRTL
+          ? formatNumber(parseFloat(factorMapper?.CL))
+          : formatCurrency(parseFloat(factorMapper?.CL), true) ??
+            formatNumber(0)
       }`,
     },
     {
       label: t('loan:LIABILITY_LETTER'),
       value: `${t('loan:EGP')} ${
-        formatCurrency(parseFloat(factorMapper?.LL), true) ?? 0
+        isRTL
+          ? formatNumber(parseFloat(factorMapper?.LL))
+          : formatCurrency(parseFloat(factorMapper?.LL), true) ??
+            formatNumber(0)
       }`,
     },
   ];
@@ -132,7 +144,7 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
                       fonts.bold,
                       fonts.size_15,
                       {
-                        textAlign: 'left',
+                        textAlign: isRTL ? 'right' : 'left',
                         color: '#2C2C2C',
                         width: '50%',
                       },
