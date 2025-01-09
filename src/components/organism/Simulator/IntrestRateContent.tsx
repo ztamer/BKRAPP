@@ -38,7 +38,12 @@ const IntrestRateContent: FC<IntrestRateContentProps> = ({ handleClose }) => {
     // TODO (MRM) : Change the interest rate with the new lookup value
     {
       label: t('loan:SimulatorScreen.bottom_sheet.interest_rate'),
-      value: factorMapper?.Ir ?? t('loan:PER_ANNUM'),
+      value:
+        factorMapper?.Ir ??
+        t('loan:PER_ANNUM', {
+          from: isRTL ? formatNumber(30) : 30,
+          to: isRTL ? formatNumber(40) : 40,
+        }),
       subtext: t('loan:CUSTOMER_PROFILE'),
     },
     {
