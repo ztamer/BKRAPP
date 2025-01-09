@@ -8,11 +8,12 @@ import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import LoanDetailsItem from './components/LoanDetails';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import { useTranslation } from 'react-i18next';
-import { isRTL } from '@/helpers/utils';
 import AccordionWithButton from '@/components/organism/AccordionWithButton';
 import { BaseText, TextVariant } from '@/components/atoms/BaseText/BaseText';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export default function SupportingDocumentsUnderReview() {
+  const { isRTL } = useLanguageOrientation();
   const { layout, gutters } = useTheme();
   const { t } = useTranslation('process');
 

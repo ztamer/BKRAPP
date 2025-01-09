@@ -19,7 +19,7 @@ import { useTheme } from '@/theme';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { FormikProvider, useFormik } from 'formik';
-import {
+import React, {
   Dispatch,
   FC,
   memo,
@@ -27,7 +27,6 @@ import {
   SetStateAction,
   useCallback,
   useEffect,
-  useMemo,
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -84,6 +83,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     lastAcademicYearId,
     lastMerchantBranchId,
     defaultAcademicYears,
+    lastYearSchoolOptions,
     fetchSchoolsList,
     handleLastYearSchoolSelection,
     handleLastEducationLevelSelection,
@@ -119,17 +119,6 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     form_dependent_dependent_last_name,
     form_dependent_studentId,
   } = initialValues;
-
-  const lastYearSchoolOptions = useMemo(
-    () =>
-      schoolsList
-        ? schoolsList?.map(item => ({
-            value: item.id,
-            key: isRTL ? item.branchNameAr : item.branchNameEn,
-          }))
-        : [],
-    [schoolsList],
-  );
 
   const handleLastYearSchoolChange = useCallback(
     (value: { en: string; ar: string }) => {
@@ -317,7 +306,11 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
         setLastMerchantBranchIdError(undefined);
       }, 1000);
     }
-  }, [formik.touched.lastMerchantBranchId, formik.errors.lastMerchantBranchId]);
+  }, [
+    formik.touched.lastMerchantBranchId,
+    formik.errors.lastMerchantBranchId,
+    lastMerchantBranchIdError,
+  ]);
 
   useEffect(() => {
     if (formik.touched.lastAcademicYearId && formik.errors.lastAcademicYearId) {
@@ -329,7 +322,11 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
         setLastAcademicYearIdError(undefined);
       }, 1000);
     }
-  }, [formik.touched.lastAcademicYearId, formik.errors.lastAcademicYearId]);
+  }, [
+    formik.touched.lastAcademicYearId,
+    formik.errors.lastAcademicYearId,
+    lastAcademicYearIdError,
+  ]);
 
   const formSection = (
     <FormikProvider value={formik}>

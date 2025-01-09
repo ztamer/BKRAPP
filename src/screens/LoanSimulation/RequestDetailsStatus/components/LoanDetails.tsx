@@ -6,7 +6,7 @@ import {
   I18nManager,
 } from 'react-native';
 import React, { useRef } from 'react';
-import { formatCurrency, isRTL } from '@/helpers/utils';
+import { formatCurrency } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import {
   getCalculatorSelector,
@@ -23,15 +23,18 @@ import { Modals } from '@/enums/Pages';
 import { BaseText } from '@/components/atoms';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export default function LoanDetailsItem() {
-  const { colors } = useTheme();
-  const loanRequest = useSelector(getLoanRequestSelector);
-  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
+  const { layout, gutters, fonts, colors } = useTheme();
+  const { t } = useTranslation(['process', 'loan']);
+  const { isRTL } = useLanguageOrientation();
+
   const TotalAmountModalRef = useRef<BottomSheetModal>(null);
   const infoModalRef = useRef<BottomSheetModal>(null);
-  const { layout, gutters, fonts } = useTheme();
-  const { t } = useTranslation(['process', 'loan']);
+
+  const loanRequest = useSelector(getLoanRequestSelector);
+  const calculatorConfigSelecor = useSelector(getCalculatorSelector);
 
   const amountApplied: number = loanRequest?.principalApprovedAmount ?? 0;
   const adminFeesAmount: number = loanRequest?.adminFeesAmount ?? 0;

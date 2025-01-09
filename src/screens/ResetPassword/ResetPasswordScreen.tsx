@@ -103,7 +103,7 @@ function ResetPasswordScreen({
                 onChangeText={(newMob: string) => {
                   form.setFieldValue(
                     'mobileNumber',
-                    //eslint-disable-next-line
+                    // eslint-disable-next-line no-useless-escape
                     newMob.replace(/[.,\-]/g, ''),
                   );
                 }}

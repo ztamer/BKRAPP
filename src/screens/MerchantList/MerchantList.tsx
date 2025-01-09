@@ -118,37 +118,34 @@ const MerchantList = ({
 }: ApplicationScreenProps<Pages.MERCHANT_LIST>) => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['common', 'home']);
+  const { common, colors, layout, gutters, borders, backgrounds } = useTheme();
 
   const areasRef = useRef();
   const citiesRef = useRef();
   const educationalSystemRef = useRef();
-  const [selectedCriteria, setSelectedCriteria] = useState<string>(
-    SortingCriteria.AtoZ,
-  );
-  const { common, colors, layout, gutters, borders, backgrounds } = useTheme();
   const filterModalRef = useRef<BottomSheetModal>(null);
-
   const scrollRef = useRef<FlashList<any>>(null);
 
   const merchantCategory: IMerchantType | undefined =
     route.params?.merchantCategory;
+
+  const [selectedCriteria, setSelectedCriteria] = useState<string>(
+    SortingCriteria.AtoZ,
+  );
   const [title, setTitle] = useState<string>('');
-
   const [curuclim, setCurculm] = useState<string | undefined>(undefined);
-
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
-
   const [selectedSystem, setSelectedSystem] = useState<number>(0);
   const [educationalSystem, setEducationalSystem] = useState<
     EducationalSystem[] | null
   >(null);
-
   const [universitiesListState, setUniversitiesListListState] = useState<
     MerchantBranchDto[] | never[]
   >([]);
   const [merchantFilterState, setMerchantFilterState] = useState<
     MerchantBranchDto[] | never[]
   >([]);
+
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
   const currentMerchantPage = useSelector(selectMerchantPage);

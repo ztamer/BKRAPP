@@ -4,9 +4,10 @@ import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import duration from 'dayjs/plugin/duration';
-import { clamp, isRTL } from '@/helpers/utils';
+import { clamp } from '@/helpers/utils';
 import { Languages } from '@/enums/Languages';
 import preParsePostFormat from 'dayjs/plugin/preParsePostFormat';
+import i18next from 'i18next';
 
 require('dayjs/locale/ar');
 require('dayjs/locale/en');
@@ -18,6 +19,7 @@ dayjs.extend(duration);
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+const isRTL = i18next.language === Languages.AR;
 const defaultFormat = isRTL ? 'YYYY/MM/DD' : 'DD/MM/YYYY'; // Output: "24/07/2023"
 const defaultFormatWithTime = isRTL
   ? 'YYYY/MM/DD - HH:mm'

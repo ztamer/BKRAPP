@@ -204,5 +204,5 @@ export default memo(FormIo, (prev, curr) =>
   curr.taskForm.name === OnboardingForms.PAYMENT_PLAN
     ? false
     : _.isEqual(prev.taskForm, curr.taskForm) &&
-      _.isEqual(prev.submission, curr.submission),
+      _.isEqual(prev.submission?.data, curr.submission?.data),
 );

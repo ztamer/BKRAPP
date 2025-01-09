@@ -4,15 +4,17 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next'; // Import i18n hook
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
-import { isRTL } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const RequestDetailsItem = ({
   customStyles,
 }: {
   customStyles?: StyleProp<ViewStyle>;
 }) => {
+  const { isRTL } = useLanguageOrientation();
   const { t } = useTranslation('process');
   const { layout } = useTheme();
+
   const currentLoanRequest = useSelector(getLoanRequestSelector);
 
   const formatDate = (date: any) => {

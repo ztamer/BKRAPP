@@ -8,14 +8,16 @@ import { useSelector } from 'react-redux';
 import SupportingDocs from '../SupportingDocs/SupportingDocs';
 import RequestDetailsItem from './components/RequestDetailsItem';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { formatCurrency, isRTL } from '@/helpers/utils';
+import { formatCurrency } from '@/helpers/utils';
 import { useTranslation } from 'react-i18next';
 import useRequestDetailsMethods from './hooks/useRequestDetailsMethods';
 import { Pages } from '@/enums/Pages';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export default function RequestDetailsDocumented({ navigation }: any) {
   const { fonts, layout, gutters } = useTheme();
   const { t } = useTranslation('process');
+  const { isRTL } = useLanguageOrientation();
 
   const currentLoanRequest = useSelector(getLoanRequestSelector);
 
