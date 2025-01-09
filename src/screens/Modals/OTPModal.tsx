@@ -183,7 +183,11 @@ const OTPModal = () => {
                     );
                   }}>
                   <BaseText
-                    style={[fonts.textUnderLine, fonts.primary, { width: 450 }]}
+                    style={[
+                      fonts.textUnderLine,
+                      fonts.primary,
+                      { width: moderateScale(450) },
+                    ]}
                     weight={TextWeight.Bold}
                     variant={TextVariant.XM}>
                     {isMobileEdit

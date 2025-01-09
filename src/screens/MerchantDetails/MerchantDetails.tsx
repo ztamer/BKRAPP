@@ -402,7 +402,11 @@ const MerchantDetailsScreen: FC<
                 layout.fullWidth,
                 isRTL && layout.rowReverse,
               ]}>
-              <View style={[gutters.marginHorizontal_10, { width: 250 }]}>
+              <View
+                style={[
+                  gutters.marginHorizontal_10,
+                  { width: moderateScale(250) },
+                ]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
                   {isRTL
                     ? merchantBranchDetails?.nameAr
