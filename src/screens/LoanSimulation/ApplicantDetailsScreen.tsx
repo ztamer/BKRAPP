@@ -560,7 +560,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
         <BaseText
           variant={TextVariant.S}
           textAlign={'center'}
-          style={gutters.marginTop_10}>
+          style={gutters.marginTop_20}>
           {t('Email verification will be required.')}
         </BaseText>
       </View>

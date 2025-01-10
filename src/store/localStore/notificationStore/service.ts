@@ -1,5 +1,4 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
-import { getTimezone } from '@/helpers/utils';
 import { NotificationPayload } from './types';
 
 /**
@@ -25,9 +24,6 @@ export class NotificationServices {
             .GET_NOTIFICATION_HISTORY,
           undefined,
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             queryParams: {
               ...payload,
             },
@@ -49,9 +45,6 @@ export class NotificationServices {
           this.applicationContext.getApiConfig().NOTIFICATIONS.UPDATE_ALL_READ,
           undefined,
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             queryParams: {
               ...payload,
             },
@@ -75,11 +68,7 @@ export class NotificationServices {
           {
             ...payload,
           },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: any) => {
           resolve(data);

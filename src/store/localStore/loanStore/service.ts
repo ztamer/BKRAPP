@@ -1,4 +1,3 @@
-import { getTimezone } from '@/helpers/utils';
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import {
   DetailedFinanceRequest,
@@ -79,11 +78,7 @@ export class LoanServices {
           {
             ...value,
           },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: any) => {
           resolve(data);
@@ -121,11 +116,7 @@ export class LoanServices {
           {
             ...value,
           },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: any) => {
           resolve(data);
