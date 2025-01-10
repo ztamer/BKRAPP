@@ -1,3 +1,31 @@
-## 1.0.23 (2025-01-08)
-### Features
-    * 🎸 update readme 4ed4c74
+Require stack:
+- C:\fabmisr-digital-solution-mobile\noop.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)
+    at resolveFileName (C:\fabmisr-digital-solution-mobile\node_modules\resolve-from\index.js:29:39)
+    at resolveFrom (C:\fabmisr-digital-solution-mobile\node_modules\resolve-from\index.js:43:9)
+    at module.exports (C:\fabmisr-digital-solution-mobile\node_modules\resolve-from\index.js:46:47)
+    at loadPlugin (file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/plugins/utils.js:59:54)
+    at file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/plugins/index.js:18:43
+    at async default (file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/plugins/index.js:14:7)
+    at async default (file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/get-config.js:92:30)
+    at async Module.default (file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/index.js:274:34)
+    at async default (file:///C:/fabmisr-digital-solution-mobile/node_modules/semantic-release/cli.js:55:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'C:\\fabmisr-digital-solution-mobile\\noop.js' ]
+}
+Error: Cannot find module '@semantic-release/changelog'
+Require stack:
+- C:\fabmisr-digital-solution-mobile\noop.js
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)[39m
+    at resolveFileName [90m(C:\fabmisr-digital-solution-mobile\[39mnode_modules\[4mresolve-from[24m\index.js:29:39[90m)[39m
+    at resolveFrom [90m(C:\fabmisr-digital-solution-mobile\[39mnode_modules\[4mresolve-from[24m\index.js:43:9[90m)[39m
+    at module.exports [90m(C:\fabmisr-digital-solution-mobile\[39mnode_modules\[4mresolve-from[24m\index.js:46:47[90m)[39m
+    at loadPlugin [90m(file:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/plugins/utils.js:59:54[90m)[39m
+    at [90mfile:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/plugins/index.js:18:43
+    at async default [90m(file:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/plugins/index.js:14:7[90m)[39m
+    at async default [90m(file:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/get-config.js:92:30[90m)[39m
+    at async Module.default [90m(file:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/index.js:274:34[90m)[39m
+    at async default [90m(file:///C:/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/cli.js:55:5[90m)[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: [ [32m'C:\\fabmisr-digital-solution-mobile\\noop.js'[39m ]
+}
