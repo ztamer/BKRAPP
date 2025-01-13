@@ -18,7 +18,7 @@ import {
 import { getI18n } from 'react-i18next';
 import { Platform } from 'react-native';
 import { Pages } from '@/enums/Pages';
-import { getNestedObject, isIOS } from '@/helpers/utils';
+import { getNestedObject, getTimezone, isIOS } from '@/helpers/utils';
 import { navigationRef } from '@/navigators/utils';
 import activeModules from '@/store/modules';
 import _ from 'lodash';
@@ -36,6 +36,38 @@ class GlobalApplicationContext
   extends ApplicationContext
   implements IApplicationContext
 {
+  //@ts-ignore-newt-line
+  constructor(apiConfigs, loaderService, coreRoleManagementService) {
+    super();
+    this.initializeInterceptor(
+      //@ts-ignore-newt-line
+      apiConfigs,
+      loaderService,
+      coreRoleManagementService,
+    );
+  }
+
+  getHeaders() {
+    const headers = {
+      Timezone: getTimezone(),
+    };
+    return headers;
+  }
+
+  /**
+   * added for sending timezone headers in all requests only from one place rather than in every invoke call in services
+   * needed to patch platfom core in order to send fab headers
+   */
+  initializeInterceptor() {
+    //@ts-ignore-newt-line
+    this.setRequestInterceptor(request => {
+      request.headers = {
+        ...request.headers,
+        ...this.getHeaders(),
+      };
+    });
+  }
+
   globalState = MainModule.GlobalState.getInstance(this, activeModules);
 
   private disableOtpChallengeErrorInternal = false;

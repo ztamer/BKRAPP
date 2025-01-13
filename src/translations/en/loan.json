@@ -272,7 +272,7 @@
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
   "education_level": "Education Level",
   "school_year": "School Year",
-  "PER_ANNUM": "30% - 40% per annum",
+  "PER_ANNUM": "{{from}}% - {{to}}% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
   "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% of loan amount",
   "LATE_PAYMENT": "Late payment fee",

@@ -32,6 +32,7 @@ import { InfoIcon } from '@/components/atoms/Icons';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
+import { isIOS } from '@/helpers/utils';
 
 const CalculatorSection = ({
   children,
@@ -360,12 +361,12 @@ const NativeLoanSimulator = ({
                   },
                   container: {
                     backgroundColor: '#F9FBEA',
-                    padding: 0,
+                    padding: isIOS ? 10 : 0,
                   },
                   text: {
                     fontSize: 32,
                     padding: 0,
-                    lineHeight: 40,
+                    lineHeight: isIOS ? 30 : 40,
                     color: '#2C2C2C',
                     fontFamily: isRTL
                       ? FontFamilyTypeAR.primaryBold
