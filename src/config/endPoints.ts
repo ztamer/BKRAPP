@@ -155,6 +155,10 @@ export const APIS = {
       },
     },
     LOOKUPS: {
+      url: `${API_BASIC_URL.PUBLIC_API}lookups`,
+      method: 'GET',
+    },
+    LOOKUPS_EAGER: {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
