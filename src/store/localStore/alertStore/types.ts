@@ -19,6 +19,7 @@ export type ErrorMessagePayload = {
   businessCode?: string;
   type: ErrorMsgTypes;
   isBottomSheet?: boolean;
+  bottomSheetHeight?: string | number;
   header?: {
     errorMsg?: string;
   };

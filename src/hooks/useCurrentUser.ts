@@ -42,6 +42,7 @@ export const useCurrentUser = (logoutOnInit = false) => {
   const isUserAuthenticated: boolean | undefined = useSelector(
     AuthModule.selectors.getIsLoggedInSelector,
   );
+
   const isAuthLoading: boolean | undefined = useSelector(
     AuthModule.selectors.getAuthLoadingSelector,
   );

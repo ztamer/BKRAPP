@@ -9,6 +9,7 @@ import {
   SecretQuestionModule,
   TransferModule,
   ChallengesModule,
+  FingerPrintModule,
 } from '@retail/rise-frontend-state-management';
 import {
   AlertModule,
@@ -47,6 +48,7 @@ const activeModules = [
   PaymentCardsModule.PaymentCardsModuleInstance,
   AuthLocalModule.AuthLocalModuleInstance,
   NotificationsModule.NotificationModuleInstance,
+  FingerPrintModule.moduleInstance,
 ];
 
 export default activeModules;

@@ -1,4 +1,5 @@
 import {
+  CLEAR_LOCAL_FINGER_PRINT_CHALLENGE,
   CLEAR_RESET_PASSWORD,
   CLEAR_RESUME_PASSWORD_RESET,
   RESET_PASSWORD_ERROR,
@@ -7,6 +8,8 @@ import {
   RESUME_PASSWORD_RESET_ERROR,
   RESUME_PASSWORD_RESET_REQUEST,
   RESUME_PASSWORD_RESET_SUCCESS,
+  START_LOCAL_FINGER_PRINT_CHALLENGE,
+  STOP_LOCAL_FINGER_PRINT_CHALLENGE,
 } from './constant';
 import { ResetPasswordPayload, ResumeResetPassPayload } from './types';
 
@@ -46,4 +49,16 @@ export const clearResetPasswordAction = () => ({
 
 export const clearResumeResetPasswordAction = () => ({
   type: CLEAR_RESUME_PASSWORD_RESET,
+});
+
+export const startLocalFingerPrintAction = () => ({
+  type: START_LOCAL_FINGER_PRINT_CHALLENGE,
+});
+
+export const stopLocalFingerPrintAction = () => ({
+  type: STOP_LOCAL_FINGER_PRINT_CHALLENGE,
+});
+
+export const clearLocalFingerPrintAction = () => ({
+  type: CLEAR_LOCAL_FINGER_PRINT_CHALLENGE,
 });

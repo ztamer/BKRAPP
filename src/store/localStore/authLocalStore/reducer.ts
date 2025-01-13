@@ -2,6 +2,7 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  CLEAR_LOCAL_FINGER_PRINT_CHALLENGE,
   CLEAR_RESET_PASSWORD,
   CLEAR_RESUME_PASSWORD_RESET,
   RESET_PASSWORD_ERROR,
@@ -10,6 +11,8 @@ import {
   RESUME_PASSWORD_RESET_ERROR,
   RESUME_PASSWORD_RESET_REQUEST,
   RESUME_PASSWORD_RESET_SUCCESS,
+  START_LOCAL_FINGER_PRINT_CHALLENGE,
+  STOP_LOCAL_FINGER_PRINT_CHALLENGE,
 } from './constant';
 
 const initialState = {
@@ -17,6 +20,7 @@ const initialState = {
   loading: false,
   resetPasswordResponse: null,
   resumeResetPasswordResponse: null,
+  fingerPrintChallengeLocal: false,
 };
 
 export const authLocalReducer = produce(
@@ -24,6 +28,15 @@ export const authLocalReducer = produce(
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;
     switch (action.type) {
+      case START_LOCAL_FINGER_PRINT_CHALLENGE:
+        draft.fingerPrintChallengeLocal = true;
+        break;
+
+      case STOP_LOCAL_FINGER_PRINT_CHALLENGE:
+      case CLEAR_LOCAL_FINGER_PRINT_CHALLENGE:
+        draft.fingerPrintChallengeLocal = false;
+        break;
+
       case RESET_PASSWORD_REQUEST:
         draft.loading = true;
         break;

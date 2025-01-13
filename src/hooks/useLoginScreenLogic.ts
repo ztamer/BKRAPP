@@ -15,6 +15,7 @@ import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
+import { startLocalFingerPrintAction } from '@/store/localStore/authLocalStore/action';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
@@ -108,8 +109,15 @@ export function useLoginScreenLogic() {
         ) {
           dispatch(AuthModule.actions.clearKeycloakLogin());
         }
+        if (
+          result &&
+          result.type === 'success' &&
+          result.url === 'mob://bio-auth'
+        ) {
+          dispatch(startLocalFingerPrintAction());
+        }
         if (isIOS && result) {
-          return await Linking.openURL(result?.url as string);
+          return await Linking.openURL((result as any)?.url as string);
         }
         return result;
 
