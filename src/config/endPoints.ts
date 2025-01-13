@@ -66,6 +66,12 @@ export const APIS = {
         method: 'POST',
       },
     },
+    FINGER_PRINT: {
+      START_LOGIN: {
+        url: `${API_BASIC_URL.PUBLIC_API}login/biometric/start`,
+        method: 'POST',
+      },
+    },
   },
   CHALLENGE: {
     SECURED: {
@@ -102,6 +108,28 @@ export const APIS = {
           method: 'GET',
           useMock: false,
         },
+      },
+    },
+    FINGER_PRINT: {
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}biometric/validate`,
+        method: 'POST',
+      },
+      SECURE: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/validate`,
+        method: 'POST',
+      },
+    },
+  },
+  FINGER_PRINT: {
+    ENROLL: {
+      START: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/start`,
+        method: 'POST',
+      },
+      VALIDATE: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/validate`,
+        method: 'POST',
       },
     },
   },
