@@ -145,8 +145,8 @@ class GlobalApplicationContext
     }
 
     if (
-      (response?.status === 401 && !url?.includes('/logout')) ||
-      url?.includes('/login')
+      response?.status === 401 &&
+      (!url?.includes('/logout') || url?.includes('/login'))
     ) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 

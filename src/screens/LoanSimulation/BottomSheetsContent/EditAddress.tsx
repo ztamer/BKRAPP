@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import useTimeout from '@/hooks/useTimeout';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { normalizeArabicString } from '@/helpers/utils';
 
 interface SelectProps {
   name: string;
@@ -218,6 +219,7 @@ const EditAddress: FC<EditAddressProps> = ({
       value: area?.value,
     })),
   }));
+
   const validationSchema = Yup.object().shape({
     governorate: Yup.string().required(t('Governorate is required')),
     policeStation: Yup.string().required(t('Area is required')),
@@ -256,7 +258,8 @@ const EditAddress: FC<EditAddressProps> = ({
   };
 
   return (
-    <View style={[layout.fullWidth, layout.fullHeight]}>
+    <View
+      style={[layout.fullWidth, layout.fullHeight, { paddingBottom: '10%' }]}>
       <Formik
         initialValues={{
           governorate: defaultGov ?? '',
@@ -297,8 +300,10 @@ const EditAddress: FC<EditAddressProps> = ({
                 optionList={
                   citiesList?.find(
                     (city: any) =>
-                      city?.value === values.governorate ||
-                      city?.value === defaultGov,
+                      normalizeArabicString(city?.value) ===
+                        normalizeArabicString(values.governorate) ||
+                      normalizeArabicString(city?.value) ===
+                        normalizeArabicString(defaultGov),
                   )?.areas
                 }
                 onChange={val =>

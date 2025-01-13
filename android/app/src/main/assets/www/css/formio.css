@@ -81,8 +81,12 @@ body {
     border-radius: 12px;
     display: flex;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
-    padding: 13 0 20 0;
+    padding: 13 15 20 0;
     color: #BEBEBE;
+}
+
+[dir="rtl"] .input-group .input-group-append .input-group-text {
+    padding: 13 0 20 15;
 }
 
 .mt-20 {
