@@ -1,10 +1,3 @@
-## 1.0.24 (2025-01-10)
-### Bug Fixes
-    * 🐛 adding moderate scale to widht values f3ab9d7
-    * 🐛 fixiing text amount not correctly aligned 418d46f
-    * 🐛 fixing number format and textalignmnet in intrest rate 49f9bf8
-    * 🐛 fixing otp and merchant details 2a33177
-    * 🐛 formatting number to arabic 047f4b2
-    * 🐛 handle null KEYSTORE_PATH in build.gradle 4ba2bff
+## 1.0.25 (2025-01-13)
 ### Features
-    * 🎸 add timezone header (interceptor) e7deb2b
+    * 🎸 android splash add screen reader label 283f58a
