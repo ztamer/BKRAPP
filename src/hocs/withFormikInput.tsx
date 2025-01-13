@@ -73,7 +73,7 @@ const withFormikInput = <P extends TextProps>(
         {meta.touched && meta.error ? (
           <View
             style={{
-              flexDirection: 'row',
+              flexDirection: isRTL ? 'row-reverse' : 'row',
               marginTop: 2,
               columnGap: 5,
               alignItems: 'center',

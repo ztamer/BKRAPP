@@ -14,8 +14,8 @@ import Animated, { EntryExitTransition } from 'react-native-reanimated';
 
 import { TickIcon } from '@/components/atoms/Icons';
 import { TestIDs } from '@/enums/TestIDs';
-import { isRTL } from '@/helpers/utils';
 import { useTheme } from '@/theme';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type CheckBoxProps = {
   selected: boolean;
@@ -45,6 +45,7 @@ const CheckBox = ({
   };
 
   const { fonts, common, backgrounds, layout, gutters, colors } = useTheme();
+  const { isRTL } = useLanguageOrientation();
   const styles = StyleSheet.create({
     label: {
       width: Dim.getHorizontalDimension(labelWidth || 200),

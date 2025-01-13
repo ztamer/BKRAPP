@@ -3,11 +3,9 @@ import { Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
 import i18n from '../translations';
 import { CURRENCY } from '@/enums/Currencies';
-import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 
 const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
-export const isRTL = i18next.language === Languages.AR;
 export const isIOS = Platform.OS === 'ios';
 export const arrayOfNumbers = (length: number) =>
   Array.from({ length }, (_, i) => i);
@@ -53,8 +51,10 @@ export const formatDate = (inputDate: string) => {
   return `${paddedMonth}/${paddedDay}/${year}`;
 };
 
-export const formatTimeStamp = (timestamp: number) => {
-  return moment(timestamp).format('DD MMM YYYY');
+export const formatTimeStamp = (timestamp: number, isRTL?: boolean) => {
+  return moment(timestamp)
+    .locale(isRTL ? Languages.AR : Languages.EN)
+    .format('DD MMM YYYY');
 };
 
 export const generateRandomString = (length: number) => {
@@ -127,14 +127,33 @@ export function formatCurrency(
   amount: number | undefined | null,
   hideCurrency?: boolean,
 ) {
-  if (typeof amount !== 'number') return 'N/A';
-  return new Intl.NumberFormat(i18n.language, {
-    style: hideCurrency ? 'decimal' : 'currency',
-    currency: CURRENCY.EGP,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(Math.floor(amount));
+  try {
+    if (typeof amount !== 'number') return 'N/A';
+    return new Intl.NumberFormat(i18n.language, {
+      style: hideCurrency ? 'decimal' : 'currency',
+      currency: CURRENCY.EGP,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(Math.floor(amount));
+  } catch (error) {
+    console.error('error formatCurrency ', error);
+    return amount;
+  }
 }
+
+export function formatNumber(amount: number) {
+  try {
+    return new Intl.NumberFormat(i18n.language, {
+      style: 'decimal',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch (error) {
+    console.error('error formatNumber ', error);
+    return amount;
+  }
+}
+
 type ExtractedParts = {
   prefix: string;
   number: number;

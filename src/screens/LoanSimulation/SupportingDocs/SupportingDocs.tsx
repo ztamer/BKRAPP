@@ -12,12 +12,14 @@ import { SectionList, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import SingleSupportingDocItem from './SingleSupportingDocItem';
 import AccordionWithButton from '@/components/organism/AccordionWithButton';
-import { isRTL } from '@/helpers/utils';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const SupportingDocs: FC = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation(['loan']);
   const { gutters, fonts, layout } = useTheme();
+  const { isRTL } = useLanguageOrientation();
+
   const currentLoanRequest: Loan = useSelector(getLoanRequestSelector);
   const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
 

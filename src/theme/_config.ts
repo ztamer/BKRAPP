@@ -1,7 +1,6 @@
 import { DarkTheme } from '@react-navigation/native';
-
 import type { ThemeConfiguration } from '@/types/theme/config';
-import FontFamily from '@/enums/FontFamily';
+import { FontFamilyTypeEN, FontFamilyTypeAR } from '@/enums/FontFamily';
 
 const colorsLight = {
   red400: '#F1E0DA',
@@ -80,11 +79,16 @@ const sizes = [
 ] as const;
 
 const fontFamilies = {
-  light: FontFamily.primaryLight,
-  regular: FontFamily.primary,
-  bold: FontFamily.primaryBold,
-  medium: FontFamily.primaryMedium,
-  semiBold: FontFamily.primarySemiBold,
+  light: FontFamilyTypeEN.primaryLight,
+  regular: FontFamilyTypeEN.primary,
+  bold: FontFamilyTypeEN.primaryBold,
+  medium: FontFamilyTypeEN.primaryMedium,
+  semiBold: FontFamilyTypeEN.primarySemiBold,
+  lightAR: FontFamilyTypeAR.primaryLight,
+  regularAR: FontFamilyTypeAR.primary,
+  boldAR: FontFamilyTypeAR.primaryBold,
+  mediumAR: FontFamilyTypeAR.primaryMedium,
+  semiBoldAR: FontFamilyTypeAR.primarySemiBold,
 } as const;
 
 export const config = {
@@ -93,7 +97,6 @@ export const config = {
     colors: colorsLight,
     families: fontFamilies,
   },
-
   gutters: sizes,
   backgrounds: colorsLight,
   borders: {

@@ -35,7 +35,8 @@
     "ios:uat": "yarn env:uat && yarn ios",
     "ios:prod": "yarn env:prod && yarn ios",
     "ios:qa": "yarn env:qa && yarn ios",
-    "open:apk:debug": " cd ./android/app/build/outputs/apk/debug && explorer ."
+    "open:apk:debug": " cd ./android/app/build/outputs/apk/debug && explorer .",
+    "deploy": "cmd /c scripts\\version.bat"
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^4",

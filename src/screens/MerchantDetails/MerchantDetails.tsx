@@ -29,7 +29,7 @@ import {
 } from '@/types/schemas/merchant';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import i18next from 'i18next/index';
-import { FC, useEffect, useRef, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -57,6 +57,8 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useMerchantSelects from '@/hooks/useMerchantSelects';
+import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
+import { LoanRequest } from '@/types/schemas/loan';
 
 export const getInactiveLoanForm = async (
   dispatch: Dispatch<any>,
@@ -162,6 +164,10 @@ const MerchantDetailsScreen: FC<
 
   const scrollViewRef = useRef<ScrollView>(null);
 
+  const loanRequest: LoanRequest | undefined = useSelector(
+    getLoanRequestSelector,
+  );
+
   const {
     selectedAcademicLevel,
     merchantBranchDetails,
@@ -247,11 +253,24 @@ const MerchantDetailsScreen: FC<
 
     if (isUserDeviceActive && !isUserAuthenticated) {
       startKeyClockLogin();
+      return;
     }
 
-    //when uncommenting this, add "return" to if (isUserDeviceActive && !isUserAuthenticated) block
+    if (!loanRequest) {
+      //added when user unblocked
+      getInactiveLoanForm(dispatch, isUserAuthenticated);
+      dispatch(setSelectedMerchantAction(selectedMerchantAction));
+      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+        previousScreenName:
+          i18next.language === Languages.AR
+            ? merchantBranchDetails?.displayNameAr
+            : merchantBranchDetails?.displayNameEn,
+      });
+    }
+
+    // when uncommenting this, add "return" to above block
     // if (isUserDeviceActive && isUserAuthenticated) {
-    //     navigation.navigate(Pages.HOME_SCREEN);
+    //   navigation.navigate(Pages.HOME_SCREEN);
     // }
   };
 
@@ -383,7 +402,11 @@ const MerchantDetailsScreen: FC<
                 layout.fullWidth,
                 isRTL && layout.rowReverse,
               ]}>
-              <View style={[gutters.marginHorizontal_10]}>
+              <View
+                style={[
+                  gutters.marginHorizontal_10,
+                  { width: moderateScale(250) },
+                ]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
                   {isRTL
                     ? merchantBranchDetails?.nameAr

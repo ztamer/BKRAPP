@@ -29,26 +29,27 @@ import {
 import { useSelector } from 'react-redux';
 import LoanDetailsItem from './components/LoanDetails';
 import { useTranslation } from 'react-i18next';
-import { isRTL } from '@/helpers/utils';
 import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
 import RequestDetailsAccordion from './RequestDetailsAccordion';
 import { LoanRequest } from '@/types/schemas/loan';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 export default function RequestDetailsLimeBranch({
   navigation,
 }: {
   navigation: any;
 }) {
+  const { isRTL } = useLanguageOrientation();
   const { fonts, layout, gutters, colors } = useTheme();
-  const loanRequest: LoanRequest = useSelector(getLoanRequestSelector);
-  const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
+  const { t } = useTranslation(['process']);
 
   const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
   const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
 
-  const { t } = useTranslation(['process']);
+  const loanRequest: LoanRequest = useSelector(getLoanRequestSelector);
+  const loanSupportingDocs = useSelector(loanSupportingDocsSelector);
 
   const firstName: string =
     loanRequest?.iscoreDetails?.fabCustomer?.firstName ?? '';

@@ -20,6 +20,8 @@
     "Tenure_Label": "I want pay back over",
     "Interest_Rate": "Interest Rate:",
     "Indicative_Interest_Rate": "Indicative interest rate",
+    "Indicative_Interest_Rate_section1": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.",
+    "Indicative_Interest_Rate_section2": "This rate is applied to the total loan amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
     "Total_Amount": "Total loan amount",
@@ -192,8 +194,8 @@
     },
     "REJECTED": {
       "title": "You can reapply again later.",
-      "description": "You have not met all required criteria at present. Please reapply within 6 months.",
-      "tip_text": "6 months left to reapply"
+      "description": "You have not met all required criteria at present. Please reapply within {{period}} days.",
+      "tip_text": "{{period}} days left to reapply"
     },
     "EXPIRED": {
       "title": "Loan approval has expired!",
@@ -270,7 +272,7 @@
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
   "education_level": "Education Level",
   "school_year": "School Year",
-  "PER_ANNUM": "30% - 40% per annum",
+  "PER_ANNUM": "{{from}}% - {{to}}% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
   "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% of loan amount",
   "LATE_PAYMENT": "Late payment fee",

@@ -124,7 +124,7 @@ export default function NotificationCard({
             variant={TextVariant.M}
             weight={TextWeight.Regular}
             color={'bodyGray2'}>
-            {formatTimeStamp(createdDate)}
+            {formatTimeStamp(createdDate, isRTL)}
           </BaseText>
         </View>
         <View>

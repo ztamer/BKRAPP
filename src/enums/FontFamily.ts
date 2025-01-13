@@ -1,6 +1,4 @@
-import { isRTL } from '@/helpers/utils';
-
-enum FontFamilyType {
+enum FontFamilyTypeEN {
   primary = 'IBMPlexSans-Regular',
   primarySemiBold = 'IBMPlexSans-SemiBold',
   primaryBold = 'IBMPlexSans-Bold',
@@ -8,6 +6,7 @@ enum FontFamilyType {
   primaryMedium = 'IBMPlexSans-Medium',
   primaryLight = 'IBMPlexSans-Light',
 }
+
 enum FontFamilyTypeAR {
   primary = 'IBMPlexSansArabic-Regular',
   primarySemiBold = 'IBMPlexSansArabic-SemiBold',
@@ -17,4 +16,4 @@ enum FontFamilyTypeAR {
   primaryLight = 'IBMPlexSansArabic-Light',
 }
 
-export default isRTL ? FontFamilyTypeAR : FontFamilyType;
+export { FontFamilyTypeEN, FontFamilyTypeAR };

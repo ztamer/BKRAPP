@@ -4,7 +4,6 @@ import {
   IMerchantType,
   MerchantBranchDetails,
 } from '@/types/schemas/merchant';
-import { getTimezone } from '@/helpers/utils';
 import { MerchantListPayload, MerchantListQueryParams } from './types';
 
 /**
@@ -60,9 +59,6 @@ export class MerchantServices {
             .GET_UNIVERSITIES,
           { ...body },
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             queryParams: {
               ...queryParams,
             },
@@ -90,11 +86,7 @@ export class MerchantServices {
           {
             ...value,
           },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: IMerchantType[]) => {
           resolve(data);
@@ -119,11 +111,7 @@ export class MerchantServices {
           {
             ...value,
           },
-          {
-            headers: {
-              Timezone: getTimezone(),
-            },
-          },
+          {},
         )
         .then((data: EducationalSystem[]) => {
           resolve(data);
@@ -163,9 +151,6 @@ export class MerchantServices {
           this.applicationContext.getApiConfig().PUBLIC.FILE.DOWNLOAD,
           {},
           {
-            headers: {
-              Timezone: getTimezone(),
-            },
             pathVariable: id,
           },
         )
@@ -182,11 +167,7 @@ export class MerchantServices {
     return this.apiService.invoke(
       this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.GET_ACADEMIC_YEAR,
       {},
-      {
-        headers: {
-          Timezone: getTimezone(),
-        },
-      },
+      {},
     );
   }
 }

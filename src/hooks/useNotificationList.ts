@@ -3,21 +3,16 @@ import { NotificationServices } from '@/store/localStore/notificationStore/servi
 import { useEffect, useRef } from 'react';
 import { usePaginatedList } from './usePaginatedData';
 import { NotificationResponse } from '@/types/schemas/notifications';
-import { useCurrentUser } from './useCurrentUser';
 import * as AppInfoService from '@/services/appInfo';
 
 export const useNotificationList = () => {
   const serviceRef = useRef(new NotificationServices(globalApplicationContext));
 
-  const { isUserAuthenticated } = useCurrentUser();
-
   const paginatedList = usePaginatedList<NotificationResponse>({
     handleFetch: async page => {
       try {
         const response = await serviceRef.current.fetchNotifications({
-          deviceId: !isUserAuthenticated
-            ? AppInfoService.getDeviceUUIDAsString()
-            : undefined,
+          deviceId: AppInfoService.getDeviceUUIDAsString(),
           page,
           size: 10,
         });

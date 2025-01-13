@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTheme } from '@/theme';
 import { StyleProp, Text, TextProps, TextStyle, View } from 'react-native';
-import FontFamilyType from '@/enums/FontFamily';
+import { FontFamilyTypeEN, FontFamilyTypeAR } from '@/enums/FontFamily';
 import { FontColors } from '@/types/theme/fonts';
 import { isIOS } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
@@ -51,8 +51,8 @@ export function BaseText({
   ...textProps
 }: PropsType) {
   const { fonts } = useTheme();
-
   const { isRTL } = useLanguageOrientation();
+  const FontFamilyType = isRTL ? FontFamilyTypeAR : FontFamilyTypeEN;
 
   const fontFamily = (() => {
     switch (weight) {

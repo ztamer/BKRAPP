@@ -99,9 +99,13 @@ function ResetPasswordScreen({
             <View style={[layout.row, gutters.columnGap_14]}>
               <TextInputField
                 key={'new-mobile'}
-                keyboardType={'phone-pad'}
+                keyboardType={'number-pad'}
                 onChangeText={(newMob: string) => {
-                  form.setFieldValue('mobileNumber', newMob);
+                  form.setFieldValue(
+                    'mobileNumber',
+                    // eslint-disable-next-line no-useless-escape
+                    newMob.replace(/[.,\-]/g, ''),
+                  );
                 }}
                 placeholder={t('login:ResetPasswordScreen.input_hint')}
                 value={form?.values?.mobileNumber}

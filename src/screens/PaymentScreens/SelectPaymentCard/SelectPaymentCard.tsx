@@ -20,6 +20,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import SaveCardConfirmationModal from './SaveCardConfirmationModal';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { formatNumber } from '@/helpers/utils';
 
 export interface ICard {
   cardNumber: string;
@@ -116,7 +117,7 @@ const SelectPaymentCard = ({
             ]}>
             <View>
               <BaseText variant={TextVariant.M} style={[fonts.gray300]}>
-                {t('loan', { defaultValue: 'loan' })} #{loanId}
+                {t('loan', { defaultValue: 'loan' })} #{formatNumber(loanId)}
               </BaseText>
               <BaseText variant={TextVariant.H3}>
                 {t(

@@ -76,6 +76,7 @@ const PaymentPage = ({
             navigation.navigate(Pages.SAVED_CARDS_SCREEN);
           } else {
             dispatch(resetMakePaymentState());
+            //TODO: send card number to confirm screen
             navigation.navigate(Pages.PAYMENT_CONFIRMATION, {
               enteredPaymentAmount:
                 intObjPayment?.amount ?? enteredPaymentAmount ?? '0',
