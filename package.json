@@ -55,6 +55,7 @@
     "@shopify/flash-list": "^1.7.1",
     "@valifysolutions/react-native-vidvliveness": "1.4.1",
     "@valifysolutions/react-native-vidvocr": "3.1.6",
+    "buffer": "^6.0.3",
     "expo": "^49.0.0",
     "expo-network": "~5.4.0",
     "expo-web-browser": "~12.3.2",
@@ -111,6 +112,7 @@
     "@react-native/eslint-config": "^0.72.2",
     "@react-native/metro-config": "^0.72.11",
     "@react-navigation/devtools": "^6.0.19",
+    "@semantic-release/changelog": "^6.0.3",
     "@testing-library/jest-native": "^5.4.2",
     "@testing-library/react-native": "^12.1.2",
     "@tsconfig/react-native": "^3.0.0",
@@ -147,6 +149,7 @@
     "react-native-svg-transformer": "^1.1.0",
     "react-test-renderer": "18.2.0",
     "redux-flipper": "^2.0.2",
+    "semantic-release": "^24.2.1",
     "ts-jest": "^29.1.1",
     "typescript": "5.2.2",
     "yarn": "^1.22.22"

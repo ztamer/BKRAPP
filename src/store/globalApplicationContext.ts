@@ -36,15 +36,9 @@ class GlobalApplicationContext
   extends ApplicationContext
   implements IApplicationContext
 {
-  //@ts-ignore-newt-line
-  constructor(apiConfigs, loaderService, coreRoleManagementService) {
+  constructor() {
     super();
-    this.initializeInterceptor(
-      //@ts-ignore-newt-line
-      apiConfigs,
-      loaderService,
-      coreRoleManagementService,
-    );
+    this.initializeInterceptor();
   }
 
   getHeaders() {

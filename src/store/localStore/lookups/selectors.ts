@@ -1,10 +1,12 @@
+import { LookupResponseValues } from '@/types/schemas/lookups';
 import { LOOKUP_KEY_IN_STORE } from './constant';
+
+export const lookupSelector = (state: any): LookupResponseValues | null => {
+  return state[LOOKUP_KEY_IN_STORE]?.defaultLookup;
+};
 
 export const governorateListSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.gervornateList;
-};
-export const isGettingGovernorateSelector = (state: any) => {
-  return state[LOOKUP_KEY_IN_STORE]?.loading;
 };
 
 export const offersListSelector = (state: any) => {
@@ -13,4 +15,11 @@ export const offersListSelector = (state: any) => {
 
 export const branchesListSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.branches;
+};
+
+export const lookupLoadingSelector = (state: any) => {
+  return state[LOOKUP_KEY_IN_STORE]?.loading;
+};
+export const lookupErrorSelector = (state: any) => {
+  return state[LOOKUP_KEY_IN_STORE]?.error;
 };

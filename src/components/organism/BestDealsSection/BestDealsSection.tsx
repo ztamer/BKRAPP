@@ -21,7 +21,7 @@ import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { useDispatch, useSelector } from 'react-redux';
 import { getOffersAction } from '@/store/localStore/lookups/action';
 import {
-  isGettingGovernorateSelector,
+  lookupLoadingSelector,
   offersListSelector,
 } from '@/store/localStore/lookups/selectors';
 import { Offers } from '@/types/schemas/lookups';
@@ -57,9 +57,7 @@ const BestDealsSection: FC<CheckNowProps> = ({
   const { t } = useTranslation(['common', 'home']);
 
   const offersList: Offers | [] = useSelector(offersListSelector) ?? [];
-  const isOffersListLoading: boolean = useSelector(
-    isGettingGovernorateSelector,
-  );
+  const isOffersListLoading: boolean = useSelector(lookupLoadingSelector);
 
   useEffect(() => {
     dispatch(getOffersAction());

@@ -1,5 +1,6 @@
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { InstallmentStatus } from './InstallmentStatus';
+import { Languages } from '@/enums/Languages';
 
 export interface IncomeDetails {
   availableDbrRoom: number;
@@ -218,3 +219,12 @@ export interface LoansResponse {
     result: Loan[];
   };
 }
+
+export type LoanCardLookup = Record<
+  Languages,
+  {
+    title: string;
+    description: string;
+    button_text: string;
+  }
+>;

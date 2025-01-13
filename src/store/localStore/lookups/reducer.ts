@@ -11,9 +11,13 @@ import {
   GET_BRANCHES_LIST,
   GET_BRANCHES_LIST_SUCCESS,
   GET_BRANCHES_LIST_ERROR,
+  GET_LOOKUP,
+  GET_LOOKUP_SUCCESS,
+  GET_LOOKUP_ERROR,
 } from './constant';
 
 const initialState = {
+  defaultLookup: null,
   gervornateList: null,
   offers: null,
   branches: null,
@@ -26,6 +30,18 @@ export const lookupReducer = produce(
   (safeDraft = initialState, action: AnyAction) => {
     const draft = safeDraft;
     switch (action.type) {
+      case GET_LOOKUP:
+        draft.loading = true;
+        break;
+      case GET_LOOKUP_SUCCESS:
+        draft.defaultLookup = action.payload;
+        draft.loading = false;
+        break;
+      case GET_LOOKUP_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
       case GET_GOVERNORATE_LIST:
         draft.loading = true;
         break;

@@ -12,16 +12,21 @@ import { ExpiredIcon } from '@/components/atoms/Icons';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingForms } from '@/enums/Workflows';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { formatCurrency } from '@/helpers/utils';
-import { LoanRequest } from '@/types/schemas/loan';
+import { LoanCardLookup, LoanRequest } from '@/types/schemas/loan';
 import moment from 'moment-timezone';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { useLanguageOrientation } from './useLanguageOrientation';
+import { Languages } from '@/enums/Languages';
+import { useEffect } from 'react';
+import { LookupModule } from '@/store/localStore';
+import { Buffer } from 'buffer';
+import i18next from 'i18next';
 
 export const useLoanAlertProps = (
   loan: LoanRequest,
@@ -34,10 +39,38 @@ export const useLoanAlertProps = (
   const { t } = useTranslation(['loan', 'common']);
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
-  const dispatch = useDispatch();
   const { isRTL } = useLanguageOrientation();
+  const dispatch = useDispatch();
+
+  const lookupData = useSelector(LookupModule.selectors.lookupSelector);
+
+  const currentLookupByStatus = lookupData?.find(
+    lookup => lookup.key === loan?.status,
+  );
+  const lookupByStatusDataString = currentLookupByStatus?.payload
+    ? Buffer.from(currentLookupByStatus.payload, 'base64').toString('utf-8')
+    : null;
+  const lookupByStatusDataParsed: string | LoanCardLookup | null =
+    lookupByStatusDataString ? JSON.parse(lookupByStatusDataString) : null;
+  const lookupByStatusData =
+    typeof lookupByStatusDataParsed === 'string'
+      ? (JSON.parse(lookupByStatusDataParsed) as LoanCardLookup)
+      : lookupByStatusDataParsed;
 
   const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+
+  useEffect(() => {
+    if (lookupData) {
+      return;
+    }
+
+    dispatch(
+      LookupModule.actions.getLookupAction({
+        category: 'card-status',
+        name: 'card-status-params',
+      }),
+    );
+  }, [loan]);
 
   const enhancementOnPress = async (): Promise<void> => {
     const activeTask: Task =
@@ -62,13 +95,20 @@ export const useLoanAlertProps = (
     }
   };
 
-  const alertProps = (_isRTL?: boolean) => {
+  const alertProps = (
+    _lookupByStatusData: LoanCardLookup | null,
+    _isRTL?: boolean,
+  ) => {
     const statusProps: Omit<AlertCardProps, 'customStyle'> = {
-      title: t(`status_card.${loan.status}.title`, ''),
-      description: t(`status_card.${loan.status}.description`, {
+      title: _lookupByStatusData?.[i18next.language as Languages]?.title ?? '',
+      // @ts-ignore-next-line
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      description: t(_lookupByStatusData?.[i18next.language]?.description, {
         period: loan?.nbrBlockedDays,
       }),
-      buttonText: t(`status_card.${loan.status}.button_text`, ''),
+      // @ts-ignore-next-line
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      buttonText: t(_lookupByStatusData?.[i18next.language]?.button_text, ''),
       status: AlertCardStatusEnum.INFO, // default
     };
 
@@ -92,9 +132,13 @@ export const useLoanAlertProps = (
               width={moderateScale(14)}
             />
             <BaseText variant={TextVariant.S} color={'gray500'}>
-              {t(`status_card.${loan.status}.tip_text`, {
-                period: loan?.nbrBlockedDays,
-              })}
+              {
+                // @ts-ignore-next-line
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+                t(_lookupByStatusData?.[i18next.language]?.tip_text, {
+                  period: loan?.nbrBlockedDays,
+                })
+              }
             </BaseText>
           </View>
         );
@@ -215,7 +259,8 @@ export const useLoanAlertProps = (
             true,
           ),
           date: loan?.iscoreDetails?.createdDate
-            ? moment(loan.iscoreDetails.createdDate, 'DD/MM/YYYY HH:mm')
+            ? moment(loan.iscoreDetails.createdDate)
+                .locale(isRTL ? Languages.AR : Languages.EN)
                 .add(30, 'days')
                 .format('D MMM')
             : '-',
@@ -267,5 +312,5 @@ export const useLoanAlertProps = (
     };
   };
 
-  return alertProps(isRTL);
+  return alertProps(lookupByStatusData, isRTL);
 };

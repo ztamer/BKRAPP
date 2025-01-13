@@ -11,15 +11,39 @@ import {
   getOffersErrorAction,
   getBranchesErrorAction,
   getBranchesSuccessAction,
+  getLookupSuccessAction,
+  getLookupFailureAction,
 } from './action';
 import { LookupServices } from './service';
 import {
+  GET_LOOKUP,
   GET_BRANCHES_LIST,
   GET_GOVERNORATE_LIST,
   GET_OFFERS_LIST,
 } from './constant';
 import { BranchesOptions } from './types';
+import { LookupParams, LookupResponse } from '@/types/schemas/lookups';
 
+function* defaultFetch(data: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const lookupServices = new LookupServices(
+      globalApplicationContext as IApplicationContext,
+    );
+
+    const response: LookupResponse | undefined =
+      yield lookupServices.defaultLookupFetch(data.payload as LookupParams);
+    if (!response) {
+      throw new Error('defaultFetch saga: no respnse');
+    }
+    yield put(getLookupSuccessAction(response.values));
+  } catch (error) {
+    if (error instanceof Error) {
+      yield put(getLookupFailureAction(error));
+    }
+    LoggerService.error(error);
+  }
+}
 function* fetchGovernorate(data: AnyAction): Generator<any, any, any> {
   try {
     const globalApplicationContext = yield getContext('applicationContext');
@@ -63,6 +87,7 @@ function* fetchBranches(data: AnyAction): Generator<any, any, any> {
 }
 
 export function* LookupSaga() {
+  yield takeEvery(GET_LOOKUP, defaultFetch);
   yield takeEvery(GET_GOVERNORATE_LIST, fetchGovernorate);
   yield takeEvery(GET_OFFERS_LIST, fetchOffers);
   yield takeEvery(GET_BRANCHES_LIST, fetchBranches);

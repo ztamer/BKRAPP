@@ -111,9 +111,7 @@ const BranchLocatorScreen: FC<
     LookupModule.selectors.governorateListSelector,
   );
 
-  const isLoading = useSelector(
-    LookupModule.selectors.isGettingGovernorateSelector,
-  );
+  const isLoading = useSelector(LookupModule.selectors.lookupLoadingSelector);
 
   const {
     data: branchesList,

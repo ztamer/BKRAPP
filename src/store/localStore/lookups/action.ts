@@ -1,3 +1,4 @@
+import { LookupParams, LookupResponseValues } from '@/types/schemas/lookups';
 import {
   GET_GOVERNORATE_LIST,
   GET_GOVERNORATE_LIST_SUCCESS,
@@ -8,8 +9,24 @@ import {
   GET_BRANCHES_LIST,
   GET_BRANCHES_LIST_SUCCESS,
   GET_BRANCHES_LIST_ERROR,
+  GET_LOOKUP,
+  GET_LOOKUP_SUCCESS,
+  GET_LOOKUP_ERROR,
 } from './constant';
 import { BranchesOptions } from './types';
+
+export const getLookupAction = (payload: LookupParams) => ({
+  type: GET_LOOKUP,
+  payload,
+});
+export const getLookupSuccessAction = (payload: LookupResponseValues) => ({
+  type: GET_LOOKUP_SUCCESS,
+  payload,
+});
+export const getLookupFailureAction = (error: Error) => ({
+  type: GET_LOOKUP_ERROR,
+  error,
+});
 
 export const getGovernorateAction = (req?: any) => ({
   type: GET_GOVERNORATE_LIST,
