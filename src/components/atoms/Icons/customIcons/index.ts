@@ -48,3 +48,4 @@ export { default as TickIcon } from './tick_line_icon.svg';
 export { default as CustomUploadIcon } from './UploadIcon.svg';
 export { default as VisaCardIcon } from './visa.svg';
 export { default as WaitingIcon } from './WaitingIcon.svg';
+export { default as FeedbackIcon } from './Feedback.svg';
