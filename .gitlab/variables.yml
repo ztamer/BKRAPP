@@ -15,7 +15,7 @@ variables:
   CODE_SIGNING_IDENTITY: 'Apple Distribution'
   EXPORT_METHOD: 'ad-hoc'
   EXPORT_METHOD_ALIAS: 'adhoc'
-  IPA_FILE_NAME: 'FabMisr'
+  IPA_FILE_NAME: 'Lime'
   #firebase variables
   FIREBASE_ANDROID_APP_ID: '1:680434785120:android:3c4f0eef8f4a798a3c1c05'
   FIREBASE_HUAWEI_APP_ID: '1:1020114086958:android:42739de9ee2264578283bf'
