@@ -32,7 +32,7 @@ import { InfoIcon } from '@/components/atoms/Icons';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
-import { isIOS } from '@/helpers/utils';
+import { formatNumber, isIOS } from '@/helpers/utils';
 
 const CalculatorSection = ({
   children,
@@ -689,14 +689,16 @@ const NativeLoanSimulator = ({
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>
-                {Number(feesPercentage) * 100}%
+                {formatNumber(Number(feesPercentage ?? 0) * 100)}%
               </Text>
               {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('process:LOAN_DETAILS.LOAN_EXAMPLE')}
+              {t('process:LOAN_DETAILS.LOAN_EXAMPLE', {
+                feesPercentage: formatNumber(Number(feesPercentage ?? 0) * 100),
+              })}
             </BaseText>
           </View>
         </CombinedHeaderLayout>
