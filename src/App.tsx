@@ -38,7 +38,7 @@ const configureOneSignal = () => {
     OneSignal.Notifications.requestPermission(true).then(response => {
       LoggerService.log('OneSignal: requestPermission:', response);
     });
-    OneSignal.User.addTag('deviceId', AppInfoService.getDeviceUUIDAsString());
+    OneSignal.login(AppInfoService.getDeviceUUIDAsString());
   }
 };
 

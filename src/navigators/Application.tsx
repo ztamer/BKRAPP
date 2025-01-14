@@ -73,17 +73,8 @@ configureScreenShotIOS();
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
-  const { user } = useCurrentUser(true);
 
   const [isJailBroken, setIsJailBroken] = useState(false);
-
-  useEffect(() => {
-    if (user?.userApp?.user?.id && env.ONESIGNAL_APP_ID) {
-      OneSignal.login(
-        `${user.userApp.user.name}-${AppInfoService.getDeviceUUIDAsString()}`,
-      );
-    }
-  }, [user]);
 
   useEffect(() => {
     configureScreenShotAndroid();
