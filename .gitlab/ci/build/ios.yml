@@ -65,7 +65,7 @@
       - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
 
 .common-variables: &common-variables
-  APP_IDENTIFIER: 'com.fabmisr'
+  APP_IDENTIFIER: 'com.fab'
   EXPORT_METHOD: 'ad-hoc'
   EXPORT_METHOD_ALIAS: 'adhoc'
   SCHEME: 'FabMisr'

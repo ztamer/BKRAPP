@@ -3,9 +3,9 @@ variables:
   CI_KEYCHAIN_NAME: 'ci.keychain'
   CI_KEYCHAIN_PATH: 'Library/Keychains/$CI_KEYCHAIN_NAME-db'
   # ios project variables
-  APP_IDENTIFIER: 'com.fabmisr'
+  APP_IDENTIFIER: 'com.fab'
   APP_TARGET: 'FabMisr'
-  ONESIGNAL_EXTENSION_IDENTIFIER: 'com.fabmisr.OneSignalNotificationServiceExtension'
+  ONESIGNAL_EXTENSION_IDENTIFIER: 'com.fab.OneSignalNotificationServiceExtension'
   ONESIGNAL_EXTENSION_TARGET: 'OneSignalNotificationServiceExtension'
   SCHEME: 'FabMisr'
   PROJECT: './ios/FabMisr.xcodeproj'
