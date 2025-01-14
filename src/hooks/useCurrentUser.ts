@@ -5,31 +5,32 @@ import { useEffect } from 'react';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { useDispatch, useSelector } from 'react-redux';
 
-//TODO: uncomment in we want to save session when leaving app (doesnt work ios)
-// export const useCurrentUser = (checkWhoAmI = false) => {
-//   const [isLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
-//   const dispatch = useDispatch();
+/**
+ * ? uncomment if we want to save session when leaving app (doesnt work ios)
+ * export const useCurrentUser = (checkWhoAmI = false) => {
+ * const [isLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
+ * const dispatch = useDispatch();
 
-//   const currentUser: CurrentUser | undefined = useSelector(
-//     AuthModule.selectors.getAuthUserSelector,
-//   );
-//   const isLoggedInSelector: boolean | undefined = useSelector(
-//     AuthModule.selectors.getIsLoggedInSelector,
-//   );
+ * const currentUser: CurrentUser | undefined = useSelector(
+ *   AuthModule.selectors.getAuthUserSelector,
+ * );
+ * const isLoggedInSelector: boolean | undefined = useSelector(
+ *   AuthModule.selectors.getIsLoggedInSelector,
+ * );
 
-//   const isUserAuthenticated = isLoggedIn || isLoggedInSelector;
+ * const isUserAuthenticated = isLoggedIn || isLoggedInSelector;
 
-//   useEffect(() => {
-//     if (checkWhoAmI && isLoggedIn && !isLoggedInSelector) {
-//       dispatch(AuthModule.actions.whoAmiAction());
-//     }
-//   }, [isLoggedIn, isLoggedInSelector, checkWhoAmI]);
+ * useEffect(() => {
+ *   if (checkWhoAmI && isLoggedIn && !isLoggedInSelector) {
+ *     dispatch(AuthModule.actions.whoAmiAction());
+ *   }
+ * }, [isLoggedIn, isLoggedInSelector, checkWhoAmI]);
 
-//   return {
-//     user: currentUser,
-//     isUserAuthenticated,
-//   };
-// };
+ * return {
+ *   user: currentUser,
+ *   isUserAuthenticated,
+ * };
+ * };*/
 
 export const useCurrentUser = (logoutOnInit = false) => {
   const dispatch = useDispatch();
