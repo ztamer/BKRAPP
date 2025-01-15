@@ -3648,10 +3648,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.4.1.tgz"
   integrity sha1-Bs6dML00//9xeX+drP/CqUYRgn4=
 
-"@valifysolutions/react-native-vidvocr@3.1.6":
-  version "3.1.6"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.6.tgz#17ea5a5266aac211882165c94abd3e3b2c605712"
-  integrity sha512-4ds1Z3tOgsaqSdI5RFWbddmY5ey31P6EzTEEsRBayYNan1bKsvjBc6wIZk6n+bok4Apg1E9JnFrpyPNSKXlYEw==
+"@valifysolutions/react-native-vidvocr@3.1.9":
+  version "3.1.9"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.9.tgz#720f37542f0af75bd9cd6a92145bd5f30c67b39a"
+  integrity sha512-IT+YPariJRbT3cwDSnmrGs9ct4M89yrg6jyedX7TnJEN9r8zJrxOZ206+2BgcWrjPOu8IulOBg9pPmGPF3kUyA==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"
@@ -13574,7 +13574,6 @@ wordwrap@^1.0.0:
   resolved "https://repos.proxym-group.net/repository/npm-group/wordwrap/-/wordwrap-1.0.0.tgz#27584810891456a4171c8d0226441ade90cbcaeb"
   integrity sha512-gvVzJFlPycKc5dZN4yPkP8w7Dc37BtP1yczEneOb4uq34pXZcvrtRTmWV8W+Ume+XCxKgbjM+nevkyFPMybd4Q==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
 "wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
   version "7.0.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/wrap-ansi/-/wrap-ansi-7.0.0.tgz"
