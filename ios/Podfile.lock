@@ -491,9 +491,9 @@ PODS:
     - React-Core
   - react-native-safe-area-context (4.11.1):
     - React-Core
-  - react-native-screenguard (1.0.4):
+  - react-native-screenguard (1.0.0):
     - React-Core
-    - SDWebImage (~> 5.19.4)
+    - SDWebImage (~> 5.11.1)
   - react-native-vidvliveness (1.4.1):
     - React-Core
     - VIDVLiveness (= 2.2.0)
@@ -623,10 +623,10 @@ PODS:
     - React-Core
   - RNDeviceInfo (10.14.0):
     - React-Core
-  - RNFastImage (7.0.2):
-    - React
-    - SDWebImage (~> 5.0)
-    - SDWebImageWebPCoder (~> 0.2.3)
+  - RNFastImage (8.6.3):
+    - React-Core
+    - SDWebImage (~> 5.11.1)
+    - SDWebImageWebPCoder (~> 0.8.4)
   - RNFlashList (1.7.1):
     - RCT-Folly (= 2021.07.22.00)
     - React-Core
@@ -641,12 +641,12 @@ PODS:
     - ReactCommon/turbomodule/core
   - RNSVG (13.14.1):
     - React-Core
-  - SDWebImage (5.19.7):
-    - SDWebImage/Core (= 5.19.7)
-  - SDWebImage/Core (5.19.7)
-  - SDWebImageWebPCoder (0.2.5):
+  - SDWebImage (5.11.1):
+    - SDWebImage/Core (= 5.11.1)
+  - SDWebImage/Core (5.11.1)
+  - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
-    - SDWebImage/Core (~> 5.0)
+    - SDWebImage/Core (~> 5.10)
   - SocketRocket (0.6.1)
   - TouchID (4.4.1):
     - React
@@ -996,7 +996,7 @@ SPEC CHECKSUMS:
   react-native-render-html: 984dfe2294163d04bf5fe25d7c9f122e60e05ebe
   react-native-restart: 7595693413fe3ca15893702f2c8306c62a708162
   react-native-safe-area-context: 5141f11858b033636f1788b14f32eaba92cee810
-  react-native-screenguard: 347f6a5d1cefbd5cd25034d41ba4c6d5088443d7
+  react-native-screenguard: 8b36a3df84c76cd2b82c477f71c26fa1c8cc14a0
   react-native-vidvliveness: 40b8117f61e654fe15ef2ee545b9671121623d57
   react-native-vidvocr: d013fa810245c7ec27ad9373b068fd1c26114038
   react-native-webview: 670ee27ecc5d11a56e82ce6f03182896b368d37c
@@ -1021,14 +1021,14 @@ SPEC CHECKSUMS:
   RNCClipboard: 0a720adef5ec193aa0e3de24c3977222c7e52a37
   RNCMaskedView: 090213d32d8b3bb83a4dcb7d12c18f0152591906
   RNDeviceInfo: 59344c19152c4b2b32283005f9737c5c64b42fba
-  RNFastImage: 9b0c22643872bb7494c8d87bbbb66cc4c0d9e7a2
+  RNFastImage: 5c9c9fed9c076e521b3f509fe79e790418a544e8
   RNFlashList: 912ea5fbd98161b0816342c30179a7a2d51744cf
   RNGestureHandler: fc9b83c69a222770e07bef8a6f6c47d9ebfcd336
   RNPermissions: 9d875f96151032f78bcff7860825e4bd6329241b
   RNReanimated: f9d406228327def600da7c60c1d4db94429586c4
   RNSVG: af3907ac5d4fa26a862b75a16d8f15bc74f2ceda
-  SDWebImage: 8a6b7b160b4d710e2a22b6900e25301075c34cb3
-  SDWebImageWebPCoder: 947093edd1349d820c40afbd9f42acb6cdecd987
+  SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
+  SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   TouchID: ba4c656d849cceabc2e4eef722dea5e55959ecf4
   VIDVLiveness: f14a49ce60c84d019a70197883507dca614f0f4f
