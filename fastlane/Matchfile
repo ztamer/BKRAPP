@@ -1,5 +1,5 @@
 git_url("ssh://git@gitlab.proxym-group.net:3022/ios/signing.git")
-git_branch ("ProxymIT")
+git_branch ("Lime")
 
 storage_mode("git")
 
