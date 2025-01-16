@@ -1,4 +1,5 @@
-import { BaseButton, BaseText } from '@/components/atoms';
+/* eslint-disable no-nested-ternary */
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
   NetworkIcon,
@@ -16,15 +17,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
-import {
-  getMerchantBranchDetailsSelector,
-  getMerchantLoaderSelector,
-} from '@/store/localStore/merchantStore/selectors';
+import { getMerchantLoaderSelector } from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
   MerchantBranchAcademicYearDto,
-  MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
@@ -33,7 +30,6 @@ import React, { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  Image,
   Linking,
   ListRenderItem,
   ScrollView,
@@ -52,13 +48,13 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { Workflows } from '@/enums/Workflows';
 import { type Dispatch } from 'redux';
-import { useFetchImage } from '@/hooks/useFetchImage';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useMerchantSelects from '@/hooks/useMerchantSelects';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { LoanRequest } from '@/types/schemas/loan';
+import FastImage from 'react-native-fast-image';
 
 export const getInactiveLoanForm = async (
   dispatch: Dispatch<any>,
@@ -100,56 +96,6 @@ export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
 );
 
-const Logo: FC = () => {
-  const { handleFetch, imageData, loading } = useFetchImage();
-  const { borders } = useTheme();
-
-  const merchantBranchDetails: MerchantBranchDetails | null = useSelector(
-    getMerchantBranchDetailsSelector,
-  );
-
-  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-
-  useEffect(() => {
-    if (merchantBranchDetails && merchantBranchDetails?.logo) {
-      handleFetch(merchantBranchDetails.logo);
-    }
-  }, [merchantBranchDetails]);
-
-  if (imageData && !errorLoadingLogo) {
-    return (
-      <Image
-        source={{
-          uri: `data:image/png;base64,${imageData.content}`,
-        }}
-        style={[styles.image, borders.rounded_8]}
-        onError={() => {
-          console.error('Error loading image');
-          setErrorLoadingLogo(true);
-        }}
-        resizeMode={'contain'}
-      />
-    );
-  }
-  if (loading) {
-    return (
-      <SkeletonCard
-        height={moderateScale(60)}
-        width={moderateScale(50)}
-        style={{
-          borderRadius: 8,
-        }}
-      />
-    );
-  }
-  return (
-    <Image
-      source={require('@/__mocks__/images/home/BIS.png')}
-      style={[styles.image, borders.rounded_8]}
-    />
-  );
-};
-
 const MerchantDetailsScreen: FC<
   ApplicationScreenProps<Pages.MERCHANT_DETAILS_SCREEN>
 > = ({ navigation, route }) => {
@@ -161,6 +107,8 @@ const MerchantDetailsScreen: FC<
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -275,7 +223,7 @@ const MerchantDetailsScreen: FC<
   };
 
   const renderMerchantImage: ListRenderItem<string> = ({ item }) => (
-    <ImageDisplay fileName={item} />
+    <ImageDisplay fileUrl={item} />
   );
 
   const handleOpenMethods = (url: string, isWebSite = false) => {
@@ -415,7 +363,42 @@ const MerchantDetailsScreen: FC<
               </View>
               <View
                 style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                <Logo />
+                {merchantBranchDetails?.fullUrlLogo && !errorLoadingLogo ? (
+                  <FastImage
+                    source={{
+                      uri: merchantBranchDetails?.fullUrlLogo,
+                      cache: FastImage.cacheControl.immutable,
+                    }}
+                    style={[styles.image, borders.rounded_8]}
+                    onLoadStart={() => {
+                      setLoadingLogo(true);
+                    }}
+                    onLoadEnd={() => {
+                      setLoadingLogo(false);
+                    }}
+                    onError={() => {
+                      console.error(
+                        'Error loading image: ',
+                        merchantBranchDetails?.fullUrlLogo,
+                      );
+                      setErrorLoadingLogo(true);
+                    }}
+                    resizeMode={FastImage.resizeMode.contain}
+                  />
+                ) : loadingLogo ? (
+                  <SkeletonCard
+                    height={moderateScale(60)}
+                    width={moderateScale(50)}
+                    style={{
+                      borderRadius: 8,
+                    }}
+                  />
+                ) : (
+                  <ImageVariant
+                    source={require('@/__mocks__/images/home/BIS.png')}
+                    style={[styles.image, borders.rounded_8]}
+                  />
+                )}
               </View>
             </View>
             <View

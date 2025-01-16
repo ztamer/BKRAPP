@@ -3648,10 +3648,10 @@
   resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.4.1.tgz"
   integrity sha1-Bs6dML00//9xeX+drP/CqUYRgn4=
 
-"@valifysolutions/react-native-vidvocr@3.1.9":
-  version "3.1.9"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.9.tgz#720f37542f0af75bd9cd6a92145bd5f30c67b39a"
-  integrity sha512-IT+YPariJRbT3cwDSnmrGs9ct4M89yrg6jyedX7TnJEN9r8zJrxOZ206+2BgcWrjPOu8IulOBg9pPmGPF3kUyA==
+"@valifysolutions/react-native-vidvocr@3.1.10":
+  version "3.1.10"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.10.tgz#ad84855f4404a87c66ba5a4079f09e59653eac4b"
+  integrity sha512-Fqq/2AELyLriovcnQTpsCoaP8FlBnPCRgJsR5FFTGzBIRJ/huOW3Q4By2YZ6EmTj1hFsRPUwIikER0DV3RhiLw==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"
@@ -11163,6 +11163,11 @@ react-native-document-picker@^9.1.0:
   dependencies:
     invariant "^2.2.4"
 
+react-native-fast-image@^8.6.3:
+  version "8.6.3"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-fast-image/-/react-native-fast-image-8.6.3.tgz#6edc3f9190092a909d636d93eecbcc54a8822255"
+  integrity sha512-Sdw4ESidXCXOmQ9EcYguNY2swyoWmx53kym2zRsvi+VeFCHEdkO+WG1DK+6W81juot40bbfLNhkc63QnWtesNg==
+
 react-native-flag-secure-android@^1.0.3:
   version "1.0.3"
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-flag-secure-android/-/react-native-flag-secure-android-1.0.3.tgz#0e86b24836c68ff38f75d43774bf475ae6f70793"
@@ -11271,10 +11276,10 @@ react-native-safe-area-context@^4.7.4:
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-safe-area-context/-/react-native-safe-area-context-4.11.1.tgz#dae959f4512ca125f087a44c16b2c23de10b0e29"
   integrity sha512-urF1m4nFiZFaWjsv2zj8J/hKvo4b2tJW+6CYU1mY4lKv1RwhG2eV8J/EHKuNlLhATZx3+6j7szrpHrQW2ZcAaQ==
 
-react-native-screenguard@^1.0.4:
-  version "1.0.4"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-screenguard/-/react-native-screenguard-1.0.4.tgz#fcaa3dc471de104ea9857f2afb7570677d0e67f7"
-  integrity sha512-DE3LvG845RYNDArLeYLfCsf6vcjo2PQNcRcrQ5mpWHiNU5S8XyI5T01j2VhaGNFc3Yaw8wtdk5k8MbS9h0wnYg==
+react-native-screenguard@1.0.0:
+  version "1.0.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-screenguard/-/react-native-screenguard-1.0.0.tgz#416344eac38317c61e6e0620a7f899bb1ec12265"
+  integrity sha512-fqtoJI8TxszKqrntnHW48EMb4gNVA9VCAg5UG1FcIXEyv2W70kWoMxRRFoWuCRYlBWSAWqiXO+R6Xfk/0um0cw==
 
 react-native-shadow-2@^7.1.0:
   version "7.1.0"
