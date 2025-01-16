@@ -15,7 +15,7 @@ stages:
   - deliver
 
 .prepare_dependencies_template: &build_dependencies
-  image: gitlab-registry.proxym-group.net/docker/node:20.14.0
+  image: gitlab-registry.proxym-group.net/docker/node:20.9
   before_script:
     - echo "always-auth=true" >> ~/.npmrc
     - echo "registry=https://repos.proxym-group.net/repository/npm-group/" >>
