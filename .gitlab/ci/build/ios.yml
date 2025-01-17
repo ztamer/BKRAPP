@@ -15,7 +15,7 @@
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
         app_identifier:"$APP_IDENTIFIER" \
         export_method:"$EXPORT_METHOD" \
-        git_branch:"ProxymIT" \
+        git_branch:"Lime" \
         export_method_alias:"$EXPORT_METHOD_ALIAS" \
         code_signing_identity:"$CODE_SIGNING_IDENTITY" \
         type:"$EXPORT_METHOD_ALIAS" \
@@ -28,7 +28,7 @@
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
         app_identifier:"$ONESIGNAL_EXTENSION_IDENTIFIER" \
         export_method:"$EXPORT_METHOD" \
-        git_branch:"ProxymIT" \
+        git_branch:"Lime" \
         export_method_alias:"$EXPORT_METHOD_ALIAS" \
         code_signing_identity:"$CODE_SIGNING_IDENTITY" \
         type:"$EXPORT_METHOD_ALIAS" \
@@ -57,7 +57,7 @@
         type:"$EXPORT_METHOD_ALIAS" \
         keychain_name:"$CI_KEYCHAIN_NAME" \
         keychain_password:"$CI_KEYCHAIN_PASSWORD" \
-        git_branch:"ProxymIT" \
+        git_branch:"Lime" \
         xcode_version:"$XCODE_VERSION"
   artifacts:
     when: on_success
