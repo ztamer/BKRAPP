@@ -46,6 +46,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Allow $(PRODUCT_NAME) to use Face ID</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Lime needs to use your camera</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

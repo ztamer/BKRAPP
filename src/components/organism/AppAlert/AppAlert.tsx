@@ -120,7 +120,11 @@ const AppAlert = () => {
           ref={alertBottomSheet}
           enableDismissOnClose
           onDismiss={() => alertBottomSheet?.current?.close()}
-          snapPoints={['30%', '30%']}>
+          snapPoints={
+            alert?.bottomSheetHeight
+              ? [alert.bottomSheetHeight]
+              : ['30%', '30%']
+          }>
           <BottomSheetView
             style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
             <CombinedHeaderLayout

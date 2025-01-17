@@ -15,3 +15,7 @@ export const getAuthLocalError = (state: any) => {
 export const getAuthLocalLoading = (state: any) => {
   return state[AUTH_LOCAL_KEY_IN_STORE]?.loading;
 };
+
+export const getLocalFingerPrintChallenge = (state: any) => {
+  return state[AUTH_LOCAL_KEY_IN_STORE]?.fingerPrintChallengeLocal;
+};

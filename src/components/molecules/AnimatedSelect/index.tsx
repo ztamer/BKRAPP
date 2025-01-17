@@ -1,5 +1,6 @@
 import RadioCircle from '@/components/atoms/RadioCircle';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
+import { normalizeArabicString } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { Fonts } from '@/types/theme/fonts';
@@ -142,8 +143,10 @@ const AnimatedSelect = <R extends string | object>({
       return customIsSelected(option);
     }
     return selectedOption
-      ? selectedOption === option.value
-      : defaultValue === option.value;
+      ? normalizeArabicString(selectedOption) ===
+          normalizeArabicString(option.value)
+      : normalizeArabicString(defaultValue) ===
+          normalizeArabicString(option.value);
   };
 
   return (

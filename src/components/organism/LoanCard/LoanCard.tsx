@@ -1,12 +1,15 @@
-import { FC, useRef, useState } from 'react';
-import AlertCard, { AlertCardProps } from '@/components/molecules/AlertCard';
+import React, { FC, useRef, useState } from 'react';
+import AlertCard, {
+  AlertCardProps,
+  LoanCardSkeleton,
+} from '@/components/molecules/AlertCard';
 import { useLoanAlertProps } from '@/hooks/useLoanAlertProps';
 import EnhanceLoanBottomSheet from '../BottomSheets/EnhanceLoanBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigationRef } from '@/navigators/utils';
 import { Pages } from '@/enums/Pages';
 import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantDetails';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import LoanSupportingDocsBottomSheet from '../BottomSheets/LoanSupportingDocuments';
 import { LoanRequest } from '@/types/schemas/loan';
 import PoorSupportingDocsBottomSheet from '../BottomSheets/PoorSupportingDocuments';
@@ -16,6 +19,7 @@ import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { OnboardingForms, Workflows } from '@/enums/Workflows';
+import { LookupModule } from '@/store/localStore';
 
 interface LoanCardProps extends Pick<AlertCardProps, 'customStyle'> {
   loan: LoanRequest;
@@ -31,6 +35,10 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
   const poorSupportingDocsBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const [enhanceDisabled, setEnhanceDisabled] = useState(false);
+
+  const isLookupLoading = useSelector(
+    LookupModule.selectors.lookupLoadingSelector,
+  );
 
   const presentEnhanceDocs = () => {
     enhanceBottomSheetRef.current?.present();
@@ -123,6 +131,10 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
 
   if (!alertProps?.status) {
     return null;
+  }
+
+  if (isLookupLoading) {
+    return <LoanCardSkeleton />;
   }
 
   return (

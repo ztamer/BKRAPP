@@ -78,9 +78,9 @@ android {
 
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    namespace "com.fabmisr"
+    namespace "com.fab.lime"
     defaultConfig {
-        applicationId "com.fabmisr"
+        applicationId "com.fab.lime"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

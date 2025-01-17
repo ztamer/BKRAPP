@@ -36,15 +36,9 @@ class GlobalApplicationContext
   extends ApplicationContext
   implements IApplicationContext
 {
-  //@ts-ignore-newt-line
-  constructor(apiConfigs, loaderService, coreRoleManagementService) {
+  constructor() {
     super();
-    this.initializeInterceptor(
-      //@ts-ignore-newt-line
-      apiConfigs,
-      loaderService,
-      coreRoleManagementService,
-    );
+    this.initializeInterceptor();
   }
 
   getHeaders() {
@@ -151,8 +145,8 @@ class GlobalApplicationContext
     }
 
     if (
-      (response?.status === 401 && !url?.includes('/logout')) ||
-      url?.includes('/login')
+      response?.status === 401 &&
+      (!url?.includes('/logout') || url?.includes('/login'))
     ) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 

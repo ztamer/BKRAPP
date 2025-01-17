@@ -108,6 +108,7 @@ export type MerchantBranchDto = {
   status: string;
   logo: {
     uuid: string;
+    fullUrl: string;
   };
   academicLevel: string;
   merchantBranchAcademicYears: Array<{
@@ -218,6 +219,7 @@ export interface MerchantBranchDetails {
   admissionStartDate: string;
   address: string;
   logo: string;
+  fullUrlLogo: string;
   images?: string[] | null;
   curriculumConfig?: CurriculumConfigEntity[] | null;
   phoneNumber: string;

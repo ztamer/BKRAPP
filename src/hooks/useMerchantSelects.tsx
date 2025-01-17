@@ -3,7 +3,7 @@ import { useLanguageOrientation } from './useLanguageOrientation';
 import { getMerchantBranchDetailsSelector } from '@/store/localStore/merchantStore/selectors';
 import { MerchantBranchDetails } from '@/types/schemas/merchant';
 import { useSelector } from 'react-redux';
-import { RefObject, useRef, useState } from 'react';
+import React, { RefObject, useRef, useState } from 'react';
 import { BaseText } from '@/components/atoms';
 import { TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { CloseIcon } from '@/components/atoms/Icons';

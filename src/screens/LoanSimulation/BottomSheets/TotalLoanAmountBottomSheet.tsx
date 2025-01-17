@@ -62,7 +62,9 @@ const TotalLoanAmountBottomSheet = forwardRef<
             />
           </BaseText>
           <BaseText style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-            {t('total_loan_amount_example')}
+            {t('total_loan_amount_example', {
+              feesPercentage: formatNumber(Number(feesPercentage ?? 0) * 100),
+            })}
           </BaseText>
         </View>
       </CombinedHeaderLayout>
