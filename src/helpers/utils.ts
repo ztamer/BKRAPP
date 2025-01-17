@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape */
 import moment from 'moment-timezone';
 import { Linking, Platform } from 'react-native';
 import RNRestart from 'react-native-restart';
@@ -176,3 +177,28 @@ export const sortByPrefixAndNumber = (a: string, b: string): number => {
 
   return partA.number - partB.number;
 };
+
+/**
+ * use whenever u want to compare egyptian written arabic values to normal arabic (exp. governorates)
+ * @param value string
+ * @returns string
+ */
+export function normalizeArabicString(value: unknown) {
+  if (typeof value !== 'string') {
+    return value;
+  }
+  return value
+    .replace(/(ّ)?(َ)?(ً)?(ُ)?(ٌ)?(ِ)?(ٍ)?(~)?(ْ)?/g, '')
+    .replace(/ئ/g, 'ى')
+    .replace(/ي/g, 'ى')
+    .replace(/ؤ/g, 'و')
+    .replace(/أ/g, 'ا')
+    .replace(/إ/g, 'ا')
+    .replace(/ٱ/g, 'ا')
+    .replace(/آ/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/(^\h*)|(\h*$)|\u00A0/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[!.,?!٫؛؟٬]+/g, ' ')
+    .trim();
+}

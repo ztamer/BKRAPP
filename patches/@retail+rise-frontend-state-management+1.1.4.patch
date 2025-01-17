@@ -61,7 +61,7 @@ index 33ba9fc..83f4109 100644
      }
      catch (e) {
 diff --git a/node_modules/@retail/rise-frontend-state-management/lib/index.js b/node_modules/@retail/rise-frontend-state-management/lib/index.js
-index 821fed0..59da89b 100644
+index 821fed0..8e0a41f 100644
 --- a/node_modules/@retail/rise-frontend-state-management/lib/index.js
 +++ b/node_modules/@retail/rise-frontend-state-management/lib/index.js
 @@ -454,6 +454,7 @@ const CLEAR_CONFIRM_PASSWORD = 'CLEAR_CONFIRM_PASSWORD';
@@ -105,10 +105,19 @@ index 821fed0..59da89b 100644
          case AUTH_START_KEYCLOAK_LOGIN_SUCCESS:
              return Object.assign(Object.assign({}, draft), { keycloakProcess: action.payload, isLoading: false });
 +        case CLEAR_AUTH_KEYCLOAK_LOGIN:
-+            return Object.assign(Object.assign({}, draft), { keycloakProcess: null });
++            return Object.assign(Object.assign({}, draft), { keycloakProcess: null, isLoading: false });
          case AUTH_START_FINGER_PRINT_LOGIN_SUCCESS:
              return Object.assign(Object.assign({}, draft), { fingerPrintProcess: action.payload, isLoading: false });
          case RESET_PASSWORD_SUCCESS:
+@@ -852,7 +862,7 @@ const authReducer = produce__default["default"]((draft = initialState$k, action
+         case AUTH_LOGOUT_DEMO:
+             return Object.assign(Object.assign({}, draft), { isLoading: false, isLoggedIn: false });
+         case CLEAR_AUTH_START_FINGER_PRINT_LOGIN:
+-            return Object.assign(Object.assign({}, draft), { fingerPrintProcess: false });
++            return Object.assign(Object.assign({}, draft), { fingerPrintProcess: false , isLoading: false });
+         case CLEAR_RESET_PASSWORD:
+             return Object.assign(Object.assign({}, draft), { resetPassword: null });
+         case START_SIGNUP_SUCCESS:
 @@ -6805,10 +6815,12 @@ const ChallengesReducer = produce__default["default"]((draft = initialstate, act
  });
  

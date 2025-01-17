@@ -1,32 +1,63 @@
-import {
-  CommonModule,
-  MainModule,
-} from '@retail/rise-frontend-state-management';
-import { CoreChallengeHandler } from '@platform/rise-frontend-core';
+import { CommonModule } from '@retail/rise-frontend-state-management';
+import { ApiService, CoreChallengeHandler } from '@platform/rise-frontend-core';
 import { APIS } from '@/config/endPoints';
-import activeModules from '../modules';
 import globalApplicationContext from '../globalApplicationContext';
+import { LoaderModule } from '../localStore';
+import { stopLocalFingerPrintAction } from '../localStore/authLocalStore/action';
 
 export class FingerPrintChallengeHandler extends CoreChallengeHandler {
-  globalState = MainModule.GlobalState.getInstance(
-    globalApplicationContext,
-    activeModules,
-  );
-
   getSubmitChallengeApiConfig(): any {
-    if (this.globalState.getStore().getState().auth.currentUser) {
-      return APIS.CHALLENGE.SECURED.BIOMETRIC_VALIDATION;
+    if (
+      globalApplicationContext.globalState.getStore().getState().auth
+        .currentUser
+    ) {
+      return APIS.CHALLENGE.FINGER_PRINT.SECURE;
     }
-    return APIS.CHALLENGE.PUBLIC.BIOMETRIC_VALIDATION;
+    return APIS.CHALLENGE.FINGER_PRINT.PUBLIC;
   }
 
   showChallenge() {
-    this.globalState
+    globalApplicationContext.globalState
       .getStore()
       .dispatch(CommonModule.actions.startFingerPrintAction(this));
   }
 
   cancelChallenge() {
     this.initialReject(this.initialResponse);
+  }
+
+  submitChallengeAnswer(answer: any): any {
+    globalApplicationContext.globalState
+      .getStore()
+      .dispatch(LoaderModule.actions.showLoaderAction());
+    new ApiService(this.applicationContext)
+      .invoke(this.getSubmitChallengeApiConfig(), {
+        response: answer,
+        requestId: this.initialResponse.requestId,
+        encryptionKey: this.initialResponse.encryptionKey,
+        uuid: this.initialResponse?.uuid,
+      })
+      .then(
+        (challengeResponse: any) => {
+          this.initialResolve(challengeResponse);
+          globalApplicationContext.globalState
+            .getStore()
+            .dispatch(CommonModule.actions.stopFingerPrintAction());
+        },
+        (err: { response: { data: { businessCode: string } } }) => {
+          this.initialReject(err);
+          globalApplicationContext.globalState
+            .getStore()
+            .dispatch(CommonModule.actions.stopFingerPrintAction());
+        },
+      )
+      .finally(() => {
+        globalApplicationContext.globalState
+          .getStore()
+          .dispatch(stopLocalFingerPrintAction());
+        globalApplicationContext.globalState
+          .getStore()
+          .dispatch(LoaderModule.actions.hideLoaderAction());
+      });
   }
 }

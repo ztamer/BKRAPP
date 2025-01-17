@@ -1,11 +1,11 @@
 git_url("ssh://git@gitlab.proxym-group.net:3022/ios/signing.git")
-git_branch ("ProxymIT")
+git_branch ("Lime")
 
 storage_mode("git")
 
 type("adhoc") # The default type, can be: appstore, adhoc, enterprise or development
 
-app_identifier(["com.fabmisr"])
+app_identifier(["com.fab.lime"])
 # username("user@fastlane.tools") # Your Apple Developer Portal username
 
 # For all available options run `fastlane match --help`

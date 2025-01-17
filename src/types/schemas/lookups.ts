@@ -45,3 +45,28 @@ export type Offer = {
     };
   };
 };
+
+export type LookupParams = {
+  category: string;
+  name: string;
+};
+
+export type LookupResponseValues = Array<{
+  type: string;
+  id: number;
+  key: string;
+  lookupId: number;
+  valueType: string;
+  payload: string;
+  value: string;
+}>;
+
+export type LookupResponse = {
+  name: string;
+  category: string;
+  type: string;
+  valueType: string;
+  values: LookupResponseValues;
+  totalElements: number;
+  page: number;
+};
