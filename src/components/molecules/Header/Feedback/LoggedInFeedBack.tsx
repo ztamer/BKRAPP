@@ -2,22 +2,33 @@ import { View, KeyboardAvoidingView } from 'react-native';
 import React from 'react';
 import { useTheme } from '@/theme';
 import { Formik } from 'formik';
-import { getDeviceID } from '@/services/appInfo';
+import { getDeviceUUIDAsString } from '@/services/appInfo';
 import { moderateScale } from '@/helpers/dim';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { BaseButton } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { FeedbackModule } from '@/store/localStore';
+import * as Yup from 'yup';
 
 const LoggedInFeedBack = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common']);
   const { gutters, layout, backgrounds } = useTheme();
+  const dispatch = useDispatch();
 
+  const validationSchema = Yup.object().shape({
+    content: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
+  });
   return (
     <View>
       <Formik
         initialValues={{
           content: '',
-          deviceId: getDeviceID(),
+          deviceId: getDeviceUUIDAsString(),
+        }}
+        validationSchema={validationSchema}
+        onSubmit={values => {
+          dispatch(FeedbackModule.actions.addFeedbackAction(values));
         }}>
         {({ values }) => {
           return (
@@ -25,8 +36,8 @@ const LoggedInFeedBack = () => {
               <KeyboardAvoidingView behavior={'padding'}>
                 <FormikTextInput
                   name={'content'}
-                  label={'Let us know'}
-                  placeholder={'Rate your experience'}
+                  label={t('FEEDBACK.LET_US_KNOW')}
+                  placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
                   value={values.content}
                   numberOfLines={5}
                   customStyle={{

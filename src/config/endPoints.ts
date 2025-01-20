@@ -148,7 +148,7 @@ export const APIS = {
       GET_VALIFY_DATA: {
         url: `${API_BASIC_URL.PUBLIC_API}valify/scan`,
         method: 'POST',
-        useMock: false,
+        useMock: true,
         mock: Mock.ValifyMock.userData,
       },
     },
@@ -300,6 +300,13 @@ export const APIS = {
       DOWNLOAD: {
         url: `${API_BASIC_URL.UNSECURED_API}public/file`,
         method: 'GET',
+      },
+    },
+    FEEDBACK: {
+      ADD_FEEDBACK: {
+        url: `${API_BASIC_URL.PUBLIC_API}feedback/add`,
+        method: 'POST',
+        useMock: false,
       },
     },
   },
@@ -457,6 +464,13 @@ export const APIS = {
       DELETE_CARD: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete-card`,
         method: 'DELETE',
+      },
+    },
+    FEEDBACK: {
+      ADD_FEEDBACK: {
+        url: `${API_BASIC_URL.SECURED_API}feedback/add`,
+        method: 'POST',
+        useMock: false,
       },
     },
   },

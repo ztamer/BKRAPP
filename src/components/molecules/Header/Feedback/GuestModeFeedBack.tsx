@@ -1,47 +1,73 @@
-import { KeyboardAvoidingView, View } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native';
 import React from 'react';
 import { Formik } from 'formik';
-import { getDeviceID } from '@/services/appInfo';
+import { getDeviceUUIDAsString } from '@/services/appInfo';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { BaseButton } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { FeedbackModule } from '@/store/localStore';
+import * as Yup from 'yup';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 
 const GuestModeFeedBack = () => {
   const { backgrounds, gutters, layout } = useTheme();
+  const dispatch = useDispatch();
   const { t } = useTranslation(['common']);
+  const isFeedbackSubmitting = useSelector(
+    FeedbackModule.selectors.isSubmittingFeedback,
+  );
+
+  const validationSchema = Yup.object().shape({
+    content: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
+    customerName: Yup.string().required(t('FEEDBACK.CUSTOMER_NAME_REQUIRED')),
+    phoneNumber: Yup.string().required(t('FEEDBACK.PHONE_NUMBER_REQUIRED')),
+  });
+
   return (
-    <View>
+    <BottomSheetScrollView
+      contentContainerStyle={{
+        flexGrow: 1,
+        paddingBottom: 20,
+      }}
+      keyboardShouldPersistTaps={'handled'}
+      nestedScrollEnabled>
       <Formik
         initialValues={{
           phoneNumber: '',
           customerName: '',
           content: '',
-          deviceId: getDeviceID(),
+          deviceId: getDeviceUUIDAsString(),
+          isPublic: true,
+        }}
+        validationSchema={validationSchema}
+        onSubmit={values => {
+          dispatch(FeedbackModule.actions.addFeedbackAction(values));
         }}>
-        {({ values }) => {
+        {({ values, submitForm }) => {
           return (
-            <View>
+            <>
               <FormikTextInput
                 name={'phoneNumber'}
-                label={'Phone number'}
-                placeholder={'Phone number'}
+                label={t('FEEDBACK.PHONE_NUMBER')}
+                placeholder={t('FEEDBACK.PHONE_NUMBER')}
                 value={values.phoneNumber}
                 isBottomSheet
               />
               <FormikTextInput
                 name={'customerName'}
-                label={'Name'}
-                placeholder={'Name'}
+                label={t('FEEDBACK.NAME')}
+                placeholder={t('FEEDBACK.NAME')}
                 value={values.customerName}
                 isBottomSheet
               />
               <KeyboardAvoidingView behavior={'padding'}>
                 <FormikTextInput
                   name={'content'}
-                  label={'Let us know'}
-                  placeholder={'Rate your experience'}
+                  label={t('FEEDBACK.LET_US_KNOW')}
+                  placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
                   value={values.content}
                   numberOfLines={5}
                   customStyle={{
@@ -54,7 +80,10 @@ const GuestModeFeedBack = () => {
                 />
               </KeyboardAvoidingView>
               <BaseButton
-                onPress={() => {}}
+                isLoading={isFeedbackSubmitting}
+                onPress={() => {
+                  void submitForm();
+                }}
                 label={t('common:Done')}
                 style={[
                   gutters.marginTop_24,
@@ -77,11 +106,11 @@ const GuestModeFeedBack = () => {
                 height={moderateScale(48)}
                 labelStyle={[{ color: '#C3D72D', fontSize: 17 }]}
               />
-            </View>
+            </>
           );
         }}
       </Formik>
-    </View>
+    </BottomSheetScrollView>
   );
 };
 

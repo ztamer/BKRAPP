@@ -302,6 +302,21 @@
     "National ID": "بطاقة الرقم القومى",
     "Applicant info": "معلومات المتقدم"
   },
+  "FEEDBACK": {
+    "THANK_YOU": "شكرا لتعليقاتك",
+    "PHONE_NUMBER": "رقم الهاتف",
+    "NAME": "الاسم",
+    "FEEDBACK_SENT": "لقد تم إرسال رسالتك بنجاح إلى المشرف. نحن نقدر مدخلاتك وسنراجعها على الفور.",
+    "LET_US_KNOW": "أخبرنا بذلك",
+    "RATE_YOUR_EXPERIENCE": "قم بتقييم تجربتك",
+    "PHONE_NUMBER_REQUIRED": "رقم الهاتف مطلوب",
+    "CUSTOMER_NAME_REQUIRED": "الإسم مطلوب",
+    "FEEDBACK_REQUIRED": "الرسالة مطلوبة"
+  },
+  "FEEDBACK_FORM": {
+    "PHONE_NUMBER": "Phone number",
+    "NAME": "Name"
+  },
   "Governorate is required": "المحافظة اجبارية",
   "Area is required": "المنطقة اجبارية",
   "Street address is required": "الشارع اجباري",
