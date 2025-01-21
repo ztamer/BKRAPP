@@ -1,13 +1,3 @@
-## 1.0.26 (2025-01-17)
+## 1.0.27 (2025-01-21)
 ### Bug Fixes
-    * 🐛 bring back logout on app init 4837027
-    * 🐛 fixing reopened issues 8a03316
-    * 🐛 normalize arabic strings (edit address) 1b91498
-### Features
-    * 🎸 add biometric enroll and login d460cdc
-    * 🎸 change bundle id 2cadf0c
-    * 🎸 read cards from lookup 489350c
-    * 🎸 update auth reducer to reset loading state on keycloak and fingerprint login clear actions 864a40a
-    * 🎸 update OneSignal integration to use login method with device UUID a85d50d
-    * 🎸 update pods 006a92a
-    * 🎸 use s3 & cache images & fix ios pods incompatibility f0186d6
+    * 🐛 handle potential null value for button text in useLoanAlertProps bee04a7
