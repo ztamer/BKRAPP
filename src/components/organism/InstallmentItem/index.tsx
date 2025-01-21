@@ -83,7 +83,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
     UPCOMING: colors.grayLight,
   };
 
-  const isPartialPayment = item?.paymentLoan?.length > 1;
+  const isPartialPayment = item?.paymentLoan?.length >= 1;
 
   const ItemPress = isPartialPayment ? Pressable : View;
 
