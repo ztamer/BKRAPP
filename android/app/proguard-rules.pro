@@ -10,5 +10,7 @@
 # Add any project specific keep options here:
 -keep class com.facebook.react.turbomodule.** { *; }
 -keep class com.swmansion.reanimated.** { *; }
+-keep class me.pqpo.smartcropperlib.** { *; }
 -keep class me.vidv.vidvocrsdk.** { *; }
+-keep class me.vidv.vidvlivenesssdk.** { *; }
 
