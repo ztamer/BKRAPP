@@ -108,7 +108,7 @@ export const useLoanAlertProps = (
       }),
       // @ts-ignore-next-line
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      buttonText: t(_lookupByStatusData?.[i18next.language]?.button_text, ''),
+      buttonText: t(_lookupByStatusData?.[i18next.language]?.button_text ?? ''),
       status: AlertCardStatusEnum.INFO, // default
     };
 

@@ -366,7 +366,7 @@ const NativeLoanSimulator = ({
                   text: {
                     fontSize: 32,
                     padding: 0,
-                    lineHeight: isIOS ? 30 : 40,
+                    lineHeight: isIOS ? 25 : 40,
                     color: '#2C2C2C',
                     fontFamily: isRTL
                       ? FontFamilyTypeAR.primaryBold
