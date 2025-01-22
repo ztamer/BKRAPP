@@ -1,3 +1,5 @@
-## 1.0.27 (2025-01-21)
+## 1.0.28 (2025-01-22)
 ### Bug Fixes
-    * 🐛 handle potential null value for button text in useLoanAlertProps bee04a7
+    * 🐛 choose pp from congrats e33a261
+    * 🐛 native input in ios 60cd8ed
+    * 🐛 update isPartialPayment condition to allow single payment loans 952798a
