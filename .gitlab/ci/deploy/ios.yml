@@ -58,7 +58,10 @@ deliver_ios_prod:testflight:
     - job: ios_build_prod
       artifacts: true
   variables:
+    <<: *common-variables
     RELEASE_NOTES: 'Production release'
+  tags:
+    - ios_xcode_$XCODE_VERSION
   script:
     - mkdir -p ~/fastlane_keys
     - echo "$TESTFLIGHT_API_KEY_CONTENT" > ~/fastlane_keys/AuthKey.p8
