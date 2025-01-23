@@ -147,7 +147,8 @@ ios_build_prod:
     - gem install rake && bundle install
     - bundle exec fastlane ios deploy_testflight \
       ipa_path:"$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa" \
-      team_name:"$TESTFLIGHT_TEAM_NAME" \ key_id:"$TESTFLIGHT_KEY_ID" \
+      team_name:"$TESTFLIGHT_TEAM_NAME" \
+      key_id:"$TESTFLIGHT_KEY_ID" \
       issuer_id:"$TESTFLIGHT_ISSUER_ID" \
       key_filepath:"~/fastlane_keys/AuthKey.p8"
   rules:
