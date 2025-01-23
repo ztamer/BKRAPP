@@ -1,5 +1,3 @@
-## 1.0.28 (2025-01-22)
+## 1.0.29 (2025-01-23)
 ### Bug Fixes
-    * 🐛 choose pp from congrats e33a261
-    * 🐛 native input in ios 60cd8ed
-    * 🐛 update isPartialPayment condition to allow single payment loans 952798a
+    * 🐛 lint 46bc7f3
