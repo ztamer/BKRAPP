@@ -51,3 +51,28 @@ deliver_ios_prod:firebase:
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
+
+deliver_ios_prod:testflight:
+  <<: *deliver_ios
+  needs:
+    - job: ios_build_prod
+      artifacts: true
+  variables:
+    RELEASE_NOTES: 'Production release'
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E 's/^release-prod-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - plutil -replace CFBundleShortVersionString -string "$newVersionName" "$PROJECT_DIR/FabMisr/Info.plist"
+    - mv "$CI_PROJECT_DIR/env.prod.json" "$CI_PROJECT_DIR/env.json"
+  script:
+    - mkdir -p ~/fastlane_keys
+    - echo "$TESTFLIGHT_API_KEY_CONTENT" > ~/fastlane_keys/AuthKey.p8
+    - export IPA_PATH="$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa"
+    - export TEAM_NAME="$TESTFLIGHT_TEAM_NAME"
+    - export KEY_ID="$TESTFLIGHT_KEY_ID"
+    - export ISSUER_ID="$TESTFLIGHT_ISSUER_ID"
+    - export KEY_FILEPATH="~/fastlane_keys/AuthKey.p8"
+    - bundle exec fastlane ios deploy_testflight ipa_path:"$IPA_PATH" team_name:"$TEAM_NAME" key_id:"$KEY_ID" issuer_id:"$ISSUER_ID" key_filepath:"$KEY_FILEPATH"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+      when: always
