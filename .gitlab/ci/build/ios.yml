@@ -140,5 +140,13 @@ ios_build_prod:
     - plutil -replace CFBundleShortVersionString -string "$newVersionName"
       "$PROJECT_DIR/FabMisr/Info.plist"
     - mv "$CI_PROJECT_DIR/env.prod.json" "$CI_PROJECT_DIR/env.json"
+  script:
+    - mkdir -p ~/fastlane_keys
+    - echo "$TESTFLIGHT_API_KEY_CONTENT" > ~/fastlane_keys/AuthKey.p8
+    - bundle exec fastlane deploy_testflight \
+      ipa_path:"$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa"
+      team_name:"$TESTFLIGHT_TEAM_NAME" \ key_id:"$TESTFLIGHT_KEY_ID" \
+      issuer_id:"$TESTFLIGHT_ISSUER_ID" \
+      key_filepath:"~/fastlane_keys/AuthKey.p8"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
