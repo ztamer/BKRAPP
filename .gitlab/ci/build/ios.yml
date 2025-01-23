@@ -64,6 +64,9 @@
     paths:
       - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
 
+build-ios:
+  <<: *ios-build
+  
 .common-variables: &common-variables
   APP_IDENTIFIER: 'com.fab.lime'
   EXPORT_METHOD: 'ad-hoc'
