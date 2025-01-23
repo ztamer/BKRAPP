@@ -133,6 +133,8 @@ ios_build_prod:
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
+    - job: build-ios
+      artifacts: true    
   before_script:
     - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
     - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E
