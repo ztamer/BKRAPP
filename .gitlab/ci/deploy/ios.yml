@@ -58,7 +58,7 @@ deliver_ios_prod:testflight:
     - job: ios_build_prod
       artifacts: true
   variables:
-    <<: *common-variables
+    XCODE_VERSION: '15_4'
     RELEASE_NOTES: 'Production release'
   tags:
     - ios_xcode_$XCODE_VERSION
