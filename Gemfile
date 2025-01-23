@@ -5,3 +5,4 @@ ruby ">= 2.6.10"
 gem 'fastlane'
 gem 'cocoapods', '~> 1.13'
 gem 'activesupport', '>= 6.1.7.3', '< 7.1.0'
+gem 'rake', '13.2.1'
