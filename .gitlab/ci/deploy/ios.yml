@@ -4,9 +4,35 @@
     - docker
   image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
   script:
+  - set -x
+    - |
+      NOTES_PREFIX=""
+      CHANGELOG_PATH="changelog.txt"
+
+      if [[ "$CI_JOB_NAME" == "deliver_ios_prod:firebase" ]]; then
+        NOTES_PREFIX="Production release"
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_qa:firebase" ]]; then
+        NOTES_PREFIX="QA release"
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_stg:firebase" ]]; then
+        NOTES_PREFIX="SIT release"
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_uat:firebase" ]]; then
+        NOTES_PREFIX="UAT release"
+      else
+        NOTES_PREFIX="DEV release"
+      fi
+
+
+      if [[ -f "$CHANGELOG_PATH" ]]; then
+        echo "Using changelog.txt for release notes."
+        RELEASE_NOTES="$NOTES_PREFIX\n$(cat $CHANGELOG_PATH)"
+      else
+        echo "No changelog.txt found. Using prefix only."
+        RELEASE_NOTES="$NOTES_PREFIX"
+      fi
+
     - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
       $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "${RELEASE_NOTES}"
+      --release-notes "$RELEASE_NOTES"
 
 deliver_ios_dev:firebase:
   <<: *deliver_ios
@@ -59,7 +85,6 @@ deliver_ios_prod:testflight:
       artifacts: true
   variables:
     XCODE_VERSION: '15_4'
-    RELEASE_NOTES: 'Production release'
   tags:
     - ios_xcode_$XCODE_VERSION
   script:

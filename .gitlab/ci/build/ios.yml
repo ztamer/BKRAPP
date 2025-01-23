@@ -63,6 +63,7 @@
     when: on_success
     paths:
       - $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa
+      - changelog.txt
 
 .common-variables: &common-variables
   APP_IDENTIFIER: 'com.fab.lime'
