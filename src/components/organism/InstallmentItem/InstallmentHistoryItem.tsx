@@ -7,16 +7,18 @@ import InstallmentPaymentCardType from './InstallmentPaymentCardType';
 import { useTranslation } from 'react-i18next';
 import { formatDateWithLocale } from '@/helpers/date-utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { LoanPaymentStatus } from '@/store/localStore/loanStore/types';
 
 interface InstallmentHistoryItemProps {
   paymentDate: string;
   amountPaid: number;
   index: number;
   channel?: string;
+  paymentStatus?: string;
 }
 
 const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
-  const { amountPaid, paymentDate, index, channel } = props;
+  const { amountPaid, paymentDate, index, channel, paymentStatus } = props;
 
   const { layout } = useTheme();
   const { t } = useTranslation('common');
@@ -26,7 +28,9 @@ const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
     <View style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
       <View>
         <BaseText variant={TextVariant.M}>
-          {t('PARTIAL_PAYMENT', { index })}
+          {paymentStatus === LoanPaymentStatus?.FULLY_PAID
+            ? t('FULLY_PAID')
+            : t('PARTIAL_PAYMENT', { index })}
         </BaseText>
         <BaseText variant={TextVariant.M} color={'gray500'}>
           {formatDateWithLocale(paymentDate, isRTL)}

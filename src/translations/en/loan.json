@@ -120,6 +120,8 @@
     "total_installments": "Installment ({{date}})",
     "paid_in_increments": "Paid in increments",
     "paid_with": "Paid with {{cardType}}",
+    "bank_card": "Bank card",
+    "fawry": "Fawry",
     "pay_with_card": "Pay with card",
     "pay_with_partner": "Pay with one of our partners' services",
     "pay_with_our_partners": "Pay with our partners",
