@@ -497,7 +497,7 @@ PODS:
   - react-native-vidvliveness (1.4.1):
     - React-Core
     - VIDVLiveness (= 2.2.0)
-  - react-native-vidvocr (3.1.9):
+  - react-native-vidvocr (3.1.10):
     - React-Core
     - VIDVOCR (= 3.1.5)
   - react-native-webview (13.12.3):
@@ -998,7 +998,7 @@ SPEC CHECKSUMS:
   react-native-safe-area-context: 5141f11858b033636f1788b14f32eaba92cee810
   react-native-screenguard: 8b36a3df84c76cd2b82c477f71c26fa1c8cc14a0
   react-native-vidvliveness: 40b8117f61e654fe15ef2ee545b9671121623d57
-  react-native-vidvocr: d013fa810245c7ec27ad9373b068fd1c26114038
+  react-native-vidvocr: fd652d2e70af60245991d9f937a4878141bec61b
   react-native-webview: 670ee27ecc5d11a56e82ce6f03182896b368d37c
   react-native-worklets-core: 2efe80a3ee87fe5e6fefa814e0e20c2708d3ad25
   React-NativeModulesApple: 2edfcbb25329e3eb5f76eb79d89010de7c1c6f1f
