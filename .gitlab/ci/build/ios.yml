@@ -145,11 +145,11 @@ ios_build_prod:
     - echo "$TESTFLIGHT_API_KEY_CONTENT" > ~/fastlane_keys/AuthKey.p8
     - bundle config set --local path 'vendor/cache'
     - gem install rake && bundle install
-    - echo "IPA_PATH: $CI_PROJECT_DIR/$IPA_FILE_NAME.ipa"
-    - echo "TEAM_NAME: $TESTFLIGHT_TEAM_NAME"
-    - echo "KEY_ID: $TESTFLIGHT_KEY_ID"
-    - echo "ISSUER_ID: $TESTFLIGHT_ISSUER_ID"
-    - echo "KEY_FILEPATH: ~/fastlane_keys/AuthKey.p8"
-    - bundle exec fastlane ios deploy_testflight ipa_path:"$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa" team_name:"$TESTFLIGHT_TEAM_NAME" key_id:"$TESTFLIGHT_KEY_ID" issuer_id:"$TESTFLIGHT_ISSUER_ID" key_filepath:"~/fastlane_keys/AuthKey.p8"
+    - export IPA_PATH="$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa"
+    - export TEAM_NAME="$TESTFLIGHT_TEAM_NAME"
+    - export KEY_ID="$TESTFLIGHT_KEY_ID"
+    - export ISSUER_ID="$TESTFLIGHT_ISSUER_ID"
+    - export KEY_FILEPATH="~/fastlane_keys/AuthKey.p8"
+    - bundle exec fastlane ios deploy_testflight ipa_path:"$IPA_PATH" team_name:"$TEAM_NAME" key_id:"$KEY_ID" issuer_id:"$ISSUER_ID" key_filepath:"$KEY_FILEPATH"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
