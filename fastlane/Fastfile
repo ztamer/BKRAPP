@@ -116,9 +116,9 @@ platform :ios do
 
   desc "Deploys a new build on TestFlight"
   lane :deploy_testflight do |options|
-    puts "Key ID: #{key_id}"
-    puts "Issuer ID: #{issuer_id}"
-    puts "Key Filepath: #{key_filepath}"
+    puts "Key ID: #{options[:key_id]}"
+    puts "Issuer ID: #{options[:issuer_id]}"
+    puts "Key Filepath: #{options[:key_filepath]}"
 
     api_key = app_store_connect_api_key(
       key_id: options[:key_id],        
