@@ -1,5 +1,1 @@
-## 1.0.52 (2025-01-24)
-### Bug Fixes
-    * 🐛 ios compliance flag b2dc168
-### Features
-    * 🎸 technical error card color + icon e91408e
+## 1.0.53 (2025-01-24)
