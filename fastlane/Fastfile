@@ -99,7 +99,8 @@ platform :ios do
         method: options[:export_method],
         provisioningProfiles: {
           options[:app_identifier] => ENV[profile_name]
-        }
+        },
+        embed_swift_standard_libraries: true
       }
     )
   end
