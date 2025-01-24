@@ -79,7 +79,7 @@ deliver_ios_prod:firebase:
       when: always
 
 deliver_ios_prod:testflight:
-  <<: *deliver_ios
+  stage: deliver
   needs:
     - job: ios_build_prod_testflight
       artifacts: true
