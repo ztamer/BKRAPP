@@ -97,9 +97,7 @@ deliver_ios_prod:testflight:
     - export KEY_FILEPATH="~/fastlane_keys/AuthKey.p8"
     - bundle config set --local path 'vendor/cache'
     - gem install rake && bundle install
-    - bundle exec fastlane ios deploy_testflight ipa_path:"$IPA_PATH"
-      team_name:"$TEAM_NAME" key_id:"$KEY_ID" issuer_id:"$ISSUER_ID"
-      key_filepath:"$KEY_FILEPATH"
+    - bundle exec fastlane ios deploy_testflight ipa_path:"$IPA_PATH" team_name:"$TEAM_NAME" key_id:"$KEY_ID" issuer_id:"$ISSUER_ID" key_filepath:"$KEY_FILEPATH"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
