@@ -1,5 +1,6 @@
 export type NotificationPayload = {
-  deviceId?: string;
+  deviceId?: string | null;
+  username?: string;
   page: number;
   size: number;
 };
