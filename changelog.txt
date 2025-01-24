@@ -1,7 +1,0 @@
-## 1.0.49 (2025-01-24)
-### Bug Fixes
-    * 🐛 fix payment channel and refactor payement status msg 93aceab
-    * 🐛 update payment status display logic for partially paid installments aad2f04
-### Features
-    * 🎸 add missing permissions$ de4b19c
-    * 🎸 secure download api 98d57ad
