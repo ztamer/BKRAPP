@@ -16,7 +16,7 @@
   "Simulator": "محاكي",
   "Agencies": "فروع",
   "PARTIAL_PAYMENT": "الدفع الجزئي #{{index}}",
-
+  "FULLY_PAID": "تم الدفع بالكامل",
   "HomeDescrip": "افتكر إنك تعيش  حياتكك اللحظة بلحظتها ",
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",

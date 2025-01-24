@@ -4,23 +4,22 @@
     - docker
   image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
   script:
-  - set -x
+    - set -x
     - |
       NOTES_PREFIX=""
       CHANGELOG_PATH="changelog.txt"
 
-      if [[ "$CI_JOB_NAME" == "deliver_ios_prod:firebase" ]]; then
+      if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
         NOTES_PREFIX="Production release"
-      elif [[ "$CI_JOB_NAME" == "deliver_ios_qa:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
         NOTES_PREFIX="QA release"
-      elif [[ "$CI_JOB_NAME" == "deliver_ios_stg:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
         NOTES_PREFIX="SIT release"
-      elif [[ "$CI_JOB_NAME" == "deliver_ios_uat:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
         NOTES_PREFIX="UAT release"
       else
         NOTES_PREFIX="DEV release"
       fi
-
 
       if [[ -f "$CHANGELOG_PATH" ]]; then
         echo "Using changelog.txt for release notes."
@@ -30,9 +29,10 @@
         RELEASE_NOTES="$NOTES_PREFIX"
       fi
 
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "$RELEASE_NOTES"
+      firebase appdistribution:distribute $IPA_FILE_NAME.ipa \
+        --app $FIREBASE_IOS_APP_ID \
+        --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
+        --release-notes "$RELEASE_NOTES"
 
 deliver_ios_dev:firebase:
   <<: *deliver_ios
