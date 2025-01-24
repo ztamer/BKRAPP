@@ -17,7 +17,7 @@ export const branchesListSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.branches;
 };
 
-export const lookupLoadingSelector = (state: any) => {
+export const lookupLoadingSelector = (state: any): boolean => {
   return state[LOOKUP_KEY_IN_STORE]?.loading;
 };
 export const lookupErrorSelector = (state: any) => {

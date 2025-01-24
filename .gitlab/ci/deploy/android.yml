@@ -8,6 +8,7 @@
 
 .firebase_distribute: &firebase_distribute
   script:
+    - set -x
     - |
       NOTES_PREFIX=""
       CHANGELOG_PATH="changelog.txt"

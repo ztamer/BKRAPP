@@ -53,6 +53,28 @@ const InstallmentStatusOrPaidAmount = (
   );
 };
 
+const getPaymentChannel = (channel?: string) => {
+  switch (channel) {
+    case 'FABGATEWAY':
+      return 'bank_card';
+    case 'FAWRY':
+      return 'fawry';
+    default:
+      return 'bank_card';
+  }
+};
+
+const getPaymentChannelLogo = (channel?: string) => {
+  switch (channel) {
+    case 'FABGATEWAY':
+      return 'masterCard';
+    case 'FAWRY':
+      return 'fawriLogo';
+    default:
+      return 'masterCard';
+  }
+};
+
 const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   const { layout, borders, gutters, common, backgrounds, colors, fonts } =
     useTheme();
@@ -84,8 +106,11 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
   };
 
   const isPartialPayment = item?.paymentLoan?.length >= 1;
+  const isFullyPaid =
+    item?.paymentLoan?.length === 1 &&
+    item?.paymentLoan[0]?.paymentStatus === 'FULLY_PAID';
 
-  const ItemPress = isPartialPayment ? Pressable : View;
+  const ItemPress = isPartialPayment || isFullyPaid ? Pressable : View;
 
   const InstallmentStatusTag = () => (
     <BaseText
@@ -153,14 +178,15 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                     textAlign={isRTL ? 'right' : 'left'}
                     color={'gray200'}>
                     {t(
-                      isPartialPayment
+                      isPartialPayment && !isFullyPaid
                         ? 'make_payment.paid_in_increments'
                         : 'make_payment.paid_with',
                       {
-                        cardType:
-                          item.paymentLoan[0]?.channel === 'FABGATEWAY'
-                            ? 'bank card'
-                            : 'Fawry',
+                        cardType: t(
+                          `make_payment.${getPaymentChannel(
+                            item.paymentLoan[0]?.channel,
+                          )}`,
+                        ),
                       },
                     )}
                   </BaseText>
@@ -187,13 +213,9 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                       Number(item?.totalRepayment) -
                       Number(item?.remainingPaymentAmount)
                     }
-                    cardType={
-                      item?.paymentLoan[0]?.channel
-                        ? item?.paymentLoan[0]?.channel === 'FABGATEWAY'
-                          ? 'masterCard'
-                          : 'fawriLogo'
-                        : 'masterCard'
-                    }
+                    cardType={getPaymentChannelLogo(
+                      item?.paymentLoan[0]?.channel,
+                    )}
                   />
                 )
               ) : !isPartialPayment ? (
@@ -235,6 +257,7 @@ const InstallmentItem = ({ index, item, isActive }: InstallmentItemProps) => {
                       paymentDate={payment?.paymentDate}
                       index={_index + 1}
                       channel={payment?.channel}
+                      paymentStatus={payment?.paymentStatus}
                     />
                   ))
                   ?.reverse()}
