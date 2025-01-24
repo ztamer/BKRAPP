@@ -3,7 +3,10 @@ import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPay
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getLoansListAction } from '@/store/localStore/loanStore/action';
+import {
+  getLoansListAction,
+  resetInitiatePaymentAction,
+} from '@/store/localStore/loanStore/action';
 import { PaymentScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
@@ -40,6 +43,7 @@ const CardVerificationScreen = ({
           if (userObject && userObject.userApp?.user?.identityNumber) {
             dispatch(getLoansListAction());
           }
+          dispatch(resetInitiatePaymentAction());
           navigation?.navigate(Pages.PAYMENT_CONFIRMATION, {
             enteredPaymentAmount: amount?.toString(),
           });

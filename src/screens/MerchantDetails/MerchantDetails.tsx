@@ -55,6 +55,9 @@ import useMerchantSelects from '@/hooks/useMerchantSelects';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { LoanRequest } from '@/types/schemas/loan';
 import FastImage from 'react-native-fast-image';
+import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 export const getInactiveLoanForm = async (
   dispatch: Dispatch<any>,
@@ -174,6 +177,17 @@ const MerchantDetailsScreen: FC<
         maxAmount: selectedAcademicLevel.maxTuition,
       },
     };
+
+    if (loanRequest?.status === LoanStatusEnum.TECHNICAL_ERROR) {
+      dispatch(
+        showAlertAction({
+          type: ErrorMsgTypes.Info,
+          message: t('loan:TECHNICAL_ERROR_APPLY'),
+          isBottomSheet: true,
+        }),
+      );
+      return;
+    }
 
     if (activeLoans?.length) {
       getInactiveLoanForm(dispatch, isUserAuthenticated);

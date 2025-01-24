@@ -14,7 +14,9 @@ variables:
   CONFIGURATION: 'Release'
   CODE_SIGNING_IDENTITY: 'Apple Distribution'
   EXPORT_METHOD: 'ad-hoc'
+  EXPORT_METHOD_TESTFLIGHT: 'app-store'
   EXPORT_METHOD_ALIAS: 'adhoc'
+  EXPORT_METHOD_ALIAS_TESTFLIGHT: 'appstore'
   IPA_FILE_NAME: 'Lime'
   #firebase variables
   FIREBASE_ANDROID_APP_ID: '1:680434785120:android:ed455989a0a819143c1c05'
