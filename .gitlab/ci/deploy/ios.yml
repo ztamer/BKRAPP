@@ -4,9 +4,35 @@
     - docker
   image: gitlab-registry.proxym-group.net/docker/firebase-tools:latest
   script:
-    - firebase appdistribution:distribute $IPA_FILE_NAME.ipa --app
-      $FIREBASE_IOS_APP_ID --groups $FIREBASE_INTERNAL_TESTERS_GROUP
-      --release-notes "${RELEASE_NOTES}"
+    - set -x
+    - |
+      NOTES_PREFIX=""
+      CHANGELOG_PATH="changelog.txt"
+
+      if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
+        NOTES_PREFIX="Production release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
+        NOTES_PREFIX="QA release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
+        NOTES_PREFIX="SIT release"
+      elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
+        NOTES_PREFIX="UAT release"
+      else
+        NOTES_PREFIX="DEV release"
+      fi
+
+      if [[ -f "$CHANGELOG_PATH" ]]; then
+        echo "Using changelog.txt for release notes."
+        RELEASE_NOTES="$NOTES_PREFIX\n$(cat $CHANGELOG_PATH)"
+      else
+        echo "No changelog.txt found. Using prefix only."
+        RELEASE_NOTES="$NOTES_PREFIX"
+      fi
+
+      firebase appdistribution:distribute $IPA_FILE_NAME.ipa \
+        --app $FIREBASE_IOS_APP_ID \
+        --groups $FIREBASE_INTERNAL_TESTERS_GROUP \
+        --release-notes "$RELEASE_NOTES"
 
 deliver_ios_dev:firebase:
   <<: *deliver_ios
@@ -48,6 +74,32 @@ deliver_ios_prod:firebase:
       artifacts: true
   variables:
     RELEASE_NOTES: 'Production release'
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+      when: always
+
+deliver_ios_prod:testflight:
+  <<: *deliver_ios
+  needs:
+    - job: ios_build_prod
+      artifacts: true
+  variables:
+    XCODE_VERSION: '15_4'
+  tags:
+    - ios_xcode_$XCODE_VERSION
+  script:
+    - mkdir -p ~/fastlane_keys
+    - echo "$TESTFLIGHT_API_KEY_CONTENT" > ~/fastlane_keys/AuthKey.p8
+    - export IPA_PATH="$CI_PROJECT_DIR/$IPA_FILE_NAME.ipa"
+    - export TEAM_NAME="$TESTFLIGHT_TEAM_NAME"
+    - export KEY_ID="$TESTFLIGHT_KEY_ID"
+    - export ISSUER_ID="$TESTFLIGHT_ISSUER_ID"
+    - export KEY_FILEPATH="~/fastlane_keys/AuthKey.p8"
+    - bundle config set --local path 'vendor/cache'
+    - gem install rake && bundle install
+    - bundle exec fastlane ios deploy_testflight ipa_path:"$IPA_PATH"
+      team_name:"$TEAM_NAME" key_id:"$KEY_ID" issuer_id:"$ISSUER_ID"
+      key_filepath:"$KEY_FILEPATH"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
       when: always
