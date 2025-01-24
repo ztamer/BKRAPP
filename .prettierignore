@@ -3,3 +3,4 @@ coverage/
 android/
 ios/
 www/
+.gitlab/
