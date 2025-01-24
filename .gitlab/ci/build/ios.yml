@@ -69,6 +69,8 @@
   APP_IDENTIFIER: 'com.fab.lime'
   EXPORT_METHOD: 'ad-hoc'
   EXPORT_METHOD_ALIAS: 'adhoc'
+  EXPORT_METHOD_TESTFLIGHT: 'app-store'
+  EXPORT_METHOD_ALIAS_TESTFLIGHT: 'appstore'
   SCHEME: 'FabMisr'
   NO_FLIPPER: 1
   RCT_NEW_ARCH_ENABLED: 0
@@ -131,6 +133,25 @@ ios_build_prod:
   <<: *ios-build
   variables:
     <<: *common-variables
+  needs:
+    - job: prepare_dependencies:mobile
+      artifacts: true
+  before_script:
+    - export PROJECT_DIR=${CI_PROJECT_DIR}/ios
+    - export newVersionName=$(echo "$CI_COMMIT_TAG" | sed -E
+      's/^release-prod-([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+    - plutil -replace CFBundleShortVersionString -string "$newVersionName"
+      "$PROJECT_DIR/FabMisr/Info.plist"
+    - mv "$CI_PROJECT_DIR/env.prod.json" "$CI_PROJECT_DIR/env.json"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+
+ios_build_prod_testflight:
+  <<: *ios-build
+  variables:
+    <<: *common-variables
+    EXPORT_METHOD: $EXPORT_METHOD_TESTFLIGHT
+    EXPORT_METHOD_ALIAS: $EXPORT_METHOD_ALIAS_TESTFLIGHT
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
