@@ -81,7 +81,7 @@ deliver_ios_prod:firebase:
 deliver_ios_prod:testflight:
   <<: *deliver_ios
   needs:
-    - job: ios_build_prod
+    - job: ios_build_prod_testflight
       artifacts: true
   variables:
     XCODE_VERSION: '15_4'
