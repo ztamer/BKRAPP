@@ -24,11 +24,14 @@ const InstallmentHistoryItem = (props: InstallmentHistoryItemProps) => {
   const { t } = useTranslation('common');
   const { isRTL } = useLanguageOrientation();
 
+  const isPartialyPaid =
+    paymentStatus === LoanPaymentStatus?.FULLY_PAID && index !== 1;
+
   return (
     <View style={[layout.rowHCenter, layout.fullWidth, layout.justifyBetween]}>
       <View>
         <BaseText variant={TextVariant.M}>
-          {paymentStatus === LoanPaymentStatus?.FULLY_PAID
+          {paymentStatus === LoanPaymentStatus?.FULLY_PAID && !isPartialyPaid
             ? t('FULLY_PAID')
             : t('PARTIAL_PAYMENT', { index })}
         </BaseText>
