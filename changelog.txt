@@ -1,5 +1,5 @@
-## 1.0.51 (2025-01-24)
+## 1.0.52 (2025-01-24)
 ### Bug Fixes
-    * 🐛 handle technical error status 8524376
+    * 🐛 ios compliance flag b2dc168
 ### Features
-    * 🎸 enhance notification fetching logic with user authentication and reset payment action 4670cff
+    * 🎸 technical error card color + icon e91408e
