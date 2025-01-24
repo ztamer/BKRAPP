@@ -152,7 +152,6 @@ ios_build_prod_testflight:
     <<: *common-variables
     EXPORT_METHOD: $EXPORT_METHOD_TESTFLIGHT
     EXPORT_METHOD_ALIAS: $EXPORT_METHOD_ALIAS_TESTFLIGHT
-    IPA_FILE_NAME: ${CI_PROJECT_NAME}_testflight
   needs:
     - job: prepare_dependencies:mobile
       artifacts: true
