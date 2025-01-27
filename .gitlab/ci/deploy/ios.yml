@@ -9,13 +9,13 @@
       NOTES_PREFIX=""
       CHANGELOG_PATH="changelog.txt"
 
-      if [[ "$CI_JOB_NAME" == "deliver_android-prod:firebase" ]]; then
+      if [[ "$CI_JOB_NAME" == "deliver_ios_prod:firebase" ]]; then
         NOTES_PREFIX="Production release"
-      elif [[ "$CI_JOB_NAME" == "deliver_android-qa:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_qa:firebase" ]]; then
         NOTES_PREFIX="QA release"
-      elif [[ "$CI_JOB_NAME" == "deliver_android-sit:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_stg:firebase" ]]; then
         NOTES_PREFIX="SIT release"
-      elif [[ "$CI_JOB_NAME" == "deliver_android-uat:firebase" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_uat:firebasee" ]]; then
         NOTES_PREFIX="UAT release"
       else
         NOTES_PREFIX="DEV release"
