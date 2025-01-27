@@ -89,24 +89,34 @@ class GlobalApplicationContext
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   handleDeviceInfo(response: any): void {
-    const request = {
-      endpoint: 'DEVICE_INFO',
-      requestData: {
-        platform: Platform.OS,
-        osVersion: Platform.Version,
-        model: AppInfoService.getDeviceModel(),
-        modelVersion: AppInfoService.getDeviceModelNumber(),
-        deviceId: AppInfoService.getDeviceUUIDAsString(),
-        channel: 'MOB',
-      },
-    };
-    this.globalState
-      .getStore()
-      .dispatch(CustomModule.actions.customApiCall(request));
+    AppInfoService.getDeviceUUIDAsString()
+      .then(deviceId => {
+        const request = {
+          endpoint: 'DEVICE_INFO',
+          requestData: {
+            platform: Platform.OS,
+            osVersion: Platform.Version,
+            model: AppInfoService.getDeviceModel(),
+            modelVersion: AppInfoService.getDeviceModelNumber(),
+            deviceId,
+            channel: 'MOB',
+          },
+        };
+        this.globalState
+          .getStore()
+          .dispatch(CustomModule.actions.customApiCall(request));
+      })
+      .catch(error => console.error('error handleDeviceInfo: ', error));
   }
 
-  getDeviceDataAsString(): any {
-    return AppInfoService.getDeviceUUIDAsString();
+  //@ts-ignore-next-line
+  async getDeviceDataAsString(): any {
+    try {
+      return await AppInfoService.getDeviceUUIDAsString();
+    } catch (error) {
+      console.error('error handleDeviceInfo: ', error);
+      return '';
+    }
   }
 
   handleError(response: Record<string, any>): any {

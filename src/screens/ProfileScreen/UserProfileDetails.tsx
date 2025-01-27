@@ -94,10 +94,12 @@ const UserProfileDetails = ({
   const handleBiometrics = async () => {
     const result = await triggerBiometricAuth();
     if (result?.success) {
-      if (deviceMacAddress) {
-        resumeEnroll(deviceMacAddress);
-        setEnrolmentSecret(deviceMacAddress);
-      }
+      deviceMacAddress
+        .then(deviceId => {
+          resumeEnroll(deviceId);
+          setEnrolmentSecret(deviceId);
+        })
+        .catch(error => console.error('error handleBiometrics: ', error));
     } else if (result?.error === 'user_cancel') {
       await triggerCancelBiometricAuth();
     }
