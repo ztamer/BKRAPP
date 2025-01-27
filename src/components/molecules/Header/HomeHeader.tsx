@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import {
   Modal,
   StyleSheet,
@@ -64,10 +64,6 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const { isRTL } = useLanguageOrientation();
 
   const feedbackRef = useRef<BottomSheetModal>(null);
-
-  useEffect(() => {
-    feedbackRef.current?.close();
-  });
 
   return (
     <View

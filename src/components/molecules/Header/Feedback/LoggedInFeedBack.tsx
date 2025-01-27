@@ -7,7 +7,7 @@ import { moderateScale } from '@/helpers/dim';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { BaseButton } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { FeedbackModule } from '@/store/localStore';
 import * as Yup from 'yup';
 
@@ -15,6 +15,9 @@ const LoggedInFeedBack = () => {
   const { t } = useTranslation(['common']);
   const { gutters, layout, backgrounds } = useTheme();
   const dispatch = useDispatch();
+  const isSubmittingForm = useSelector(
+    FeedbackModule.selectors.isSubmittingFeedback,
+  );
 
   const validationSchema = Yup.object().shape({
     content: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
@@ -30,7 +33,7 @@ const LoggedInFeedBack = () => {
         onSubmit={values => {
           dispatch(FeedbackModule.actions.addFeedbackAction(values));
         }}>
-        {({ values }) => {
+        {({ values, submitForm }) => {
           return (
             <View>
               <KeyboardAvoidingView behavior={'padding'}>
@@ -50,7 +53,10 @@ const LoggedInFeedBack = () => {
                 />
               </KeyboardAvoidingView>
               <BaseButton
-                onPress={() => {}}
+                onPress={() => {
+                  void submitForm();
+                }}
+                isLoading={isSubmittingForm}
                 label={t('common:Done')}
                 style={[
                   gutters.marginTop_24,
