@@ -15,7 +15,7 @@
         NOTES_PREFIX="QA release"
       elif [[ "$CI_JOB_NAME" == "deliver_ios_stg:firebase" ]]; then
         NOTES_PREFIX="SIT release"
-      elif [[ "$CI_JOB_NAME" == "deliver_ios_uat:firebasee" ]]; then
+      elif [[ "$CI_JOB_NAME" == "deliver_ios_uat:firebase" ]]; then
         NOTES_PREFIX="UAT release"
       else
         NOTES_PREFIX="DEV release"

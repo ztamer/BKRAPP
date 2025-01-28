@@ -13,21 +13,32 @@ export const useNotificationList = () => {
   const { isUserAuthenticated, user } = useCurrentUser();
 
   const paginatedList = usePaginatedList<NotificationResponse>({
-    handleFetch: async page => {
+    //@ts-ignore-next-line
+    // eslint-disable-next-line consistent-return
+    handleFetch: page => {
       try {
-        const payload: NotificationPayload = {
-          page,
-          size: 10,
-        };
+        AppInfoService.getDeviceUUIDAsString()
+          .then(async deviceId => {
+            const payload: NotificationPayload = {
+              page,
+              size: 10,
+            };
 
-        if (isUserAuthenticated) {
-          payload.username = user?.userApp?.user?.phoneNumber;
-        } else {
-          payload.deviceId = AppInfoService.getDeviceUUIDAsString();
-        }
-        const response = await serviceRef.current.fetchNotifications(payload);
+            if (isUserAuthenticated) {
+              payload.username = user?.userApp?.user?.phoneNumber;
+            } else {
+              payload.deviceId = deviceId;
+            }
+            const response = await serviceRef.current.fetchNotifications(
+              payload,
+            );
 
-        return response as any;
+            return response as any;
+          })
+          .catch(error => {
+            console.error('error handleDeviceInfo: ', error);
+            return {};
+          });
       } catch (err) {
         console.error(err);
         return {};

@@ -1,17 +1,34 @@
 diff --git a/node_modules/@platform/rise-frontend-core/lib/index.esm.js b/node_modules/@platform/rise-frontend-core/lib/index.esm.js
-index 28c722c..3268a6d 100644
+index 28c722c..c3ec7c8 100644
 --- a/node_modules/@platform/rise-frontend-core/lib/index.esm.js
 +++ b/node_modules/@platform/rise-frontend-core/lib/index.esm.js
-@@ -100,6 +100,9 @@ class ApiService {
+@@ -98,8 +98,11 @@ class ApiService {
+         if (((_b = axios.interceptors.request) === null || _b === void 0 ? void 0 : _b.handlers.length) > 0) {
+             axios.interceptors.request.handlers = [];
          }
-         axios.interceptors.request.use((request) => {
-             request.headers = Object.assign(Object.assign({}, request.headers), this.getHeaders());
+-        axios.interceptors.request.use((request) => {
+-            request.headers = Object.assign(Object.assign({}, request.headers), this.getHeaders());
++        axios.interceptors.request.use(async (request) => {
++            request.headers = Object.assign(Object.assign({}, request.headers), await this.getHeaders());
 +            if(this.applicationContext.getRequestInterceptor()) {
 +                this.applicationContext.getRequestInterceptor()(request)
 +            }
              return request;
          }, (error) => {
              Logger.error('interceptor request AxiosError ::: ', error);
+@@ -500,9 +503,9 @@ class ApiService {
+      * Get all headers to sent with each api request
+      * @private
+      */
+-    getHeaders() {
+-        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (this.getDeviceDataAsString() &&
+-            this.getChannel() === 'MOB' && { 'X-Device-Id': this.getDeviceDataAsString() })), (this.getAppVersion() &&
++    async getHeaders() {
++        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.getDeviceDataAsString() &&
++            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.getDeviceDataAsString() })), (this.getAppVersion() &&
+             this.getChannel() === 'MOB' && { 'X-App-Version-Key': this.getAppVersion() }));
+         if (this.getAuthToken()) {
+             headers.Authorization = this.getAuthToken();
 @@ -693,6 +696,7 @@ class ApplicationContext {
          this.isLoggedIn = false;
          this.isStatefullApplication = true;
@@ -35,19 +52,36 @@ index 28c722c..3268a6d 100644
  // Create a default Application Context in case no override was made in the UI project
  const defaultApplicationContext = new ApplicationContext();
 diff --git a/node_modules/@platform/rise-frontend-core/lib/index.js b/node_modules/@platform/rise-frontend-core/lib/index.js
-index 4b11d04..7ee7ca0 100644
+index 4b11d04..b1a4a5b 100644
 --- a/node_modules/@platform/rise-frontend-core/lib/index.js
 +++ b/node_modules/@platform/rise-frontend-core/lib/index.js
-@@ -128,6 +128,9 @@ class ApiService {
+@@ -126,8 +126,11 @@ class ApiService {
+         if (((_b = axios__default["default"].interceptors.request) === null || _b === void 0 ? void 0 : _b.handlers.length) > 0) {
+             axios__default["default"].interceptors.request.handlers = [];
          }
-         axios__default["default"].interceptors.request.use((request) => {
-             request.headers = Object.assign(Object.assign({}, request.headers), this.getHeaders());
+-        axios__default["default"].interceptors.request.use((request) => {
+-            request.headers = Object.assign(Object.assign({}, request.headers), this.getHeaders());
++        axios__default["default"].interceptors.request.use(async (request) => {
++            request.headers = Object.assign(Object.assign({}, request.headers), await this.getHeaders());
 +            if(this.applicationContext.getRequestInterceptor()) {
 +                this.applicationContext.getRequestInterceptor()(request)
 +            }
              return request;
          }, (error) => {
              Logger__default["default"].error('interceptor request AxiosError ::: ', error);
+@@ -528,9 +531,9 @@ class ApiService {
+      * Get all headers to sent with each api request
+      * @private
+      */
+-    getHeaders() {
+-        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (this.getDeviceDataAsString() &&
+-            this.getChannel() === 'MOB' && { 'X-Device-Id': this.getDeviceDataAsString() })), (this.getAppVersion() &&
++    async getHeaders() {
++        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.getDeviceDataAsString() &&
++            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.getDeviceDataAsString() })), (this.getAppVersion() &&
+             this.getChannel() === 'MOB' && { 'X-App-Version-Key': this.getAppVersion() }));
+         if (this.getAuthToken()) {
+             headers.Authorization = this.getAuthToken();
 @@ -721,6 +724,7 @@ class ApplicationContext {
          this.isLoggedIn = false;
          this.isStatefullApplication = true;
