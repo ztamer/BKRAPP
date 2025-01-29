@@ -64,6 +64,7 @@ import {
 import BottomTabNavigator from './TabNavigator';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
+import React from 'react';
 
 function MainStackNavigator() {
   const Stack = createStackNavigator<

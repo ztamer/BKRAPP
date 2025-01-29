@@ -160,9 +160,15 @@ class GlobalApplicationContext
     ) {
       storage.set(StorageKeys.IS_LOGGED_IN, false);
 
+      // logout gives 401
+      // this.globalState
+      //   .getStore()
+      //   .dispatch(AuthModule.actions.authLogoutRequestAction());
+
+      //clear instead
       this.globalState
         .getStore()
-        .dispatch(AuthModule.actions.authLogoutRequestAction());
+        .dispatch(AuthModule.actions.authClearSessionAction());
     }
 
     if (response?.status === 401) {
@@ -181,6 +187,10 @@ class GlobalApplicationContext
     if (response?.statusCode === 'OTP.300' && this.disableOtpChallengeError) {
       this.disableOtpChallengeError = false;
       return;
+    }
+
+    if (businessCode === 'FAB.OTP.1') {
+      data.message = responseMessage;
     }
 
     //error alert
