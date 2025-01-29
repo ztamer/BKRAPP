@@ -36,12 +36,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
-import useBiometricAuth from '@/hooks/useBiometricAuth';
-import { ErrorMessagePayload } from '@/store/localStore/alertStore/types';
-import { showAlertAction } from '@/store/localStore/alertStore/action';
-import { HmacSHA256 } from 'crypto-js';
-import { getLocalFingerPrintChallenge } from '@/store/localStore/authLocalStore/selectors';
-import * as env from '../../../env.json';
+import useHandleBiometrics from '@/hooks/useHandleBiometrics';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -53,91 +48,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     useGetLoansMethods();
   const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
   useNetworkConnectivity();
-
-  const {
-    triggerBiometricAuth,
-    isBiometricSupported,
-    isBiometricsEnrolled,
-    enrolledUser,
-    triggerLocalAuthentication,
-    fingerPrintChallenge,
-    enrolmentSecret,
-    setBiometricProcessStarted,
-    isBiometricProcessStarted,
-    clearStartLocalAuthenticationState,
-    authLoading,
-    triggerCancelBiometricAuth,
-  } = useBiometricAuth();
-
-  const startLocalFingerPrint = useSelector(getLocalFingerPrintChallenge);
-
-  const startFingerPrintLogin = () => {
-    let data: ErrorMessagePayload | null = null;
-    if (enrolledUser) {
-      const requestData = {
-        username: enrolledUser,
-      };
-      triggerLocalAuthentication(requestData);
-    } else if (!isBiometricSupported) {
-      data = {
-        type: ErrorMsgTypes.Error,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.fingerprint_not_supported'),
-        bottomSheetHeight: '50%',
-      };
-    } else if (!isBiometricsEnrolled) {
-      data = {
-        type: ErrorMsgTypes.Error,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.fingerprint_not_enrolled'),
-        bottomSheetHeight: '50%',
-      };
-    } else {
-      data = {
-        type: ErrorMsgTypes.Info,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.user_not_enrolled'),
-        bottomSheetHeight: '50%',
-      };
-    }
-    data && dispatch(showAlertAction(data));
-  };
-
-  useEffect(() => {
-    if (startLocalFingerPrint) {
-      startFingerPrintLogin();
-    }
-  }, [startLocalFingerPrint]);
-
-  useEffect(() => {
-    if (fingerPrintChallenge?.initialResponse) {
-      void (async () => {
-        await handleBiometrics();
-      })();
-    }
-  }, [fingerPrintChallenge?.initialResponse]);
-
-  const handleBiometrics = async () => {
-    const result = await triggerBiometricAuth();
-    if (result?.success && enrolmentSecret) {
-      setBiometricProcessStarted(true);
-      const hash = HmacSHA256(
-        fingerPrintChallenge.initialResponse.biometricChallengeCode as string,
-        enrolmentSecret,
-      ).toString();
-      const requestData = {
-        modelVersion: env?.MODEL_VERSION,
-        hmac: hash,
-      };
-      fingerPrintChallenge.submitChallengeAnswer(requestData);
-    } else if (!result?.success && result?.error === 'user_cancel') {
-      clearStartLocalAuthenticationState();
-      await triggerCancelBiometricAuth();
-    }
-  };
+  useHandleBiometrics();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
@@ -173,12 +84,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       });
     }
   }, [isUserAuthenticated, loanRequest]);
-
-  useEffect(() => {
-    if (!authLoading && isBiometricProcessStarted) {
-      setBiometricProcessStarted(false);
-    }
-  }, [authLoading, isBiometricProcessStarted]);
 
   useEffect(() => {
     if (currentUser && 'error' in currentUser) {
