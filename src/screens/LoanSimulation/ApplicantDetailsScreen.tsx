@@ -340,13 +340,13 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
 
         <FormikTextInput
           name={'dependent_first_name'}
-          label={t('Applicant firstname')}
+          label={t('Applicant First Name')}
           placeholder={t('Applicant firstname')}
         />
 
         <FormikTextInput
           name={'dependent_last_name'}
-          label={t('Applicant lastname')}
+          label={t('Applicant Last Name')}
           placeholder={t('Applicant lastname')}
         />
 
@@ -529,7 +529,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
 
             <FormikTextInput
               name={'studentId'}
-              label={t('Applicant ID')}
+              label={t('Last Year Student ID')}
               placeholder={t('Applicant ID')}
             />
           </>

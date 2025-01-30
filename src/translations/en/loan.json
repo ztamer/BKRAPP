@@ -51,6 +51,7 @@
     "Web": "Web"
   },
   "due_installments": "Due installments ({{x}})",
+  "paid_installments": "Paid installments ({{x}})",
   "past_loans": "Past loans ({{x}})",
   "due": "Due",
   "in": "in",

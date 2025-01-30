@@ -350,8 +350,8 @@ const LoanSimulationScreen = ({
                 }
               : undefined,
           );
+          dispatch(BusinessProcessModule.actions.clearTask());
         }, 500);
-        dispatch(BusinessProcessModule.actions.clearTask());
       }
 
       handleExitReason(exitReason);

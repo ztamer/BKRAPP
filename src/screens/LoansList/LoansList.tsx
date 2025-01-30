@@ -53,6 +53,18 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
       handleRefresh();
     }
   }, [currentUser, isUserAuthenticated, isFocused]);
+  const countDueInstallments = loansList?.reduce((count, loan) => {
+    return (
+      count +
+      loan.loans.reduce(
+        (subCount, subLoan) =>
+          subCount +
+          subLoan.loanSchedule.filter(schedule => schedule.status === 'DUE')
+            .length,
+        0,
+      )
+    );
+  }, 0);
 
   return (
     <SafeScreen
@@ -67,7 +79,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
         <View style={[layout.fullWidth, gutters.rowGap_10, layout.flex_1]}>
           {loansList && loansList?.length > 0 && (
             <BaseText style={[fonts.bold]}>
-              {t('due_installments', { x: loansList?.length ?? 0 })}
+              {t('due_installments', { x: countDueInstallments ?? 0 })}
             </BaseText>
           )}
           <FlatList
