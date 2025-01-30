@@ -8,6 +8,11 @@ import { moderateScale } from '@/helpers/dim';
 import { maskEmail, maskPhoneNumber } from '@/helpers/utils';
 import useBiometricAuth from '@/hooks/useBiometricAuth';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import {
+  ErrorMessagePayload,
+  ErrorMsgTypes,
+} from '@/store/localStore/alertStore/types';
 import { useTheme } from '@/theme';
 import i18next from '@/translations';
 import { UserProfileScreenProps } from '@/types/navigation';
@@ -16,7 +21,7 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Switch, TouchableOpacity, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -32,7 +37,7 @@ const UserProfileDetails = ({
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const { t } = useTranslation(['profile', 'common']);
+  const { t } = useTranslation(['profile', 'common', 'login']);
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
   >(null);
@@ -94,14 +99,18 @@ const UserProfileDetails = ({
   const handleBiometrics = async () => {
     const result = await triggerBiometricAuth();
     if (result?.success) {
-      if (deviceMacAddress) {
-        resumeEnroll(deviceMacAddress);
-        setEnrolmentSecret(deviceMacAddress);
-      }
+      deviceMacAddress
+        .then(deviceId => {
+          resumeEnroll(deviceId);
+          setEnrolmentSecret(deviceId);
+        })
+        .catch(error => console.error('error handleBiometrics: ', error));
     } else if (result?.error === 'user_cancel') {
       await triggerCancelBiometricAuth();
     }
   };
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (fingerPrintChallenge?.initialResponse) {
@@ -211,12 +220,24 @@ const UserProfileDetails = ({
             </BaseText>
 
             <Switch
-              disabled={!isBiometricSupported}
               trackColor={{ false: '#B0BBD2', true: '#0F4B8D' }}
               thumbColor={isBiometricsEnrolled ? '#006A73' : '#006A73'}
               ios_backgroundColor={'#B0BBD2'}
               onValueChange={() => {
-                startEnroll();
+                if (!isBiometricSupported || !isBiometricsEnrolled) {
+                  const data: ErrorMessagePayload = {
+                    type: ErrorMsgTypes.Error,
+                    isBottomSheet: true,
+                    title: t('login:finger_print_alert.title'),
+                    message: t(
+                      'login:finger_print_alert.fingerprint_not_supported',
+                    ),
+                    bottomSheetHeight: '50%',
+                  };
+                  dispatch(showAlertAction(data));
+                } else {
+                  startEnroll();
+                }
               }}
               value={
                 user?.userApp?.user?.phoneNumber

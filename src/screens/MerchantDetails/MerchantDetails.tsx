@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary */
+/* eslint-disable no-underscore-dangle */
 import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import {
@@ -17,11 +18,15 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
-import { getMerchantLoaderSelector } from '@/store/localStore/merchantStore/selectors';
+import {
+  getMerchantBranchDetailsSelector,
+  getMerchantLoaderSelector,
+} from '@/store/localStore/merchantStore/selectors';
 import { useTheme } from '@/theme';
 import { ApplicationScreenProps } from '@/types/navigation';
 import {
   MerchantBranchAcademicYearDto,
+  MerchantBranchDetails,
   MerchantBranchDto,
 } from '@/types/schemas/merchant';
 import { BusinessProcessModule } from '@retail/rise-frontend-state-management';
@@ -58,6 +63,8 @@ import FastImage from 'react-native-fast-image';
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { showAlertAction } from '@/store/localStore/alertStore/action';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
+import { useFetchImage } from '@/hooks/useFetchImage';
+import * as env from '../../../env.json';
 
 export const getInactiveLoanForm = async (
   dispatch: Dispatch<any>,
@@ -108,6 +115,29 @@ const MerchantDetailsScreen: FC<
     useTheme();
   const { isRTL } = useLanguageOrientation();
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
+
+  //begin of deprecated download
+  const _merchantBranchDetails: MerchantBranchDetails | null = useSelector(
+    getMerchantBranchDetailsSelector,
+  );
+  const { handleFetch, imageData, loading } = useFetchImage();
+  useEffect(() => {
+    if (
+      env.USE_DEPRECATED_DOWNLOAD &&
+      _merchantBranchDetails &&
+      _merchantBranchDetails?.logo
+    ) {
+      handleFetch(_merchantBranchDetails.logo);
+    }
+  }, [_merchantBranchDetails]);
+  //end of deprecated download
+
+  const getImageDisplayCondtion = () =>
+    env.USE_DEPRECATED_DOWNLOAD
+      ? imageData?.content && !errorLoadingLogo
+      : merchantBranchDetails?.fullUrlLogo && !errorLoadingLogo;
+  const getImageLoading = () =>
+    env.USE_DEPRECATED_DOWNLOAD ? loading : loadingLogo;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
@@ -348,7 +378,11 @@ const MerchantDetailsScreen: FC<
               />
             ) : (
               <FlatList
-                data={merchantBranchDetails?.images ?? []}
+                data={
+                  (env.USE_DEPRECATED_DOWNLOAD
+                    ? merchantBranchDetails?.uuidImages
+                    : merchantBranchDetails?.images) ?? []
+                }
                 renderItem={renderMerchantImage}
                 horizontal
                 keyExtractor={(item, index) => `img-${item}-${index}`}
@@ -377,10 +411,13 @@ const MerchantDetailsScreen: FC<
               </View>
               <View
                 style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                {merchantBranchDetails?.fullUrlLogo && !errorLoadingLogo ? (
+                {getImageDisplayCondtion() ? (
                   <FastImage
                     source={{
-                      uri: merchantBranchDetails?.fullUrlLogo,
+                      uri: env.USE_DEPRECATED_DOWNLOAD
+                        ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                          `data:image/png;base64,${imageData?.content}`
+                        : merchantBranchDetails?.fullUrlLogo,
                       cache: FastImage.cacheControl.immutable,
                     }}
                     style={[styles.image, borders.rounded_8]}
@@ -392,14 +429,14 @@ const MerchantDetailsScreen: FC<
                     }}
                     onError={() => {
                       console.error(
-                        'Error loading image: ',
+                        'Error loading imageM: ',
                         merchantBranchDetails?.fullUrlLogo,
                       );
                       setErrorLoadingLogo(true);
                     }}
                     resizeMode={FastImage.resizeMode.contain}
                   />
-                ) : loadingLogo ? (
+                ) : getImageLoading() ? (
                   <SkeletonCard
                     height={moderateScale(60)}
                     width={moderateScale(50)}

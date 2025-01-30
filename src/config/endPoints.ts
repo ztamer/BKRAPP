@@ -328,6 +328,12 @@ export const APIS = {
         mock: Mock.BranchesMock,
       },
     },
+    FILE: {
+      DEPRECATED_DOWNLOAD: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/file`,
+        method: 'GET',
+      },
+    },
   },
   PRIVATE: {
     PAYMENT: {
