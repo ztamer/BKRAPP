@@ -41,11 +41,11 @@ export const usePaginatedList = <T, K = undefined>(
   const [data, setData] = useState<Paginated<T>>(initList);
 
   // computed
-  const hasMore = !isLoading && data.number < data.totalPages - 1;
+  const hasMore = !isLoading && data?.number < (data?.totalPages ?? 0) - 1;
 
-  const isEmpty = !isLoading && data.content.length === 0;
+  const isEmpty = !isLoading && data?.content.length === 0;
 
-  const isInitialLoading = isLoading && data.content.length === 0;
+  const isInitialLoading = isLoading && data?.content.length === 0;
 
   // actions
   const fetchData = async (page = 0, params?: K) => {
@@ -99,9 +99,9 @@ const mergePaginated = <T>(
     return {
       ...data,
       content:
-        data.number === 0
-          ? data.content
-          : [...(prev.content || []), ...(data.content || [])],
+        data?.number === 0
+          ? data?.content
+          : [...(prev?.content || []), ...(data?.content || [])],
     };
   }
 
@@ -109,9 +109,9 @@ const mergePaginated = <T>(
     return {
       ...data,
       content:
-        data.number === 0
-          ? data.content
-          : [...(data.content || []), ...(prev.content || [])],
+        data?.number === 0
+          ? data?.content
+          : [...(data?.content || []), ...(prev.content || [])],
     };
   }
 
@@ -120,8 +120,8 @@ const mergePaginated = <T>(
       ...data,
       content:
         data.number === 0
-          ? data.content.reverse()
-          : [...(data.content.reverse() || []), ...(prev.content || [])],
+          ? data?.content.reverse()
+          : [...(data?.content?.reverse() || []), ...(prev?.content || [])],
     };
   }
 

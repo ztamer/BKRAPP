@@ -155,6 +155,10 @@ export const APIS = {
       },
     },
     LOOKUPS: {
+      url: `${API_BASIC_URL.PUBLIC_API}lookups`,
+      method: 'GET',
+    },
+    LOOKUPS_EAGER: {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
@@ -324,12 +328,6 @@ export const APIS = {
         mock: Mock.BranchesMock,
       },
     },
-    FILE: {
-      DOWNLOAD: {
-        url: `${API_BASIC_URL.UNSECURED_API}public/file`,
-        method: 'GET',
-      },
-    },
   },
   PRIVATE: {
     PAYMENT: {
@@ -485,6 +483,12 @@ export const APIS = {
       DELETE_CARD: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete-card`,
         method: 'DELETE',
+      },
+    },
+    FILE: {
+      DOWNLOAD: {
+        url: `${API_BASIC_URL.SECURED_API}file`,
+        method: 'GET',
       },
     },
   },

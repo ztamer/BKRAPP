@@ -134,9 +134,21 @@ export interface PaymentLoan {
   principal: number;
   interest: number;
   penalty: number;
-  paymentStatus: PaymentStatus;
+  paymentStatus: LoanPaymentStatus;
   paymentDate: string;
   channel?: string;
+}
+
+export enum LoanPaymentStatus {
+  FULLY_PAID = 'FULLY_PAID',
+  UNPAID = 'UNPAID',
+  DUE = 'DUE',
+  OVERDUE = 'OVERDUE',
+  GRACE_PERIOD = 'GRACE_PERIOD',
+  PAID = 'PAID',
+  PARTIALLY_PAID = 'PARTIALLY_PAID',
+  EARLY_SETTLEMENT = 'EARLY_SETTLEMENT',
+  UPCOMING = 'UPCOMING',
 }
 
 export interface ILoanDetails {
