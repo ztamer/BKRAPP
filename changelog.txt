@@ -1,1 +1,15 @@
-## 1.0.54 (2025-01-27)
+## 1.0.55 (2025-01-30)
+### Bug Fixes
+    * 🐛 applicande details wording 5057675
+    * 🐛 improve loan simulator calculations and add due installments count d8d5b77
+    * 🐛 poor success screen 5794da4
+    * 🐛 poor success screen 43b65ca
+    * 🐛 session expiration & otp rate limit 66d5b03
+    * 🐛 session expiration & otp rate limit 62ca033
+### Features
+    * 🎸 add biometric authentication alert for unsupported devices 9b092e0
+    * 🎸 add deprecated image download 140fb18
+    * 🎸 update forms 7856dd7
+    * 🎸 update forms 6d4e198
+    * 🎸 use deprecated image load a40c081
+    * 🎸 use unique device id dedb19a
