@@ -235,6 +235,9 @@ const BranchLocatorScreen: FC<
     })?.areas ?? [];
 
   const renderItem = (item: Branch) => {
+    const getImageDisplayCondtion = () => item?.image && !errorLoadingLogo;
+    const getImageLoading = () => loadingLogo;
+
     return (
       <View
         key={item.branchID}
@@ -251,50 +254,47 @@ const BranchLocatorScreen: FC<
             flexDirection: isRTL ? 'row-reverse' : 'row',
           },
         ]}>
-        {
-          // item?.image && !errorLoadingLogo
-          item?.image && !errorLoadingLogo ? (
-            <FastImage
-              source={{
-                uri: item?.image,
-                cache: FastImage.cacheControl.immutable,
-              }}
-              style={{
-                maxHeight: moderateScale(80),
-                maxWidth: moderateScale(80),
-              }}
-              onLoadStart={() => {
-                setLoadingLogo(true);
-              }}
-              onLoadEnd={() => {
-                setLoadingLogo(false);
-              }}
-              onError={() => {
-                console.error('Error loading imageB: ', item?.image);
-                setErrorLoadingLogo(true);
-              }}
-              resizeMode={FastImage.resizeMode.contain}
-            />
-          ) : loadingLogo ? (
-            <SkeletonCard
-              width={moderateScale(80)}
-              height={moderateScale(80)}
-              style={{
-                borderRadius: moderateScale(20),
-                marginHorizontal: moderateScale(10),
-              }}
-            />
-          ) : (
-            <ImageVariant
-              source={images.branches.orouba}
-              style={{
-                maxHeight: moderateScale(80),
-                maxWidth: moderateScale(80),
-              }}
-              resizeMode={FastImage.resizeMode.contain}
-            />
-          )
-        }
+        {getImageDisplayCondtion() ? (
+          <FastImage
+            source={{
+              uri: item?.image,
+              cache: FastImage.cacheControl.immutable,
+            }}
+            style={{
+              height: moderateScale(80),
+              width: moderateScale(80),
+            }}
+            onLoadStart={() => {
+              setLoadingLogo(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingLogo(false);
+            }}
+            onError={() => {
+              console.error('Error loading imageB: ', item?.image);
+              setErrorLoadingLogo(true);
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+          />
+        ) : getImageLoading() ? (
+          <SkeletonCard
+            width={moderateScale(80)}
+            height={moderateScale(80)}
+            style={{
+              borderRadius: moderateScale(20),
+              marginHorizontal: moderateScale(10),
+            }}
+          />
+        ) : (
+          <ImageVariant
+            source={images.branches.orouba}
+            style={{
+              maxHeight: moderateScale(80),
+              maxWidth: moderateScale(80),
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+          />
+        )}
         <View
           style={[
             layout.row,

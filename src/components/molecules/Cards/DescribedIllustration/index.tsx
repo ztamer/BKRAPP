@@ -38,7 +38,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   const { isRTL } = useLanguageOrientation();
 
   //begin of deprecated download
-  const { handleFetch, imageData, loading: loadingLogo } = useFetchImage();
+  const { handleFetch, imageData, loading } = useFetchImage();
   useEffect(() => {
     if (env.USE_DEPRECATED_DOWNLOAD && item && item?.logo !== null) {
       handleFetch(item.logo?.uuid);
@@ -47,13 +47,16 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   //end of deprecated download
 
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-  const [
-    ,
-    // loadingLogo
-    setLoadingLogo,
-  ] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
   const isHorizontal = direction === Direction.HORIZONTAL;
+
+  const getImageDisplayCondtion = () =>
+    env.USE_DEPRECATED_DOWNLOAD
+      ? imageData?.content && !errorLoadingLogo
+      : item?.logo?.fullUrl && !errorLoadingLogo;
+  const getImageLoading = () =>
+    env.USE_DEPRECATED_DOWNLOAD ? loading : loadingLogo;
 
   return (
     <TouchableOpacity
@@ -95,42 +98,40 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           isRTL && { flexDirection: 'row-reverse', gap: 10 },
         ]}>
         <View style={[layout.flex_1, layout.justifyCenter]}>
-          {
-            // item?.logo?.fullUrl && !errorLoadingLogo
-            imageData?.content && !errorLoadingLogo ? (
-              <FastImage
-                source={{
-                  uri: env.USE_DEPRECATED_DOWNLOAD
-                    ? `data:image/png;base64,${imageData?.content}`
-                    : item?.logo?.fullUrl,
-                  cache: FastImage.cacheControl.immutable,
-                }}
-                style={[styles.image, borders.rounded_8]}
-                onLoadStart={() => {
-                  setLoadingLogo(true);
-                }}
-                onLoadEnd={() => {
-                  setLoadingLogo(false);
-                }}
-                onError={() => {
-                  console.error('Error loading imageI: ', item?.logo?.fullUrl);
-                  setErrorLoadingLogo(true);
-                }}
-                resizeMode={FastImage.resizeMode.contain}
-              />
-            ) : loadingLogo ? (
-              <SkeletonCard
-                width={moderateScale(48)}
-                height={moderateScale(48)}
-                style={[borders.rounded_8]}
-              />
-            ) : (
-              <ImageVariant
-                source={require('@/__mocks__/images/home/BIS.png')}
-                style={[styles.image, borders.rounded_8]}
-              />
-            )
-          }
+          {getImageDisplayCondtion() ? (
+            <FastImage
+              source={{
+                uri: env.USE_DEPRECATED_DOWNLOAD
+                  ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                    `data:image/png;base64,${imageData?.content}`
+                  : item?.logo?.fullUrl,
+                cache: FastImage.cacheControl.immutable,
+              }}
+              style={[styles.image, borders.rounded_8]}
+              onLoadStart={() => {
+                setLoadingLogo(true);
+              }}
+              onLoadEnd={() => {
+                setLoadingLogo(false);
+              }}
+              onError={() => {
+                console.error('Error loading imageI: ', item?.logo?.fullUrl);
+                setErrorLoadingLogo(true);
+              }}
+              resizeMode={FastImage.resizeMode.contain}
+            />
+          ) : getImageLoading() ? (
+            <SkeletonCard
+              width={moderateScale(48)}
+              height={moderateScale(48)}
+              style={[borders.rounded_8]}
+            />
+          ) : (
+            <ImageVariant
+              source={require('@/__mocks__/images/home/BIS.png')}
+              style={[styles.image, borders.rounded_8]}
+            />
+          )}
         </View>
         <View
           style={{

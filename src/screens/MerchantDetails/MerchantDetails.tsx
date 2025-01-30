@@ -120,7 +120,7 @@ const MerchantDetailsScreen: FC<
   const _merchantBranchDetails: MerchantBranchDetails | null = useSelector(
     getMerchantBranchDetailsSelector,
   );
-  const { handleFetch, imageData, loading: loadingLogo } = useFetchImage();
+  const { handleFetch, imageData, loading } = useFetchImage();
   useEffect(() => {
     if (
       env.USE_DEPRECATED_DOWNLOAD &&
@@ -132,13 +132,16 @@ const MerchantDetailsScreen: FC<
   }, [_merchantBranchDetails]);
   //end of deprecated download
 
+  const getImageDisplayCondtion = () =>
+    env.USE_DEPRECATED_DOWNLOAD
+      ? imageData?.content && !errorLoadingLogo
+      : merchantBranchDetails?.fullUrlLogo && !errorLoadingLogo;
+  const getImageLoading = () =>
+    env.USE_DEPRECATED_DOWNLOAD ? loading : loadingLogo;
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-  const [
-    ,
-    // loadingLogo
-    setLoadingLogo,
-  ] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -408,47 +411,45 @@ const MerchantDetailsScreen: FC<
               </View>
               <View
                 style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                {
-                  // merchantBranchDetails?.fullUrlLogo && !errorLoadingLogo
-                  imageData?.content && !errorLoadingLogo ? (
-                    <FastImage
-                      source={{
-                        uri: env.USE_DEPRECATED_DOWNLOAD
-                          ? `data:image/png;base64,${imageData?.content}`
-                          : merchantBranchDetails?.fullUrlLogo,
-                        cache: FastImage.cacheControl.immutable,
-                      }}
-                      style={[styles.image, borders.rounded_8]}
-                      onLoadStart={() => {
-                        setLoadingLogo(true);
-                      }}
-                      onLoadEnd={() => {
-                        setLoadingLogo(false);
-                      }}
-                      onError={() => {
-                        console.error(
-                          'Error loading imageM: ',
-                          merchantBranchDetails?.fullUrlLogo,
-                        );
-                        setErrorLoadingLogo(true);
-                      }}
-                      resizeMode={FastImage.resizeMode.contain}
-                    />
-                  ) : loadingLogo ? (
-                    <SkeletonCard
-                      height={moderateScale(60)}
-                      width={moderateScale(50)}
-                      style={{
-                        borderRadius: 8,
-                      }}
-                    />
-                  ) : (
-                    <ImageVariant
-                      source={require('@/__mocks__/images/home/BIS.png')}
-                      style={[styles.image, borders.rounded_8]}
-                    />
-                  )
-                }
+                {getImageDisplayCondtion() ? (
+                  <FastImage
+                    source={{
+                      uri: env.USE_DEPRECATED_DOWNLOAD
+                        ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                          `data:image/png;base64,${imageData?.content}`
+                        : merchantBranchDetails?.fullUrlLogo,
+                      cache: FastImage.cacheControl.immutable,
+                    }}
+                    style={[styles.image, borders.rounded_8]}
+                    onLoadStart={() => {
+                      setLoadingLogo(true);
+                    }}
+                    onLoadEnd={() => {
+                      setLoadingLogo(false);
+                    }}
+                    onError={() => {
+                      console.error(
+                        'Error loading imageM: ',
+                        merchantBranchDetails?.fullUrlLogo,
+                      );
+                      setErrorLoadingLogo(true);
+                    }}
+                    resizeMode={FastImage.resizeMode.contain}
+                  />
+                ) : getImageLoading() ? (
+                  <SkeletonCard
+                    height={moderateScale(60)}
+                    width={moderateScale(50)}
+                    style={{
+                      borderRadius: 8,
+                    }}
+                  />
+                ) : (
+                  <ImageVariant
+                    source={require('@/__mocks__/images/home/BIS.png')}
+                    style={[styles.image, borders.rounded_8]}
+                  />
+                )}
               </View>
             </View>
             <View

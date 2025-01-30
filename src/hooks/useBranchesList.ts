@@ -30,7 +30,7 @@ export const useBranchesList = () => {
             response?.content.map(async (obj: any) => {
               //begin of deprecated download
               const imageData =
-                obj && obj.image
+                obj && obj.image && env.USE_DEPRECATED_DOWNLOAD
                   ? await fetchImage(obj?.image as string)
                   : undefined;
               //end of deprecated download
