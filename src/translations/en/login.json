@@ -104,7 +104,7 @@
   "finger_print_alert": {
     "title": "Fingerprint Authentication",
     "user_not_enrolled": "Fingerprint authentication requires enrollment. Please log in and enroll your fingerprint in the settings menu.",
-    "fingerprint_not_supported": "Fingerprint authentication is not supported on your device.'",
+    "fingerprint_not_supported": "Fingerprint authentication is not supported on your device.",
     "fingerprint_not_enrolled": "You must first enroll your fingerprint in your device's system settings."
   }
 }
