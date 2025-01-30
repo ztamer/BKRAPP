@@ -4,8 +4,16 @@ import { usePaginatedList } from './usePaginatedData';
 import { Branch } from '@/types/schemas/branches';
 import { LookupServices } from '@/store/localStore/lookups/service';
 import { BranchesOptions } from '@/store/localStore/lookups/types';
+import { useFetchImage } from './useFetchImage';
+import * as env from '../../env.json';
+import { useTheme } from '@/theme';
 
 export const useBranchesList = () => {
+  //begin of deprecated download
+  const { handleFetch: fetchImage } = useFetchImage();
+  const { images } = useTheme();
+  //end of deprecated download
+
   const serviceRef = useRef(new LookupServices(globalApplicationContext));
 
   const paginatedList = usePaginatedList<Branch, BranchesOptions>({
@@ -19,10 +27,19 @@ export const useBranchesList = () => {
 
         if (response && response.content && response.content.length > 0) {
           const updatedList = await Promise.all(
-            response?.content.map((obj: any) => {
+            response?.content.map(async (obj: any) => {
+              //begin of deprecated download
+              const imageData =
+                obj && obj.image && env.USE_DEPRECATED_DOWNLOAD
+                  ? await fetchImage(obj?.image as string)
+                  : undefined;
+              //end of deprecated download
+
               return {
                 ...obj,
-                image: obj?.fullUrlImage,
+                image: env.USE_DEPRECATED_DOWNLOAD
+                  ? imageData?.content ?? images.branches.orouba
+                  : obj?.fullUrlImage,
               };
             }),
           );
