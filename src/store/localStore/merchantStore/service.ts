@@ -5,6 +5,7 @@ import {
   MerchantBranchDetails,
 } from '@/types/schemas/merchant';
 import { MerchantListPayload, MerchantListQueryParams } from './types';
+import * as env from '../../../../env.json';
 
 /**
  * Effects core service business
@@ -145,10 +146,14 @@ export class MerchantServices {
   }
 
   fetchImage(id: string) {
+    const url = env.USE_DEPRECATED_DOWNLOAD
+      ? this.applicationContext.getApiConfig().PUBLIC.FILE.DEPRECATED_DOWNLOAD
+      : this.applicationContext.getApiConfig().PRIVATE.FILE.DOWNLOAD;
+
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
-          this.applicationContext.getApiConfig().PRIVATE.FILE.DOWNLOAD,
+          url,
           {},
           {
             pathVariable: id,

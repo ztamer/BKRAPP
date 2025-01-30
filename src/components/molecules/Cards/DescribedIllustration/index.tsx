@@ -3,7 +3,7 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Animated, {
   Easing,
@@ -13,6 +13,8 @@ import Animated, {
 import FastImage from 'react-native-fast-image';
 import { ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import * as env from '../../../../../env.json';
+import { useFetchImage } from '@/hooks/useFetchImage';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -35,8 +37,21 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
   const { fonts, layout, borders, backgrounds, gutters } = useTheme();
   const { isRTL } = useLanguageOrientation();
 
+  //begin of deprecated download
+  const { handleFetch, imageData, loading: loadingLogo } = useFetchImage();
+  useEffect(() => {
+    if (env.USE_DEPRECATED_DOWNLOAD && item && item?.logo !== null) {
+      handleFetch(item.logo?.uuid);
+    }
+  }, [item]);
+  //end of deprecated download
+
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-  const [loadingLogo, setLoadingLogo] = useState(false);
+  const [
+    ,
+    // loadingLogo
+    setLoadingLogo,
+  ] = useState(false);
 
   const isHorizontal = direction === Direction.HORIZONTAL;
 
@@ -80,37 +95,42 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           isRTL && { flexDirection: 'row-reverse', gap: 10 },
         ]}>
         <View style={[layout.flex_1, layout.justifyCenter]}>
-          {item?.logo?.fullUrl && !errorLoadingLogo ? (
-            <FastImage
-              source={{
-                uri: item?.logo?.fullUrl,
-                cache: FastImage.cacheControl.immutable,
-              }}
-              style={[styles.image, borders.rounded_8]}
-              onLoadStart={() => {
-                setLoadingLogo(true);
-              }}
-              onLoadEnd={() => {
-                setLoadingLogo(false);
-              }}
-              onError={() => {
-                console.error('Error loading image: ', item?.logo?.fullUrl);
-                setErrorLoadingLogo(true);
-              }}
-              resizeMode={FastImage.resizeMode.contain}
-            />
-          ) : loadingLogo ? (
-            <SkeletonCard
-              width={moderateScale(48)}
-              height={moderateScale(48)}
-              style={[borders.rounded_8]}
-            />
-          ) : (
-            <ImageVariant
-              source={require('@/__mocks__/images/home/BIS.png')}
-              style={[styles.image, borders.rounded_8]}
-            />
-          )}
+          {
+            // item?.logo?.fullUrl && !errorLoadingLogo
+            imageData?.content && !errorLoadingLogo ? (
+              <FastImage
+                source={{
+                  uri: env.USE_DEPRECATED_DOWNLOAD
+                    ? `data:image/png;base64,${imageData?.content}`
+                    : item?.logo?.fullUrl,
+                  cache: FastImage.cacheControl.immutable,
+                }}
+                style={[styles.image, borders.rounded_8]}
+                onLoadStart={() => {
+                  setLoadingLogo(true);
+                }}
+                onLoadEnd={() => {
+                  setLoadingLogo(false);
+                }}
+                onError={() => {
+                  console.error('Error loading imageI: ', item?.logo?.fullUrl);
+                  setErrorLoadingLogo(true);
+                }}
+                resizeMode={FastImage.resizeMode.contain}
+              />
+            ) : loadingLogo ? (
+              <SkeletonCard
+                width={moderateScale(48)}
+                height={moderateScale(48)}
+                style={[borders.rounded_8]}
+              />
+            ) : (
+              <ImageVariant
+                source={require('@/__mocks__/images/home/BIS.png')}
+                style={[styles.image, borders.rounded_8]}
+              />
+            )
+          }
         </View>
         <View
           style={{

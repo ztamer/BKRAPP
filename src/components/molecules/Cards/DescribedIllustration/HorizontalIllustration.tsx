@@ -5,9 +5,11 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import * as env from '../../../../../env.json';
+import { useFetchImage } from '@/hooks/useFetchImage';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -27,8 +29,21 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   const { isRTL } = useLanguageOrientation();
   const { fonts, layout, borders, backgrounds, gutters } = useTheme();
 
+  //begin of deprecated download
+  const { handleFetch, imageData, loading: loadingLogo } = useFetchImage();
+  useEffect(() => {
+    if (env.USE_DEPRECATED_DOWNLOAD && item && item?.logo?.uuid !== undefined) {
+      handleFetch(item.logo.uuid);
+    }
+  }, [item]);
+  //end of deprecated download
+
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-  const [loadingLogo, setLoadingLogo] = useState(false);
+  const [
+    ,
+    // loadingLogo
+    setLoadingLogo,
+  ] = useState(false);
 
   return (
     <TouchableOpacity
@@ -56,39 +71,44 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             flex: 0.5,
           },
         ]}>
-        {item?.logo?.fullUrl && !errorLoadingLogo ? (
-          <FastImage
-            source={{
-              uri: item?.logo?.fullUrl,
-              cache: FastImage.cacheControl.immutable,
-            }}
-            style={[styles.image, borders.rounded_8]}
-            onLoadStart={() => {
-              setLoadingLogo(true);
-            }}
-            onLoadEnd={() => {
-              setLoadingLogo(false);
-            }}
-            onError={() => {
-              console.error('Error loading image: ', item?.logo?.fullUrl);
-              setErrorLoadingLogo(true);
-            }}
-            resizeMode={FastImage.resizeMode.contain}
-          />
-        ) : loadingLogo ? (
-          <SkeletonCard
-            height={moderateScale(48)}
-            width={moderateScale(40)}
-            style={{
-              borderRadius: 8,
-            }}
-          />
-        ) : (
-          <ImageVariant
-            source={require('@/__mocks__/images/home/BIS.png')}
-            style={[styles.image, borders.rounded_8]}
-          />
-        )}
+        {
+          // item?.logo?.fullUrl && !errorLoadingLogo
+          imageData?.content && !errorLoadingLogo ? (
+            <FastImage
+              source={{
+                uri: env.USE_DEPRECATED_DOWNLOAD
+                  ? `data:image/png;base64,${imageData?.content}`
+                  : item?.logo?.fullUrl,
+                cache: FastImage.cacheControl.immutable,
+              }}
+              style={[styles.image, borders.rounded_8]}
+              onLoadStart={() => {
+                setLoadingLogo(true);
+              }}
+              onLoadEnd={() => {
+                setLoadingLogo(false);
+              }}
+              onError={() => {
+                console.error('Error loading imageH: ', item?.logo?.fullUrl);
+                setErrorLoadingLogo(true);
+              }}
+              resizeMode={FastImage.resizeMode.contain}
+            />
+          ) : loadingLogo ? (
+            <SkeletonCard
+              height={moderateScale(48)}
+              width={moderateScale(40)}
+              style={{
+                borderRadius: 8,
+              }}
+            />
+          ) : (
+            <ImageVariant
+              source={require('@/__mocks__/images/home/BIS.png')}
+              style={[styles.image, borders.rounded_8]}
+            />
+          )
+        }
       </View>
       <View
         style={[

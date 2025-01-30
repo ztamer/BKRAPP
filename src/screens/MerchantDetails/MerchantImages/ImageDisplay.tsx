@@ -2,10 +2,12 @@
 import { ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { moderateScale } from '@/helpers/dim';
+import { useFetchImage } from '@/hooks/useFetchImage';
 import { useTheme } from '@/theme';
-import React, { FC, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import * as env from '../../../../env.json';
 
 export type ImageDisplayProps = {
   fileUrl: string;
@@ -15,58 +17,76 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileUrl }) => {
   const { gutters, borders } = useTheme();
 
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-  const [loadingLogo, setLoadingLogo] = useState(false);
+  const [
+    ,
+    // loadingLogo
+    setLoadingLogo,
+  ] = useState(false);
+
+  //begin of deprecated download
+  const { handleFetch, imageData, loading: loadingLogo } = useFetchImage();
+  useEffect(() => {
+    if (env.USE_DEPRECATED_DOWNLOAD && fileUrl) {
+      handleFetch(fileUrl);
+    }
+  }, [fileUrl]);
+  //end of deprecated download
 
   return (
     <View style={styles.container}>
-      {fileUrl && !errorLoadingLogo ? (
-        <FastImage
-          source={{
-            uri: fileUrl,
-            cache: FastImage.cacheControl.immutable,
-          }}
-          style={[
-            borders.rounded_20,
-            gutters.marginHorizontal_10,
-            {
-              width: moderateScale(266),
-              height: moderateScale(200),
-            },
-          ]}
-          onLoadStart={() => {
-            setLoadingLogo(true);
-          }}
-          onLoadEnd={() => {
-            setLoadingLogo(false);
-          }}
-          onError={() => {
-            console.error('Error loading image: ', fileUrl);
-            setErrorLoadingLogo(true);
-          }}
-          resizeMode={FastImage.resizeMode.cover}
-        />
-      ) : loadingLogo ? (
-        <SkeletonCard
-          width={moderateScale(266)}
-          height={moderateScale(200)}
-          style={{
-            borderRadius: moderateScale(20),
-            marginHorizontal: moderateScale(10),
-          }}
-        />
-      ) : (
-        <ImageVariant
-          source={require('@/__mocks__/images/home/BIS.png')}
-          style={[
-            borders.rounded_20,
-            gutters.marginHorizontal_10,
-            {
-              width: moderateScale(266),
-              height: moderateScale(200),
-            },
-          ]}
-        />
-      )}
+      {
+        // fileUrl && !errorLoadingLogo
+        imageData?.content && !errorLoadingLogo ? (
+          <FastImage
+            source={{
+              uri: env.USE_DEPRECATED_DOWNLOAD
+                ? `data:image/png;base64,${imageData?.content}`
+                : fileUrl,
+              cache: FastImage.cacheControl.immutable,
+            }}
+            style={[
+              borders.rounded_20,
+              gutters.marginHorizontal_10,
+              {
+                width: moderateScale(266),
+                height: moderateScale(200),
+              },
+            ]}
+            onLoadStart={() => {
+              setLoadingLogo(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingLogo(false);
+            }}
+            onError={() => {
+              console.error('Error loading imageID: ', fileUrl);
+              setErrorLoadingLogo(true);
+            }}
+            resizeMode={FastImage.resizeMode.cover}
+          />
+        ) : loadingLogo ? (
+          <SkeletonCard
+            width={moderateScale(266)}
+            height={moderateScale(200)}
+            style={{
+              borderRadius: moderateScale(20),
+              marginHorizontal: moderateScale(10),
+            }}
+          />
+        ) : (
+          <ImageVariant
+            source={require('@/__mocks__/images/home/BIS.png')}
+            style={[
+              borders.rounded_20,
+              gutters.marginHorizontal_10,
+              {
+                width: moderateScale(266),
+                height: moderateScale(200),
+              },
+            ]}
+          />
+        )
+      }
     </View>
   );
 };
