@@ -37,6 +37,7 @@ const UserProfileDetails = ({
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
   const { t } = useTranslation(['profile', 'common', 'login']);
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
