@@ -156,6 +156,9 @@ const LoanSimulationScreen = ({
   const loanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
+  const termsAndConditionsContent = useSelector(
+    UserIdentityModule.selectors.getTermsConditionByNameSelector,
+  );
 
   const { releaseNavigation } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
@@ -261,6 +264,10 @@ const LoanSimulationScreen = ({
   } = useOnboardingDataMapper(customEvents);
 
   useEffect(() => {
+    if (termsAndConditionsContent) {
+      return;
+    }
+
     dispatch(
       UserIdentityModule.actions.getTermsConditionsByNameAction({
         name: 'ACCOUNT REGISTRATION AND USE OLD',

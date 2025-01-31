@@ -2,14 +2,13 @@ import DeviceInfo from 'react-native-device-info';
 import * as Keychain from 'react-native-keychain';
 import uuid from 'react-native-uuid';
 import deviceIdSingleton from '../singletons/deviceId';
+import * as env from '../../env.json';
 
 export const getVersion = (): string => DeviceInfo.getVersion();
 export const getBuildNumber = (): string => DeviceInfo.getBuildNumber();
 export const getDeviceID = (): string => DeviceInfo.getDeviceId();
 
 const getOrCreateDeviceId = async () => {
-  const key = 'deviceid';
-
   try {
     const deviceId = deviceIdSingleton.getDeviceId();
 
@@ -19,7 +18,9 @@ const getOrCreateDeviceId = async () => {
     }
 
     // else retrieve from keychain
-    const credentials = await Keychain.getGenericPassword({ service: key });
+    const credentials = await Keychain.getGenericPassword({
+      service: env.DEVICE_ID_KEYSTORE_KEY,
+    });
 
     if (credentials && credentials.password) {
       deviceIdSingleton.setDeviceId(credentials.password);
@@ -28,7 +29,9 @@ const getOrCreateDeviceId = async () => {
 
     // else create new uuid and save in keychain
     const newId = uuid.v4();
-    await Keychain.setGenericPassword(key, newId, { service: key });
+    await Keychain.setGenericPassword(env.DEVICE_ID_KEYSTORE_KEY, newId, {
+      service: env.DEVICE_ID_KEYSTORE_KEY,
+    });
     deviceIdSingleton.setDeviceId(newId);
     return newId;
   } catch (error) {
