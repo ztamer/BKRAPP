@@ -1,15 +1,36 @@
-## 1.0.55 (2025-01-30)
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch fix/profile-isssue
+# Your branch is behind 'origin/fix/profile-isssue' by 5 commits, and can be fast-forwarded.
+#   (use "git pull" to update your local branch)
+#
+# Changes to be committed:
+#	modified:   env.dev.json
+#	modified:   env.json
+#	modified:   env.prod.json
+#	modified:   env.qa.json
+#	modified:   env.stg.json
+#	modified:   env.uat.json
+#	modified:   src/components/molecules/Cards/DescribedIllustration/HorizontalIllustration.tsx
+#	modified:   src/components/molecules/Cards/DescribedIllustration/index.tsx
+#	modified:   src/components/template/BusinessProcessWrapper/BusinessProcessWrapper.tsx
+#	modified:   src/config/endPoints.ts
+#	modified:   src/hooks/useBranchesList.ts
+#	modified:   src/screens/BranchLocatorScreen/BranchLocatorScreen.tsx
+#	modified:   src/screens/HomeScreen/HomeScreen.tsx
+#	modified:   src/screens/MerchantDetails/MerchantDetails.tsx
+#	modified:   src/screens/MerchantDetails/MerchantImages/ImageDisplay.tsx
+#	modified:   src/store/localStore/merchantStore/service.ts
+#	modified:   src/types/schemas/merchant.ts
+#
+## 1.0.56 (2025-01-31)
 ### Bug Fixes
-    * 🐛 applicande details wording 5057675
-    * 🐛 improve loan simulator calculations and add due installments count d8d5b77
-    * 🐛 poor success screen 5794da4
-    * 🐛 poor success screen 43b65ca
-    * 🐛 session expiration & otp rate limit 66d5b03
-    * 🐛 session expiration & otp rate limit 62ca033
+    * 🐛 bankerise custom 6f09778
+    * 🐛 bankerise customer revert change a3584d0
+    * 🐛 branch locator static images f46a2bc
+    * 🐛 deviceid key per env 3fe2dee
+    * 🐛 fixing reopened issues 7181a06
+    * 🐛 success lessage fix 50b028a
+    * 🐛 terms and conditions auto showing 9bd0a50
 ### Features
-    * 🎸 add biometric authentication alert for unsupported devices 9b092e0
-    * 🎸 add deprecated image download 140fb18
-    * 🎸 update forms 7856dd7
-    * 🎸 update forms 6d4e198
-    * 🎸 use deprecated image load a40c081
-    * 🎸 use unique device id dedb19a
+    * 🎸 add home screen pull down to refresh d76dc2c
