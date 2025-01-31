@@ -17,6 +17,9 @@ import {
   showLoaderAction,
 } from '@/store/localStore/globalLoader/action';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import SuccessToastProfileEdit from './SuccessToastProfileEdit';
+import { UserIdentityModule } from '@/store/localStore';
+import { useNavigation } from '@react-navigation/native';
 
 const EditEmailMobile = ({
   route,
@@ -24,9 +27,13 @@ const EditEmailMobile = ({
 UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, borders, fonts, colors } = useTheme();
   const { isMobileEdit } = route.params;
-  const { t } = useTranslation(['profile']);
+  const { t } = useTranslation(['profile', 'common']);
   const dispatch = useDispatch();
 
+  const isProfileSuccess = useSelector(
+    UserIdentityModule.selectors.isUpdatedProfileSuccess,
+  );
+  const navigation = useNavigation();
   const isLoading = useSelector(getLoaderSelector);
 
   const handleOTPVerification = () => {
@@ -61,7 +68,18 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
       handleOTPVerification();
     },
   });
-
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    if (isProfileSuccess) {
+      timeout = setTimeout(() => {
+        dispatch(UserIdentityModule.actions.clearPasswordSuccess());
+        navigation.goBack();
+      }, 2000);
+    }
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [isProfileSuccess]);
   return (
     <SafeScreen
       title={
@@ -164,6 +182,15 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                 />
               )}
             </View>
+            {isProfileSuccess && (
+              <SuccessToastProfileEdit
+                title={
+                  isMobileEdit
+                    ? t('common:MOBILE_SUCCESS')
+                    : t('common:EMAIL_SUCCESS')
+                }
+              />
+            )}
           </View>
         </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>

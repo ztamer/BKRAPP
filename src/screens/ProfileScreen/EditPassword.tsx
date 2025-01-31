@@ -21,10 +21,16 @@ import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TextInput } from 'react-native-gesture-handler';
 import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
 import { useTranslation } from 'react-i18next';
+import SuccessToastProfileEdit from './SuccessToastProfileEdit';
+import { UserIdentityModule } from '@/store/localStore';
+import { useNavigation } from '@react-navigation/native';
 
 const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const { gutters, borders, layout, fonts, colors } = useTheme();
   const [password, setPassword] = useState<string>('');
+  const isPasswordUpdatedSuccessfully = useSelector(
+    UserIdentityModule.selectors.isUpdatedProfileSuccess,
+  );
 
   const dispatch = useDispatch();
   const currentUser: CurrentUser | undefined = useSelector(
@@ -65,7 +71,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
       isValidInput();
     }
   }, [password]);
-  const { t } = useTranslation(['profile']);
+  const { t } = useTranslation(['profile', 'common']);
   const passwordRules: {
     text: string;
     evaluator: RegExp;
@@ -97,6 +103,21 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
   };
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    if (isPasswordUpdatedSuccessfully) {
+      timeout = setTimeout(() => {
+        dispatch(UserIdentityModule.actions.clearPasswordSuccess());
+        navigation.goBack();
+      }, 2000);
+    }
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [isPasswordUpdatedSuccessfully]);
+
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
@@ -210,6 +231,10 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
             </View>
           </View>
         </View>
+        {isPasswordUpdatedSuccessfully && (
+          <SuccessToastProfileEdit title={t('common:PASSWORD_SUCCESS')} />
+        )}
+
         <View style={(layout.center, layout.fullWidth)}>
           <BaseButton
             label={t('update_password_action_label')}

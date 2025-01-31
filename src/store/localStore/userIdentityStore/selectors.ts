@@ -62,3 +62,7 @@ export const getOtpModalShownSelector = (state: any) => {
 export const getDisableChangeRecipientSelector = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.disableChangeRecipient;
 };
+
+export const isUpdatedProfileSuccess = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.isSuccess;
+};

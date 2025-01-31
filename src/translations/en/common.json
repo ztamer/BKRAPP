@@ -316,5 +316,8 @@
   "YOU_CANT_GO_BACK": "You can't go back",
   "YOU_CANT_GO_BACK_DESCRIPTION": "you can’t return to the previous step",
   "ALREADY_HAVE_LOAN_REQUEST": "You have a loan request associated to the same device! please login to your account.",
-  "ERROR": "Error"
+  "ERROR": "Error",
+  "PASSWORD_SUCCESS": "Password was updated successfully!",
+  "EMAIL_SUCCESS": "Email was updated successfully!",
+  "MOBILE_SUCCESS": "Mobile was updated successfully!"
 }

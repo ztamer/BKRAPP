@@ -2,6 +2,7 @@ import produce from 'immer';
 import { AnyAction } from 'redux';
 
 import {
+  CLEAR_PASSWORD_SUCCESS,
   CLEAR_USER_DATA,
   DISABLE_CHANGE_RECIPIENT,
   FETCH_DOCUMENT,
@@ -60,6 +61,7 @@ const initialState = {
   finalLoader: false,
   otpModalShown: false,
   disableChangeRecipient: false,
+  isSuccess: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -100,10 +102,12 @@ export const UserIdentityReducer = produce(
         break;
       case UPDATE_PASSWORD_SUCCESS:
         draft.loading = false;
+        draft.isSuccess = true;
         break;
       case UPDATE_PASSWORD_ERROR:
         draft.loading = false;
         draft.error = action.payload;
+        draft.isSuccess = false;
         break;
       case GET_TERMS_CONDITIONS:
         draft.loading = true;
@@ -198,7 +202,9 @@ export const UserIdentityReducer = produce(
       case TOGGLE_OTP_MODAL:
         draft.otpModalShown = action.payload;
         break;
-
+      case CLEAR_PASSWORD_SUCCESS:
+        draft.isSuccess = false;
+        break;
       case CLEAR_USER_DATA:
         draft.userData = null;
         break;
