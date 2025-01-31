@@ -37,9 +37,13 @@ export const useBranchesList = () => {
 
               return {
                 ...obj,
+                // eslint-disable-next-line no-nested-ternary
                 image: env.USE_DEPRECATED_DOWNLOAD
-                  ? imageData?.content ?? images.branches.orouba
-                  : obj?.fullUrlImage,
+                  ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                    `data:image/png;base64,${imageData?.content}`
+                  : obj?.fullUrlImage
+                  ? obj?.fullUrlImage
+                  : images.branches.orouba,
               };
             }),
           );
