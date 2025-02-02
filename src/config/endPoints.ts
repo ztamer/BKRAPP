@@ -329,8 +329,8 @@ export const APIS = {
       },
     },
     FILE: {
-      DOWNLOAD: {
-        url: `${API_BASIC_URL.UNSECURED_API}public/file`,
+      DEPRECATED_DOWNLOAD: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/file`,
         method: 'GET',
       },
     },
@@ -489,6 +489,12 @@ export const APIS = {
       DELETE_CARD: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete-card`,
         method: 'DELETE',
+      },
+    },
+    FILE: {
+      DOWNLOAD: {
+        url: `${API_BASIC_URL.SECURED_API}file`,
+        method: 'GET',
       },
     },
   },

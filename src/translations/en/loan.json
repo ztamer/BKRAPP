@@ -51,6 +51,7 @@
     "Web": "Web"
   },
   "due_installments": "Due installments ({{x}})",
+  "paid_installments": "Paid installments ({{x}})",
   "past_loans": "Past loans ({{x}})",
   "due": "Due",
   "in": "in",
@@ -120,6 +121,8 @@
     "total_installments": "Installment ({{date}})",
     "paid_in_increments": "Paid in increments",
     "paid_with": "Paid with {{cardType}}",
+    "bank_card": "Bank card",
+    "fawry": "Fawry",
     "pay_with_card": "Pay with card",
     "pay_with_partner": "Pay with one of our partners' services",
     "pay_with_our_partners": "Pay with our partners",
@@ -195,5 +198,6 @@
   "interest_rate_description": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n\nThis rate is applied to the total loan amount, including the desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.",
   "total_loan_amount_description": "This is the amount adjusted to cover both your desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.\n",
   "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
-  "terms_and_conditions": "Terms & conditions"
+  "terms_and_conditions": "Terms & conditions",
+  "TECHNICAL_ERROR_APPLY": "You can't apply now, your request is being verified."
 }

@@ -26,7 +26,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, View } from 'react-native';
+import { Linking, RefreshControl, View } from 'react-native';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
@@ -36,12 +36,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
-import useBiometricAuth from '@/hooks/useBiometricAuth';
-import { ErrorMessagePayload } from '@/store/localStore/alertStore/types';
-import { showAlertAction } from '@/store/localStore/alertStore/action';
-import { HmacSHA256 } from 'crypto-js';
-import { getLocalFingerPrintChallenge } from '@/store/localStore/authLocalStore/selectors';
-import * as env from '../../../env.json';
+import useHandleBiometrics from '@/hooks/useHandleBiometrics';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -53,98 +48,14 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     useGetLoansMethods();
   const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
   useNetworkConnectivity();
-
-  const {
-    triggerBiometricAuth,
-    isBiometricSupported,
-    isBiometricsEnrolled,
-    enrolledUser,
-    triggerLocalAuthentication,
-    fingerPrintChallenge,
-    enrolmentSecret,
-    setBiometricProcessStarted,
-    isBiometricProcessStarted,
-    clearStartLocalAuthenticationState,
-    authLoading,
-    triggerCancelBiometricAuth,
-  } = useBiometricAuth();
-
-  const startLocalFingerPrint = useSelector(getLocalFingerPrintChallenge);
-
-  const startFingerPrintLogin = () => {
-    let data: ErrorMessagePayload | null = null;
-    if (enrolledUser) {
-      const requestData = {
-        username: enrolledUser,
-      };
-      triggerLocalAuthentication(requestData);
-    } else if (!isBiometricSupported) {
-      data = {
-        type: ErrorMsgTypes.Error,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.fingerprint_not_supported'),
-        bottomSheetHeight: '50%',
-      };
-    } else if (!isBiometricsEnrolled) {
-      data = {
-        type: ErrorMsgTypes.Error,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.fingerprint_not_enrolled'),
-        bottomSheetHeight: '50%',
-      };
-    } else {
-      data = {
-        type: ErrorMsgTypes.Info,
-        isBottomSheet: true,
-        title: t('login:finger_print_alert.title'),
-        message: t('login:finger_print_alert.user_not_enrolled'),
-        bottomSheetHeight: '50%',
-      };
-    }
-    data && dispatch(showAlertAction(data));
-  };
-
-  useEffect(() => {
-    if (startLocalFingerPrint) {
-      startFingerPrintLogin();
-    }
-  }, [startLocalFingerPrint]);
-
-  useEffect(() => {
-    if (fingerPrintChallenge?.initialResponse) {
-      void (async () => {
-        await handleBiometrics();
-      })();
-    }
-  }, [fingerPrintChallenge?.initialResponse]);
-
-  const handleBiometrics = async () => {
-    const result = await triggerBiometricAuth();
-    if (result?.success && enrolmentSecret) {
-      setBiometricProcessStarted(true);
-      const hash = HmacSHA256(
-        fingerPrintChallenge.initialResponse.biometricChallengeCode as string,
-        enrolmentSecret,
-      ).toString();
-      const requestData = {
-        modelVersion: env?.MODEL_VERSION,
-        hmac: hash,
-      };
-      fingerPrintChallenge.submitChallengeAnswer(requestData);
-    } else if (!result?.success && result?.error === 'user_cancel') {
-      clearStartLocalAuthenticationState();
-      await triggerCancelBiometricAuth();
-    }
-  };
+  useHandleBiometrics();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
-  const loanRequest: LoanRequest | undefined = useSelector(
+  const activeLoanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
-  const isLoanRequestLoading: boolean = useSelector(getLoaderSelector);
+  const isActiveLoanRequestLoading: boolean = useSelector(getLoaderSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
@@ -155,30 +66,19 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       currentUser?.userApp?.user?.identityNumber &&
       isFocused
     ) {
-      dispatch(
-        getLoanRequestsListAction({
-          nid: currentUser.userApp.user.identityNumber,
-        }),
-      );
-
+      triggerGetActiveLoansRequest(currentUser?.userApp?.user?.identityNumber);
       triggerGetLoansList();
     }
   }, [currentUser, isUserAuthenticated, isFocused]);
 
   useEffect(() => {
-    if (isUserAuthenticated && loanRequest) {
+    if (isUserAuthenticated && activeLoanRequest) {
       scrollRef.current?.scrollTo({
         y: 0,
         animated: true,
       });
     }
-  }, [isUserAuthenticated, loanRequest]);
-
-  useEffect(() => {
-    if (!authLoading && isBiometricProcessStarted) {
-      setBiometricProcessStarted(false);
-    }
-  }, [authLoading, isBiometricProcessStarted]);
+  }, [isUserAuthenticated, activeLoanRequest]);
 
   useEffect(() => {
     if (currentUser && 'error' in currentUser) {
@@ -199,12 +99,32 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
 
+  const triggerGetActiveLoansRequest = (nid: string) => {
+    dispatch(
+      getLoanRequestsListAction({
+        nid,
+      }),
+    );
+  };
+
   return (
     <BusinessProcessWrapper
       ref={scrollRef}
       isHomeScreen
       withGreeting
-      showSearchBtn>
+      showSearchBtn
+      refreshControl={
+        isUserAuthenticated && currentUser?.userApp?.user?.identityNumber ? (
+          <RefreshControl
+            refreshing={isActiveLoanRequestLoading}
+            onRefresh={() => {
+              triggerGetActiveLoansRequest(
+                currentUser?.userApp?.user?.identityNumber,
+              );
+            }}
+          />
+        ) : undefined
+      }>
       <View
         style={[
           backgrounds.base,
@@ -217,17 +137,19 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
 
-        {isLoanRequestLoading || isLoanListLoading ? (
+        {isActiveLoanRequestLoading || isLoanListLoading ? (
           <LoanCardSkeleton />
         ) : (
           <>
-            {isUserAuthenticated && loanRequest && !isLoanRequestLoading && (
-              <LoanCard
-                key={loanRequest.id}
-                loan={loanRequest}
-                customStyle={[gutters.marginHorizontal_20]}
-              />
-            )}
+            {isUserAuthenticated &&
+              activeLoanRequest &&
+              !isActiveLoanRequestLoading && (
+                <LoanCard
+                  key={activeLoanRequest.id}
+                  loan={activeLoanRequest}
+                  customStyle={[gutters.marginHorizontal_20]}
+                />
+              )}
             {isUserAuthenticated &&
               !!loansList?.length &&
               !isLoanListLoading && (

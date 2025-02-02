@@ -297,6 +297,7 @@ export const useLoanAlertProps = (
       }
       case LoanStatusEnum.RISK_AGENT_REVIEW:
       case LoanStatusEnum.OPS_REVIEW:
+      case LoanStatusEnum.TECHNICAL_ERROR:
       case LoanStatusEnum.SCHOOL_CODING: {
         statusProps.status = AlertCardStatusEnum.SCHEDULED;
         break;

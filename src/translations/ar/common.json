@@ -16,7 +16,7 @@
   "Simulator": "محاكي",
   "Agencies": "فروع",
   "PARTIAL_PAYMENT": "الدفع الجزئي #{{index}}",
-
+  "FULLY_PAID": "تم الدفع بالكامل",
   "HomeDescrip": "افتكر إنك تعيش  حياتكك اللحظة بلحظتها ",
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
@@ -310,5 +310,8 @@
   "YOU_CANT_GO_BACK": "لا يمكنك العودة",
   "YOU_CANT_GO_BACK_DESCRIPTION": "لا يمكنك العودة إلى الخطوة السابقة",
   "ALREADY_HAVE_LOAN_REQUEST": "لديك طلب قرض مرتبط بنفس الجهاز! يرجى تسجيل الدخول إلى حسابك.",
-  "ERROR": "خطأ"
+  "ERROR": "خطأ",
+  "PASSWORD_SUCCESS": "تم تحديث كلمة المرور بنجاح!",
+  "EMAIL_SUCCESS": "تم تحديث البريد الإلكتروني بنجاح!",
+  "MOBILE_SUCCESS": "تم تحديث الهاتف المحمول بنجاح!"
 }

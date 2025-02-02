@@ -221,6 +221,7 @@ export interface MerchantBranchDetails {
   logo: string;
   fullUrlLogo: string;
   images?: string[] | null;
+  uuidImages?: string[] | null;
   curriculumConfig?: CurriculumConfigEntity[] | null;
   phoneNumber: string;
   email: string;

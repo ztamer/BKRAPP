@@ -235,6 +235,9 @@ const BranchLocatorScreen: FC<
     })?.areas ?? [];
 
   const renderItem = (item: Branch) => {
+    const getImageDisplayCondtion = () => item?.image && !errorLoadingLogo;
+    const getImageLoading = () => loadingLogo;
+
     return (
       <View
         key={item.branchID}
@@ -251,15 +254,15 @@ const BranchLocatorScreen: FC<
             flexDirection: isRTL ? 'row-reverse' : 'row',
           },
         ]}>
-        {item?.image && !errorLoadingLogo ? (
+        {getImageDisplayCondtion() ? (
           <FastImage
             source={{
               uri: item?.image,
               cache: FastImage.cacheControl.immutable,
             }}
             style={{
-              maxHeight: moderateScale(80),
-              maxWidth: moderateScale(80),
+              height: moderateScale(80),
+              width: moderateScale(80),
             }}
             onLoadStart={() => {
               setLoadingLogo(true);
@@ -268,12 +271,12 @@ const BranchLocatorScreen: FC<
               setLoadingLogo(false);
             }}
             onError={() => {
-              console.error('Error loading image: ', item?.image);
+              console.error('Error loading imageB: ', item?.image);
               setErrorLoadingLogo(true);
             }}
             resizeMode={FastImage.resizeMode.contain}
           />
-        ) : loadingLogo ? (
+        ) : getImageLoading() ? (
           <SkeletonCard
             width={moderateScale(80)}
             height={moderateScale(80)}
