@@ -37,6 +37,8 @@ import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import useHandleBiometrics from '@/hooks/useHandleBiometrics';
+import { getOffersAction } from '@/store/localStore/lookups/action';
+import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -114,16 +116,24 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       withGreeting
       showSearchBtn
       refreshControl={
-        isUserAuthenticated && currentUser?.userApp?.user?.identityNumber ? (
-          <RefreshControl
-            refreshing={isActiveLoanRequestLoading}
-            onRefresh={() => {
+        <RefreshControl
+          refreshing={isActiveLoanRequestLoading}
+          onRefresh={() => {
+            if (
+              isUserAuthenticated &&
+              currentUser?.userApp?.user?.identityNumber
+            ) {
               triggerGetActiveLoansRequest(
                 currentUser?.userApp?.user?.identityNumber,
               );
-            }}
-          />
-        ) : undefined
+              dispatch(getOffersAction());
+              dispatch(getFeaturedAction({ pageable: false }));
+            } else {
+              dispatch(getOffersAction());
+              dispatch(getFeaturedAction({ pageable: false }));
+            }
+          }}
+        />
       }>
       <View
         style={[
