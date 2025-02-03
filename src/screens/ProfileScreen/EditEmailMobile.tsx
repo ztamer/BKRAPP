@@ -26,14 +26,14 @@ const EditEmailMobile = ({
 }: // navigation,
 UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, borders, fonts, colors } = useTheme();
+  const navigation = useNavigation();
   const { isMobileEdit } = route.params;
   const { t } = useTranslation(['profile', 'common']);
   const dispatch = useDispatch();
-
-  const isProfileSuccess = useSelector(
-    UserIdentityModule.selectors.isUpdatedProfileSuccess,
+  const isOtpSuccess = useSelector(
+    UserIdentityModule.selectors.isOTPSuccessSelector,
   );
-  const navigation = useNavigation();
+
   const isLoading = useSelector(getLoaderSelector);
 
   const handleOTPVerification = () => {
@@ -70,16 +70,16 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   });
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
-    if (isProfileSuccess) {
+    if (isOtpSuccess) {
       timeout = setTimeout(() => {
-        dispatch(UserIdentityModule.actions.clearPasswordSuccess());
+        dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 2000);
+      }, 3000);
     }
     return () => {
       clearTimeout(timeout);
     };
-  }, [isProfileSuccess]);
+  }, [isOtpSuccess]);
   return (
     <SafeScreen
       title={
@@ -182,7 +182,14 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                 />
               )}
             </View>
-            {isProfileSuccess && (
+          </View>
+        </FormikProvider>
+        <View style={(layout.center, layout.fullWidth)}>
+          {true && (
+            <View
+              style={
+                (layout.center, layout.fullWidth, gutters.paddingBottom_15)
+              }>
               <SuccessToastProfileEdit
                 title={
                   isMobileEdit
@@ -190,10 +197,8 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                     : t('common:EMAIL_SUCCESS')
                 }
               />
-            )}
-          </View>
-        </FormikProvider>
-        <View style={(layout.center, layout.fullWidth)}>
+            </View>
+          )}
           <BaseButton
             onPress={form.handleSubmit}
             width={layout.fullWidth}
