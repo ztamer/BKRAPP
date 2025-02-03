@@ -1,1 +1,6 @@
-## 1.0.57 (2025-01-31)
+## 1.0.58 (2025-02-03)
+### Bug Fixes
+    * 🐛 enhance payment summary component with scrollable option and update device ID key in environment config 6230d98
+    * 🐛 fix otp modal not showing update and ui issue 67cd349
+    * 🐛 implement remove saved cards action and update payment confirmation layout a8fa20a
+    * 🐛 update navigation to use simulator for loan simulation screen caccd7f
