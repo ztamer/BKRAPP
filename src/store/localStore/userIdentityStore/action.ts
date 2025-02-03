@@ -31,6 +31,7 @@ import {
   SET_FINAL_LOADER,
   SET_TASK_DATA_TO_BE_SUBMITTED,
   TOGGLE_OTP_MODAL,
+  TOGGLE_OTP_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -215,6 +216,10 @@ export const setTaskDataToBeSubmittedAction = (data: any) => ({
 export const setFinalLoaderAction = (data: boolean) => ({
   type: SET_FINAL_LOADER,
   payload: data,
+});
+
+export const toggleOTPSuccess = () => ({
+  type: TOGGLE_OTP_SUCCESS,
 });
 
 export const clearUserDataAction = () => ({

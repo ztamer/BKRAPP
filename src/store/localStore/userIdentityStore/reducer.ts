@@ -33,6 +33,7 @@ import {
   SET_FINAL_LOADER,
   SET_TASK_DATA_TO_BE_SUBMITTED,
   TOGGLE_OTP_MODAL,
+  TOGGLE_OTP_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -62,6 +63,7 @@ const initialState = {
   otpModalShown: false,
   disableChangeRecipient: false,
   isSuccess: false,
+  isOTPSuccess: false,
 };
 
 export const UserIdentityReducer = produce(
@@ -199,6 +201,9 @@ export const UserIdentityReducer = produce(
         draft.finalLoader = action.payload;
         break;
 
+      case TOGGLE_OTP_SUCCESS:
+        draft.isOTPSuccess = !draft.isOTPSuccess;
+        break;
       case TOGGLE_OTP_MODAL:
         draft.otpModalShown = action.payload;
         break;
