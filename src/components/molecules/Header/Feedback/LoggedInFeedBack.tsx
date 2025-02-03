@@ -20,28 +20,36 @@ const LoggedInFeedBack = () => {
   );
 
   const validationSchema = Yup.object().shape({
-    content: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
+    form_comment: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
   });
   return (
     <View>
       <Formik
         initialValues={{
-          content: '',
+          form_user_id: '24155',
+          isResolved: true,
+          form_customer_type: 'CUSTOMER',
+          form_comment: '',
+          isFeedback: true,
           deviceId: getDeviceUUIDAsString(),
         }}
         validationSchema={validationSchema}
         onSubmit={values => {
-          dispatch(FeedbackModule.actions.addFeedbackAction(values));
+          dispatch(
+            FeedbackModule.actions.addFeedbackAction({
+              additionalData: { ...values },
+            }),
+          );
         }}>
         {({ values, submitForm }) => {
           return (
             <View>
               <KeyboardAvoidingView behavior={'padding'}>
                 <FormikTextInput
-                  name={'content'}
+                  name={'form_comment'}
                   label={t('FEEDBACK.LET_US_KNOW')}
                   placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
-                  value={values.content}
+                  value={values.form_comment}
                   numberOfLines={5}
                   customStyle={{
                     textContainer: {

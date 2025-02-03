@@ -21,9 +21,13 @@ const GuestModeFeedBack = () => {
   );
 
   const validationSchema = Yup.object().shape({
-    content: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
-    customerName: Yup.string().required(t('FEEDBACK.CUSTOMER_NAME_REQUIRED')),
-    phoneNumber: Yup.string().required(t('FEEDBACK.PHONE_NUMBER_REQUIRED')),
+    form_comment: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
+    form_guest_phone_number: Yup.string().required(
+      t('FEEDBACK.PHONE_NUMBER_REQUIRED'),
+    ),
+    form_guest_username: Yup.string().required(
+      t('FEEDBACK.CUSTOMER_NAME_REQUIRED'),
+    ),
   });
 
   return (
@@ -36,39 +40,47 @@ const GuestModeFeedBack = () => {
       nestedScrollEnabled>
       <Formik
         initialValues={{
-          phoneNumber: '',
-          customerName: '',
-          content: '',
-          deviceId: getDeviceUUIDAsString(),
-          isPublic: true,
+          form_guest_username: '',
+          form_guest_phone_number: '',
+          form_comment: '',
+          form_customer_type: 'CUSTOMER',
+          form_guest_device_id: getDeviceUUIDAsString(),
+          isResolved: true,
+          isFeedback: true,
+          initiator: 'MOB',
         }}
         validationSchema={validationSchema}
         onSubmit={values => {
-          dispatch(FeedbackModule.actions.addFeedbackAction(values));
+          dispatch(
+            FeedbackModule.actions.addFeedbackAction({
+              additionalData: { ...values },
+              isPublic: true,
+            }),
+          );
         }}>
         {({ values, submitForm }) => {
           return (
             <>
               <FormikTextInput
-                name={'phoneNumber'}
+                name={'form_guest_phone_number'}
                 label={t('FEEDBACK.PHONE_NUMBER')}
                 placeholder={t('FEEDBACK.PHONE_NUMBER')}
-                value={values.phoneNumber}
+                value={values.form_guest_phone_number}
                 isBottomSheet
               />
               <FormikTextInput
-                name={'customerName'}
+                name={'form_guest_username'}
                 label={t('FEEDBACK.NAME')}
                 placeholder={t('FEEDBACK.NAME')}
-                value={values.customerName}
+                value={values.form_guest_username}
                 isBottomSheet
               />
               <KeyboardAvoidingView behavior={'padding'}>
                 <FormikTextInput
-                  name={'content'}
+                  name={'form_comment'}
                   label={t('FEEDBACK.LET_US_KNOW')}
                   placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
-                  value={values.content}
+                  value={values.form_comment}
                   numberOfLines={5}
                   customStyle={{
                     textContainer: {

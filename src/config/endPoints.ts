@@ -304,7 +304,7 @@ export const APIS = {
     },
     FEEDBACK: {
       ADD_FEEDBACK: {
-        url: `${API_BASIC_URL.PUBLIC_API}feedback/add`,
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/start`,
         method: 'POST',
         useMock: false,
       },
@@ -468,7 +468,7 @@ export const APIS = {
     },
     FEEDBACK: {
       ADD_FEEDBACK: {
-        url: `${API_BASIC_URL.SECURED_API}feedback/add`,
+        url: `${API_BASIC_URL.SECURED_API}workflow/start`,
         method: 'POST',
         useMock: false,
       },

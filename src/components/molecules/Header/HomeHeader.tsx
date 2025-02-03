@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Modal,
   StyleSheet,
@@ -64,6 +64,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const { isRTL } = useLanguageOrientation();
 
   const feedbackRef = useRef<BottomSheetModal>(null);
+
+  useEffect(() => {
+    feedbackRef.current?.close();
+  }, [isFeedbackSubmittedSuccessfully]);
 
   return (
     <View
@@ -163,10 +167,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         ref={feedbackRef}
         name={Modals.FEEDBACK}
         enableDynamicSizing
-        snapPoints={isUserAuthenticated ? ['50%', '90%'] : ['75%', '90%']}>
-        <KeyboardAwareScrollView
-          keyboardShouldPersistTaps={'handled'}
-          style={{ flex: 1 }}>
+        snapPoints={isUserAuthenticated ? ['50%', '90%'] : ['75%', '80%']}>
+        <KeyboardAwareScrollView keyboardShouldPersistTaps={'handled'}>
           <CombinedHeaderLayout
             actionText={'Feedback'}
             handleClose={() => {
