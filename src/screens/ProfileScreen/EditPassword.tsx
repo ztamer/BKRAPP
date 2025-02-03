@@ -27,9 +27,10 @@ import { useNavigation } from '@react-navigation/native';
 
 const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const { gutters, borders, layout, fonts, colors } = useTheme();
+  const navigation = useNavigation();
   const [password, setPassword] = useState<string>('');
-  const isPasswordUpdatedSuccessfully = useSelector(
-    UserIdentityModule.selectors.isUpdatedProfileSuccess,
+  const isOtpSuccess = useSelector(
+    UserIdentityModule.selectors.isOTPSuccessSelector,
   );
 
   const dispatch = useDispatch();
@@ -103,20 +104,19 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const togglePassword = () => {
     setHidePassword(prevState => !prevState);
   };
-  const navigation = useNavigation();
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
-    if (isPasswordUpdatedSuccessfully) {
+    if (isOtpSuccess) {
       timeout = setTimeout(() => {
-        dispatch(UserIdentityModule.actions.clearPasswordSuccess());
+        dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 2000);
+      }, 3000);
     }
     return () => {
       clearTimeout(timeout);
     };
-  }, [isPasswordUpdatedSuccessfully]);
+  }, [isOtpSuccess]);
 
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
@@ -231,11 +231,14 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
             </View>
           </View>
         </View>
-        {isPasswordUpdatedSuccessfully && (
-          <SuccessToastProfileEdit title={t('common:PASSWORD_SUCCESS')} />
-        )}
 
         <View style={(layout.center, layout.fullWidth)}>
+          <View
+            style={(layout.center, layout.fullWidth, gutters.paddingBottom_15)}>
+            {isOtpSuccess && (
+              <SuccessToastProfileEdit title={t('common:PASSWORD_SUCCESS')} />
+            )}
+          </View>
           <BaseButton
             label={t('update_password_action_label')}
             onPress={handleSubmitNewPassword}

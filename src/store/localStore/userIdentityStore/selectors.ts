@@ -66,3 +66,6 @@ export const getDisableChangeRecipientSelector = (state: any) => {
 export const isUpdatedProfileSuccess = (state: any) => {
   return state[VALIFY_KEY_IN_STORE]?.isSuccess;
 };
+export const isOTPSuccessSelector = (state: any) => {
+  return state[VALIFY_KEY_IN_STORE]?.isOTPSuccess;
+};
