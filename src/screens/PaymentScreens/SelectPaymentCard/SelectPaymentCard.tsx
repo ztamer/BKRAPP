@@ -6,7 +6,10 @@ import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen'
 import { Modals, Pages } from '@/enums/Pages';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
+import {
+  getSavedCardsAction,
+  removeSavedCardsAction,
+} from '@/store/localStore/paymentCards/action';
 import { getCardsSelector } from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
@@ -82,6 +85,7 @@ const SelectPaymentCard = ({
       card => card?.id === +selectedCard,
     )?.token;
     if (!cardToken) return;
+    dispatch(removeSavedCardsAction());
     navigation.navigate(Pages.CARD_VERIFICATION_PAGE, {
       token: cardToken,
       amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),

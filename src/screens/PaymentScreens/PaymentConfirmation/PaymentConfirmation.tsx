@@ -126,6 +126,8 @@ const PaymentConfirmation = ({
           <PaymentSummary
             paymentAmount={enteredPaymentAmount}
             title={t('make_payment.payment_confirmation.payment_breakdown')}
+            containerStyle={{ flex: 0.8 }}
+            scrollable
             displayAmount={false}>
             <Closure
               label={t('make_payment.payment_method')}
