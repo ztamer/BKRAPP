@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import PartnersModal from './PartnersModal';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface RegularPaymentContentProps {
   setPaymentAmount: (amount: string) => void;
@@ -125,6 +126,10 @@ const MakePayment = ({ navigation }: AppScreenProps<Pages.MAKE_PAYMENT>) => {
   const [paymentAmount, setPaymentAmount] = useState<string | undefined>(
     totalAmountWithoutFees?.toString(),
   );
+
+  useFocusEffect(() => {
+    setPaymentAmount(totalAmountWithoutFees?.toString());
+  });
 
   const handlePayBtn = () => {
     if (isEarlySettlement) {
