@@ -25,6 +25,7 @@ import {
 import { navigationRef } from '@/navigators/utils';
 import { isIOS } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { UserIdentityModule } from '@/store/localStore';
 
 const OTPModal = () => {
   const { gutters, layout, fonts, images } = useTheme();
@@ -49,12 +50,19 @@ const OTPModal = () => {
   const isMobileEdit = otpType === 'SMS';
 
   const handleFulfill = (code: string) => {
-    submitOTPChallenge(code, () => {
-      if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
-        // dispatch(toggleOtpModalAction(false));
-        dispatch(setFinalLoaderAction(true));
-      }
-    });
+    submitOTPChallenge(
+      code,
+      () => {
+        if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+          // dispatch(toggleOtpModalAction(false));
+          dispatch(setFinalLoaderAction(true));
+        }
+      },
+      () => {
+        // this is the success callback that toggles the success state of the OTP challenge
+        dispatch(UserIdentityModule.actions.toggleOTPSuccess());
+      },
+    );
   };
 
   return (
