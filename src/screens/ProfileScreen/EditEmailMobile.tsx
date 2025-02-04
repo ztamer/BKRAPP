@@ -185,7 +185,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
           </View>
         </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>
-          {true && (
+          {isOtpSuccess && (
             <View
               style={
                 (layout.center, layout.fullWidth, gutters.paddingBottom_15)
