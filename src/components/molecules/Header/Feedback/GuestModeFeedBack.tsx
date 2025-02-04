@@ -1,5 +1,5 @@
 import { KeyboardAvoidingView } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import { getDeviceUUIDAsString } from '@/services/appInfo';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
@@ -14,11 +14,16 @@ import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 
 const GuestModeFeedBack = () => {
   const { backgrounds, gutters, layout } = useTheme();
+  const [deviceId, setDeviceId] = useState('');
   const dispatch = useDispatch();
   const { t } = useTranslation(['common']);
   const isFeedbackSubmitting = useSelector(
     FeedbackModule.selectors.isSubmittingFeedback,
   );
+
+  useEffect(() => {
+    getDeviceUUIDAsString().then(deviceUUID => setDeviceId(deviceUUID));
+  }, []);
 
   const validationSchema = Yup.object().shape({
     form_comment: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
@@ -44,11 +49,12 @@ const GuestModeFeedBack = () => {
           form_guest_phone_number: '',
           form_comment: '',
           form_customer_type: 'CUSTOMER',
-          form_guest_device_id: getDeviceUUIDAsString(),
+          form_guest_device_id: deviceId ?? '',
           isResolved: true,
           isFeedback: true,
           initiator: 'MOB',
         }}
+        enableReinitialize
         validationSchema={validationSchema}
         onSubmit={values => {
           dispatch(
