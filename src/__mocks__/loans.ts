@@ -1,9 +1,9 @@
 import {
   DetailedFinanceRequest,
   IGetEarlySettlementDetailsResponse,
+  LoanPaymentStatus,
 } from '@/store/localStore/loanStore/types';
 import { InstallmentStatus } from '@/types/schemas/InstallmentStatus';
-import { PaymentStatus } from '@/types/schemas/paymentStatus';
 
 export const LoansRequests: DetailedFinanceRequest[] = [
   {
@@ -35,7 +35,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
                 amount: 1000,
                 interest: 10,
                 paymentDate: '2024-08-21',
-                paymentStatus: PaymentStatus.SUCCESS,
+                paymentStatus: LoanPaymentStatus.PARTIALLY_PAID,
                 penalty: 10,
                 principal: 980,
                 receiptNumber: '123456',
@@ -44,7 +44,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
                 amount: 9800,
                 interest: 10,
                 paymentDate: '2024-09-25',
-                paymentStatus: PaymentStatus.SUCCESS,
+                paymentStatus: LoanPaymentStatus.PARTIALLY_PAID,
                 penalty: 10,
                 principal: 910,
                 receiptNumber: '123446',
@@ -129,7 +129,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
                 amount: 1000,
                 interest: 10,
                 paymentDate: '2024-08-21',
-                paymentStatus: PaymentStatus.SUCCESS,
+                paymentStatus: LoanPaymentStatus.PARTIALLY_PAID,
                 penalty: 10,
                 principal: 980,
                 receiptNumber: '123456',
@@ -138,7 +138,7 @@ export const LoansRequests: DetailedFinanceRequest[] = [
                 amount: 9800,
                 interest: 10,
                 paymentDate: '2024-09-25',
-                paymentStatus: PaymentStatus.SUCCESS,
+                paymentStatus: LoanPaymentStatus.PARTIALLY_PAID,
                 penalty: 10,
                 principal: 910,
                 receiptNumber: '123446',

@@ -6,7 +6,13 @@ import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { maskEmail, maskPhoneNumber } from '@/helpers/utils';
-import { biometricEnrollStartAction } from '@/store/localStore/challengeStore/action';
+import useBiometricAuth from '@/hooks/useBiometricAuth';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import {
+  ErrorMessagePayload,
+  ErrorMsgTypes,
+} from '@/store/localStore/alertStore/types';
 import { useTheme } from '@/theme';
 import i18next from '@/translations';
 import { UserProfileScreenProps } from '@/types/navigation';
@@ -14,11 +20,8 @@ import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
-import ReactNativeBiometrics from 'react-native-biometrics';
-import TouchID from 'react-native-touch-id';
+import { ScrollView, Switch, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import ToggleSwitch from 'toggle-switch-react-native';
 
 export interface UserPersonalDataItem {
   key: string;
@@ -34,63 +37,26 @@ const UserProfileDetails = ({
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
-  const { t } = useTranslation(['profile', 'common']);
-  const [biometricIdStatus, setBiometricIdStatus] = useState<boolean>(false);
+
+  const { t } = useTranslation(['profile', 'common', 'login']);
   const [userPersonalData, setUserPersonalData] = useState<
     UserPersonalDataItem[] | null
   >(null);
-  const dispatch = useDispatch();
-  const rnBiometrics = new ReactNativeBiometrics();
 
-  const isTouchIdSupported = async () => {
-    const optionalConfigObject = {
-      unifiedErrors: false, // use unified error messages (default false)
-      passcodeFallback: false, // if true is passed, it will allow isSupported to return an error if the device is not enrolled in touch id/face id etc. Otherwise, it will just tell you what method is supported, even if the user is not enrolled.  (default false)
-    };
+  const { user } = useCurrentUser();
+  const {
+    isBiometricSupported,
+    isBiometricsEnrolled,
+    startEnroll,
+    enrolledUser,
+    resumeEnroll,
+    triggerBiometricAuth,
+    triggerCancelBiometricAuth,
+    fingerPrintChallenge,
+    setEnrolmentSecret,
+    deviceMacAddress,
+  } = useBiometricAuth();
 
-    await TouchID.isSupported(optionalConfigObject)
-      .then(biometryType => {
-        // Success code
-        if (biometryType) {
-          dispatch(biometricEnrollStartAction({}));
-          authenticate();
-        }
-      })
-      .catch(error => {
-        // Failure code
-        console.error(error);
-      });
-  };
-  const authenticate = () => {
-    const optionalConfigObject = {
-      title: 'First Abudhabi Bank',
-      imageColor: '#B69377', // Android
-      imageErrorColor: '#B69377', // Android
-      sensorDescription: 'Touch sensor', // Android
-      sensorErrorDescription: 'Failed', // Android
-      cancelText: 'Cancel', // Android
-      fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
-      unifiedErrors: false, // use unified error messages (default false)
-      passcodeFallback: true, // iOS: allows the device to fall back to using the passcode if faceid or touch is not available. This does not mean that if touchid or faceid fails the first few times, it will revert to a passcode; rather, if the former are not enrolled, then it will use the passcode.
-    };
-    TouchID.authenticate('Scan your fingerprint please', optionalConfigObject)
-      .then(() => {
-        // Authentication was successful
-        void rnBiometrics.createKeys().then(resultObject => {
-          const { publicKey } = resultObject;
-          if (publicKey) {
-            // setBiometricSecret(publicKey);
-          } else {
-            console.error('Biometric authentication failed');
-          }
-        });
-      })
-      .catch((e: any) => {
-        // Authentication failed
-        console.error('Authentication failed', e);
-        // Handle the error, e.g., show an error message to the user
-      });
-  };
   useEffect(() => {
     if (currentUser && currentUser.userApp?.user) {
       const data: UserPersonalDataItem[] = [
@@ -130,6 +96,31 @@ const UserProfileDetails = ({
       setUserPersonalData(data);
     }
   }, [currentUser]);
+
+  const handleBiometrics = async () => {
+    const result = await triggerBiometricAuth();
+    if (result?.success) {
+      deviceMacAddress
+        .then(deviceId => {
+          resumeEnroll(deviceId);
+          setEnrolmentSecret(deviceId);
+        })
+        .catch(error => console.error('error handleBiometrics: ', error));
+    } else if (result?.error === 'user_cancel') {
+      await triggerCancelBiometricAuth();
+    }
+  };
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (fingerPrintChallenge?.initialResponse) {
+      void (async () => {
+        await handleBiometrics();
+      })();
+    }
+  }, [fingerPrintChallenge.initialResponse]);
+
   return (
     <SafeScreen title={t('personal_infos')} displayBackIcon>
       <ScrollView style={[layout.fullHeight, gutters.marginBottom_40]}>
@@ -228,27 +219,36 @@ const UserProfileDetails = ({
             <BaseText variant={TextVariant.M} weight={TextWeight.Bold}>
               {t('biometric_id')}
             </BaseText>
-            <ToggleSwitch
-              disabled
-              isOn={biometricIdStatus}
-              onColor={'#0F4B8D'}
-              offColor={'#B0BBD2'}
-              size={'medium'}
-              thumbOnStyle={{ backgroundColor: '#006A73' }}
-              trackOnStyle={{
+
+            <Switch
+              trackColor={{ false: '#B0BBD2', true: '#0F4B8D' }}
+              thumbColor={isBiometricsEnrolled ? '#006A73' : '#006A73'}
+              ios_backgroundColor={'#B0BBD2'}
+              onValueChange={() => {
+                if (!isBiometricSupported || !isBiometricsEnrolled) {
+                  const data: ErrorMessagePayload = {
+                    type: ErrorMsgTypes.Error,
+                    isBottomSheet: true,
+                    title: t('login:finger_print_alert.title'),
+                    message: t(
+                      'login:finger_print_alert.fingerprint_not_supported',
+                    ),
+                    bottomSheetHeight: '50%',
+                  };
+                  dispatch(showAlertAction(data));
+                } else {
+                  startEnroll();
+                }
+              }}
+              value={
+                user?.userApp?.user?.phoneNumber
+                  ? enrolledUser === user?.userApp?.user?.phoneNumber
+                  : false
+              }
+              style={{
                 backgroundColor: 'white',
                 borderWidth: 1,
                 borderColor: '#006A73',
-              }}
-              trackOffStyle={{
-                backgroundColor: 'white',
-                borderWidth: 1,
-                borderColor: '#006A73',
-              }}
-              thumbOffStyle={{ backgroundColor: '#006A73' }}
-              onToggle={isOn => {
-                setBiometricIdStatus(isOn);
-                void isTouchIdSupported();
               }}
             />
           </View>

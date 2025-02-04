@@ -26,7 +26,7 @@ const EditAddressBottomSheet = forwardRef<
       ref={ref}
       enableDismissOnClose
       onDismiss={() => (ref as BottomSheetRefType)?.current?.close()}
-      snapPoints={['70%']}>
+      snapPoints={['75%']}>
       <KeyboardAwareScrollView>
         <CombinedHeaderLayout
           isLoading={false}

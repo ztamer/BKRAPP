@@ -1,5 +1,6 @@
 import { ApiService, IApplicationContext } from '@platform/rise-frontend-core';
 import { BranchesOptions } from './types';
+import { LookupParams, LookupResponse } from '@/types/schemas/lookups';
 
 export class LookupServices {
   private apiService: ApiService;
@@ -8,11 +9,32 @@ export class LookupServices {
     this.apiService = new ApiService(this.applicationContext);
   }
 
-  fetchGovernorate(value: any) {
+  defaultLookupFetch(
+    queryParams: LookupParams,
+  ): Promise<LookupResponse | undefined> {
     return new Promise((resolve, reject) => {
       this.apiService
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.LOOKUPS,
+          {},
+          {
+            queryParams: { ...queryParams },
+          },
+        )
+        .then((data: LookupResponse) => {
+          resolve(data);
+        })
+        .catch((error: any) => {
+          reject(error);
+        });
+    });
+  }
+
+  fetchGovernorate(value: any) {
+    return new Promise((resolve, reject) => {
+      this.apiService
+        .invoke(
+          this.applicationContext.getApiConfig().PUBLIC.LOOKUPS_EAGER,
           {},
           {
             queryParams: { ...value },

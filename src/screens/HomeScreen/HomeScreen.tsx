@@ -26,7 +26,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, View } from 'react-native';
+import { Linking, RefreshControl, View } from 'react-native';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
@@ -36,6 +36,9 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { LoanCardSkeleton } from '@/components/molecules/AlertCard';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
+import useHandleBiometrics from '@/hooks/useHandleBiometrics';
+import { getOffersAction } from '@/store/localStore/lookups/action';
+import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -47,13 +50,14 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     useGetLoansMethods();
   const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
   useNetworkConnectivity();
+  useHandleBiometrics();
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
-  const loanRequest: LoanRequest | undefined = useSelector(
+  const activeLoanRequest: LoanRequest | undefined = useSelector(
     getLoanRequestSelector,
   );
-  const isLoanRequestLoading: boolean = useSelector(getLoaderSelector);
+  const isActiveLoanRequestLoading: boolean = useSelector(getLoaderSelector);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
@@ -64,24 +68,19 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
       currentUser?.userApp?.user?.identityNumber &&
       isFocused
     ) {
-      dispatch(
-        getLoanRequestsListAction({
-          nid: currentUser.userApp.user.identityNumber,
-        }),
-      );
-
+      triggerGetActiveLoansRequest(currentUser?.userApp?.user?.identityNumber);
       triggerGetLoansList();
     }
   }, [currentUser, isUserAuthenticated, isFocused]);
 
   useEffect(() => {
-    if (isUserAuthenticated && loanRequest) {
+    if (isUserAuthenticated && activeLoanRequest) {
       scrollRef.current?.scrollTo({
         y: 0,
         animated: true,
       });
     }
-  }, [isUserAuthenticated, loanRequest]);
+  }, [isUserAuthenticated, activeLoanRequest]);
 
   useEffect(() => {
     if (currentUser && 'error' in currentUser) {
@@ -102,12 +101,40 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
     navigation.navigate(Pages.MERCHANT_LIST, { merchantCategory: item });
   };
 
+  const triggerGetActiveLoansRequest = (nid: string) => {
+    dispatch(
+      getLoanRequestsListAction({
+        nid,
+      }),
+    );
+  };
+
   return (
     <BusinessProcessWrapper
       ref={scrollRef}
       isHomeScreen
       withGreeting
-      showSearchBtn>
+      showSearchBtn
+      refreshControl={
+        <RefreshControl
+          refreshing={isActiveLoanRequestLoading}
+          onRefresh={() => {
+            if (
+              isUserAuthenticated &&
+              currentUser?.userApp?.user?.identityNumber
+            ) {
+              triggerGetActiveLoansRequest(
+                currentUser?.userApp?.user?.identityNumber,
+              );
+              dispatch(getOffersAction());
+              dispatch(getFeaturedAction({ pageable: false }));
+            } else {
+              dispatch(getOffersAction());
+              dispatch(getFeaturedAction({ pageable: false }));
+            }
+          }}
+        />
+      }>
       <View
         style={[
           backgrounds.base,
@@ -120,17 +147,19 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
 
-        {isLoanRequestLoading || isLoanListLoading ? (
+        {isActiveLoanRequestLoading || isLoanListLoading ? (
           <LoanCardSkeleton />
         ) : (
           <>
-            {isUserAuthenticated && loanRequest && !isLoanRequestLoading && (
-              <LoanCard
-                key={loanRequest.id}
-                loan={loanRequest}
-                customStyle={[gutters.marginHorizontal_20]}
-              />
-            )}
+            {isUserAuthenticated &&
+              activeLoanRequest &&
+              !isActiveLoanRequestLoading && (
+                <LoanCard
+                  key={activeLoanRequest.id}
+                  loan={activeLoanRequest}
+                  customStyle={[gutters.marginHorizontal_20]}
+                />
+              )}
             {isUserAuthenticated &&
               !!loansList?.length &&
               !isLoanListLoading && (
@@ -167,7 +196,9 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
             buttonText={t('home:try_loan_button_text')}
             buttonStyle={{ width: moderateScale(165) }}
             onButtonPress={() =>
-              navigation.navigate(Pages.NATIVE_LOAN_SIMULATION_SCREEN)
+              navigation.navigate(Navigator.SIMULATOR, {
+                screen: Pages.NATIVE_LOAN_SIMULATION_SCREEN,
+              })
             }
             withAnimation
           />

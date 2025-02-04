@@ -66,6 +66,12 @@ export const APIS = {
         method: 'POST',
       },
     },
+    FINGER_PRINT: {
+      START_LOGIN: {
+        url: `${API_BASIC_URL.PUBLIC_API}login/biometric/start`,
+        method: 'POST',
+      },
+    },
   },
   CHALLENGE: {
     SECURED: {
@@ -104,6 +110,28 @@ export const APIS = {
         },
       },
     },
+    FINGER_PRINT: {
+      PUBLIC: {
+        url: `${API_BASIC_URL.PUBLIC_API}biometric/validate`,
+        method: 'POST',
+      },
+      SECURE: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/validate`,
+        method: 'POST',
+      },
+    },
+  },
+  FINGER_PRINT: {
+    ENROLL: {
+      START: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/start`,
+        method: 'POST',
+      },
+      VALIDATE: {
+        url: `${API_BASIC_URL.SECURED_API}biometric/enroll/validate`,
+        method: 'POST',
+      },
+    },
   },
   SECRET_QUESTION: {
     SEQ_LIST: {
@@ -127,6 +155,10 @@ export const APIS = {
       },
     },
     LOOKUPS: {
+      url: `${API_BASIC_URL.PUBLIC_API}lookups`,
+      method: 'GET',
+    },
+    LOOKUPS_EAGER: {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
@@ -297,8 +329,8 @@ export const APIS = {
       },
     },
     FILE: {
-      DOWNLOAD: {
-        url: `${API_BASIC_URL.UNSECURED_API}public/file`,
+      DEPRECATED_DOWNLOAD: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/file`,
         method: 'GET',
       },
     },
@@ -471,6 +503,12 @@ export const APIS = {
         url: `${API_BASIC_URL.SECURED_API}api/workflow/start`,
         method: 'POST',
         useMock: false,
+      },
+    },
+    FILE: {
+      DOWNLOAD: {
+        url: `${API_BASIC_URL.SECURED_API}file`,
+        method: 'GET',
       },
     },
   },

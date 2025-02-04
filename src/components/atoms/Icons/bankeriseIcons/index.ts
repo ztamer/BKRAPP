@@ -94,3 +94,4 @@ export { default as WorksIcon } from './WorksIcon.svg';
 export { default as SupportIcon } from './SupportIcon.svg';
 export { default as ArrowLineRight } from './ArrowLineRight.svg';
 export { default as CardsIcon } from './CardsIcon.svg';
+export { default as SuccessCheck } from './check-icon.svg';

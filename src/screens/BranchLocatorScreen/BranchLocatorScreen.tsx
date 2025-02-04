@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -30,8 +31,6 @@ import {
   TextWeight,
 } from '@/components/atoms/BaseText/BaseText';
 import { useTranslation } from 'react-i18next';
-
-import { ImageVariant } from '@/components/atoms';
 import ToggleSwitch from 'toggle-switch-react-native';
 import { LookupModule } from '@/store/localStore';
 import { useDispatch, useSelector } from 'react-redux';
@@ -43,6 +42,9 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import i18next from 'i18next';
 import { useGeoLocation } from '@/hooks/useGeoLocation';
 import { useBranchesList } from '@/hooks/useBranchesList';
+import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import FastImage from 'react-native-fast-image';
+import { ImageVariant } from '@/components/atoms';
 
 export interface BranchsDataItem {
   key: string;
@@ -111,9 +113,7 @@ const BranchLocatorScreen: FC<
     LookupModule.selectors.governorateListSelector,
   );
 
-  const isLoading = useSelector(
-    LookupModule.selectors.isGettingGovernorateSelector,
-  );
+  const isLoading = useSelector(LookupModule.selectors.lookupLoadingSelector);
 
   const {
     data: branchesList,
@@ -125,6 +125,8 @@ const BranchLocatorScreen: FC<
   const [governorate, setGovernorate] = useState<string | undefined>(undefined);
   const [area, setArea] = useState<string | undefined>(undefined);
   const [openBranchesStatus, setOpenBranchesStatus] = useState<boolean>(false);
+  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
   const { getCurrentLocation, userLocation } = useGeoLocation();
 
@@ -233,6 +235,9 @@ const BranchLocatorScreen: FC<
     })?.areas ?? [];
 
   const renderItem = (item: Branch) => {
+    const getImageDisplayCondtion = () => item?.image && !errorLoadingLogo;
+    const getImageLoading = () => loadingLogo;
+
     return (
       <View
         key={item.branchID}
@@ -249,19 +254,47 @@ const BranchLocatorScreen: FC<
             flexDirection: isRTL ? 'row-reverse' : 'row',
           },
         ]}>
-        <ImageVariant
-          source={{
-            uri: item?.image
-              ? `data:image/png;base64,${item?.image}`
-              : images.branches.orouba,
-          }}
-          style={{
-            flex: 1,
-            maxHeight: moderateScale(80),
-            maxWidth: moderateScale(80),
-          }}
-          resizeMode={'contain'}
-        />
+        {getImageDisplayCondtion() ? (
+          <FastImage
+            source={{
+              uri: item?.image,
+              cache: FastImage.cacheControl.immutable,
+            }}
+            style={{
+              height: moderateScale(80),
+              width: moderateScale(80),
+            }}
+            onLoadStart={() => {
+              setLoadingLogo(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingLogo(false);
+            }}
+            onError={() => {
+              console.error('Error loading imageB: ', item?.image);
+              setErrorLoadingLogo(true);
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+          />
+        ) : getImageLoading() ? (
+          <SkeletonCard
+            width={moderateScale(80)}
+            height={moderateScale(80)}
+            style={{
+              borderRadius: moderateScale(20),
+              marginHorizontal: moderateScale(10),
+            }}
+          />
+        ) : (
+          <ImageVariant
+            source={images.branches.orouba}
+            style={{
+              maxHeight: moderateScale(80),
+              maxWidth: moderateScale(80),
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+          />
+        )}
         <View
           style={[
             layout.row,

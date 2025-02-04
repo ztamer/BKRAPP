@@ -15,7 +15,6 @@ import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useTimeout from '@/hooks/useTimeout';
-import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -52,24 +51,33 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
   const continueTaskSelector: Task = useSelector(
     BusinessProcessModule.selectors.continueProcessSelector,
   );
-  const currentOnboardingStep = useSelector(getCurrentStepSelector);
-  const isCongratsStep =
-    currentOnboardingStep === OnboardingForms.CONGRATULATION_SCREEN_MOBILE;
-  const { releaseNavigation } = useBlockNavigation(isCongratsStep);
 
   const task = taskSelector ?? continueTaskSelector;
+  let isCongratsStep = false;
+  try {
+    if (!task?.form) {
+      throw new Error('task?.form undefined');
+    }
+    isCongratsStep =
+      JSON.parse(task.form)?.name ===
+      OnboardingForms.CONGRATULATION_SCREEN_MOBILE;
+  } catch (error) {
+    console.error('error congrats screen ', error);
+  }
+  const { releaseNavigation } = useBlockNavigation(isCongratsStep);
 
   useEffect(() => {
     if (!isCongratsStep) {
       setIsPaymentPlanLoading(false);
       setTimeout(() => {
+        enhanceBottomSheetRef.current?.close();
         navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
           isDoneScanning: true,
           previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
         });
       }, 500);
     }
-  }, [task]);
+  }, [isCongratsStep]);
 
   useEffect(() => {
     if (task?.data?.principal_approved_amount) {
@@ -137,15 +145,6 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         }),
       );
     }
-
-    //TODO: might be not needed anymore after adding useEffect[task]
-    setTimeout(() => {
-      enhanceBottomSheetRef.current?.close();
-      navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
-        isDoneScanning: true,
-        previousScreenName: t('common:CONGRATULATION_SCREEN_MOBILE'),
-      });
-    }, 500);
   };
 
   //? useLayoutEffect acts as useEffect in the old rn architecture
@@ -227,7 +226,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
               alignItems: 'center',
             },
           ]}>
-          {isTaskLoading ? (
+          {isTaskLoading || (!isTaskLoading && !amountRef) ? (
             <SkeletonCard
               height={moderateScale(48)}
               width={moderateScale(120)}
@@ -239,7 +238,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
           ) : (
             <>
               <Text style={[fonts.bold, { fontSize: moderateScale(38) }]}>
-                {/* eslint-disable-next-line react-compiler/react-compiler*/}
+                {}
                 {formatCurrency(parseFloat(amountRef.current ?? '0'), true)}
               </Text>
               <BaseText

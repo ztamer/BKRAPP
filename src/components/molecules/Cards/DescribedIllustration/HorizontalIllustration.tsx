@@ -1,12 +1,15 @@
+/* eslint-disable no-nested-ternary */
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { useFetchImage } from '@/hooks/useFetchImage';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
 import React, { useEffect, useState } from 'react';
-import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
+import * as env from '../../../../../env.json';
+import { useFetchImage } from '@/hooks/useFetchImage';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -24,50 +27,27 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   item,
 }) => {
   const { isRTL } = useLanguageOrientation();
+  const { fonts, layout, borders, backgrounds, gutters } = useTheme();
+
+  //begin of deprecated download
   const { handleFetch, imageData, loading } = useFetchImage();
-
-  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
-
   useEffect(() => {
-    if (item && item?.logo?.uuid !== undefined) {
+    if (env.USE_DEPRECATED_DOWNLOAD && item && item?.logo?.uuid !== undefined) {
       handleFetch(item.logo.uuid);
     }
   }, [item]);
+  //end of deprecated download
 
-  const Logo = () => {
-    if (imageData && !errorLoadingLogo) {
-      return (
-        <Image
-          source={{ uri: `data:image/png;base64,${imageData.content}` }}
-          style={[styles.image, borders.rounded_8]}
-          onError={e => {
-            console.error('Error loading image:', e);
-            setErrorLoadingLogo(true);
-          }}
-          resizeMode={'contain'}
-        />
-      );
-    }
-    if (loading) {
-      return (
-        <SkeletonCard
-          height={moderateScale(48)}
-          width={moderateScale(40)}
-          style={{
-            borderRadius: 8,
-          }}
-        />
-      );
-    }
-    return (
-      <ImageVariant
-        source={require('@/__mocks__/images/home/BIS.png')}
-        style={[styles.image, borders.rounded_8]}
-      />
-    );
-  };
+  const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
-  const { fonts, layout, borders, backgrounds, gutters } = useTheme();
+  const getImageDisplayCondtion = () =>
+    env.USE_DEPRECATED_DOWNLOAD
+      ? imageData?.content && !errorLoadingLogo
+      : item?.logo?.fullUrl && !errorLoadingLogo;
+  const getImageLoading = () =>
+    env.USE_DEPRECATED_DOWNLOAD ? loading : loadingLogo;
+
   return (
     <TouchableOpacity
       onPress={navigateToDetails}
@@ -94,7 +74,42 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             flex: 0.5,
           },
         ]}>
-        {Logo()}
+        {getImageDisplayCondtion() ? (
+          <FastImage
+            source={{
+              uri: env.USE_DEPRECATED_DOWNLOAD
+                ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+                  `data:image/png;base64,${imageData?.content}`
+                : item?.logo?.fullUrl,
+              cache: FastImage.cacheControl.immutable,
+            }}
+            style={[styles.image, borders.rounded_8]}
+            onLoadStart={() => {
+              setLoadingLogo(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingLogo(false);
+            }}
+            onError={() => {
+              console.error('Error loading imageH: ', item?.logo?.fullUrl);
+              setErrorLoadingLogo(true);
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+          />
+        ) : getImageLoading() ? (
+          <SkeletonCard
+            height={moderateScale(48)}
+            width={moderateScale(40)}
+            style={{
+              borderRadius: 8,
+            }}
+          />
+        ) : (
+          <ImageVariant
+            source={require('@/__mocks__/images/home/BIS.png')}
+            style={[styles.image, borders.rounded_8]}
+          />
+        )}
       </View>
       <View
         style={[
@@ -138,9 +153,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     shadowColor: '#003A3F',
-    shadowOffset: { width: 0, height: 2 }, // Décalage horizontal et vertical de l'ombre
-    shadowOpacity: 0.02, // Opacité de l'ombre
-    shadowRadius: 10, // Rayon de l'ombre
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 10,
   },
 
   image: {

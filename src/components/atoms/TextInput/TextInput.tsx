@@ -22,6 +22,7 @@ import { BaseText } from '../BaseText';
 import { TextVariant } from '../BaseText/BaseText';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTranslation } from 'react-i18next';
+import { isIOS } from '@/helpers/utils';
 
 export type AccessoryRenderFunction = (
   size: number,
@@ -108,7 +109,7 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
         props?.value ? fonts.semiBold : fonts.regular,
 
         {
-          fontWeight: '400',
+          fontWeight: isIOS ? '700' : '400',
           color: colors.dark,
         },
         props.multiline && [

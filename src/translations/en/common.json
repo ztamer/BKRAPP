@@ -7,10 +7,12 @@
   "MerchantList": "Merchant list",
   "HELLO": "Hello,",
   "PARTIAL_PAYMENT": "Partial payment #{{index}}",
+  "FULLY_PAID": "Fully paid",
   "DidntSettle": "Didn't settle yet?",
   "App_Description": "Explore our offerings, select your preferred entity, and apply instantly!",
   "Profile_Description": "You’re not currently signed in.",
   "Transfers": "Transfers",
+  "Calculator": "Calculator",
   "Profile": "Profile",
   "Converter": "Converter",
   "Simulator": "Simulator",
@@ -325,5 +327,8 @@
   "YOU_CANT_GO_BACK": "You can't go back",
   "YOU_CANT_GO_BACK_DESCRIPTION": "you can’t return to the previous step",
   "ALREADY_HAVE_LOAN_REQUEST": "You have a loan request associated to the same device! please login to your account.",
-  "ERROR": "Error"
+  "ERROR": "Error",
+  "PASSWORD_SUCCESS": "Password was updated successfully!",
+  "EMAIL_SUCCESS": "Email was updated successfully!",
+  "MOBILE_SUCCESS": "Mobile was updated successfully!"
 }

@@ -8,6 +8,7 @@ import {
   GET_SAVED_CARDS,
   GET_SAVED_CARDS_ERROR,
   GET_SAVED_CARDS_SUCCESS,
+  REMOVE_SAVED_CARDS,
   RESET_SAVED_CARDS_STATE,
   UPDATE_SAVED_CARD,
   UPDATE_SAVED_CARD_ERROR,
@@ -49,6 +50,9 @@ export const paymentCardsReducer = produce(
         draft.error = action.payload;
         break;
 
+      case REMOVE_SAVED_CARDS:
+        draft.cardsList = [];
+        break;
       // UPDATE
       case UPDATE_SAVED_CARD:
         draft.isUpdatingSavedCardLoading = true;

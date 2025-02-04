@@ -5,10 +5,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import { AppAlert } from '@/components/organism';
 import { OTPModal } from '@/screens/Modals';
-import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { OneSignal } from 'react-native-onesignal';
-import * as env from '../../env.json';
-import * as AppInfoService from '@/services/appInfo';
 import { isIOS } from '@/helpers/utils';
 import FlagSecure from 'react-native-flag-secure-android';
 import Config from 'react-native-config';
@@ -16,6 +12,8 @@ import ScreenGuardModule from 'react-native-screenguard';
 import JailMonkey from 'jail-monkey';
 import DeviceInfo from 'react-native-device-info';
 import JailBreakScreen from '@/screens/JailBreakScreen/JailBreakScreen';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+// import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 
 const configureScreenShotAndroid = () => {
   if (isIOS) {
@@ -73,17 +71,10 @@ configureScreenShotIOS();
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
-  const { user } = useCurrentUser(true);
+  useCurrentUser(true); //used to logout on init
+  // useBackgroundAuth();
 
   const [isJailBroken, setIsJailBroken] = useState(false);
-
-  useEffect(() => {
-    if (user?.userApp?.user?.id && env.ONESIGNAL_APP_ID) {
-      OneSignal.login(
-        `${user.userApp.user.name}-${AppInfoService.getDeviceUUIDAsString()}`,
-      );
-    }
-  }, [user]);
 
   useEffect(() => {
     configureScreenShotAndroid();

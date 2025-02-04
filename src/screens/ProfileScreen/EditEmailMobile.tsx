@@ -17,15 +17,22 @@ import {
   showLoaderAction,
 } from '@/store/localStore/globalLoader/action';
 import { AuthModule } from '@retail/rise-frontend-state-management';
+import SuccessToastProfileEdit from './SuccessToastProfileEdit';
+import { UserIdentityModule } from '@/store/localStore';
+import { useNavigation } from '@react-navigation/native';
 
 const EditEmailMobile = ({
   route,
 }: // navigation,
 UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   const { gutters, layout, borders, fonts, colors } = useTheme();
+  const navigation = useNavigation();
   const { isMobileEdit } = route.params;
-  const { t } = useTranslation(['profile']);
+  const { t } = useTranslation(['profile', 'common']);
   const dispatch = useDispatch();
+  const isOtpSuccess = useSelector(
+    UserIdentityModule.selectors.isOTPSuccessSelector,
+  );
 
   const isLoading = useSelector(getLoaderSelector);
 
@@ -53,15 +60,29 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
       phoneNumber: '',
     },
     validationSchema: Yup.object().shape({
-      email: isMobileEdit ? Yup.string().email().required() : Yup.string(),
+      email: isMobileEdit ? Yup.string() : Yup.string().email().required(),
       phoneNumber: isMobileEdit ? Yup.string().required() : Yup.string(),
     }),
+    enableReinitialize: true,
     validateOnMount: true,
+    validateOnChange: true,
     onSubmit: () => {
       handleOTPVerification();
     },
   });
 
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    if (isOtpSuccess) {
+      timeout = setTimeout(() => {
+        dispatch(UserIdentityModule.actions.toggleOTPSuccess());
+        navigation.goBack();
+      }, 3000);
+    }
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [isOtpSuccess]);
   return (
     <SafeScreen
       title={
@@ -167,6 +188,20 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
           </View>
         </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>
+          {isOtpSuccess && (
+            <View
+              style={
+                (layout.center, layout.fullWidth, gutters.paddingBottom_15)
+              }>
+              <SuccessToastProfileEdit
+                title={
+                  isMobileEdit
+                    ? t('common:MOBILE_SUCCESS')
+                    : t('common:EMAIL_SUCCESS')
+                }
+              />
+            </View>
+          )}
           <BaseButton
             onPress={form.handleSubmit}
             width={layout.fullWidth}

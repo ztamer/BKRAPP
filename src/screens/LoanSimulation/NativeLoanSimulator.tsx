@@ -14,7 +14,7 @@ import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
-import { toNumber } from 'lodash';
+import { isNaN, toNumber } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
 import {
   BottomSheetContainer,
@@ -32,7 +32,7 @@ import { InfoIcon } from '@/components/atoms/Icons';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
-import { isIOS } from '@/helpers/utils';
+import { formatNumber, isIOS } from '@/helpers/utils';
 
 const CalculatorSection = ({
   children,
@@ -89,10 +89,8 @@ const NativeLoanSimulator = ({
   const { isRTL } = useLanguageOrientation();
 
   const [resultSet, setResultSet] = useState<any>(null);
-  const [displayedAmount, setDisplayedAmount] = useState(toNumber('100.000'));
-  const [requestedAmount, setRequestedAmount] = useState<number>(
-    toNumber('100.000'),
-  );
+  const [displayedAmount, setDisplayedAmount] = useState<number>();
+  const [requestedAmount, setRequestedAmount] = useState<number>();
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);
@@ -171,51 +169,53 @@ const NativeLoanSimulator = ({
   };
 
   const initFactors = () => {
-    try {
-      const finalRequestedAmount = requestedAmount + extractFormula();
+    if (requestedAmount && !isNaN(requestedAmount)) {
+      try {
+        const finalRequestedAmount = requestedAmount + extractFormula();
 
-      let items: { [key: string]: string } = {};
-      if (calculatorConfig?.factors?.length) {
-        calculatorConfig?.factors.forEach(item => {
-          let value = '0';
-          if (
-            item &&
-            item?.type === FactorType.UniqueValueFactor &&
-            item.value
-          ) {
-            value = item.value;
-          } else if (
-            item &&
-            item?.type === FactorType.IntervalFactor &&
-            item.startValue
-          ) {
-            value = item.startValue;
-          }
+        let items: { [key: string]: string } = {};
+        if (calculatorConfig?.factors?.length) {
+          calculatorConfig?.factors.forEach(item => {
+            let value = '0';
+            if (
+              item &&
+              item?.type === FactorType.UniqueValueFactor &&
+              item.value
+            ) {
+              value = item.value;
+            } else if (
+              item &&
+              item?.type === FactorType.IntervalFactor &&
+              item.startValue
+            ) {
+              value = item.startValue;
+            }
 
-          if (item.name === 'LA') {
-            value = finalRequestedAmount.toString();
-          }
-          if (item.name === 'LT') {
-            value = tenur?.toString();
-          }
-          if (
-            item?.type === FactorType.UniqueValueFactor &&
-            (item.name === 'FEES_PERCENTAGE' || item.name === 'TI')
-          ) {
-            value = item.value;
-          }
+            if (item.name === 'LA') {
+              value = finalRequestedAmount.toString();
+            }
+            if (item.name === 'LT') {
+              value = tenur?.toString();
+            }
+            if (
+              item?.type === FactorType.UniqueValueFactor &&
+              (item.name === 'FEES_PERCENTAGE' || item.name === 'TI')
+            ) {
+              value = item.value;
+            }
 
-          items[item.name] = value;
-        });
-        items = {
-          ...items,
-          PRINCIPAL: requestedAmount.toString(),
-        };
+            items[item.name] = value;
+          });
+          items = {
+            ...items,
+            PRINCIPAL: requestedAmount.toString(),
+          };
 
-        setFactors(items);
+          setFactors(items);
+        }
+      } catch (e) {
+        console.error('🚀 ~ initFactors ~ e', e);
       }
-    } catch (e) {
-      console.error('🚀 ~ initFactors ~ e', e);
     }
   };
 
@@ -230,7 +230,7 @@ const NativeLoanSimulator = ({
       });
 
       const items = {
-        PRINCIPAL: requestedAmount.toString(),
+        PRINCIPAL: requestedAmount?.toString(),
         FEES_PERCENTAGE:
           value?.type === FactorType.UniqueValueFactor && value?.value
             ? value?.value.toString()
@@ -366,7 +366,7 @@ const NativeLoanSimulator = ({
                   text: {
                     fontSize: 32,
                     padding: 0,
-                    lineHeight: isIOS ? 30 : 40,
+                    lineHeight: isIOS ? 25 : 40,
                     color: '#2C2C2C',
                     fontFamily: isRTL
                       ? FontFamilyTypeAR.primaryBold
@@ -392,7 +392,9 @@ const NativeLoanSimulator = ({
                 keyboardType={'numeric'}
                 onChangeText={handleUpdateAmount}
                 placeholder={''}
-                value={formatAmount(displayedAmount)}
+                value={
+                  displayedAmount ? formatAmount(displayedAmount) : undefined
+                }
               />
             </View>
             <View>
@@ -498,13 +500,15 @@ const NativeLoanSimulator = ({
                       fonts.bold,
                     ]}>
                     {Number.isNaN(
-                      requestedAmount + (Number(resultSet?.['FEES_AMT']) || 0),
+                      (requestedAmount ?? 0) +
+                        (Number(resultSet?.['FEES_AMT']) || 0),
                     )
                       ? 0
                       : formatAmount(
                           Math.round(
                             toNumber(
-                              requestedAmount + Number(resultSet?.['FEES_AMT']),
+                              (requestedAmount ?? 0) +
+                                Number(resultSet?.['FEES_AMT']),
                             ),
                           ) ?? 0,
                         )}
@@ -689,14 +693,16 @@ const NativeLoanSimulator = ({
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>
-                {Number(feesPercentage) * 100}%
+                {formatNumber(Number(feesPercentage ?? 0) * 100)}%
               </Text>
               {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
             </BaseText>
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('process:LOAN_DETAILS.LOAN_EXAMPLE')}
+              {t('process:LOAN_DETAILS.LOAN_EXAMPLE', {
+                feesPercentage: formatNumber(Number(feesPercentage ?? 0) * 100),
+              })}
             </BaseText>
           </View>
         </CombinedHeaderLayout>

@@ -1,6 +1,6 @@
-import { SafeAreaView, View } from 'react-native';
+import { RefreshControlProps, SafeAreaView, View } from 'react-native';
 import { useTheme } from '@/theme';
-import type { ReactNode } from 'react';
+import type { JSXElementConstructor, ReactElement, ReactNode } from 'react';
 import { BaseHeader, HomeHeader } from '@/components/molecules';
 import { GreetingSection } from '@/components/organism';
 import React, { forwardRef } from 'react';
@@ -18,6 +18,10 @@ interface BusinessProcessWrapperProps {
   isHomeScreen?: boolean;
   withGreeting?: boolean;
   isProfileScreen?: boolean;
+  refreshControl?: ReactElement<
+    RefreshControlProps,
+    string | JSXElementConstructor<any>
+  >;
 }
 const BusinessProcessWrapper = forwardRef<
   AnimatedScrollView,
@@ -33,6 +37,7 @@ const BusinessProcessWrapper = forwardRef<
       isHomeScreen = false,
       withGreeting = false,
       isProfileScreen = false,
+      refreshControl,
     },
     ref,
   ) => {
@@ -79,6 +84,7 @@ const BusinessProcessWrapper = forwardRef<
             onScroll={scrollHandler}
             scrollEventThrottle={16}
             showsVerticalScrollIndicator={false}
+            refreshControl={refreshControl}
             style={[
               layout.fullHeight,
               layout.absolute,

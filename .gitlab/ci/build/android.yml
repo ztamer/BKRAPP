@@ -47,6 +47,24 @@ build:android:
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
 
+build:android-demo:
+  <<: *android_build
+  before_script:
+    - sed -i "s/versionCode [0-9]\+/versionCode $CI_PIPELINE_IID/"
+      android/app/build.gradle
+    - sed -i "s/versionName \".*\"/versionName \"$CI_PIPELINE_ID\"/"
+      android/app/build.gradle
+    - *keystore_setup
+  script:
+    - mv $CI_PROJECT_DIR/env.dev.json $CI_PROJECT_DIR/env.json
+    - cd $CI_PROJECT_DIR/android
+    - gradle clean app:assembleRelease
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/app-release.apk
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^release-demo-\d+\.\d+\.\d+$/'
+
 build:android-qa:
   <<: *android_build
   before_script:
@@ -110,6 +128,7 @@ build:android-prod:
       - changelog.txt
   rules:
     - if: '$CI_COMMIT_TAG =~ /^release-prod-\d+\.\d+\.\d+$/'
+
 # Commented Huawei build preserved
 # build:huawei:
 #   <<: *build_android

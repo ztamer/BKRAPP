@@ -14,7 +14,6 @@ class ChallengeHandlersMapping extends CoreChallengeHandlersMapping {
       case 'FPE_0001':
       case 'FPE_0002':
         return FingerPrintChallengeHandler;
-
       default: {
         LoggerService.warn(
           `ChallengeHandlersMapping::getChallengeHandlerClassByStatusCode: Response code ${responseCode} is not implemented`,

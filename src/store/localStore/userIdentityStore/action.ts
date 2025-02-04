@@ -1,5 +1,6 @@
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
 import {
+  CLEAR_PASSWORD_SUCCESS,
   CLEAR_USER_DATA,
   DISABLE_CHANGE_RECIPIENT,
   FETCH_DOCUMENT,
@@ -30,6 +31,7 @@ import {
   SET_FINAL_LOADER,
   SET_TASK_DATA_TO_BE_SUBMITTED,
   TOGGLE_OTP_MODAL,
+  TOGGLE_OTP_SUCCESS,
   UPDATE_PASSWORD,
   UPDATE_PASSWORD_ERROR,
   UPDATE_PASSWORD_SUCCESS,
@@ -216,8 +218,16 @@ export const setFinalLoaderAction = (data: boolean) => ({
   payload: data,
 });
 
+export const toggleOTPSuccess = () => ({
+  type: TOGGLE_OTP_SUCCESS,
+});
+
 export const clearUserDataAction = () => ({
   type: CLEAR_USER_DATA,
+});
+
+export const clearPasswordSuccess = () => ({
+  type: CLEAR_PASSWORD_SUCCESS,
 });
 
 export const toggleOtpModalAction = (data: boolean) => ({

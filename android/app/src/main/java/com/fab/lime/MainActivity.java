@@ -1,4 +1,4 @@
-package com.fabmisr;
+package com.fab.lime;
 
 import expo.modules.ReactActivityDelegateWrapper;
 
