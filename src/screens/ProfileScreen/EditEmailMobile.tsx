@@ -60,14 +60,17 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
       phoneNumber: '',
     },
     validationSchema: Yup.object().shape({
-      email: isMobileEdit ? Yup.string().email().required() : Yup.string(),
+      email: isMobileEdit ? Yup.string() : Yup.string().email().required(),
       phoneNumber: isMobileEdit ? Yup.string().required() : Yup.string(),
     }),
+    enableReinitialize: true,
     validateOnMount: true,
+    validateOnChange: true,
     onSubmit: () => {
       handleOTPVerification();
     },
   });
+
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
     if (isOtpSuccess) {
@@ -185,7 +188,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
           </View>
         </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>
-          {true && (
+          {isOtpSuccess && (
             <View
               style={
                 (layout.center, layout.fullWidth, gutters.paddingBottom_15)
