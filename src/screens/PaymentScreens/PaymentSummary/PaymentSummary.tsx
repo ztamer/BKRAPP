@@ -11,7 +11,7 @@ import { useTheme } from '@/theme';
 import React, { PropsWithChildren, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  FlatList,
+  ScrollView,
   StyleProp,
   TouchableOpacity,
   View,
@@ -23,6 +23,7 @@ interface PaymentSummaryProps {
   displayAmount?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   paymentAmount?: string;
+  scrollable?: boolean;
 }
 
 const PaymentSummary = ({
@@ -31,6 +32,7 @@ const PaymentSummary = ({
   children,
   containerStyle,
   paymentAmount,
+  scrollable = false,
 }: PropsWithChildren<PaymentSummaryProps>) => {
   const summaryPaymentAccordionRef = useRef<AccordionRef>(null);
   const [isPaymentSummaryAccordionOpen, setPaymentSummaryAccordionOpen] =
@@ -56,6 +58,8 @@ const PaymentSummary = ({
     }
   };
 
+  const Wrapper = scrollable ? ScrollView : View;
+
   const totalAmountIncludingFees = (() => {
     let total =
       (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
@@ -67,7 +71,9 @@ const PaymentSummary = ({
   })();
 
   return (
-    <View style={[gutters.rowGap_10, containerStyle]}>
+    <Wrapper
+      showsVerticalScrollIndicator={false}
+      style={[gutters.rowGap_10, containerStyle]}>
       <TouchableOpacity onPress={handleToggleAccordion}>
         <DetailsSection
           title={title ?? t('make_payment.payment_summary')}
@@ -76,25 +82,19 @@ const PaymentSummary = ({
       </TouchableOpacity>
       {!isEarlySettlement && (
         <Accordion ref={summaryPaymentAccordionRef} defaultOpen>
-          <FlatList
-            data={loanInstallmentsToBePaid}
-            style={[layout.fullWidth]}
-            renderItem={({ item, index }) => {
-              return (
-                <Closure
-                  key={index}
-                  label={t('make_payment.total_installments', {
-                    date: formatDateWithLocale(
-                      item?.repaymentDate,
-                      isRTL,
-                      'DD MMM',
-                    ),
-                  })}
-                  value={formatCurrency(Number(item.remainingPaymentAmount))}
-                />
-              );
-            }}
-          />
+          {loanInstallmentsToBePaid.map((item, index) => (
+            <Closure
+              key={index}
+              label={t('make_payment.total_installments', {
+                date: formatDateWithLocale(
+                  item?.repaymentDate,
+                  isRTL,
+                  'DD MMM',
+                ),
+              })}
+              value={formatCurrency(Number(item.remainingPaymentAmount))}
+            />
+          ))}
           <Closure
             label={t('make_payment.payment_amount')}
             value={formatCurrency(Number(paymentAmount ?? '0'))}
@@ -163,7 +163,7 @@ const PaymentSummary = ({
           </BaseText>
         </View>
       )}
-    </View>
+    </Wrapper>
   );
 };
 

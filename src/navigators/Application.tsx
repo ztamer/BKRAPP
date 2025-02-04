@@ -13,6 +13,7 @@ import JailMonkey from 'jail-monkey';
 import DeviceInfo from 'react-native-device-info';
 import JailBreakScreen from '@/screens/JailBreakScreen/JailBreakScreen';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 
 const configureScreenShotAndroid = () => {
   if (isIOS) {
@@ -71,6 +72,7 @@ configureScreenShotIOS();
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
   useCurrentUser(true); //used to logout on init
+  useBackgroundAuth();
 
   const [isJailBroken, setIsJailBroken] = useState(false);
 
