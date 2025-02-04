@@ -1,6 +1,11 @@
-## 1.0.58 (2025-02-03)
+## 1.0.59 (2025-02-04)
 ### Bug Fixes
-    * 🐛 enhance payment summary component with scrollable option and update device ID key in environment config 6230d98
-    * 🐛 fix otp modal not showing update and ui issue 67cd349
-    * 🐛 implement remove saved cards action and update payment confirmation layout a8fa20a
-    * 🐛 update navigation to use simulator for loan simulation screen caccd7f
+    * 🐛  disable background auth with bio e7b330f
+    * 🐛 fix loader blockage and payment animation issue af2b4f5
+    * 🐛 fixing email validation 9790cfd
+    * 🐛 fixing issue of the toast showing always 06c5b6d
+    * 🐛 refresh home 79f8986
+### Features
+    * 🎸 add message if loading takes long d453159
+    * 🎸 background auth f22545a
+    * 🎸 uodate pods & team id 1250fbf
