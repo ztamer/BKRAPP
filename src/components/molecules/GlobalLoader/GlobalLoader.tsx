@@ -11,6 +11,7 @@ import {
 } from '@/store/localStore';
 import { useTheme } from '@/theme';
 import LottieView from 'lottie-react-native';
+import { CommonModule } from '@retail/rise-frontend-state-management';
 
 export const GlobalLoader = ({
   withBackdrop = true,
@@ -31,6 +32,8 @@ export const GlobalLoader = ({
     PaymentCardsModule.selectors.getCardsLoader,
   );
 
+  const otpChallenge = useSelector(CommonModule.selectors.getOtpSelector);
+
   const showLoader =
     globalLoader ||
     loanLoader ||
@@ -39,7 +42,10 @@ export const GlobalLoader = ({
     displayLoader;
 
   return (
-    <Modal visible={showLoader} animationType={'none'} transparent>
+    <Modal
+      visible={showLoader && !otpChallenge}
+      animationType={'none'}
+      transparent>
       <View
         style={[
           layout.fullHeight,
