@@ -39,6 +39,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
     this.globalState.getStore().dispatch(hideLoaderAction());
     this.globalState.getStore().dispatch(toggleOtpModalAction(false));
     this.initialReject(this.initialResponse);
+    this.globalState
+      .getStore()
+      .dispatch(CommonModule.actions.commonStopOtpChallengeAction());
   }
 
   submitChallengeAnswer(answer: any): any {

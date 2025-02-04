@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Modal, View } from 'react-native';
 import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import LottieView from 'lottie-react-native';
 import { useTranslation } from 'react-i18next';
-import Modal from 'react-native-modal';
 import Animated, {
   Easing,
   runOnJS,
@@ -14,6 +13,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const ProcessPaymentLoader = ({
   isVisible,
@@ -22,7 +22,8 @@ export const ProcessPaymentLoader = ({
   isVisible: boolean;
   title?: string;
 }) => {
-  const { images, layout, colors, backgrounds } = useTheme();
+  const { images, layout, colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation(['loan']);
 
   const texts = [
@@ -81,39 +82,47 @@ export const ProcessPaymentLoader = ({
   });
 
   return (
-    <Modal
-      isVisible={isVisible}
-      backdropOpacity={1}
-      style={[backgrounds.primaryLight300, layout.flex_1]}
-      backdropColor={colors.primaryLight300}>
-      <View style={[layout.itemsCenter]}>
-        <LottieView
-          autoPlay
-          source={images.animations.glassLoader}
-          style={[layout.fullWidth, { height: moderateScale(200) }]}
-          speed={1.5}
-        />
-        <Animated.View
-          style={[
-            {
-              justifyContent: 'center',
-            },
-            animatedStyle,
-          ]}>
-          <BaseText variant={TextVariant.H2}>{texts[currentLine]}</BaseText>
-        </Animated.View>
-      </View>
-
+    <Modal visible={isVisible}>
       <View
-        style={[
-          layout.absolute,
-          layout.bottom0,
-          layout.fullWidth,
-          layout.itemsCenter,
-        ]}>
-        <BaseText variant={TextVariant.M}>
-          {t('make_payment.processing_payment_timing')}
-        </BaseText>
+        style={{
+          backgroundColor: colors.primaryLight300,
+        }}>
+        <View
+          style={[
+            layout.itemsCenter,
+            layout.fullHeight,
+            layout.fullWidth,
+            layout.justifyCenter,
+          ]}>
+          <LottieView
+            autoPlay
+            source={images.animations.glassLoader}
+            style={[layout.fullWidth, { height: moderateScale(200) }]}
+            speed={1.5}
+          />
+          <Animated.View
+            style={[
+              {
+                justifyContent: 'center',
+              },
+              animatedStyle,
+            ]}>
+            <BaseText variant={TextVariant.H2}>{texts[currentLine]}</BaseText>
+          </Animated.View>
+        </View>
+
+        <View
+          style={[
+            layout.absolute,
+            layout.bottom0,
+            layout.fullWidth,
+            layout.itemsCenter,
+            { paddingBottom: insets.bottom },
+          ]}>
+          <BaseText variant={TextVariant.M}>
+            {t('make_payment.processing_payment_timing')}
+          </BaseText>
+        </View>
       </View>
     </Modal>
   );
