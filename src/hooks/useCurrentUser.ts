@@ -46,8 +46,6 @@ export const useCurrentUser = (logoutOnInit = false) => {
     AuthModule.selectors.getAuthLoadingSelector,
   );
 
-  console.log('currentUser', currentUser);
-
   useEffect(() => {
     if (!logoutOnInit) return;
     if (!isLoggedIn) return;

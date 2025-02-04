@@ -2,7 +2,6 @@ import { View, KeyboardAvoidingView } from 'react-native';
 import React from 'react';
 import { useTheme } from '@/theme';
 import { Formik } from 'formik';
-import { getDeviceUUIDAsString } from '@/services/appInfo';
 import { moderateScale } from '@/helpers/dim';
 import FormikTextInput from '@/components/atoms/TextInput/FormikTextInput';
 import { BaseButton } from '@/components/atoms';
@@ -10,11 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { FeedbackModule } from '@/store/localStore';
 import * as Yup from 'yup';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const LoggedInFeedBack = () => {
   const { t } = useTranslation(['common']);
   const { gutters, layout, backgrounds } = useTheme();
   const dispatch = useDispatch();
+  const { user } = useCurrentUser();
   const isSubmittingForm = useSelector(
     FeedbackModule.selectors.isSubmittingFeedback,
   );
@@ -26,12 +27,11 @@ const LoggedInFeedBack = () => {
     <View>
       <Formik
         initialValues={{
-          form_user_id: '24155',
+          form_user_id: user?.userApp?.id,
           isResolved: true,
           form_customer_type: 'CUSTOMER',
           form_comment: '',
           isFeedback: true,
-          deviceId: getDeviceUUIDAsString(),
         }}
         validationSchema={validationSchema}
         onSubmit={values => {
