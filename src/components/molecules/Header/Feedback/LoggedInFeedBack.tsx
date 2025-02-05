@@ -23,11 +23,13 @@ const LoggedInFeedBack = () => {
   const validationSchema = Yup.object().shape({
     form_comment: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
   });
+  console.log('user', user);
+
   return (
     <View>
       <Formik
         initialValues={{
-          form_user_id: user?.userApp?.id,
+          form_user_id: user?.userApp?.user?.id,
           isResolved: true,
           form_customer_type: 'CUSTOMER',
           form_comment: '',
