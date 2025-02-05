@@ -334,6 +334,13 @@ export const APIS = {
         method: 'GET',
       },
     },
+    FEEDBACK: {
+      ADD_FEEDBACK: {
+        url: `${API_BASIC_URL.PUBLIC_API}workflow/start`,
+        method: 'POST',
+        useMock: false,
+      },
+    },
   },
   PRIVATE: {
     PAYMENT: {
@@ -489,6 +496,13 @@ export const APIS = {
       DELETE_CARD: {
         url: `${API_BASIC_URL.UNSECURED_API}mastercard/delete-card`,
         method: 'DELETE',
+      },
+    },
+    FEEDBACK: {
+      ADD_FEEDBACK: {
+        url: `${API_BASIC_URL.SECURED_API}api/workflow/start`,
+        method: 'POST',
+        useMock: false,
       },
     },
     FILE: {

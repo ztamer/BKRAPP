@@ -79,6 +79,7 @@ export enum Modals {
   TOTAL_LOAN_AMOUNT = 'TotalLoanAmount',
   INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
   GO_BACK = 'GoBack',
+  FEEDBACK = 'FEEDBACK',
 }
 
 export enum Navigator {

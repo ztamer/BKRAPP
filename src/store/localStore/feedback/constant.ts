@@ -1,0 +1,6 @@
+export const FEEDBACK_KEY_IN_STORE = 'Feedback';
+
+export const ADD_FEEDBACK = 'ADD_FEEDBACK';
+export const ADD_FEEDBACK_ERROR = 'ADD_FEEDBACK_ERROR';
+export const ADD_FEEDBACK_SUCCESS = 'ADD_FEEDBACK_SUCCESS';
+export const REST_FEEDBACK = 'REST_FEEDBACK';

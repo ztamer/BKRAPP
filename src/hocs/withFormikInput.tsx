@@ -63,6 +63,7 @@ const withFormikInput = <P extends TextProps>(
               borderColor: '#8ABABF',
               borderRadius: 12,
               height: moderateScale(56),
+              ...props.customStyle?.textContainer,
             },
             text: {
               color: colors.dark,

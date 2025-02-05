@@ -117,7 +117,7 @@ export const ProcessPaymentLoader = ({
             layout.bottom0,
             layout.fullWidth,
             layout.itemsCenter,
-            { paddingBottom: insets.bottom },
+            { paddingBottom: insets.bottom + moderateScale(20) },
           ]}>
           <BaseText variant={TextVariant.M}>
             {t('make_payment.processing_payment_timing')}
