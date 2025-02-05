@@ -23,7 +23,6 @@ const LoggedInFeedBack = () => {
   const validationSchema = Yup.object().shape({
     form_comment: Yup.string().required(t('FEEDBACK.FEEDBACK_REQUIRED')),
   });
-  console.log('user', user);
 
   return (
     <View>
