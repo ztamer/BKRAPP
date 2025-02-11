@@ -80,9 +80,9 @@ const PaymentSummary = ({
           isAccordionOpen={isPaymentSummaryAccordionOpen}
         />
       </TouchableOpacity>
-      {!isEarlySettlement && (
+      {!isEarlySettlement && loanInstallmentsToBePaid && (
         <Accordion ref={summaryPaymentAccordionRef} defaultOpen>
-          {loanInstallmentsToBePaid.map((item, index) => (
+          {loanInstallmentsToBePaid?.map?.((item, index) => (
             <Closure
               key={index}
               label={t('make_payment.total_installments', {
