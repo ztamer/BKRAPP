@@ -35,6 +35,8 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import FeedbackSuccess from './Feedback/FeedbackSuccess';
 import { useSelector } from 'react-redux';
 import { FeedbackModule } from '@/store/localStore';
+import Toast from 'react-native-toast-message';
+import { useTranslation } from 'react-i18next';
 
 interface HomeHeaderProps {
   scroll?: SharedValue<number>;
@@ -62,12 +64,20 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     useNavigation<StackNavigationProp<ApplicationStackParamList>>();
 
   const { isRTL } = useLanguageOrientation();
+  const { t } = useTranslation();
 
   const feedbackRef = useRef<BottomSheetModal>(null);
 
   useEffect(() => {
     feedbackRef.current?.close();
   }, [isFeedbackSubmittedSuccessfully]);
+
+  useEffect(() => {
+    Toast.show({
+      type: 'updateToast',
+      props: { title: t('common:PASSWORD_SUCCESS') },
+    });
+  }, []);
 
   return (
     <View
