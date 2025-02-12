@@ -111,7 +111,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
       timeout = setTimeout(() => {
         dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 3000);
+      }, 1500);
     }
     return () => {
       clearTimeout(timeout);

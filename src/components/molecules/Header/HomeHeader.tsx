@@ -167,7 +167,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         ref={feedbackRef}
         name={Modals.FEEDBACK}
         enableDynamicSizing
-        snapPoints={isUserAuthenticated ? ['50%', '90%'] : ['75%', '80%']}>
+        snapPoints={isUserAuthenticated ? ['50%', '55%'] : ['75%', '80%']}>
         <KeyboardAwareScrollView keyboardShouldPersistTaps={'handled'}>
           <CombinedHeaderLayout
             actionText={'Feedback'}

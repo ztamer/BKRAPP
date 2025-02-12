@@ -77,7 +77,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
       timeout = setTimeout(() => {
         dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 3000);
+      }, 1500);
     }
     return () => {
       clearTimeout(timeout);

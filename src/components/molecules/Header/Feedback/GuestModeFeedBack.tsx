@@ -72,6 +72,7 @@ const GuestModeFeedBack = () => {
                 label={t('FEEDBACK.PHONE_NUMBER')}
                 placeholder={t('FEEDBACK.PHONE_NUMBER')}
                 value={values.form_guest_phone_number}
+                keyboardType={'numeric'}
                 isBottomSheet
               />
               <FormikTextInput
@@ -87,7 +88,7 @@ const GuestModeFeedBack = () => {
                   label={t('FEEDBACK.LET_US_KNOW')}
                   placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
                   value={values.form_comment}
-                  numberOfLines={5}
+                  numberOfLines={2}
                   customStyle={{
                     textContainer: {
                       height: moderateScale(120),
