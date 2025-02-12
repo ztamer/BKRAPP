@@ -47,7 +47,7 @@ export type TextProps = TextInputProps & {
     container?: StyleProp<ViewStyle>;
     text?: StyleProp<TextStyle>;
     shadow?: StyleProp<ViewStyle>;
-    textContainer?: StyleProp<ViewStyle>;
+    textContainer?: ViewStyle;
   };
   onFocus?: () => void;
   errorMessage?: string;

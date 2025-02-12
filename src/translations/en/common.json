@@ -310,6 +310,17 @@
     "National ID": "National ID",
     "Applicant info": "Applicant info"
   },
+  "FEEDBACK": {
+    "THANK_YOU": "Thank you for your feedback!",
+    "PHONE_NUMBER": "Phone number",
+    "NAME": "Name",
+    "FEEDBACK_SENT": "Your message has been successfully sent to the admin. We appreciate your input and will review it promptly.",
+    "LET_US_KNOW": "Let us know",
+    "RATE_YOUR_EXPERIENCE": "Rate your experience",
+    "PHONE_NUMBER_REQUIRED": "Phone number is required",
+    "CUSTOMER_NAME_REQUIRED": "Customer name is required",
+    "FEEDBACK_REQUIRED": "Message is required"
+  },
   "Governorate is required": "Governorate is required",
   "Area is required": "Area is required",
   "Street address is required": "Street address is required",

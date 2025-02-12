@@ -1,5 +1,10 @@
-import React from 'react';
-import { StyleSheet, TouchableWithoutFeedback, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import {
+  Modal,
+  StyleSheet,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -12,12 +17,24 @@ import Animated, {
 import {
   CustomNotificationIcon,
   CustomSearchIcon,
+  FeedbackIcon,
 } from '@/components/atoms/Icons/customIcons';
-import { Pages } from '@/enums/Pages';
+import { Modals, Pages } from '@/enums/Pages';
 import { useNavigation } from '@react-navigation/native';
 import { ApplicationStackParamList } from '@/types/navigation';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import {
+  BottomSheetContainer,
+  CombinedHeaderLayout,
+} from '@/components/template';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import Feedback from './Feedback/Feedback';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import FeedbackSuccess from './Feedback/FeedbackSuccess';
+import { useSelector } from 'react-redux';
+import { FeedbackModule } from '@/store/localStore';
 
 interface HomeHeaderProps {
   scroll?: SharedValue<number>;
@@ -27,6 +44,11 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   scroll,
   showSearchBtn = true,
 }) => {
+  const { isUserAuthenticated } = useCurrentUser();
+  const isFeedbackSubmittedSuccessfully = useSelector(
+    FeedbackModule.selectors.isFeedbackSuccess,
+  );
+
   const stylez = useAnimatedStyle(() => {
     return (
       (scroll && {
@@ -41,6 +63,12 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
 
   const { isRTL } = useLanguageOrientation();
 
+  const feedbackRef = useRef<BottomSheetModal>(null);
+
+  useEffect(() => {
+    feedbackRef.current?.close();
+  }, [isFeedbackSubmittedSuccessfully]);
+
   return (
     <View
       style={[
@@ -48,9 +76,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         layout.absolute,
         layout.top0,
         layout.right0,
+
         layout.left0,
         isRTL && layout.rowReverse,
-
         { height: moderateScale(70), zIndex: 2 },
       ]}>
       <Animated.View
@@ -85,6 +113,14 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             gutters.columnGap_12,
             { flex: 0.3 },
           ]}>
+          <TouchableWithoutFeedback
+            onPress={() => feedbackRef.current?.present()}
+            style={{ elevation: 5 }}>
+            <FeedbackIcon
+              width={moderateScale(40)}
+              height={moderateScale(40)}
+            />
+          </TouchableWithoutFeedback>
           {showSearchBtn && (
             <TouchableWithoutFeedback
               onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
@@ -124,6 +160,24 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           </TouchableWithoutFeedback>
         </View>
       </View>
+      <Modal visible={isFeedbackSubmittedSuccessfully} transparent>
+        <FeedbackSuccess />
+      </Modal>
+      <BottomSheetContainer
+        ref={feedbackRef}
+        name={Modals.FEEDBACK}
+        enableDynamicSizing
+        snapPoints={isUserAuthenticated ? ['50%', '90%'] : ['75%', '80%']}>
+        <KeyboardAwareScrollView keyboardShouldPersistTaps={'handled'}>
+          <CombinedHeaderLayout
+            actionText={'Feedback'}
+            handleClose={() => {
+              feedbackRef.current?.close();
+            }}>
+            <Feedback />
+          </CombinedHeaderLayout>
+        </KeyboardAwareScrollView>
+      </BottomSheetContainer>
     </View>
   );
 };

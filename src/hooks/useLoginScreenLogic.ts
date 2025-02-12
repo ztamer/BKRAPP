@@ -109,6 +109,7 @@ export function useLoginScreenLogic() {
         ) {
           dispatch(AuthModule.actions.clearKeycloakLogin());
         }
+
         if (
           result &&
           result.type === 'success' &&

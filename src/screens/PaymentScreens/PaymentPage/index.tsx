@@ -73,7 +73,10 @@ const PaymentPage = ({
             hasPaymentFailed)
         ) {
           if (isTestPayment) {
-            navigation.navigate(Pages.SAVED_CARDS_SCREEN);
+            dispatch(resetInitiatePaymentAction());
+            navigation.navigate(Navigator.PROFILE, {
+              screen: Pages.SAVED_CARDS_SCREEN,
+            });
           } else {
             dispatch(resetMakePaymentState());
             //TODO: send card number to confirm screen
