@@ -1,11 +1,17 @@
-## 1.0.59 (2025-02-04)
+## 1.0.60 (2025-02-12)
 ### Bug Fixes
-    * 🐛  disable background auth with bio e7b330f
-    * 🐛 fix loader blockage and payment animation issue af2b4f5
-    * 🐛 fixing email validation 9790cfd
-    * 🐛 fixing issue of the toast showing always 06c5b6d
-    * 🐛 refresh home 79f8986
+    * 🐛 adjust padding for payment processing loader 21b15f2
+    * 🐛 chaning request for feedbacks 2aa2ef5
+    * 🐛 deleting uselss logs 200a972
+    * 🐛 fix biometric errors issue 331b2fc
+    * 🐛 fix glass animation in ios dc80daf
+    * 🐛 fixing crm request e1e16a1
+    * 🐛 fixing feedback issues and enhancment e7d757b
+    * 🐛 fixing user id value f82acef
+    * 🐛 fixing uuid and mrergeing bakcerise custom 872258a
+    * 🐛 handle potential null values in loan installments mapping 491fa44
+    * 🐛 mergin wtih dev 88cca87
+    * 🐛 update navigation flow to reset payment state before navigating to saved cards screen 92aa0e5
 ### Features
-    * 🎸 add message if loading takes long d453159
-    * 🎸 background auth f22545a
-    * 🎸 uodate pods & team id 1250fbf
+    * 🎸 feedback feature cb9642b
+    * 🎸 feedback feature fc3ff86
