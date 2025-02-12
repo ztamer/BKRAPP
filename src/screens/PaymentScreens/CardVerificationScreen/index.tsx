@@ -1,4 +1,3 @@
-import { GlobalLoader } from '@/components/molecules';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
@@ -15,6 +14,7 @@ import { Alert } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import { LookupModule } from '@/store/localStore';
+import LimeGlassAnimation from '@/components/molecules/GlobalLoader/LimeGlassAnimation';
 
 const CardVerificationScreen = ({
   route,
@@ -69,21 +69,37 @@ const CardVerificationScreen = ({
   }, [masterCardPaymentStatus]);
 
   const injectedJS = `
-    (function() {
-      function checkPreTag() {
-      const iframe = document.getElementById('challengeFrame')
-      const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
-      const preTag = iframeDocument.getElementsByTagName('pre')[0];
-      if (preTag) {
-          const response = JSON.parse(preTag.innerHTML);
-          window.ReactNativeWebView.postMessage(JSON.stringify({type: response?.paymentStatus}));
+  (function() {
+    function checkPreTag() {
+      const iframe = document.getElementById('challengeFrame');
+      
+      // Ensure iframe exists and is fully loaded
+      if (iframe && iframe.contentDocument) {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+        
+        // Ensure iframeDocument and the <pre> tag exist
+        const preTag = iframeDocument.getElementsByTagName('pre')[0];
+        
+        if (preTag) {
+          try {
+            const response = JSON.parse(preTag.innerHTML);
+            if (response?.paymentStatus) {
+              window.ReactNativeWebView.postMessage(JSON.stringify({type: response.paymentStatus}));
+            }
+          } catch (error) {
+            console.error('Error parsing JSON:', error);
+          }
         } else {
-          setTimeout(checkPreTag, 1000); // Retry after 500ms if the element is not yet available
+          setTimeout(checkPreTag, 1000); // Retry after 1000ms if the <pre> tag is not found
         }
+      } else {
+        console.warn('Iframe or iframe content not available yet.');
+        setTimeout(checkPreTag, 1000); // Retry after 1000ms if iframe is not available
       }
-      checkPreTag();
-    })();
-  `;
+    }
+    checkPreTag();
+  })();
+`;
 
   return (
     <SafeScreen>
@@ -112,7 +128,7 @@ const CardVerificationScreen = ({
             originWhitelist={['*']}
             incognito={false}
             mixedContentMode={'always'}
-            renderLoading={() => <GlobalLoader displayLoader />}
+            renderLoading={() => <LimeGlassAnimation />}
             onMessage={(event: WebViewMessageEvent) => {
               const message = JSON.parse(event.nativeEvent.data);
               const paymentStatus = (
