@@ -1,4 +1,3 @@
-import { GlobalLoader } from '@/components/molecules';
 import ProcessPaymentLoader from '@/components/molecules/GlobalLoader/ProcessPaymentLoader';
 import { SafeScreen } from '@/components/template';
 import { Navigator, Pages } from '@/enums/Pages';
@@ -25,6 +24,7 @@ import { Alert } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
+import LimeGlassAnimation from '@/components/molecules/GlobalLoader/LimeGlassAnimation';
 
 const PaymentPage = ({
   navigation,
@@ -134,7 +134,7 @@ const PaymentPage = ({
           originWhitelist={['*']}
           incognito={false}
           mixedContentMode={'always'}
-          renderLoading={() => <GlobalLoader displayLoader />}
+          renderLoading={() => <LimeGlassAnimation />}
           onMessage={(event: WebViewMessageEvent) => {
             const message = JSON.parse(event.nativeEvent.data);
             const paymentStatus = (
