@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import useBiometricAuth from './useBiometricAuth';
 import { useTranslation } from 'react-i18next';
+import { stopLocalFingerPrintAction } from '@/store/localStore/authLocalStore/action';
 
 const useHandleBiometrics = () => {
   const {
@@ -62,7 +63,9 @@ const useHandleBiometrics = () => {
         bottomSheetHeight: '50%',
       };
     }
+
     data && dispatch(showAlertAction(data));
+    dispatch(stopLocalFingerPrintAction());
   };
 
   useEffect(() => {
