@@ -98,6 +98,7 @@
     "react-native-screenguard": "1.0.0",
     "react-native-shadow-2": "^7.1.0",
     "react-native-svg": "^13.14.0",
+    "react-native-toast-message": "^2.2.1",
     "react-native-touch-id": "^4.4.1",
     "react-native-uuid": "^2.0.3",
     "react-native-webview": "^13.8.1",
