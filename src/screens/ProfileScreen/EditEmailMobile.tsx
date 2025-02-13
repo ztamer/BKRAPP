@@ -78,8 +78,8 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
         type: 'updateToast',
         props: {
           title: isMobileEdit
-            ? t('verify_number_action_label')
-            : t('verify_email_action_label'),
+            ? t('common:MOBILE_SUCCESS')
+            : t('common:EMAIL_SUCCESS'),
         },
       });
       timeout = setTimeout(() => {
