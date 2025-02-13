@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { useTheme } from '@/theme';
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect } from 'react';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { OnboardingStackParamList } from '@/types/navigation';
@@ -8,9 +8,6 @@ import { Navigator, Pages } from '@/enums/Pages';
 import useAutoNavigation from '@/hooks/onboarding/useAutoNavigation';
 import { StackScreenProps } from '@react-navigation/stack';
 import useTimeout from '@/hooks/useTimeout';
-import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
-import { BaseText } from '@/components/atoms';
-import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 
 type LoadingScreenProps = StackScreenProps<
   OnboardingStackParamList,
@@ -23,8 +20,6 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
 
   const { shouldNavigateToHome, finished } = useAutoNavigation();
   const setTimeout = useTimeout();
-
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!finished) {
@@ -41,8 +36,14 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
 
   useEffect(() => {
     setTimeout(() => {
-      setLoading(true);
-    }, 3000);
+      //@ts-ignore-next-line
+      navigation.replace(Navigator.APP, {
+        screen: Navigator.HOME,
+        params: {
+          screen: Pages.NO_NETWORK,
+        },
+      });
+    }, 5000);
   }, []);
 
   return (
@@ -52,16 +53,8 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
         layout.center,
         backgrounds.light,
         gutters.padding_18,
-      ]}>
-      {loading && (
-        <>
-          <BaseText variant={TextVariant.H1} color={'primary'}>
-            Loading...
-          </BaseText>
-          <SkeletonCard style={{ marginTop: 10, width: 150, height: 15 }} />
-        </>
-      )}
-    </View>
+      ]}
+    />
   );
 };
 
