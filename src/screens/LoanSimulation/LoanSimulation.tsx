@@ -357,8 +357,10 @@ const LoanSimulationScreen = ({
                 }
               : undefined,
           );
-          dispatch(BusinessProcessModule.actions.clearTask());
         }, 500);
+        setTimeout(() => {
+          dispatch(BusinessProcessModule.actions.clearTask());
+        }, 600);
       }
 
       handleExitReason(exitReason);
@@ -456,14 +458,10 @@ const LoanSimulationScreen = ({
         releaseNavigation();
         setTimeout(() => {
           navigation.replace(Pages.SCANNER_SCREEN);
-        }, 500);
+        }, 1000);
       }
     }
-  }, [
-    currentOnboardingStep,
-    valifySuccessResponse,
-    route?.params?.isDoneScanning,
-  ]);
+  }, [isValifyStep, valifySuccessResponse, route?.params?.isDoneScanning]);
 
   const setStepperObj = (
     taskName: string,

@@ -51,7 +51,7 @@ const LoggedInFeedBack = () => {
                   label={t('FEEDBACK.LET_US_KNOW')}
                   placeholder={t('FEEDBACK.RATE_YOUR_EXPERIENCE')}
                   value={values.form_comment}
-                  numberOfLines={5}
+                  numberOfLines={2}
                   customStyle={{
                     textContainer: {
                       height: moderateScale(120),

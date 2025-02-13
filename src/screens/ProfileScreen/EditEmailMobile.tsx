@@ -17,9 +17,9 @@ import {
   showLoaderAction,
 } from '@/store/localStore/globalLoader/action';
 import { AuthModule } from '@retail/rise-frontend-state-management';
-import SuccessToastProfileEdit from './SuccessToastProfileEdit';
 import { UserIdentityModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 const EditEmailMobile = ({
   route,
@@ -74,15 +74,23 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
     if (isOtpSuccess) {
+      Toast.show({
+        type: 'updateToast',
+        props: {
+          title: isMobileEdit
+            ? t('common:MOBILE_SUCCESS')
+            : t('common:EMAIL_SUCCESS'),
+        },
+      });
       timeout = setTimeout(() => {
         dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 3000);
+      }, 1500);
     }
     return () => {
       clearTimeout(timeout);
     };
-  }, [isOtpSuccess]);
+  }, [isOtpSuccess, isMobileEdit]);
   return (
     <SafeScreen
       title={
@@ -188,20 +196,6 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
           </View>
         </FormikProvider>
         <View style={(layout.center, layout.fullWidth)}>
-          {isOtpSuccess && (
-            <View
-              style={
-                (layout.center, layout.fullWidth, gutters.paddingBottom_15)
-              }>
-              <SuccessToastProfileEdit
-                title={
-                  isMobileEdit
-                    ? t('common:MOBILE_SUCCESS')
-                    : t('common:EMAIL_SUCCESS')
-                }
-              />
-            </View>
-          )}
           <BaseButton
             onPress={form.handleSubmit}
             width={layout.fullWidth}

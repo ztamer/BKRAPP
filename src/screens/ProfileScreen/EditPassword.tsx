@@ -21,9 +21,9 @@ import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TextInput } from 'react-native-gesture-handler';
 import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
 import { useTranslation } from 'react-i18next';
-import SuccessToastProfileEdit from './SuccessToastProfileEdit';
 import { UserIdentityModule } from '@/store/localStore';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   const { gutters, borders, layout, fonts, colors } = useTheme();
@@ -108,10 +108,14 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
     if (isOtpSuccess) {
+      Toast.show({
+        type: 'updateToast',
+        props: { title: t('common:PASSWORD_SUCCESS') },
+      });
       timeout = setTimeout(() => {
         dispatch(UserIdentityModule.actions.toggleOTPSuccess());
         navigation.goBack();
-      }, 3000);
+      }, 1200);
     }
     return () => {
       clearTimeout(timeout);
@@ -233,12 +237,6 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
         </View>
 
         <View style={(layout.center, layout.fullWidth)}>
-          <View
-            style={(layout.center, layout.fullWidth, gutters.paddingBottom_15)}>
-            {isOtpSuccess && (
-              <SuccessToastProfileEdit title={t('common:PASSWORD_SUCCESS')} />
-            )}
-          </View>
           <BaseButton
             label={t('update_password_action_label')}
             onPress={handleSubmitNewPassword}

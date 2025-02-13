@@ -311,7 +311,8 @@
     "RATE_YOUR_EXPERIENCE": "قم بتقييم تجربتك",
     "PHONE_NUMBER_REQUIRED": "رقم الهاتف مطلوب",
     "CUSTOMER_NAME_REQUIRED": "الإسم مطلوب",
-    "FEEDBACK_REQUIRED": "الرسالة مطلوبة"
+    "FEEDBACK_REQUIRED": "الرسالة مطلوبة",
+    "INVALID_PHONE_NUMBER": "يجب أن يكون رقم الهاتف مكونًا من 11 رقمًا ويبدأ بـ 01."
   },
   "FEEDBACK_FORM": {
     "PHONE_NUMBER": "Phone number",
