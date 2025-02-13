@@ -109,10 +109,12 @@ export class MerchantServices {
         .invoke(
           this.applicationContext.getApiConfig().PUBLIC.MERCHANTS
             .GET_CURRICULUM,
-          {
-            ...value,
-          },
           {},
+          {
+            queryParams: {
+              ...value,
+            },
+          },
         )
         .then((data: EducationalSystem[]) => {
           resolve(data);

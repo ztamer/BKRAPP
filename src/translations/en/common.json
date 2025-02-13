@@ -319,7 +319,8 @@
     "RATE_YOUR_EXPERIENCE": "Rate your experience",
     "PHONE_NUMBER_REQUIRED": "Phone number is required",
     "CUSTOMER_NAME_REQUIRED": "Customer name is required",
-    "FEEDBACK_REQUIRED": "Message is required"
+    "FEEDBACK_REQUIRED": "Message is required",
+    "INVALID_PHONE_NUMBER": "Phone number must be an 11-digit number that starts with 01."
   },
   "Governorate is required": "Governorate is required",
   "Area is required": "Area is required",
