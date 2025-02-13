@@ -214,6 +214,11 @@ const MerchantList = ({
 
   useEffect(() => {
     handleQuery(0);
+    dispatch(
+      getMerchantCurriculumAction({
+        academicLevelId: merchantCategory?.id,
+      }),
+    );
     return () => {
       dispatch(getMerchantCurrentPageAction(1));
       dispatch(resetUniversitiesAction());
@@ -221,9 +226,7 @@ const MerchantList = ({
   }, []);
 
   useEffect(() => {
-    if (!curriculumList) {
-      dispatch(getMerchantCurriculumAction());
-    } else {
+    if (curriculumList) {
       setEducationalSystem([
         {
           id: 0,
