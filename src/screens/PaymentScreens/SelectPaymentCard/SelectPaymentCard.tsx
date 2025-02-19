@@ -6,11 +6,6 @@ import { EmptyViewComponent } from '@/components/template/SafeScreen/SafeScreen'
 import { Modals, Pages } from '@/enums/Pages';
 import useLoanInstallments from '@/hooks/useLoanInstallments';
 import { getPaymentInitiatorSelector } from '@/store/localStore/loanStore/selectors';
-import {
-  getSavedCardsAction,
-  removeSavedCardsAction,
-} from '@/store/localStore/paymentCards/action';
-import { getCardsSelector } from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
@@ -19,11 +14,13 @@ import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, TouchableOpacity, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import PaymentSummary from '../PaymentSummary/PaymentSummary';
 import SaveCardConfirmationModal from './SaveCardConfirmationModal';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { formatNumber } from '@/helpers/utils';
+import useSavedCards from '@/hooks/useSavedCards';
+import { ISavedUserMasterCard } from '@/types/schemas/card';
 
 export interface ICard {
   cardNumber: string;
@@ -41,23 +38,35 @@ const SelectPaymentCard = ({
   const { enteredPaymentAmount } = route.params;
   const { t } = useTranslation(['loan', 'common']);
   const { isRTL } = useLanguageOrientation();
-
+  const {
+    getSavedCards,
+    getCardsFromStorage,
+    isCardsListLoading,
+    clearCardsFromStorage,
+  } = useSavedCards();
   const saveCardModalRef = useRef<BottomSheetModal>(null);
 
   const [selectedCard, setSelectedCard] = useState<string | null>();
-  const dispatch = useDispatch();
 
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
-  const savedUserMasterCards = useSelector(getCardsSelector);
+  const [savedUserMasterCards, setSavedUserMasterCards] = useState<
+    ISavedUserMasterCard[]
+  >([]);
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
 
   useEffect(() => {
     if (currentUser?.userApp?.user?.id) {
-      dispatch(getSavedCardsAction());
+      getSavedCards();
     }
   }, [currentUser?.userApp?.user?.id]);
+
+  useEffect(() => {
+    if (!isCardsListLoading) {
+      setSavedUserMasterCards(getCardsFromStorage());
+    }
+  }, [isCardsListLoading]);
 
   useEffect(() => {
     const defaultCard = savedUserMasterCards?.find(item => item?.isDefault)?.id;
@@ -85,7 +94,7 @@ const SelectPaymentCard = ({
       card => card?.id === +selectedCard,
     )?.token;
     if (!cardToken) return;
-    dispatch(removeSavedCardsAction());
+    clearCardsFromStorage();
     navigation.navigate(Pages.CARD_VERIFICATION_PAGE, {
       token: cardToken,
       amount: parseFloat(parseFloat(enteredPaymentAmount)?.toFixed(2)),

@@ -2,19 +2,12 @@ import { BaseButton, BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { DeleteBinIcon, EditIcon } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
-import {
-  deleteSavedCard,
-  resetSavedCardsState,
-} from '@/store/localStore/paymentCards/action';
-import {
-  isSaveCardDeleteLoadingSelector,
-  isSaveCardDeleteSuccessSelector,
-} from '@/store/localStore/paymentCards/selectors';
+import useSavedCards from '@/hooks/useSavedCards';
+
 import { useTheme } from '@/theme';
 import React, { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
 
 interface DeletePaymentCardProps {
   cardId?: number;
@@ -27,12 +20,16 @@ const DeletePaymentCard = (props: DeletePaymentCardProps) => {
   const { t } = useTranslation(['profile', 'common']);
   const { layout, gutters, backgrounds, fonts } = useTheme();
   const { cardHashedNumber, goBack, cardId, onCloseDelete } = props;
-  const dispatch = useDispatch();
-  const isSaveCardDeleteLoading = useSelector(isSaveCardDeleteLoadingSelector);
-  const isSaveCardDeleteSuccess = useSelector(isSaveCardDeleteSuccessSelector);
+  const {
+    deleteSavedCard,
+    resetSavedCardsState,
+    isDeleteSavedCardLoading: isSaveCardDeleteLoading,
+    isDeleteSavedCardSuccess: isSaveCardDeleteSuccess,
+  } = useSavedCards();
+
   const onDeleteHandler = () => {
     if (!cardId) return;
-    dispatch(deleteSavedCard({ id: cardId }));
+    deleteSavedCard(cardId);
   };
 
   useEffect(() => {
