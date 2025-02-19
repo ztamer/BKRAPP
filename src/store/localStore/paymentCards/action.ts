@@ -11,19 +11,13 @@ import {
   UPDATE_SAVED_CARD_ERROR,
   UPDATE_SAVED_CARD_SUCCESS,
 } from './constant';
-import {
-  IDeleteSavedCard,
-  IUpdateSavedCard,
-  IUpdateSavedCardResponse,
-} from './types';
 
 export const getSavedCardsAction = () => ({
   type: GET_SAVED_CARDS,
 });
 
-export const successGetSavedCardsAction = (response: any) => ({
+export const successGetSavedCardsAction = () => ({
   type: GET_SAVED_CARDS_SUCCESS,
-  payload: response,
 });
 
 export const errorGetSavedCardsAction = (error: any) => ({
@@ -36,14 +30,12 @@ export const removeSavedCardsAction = () => ({
 });
 
 // UPDATE SAVED CARD
-export const updateSavedCard = (payload: IUpdateSavedCard) => ({
+export const updateSavedCardAction = () => ({
   type: UPDATE_SAVED_CARD,
-  payload,
 });
 
-export const successUpdateSavedCard = (payload: IUpdateSavedCardResponse) => ({
+export const successUpdateSavedCard = () => ({
   type: UPDATE_SAVED_CARD_SUCCESS,
-  payload,
 });
 
 export const errorUpdateSavedCard = (error: unknown) => ({
@@ -52,14 +44,12 @@ export const errorUpdateSavedCard = (error: unknown) => ({
 });
 
 // DELETE SAVED CARD
-export const deleteSavedCard = (payload: IDeleteSavedCard) => ({
+export const deleteSavedCardAction = () => ({
   type: DELETE_SAVED_CARD,
-  payload,
 });
 
-export const successDeleteSavedCard = (payload: IDeleteSavedCard) => ({
+export const successDeleteSavedCard = () => ({
   type: DELETE_SAVED_CARD_SUCCESS,
-  payload,
 });
 
 export const errorDeleteSavedCard = (error: unknown) => ({
@@ -67,6 +57,6 @@ export const errorDeleteSavedCard = (error: unknown) => ({
   payload: error,
 });
 
-export const resetSavedCardsState = () => ({
+export const resetSavedCardsStateAction = () => ({
   type: RESET_SAVED_CARDS_STATE,
 });

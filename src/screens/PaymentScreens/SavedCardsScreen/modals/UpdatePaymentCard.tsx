@@ -3,19 +3,12 @@ import CheckBox from '@/components/atoms/CheckBox';
 import { DeleteBinIcon, EditIcon } from '@/components/atoms/Icons';
 import TextInput from '@/components/atoms/TextInput/TextInput';
 import { moderateScale } from '@/helpers/dim';
-import {
-  resetSavedCardsState,
-  updateSavedCard,
-} from '@/store/localStore/paymentCards/action';
-import {
-  isSaveCardUpdatingLoadingSelector,
-  isSaveCardUpdatingSuccessSelector,
-} from '@/store/localStore/paymentCards/selectors';
+import useSavedCards from '@/hooks/useSavedCards';
+
 import { useTheme } from '@/theme';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
 
 interface UpdatePaymentCardProps {
   cardLabelPlaceholder: string;
@@ -37,17 +30,16 @@ const UpdatePaymentCard = (props: UpdatePaymentCardProps) => {
   const [defaultCard, setDefaultCard] = useState(isCardDefault);
   const { t } = useTranslation(['profile', 'common']);
   const { layout, gutters, backgrounds, fonts } = useTheme();
-  const dispatch = useDispatch();
-  const isSaveCardUpdatingLoading = useSelector(
-    isSaveCardUpdatingLoadingSelector,
-  );
-  const isSaveCardUpdatingSuccess = useSelector(
-    isSaveCardUpdatingSuccessSelector,
-  );
+  const {
+    updateSavedCard,
+    resetSavedCardsState,
+    isUpdatingSavedCardLoading: isSaveCardUpdatingLoading,
+    isUpdatingSavedCardSuccess: isSaveCardUpdatingSuccess,
+  } = useSavedCards();
 
   const onUpdateHandler = () => {
     if (!cardId || defaultCard === undefined) return;
-    dispatch(updateSavedCard({ cardId, cardLabel, isDefault: defaultCard }));
+    updateSavedCard({ cardId, cardLabel, isDefault: defaultCard });
   };
 
   useEffect(() => {
