@@ -37,6 +37,10 @@
 # Keep classes for Smart Cropper Library
 -keep class me.pqpo.smartcropperlib.** { *; }
 
+
+-keep class com.fab.lime.BuildConfig { *; }
+
+
 # Keep classes for VidVocR SDK and VidLiveness SDK
 -keep class me.vidv.vidvocrsdk.** { *; }
 -keep class me.vidv.vidvlivenesssdk.** { *; }
