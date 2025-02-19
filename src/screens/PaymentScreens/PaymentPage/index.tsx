@@ -31,7 +31,6 @@ const PaymentPage = ({
   route,
 }: AppScreenProps<Pages.PAYMENT_PAGE>) => {
   const intObjPayment = useSelector(getPaymentInitiatorSelector);
-  console.log('🚀 ~ intObjPayment:', intObjPayment);
   const dispatch = useDispatch();
   const {
     saveCard = false,

@@ -7,6 +7,7 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
@@ -89,8 +90,10 @@ const configureScreenShotAndroid = () => {
   }
 
   if (Config.ENABLE_SCREENSHOT_PROTECTION === 'true') {
+    Alert.alert('activating flagsecure');
     FlagSecure.activate();
   } else {
+    Alert.alert('deactivating flagsecure');
     FlagSecure.deactivate();
   }
 };
@@ -117,6 +120,15 @@ interface RootCheckResult {
 
 const configureJailBreak = async () => {
   let isJailBroken = false;
+
+  Alert.alert(
+    //eslint-disable @typescript-eslint/restrict-template-expressions
+    `Config.ENABLE_JAILBREAK_PROTECTION ${Config.ENABLE_JAILBREAK_PROTECTION?.toString()}`,
+  );
+  Alert.alert(
+    //eslint-disable @typescript-eslint/restrict-template-expressions
+    `Config.ENABLE_SCREENSHOT_PROTECTION ${Config.ENABLE_SCREENSHOT_PROTECTION?.toString()}`,
+  );
 
   if (Config.ENABLE_JAILBREAK_PROTECTION !== 'true') {
     return false;
@@ -146,11 +158,15 @@ const configureJailBreak = async () => {
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
+    //eslint-disable @typescript-eslint/restrict-plus-operands
+    Alert.alert('isDebugMode ' + isDebugMode);
     if (isDebugMode) {
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
+    //eslint-disable @typescript-eslint/restrict-plus-operands
+    Alert.alert('isEmulator ' + isEmulator);
     if (isEmulator) {
       isJailBroken = true;
     }
