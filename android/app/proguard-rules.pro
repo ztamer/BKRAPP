@@ -7,10 +7,39 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# Add any project specific keep options here:
+# Keep React Native core classes
+-keep class com.facebook.react.** { *; }
+-dontwarn com.facebook.react.**
+
+# Keep classes used by React Native modules and libraries
+-keep class com.facebook.soloader.** { *; }
+-dontwarn com.facebook.soloader.**
+
+# Keep required classes for AndroidX
+-keep class androidx.** { *; }
+-dontwarn androidx.**
+
+# Keep classes for React Native Navigation
+-keep class com.reactnativenavigation.** { *; }
+-dontwarn com.reactnativenavigation.**
+
+# Keep custom model classes used with Gson serialization
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# Keep TurboModules for React Native
 -keep class com.facebook.react.turbomodule.** { *; }
+
+# Keep classes for Reanimated library
 -keep class com.swmansion.reanimated.** { *; }
+
+# Keep classes for Smart Cropper Library
 -keep class me.pqpo.smartcropperlib.** { *; }
+
+# Keep classes for VidVocR SDK and VidLiveness SDK
 -keep class me.vidv.vidvocrsdk.** { *; }
 -keep class me.vidv.vidvlivenesssdk.** { *; }
 
+# Allow obfuscation for all other dependencies
+-dontwarn **
