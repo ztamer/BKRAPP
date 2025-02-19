@@ -3,7 +3,7 @@ import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { RefreshIcon } from '@/components/atoms/Icons';
 import FeedbackScreen from '@/components/template/FeedbackScreen/FeedbackScreen';
 import { IllustrationName } from '@/enums/Illustration';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
@@ -34,7 +34,21 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
           releaseNavigation();
           dispatch(AuthModule.actions.whoAmiAction());
           setTimeout(() => {
-            navigation.goBack();
+            try {
+              if (navigation.canGoBack()) {
+                navigation.goBack();
+              } else {
+                throw new Error('No back stack');
+              }
+            } catch (error) {
+              //@ts-ignore-next-line
+              navigation.replace(Navigator.APP, {
+                screen: Navigator.HOME,
+                params: {
+                  screen: Pages.HOME_SCREEN,
+                },
+              });
+            }
           }, 500);
         }
       })
