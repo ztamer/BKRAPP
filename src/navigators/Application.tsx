@@ -5,67 +5,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { OnboardingStackNavigator } from '@/navigators/StackNavigator';
 import { AppAlert } from '@/components/organism';
 import { OTPModal } from '@/screens/Modals';
-import { isIOS } from '@/helpers/utils';
-import FlagSecure from 'react-native-flag-secure-android';
-import Config from 'react-native-config';
-import ScreenGuardModule from 'react-native-screenguard';
-import JailMonkey from 'jail-monkey';
-import DeviceInfo from 'react-native-device-info';
 import JailBreakScreen from '@/screens/JailBreakScreen/JailBreakScreen';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import {
+  configureJailBreak,
+  configureScreenShotAndroid,
+  configureScreenShotIOS,
+  freeRaspActions,
+  freeRaspConfig,
+} from '@/helpers/security-utils';
+import { useFreeRasp } from 'freerasp-react-native';
 // import useBackgroundAuth from '@/hooks/useBackgroundAuth';
-
-const configureScreenShotAndroid = () => {
-  if (isIOS) {
-    return;
-  }
-
-  if (Config.ENABLE_SCREENSHOT_PROTECTION === 'true') {
-    FlagSecure.activate();
-  } else {
-    FlagSecure.deactivate();
-  }
-};
-const configureScreenShotIOS = () => {
-  if (Config.ENABLE_SCREENSHOT_PROTECTION === 'true' && isIOS) {
-    ScreenGuardModule.register({
-      backgroundColor: '#C3D72D',
-      timeAfterResume: 2000,
-    });
-  }
-};
-const configureJailBreak = async () => {
-  let isJailBroken = false;
-
-  if (Config.ENABLE_JAILBREAK_PROTECTION !== 'true') {
-    return false;
-  }
-
-  // is this device JailBroken on iOS/Android?
-  if (JailMonkey.isJailBroken()) {
-    isJailBroken = true;
-  }
-  // Can this device mock location - no need to root!
-  if (JailMonkey.canMockLocation()) {
-    isJailBroken = true;
-  }
-  // (ANDROID ONLY) Check if application is running on external storage
-  if (!isIOS && JailMonkey.isOnExternalStorage()) {
-    isJailBroken = true;
-  }
-  //check if app is running in debug mode
-  const isDebugMode = await JailMonkey.isDebuggedMode();
-  if (isDebugMode) {
-    isJailBroken = true;
-  }
-  //check if app is running on emlator
-  const isEmulator = await DeviceInfo.isEmulator();
-  if (isEmulator) {
-    isJailBroken = true;
-  }
-
-  return isJailBroken;
-};
 
 configureScreenShotIOS();
 
@@ -75,6 +25,8 @@ function ApplicationNavigator() {
   // useBackgroundAuth();
 
   const [isJailBroken, setIsJailBroken] = useState(false);
+
+  useFreeRasp(freeRaspConfig, freeRaspActions(setIsJailBroken));
 
   useEffect(() => {
     configureScreenShotAndroid();

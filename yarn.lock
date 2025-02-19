@@ -6726,6 +6726,11 @@ freeport-async@2.0.0:
   resolved "https://repos.proxym-group.net/repository/npm-group/freeport-async/-/freeport-async-2.0.0.tgz"
   integrity sha512-K7od3Uw45AJg00XUmy15+Hae2hOcgKcmN3/EF6Y7i01O0gaqiRx8sUSpsb9+BRNL8RPBrhzPsVfy8q9ADlJuWQ==
 
+freerasp-react-native@^3.13.0:
+  version "3.13.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/freerasp-react-native/-/freerasp-react-native-3.13.0.tgz#0300b152030e231330e327a2ebf48733a739bbae"
+  integrity sha512-cd9HQUXbePZS8GYOKxrEe71ih/PUoaUMg8Lc+OBHcwADRGqBO0TAL6gELGwe4OdSG2tid6kg0udlo3uOxgr5og==
+
 fresh@0.5.2:
   version "0.5.2"
   resolved "https://repos.proxym-group.net/repository/npm-group/fresh/-/fresh-0.5.2.tgz"
@@ -11150,6 +11155,11 @@ react-native-currency-input@^1.1.1:
   version "1.1.1"
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-currency-input/-/react-native-currency-input-1.1.1.tgz#d7820d959390b5bd56f6d34b102247b3124d256b"
   integrity sha512-DLsYqXkhpbvwa1M3znaG0bfKh8jlzkf+iO8TRlAJ/t8c+3gXyKwO2YdWqsBUuX0ZHLY4IVBzDjURMEofjq3ypg==
+
+react-native-detect-frida@^0.1.5:
+  version "0.1.5"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-detect-frida/-/react-native-detect-frida-0.1.5.tgz#01ba36cb669264cf7d8d738300bbc6f36def71a9"
+  integrity sha512-V7+1fhnElYthgZlwbD+/fMgzD9MMCF7tdv17f2hFnjX7DSgT/IgTVGUDyQKh/YAJ+oiKTxdHhSx8T5BnQqS55Q==
 
 react-native-device-info@^10.12.0:
   version "10.14.0"
