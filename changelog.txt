@@ -1,17 +1,14 @@
-## 1.0.60 (2025-02-12)
+## 1.0.61 (2025-02-20)
 ### Bug Fixes
-    * 🐛 adjust padding for payment processing loader 21b15f2
-    * 🐛 chaning request for feedbacks 2aa2ef5
-    * 🐛 deleting uselss logs 200a972
-    * 🐛 fix biometric errors issue 331b2fc
-    * 🐛 fix glass animation in ios dc80daf
-    * 🐛 fixing crm request e1e16a1
-    * 🐛 fixing feedback issues and enhancment e7d757b
-    * 🐛 fixing user id value f82acef
-    * 🐛 fixing uuid and mrergeing bakcerise custom 872258a
-    * 🐛 handle potential null values in loan installments mapping 491fa44
-    * 🐛 mergin wtih dev 88cca87
-    * 🐛 update navigation flow to reset payment state before navigating to saved cards screen 92aa0e5
+    * 🐛 fixing issues regarding feedback and edit proifle bfd6e47
+    * 🐛 fixing issues regarding toast and messages 5505e80
+    * 🐛 fixing pohe number accepting all numbers 2759443
+    * 🐛 fixing toast message 8041322
+    * 🐛 goback in no network screen 2daf2de
+    * 🐛 poor iscore: feedback screen 7b9f63d
+    * 🐛 update merchant curriculum fetching logic and improve query parameters handling 4e27ae3
 ### Features
-    * 🎸 feedback feature cb9642b
-    * 🎸 feedback feature fc3ff86
+    * ✨ Encrypt User cards bf53a54
+    * 🎸 add code obsfuscation df27287
+    * 🎸 add more jailbreak detection c172213
+    * 🎸 secOn b6e2bc1
