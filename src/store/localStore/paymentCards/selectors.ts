@@ -1,12 +1,6 @@
 import { PAYMENT_CARDS_KEY_STORE } from './constant';
 import { IPaymentCardsInitialState } from './types';
 
-export const getCardsSelector = (state: {
-  [PAYMENT_CARDS_KEY_STORE]: IPaymentCardsInitialState;
-}) => {
-  return state[PAYMENT_CARDS_KEY_STORE]?.cardsList;
-};
-
 export const getCardsLoader = (state: {
   [PAYMENT_CARDS_KEY_STORE]: IPaymentCardsInitialState;
 }) => {

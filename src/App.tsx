@@ -27,6 +27,8 @@ if (__DEV__) {
   initializeMMKVFlipper({ default: storage });
 }
 
+LoggerService?.setLevel('error');
+
 const configureIstana = () => {
   Instana.setup(INSTANA_KEY, INSTANA_URL, null);
   Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);

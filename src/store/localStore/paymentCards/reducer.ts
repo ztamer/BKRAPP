@@ -14,22 +14,14 @@ import {
   UPDATE_SAVED_CARD_ERROR,
   UPDATE_SAVED_CARD_SUCCESS,
 } from './constant';
-import {
-  IDeleteSavedCard,
-  IPaymentCardsInitialState,
-  IUpdateSavedCardResponse,
-} from './types';
+import { IPaymentCardsInitialState } from './types';
 
 const initialState: IPaymentCardsInitialState = {
-  cardsList: [],
   isPaymentCardsLoading: false,
-
   isUpdatingSavedCardLoading: false,
   isUpdatingSavedCardSuccess: false,
-
   isDeleteSavedCardLoading: false,
   isDeleteSavedCardSuccess: false,
-
   error: null,
 };
 
@@ -43,7 +35,6 @@ export const paymentCardsReducer = produce(
         break;
       case GET_SAVED_CARDS_SUCCESS:
         draft.isPaymentCardsLoading = false;
-        draft.cardsList = action.payload;
         break;
       case GET_SAVED_CARDS_ERROR:
         draft.isPaymentCardsLoading = false;
@@ -51,7 +42,6 @@ export const paymentCardsReducer = produce(
         break;
 
       case REMOVE_SAVED_CARDS:
-        draft.cardsList = [];
         break;
       // UPDATE
       case UPDATE_SAVED_CARD:
@@ -59,20 +49,8 @@ export const paymentCardsReducer = produce(
         draft.isUpdatingSavedCardSuccess = false;
         break;
       case UPDATE_SAVED_CARD_SUCCESS: {
-        const cardList = draft.cardsList;
-        const actionPayload = action.payload as IUpdateSavedCardResponse;
         draft.isUpdatingSavedCardLoading = false;
         draft.isUpdatingSavedCardSuccess = true;
-        draft.cardsList = cardList?.map(card => {
-          if (card?.id === actionPayload?.cardId) {
-            return {
-              ...card,
-              displayName: actionPayload?.cardLabel,
-              isDefault: actionPayload?.isDefault,
-            };
-          }
-          return card;
-        });
         break;
       }
       case UPDATE_SAVED_CARD_ERROR:
@@ -87,13 +65,9 @@ export const paymentCardsReducer = produce(
         draft.isDeleteSavedCardSuccess = false;
         break;
       case DELETE_SAVED_CARD_SUCCESS: {
-        const cardList = draft.cardsList;
-        const actionPayload = action.payload as IDeleteSavedCard;
         draft.isDeleteSavedCardLoading = false;
         draft.isDeleteSavedCardSuccess = true;
-        draft.cardsList = cardList?.filter(card => {
-          return card?.id !== actionPayload?.id;
-        });
+
         break;
       }
       case DELETE_SAVED_CARD_ERROR:
