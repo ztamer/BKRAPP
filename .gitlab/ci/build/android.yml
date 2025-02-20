@@ -98,7 +98,7 @@ build:android-uat:
   <<: *android_build
   before_script:
     - *version_update
-    - *keystore_setups
+    - *keystore_setup
     - export HOSTNAME=$SSL_PINNING_HOSTNAME_UAT
     - export SHA=$SSL_PINNING_SHA_UAT
   script:
