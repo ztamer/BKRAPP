@@ -22,7 +22,7 @@ const JailBreakScreen = () => {
       <BaseText variant={TextVariant.L} color={'gray500'} textAlign={'justify'}>
         For security reasons, this app doesn&apos;t run on rooted android
         devices or jailbroken IOS devices, emulators or in debug mode. It
-        won&apos;t allow screenshots nor mocking locations or running it from
+        won&apos;t allow screenshots nor mocking locations nor running it from
         external storage.
       </BaseText>
       <BaseText variant={TextVariant.H2} color={'gray500'} textAlign={'center'}>

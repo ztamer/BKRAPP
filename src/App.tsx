@@ -19,11 +19,15 @@ import env from '../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 import * as AppInfoService from '@/services/appInfo';
 import { ScrollProvider } from './store/ScrollContext';
+import Toast from 'react-native-toast-message';
+import SuccessToastProfileEdit from './screens/ProfileScreen/SuccessToastProfileEdit';
 
 export const storage = sharedLocalStorage;
 if (__DEV__) {
   initializeMMKVFlipper({ default: storage });
 }
+
+LoggerService?.setLevel('error');
 
 const configureIstana = () => {
   Instana.setup(INSTANA_KEY, INSTANA_URL, null);
@@ -50,6 +54,12 @@ const configureOneSignal = () => {
 function App() {
   const store = globalState.getStore();
 
+  const toastConfig = {
+    updateToast: ({ props }: any) => {
+      return <SuccessToastProfileEdit title={props?.title} />;
+    },
+  };
+
   useEffect(() => {
     configureIstana();
     configureOneSignal();
@@ -69,6 +79,7 @@ function App() {
               <Provider store={store}>
                 <BottomSheetModalProvider>
                   <ApplicationNavigator />
+                  <Toast config={toastConfig} />
                   <GlobalLoader />
                 </BottomSheetModalProvider>
               </Provider>

@@ -15,7 +15,6 @@ import {
   getPaymentLoadingSelector,
   getPaymentResponsePayloadSelector,
 } from '@/store/localStore/loanStore/selectors';
-import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
 import { AppScreenProps } from '@/types/navigation';
 import { PaymentStatus } from '@/types/schemas/paymentStatus';
 import { LoggerService } from '@platform/rise-frontend-core';
@@ -25,6 +24,7 @@ import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
 import LimeGlassAnimation from '@/components/molecules/GlobalLoader/LimeGlassAnimation';
+import useSavedCards from '@/hooks/useSavedCards';
 
 const PaymentPage = ({
   navigation,
@@ -46,6 +46,7 @@ const PaymentPage = ({
   const [isLoading, setIsLoading] = useState(false);
   const { loanId } = useLoanInstallments();
   const { user: currentUser } = useCurrentUser();
+  const { getSavedCards } = useSavedCards();
 
   const init = async () => {
     await new Promise(resolve => {
@@ -58,7 +59,7 @@ const PaymentPage = ({
   const onPaymentError = () => {
     Alert.alert('Payment Failed', 'Payment was not successful');
     if (isTestPayment || saveCard) {
-      dispatch(getSavedCardsAction());
+      getSavedCards();
     }
     navigation.goBack();
   };
@@ -86,7 +87,7 @@ const PaymentPage = ({
             });
           }
           if (isTestPayment || saveCard) {
-            dispatch(getSavedCardsAction());
+            getSavedCards();
           }
           if (currentUser?.userApp?.user?.identityNumber && !isTestPayment) {
             dispatch(getLoansListAction());

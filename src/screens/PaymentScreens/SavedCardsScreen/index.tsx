@@ -7,30 +7,28 @@ import {
 import { Modals, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getSavedCardsAction } from '@/store/localStore/paymentCards/action';
-import {
-  getCardsLoader,
-  getCardsSelector,
-} from '@/store/localStore/paymentCards/selectors';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
 import CardItem from './CardItem';
 import DeletePaymentCard from './modals/DeletePaymentCard';
 import UpdatePaymentCard from './modals/UpdatePaymentCard';
 import NoSavedCards from './NoSavedCards';
+import useSavedCards from '@/hooks/useSavedCards';
+import { ISavedUserMasterCard } from '@/types/schemas/card';
 
 const SavedCardsScreen: FC<AppScreenProps<Pages.SAVED_CARDS_SCREEN>> = () => {
   const { t } = useTranslation(['profile']);
   const { gutters, layout, colors } = useTheme();
-  const dispatch = useDispatch();
+  const { isCardsListLoading, getCardsFromStorage, getSavedCards } =
+    useSavedCards();
   const { user: currentUser } = useCurrentUser();
-  const savedUserCards = useSelector(getCardsSelector);
-  const isCardsListLoading = useSelector(getCardsLoader);
+  const [savedUserCards, setSavedUserCards] = useState<ISavedUserMasterCard[]>(
+    [],
+  );
   const updateCardModalRef = useRef<BottomSheetModal>(null);
   const deleteCardModalRef = useRef<BottomSheetModal>(null);
   const [selectedCard, setSelectedCard] = useState<{
@@ -46,9 +44,15 @@ const SavedCardsScreen: FC<AppScreenProps<Pages.SAVED_CARDS_SCREEN>> = () => {
 
   const triggerGetSavedCards = () => {
     if (currentUser?.userApp?.user?.id) {
-      dispatch(getSavedCardsAction());
+      getSavedCards();
     }
   };
+
+  useEffect(() => {
+    if (!isCardsListLoading) {
+      setSavedUserCards(getCardsFromStorage());
+    }
+  }, [isCardsListLoading]);
 
   return (
     <SafeScreen

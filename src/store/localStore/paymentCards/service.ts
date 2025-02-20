@@ -8,14 +8,14 @@ export class PaymentCardsServices {
     this.apiService = new ApiService(this.applicationContext);
   }
 
-  getSavedCards() {
+  getSavedCards(): Promise<any> {
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.CARDS.GET_CARDS_LIST;
 
     return this.apiService.invoke(endpoint, null);
   }
 
-  deleteSavedCard(payload: IDeleteSavedCard) {
+  deleteSavedCard(payload: IDeleteSavedCard): Promise<any> {
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.CARDS.DELETE_CARD;
 
@@ -24,7 +24,7 @@ export class PaymentCardsServices {
     });
   }
 
-  updateSavedCard(payload: IUpdateSavedCard) {
+  updateSavedCard(payload: IUpdateSavedCard): Promise<any> {
     const { cardLabel, cardId, isDefault } = payload;
     const endpoint =
       this.applicationContext.getApiConfig().PRIVATE.CARDS.UPDATE_CARD;
