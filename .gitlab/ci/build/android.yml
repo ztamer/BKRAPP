@@ -103,6 +103,8 @@ build:android-uat:
     - mv $CI_PROJECT_DIR/env.uat.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
     - gradle clean app:assembleRelease
+    - export HOSTNAME=$SSL_PINNING_HOSTNAME_UAT
+    - export SHA=$SSL_PINNING_SHA_UAT
   artifacts:
     paths:
       - android/app/build/outputs/apk/release/app-release.apk
@@ -114,6 +116,8 @@ build:android-prod:
   before_script:
     - *version_update
     - *keystore_setup
+    - export HOSTNAME=$SSL_PINNING_HOSTNAME_PROD
+    - export SHA=$SSL_PINNING_SHA_PROD
   script:
     - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
