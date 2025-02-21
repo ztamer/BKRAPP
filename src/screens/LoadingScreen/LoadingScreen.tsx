@@ -7,7 +7,7 @@ import { OnboardingStackParamList } from '@/types/navigation';
 import { Navigator, Pages } from '@/enums/Pages';
 import useAutoNavigation from '@/hooks/onboarding/useAutoNavigation';
 import { StackScreenProps } from '@react-navigation/stack';
-import useTimeout from '@/hooks/useTimeout';
+import { useIsFocused } from '@react-navigation/native';
 
 type LoadingScreenProps = StackScreenProps<
   OnboardingStackParamList,
@@ -19,7 +19,7 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
   const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
   const { shouldNavigateToHome, finished } = useAutoNavigation();
-  const setTimeout = useTimeout();
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     if (!finished) {
@@ -35,16 +35,20 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
   }, [onBoarding, shouldNavigateToHome, finished]);
 
   useEffect(() => {
-    setTimeout(() => {
-      //@ts-ignore-next-line
-      navigation.replace(Navigator.APP, {
-        screen: Navigator.HOME,
-        params: {
-          screen: Pages.NO_NETWORK,
-        },
-      });
+    const timeout = setTimeout(() => {
+      if (isFocused) {
+        //@ts-ignore-next-line
+        navigation.replace(Navigator.APP, {
+          screen: Navigator.HOME,
+          params: {
+            screen: Pages.NO_NETWORK,
+          },
+        });
+      }
     }, 5000);
-  }, []);
+
+    return () => clearTimeout(timeout);
+  }, [isFocused]);
 
   return (
     <View
