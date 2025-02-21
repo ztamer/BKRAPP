@@ -121,12 +121,12 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
     const task: Task = await CustomBusinessProcessModule.getActiveOnboarding(
       mode,
     );
+    closePoorRequiredDocs();
     dispatch(BusinessProcessModule.actions.startProcessSuccessAction(task));
     navigationRef?.current?.navigate(Pages.LOAN_SIMULATION_SCREEN, {
       isDoneEnhancingPoor: true,
       previousScreenName: t('common:HomeScreen'),
     });
-    closePoorRequiredDocs();
   };
 
   if (!alertProps?.status) {
