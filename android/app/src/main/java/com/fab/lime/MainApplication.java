@@ -14,6 +14,8 @@ import com.facebook.soloader.SoLoader;
 import java.util.List;
 import com.staltz.flagsecure.FlagSecurePackage;
 import com.lugg.RNCConfig.RNCConfigPackage;
+import com.facebook.react.modules.network.OkHttpClientProvider;
+
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -63,6 +65,10 @@ public class MainApplication extends Application implements ReactApplication {
       DefaultNewArchitectureEntryPoint.load();
     }
     ReactNativeFlipper.initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
+    if(Boolean.parseBoolean(BuildConfig.ENABLE_SSL_PINNING)) {
+      OkHttpClientProvider.setOkHttpClientFactory(new SSLPinningFactory());
+    }
+
     ApplicationLifecycleDispatcher.onApplicationCreate(this);
   }
 

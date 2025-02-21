@@ -7,6 +7,7 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
@@ -46,11 +47,12 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           LoggerService.debug('appIntegrity');
           setIsJailBroken(true);
         },
-        // Android & iOS
-        unofficialStore: () => {
-          LoggerService.debug('unofficialStore');
-          setIsJailBroken(true);
-        },
+        // // Android & iOS
+        // // commented because we dont yet have published in official stores
+        // unofficialStore: () => {
+        //   LoggerService.debug('unofficialStore');
+        //   setIsJailBroken(true);
+        // },
         // Android & iOS
         hooks: () => {
           LoggerService.debug('hooks');
@@ -136,8 +138,8 @@ const configureJailBreak = async () => {
     ) {
       isJailBroken = true;
     }
-    // Can this device mock location - no need to root!
-    if (JailMonkey.canMockLocation()) {
+    // is thre any suspicious installed applications
+    if (JailMonkey.hookDetected()) {
       isJailBroken = true;
     }
     // (ANDROID ONLY) Check if application is running on external storage
@@ -146,13 +148,11 @@ const configureJailBreak = async () => {
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
-    //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isDebugMode) {
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
-    //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isEmulator) {
       isJailBroken = true;
     }
