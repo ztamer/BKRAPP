@@ -7,6 +7,7 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
+import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
@@ -29,56 +30,67 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
         // Android & iOS
         privilegedAccess: () => {
           LoggerService.debug('privilegedAccess');
+          Alert.alert('privilegedAccess');
           setIsJailBroken(true);
         },
         // Android & iOS
         debug: () => {
           LoggerService.debug('debug');
+          Alert.alert('debug');
           setIsJailBroken(true);
         },
         // Android & iOS
         simulator: () => {
           LoggerService.debug('simulator');
+          Alert.alert('simulator');
           setIsJailBroken(true);
         },
         // Android & iOS
         appIntegrity: () => {
           LoggerService.debug('appIntegrity');
+          Alert.alert('appIntegrity');
           setIsJailBroken(true);
         },
         // Android & iOS
         unofficialStore: () => {
           LoggerService.debug('unofficialStore');
+          Alert.alert('unofficialStore');
           setIsJailBroken(true);
         },
         // Android & iOS
         hooks: () => {
           LoggerService.debug('hooks');
+          Alert.alert('hooks');
           setIsJailBroken(true);
         },
         // Android & iOS
         deviceBinding: () => {
           LoggerService.debug('deviceBinding');
+          Alert.alert('deviceBinding');
           setIsJailBroken(true);
         },
         // iOS only
         deviceID: () => {
           LoggerService.debug('deviceID');
+          Alert.alert('deviceID');
           setIsJailBroken(true);
         },
         // Android only
         obfuscationIssues: () => {
           LoggerService.debug('obfuscationIssues');
+          Alert.alert('obfuscationIssues');
           setIsJailBroken(true);
         },
         // Android only
         devMode: () => {
           LoggerService.debug('devMode');
+          Alert.alert('devMode');
           setIsJailBroken(true);
         },
         // Android only
         adbEnabled: () => {
           LoggerService.debug('adbEnabled');
+          Alert.alert('adbEnabled');
           setIsJailBroken(true);
         },
       };
@@ -134,26 +146,33 @@ const configureJailBreak = async () => {
       fridaJailBreakReslt.isRooted ||
       fridaJailBreakReslt.checkStatus.some(feature => feature.state)
     ) {
+      Alert.alert(JSON.stringify(fridaJailBreakReslt));
+
       isJailBroken = true;
     }
     // Can this device mock location - no need to root!
     if (JailMonkey.canMockLocation()) {
+      Alert.alert('can mock location');
+
       isJailBroken = true;
     }
     // (ANDROID ONLY) Check if application is running on external storage
     if (!isIOS && JailMonkey.isOnExternalStorage()) {
+      Alert.alert('isOnExternalStorage');
       isJailBroken = true;
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
     //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isDebugMode) {
+      Alert.alert('isDebugMode');
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
     //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isEmulator) {
+      Alert.alert('isEmulator');
       isJailBroken = true;
     }
 
