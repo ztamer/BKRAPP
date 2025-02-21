@@ -1,14 +1,6 @@
-## 1.0.61 (2025-02-20)
+## 1.0.62 (2025-02-21)
 ### Bug Fixes
-    * 🐛 fixing issues regarding feedback and edit proifle bfd6e47
-    * 🐛 fixing issues regarding toast and messages 5505e80
-    * 🐛 fixing pohe number accepting all numbers 2759443
-    * 🐛 fixing toast message 8041322
-    * 🐛 goback in no network screen 2daf2de
-    * 🐛 poor iscore: feedback screen 7b9f63d
-    * 🐛 update merchant curriculum fetching logic and improve query parameters handling 4e27ae3
+    * 🐛 auto terms and conditions showing 3227736
+    * 🐛 device id key per env 3f16f56
 ### Features
-    * ✨ Encrypt User cards bf53a54
-    * 🎸 add code obsfuscation df27287
-    * 🎸 add more jailbreak detection c172213
-    * 🎸 secOn b6e2bc1
+    * 🎸 add ssl pinning android uat & prod b799afe
