@@ -7,7 +7,6 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
-import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
