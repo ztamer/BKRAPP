@@ -51,12 +51,13 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           Alert.alert('appIntegrity');
           setIsJailBroken(true);
         },
-        // Android & iOS
-        unofficialStore: () => {
-          LoggerService.debug('unofficialStore');
-          Alert.alert('unofficialStore');
-          setIsJailBroken(true);
-        },
+        // // Android & iOS
+        // // commented because we dont yet have published in official stores
+        // unofficialStore: () => {
+        //   LoggerService.debug('unofficialStore');
+        //   Alert.alert('unofficialStore');
+        //   setIsJailBroken(true);
+        // },
         // Android & iOS
         hooks: () => {
           LoggerService.debug('hooks');
@@ -150,9 +151,9 @@ const configureJailBreak = async () => {
 
       isJailBroken = true;
     }
-    // Can this device mock location - no need to root!
-    if (JailMonkey.canMockLocation()) {
-      Alert.alert('can mock location');
+    // is thre any suspicious installed applications
+    if (JailMonkey.hookDetected()) {
+      Alert.alert('hookDetected');
 
       isJailBroken = true;
     }
@@ -163,14 +164,12 @@ const configureJailBreak = async () => {
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
-    //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isDebugMode) {
       Alert.alert('isDebugMode');
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
-    //eslint-disable @typescript-eslint/restrict-plus-operands
     if (isEmulator) {
       Alert.alert('isEmulator');
       isJailBroken = true;

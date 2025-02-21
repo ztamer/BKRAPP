@@ -16,7 +16,7 @@ const JailBreakScreen = () => {
         gutters.padding_18,
         gutters.rowGap_40,
       ]}>
-      <BaseText variant={TextVariant.H1} color={'error'} textAlign={'center'}>
+      <BaseText variant={TextVariant.H1} color={'dark'} textAlign={'center'}>
         Device is Rooted/JailBroken
       </BaseText>
       <BaseText variant={TextVariant.L} color={'gray500'} textAlign={'justify'}>
@@ -24,6 +24,10 @@ const JailBreakScreen = () => {
         devices or jailbroken IOS devices, emulators or in debug mode. It
         won&apos;t allow screenshots nor mocking locations nor running it from
         external storage.
+      </BaseText>
+      <BaseText variant={TextVariant.L} color={'gray500'} textAlign={'justify'}>
+        Please disable developer options, root access, jailbreak, or any other
+        security-sensitive settings and restart the app.
       </BaseText>
       <BaseText variant={TextVariant.H2} color={'gray500'} textAlign={'center'}>
         Please use this app as it meant to be used.
