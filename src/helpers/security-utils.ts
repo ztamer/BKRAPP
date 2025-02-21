@@ -30,68 +30,57 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
         // Android & iOS
         privilegedAccess: () => {
           LoggerService.debug('privilegedAccess');
-          Alert.alert('privilegedAccess');
           setIsJailBroken(true);
         },
         // Android & iOS
         debug: () => {
           LoggerService.debug('debug');
-          Alert.alert('debug');
           setIsJailBroken(true);
         },
         // Android & iOS
         simulator: () => {
           LoggerService.debug('simulator');
-          Alert.alert('simulator');
           setIsJailBroken(true);
         },
         // Android & iOS
         appIntegrity: () => {
           LoggerService.debug('appIntegrity');
-          Alert.alert('appIntegrity');
           setIsJailBroken(true);
         },
         // // Android & iOS
         // // commented because we dont yet have published in official stores
         // unofficialStore: () => {
         //   LoggerService.debug('unofficialStore');
-        //   Alert.alert('unofficialStore');
         //   setIsJailBroken(true);
         // },
         // Android & iOS
         hooks: () => {
           LoggerService.debug('hooks');
-          Alert.alert('hooks');
           setIsJailBroken(true);
         },
         // Android & iOS
         deviceBinding: () => {
           LoggerService.debug('deviceBinding');
-          Alert.alert('deviceBinding');
           setIsJailBroken(true);
         },
         // iOS only
         deviceID: () => {
           LoggerService.debug('deviceID');
-          Alert.alert('deviceID');
           setIsJailBroken(true);
         },
         // Android only
         obfuscationIssues: () => {
           LoggerService.debug('obfuscationIssues');
-          Alert.alert('obfuscationIssues');
           setIsJailBroken(true);
         },
         // Android only
         devMode: () => {
           LoggerService.debug('devMode');
-          Alert.alert('devMode');
           setIsJailBroken(true);
         },
         // Android only
         adbEnabled: () => {
           LoggerService.debug('adbEnabled');
-          Alert.alert('adbEnabled');
           setIsJailBroken(true);
         },
       };
@@ -147,31 +136,24 @@ const configureJailBreak = async () => {
       fridaJailBreakReslt.isRooted ||
       fridaJailBreakReslt.checkStatus.some(feature => feature.state)
     ) {
-      Alert.alert(JSON.stringify(fridaJailBreakReslt));
-
       isJailBroken = true;
     }
     // is thre any suspicious installed applications
     if (JailMonkey.hookDetected()) {
-      Alert.alert('hookDetected');
-
       isJailBroken = true;
     }
     // (ANDROID ONLY) Check if application is running on external storage
     if (!isIOS && JailMonkey.isOnExternalStorage()) {
-      Alert.alert('isOnExternalStorage');
       isJailBroken = true;
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
     if (isDebugMode) {
-      Alert.alert('isDebugMode');
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
     if (isEmulator) {
-      Alert.alert('isEmulator');
       isJailBroken = true;
     }
 
