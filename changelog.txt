@@ -1,6 +1,5 @@
-## 1.0.62 (2025-02-21)
+## 1.0.63 (2025-02-21)
 ### Bug Fixes
-    * 🐛 auto terms and conditions showing 3227736
-    * 🐛 device id key per env 3f16f56
+    * 🐛 no network auto navigation 7a6f4b9
 ### Features
-    * 🎸 add ssl pinning android uat & prod b799afe
+    * 🎸 loancard: close poorrequireddocs btmsht b4 navigating b3cb0d6
