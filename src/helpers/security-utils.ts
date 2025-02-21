@@ -47,7 +47,7 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           setIsJailBroken(true);
         },
         // // Android & iOS
-        // // commented because we dont yet have published in official stores
+        // // commented because we didn't publish yet in official stores
         // unofficialStore: () => {
         //   LoggerService.debug('unofficialStore');
         //   setIsJailBroken(true);
