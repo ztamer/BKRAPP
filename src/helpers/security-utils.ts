@@ -7,7 +7,6 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
-import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
@@ -48,7 +47,7 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           setIsJailBroken(true);
         },
         // // Android & iOS
-        // // commented because we dont yet have published in official stores
+        // // commented because we didn't publish yet in official stores
         // unofficialStore: () => {
         //   LoggerService.debug('unofficialStore');
         //   setIsJailBroken(true);
