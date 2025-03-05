@@ -433,6 +433,7 @@ const MerchantDetailsScreen: FC<
                         merchantBranchDetails?.fullUrlLogo,
                       );
                       setErrorLoadingLogo(true);
+                      setLoadingLogo(false);
                     }}
                     resizeMode={FastImage.resizeMode.contain}
                   />

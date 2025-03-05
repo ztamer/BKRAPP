@@ -63,6 +63,7 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileUrl }) => {
           onError={() => {
             console.error('Error loading imageID: ', fileUrl);
             setErrorLoadingLogo(true);
+            setLoadingLogo(false);
           }}
           resizeMode={FastImage.resizeMode.cover}
         />

@@ -93,6 +93,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             onError={() => {
               console.error('Error loading imageH: ', item?.logo?.fullUrl);
               setErrorLoadingLogo(true);
+              setLoadingLogo(false);
             }}
             resizeMode={FastImage.resizeMode.contain}
           />
