@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   I18nManager,
 } from 'react-native';
-import React, { useRef } from 'react';
+import React, { ReactNode, useRef } from 'react';
 import { formatCurrency } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import {
@@ -25,7 +25,11 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
-export default function LoanDetailsItem() {
+export default function LoanDetailsItem({
+  separator,
+}: {
+  separator?: ReactNode;
+}) {
   const { layout, gutters, fonts, colors } = useTheme();
   const { t } = useTranslation(['process', 'loan']);
   const { isRTL } = useLanguageOrientation();
@@ -54,158 +58,174 @@ export default function LoanDetailsItem() {
   const handleTotalAmountInfo = () => {
     TotalAmountModalRef?.current?.present();
   };
+
   const handleIntersetRate = () => {
     infoModalRef?.current?.present();
   };
+
+  if (!amountApplied) {
+    return null;
+  }
+
   return (
-    <View style={styles.container}>
-      <View
-        style={[
-          styles.row,
-          isRTL && layout.rowReverse,
-          { marginBottom: moderateScale(14) },
-        ]}>
-        <Text style={styles.headerText}>{t('LOAN_DETAILS.title')}</Text>
+    <>
+      <View style={styles.container}>
+        <View
+          style={[
+            styles.row,
+            isRTL && layout.rowReverse,
+            { marginBottom: moderateScale(14) },
+          ]}>
+          <Text style={styles.headerText}>{t('LOAN_DETAILS.title')}</Text>
+        </View>
+
+        <View>
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <Text style={styles.labelDetails}>
+              {t('LOAN_DETAILS.REQUESTED_LOAN_AMOUNT')}
+            </Text>
+            <Text style={styles.value}>
+              {formatCurrency(amountApplied, true)} EGP
+            </Text>
+          </View>
+
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <Text style={styles.labelDetails}>
+              {t('LOAN_DETAILS.ADMIN_FEE')} ({parsedFee}%)
+            </Text>
+            <Text style={styles.value}>
+              {formatCurrency(adminFeesAmount, true)} EGP
+            </Text>
+          </View>
+
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_5,
+                isRTL && layout.rowReverse,
+              ]}>
+              <Text style={styles.labelDetails}>
+                {t('LOAN_DETAILS.TOTAL_LOAN_AMOUNT')}
+              </Text>
+              <TouchableOpacity
+                onPress={() => {
+                  handleTotalAmountInfo();
+                }}
+                style={[{ alignSelf: 'center' }]}>
+                <InfoIcon height={15} width={15} color={colors.primary} />
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.valueDetails}>
+              {formatCurrency(adminFeesAmount + amountApplied, true)} EGP
+            </Text>
+          </View>
+
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <View
+              style={[
+                layout.row,
+                gutters.columnGap_5,
+                isRTL && layout.rowReverse,
+              ]}>
+              <Text style={styles.labelDetails}>
+                {t('LOAN_DETAILS.INTEREST_RATE')}
+              </Text>
+              <TouchableOpacity
+                onPress={() => {
+                  handleIntersetRate();
+                }}
+                style={{ alignSelf: 'center' }}>
+                <InfoIcon height={15} width={15} color={colors.primary} />
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.valueDetails}>
+              {(interestRate * 100).toFixed(0)}%
+            </Text>
+          </View>
+
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <Text style={styles.labelDetails}>
+              {t('LOAN_DETAILS.LOAN_DURATION')}
+            </Text>
+            <Text style={styles.valueDetails}>
+              {tenorApplied} {t('LOAN_DETAILS.MONTHS')}
+            </Text>
+          </View>
+
+          <View style={[styles.row, isRTL && layout.rowReverse]}>
+            <Text style={styles.label}>
+              {t('LOAN_DETAILS.MONTHLY_INSTALMENT')}
+            </Text>
+            <Text style={styles.valueDetails}>
+              {formatCurrency(expectedInstallment, true)} EGP
+            </Text>
+          </View>
+        </View>
+
+        {/* TODO: move to components */}
+        <BottomSheetContainer
+          name={Modals.INFORMATION_MODAL}
+          ref={infoModalRef}
+          enableDismissOnClose
+          indicatorStyle={{ backgroundColor: '#DEEBED' }}
+          backDropColor={'black'}
+          onDismiss={() => {}}
+          snapPoints={['35%']}>
+          <CombinedHeaderLayout
+            actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
+            isLoading={false}
+            handleClose={() => infoModalRef?.current?.close()}>
+            <View style={gutters.marginHorizontal_16}>
+              <BaseText
+                style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+                {t('LOAN_DETAILS.ACTUAL_INTEREST_RATE')}
+              </BaseText>
+              <BaseText
+                style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+                {t('LOAN_DETAILS.RATE_APPLIED')}
+              </BaseText>
+            </View>
+          </CombinedHeaderLayout>
+        </BottomSheetContainer>
+
+        {/* TODO: move to components */}
+        <BottomSheetContainer
+          name={Modals.INFORMATION_MODAL}
+          ref={TotalAmountModalRef}
+          indicatorStyle={{ backgroundColor: '#DEEBED' }}
+          enableDismissOnClose
+          backDropColor={'black'}
+          onDismiss={() => {}}
+          snapPoints={['45%']}>
+          <CombinedHeaderLayout
+            actionText={t('loan:SimulatorScreen.Total_Amount')}
+            isLoading={false}
+            handleClose={() => TotalAmountModalRef?.current?.close()}>
+            <View style={gutters.marginHorizontal_16}>
+              <BaseText
+                style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+                {t('LOAN_DETAILS.AMOUNT_ADJUSTED')}{' '}
+                <Text style={[fonts.bold, { color: 'black' }]}>
+                  {parsedFee}%
+                </Text>
+                {'\n'}
+              </BaseText>
+              <BaseText
+                style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
+                {t('LOAN_DETAILS.LOAN_EXAMPLE')}
+              </BaseText>
+            </View>
+          </CombinedHeaderLayout>
+        </BottomSheetContainer>
       </View>
 
-      <View>
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <Text style={styles.labelDetails}>
-            {t('LOAN_DETAILS.REQUESTED_LOAN_AMOUNT')}
-          </Text>
-          <Text style={styles.value}>
-            {formatCurrency(amountApplied, true)} EGP
-          </Text>
-        </View>
-
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <Text style={styles.labelDetails}>
-            {t('LOAN_DETAILS.ADMIN_FEE')} ({parsedFee}%)
-          </Text>
-          <Text style={styles.value}>
-            {formatCurrency(adminFeesAmount, true)} EGP
-          </Text>
-        </View>
-
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <View
-            style={[
-              layout.row,
-              gutters.columnGap_5,
-              isRTL && layout.rowReverse,
-            ]}>
-            <Text style={styles.labelDetails}>
-              {t('LOAN_DETAILS.TOTAL_LOAN_AMOUNT')}
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                handleTotalAmountInfo();
-              }}
-              style={[{ alignSelf: 'center' }]}>
-              <InfoIcon height={15} width={15} color={colors.primary} />
-            </TouchableOpacity>
-          </View>
-          <Text style={styles.valueDetails}>
-            {formatCurrency(adminFeesAmount + amountApplied, true)} EGP
-          </Text>
-        </View>
-
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <View
-            style={[
-              layout.row,
-              gutters.columnGap_5,
-              isRTL && layout.rowReverse,
-            ]}>
-            <Text style={styles.labelDetails}>
-              {t('LOAN_DETAILS.INTEREST_RATE')}
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                handleIntersetRate();
-              }}
-              style={{ alignSelf: 'center' }}>
-              <InfoIcon height={15} width={15} color={colors.primary} />
-            </TouchableOpacity>
-          </View>
-          <Text style={styles.valueDetails}>
-            {(interestRate * 100).toFixed(0)}%
-          </Text>
-        </View>
-
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <Text style={styles.labelDetails}>
-            {t('LOAN_DETAILS.LOAN_DURATION')}
-          </Text>
-          <Text style={styles.valueDetails}>
-            {tenorApplied} {t('LOAN_DETAILS.MONTHS')}
-          </Text>
-        </View>
-
-        <View style={[styles.row, isRTL && layout.rowReverse]}>
-          <Text style={styles.label}>
-            {t('LOAN_DETAILS.MONTHLY_INSTALMENT')}
-          </Text>
-          <Text style={styles.valueDetails}>
-            {formatCurrency(expectedInstallment, true)} EGP
-          </Text>
-        </View>
-      </View>
-
-      {/* TODO: move to components */}
-      <BottomSheetContainer
-        name={Modals.INFORMATION_MODAL}
-        ref={infoModalRef}
-        enableDismissOnClose
-        indicatorStyle={{ backgroundColor: '#DEEBED' }}
-        backDropColor={'black'}
-        onDismiss={() => {}}
-        snapPoints={['35%']}>
-        <CombinedHeaderLayout
-          actionText={t('loan:SimulatorScreen.Indicative_Interest_Rate')}
-          isLoading={false}
-          handleClose={() => infoModalRef?.current?.close()}>
-          <View style={gutters.marginHorizontal_16}>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('LOAN_DETAILS.ACTUAL_INTEREST_RATE')}
-            </BaseText>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('LOAN_DETAILS.RATE_APPLIED')}
-            </BaseText>
-          </View>
-        </CombinedHeaderLayout>
-      </BottomSheetContainer>
-
-      {/* TODO: move to components */}
-      <BottomSheetContainer
-        name={Modals.INFORMATION_MODAL}
-        ref={TotalAmountModalRef}
-        indicatorStyle={{ backgroundColor: '#DEEBED' }}
-        enableDismissOnClose
-        backDropColor={'black'}
-        onDismiss={() => {}}
-        snapPoints={['45%']}>
-        <CombinedHeaderLayout
-          actionText={t('loan:SimulatorScreen.Total_Amount')}
-          isLoading={false}
-          handleClose={() => TotalAmountModalRef?.current?.close()}>
-          <View style={gutters.marginHorizontal_16}>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('LOAN_DETAILS.AMOUNT_ADJUSTED')}{' '}
-              <Text style={[fonts.bold, { color: 'black' }]}>{parsedFee}%</Text>
-              {'\n'}
-            </BaseText>
-            <BaseText
-              style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
-              {t('LOAN_DETAILS.LOAN_EXAMPLE')}
-            </BaseText>
-          </View>
-        </CombinedHeaderLayout>
-      </BottomSheetContainer>
-    </View>
+      {separator || (
+        <View
+          style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
+        />
+      )}
+    </>
   );
 }
 
