@@ -117,6 +117,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
               onError={() => {
                 console.error('Error loading imageI: ', item?.logo?.fullUrl);
                 setErrorLoadingLogo(true);
+                setLoadingLogo(false);
               }}
               resizeMode={FastImage.resizeMode.contain}
             />

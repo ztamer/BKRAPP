@@ -273,6 +273,7 @@ const BranchLocatorScreen: FC<
             onError={() => {
               console.error('Error loading imageB: ', item?.image);
               setErrorLoadingLogo(true);
+              setLoadingLogo(false);
             }}
             resizeMode={FastImage.resizeMode.contain}
           />
