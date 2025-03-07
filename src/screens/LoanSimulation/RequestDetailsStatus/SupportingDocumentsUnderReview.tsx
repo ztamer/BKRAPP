@@ -34,9 +34,7 @@ export default function SupportingDocumentsUnderReview() {
         </BaseText>
       </View>
       <LoanDetailsItem />
-      <View
-        style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
-      />
+
       <AccordionWithButton
         label={t('ASSESSMENT_PRE_APPROVED_AMOUNT.REQUEST_DETAILS_TITLE')}
         customStyles={[

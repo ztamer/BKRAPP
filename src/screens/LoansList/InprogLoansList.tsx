@@ -9,7 +9,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-const EmptyLoansList = () => {
+const InprogLoansList = () => {
   const { t } = useTranslation(['loan', 'common']);
   const { layout, images, fonts, gutters } = useTheme();
 
@@ -28,10 +28,10 @@ const EmptyLoansList = () => {
       />
       <View style={[layout.itemsCenter, gutters.rowGap_5]}>
         <BaseText variant={TextVariant.H2} weight={TextWeight.Bold}>
-          {t('no_loans')}
+          {t('loan_inprog')}
         </BaseText>
         <BaseText variant={TextVariant.M} style={[fonts.alignCenter]}>
-          {t('no_loans_description')}
+          {t('loan_inprog_description')}
         </BaseText>
       </View>
       <BaseButton
@@ -49,4 +49,4 @@ const EmptyLoansList = () => {
   );
 };
 
-export default EmptyLoansList;
+export default InprogLoansList;

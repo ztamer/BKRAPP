@@ -196,6 +196,8 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     onSubmit: values => {
       const form_dependents = getPayload(values);
 
+      if (!task) return;
+
       const { taskId } = task;
       const finalValues = { ...initialValues, form_dependents };
       for (const key of Object.keys(initialValues)) {
