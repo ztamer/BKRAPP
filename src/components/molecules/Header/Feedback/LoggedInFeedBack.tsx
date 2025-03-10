@@ -29,7 +29,7 @@ const LoggedInFeedBack = () => {
       <Formik
         initialValues={{
           form_user_id: user?.userApp?.user?.id,
-          isResolved: true,
+          isResolved: false,
           form_customer_type: 'CUSTOMER',
           form_comment: '',
           isFeedback: true,

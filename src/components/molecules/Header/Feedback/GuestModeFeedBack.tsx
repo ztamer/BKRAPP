@@ -43,7 +43,7 @@ const GuestModeFeedBack = () => {
         form_comment: '',
         form_customer_type: 'CUSTOMER',
         form_guest_device_id: deviceId ?? '',
-        isResolved: true,
+        isResolved: false,
         isFeedback: true,
         initiator: 'MOB',
       }}
