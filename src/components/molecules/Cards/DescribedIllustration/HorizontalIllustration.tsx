@@ -80,7 +80,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
               uri: env.USE_DEPRECATED_DOWNLOAD
                 ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                   `data:image/png;base64,${imageData?.content}`
-                : item?.logo?.fullUrl,
+                : `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,
               cache: FastImage.cacheControl.immutable,
             }}
             style={[styles.image, borders.rounded_8]}
@@ -91,7 +91,10 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
               setLoadingLogo(false);
             }}
             onError={() => {
-              console.error('Error loading imageH: ', item?.logo?.fullUrl);
+              console.error(
+                'Error loading imageH: ',
+                `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,
+              );
               setErrorLoadingLogo(true);
               setLoadingLogo(false);
             }}

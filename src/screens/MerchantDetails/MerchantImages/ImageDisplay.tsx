@@ -43,7 +43,7 @@ export const ImageDisplay: FC<ImageDisplayProps> = ({ fileUrl }) => {
             uri: env.USE_DEPRECATED_DOWNLOAD
               ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 `data:image/png;base64,${imageData?.content}`
-              : fileUrl,
+              : `${env?.GATEWAY_URL}${fileUrl ?? ''}`,
             cache: FastImage.cacheControl.immutable,
           }}
           style={[
