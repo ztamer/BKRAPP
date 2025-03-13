@@ -236,7 +236,8 @@ const BranchLocatorScreen: FC<
     })?.areas ?? [];
 
   const renderItem = (item: Branch) => {
-    const getImageDisplayCondtion = () => item?.image && !errorLoadingLogo;
+    const getImageDisplayCondtion = () =>
+      item?.fullUrlImage && !errorLoadingLogo;
     const getImageLoading = () => loadingLogo;
 
     return (
@@ -258,7 +259,7 @@ const BranchLocatorScreen: FC<
         {getImageDisplayCondtion() ? (
           <FastImage
             source={{
-              uri: `${env?.GATEWAY_URL}${item?.image ?? ''}`,
+              uri: `${env?.GATEWAY_URL}${item?.fullUrlImage ?? ''}`,
               cache: FastImage.cacheControl.immutable,
             }}
             style={{
@@ -272,7 +273,7 @@ const BranchLocatorScreen: FC<
               setLoadingLogo(false);
             }}
             onError={() => {
-              console.error('Error loading imageB: ', item?.image);
+              console.error('Error loading imageB: ', item?.fullUrlImage);
               setErrorLoadingLogo(true);
               setLoadingLogo(false);
             }}
