@@ -12,3 +12,4 @@
   > developers working on the project, it is specific to your machine. Upon
   > project creation, the ".expo" folder is already added to your ".gitignore"
   > file
+

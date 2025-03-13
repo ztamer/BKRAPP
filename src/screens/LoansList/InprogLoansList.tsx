@@ -11,7 +11,7 @@ import { View } from 'react-native';
 
 const InprogLoansList = () => {
   const { t } = useTranslation(['loan', 'common']);
-  const { layout, images, fonts, gutters } = useTheme();
+  const { layout, images, gutters } = useTheme();
 
   return (
     <View
@@ -27,12 +27,15 @@ const InprogLoansList = () => {
         style={[layout.itemsCenter]}
       />
       <View style={[layout.itemsCenter, gutters.rowGap_5]}>
-        <BaseText variant={TextVariant.H2} weight={TextWeight.Bold}>
+        <BaseText
+          variant={TextVariant.H2}
+          weight={TextWeight.Bold}
+          textAlign={'center'}>
           {t('loan_inprog')}
         </BaseText>
-        <BaseText variant={TextVariant.M} style={[fonts.alignCenter]}>
+        {/* <BaseText variant={TextVariant.M} style={[fonts.alignCenter]}>
           {t('loan_inprog_description')}
-        </BaseText>
+        </BaseText> */}
       </View>
       <BaseButton
         onPress={() => {

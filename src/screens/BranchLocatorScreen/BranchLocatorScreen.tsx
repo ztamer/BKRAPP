@@ -45,6 +45,7 @@ import { useBranchesList } from '@/hooks/useBranchesList';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
 import FastImage from 'react-native-fast-image';
 import { ImageVariant } from '@/components/atoms';
+import * as env from '../../../env.json';
 
 export interface BranchsDataItem {
   key: string;
@@ -257,7 +258,7 @@ const BranchLocatorScreen: FC<
         {getImageDisplayCondtion() ? (
           <FastImage
             source={{
-              uri: item?.image,
+              uri: `${env?.GATEWAY_URL}${item?.image ?? ''}`,
               cache: FastImage.cacheControl.immutable,
             }}
             style={{
