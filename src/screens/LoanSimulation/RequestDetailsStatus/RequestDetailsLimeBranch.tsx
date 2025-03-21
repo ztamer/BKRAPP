@@ -192,14 +192,18 @@ export default function RequestDetailsLimeBranch({
         style={[layout.fullWidth, { height: 4, backgroundColor: '#DEEBED' }]}
       />
 
-      <LoanDetailsItem />
-      <View
-        style={[
-          layout.fullWidth,
-          { height: 4, backgroundColor: '#DEEBED' },
-          gutters.marginTop_15,
-        ]}
+      <LoanDetailsItem
+        separator={
+          <View
+            style={[
+              layout.fullWidth,
+              { height: 4, backgroundColor: '#DEEBED' },
+              gutters.marginTop_15,
+            ]}
+          />
+        }
       />
+
       <RequestDetailsAccordion />
 
       {loanSupportingDocs?.length !== 0 && (

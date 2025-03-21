@@ -5,11 +5,10 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import { MerchantBranchDto } from '@/types/schemas/merchant';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as env from '../../../../../env.json';
-import { useFetchImage } from '@/hooks/useFetchImage';
 
 export enum Direction {
   VERTICAL = 'vertical',
@@ -29,24 +28,12 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
   const { isRTL } = useLanguageOrientation();
   const { fonts, layout, borders, backgrounds, gutters } = useTheme();
 
-  //begin of deprecated download
-  const { handleFetch, imageData, loading } = useFetchImage();
-  useEffect(() => {
-    if (env.USE_DEPRECATED_DOWNLOAD && item && item?.logo?.uuid !== undefined) {
-      handleFetch(item.logo.uuid);
-    }
-  }, [item]);
-  //end of deprecated download
-
   const [errorLoadingLogo, setErrorLoadingLogo] = useState(false);
   const [loadingLogo, setLoadingLogo] = useState(false);
 
   const getImageDisplayCondtion = () =>
-    env.USE_DEPRECATED_DOWNLOAD
-      ? imageData?.content && !errorLoadingLogo
-      : item?.logo?.fullUrl && !errorLoadingLogo;
-  const getImageLoading = () =>
-    env.USE_DEPRECATED_DOWNLOAD ? loading : loadingLogo;
+    item?.logo?.fullUrl && !errorLoadingLogo;
+  const getImageLoading = () => loadingLogo;
 
   return (
     <TouchableOpacity
@@ -77,10 +64,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
         {getImageDisplayCondtion() ? (
           <FastImage
             source={{
-              uri: env.USE_DEPRECATED_DOWNLOAD
-                ? // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-                  `data:image/png;base64,${imageData?.content}`
-                : item?.logo?.fullUrl,
+              uri: `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,
               cache: FastImage.cacheControl.immutable,
             }}
             style={[styles.image, borders.rounded_8]}
@@ -91,8 +75,12 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
               setLoadingLogo(false);
             }}
             onError={() => {
-              console.error('Error loading imageH: ', item?.logo?.fullUrl);
+              console.error(
+                'Error loading imageH: ',
+                `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,
+              );
               setErrorLoadingLogo(true);
+              setLoadingLogo(false);
             }}
             resizeMode={FastImage.resizeMode.contain}
           />

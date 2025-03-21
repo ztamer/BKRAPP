@@ -9,7 +9,7 @@ import { UserLoansScreenProps } from '@/types/navigation';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, View } from 'react-native';
-import EmptyLoansList from './EmptyLoansList';
+import InprogLoansList from './InprogLoansList';
 import { RenderLoanItem } from './LoanItem';
 import useGetLoansMethods from './hooks/useGetLoansMethods';
 import { useIsFocused } from '@react-navigation/native';
@@ -77,7 +77,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
         </View>
       ) : (
         <View style={[layout.fullWidth, gutters.rowGap_10, layout.flex_1]}>
-          {loansList && loansList?.length > 0 && (
+          {loansList && loansList.length > 0 && (
             <BaseText style={[fonts.bold]}>
               {t('due_installments', { x: countDueInstallments ?? 0 })}
             </BaseText>
@@ -111,7 +111,7 @@ const LoansList = ({ navigation }: UserLoansScreenProps<Pages.LOANS_LIST>) => {
               />
             }
             showsVerticalScrollIndicator={false}
-            ListEmptyComponent={EmptyLoansList}
+            ListEmptyComponent={InprogLoansList}
             {...(loansList &&
               loansList?.length > 0 && {
                 ListFooterComponent: <Spacer height={moderateScale(80)} />,

@@ -95,6 +95,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
       this.globalState
         .getStore()
         .dispatch(LoaderModule.actions.showLoaderAction());
+    this.globalState
+      .getStore()
+      .dispatch(CommonModule.actions.validateChallengeLoader(true));
     toggleFinalLoader && toggleFinalLoader();
     new ApiService(this.applicationContext)
       .invoke(this.getSubmitChallengeApiConfig(), {
@@ -134,6 +137,9 @@ export class OtpChallengeHandler extends CoreChallengeHandler {
         this.globalState
           .getStore()
           .dispatch(LoaderModule.actions.hideLoaderAction());
+        this.globalState
+          .getStore()
+          .dispatch(CommonModule.actions.validateChallengeLoader(false));
       });
   }
 }

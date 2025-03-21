@@ -1,5 +1,10 @@
 import React from 'react';
-import { TouchableWithoutFeedback, View, Modal } from 'react-native';
+import {
+  TouchableWithoutFeedback,
+  View,
+  Modal,
+  ActivityIndicator,
+} from 'react-native';
 import { Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
@@ -28,7 +33,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { UserIdentityModule } from '@/store/localStore';
 
 const OTPModal = () => {
-  const { gutters, layout, fonts, images } = useTheme();
+  const { gutters, layout, fonts, images, colors } = useTheme();
   const { t } = useTranslation(['login']);
   const dispatch = useDispatch();
   const currentOnboardingStep = useSelector(getCurrentStepSelector);
@@ -43,6 +48,7 @@ const OTPModal = () => {
     isChangeRecipientDisabled,
     recipient,
     otpChallenge,
+    isOTPValidationLoading,
   } = useOTPChallengeMethods();
 
   const insets = useSafeAreaInsets();
@@ -214,16 +220,20 @@ const OTPModal = () => {
             </BaseText>
           </View>
           <View style={{ flex: 1, marginTop: moderateScale(30) }}>
-            {expiryPeriod && (
-              <PinCodeInput
-                onFulfill={handleFulfill}
-                showTimer
-                timeToReach={Number(expiryPeriod)}
-                submitTimeout={700}
-                remainingAttempts={
-                  otpChallenge?.initialResponse?.remainingAttempts
-                }
-              />
+            {isOTPValidationLoading ? (
+              <ActivityIndicator color={colors.primary} size={15} />
+            ) : (
+              expiryPeriod && (
+                <PinCodeInput
+                  onFulfill={handleFulfill}
+                  showTimer
+                  timeToReach={Number(expiryPeriod)}
+                  submitTimeout={700}
+                  remainingAttempts={
+                    otpChallenge?.initialResponse?.remainingAttempts
+                  }
+                />
+              )
             )}
           </View>
         </View>

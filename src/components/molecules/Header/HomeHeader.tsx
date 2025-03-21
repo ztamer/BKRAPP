@@ -19,7 +19,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import {
   CustomNotificationIcon,
-  CustomSearchIcon,
+  // CustomSearchIcon,
   // FeedbackIcon,
 } from '@/components/atoms/Icons/customIcons';
 import { Modals, Pages } from '@/enums/Pages';
@@ -125,23 +125,25 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             />
           </TouchableWithoutFeedback> */}
           {showSearchBtn && (
-            <TouchableWithoutFeedback
-              onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
-              <View
-                style={{
-                  shadowColor: '#000',
-                  shadowOffset: { width: 0, height: 5 },
-                  shadowOpacity: 0.1,
-                  shadowRadius: 5,
-                  elevation: 5,
-                  borderRadius: 50,
-                }}>
-                <CustomSearchIcon
-                  width={moderateScale(40)}
-                  height={moderateScale(40)}
-                />
-              </View>
-            </TouchableWithoutFeedback>
+            // eslint-disable-next-line react/jsx-no-useless-fragment
+            <></>
+            // <TouchableWithoutFeedback
+            //   onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
+            //   <View
+            //     style={{
+            //       shadowColor: '#000',
+            //       shadowOffset: { width: 0, height: 5 },
+            //       shadowOpacity: 0.1,
+            //       shadowRadius: 5,
+            //       elevation: 5,
+            //       borderRadius: 50,
+            //     }}>
+            //     <CustomSearchIcon
+            //       width={moderateScale(40)}
+            //       height={moderateScale(40)}
+            //     />
+            //   </View>
+            // </TouchableWithoutFeedback>
           )}
           <TouchableWithoutFeedback
             onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}

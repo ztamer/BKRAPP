@@ -22,6 +22,7 @@ export type Branch = {
     longitude?: string;
     area?: string;
   };
+  fullUrlImage: string;
   image: string;
   scheduleList: ScheduleListType;
   services?: Array<{
