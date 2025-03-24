@@ -10,6 +10,7 @@ import {
 } from '@platform/rise-frontend-core';
 import {
   AuthModule,
+  BusinessProcessModule,
   CommonModule,
   CustomModule,
   MainModule,
@@ -179,6 +180,12 @@ class GlobalApplicationContext
     if (response?.data && !('remainingAttempts' in (response.data as object))) {
       //if other error (exp.500) hide otp modal to show alert
       this.globalState.getStore().dispatch(toggleOtpModalAction(false));
+      //also set BP loading to false
+      this.globalState
+        .getStore()
+        .dispatch(
+          BusinessProcessModule.actions.continueProcessFailedAction({}),
+        );
 
       data.message =
         responseMessage || 'Something went wrong, please try again later';

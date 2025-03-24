@@ -326,7 +326,7 @@ const LoanSimulationScreen = ({
           errorType,
           errorMessage,
         });
-      }, 500);
+      }, 1000);
     };
 
     const handleExitReason = (
