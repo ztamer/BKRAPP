@@ -277,7 +277,10 @@ const LoanSimulationScreen = ({
 
   useEffect(() => {
     const hideTab = navigation.addListener('focus', () => {
-      if (currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM) {
+      if (
+        currentOnboardingStep &&
+        currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+      ) {
         navigation.getParent()?.setOptions({
           tabBarStyle: {
             display: 'none',

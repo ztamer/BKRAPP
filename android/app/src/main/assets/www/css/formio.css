@@ -765,3 +765,7 @@ button.recalculate-button {
     justify-content: flex-start;
 }
 
+
+.loan-simulation-div {
+    width: 100% !important;
+}

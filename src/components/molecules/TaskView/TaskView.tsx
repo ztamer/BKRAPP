@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux';
 import { FormIO } from '@/components/atoms';
 import { updateOnboardingProcessStepAction } from '@/store/localStore/userIdentityStore/action';
 import { OnboardingForms } from '@/enums/Workflows';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 interface TaskProps {
   task: any;
@@ -36,6 +37,9 @@ export const Task: FunctionComponent<TaskProps> = ({
   ...props
 }) => {
   const dispatch = useDispatch();
+
+  const { selectedLanguage } = useLanguageOrientation();
+
   const [taskForm, setTaskForm] = useState<any>(undefined);
   const [submission, setSubmission] = useState<any>(undefined);
 
@@ -78,14 +82,14 @@ export const Task: FunctionComponent<TaskProps> = ({
       setTaskForm(JSON.parse(defaultTask.form));
       if (defaultTask.form && typeof defaultTask.form === 'string') {
         const taskObject = JSON.parse(defaultTask.form as string);
-        setSubmission({ data: taskObject } || {});
+        setSubmission({ data: taskObject });
         if (taskObject.name) {
           dispatch(
             updateOnboardingProcessStepAction(taskObject.name as string),
           );
         }
       } else {
-        setSubmission({ data: defaultTask.form } || {});
+        setSubmission({ data: defaultTask.form });
         if (defaultTask.form.name) {
           dispatch(
             updateOnboardingProcessStepAction(defaultTask.form.name as string),
@@ -159,6 +163,7 @@ export const Task: FunctionComponent<TaskProps> = ({
         }
       }}
       setWebViewHeight={props.setWebViewHeight}
+      selectedLanguage={selectedLanguage}
     />
   ) : null;
 };
