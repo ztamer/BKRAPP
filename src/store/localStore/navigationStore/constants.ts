@@ -1,0 +1,4 @@
+export const NOTIFICATION_KEY_IN_STORE = 'navigation';
+
+export const BLOCK_NAVIGATION = 'BLOCK_NAVIGATION';
+export const RELEASE_NAVIGATION = 'RELEASE_NAVIGATION';

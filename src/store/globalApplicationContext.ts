@@ -30,6 +30,7 @@ import { ErrorMessagePayload } from './localStore/alertStore/types';
 import { storage } from '@/App';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
+import { releaseNavigation } from './localStore/navigationStore/action';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -151,7 +152,10 @@ class GlobalApplicationContext
     }
 
     if (response?.status === 502 || response?.message === 'Network Error') {
-      navigationRef.current?.navigate(Pages.NO_NETWORK);
+      this.globalState.getStore().dispatch(releaseNavigation());
+      setTimeout(() => {
+        navigationRef.current?.navigate(Pages.NO_NETWORK);
+      }, 500);
       return;
     }
 

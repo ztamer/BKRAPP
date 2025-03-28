@@ -22,6 +22,7 @@ import {
   PaymentCardsModule,
   AuthLocalModule,
   NotificationsModule,
+  NavigationModule,
   FeedbackModule,
 } from './localStore';
 
@@ -49,6 +50,7 @@ const activeModules = [
   PaymentCardsModule.PaymentCardsModuleInstance,
   AuthLocalModule.AuthLocalModuleInstance,
   NotificationsModule.NotificationModuleInstance,
+  NavigationModule.NavigationModuleInstance,
   FeedbackModule.FeedbackModuleInstance,
   FingerPrintModule.moduleInstance,
 ];
