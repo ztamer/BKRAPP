@@ -160,7 +160,7 @@ const LoanSimulationScreen = ({
     UserIdentityModule.selectors.getTermsConditionByNameSelector,
   );
 
-  const { releaseNavigation } = useBlockNavigation(
+  const { releaseNavigation, isBlocked } = useBlockNavigation(
     currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
       currentOnboardingStep !== OnboardingForms.APPLICANT_DETAILS_V0 &&
       currentOnboardingStep !== OnboardingForms.ENHANCE_LOAN &&
@@ -276,23 +276,23 @@ const LoanSimulationScreen = ({
   }, []);
 
   useEffect(() => {
-    const hideTab = navigation.addListener('focus', () => {
-      if (
-        currentOnboardingStep &&
-        currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
-      ) {
-        navigation.getParent()?.setOptions({
-          tabBarStyle: {
-            display: 'none',
-          },
-        });
-      }
-    });
-    return hideTab;
+    if (
+      currentOnboardingStep &&
+      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+    ) {
+      navigation.getParent()?.setOptions({
+        tabBarStyle: {
+          display: 'none',
+        },
+      });
+    }
   }, [navigation, currentOnboardingStep]);
 
   useEffect(() => {
     const showTab = navigation.addListener('beforeRemove', () => {
+      if (isBlocked) {
+        return;
+      }
       navigation.getParent()?.setOptions({
         tabBarStyle: tabNavigatorStyles.tabBarStyle,
       });
@@ -323,13 +323,14 @@ const LoanSimulationScreen = ({
       errorMessage?: string,
     ) => {
       releaseNavigation();
-      dispatch(BusinessProcessModule.actions.clearTask());
       setTimeout(() => {
         navigation.replace(Pages.PROCESS_ERROR, {
           errorType,
           errorMessage,
         });
-      }, 1000);
+        dispatch(BusinessProcessModule.actions.clearTask());
+        dispatch(updateOnboardingProcessStepAction(null));
+      }, 500);
     };
 
     const handleExitReason = (
@@ -337,7 +338,6 @@ const LoanSimulationScreen = ({
     ) => {
       if (currentExitReason && exitReasons.includes(currentExitReason)) {
         handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
-        dispatch(updateOnboardingProcessStepAction(null));
       }
     };
 
@@ -674,6 +674,10 @@ const LoanSimulationScreen = ({
                 request: {
                   additionalData: {
                     back: 'true',
+                    form_marital_status:
+                      loanRequestAdditionalData?.form_marital_status,
+                    form_updated_marital_status:
+                      loanRequestAdditionalData?.form_updated_marital_status,
                   },
                 },
                 queryParams: {
