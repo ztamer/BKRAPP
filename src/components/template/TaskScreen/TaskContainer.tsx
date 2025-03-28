@@ -58,6 +58,7 @@ const TaskContainer: FunctionComponent<DetailsProps> = ({
       if (data.form_updated_marital_status === data.form_marital_status) {
         delete data['form_updated_marital_status'];
       }
+      delete data['form_updated_marital_status1'];
       if (data.form_updated_street === data.form_street) {
         delete data['form_updated_street'];
       }
