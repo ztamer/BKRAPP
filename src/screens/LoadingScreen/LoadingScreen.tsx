@@ -45,7 +45,7 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
           },
         });
       }
-    }, 5000);
+    }, 6000);
 
     return () => clearTimeout(timeout);
   }, [isFocused]);
