@@ -84,7 +84,7 @@ deliver_ios_prod:testflight:
     - job: ios_build_prod_testflight
       artifacts: true
   variables:
-    XCODE_VERSION: '15_4'
+    XCODE_VERSION: '16_2'
   tags:
     - ios_xcode_$XCODE_VERSION
   script:
