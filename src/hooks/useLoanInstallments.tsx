@@ -53,7 +53,7 @@ const useLoanInstallments = () => {
 
   const totalAmountWithoutFees = loansToBePaid?.reduce(
     (partialSum, installment) =>
-      partialSum + installment.remainingPaymentAmount,
+      Math.floor(partialSum) + Math.floor(installment.remainingPaymentAmount),
     0,
   );
 
