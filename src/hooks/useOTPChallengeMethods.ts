@@ -149,8 +149,8 @@ const useOTPChallengeMethods = () => {
     setIsChangingRecipient(true);
     const newData = {
       ...taskData,
-      form_mobile_number: phoneNumber ?? taskData.form_mobile_number,
-      form_email: email ?? taskData.form_email,
+      form_mobile_number: phoneNumber ?? taskData?.form_mobile_number,
+      form_email: email ?? taskData?.form_email,
       user_identity_email: email ?? taskData.form_email,
     };
 
