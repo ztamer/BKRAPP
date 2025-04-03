@@ -607,7 +607,12 @@ const LoanSimulationScreen = ({
 
         <MaritalStatusBottomSheet
           ref={editMartialStatusRef}
-          defaultValue={maritalStatus ?? task?.data?.form_marital_status}
+          defaultValue={
+            maritalStatus ||
+            (task?.data?.form_updated_marital_status
+              ? task?.data?.form_updated_marital_status
+              : task?.data?.form_marital_status)
+          }
           onChange={updateMaritalStatus}
         />
 
@@ -674,10 +679,10 @@ const LoanSimulationScreen = ({
                 request: {
                   additionalData: {
                     back: 'true',
-                    form_marital_status:
-                      loanRequestAdditionalData?.form_marital_status,
                     form_updated_marital_status:
-                      loanRequestAdditionalData?.form_updated_marital_status,
+                      task?.data?.same_marital_status === 'true'
+                        ? task?.data?.form_marital_status
+                        : task?.data?.form_updated_marital_status,
                   },
                 },
                 queryParams: {
