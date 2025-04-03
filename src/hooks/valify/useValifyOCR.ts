@@ -13,16 +13,15 @@ import {
 import { ValifyConfigResponse } from '@/store/localStore/userIdentityStore/types';
 import { LivenessRootResponse } from '@/types/valify/valifyLivenessResponseType';
 import { OCRResponseRoot } from '@/types/valify/valifyResponseType';
-import { LoggerService } from '@platform/rise-frontend-core';
 import { startLiveness } from '@valifysolutions/react-native-vidvliveness';
 import { startOCR } from '@valifysolutions/react-native-vidvocr';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLanguageOrientation } from '../useLanguageOrientation';
 import { useTranslation } from 'react-i18next';
 import * as env from '../../../env.json';
+import { requestCameraPermission } from '@/helpers/utils';
 
 export const useValifyOCR = (cb: () => void) => {
   const dispatch = useDispatch();
@@ -36,35 +35,6 @@ export const useValifyOCR = (cb: () => void) => {
   const valifyConfig: ValifyConfigResponse = useSelector(
     getValifyConfigSelector,
   );
-
-  // Camera Permission
-  const requestCameraPermission = async () => {
-    try {
-      const cameraPermissionStatus = await check(
-        Platform.OS === 'android'
-          ? PERMISSIONS.ANDROID.CAMERA
-          : PERMISSIONS.IOS.CAMERA,
-      );
-      if (cameraPermissionStatus === RESULTS.GRANTED) {
-        LoggerService.log('Camera permission already granted');
-      } else if (cameraPermissionStatus === RESULTS.DENIED) {
-        const requestResult = await request(
-          Platform.OS === 'android'
-            ? PERMISSIONS.ANDROID.CAMERA
-            : PERMISSIONS.IOS.CAMERA,
-        );
-        if (requestResult === RESULTS.GRANTED) {
-          LoggerService.log('Camera permission granted after request');
-        } else {
-          LoggerService.log('Camera permission denied after request');
-        }
-      } else {
-        LoggerService.log('Camera permission status:', cameraPermissionStatus);
-      }
-    } catch (error) {
-      console.error('Error requesting camera permission:', error);
-    }
-  };
 
   // Effects
   useEffect(() => {

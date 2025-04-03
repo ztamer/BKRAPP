@@ -16,7 +16,7 @@ import { useCurrentUser } from '../useCurrentUser';
 import { formatDateWithLocale } from '@/helpers/date-utils';
 import { OnboardingForms } from '@/enums/Workflows';
 
-const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
+const useOnboardingDataMapper = () => {
   const dispatch = useDispatch();
   const { isUserAuthenticated } = useCurrentUser();
 
@@ -249,24 +249,17 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     task?.data?.nbr_dependents,
   ]);
 
-  const handleCustomEvent = (eventName: string, data?: Record<string, any>) => {
-    if (data && eventName !== 'triggerTermsAndConditions')
-      setNewReceivedData(data);
-    if (customEvents?.[eventName]) customEvents[eventName](data);
-    else throw new Error(`No event handler for: ${eventName}`);
-  };
-
   return {
     loanRequestMapper,
     setLoanRequestMapper,
     newReceivedData,
+    setNewReceivedData,
     maritalStatus,
     setMaritalStatus,
     valifyMaritalStatus,
     setValifyMaritalStatus,
     addressData,
     setAddressData,
-    handleCustomEvent,
   };
 };
 
