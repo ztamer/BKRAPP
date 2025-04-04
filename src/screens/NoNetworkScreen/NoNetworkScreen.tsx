@@ -38,7 +38,7 @@ const NoNetworkScreen = ({
           dispatch(AuthModule.actions.whoAmiAction());
           setTimeout(() => {
             try {
-              if (route.params?.fromOnboarding) {
+              if (route.params.fromOnboarding) {
                 navigation
                   .getParent()
                   ?.getParent()

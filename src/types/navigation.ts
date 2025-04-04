@@ -18,7 +18,7 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
-  [Pages.NO_NETWORK]: NavigatorScreenParams<{ fromOnboarding?: boolean }>;
+  [Pages.NO_NETWORK]: { fromOnboarding?: boolean };
   [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.LOAN_SIMULATION_SCREEN]: {
