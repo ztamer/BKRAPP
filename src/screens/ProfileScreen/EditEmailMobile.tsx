@@ -135,20 +135,12 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   value={form.values?.phoneNumber}
                   onBlur={form.handleBlur('phoneNumber')}
                   errorMessage={form.errors?.phoneNumber}
+                  withShadow
                   customStyle={{
                     textContainer: [
                       borders.rounded_12,
                       gutters.paddingHorizontal_16,
-                      {
-                        borderWidth: 2,
-                        borderColor: 'rgba(0, 106, 115, 1)',
-                        shadowColor: '#006A73',
-                        backgroundColor: '#fff',
-                        shadowOffset: { width: 1, height: 1 },
-                        shadowOpacity: 0.4,
-                        shadowRadius: 20,
-                        elevation: 5,
-                      },
+                      borders.primary,
                     ],
                     text: [
                       fonts.size_16,
@@ -168,20 +160,12 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   value={form.values?.email}
                   onBlur={form.handleBlur('email')}
                   errorMessage={form.errors?.email}
+                  withShadow
                   customStyle={{
                     textContainer: [
                       borders.rounded_12,
+                      borders.primary,
                       gutters.paddingHorizontal_16,
-                      {
-                        borderWidth: 2,
-                        borderColor: 'rgba(0, 106, 115, 1)',
-                        shadowColor: '#006A73',
-                        backgroundColor: '#fff',
-                        shadowOffset: { width: 1, height: 1 },
-                        shadowOpacity: 0.4,
-                        shadowRadius: 20,
-                        elevation: 5,
-                      },
                     ],
                     text: [
                       fonts.size_16,

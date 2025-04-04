@@ -124,7 +124,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
 
   const renderEye: AccessoryRenderFunction = () => (
     <TouchableWithoutFeedback
-      hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
+      hitSlop={{ top: 10, bottom: 10, right: 10, left: 10 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={togglePassword}>
       <View>
@@ -172,6 +172,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
               onChangeText={(e: string) => {
                 setPassword(e);
               }}
+              withShadow
               value={password}
               rightAccessory={renderEye}
               textContentType={'password'}
@@ -180,16 +181,8 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
                 textContainer: [
                   borders.rounded_12,
                   gutters.paddingHorizontal_16,
-                  {
-                    borderWidth: 2,
-                    borderColor: 'rgba(0, 106, 115, 1)',
-                    shadowColor: '#006A73',
-                    backgroundColor: '#fff',
-                    shadowOffset: { width: 1, height: 1 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 20,
-                    elevation: 5,
-                  },
+                  borders.primary,
+                  { justifyContent: 'space-between' },
                 ],
                 text: [
                   fonts.size_16,
