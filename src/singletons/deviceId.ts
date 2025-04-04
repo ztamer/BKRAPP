@@ -1,8 +1,7 @@
-const createDeviceIdSingleton = (() => {
-  let deviceId = ''; // Encapsulated state
+const deviceIDSingleton = () => {
+  let deviceId = '';
 
   const getDeviceId = () => deviceId;
-
   const setDeviceId = (value: string) => {
     if (!(value && typeof value === 'string')) {
       throw new Error('setDeviceId: Provide a valid string value');
@@ -10,7 +9,7 @@ const createDeviceIdSingleton = (() => {
     deviceId = value;
   };
 
-  return () => ({ getDeviceId, setDeviceId }); // Always return the same instance
-})();
+  return { getDeviceId, setDeviceId };
+};
 
-export default createDeviceIdSingleton();
+export default deviceIDSingleton();
