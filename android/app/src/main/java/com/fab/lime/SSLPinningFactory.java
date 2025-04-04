@@ -6,11 +6,11 @@ import okhttp3.CertificatePinner;
 import okhttp3.OkHttpClient;
 
 public class SSLPinningFactory implements OkHttpClientFactory {
-    private static final String hostname = Boolean.parseBoolean(BuildConfig.ENABLE_SSL_PINNING) ? BuildConfig.HOSTNAME : "";
-    private static final String sha = Boolean.parseBoolean(BuildConfig.ENABLE_SSL_PINNING) ? BuildConfig.SHA : "";
+    private static final String hostname = Boolean.parseBoolean(BuildConfig.SEC_ON) ? BuildConfig.HOSTNAME : "";
+    private static final String sha = Boolean.parseBoolean(BuildConfig.SEC_ON) ? BuildConfig.SHA : "";
 
     public OkHttpClient createNewNetworkModuleClient() {
-      if(Boolean.parseBoolean(BuildConfig.ENABLE_SSL_PINNING)) {
+      if(Boolean.parseBoolean(BuildConfig.SEC_ON)) {
         CertificatePinner certificatePinner = new CertificatePinner.Builder()
           .add(hostname, sha)
           .build();
