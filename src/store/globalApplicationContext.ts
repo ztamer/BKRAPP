@@ -154,7 +154,11 @@ class GlobalApplicationContext
     if (response?.status === 502 || response?.message === 'Network Error') {
       this.globalState.getStore().dispatch(releaseNavigation());
       setTimeout(() => {
-        navigationRef.current?.navigate(Pages.NO_NETWORK);
+        navigationRef.current?.navigate(Pages.NO_NETWORK, {
+          fromOnboarding:
+            //@ts-ignore-next-line
+            navigationRef.current?.getCurrentRoute()?.params?.fromOnboarding,
+        });
       }, 500);
       return;
     }

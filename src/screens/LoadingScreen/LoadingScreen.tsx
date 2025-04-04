@@ -14,11 +14,13 @@ type LoadingScreenProps = StackScreenProps<
   Pages.SPLASH
 >;
 
-const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
+const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
   const { layout, gutters, backgrounds } = useTheme();
   const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
-  const { shouldNavigateToHome, finished } = useAutoNavigation();
+  const { shouldNavigateToHome, finished } = useAutoNavigation(
+    route.params?.fromReconnect,
+  );
   const isFocused = useIsFocused();
 
   useEffect(() => {
@@ -42,6 +44,9 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation }) => {
           screen: Navigator.HOME,
           params: {
             screen: Pages.NO_NETWORK,
+            params: {
+              fromOnboarding: true,
+            },
           },
         });
       }

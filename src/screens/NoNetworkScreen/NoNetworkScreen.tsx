@@ -18,7 +18,10 @@ import { useDispatch } from 'react-redux';
 
 const connectivityService = new ConnectivityService(globalApplicationContext);
 
-const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
+const NoNetworkScreen = ({
+  navigation,
+  route,
+}: AppScreenProps<Pages.NO_NETWORK>) => {
   const { t } = useTranslation('common');
   const { images, colors, gutters, layout, fonts } = useTheme();
   const { releaseNavigation } = useBlockNavigation(false);
@@ -35,6 +38,15 @@ const NoNetworkScreen = ({ navigation }: AppScreenProps<Pages.NO_NETWORK>) => {
           dispatch(AuthModule.actions.whoAmiAction());
           setTimeout(() => {
             try {
+              if (route.params?.fromOnboarding) {
+                navigation
+                  .getParent()
+                  ?.getParent()
+                  ?.navigate(Pages.SPLASH, { fromReconnect: true });
+
+                return;
+              }
+
               if (navigation.canGoBack()) {
                 navigation.goBack();
               } else {
