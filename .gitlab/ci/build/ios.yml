@@ -74,7 +74,7 @@
   SCHEME: 'FabMisr'
   NO_FLIPPER: 1
   RCT_NEW_ARCH_ENABLED: 0
-  XCODE_VERSION: '15_4'
+  XCODE_VERSION: '16_2'
 
 ios_build_dev:
   <<: *ios-build
