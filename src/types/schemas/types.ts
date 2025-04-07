@@ -1,5 +1,11 @@
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 import { MutableRefObject } from 'react';
+import {
+  ProcessErrorExitReason,
+  ProcessExceptionBusinessCode,
+} from './processErrors';
+import { SuccessScreenKey } from './processSuccess';
 
 type Role = {
   id: number;
@@ -162,3 +168,10 @@ export type ErrorResponse = {
 
 export type BottomSheetRefType =
   MutableRefObject<BottomSheetModalMethods | null> | null;
+
+export type FabTask = Task & {
+  businessCode?: ProcessExceptionBusinessCode;
+  exitReason?: ProcessErrorExitReason;
+  successScreen?: SuccessScreenKey;
+  message?: string;
+};

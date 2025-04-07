@@ -249,7 +249,6 @@ const EditAddress: FC<EditAddressProps> = ({
       setDefaultAreaState(undefined);
     }, 0);
   };
-
   const handlePoliceStationChange = (val: string, setFieldValue: any) => {
     setFieldValue('policeStation', val);
     setTimeout(() => {
@@ -277,6 +276,12 @@ const EditAddress: FC<EditAddressProps> = ({
           isValid,
           dirty,
         }) => {
+          const policeStationsList = citiesList?.find(
+            (city: any) =>
+              normalizeArabicString(city?.value?.trim()) ===
+              (normalizeArabicString(values.governorate.trim()) ||
+                normalizeArabicString(defaultGov?.trim())),
+          )?.areas;
           return (
             <View
               style={[
@@ -297,15 +302,7 @@ const EditAddress: FC<EditAddressProps> = ({
                 label={t('edit_address.area')}
                 placeholder={t('edit_address.default_select_placeholder')}
                 defaultValue={defaultAreaState}
-                optionList={
-                  citiesList?.find(
-                    (city: any) =>
-                      normalizeArabicString(city?.value) ===
-                        normalizeArabicString(values.governorate) ||
-                      normalizeArabicString(city?.value) ===
-                        normalizeArabicString(defaultGov),
-                  )?.areas
-                }
+                optionList={policeStationsList}
                 onChange={val =>
                   handlePoliceStationChange(val as string, setFieldValue)
                 }

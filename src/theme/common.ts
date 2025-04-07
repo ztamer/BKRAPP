@@ -115,6 +115,9 @@ const common = () => {
       width90: {
         width: '80%',
       },
+      borderPrimary: {
+        borderColor: '#006A73',
+      },
       borderSecondary: {
         borderColor: '#0D4261',
         borderWidth: 2,

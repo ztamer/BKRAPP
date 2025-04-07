@@ -5,6 +5,8 @@ import RNRestart from 'react-native-restart';
 import i18n from '../translations';
 import { CURRENCY } from '@/enums/Currencies';
 import { Languages } from '@/enums/Languages';
+import { LoggerService } from '@platform/rise-frontend-core';
+import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 
 const MOBILE_NUMBER_REGEX = /^01[0125][0-9]{8}$/;
 export const isIOS = Platform.OS === 'ios';
@@ -202,3 +204,31 @@ export function normalizeArabicString(value: unknown) {
     .replace(/[!.,?!٫؛؟٬]+/g, ' ')
     .trim();
 }
+
+export const requestCameraPermission = async () => {
+  try {
+    const cameraPermissionStatus = await check(
+      Platform.OS === 'android'
+        ? PERMISSIONS.ANDROID.CAMERA
+        : PERMISSIONS.IOS.CAMERA,
+    );
+    if (cameraPermissionStatus === RESULTS.GRANTED) {
+      LoggerService.log('Camera permission already granted');
+    } else if (cameraPermissionStatus === RESULTS.DENIED) {
+      const requestResult = await request(
+        Platform.OS === 'android'
+          ? PERMISSIONS.ANDROID.CAMERA
+          : PERMISSIONS.IOS.CAMERA,
+      );
+      if (requestResult === RESULTS.GRANTED) {
+        LoggerService.log('Camera permission granted after request');
+      } else {
+        LoggerService.log('Camera permission denied after request');
+      }
+    } else {
+      LoggerService.log('Camera permission status:', cameraPermissionStatus);
+    }
+  } catch (error) {
+    console.error('Error requesting camera permission:', error);
+  }
+};

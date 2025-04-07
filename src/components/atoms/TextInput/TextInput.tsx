@@ -156,6 +156,17 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
             props.isError && common.borderError,
             props.editable === false && [backgrounds.light, common.borderNone],
             { backgroundColor: 'white' },
+            props.withShadow &&
+              isFocused && {
+                borderWidth: 2,
+                borderColor: 'rgba(0, 106, 115, 1)',
+                shadowColor: '#006A73',
+                backgroundColor: '#fff',
+                shadowOffset: { width: 1, height: 1 },
+                shadowOpacity: 0.4,
+                shadowRadius: 20,
+                elevation: 5,
+              },
             props?.customStyle?.textContainer,
           ]}>
           {props.leftAccessory && props.leftAccessory(20)}
@@ -173,6 +184,11 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               secureTextEntry={props.secureTextEntry}
               blurOnSubmit={props.blurOnSubmit}
               multiline={props.multiline}
+              style={[
+                fonts.semiBold,
+                { color: '#2C2C2C' },
+                props?.customStyle?.text,
+              ]}
               textAlignVertical={props.multiline ? 'top' : 'center'}
               {...(props.multiline && { numberOfLines: 5 })}
             />

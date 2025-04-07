@@ -10,6 +10,7 @@ import {
 } from '@platform/rise-frontend-core';
 import {
   AuthModule,
+  BusinessProcessModule,
   CommonModule,
   CustomModule,
   MainModule,
@@ -29,6 +30,7 @@ import { ErrorMessagePayload } from './localStore/alertStore/types';
 import { storage } from '@/App';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
+import { releaseNavigation } from './localStore/navigationStore/action';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -150,7 +152,14 @@ class GlobalApplicationContext
     }
 
     if (response?.status === 502 || response?.message === 'Network Error') {
-      navigationRef.current?.navigate(Pages.NO_NETWORK);
+      this.globalState.getStore().dispatch(releaseNavigation());
+      setTimeout(() => {
+        navigationRef.current?.navigate(Pages.NO_NETWORK, {
+          fromOnboarding:
+            //@ts-ignore-next-line
+            navigationRef.current?.getCurrentRoute()?.params?.fromOnboarding,
+        });
+      }, 500);
       return;
     }
 
@@ -179,6 +188,12 @@ class GlobalApplicationContext
     if (response?.data && !('remainingAttempts' in (response.data as object))) {
       //if other error (exp.500) hide otp modal to show alert
       this.globalState.getStore().dispatch(toggleOtpModalAction(false));
+      //also set BP loading to false
+      this.globalState
+        .getStore()
+        .dispatch(
+          BusinessProcessModule.actions.continueProcessFailedAction({}),
+        );
 
       data.message =
         responseMessage || 'Something went wrong, please try again later';
