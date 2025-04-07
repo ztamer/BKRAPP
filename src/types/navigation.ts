@@ -18,7 +18,7 @@ export type ApplicationStackParamList = {
   [Pages.PASSCODE_SCREEN]: undefined;
   [Pages.DEPENDENT_DETAILS_SCREEN]: undefined;
   [Pages.HOME_SCREEN]: undefined;
-  [Pages.NO_NETWORK]: undefined;
+  [Pages.NO_NETWORK]: { fromOnboarding?: boolean };
   [Pages.PROCESS_ERROR]: IProcessErrorScreenProps;
   [Pages.MERCHANT_LIST]: { merchantCategory: IMerchantType };
   [Pages.LOAN_SIMULATION_SCREEN]: {
@@ -51,7 +51,7 @@ export type OnboardingFeedbackStackParamList = {
 };
 
 export type OnboardingStackParamList = {
-  [Pages.SPLASH]: undefined;
+  [Pages.SPLASH]: { fromReconnect?: boolean };
   [Pages.TIPS_SCREEN]: undefined;
   [Navigator.APP]: undefined;
 };

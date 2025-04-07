@@ -11,7 +11,6 @@ import React, {
 } from 'react';
 import WebView from 'react-native-webview';
 import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
-import i18n from 'i18next';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
 import globalApplicationContext from '@/store/globalApplicationContext';
@@ -28,6 +27,7 @@ interface Props {
   submission?: any;
   onCustomEvent?: any;
   setWebViewHeight?: (data: any) => void;
+  selectedLanguage?: string;
   bgColor?: string;
 }
 
@@ -37,6 +37,7 @@ const FormIo: FunctionComponent<Props> = ({
   submission,
   onCustomEvent,
   setWebViewHeight,
+  selectedLanguage = 'en',
   bgColor = '#F8FCFC',
 }) => {
   const runFirst = `
@@ -46,7 +47,7 @@ const FormIo: FunctionComponent<Props> = ({
   };
   window.formioData = ${JSON.stringify(taskForm)}
   window.submission = ${JSON.stringify(submission ?? { data: {} })}
-  window.languageParam = '${i18n.language}'
+  window.languageParam = '${selectedLanguage}'
   window.enParam = ${JSON.stringify(formioEn)}
   window.arParam = ${JSON.stringify(formioAr)}
   window.formioBaseUrl = ${JSON.stringify(env.GATEWAY_URL)};
@@ -204,5 +205,6 @@ export default memo(FormIo, (prev, curr) =>
   curr.taskForm.name === OnboardingForms.PAYMENT_PLAN
     ? false
     : _.isEqual(prev.taskForm, curr.taskForm) &&
-      _.isEqual(prev.submission?.data, curr.submission?.data),
+      _.isEqual(prev.submission?.data, curr.submission?.data) &&
+      prev.selectedLanguage === curr.selectedLanguage,
 );

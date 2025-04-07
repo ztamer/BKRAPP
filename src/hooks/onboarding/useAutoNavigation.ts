@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useCurrentUser } from '../useCurrentUser';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
 
-const useAutoNavigation = () => {
+const useAutoNavigation = (resetGetForm?: boolean) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const { isUserAuthenticated } = useCurrentUser();
@@ -33,6 +33,18 @@ const useAutoNavigation = () => {
     parsedForm.key !== OnboardingForms.ENHANCE_LOAN &&
     parsedForm.key !== OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS &&
     task?.status !== 'OPENED';
+
+  useEffect(() => {
+    if (!resetGetForm) {
+      return;
+    }
+    hasNavigated.current = false;
+    setFinished(false);
+    setShouldNavigateToHome(false);
+
+    getActiveLoanForm();
+    dispatch(getCalculatorConfigAction('EDUCATION_LOAN', false));
+  }, [resetGetForm]);
 
   useEffect(() => {
     if (!getFormError) {

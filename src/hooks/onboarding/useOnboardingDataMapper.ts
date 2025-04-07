@@ -16,7 +16,7 @@ import { useCurrentUser } from '../useCurrentUser';
 import { formatDateWithLocale } from '@/helpers/date-utils';
 import { OnboardingForms } from '@/enums/Workflows';
 
-const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
+const useOnboardingDataMapper = () => {
   const dispatch = useDispatch();
   const { isUserAuthenticated } = useCurrentUser();
 
@@ -53,6 +53,8 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         currentOnboardingStep === OnboardingForms.VALIFY_FORM
           ? valifyMaritalStatus
           : task?.data?.form_marital_status || '',
+      form_updated_marital_status:
+        task?.data?.form_updated_marital_status || '',
       form_email:
         newReceivedData?.data?.form_email || task?.data?.form_email || '',
       ...(task?.data?.form_age
@@ -77,6 +79,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
       ...(task?.data?.form_police_station
         ? { form_police_station: task?.data?.form_police_station }
         : {}),
+      ...(addressData || {}),
       school_fees: Math.min(
         Number(
           newReceivedData?.data?.school_fees ??
@@ -114,6 +117,7 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
         !!task?.data?.form_updated_street ||
         !!task?.data?.form_updated_governorate ||
         !!task?.data?.form_updated_police_station,
+      nbr_dependents: task?.data?.nbr_dependents || 0,
     });
   }, [
     levelDetails,
@@ -245,24 +249,17 @@ const useOnboardingDataMapper = (customEvents?: Record<string, any>) => {
     task?.data?.nbr_dependents,
   ]);
 
-  const handleCustomEvent = (eventName: string, data?: Record<string, any>) => {
-    if (data && eventName !== 'triggerTermsAndConditions')
-      setNewReceivedData(data);
-    if (customEvents?.[eventName]) customEvents[eventName](data);
-    else throw new Error(`No event handler for: ${eventName}`);
-  };
-
   return {
     loanRequestMapper,
     setLoanRequestMapper,
     newReceivedData,
+    setNewReceivedData,
     maritalStatus,
     setMaritalStatus,
     valifyMaritalStatus,
     setValifyMaritalStatus,
     addressData,
     setAddressData,
-    handleCustomEvent,
   };
 };
 

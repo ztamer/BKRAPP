@@ -9,6 +9,7 @@ import * as PaymentCardsModule from './paymentCards';
 import * as AuthLocalModule from './authLocalStore';
 import * as NotificationsModule from './notificationStore';
 import * as FeedbackModule from './feedback';
+import * as NavigationModule from './navigationStore';
 
 export {
   ChallengeModule,
@@ -22,4 +23,5 @@ export {
   AuthLocalModule,
   NotificationsModule,
   FeedbackModule,
+  NavigationModule,
 };

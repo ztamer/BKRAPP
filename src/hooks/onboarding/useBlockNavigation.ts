@@ -1,8 +1,7 @@
 import { ErrorMsgTypes } from '@/enums/CustomToast';
-import { AlertModule } from '@/store/localStore';
+import { AlertModule, NavigationModule } from '@/store/localStore';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import useTimeout from '../useTimeout';
 import { useTranslation } from 'react-i18next';
 
@@ -17,12 +16,16 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
   const setTimeout = useTimeout();
   const { t } = useTranslation('common');
 
-  const [blockGoingBack, setBlockGoingBack] = useState(true);
+  const isNavigationBlocked = useSelector(
+    NavigationModule.selectors.getIsNavigationBlocked,
+  );
+
+  const isBlocked = isNavigationBlocked || allowDefaultBlocking;
 
   useFocusEffect(() => {
     lastEvent?.();
     const unsubscribe = navigation.addListener('beforeRemove', e => {
-      if (!(allowDefaultBlocking && blockGoingBack)) {
+      if (!isBlocked) {
         return;
       }
 
@@ -45,19 +48,20 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
 
   const blockNavigation = () => {
     setTimeout(() => {
-      setBlockGoingBack(true);
+      dispatch(NavigationModule.actions.blockNavigation());
     }, 1500);
   };
 
   const releaseNavigation = () => {
     setTimeout(() => {
-      setBlockGoingBack(false);
+      dispatch(NavigationModule.actions.releaseNavigation());
     }, 300);
   };
 
   return {
     blockNavigation,
     releaseNavigation,
+    isBlocked,
   };
 };
 

@@ -44,7 +44,7 @@ const PaymentSummary = ({
     isEarlySettlement,
     selectedEarlySettlementDetails,
     loanFees,
-    hasOverdueFees,
+    // hasOverdueFees,
     totalAmountWithoutFees,
   } = useLoanInstallments();
   const { t } = useTranslation(['loan', 'common']);
@@ -61,12 +61,13 @@ const PaymentSummary = ({
   const Wrapper = scrollable ? ScrollView : View;
 
   const totalAmountIncludingFees = (() => {
-    let total =
+    const total =
       (loanFees !== null && loanFees !== undefined ? loanFees : 0) +
       (paymentAmount ? Number(paymentAmount) : totalAmountWithoutFees);
-    if (hasOverdueFees && overdueFees !== null) {
-      total += overdueFees;
-    }
+    // TODO : This might be added later
+    // if (hasOverdueFees && overdueFees !== null) {
+    //   total += overdueFees;
+    // }
     return total;
   })();
 

@@ -1,5 +1,5 @@
 diff --git a/node_modules/@platform/rise-frontend-core/lib/index.esm.js b/node_modules/@platform/rise-frontend-core/lib/index.esm.js
-index 28c722c..c3ec7c8 100644
+index 28c722c..006f0e5 100644
 --- a/node_modules/@platform/rise-frontend-core/lib/index.esm.js
 +++ b/node_modules/@platform/rise-frontend-core/lib/index.esm.js
 @@ -98,8 +98,11 @@ class ApiService {
@@ -24,8 +24,8 @@ index 28c722c..c3ec7c8 100644
 -        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (this.getDeviceDataAsString() &&
 -            this.getChannel() === 'MOB' && { 'X-Device-Id': this.getDeviceDataAsString() })), (this.getAppVersion() &&
 +    async getHeaders() {
-+        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.getDeviceDataAsString() &&
-+            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.getDeviceDataAsString() })), (this.getAppVersion() &&
++        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.applicationContext.getDeviceDataAsString() &&
++            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.applicationContext.getDeviceDataAsString() })), (this.getAppVersion() &&
              this.getChannel() === 'MOB' && { 'X-App-Version-Key': this.getAppVersion() }));
          if (this.getAuthToken()) {
              headers.Authorization = this.getAuthToken();
@@ -52,7 +52,7 @@ index 28c722c..c3ec7c8 100644
  // Create a default Application Context in case no override was made in the UI project
  const defaultApplicationContext = new ApplicationContext();
 diff --git a/node_modules/@platform/rise-frontend-core/lib/index.js b/node_modules/@platform/rise-frontend-core/lib/index.js
-index 4b11d04..b1a4a5b 100644
+index 4b11d04..f09cf42 100644
 --- a/node_modules/@platform/rise-frontend-core/lib/index.js
 +++ b/node_modules/@platform/rise-frontend-core/lib/index.js
 @@ -126,8 +126,11 @@ class ApiService {
@@ -77,8 +77,8 @@ index 4b11d04..b1a4a5b 100644
 -        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (this.getDeviceDataAsString() &&
 -            this.getChannel() === 'MOB' && { 'X-Device-Id': this.getDeviceDataAsString() })), (this.getAppVersion() &&
 +    async getHeaders() {
-+        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.getDeviceDataAsString() &&
-+            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.getDeviceDataAsString() })), (this.getAppVersion() &&
++        const headers = Object.assign(Object.assign(Object.assign({ 'Accept-Language': this.getCurrentLanguage() }, (this.getChannel() === 'MOB' && { 'User-Agent': this.getUserAgent() })), (await this.applicationContext.getDeviceDataAsString() &&
++            this.getChannel() === 'MOB' && { 'X-Device-Id': await this.applicationContext.getDeviceDataAsString() })), (this.getAppVersion() &&
              this.getChannel() === 'MOB' && { 'X-App-Version-Key': this.getAppVersion() }));
          if (this.getAuthToken()) {
              headers.Authorization = this.getAuthToken();

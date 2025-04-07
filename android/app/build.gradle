@@ -85,8 +85,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        buildConfigField "String", "HOSTNAME", "\"${System.getenv('HOSTNAME') ?: 'default.hostname.com'}\""
-        buildConfigField "String", "SHA", "\"${System.getenv('SHA') ?: 'default_sha_value'}\""
+        buildConfigField "String", "HOSTNAME", "\"${System.getenv('HOSTNAME') ?: ''}\""
+        buildConfigField "String", "SHA", "\"${System.getenv('SHA') ?: ''}\""
     }
     signingConfigs {
         debug {
