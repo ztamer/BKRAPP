@@ -39,6 +39,7 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import useHandleBiometrics from '@/hooks/useHandleBiometrics';
 import { getOffersAction } from '@/store/localStore/lookups/action';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
+import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -51,6 +52,7 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { isUserAuthenticated, isAuthLoading } = useCurrentUser();
   useNetworkConnectivity();
   useHandleBiometrics();
+  useBackgroundAuth(true);
 
   const scrollRef = useRef<AnimatedScrollView>(null);
 
