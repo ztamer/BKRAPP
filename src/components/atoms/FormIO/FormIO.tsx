@@ -20,6 +20,7 @@ import { downloadPdf } from '@/services/downloadFile';
 import * as env from '../../../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 import { OnboardingForms } from '@/enums/Workflows';
+import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 
 interface Props {
   taskForm?: any;
@@ -40,6 +41,8 @@ const FormIo: FunctionComponent<Props> = ({
   selectedLanguage = 'en',
   bgColor = '#F8FCFC',
 }) => {
+  const { setShouldTriggerAuth } = useBackgroundAuth();
+
   const runFirst = `
   window.formIoPluginProperties = ${
     // eslint-disable-next-line @typescript-eslint/restrict-template-expressions,@typescript-eslint/unbound-method
@@ -163,6 +166,9 @@ const FormIo: FunctionComponent<Props> = ({
               break;
             case 'maritalStatusBottomSheet':
               onCustomEvent(receivedData?.eventType, receivedData?.data);
+              break;
+            case 'suppressBiometric':
+              setShouldTriggerAuth(false);
               break;
 
             default:

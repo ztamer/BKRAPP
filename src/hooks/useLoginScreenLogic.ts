@@ -16,12 +16,14 @@ import { AppScreenProps } from '@/types/navigation';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
 import { startLocalFingerPrintAction } from '@/store/localStore/authLocalStore/action';
+import useBackgroundAuth from './useBackgroundAuth';
 
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
   const navigation = useNavigation<AppScreenProps<any>['navigation']>();
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
   const { isUserAuthenticated } = useCurrentUser();
+  const { setShouldTriggerAuth } = useBackgroundAuth();
 
   const path = useSelector(AuthModule.selectors.getKeycloakProcessSelector);
   const logoutUrl = useSelector(AuthModule.selectors.getLogoutUrl);
@@ -38,6 +40,7 @@ export function useLoginScreenLogic() {
   useEffect(() => {
     const openLogoutBrowse = async () => {
       if (logoutUrl?.redirectUrl) {
+        setShouldTriggerAuth(false);
         await WebBrowser.openAuthSessionAsync(
           logoutUrl?.redirectUrl as string,
           null,
@@ -55,6 +58,7 @@ export function useLoginScreenLogic() {
   }, [logoutUrl]);
 
   useEffect(() => {
+    setShouldTriggerAuth(false);
     openLink();
   }, [isUserAuthenticated, path, path?.redirectUrl, dispatch]);
 

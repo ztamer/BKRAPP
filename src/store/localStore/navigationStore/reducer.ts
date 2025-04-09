@@ -4,7 +4,7 @@ import { AnyAction } from 'redux';
 import { BLOCK_NAVIGATION, RELEASE_NAVIGATION } from './constants';
 
 const initialState: { blockNavigation: boolean } = {
-  blockNavigation: false,
+  blockNavigation: true,
 };
 
 export const navigationReducer = produce(
