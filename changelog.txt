@@ -1,2 +1,103 @@
-## 1.0.64 (2025-02-28)
-
+Permission denied, please try again.\r
+Permission denied, please try again.\r
+git@gitlab.proxym-group.net: Permission denied (publickey,password).\r
+fatal: Could not read from remote repository.
+Please make sure you have the correct access rights
+and the repository exists.
+    at getFinalError (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/return/final-error.js:6:9)
+    at makeError (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/return/result.js:108:16)
+    at getAsyncResult (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/methods/main-async.js:167:4)
+    at handlePromise (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/methods/main-async.js:150:17)
+    at async getBranches (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/git.js:69:11)
+    at async default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/branches/expand.js:6:23)
+    at async default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/branches/index.js:14:26)
+    at async run (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/index.js:68:22)
+    at async Module.default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/index.js:278:22)
+    at async default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/cli.js:55:5) {
+  shortMessage: 'Command failed with exit code 128: git ls-remote --heads "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"',
+  command: 'git ls-remote --heads ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git',
+  escapedCommand: 'git ls-remote --heads "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"',
+  cwd: 'C:\\Projects\\fabmisr-digital-solution-mobile',
+  durationMs: 361.2328,
+  failed: true,
+  timedOut: false,
+  isCanceled: false,
+  isGracefullyCanceled: false,
+  isTerminated: false,
+  isMaxBuffer: false,
+  isForcefullyTerminated: false,
+  exitCode: 128,
+  stdout: '',
+  stderr: 'Permission denied, please try again.\r\n' +
+    'Permission denied, please try again.\r\n' +
+    'git@gitlab.proxym-group.net: Permission denied (publickey,password).\r\n' +
+    'fatal: Could not read from remote repository.\n' +
+    '\n' +
+    'Please make sure you have the correct access rights\n' +
+    'and the repository exists.',
+  stdio: [
+    undefined,
+    '',
+    'Permission denied, please try again.\r\n' +
+      'Permission denied, please try again.\r\n' +
+      'git@gitlab.proxym-group.net: Permission denied (publickey,password).\r\n' +
+      'fatal: Could not read from remote repository.\n' +
+      '\n' +
+      'Please make sure you have the correct access rights\n' +
+      'and the repository exists.'
+  ],
+  ipcOutput: [],
+  pipedFrom: []
+}
+ExecaError: Command failed with exit code 128: git ls-remote --heads "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"
+Permission denied, please try again.\r
+Permission denied, please try again.\r
+git@gitlab.proxym-group.net: Permission denied (publickey,password).\r
+fatal: Could not read from remote repository.
+Please make sure you have the correct access rights
+and the repository exists.
+    at getFinalError [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/return/final-error.js:6:9[90m)[39m
+    at makeError [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/return/result.js:108:16[90m)[39m
+    at getAsyncResult [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/methods/main-async.js:167:4[90m)[39m
+    at handlePromise [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/methods/main-async.js:150:17[90m)[39m
+    at async getBranches [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/git.js:69:11[90m)[39m
+    at async default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/branches/expand.js:6:23[90m)[39m
+    at async default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/branches/index.js:14:26[90m)[39m
+    at async run [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/index.js:68:22[90m)[39m
+    at async Module.default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/index.js:278:22[90m)[39m
+    at async default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/cli.js:55:5[90m)[39m {
+  shortMessage: [32m'Command failed with exit code 128: git ls-remote --heads "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"'[39m,
+  command: [32m'git ls-remote --heads ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git'[39m,
+  escapedCommand: [32m'git ls-remote --heads "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"'[39m,
+  cwd: [32m'C:\\Projects\\fabmisr-digital-solution-mobile'[39m,
+  durationMs: [33m361.2328[39m,
+  failed: [33mtrue[39m,
+  timedOut: [33mfalse[39m,
+  isCanceled: [33mfalse[39m,
+  isGracefullyCanceled: [33mfalse[39m,
+  isTerminated: [33mfalse[39m,
+  isMaxBuffer: [33mfalse[39m,
+  isForcefullyTerminated: [33mfalse[39m,
+  exitCode: [33m128[39m,
+  stdout: [32m''[39m,
+  stderr: [32m'Permission denied, please try again.\r\n'[39m +
+    [32m'Permission denied, please try again.\r\n'[39m +
+    [32m'git@gitlab.proxym-group.net: Permission denied (publickey,password).\r\n'[39m +
+    [32m'fatal: Could not read from remote repository.\n'[39m +
+    [32m'\n'[39m +
+    [32m'Please make sure you have the correct access rights\n'[39m +
+    [32m'and the repository exists.'[39m,
+  stdio: [
+    [90mundefined[39m,
+    [32m''[39m,
+    [32m'Permission denied, please try again.\r\n'[39m +
+      [32m'Permission denied, please try again.\r\n'[39m +
+      [32m'git@gitlab.proxym-group.net: Permission denied (publickey,password).\r\n'[39m +
+      [32m'fatal: Could not read from remote repository.\n'[39m +
+      [32m'\n'[39m +
+      [32m'Please make sure you have the correct access rights\n'[39m +
+      [32m'and the repository exists.'[39m
+  ],
+  ipcOutput: [],
+  pipedFrom: []
+}
