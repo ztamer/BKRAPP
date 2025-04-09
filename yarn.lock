@@ -4832,11 +4832,6 @@ color@^4.2.3:
     color-convert "^2.0.1"
     color-string "^1.9.0"
 
-colord@2.9.2:
-  version "2.9.2"
-  resolved "https://repos.proxym-group.net/repository/npm-group/colord/-/colord-2.9.2.tgz#25e2bacbbaa65991422c07ea209e2089428effb1"
-  integrity sha512-Uqbg+J445nc1TKn4FoDPS6ZZqAvEDnwrH42yo8B40JSOgSLxMZ/gt3h4nmCtPLQeXhjJJkqBx7SCY35WnIixaQ==
-
 colorette@^1.0.7:
   version "1.4.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/colorette/-/colorette-1.4.0.tgz"
@@ -11090,10 +11085,10 @@ rc@^1.2.8, rc@~1.2.7:
     minimist "^1.2.0"
     strip-json-comments "~2.0.1"
 
-react-compiler-runtime@^19.0.0-beta-e552027-20250112:
-  version "19.0.0-beta-e552027-20250112"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-compiler-runtime/-/react-compiler-runtime-19.0.0-beta-e552027-20250112.tgz#b793eabcf7a4a7861d45becceb7b9bac13eb75d2"
-  integrity sha512-GEeaCTe9UsEbNop0f6EAljFd82PvB3YCiZZPrxP0LbG0DVA5K4mOJ2D0zRpkxad/rCsT1SUo1KjBHSorRIdQug==
+react-compiler-runtime@^19.0.0-beta-e993439-20250405:
+  version "19.0.0-beta-e993439-20250405"
+  resolved "https://repos.proxym-group.net/repository/npm-group/react-compiler-runtime/-/react-compiler-runtime-19.0.0-beta-e993439-20250405.tgz#bf41937642ef0c32fc1571e2e26a5637a6682199"
+  integrity sha512-uTvtVgJR21Xy7XAthYbC3R9V00V/U7xP3BWrwpSvcmHgtar8+TweghRIankQJLps/g7HIYxy+dnXCGBy0cKv5w==
 
 react-devtools-core@^4.27.2:
   version "4.28.5"
@@ -11305,13 +11300,6 @@ react-native-screenguard@1.0.0:
   version "1.0.0"
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-screenguard/-/react-native-screenguard-1.0.0.tgz#416344eac38317c61e6e0620a7f899bb1ec12265"
   integrity sha512-fqtoJI8TxszKqrntnHW48EMb4gNVA9VCAg5UG1FcIXEyv2W70kWoMxRRFoWuCRYlBWSAWqiXO+R6Xfk/0um0cw==
-
-react-native-shadow-2@^7.1.0:
-  version "7.1.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-shadow-2/-/react-native-shadow-2-7.1.0.tgz#c0457c905c6db3c46b6ce7c14106cbdd9703c64e"
-  integrity sha512-Ph7/E8XuM7QQJ0fNTPC0Xp+8ezntVnCF0XnOQBvmQIDTrYLq/fzQSOdqTC4dzs+pXtZ7Yis2ewjVaDc5URUCAg==
-  dependencies:
-    colord "2.9.2"
 
 react-native-svg-transformer@^1.1.0:
   version "1.4.0"
@@ -12905,13 +12893,6 @@ to-regex-range@^5.0.1:
   integrity sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==
   dependencies:
     is-number "^7.0.0"
-
-toggle-switch-react-native@^3.3.0:
-  version "3.3.0"
-  resolved "https://repos.proxym-group.net/repository/npm-group/toggle-switch-react-native/-/toggle-switch-react-native-3.3.0.tgz"
-  integrity sha512-DE0UjTOvUpUXjrRjF5r06dqzp/XrbDvJ6hYAwTp6ZgNrxn5Z7bDqe9Rs7axaRbWr7MXe5FdSGkCmfmK6tL7esw==
-  dependencies:
-    prop-types "^15.5.7"
 
 toidentifier@1.0.1:
   version "1.0.1"
