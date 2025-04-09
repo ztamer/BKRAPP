@@ -22,78 +22,79 @@ const freeRaspConfig = {
   isProd: true,
 };
 
-const freeRaspActions = (
-  setIsJailBroken: Dispatch<SetStateAction<boolean>>,
-) => ({
-  // Android & iOS
-  privilegedAccess: () => {
-    LoggerService.debug('privilegedAccess');
-    setIsJailBroken(true);
-  },
-  // Android & iOS
-  debug: () => {
-    LoggerService.debug('debug');
-    setIsJailBroken(true);
-  },
-  // Android & iOS
-  simulator: () => {
-    LoggerService.debug('simulator');
-    setIsJailBroken(true);
-  },
-  // Android & iOS
-  appIntegrity: () => {
-    LoggerService.debug('appIntegrity');
-    setIsJailBroken(true);
-  },
-  // // Android & iOS
-  // // commented because we didn't publish yet in official stores
-  // unofficialStore: () => {
-  //   LoggerService.debug('unofficialStore');
-  //   setIsJailBroken(true);
-  // },
-  // Android & iOS
-  hooks: () => {
-    LoggerService.debug('hooks');
-    setIsJailBroken(true);
-  },
-  // Android & iOS
-  deviceBinding: () => {
-    LoggerService.debug('deviceBinding');
-    setIsJailBroken(true);
-  },
-  // iOS only
-  deviceID: () => {
-    LoggerService.debug('deviceID');
-    setIsJailBroken(true);
-  },
-  // Android only
-  obfuscationIssues: () => {
-    LoggerService.debug('obfuscationIssues');
-    setIsJailBroken(true);
-  },
-  // Android only
-  devMode: () => {
-    LoggerService.debug('devMode');
-    setIsJailBroken(true);
-  },
-  // Android only
-  adbEnabled: () => {
-    LoggerService.debug('adbEnabled');
-    setIsJailBroken(true);
-  },
-});
+const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
+  Config.DISABLE_ALL_SECURITY === 'true'
+    ? {}
+    : {
+        // Android & iOS
+        privilegedAccess: () => {
+          LoggerService.debug('privilegedAccess');
+          setIsJailBroken(true);
+        },
+        // Android & iOS
+        debug: () => {
+          LoggerService.debug('debug');
+          setIsJailBroken(true);
+        },
+        // Android & iOS
+        simulator: () => {
+          LoggerService.debug('simulator');
+          setIsJailBroken(true);
+        },
+        // Android & iOS
+        appIntegrity: () => {
+          LoggerService.debug('appIntegrity');
+          setIsJailBroken(true);
+        },
+        // // Android & iOS
+        // // commented because we didn't publish yet in official stores
+        // unofficialStore: () => {
+        //   LoggerService.debug('unofficialStore');
+        //   setIsJailBroken(true);
+        // },
+        // Android & iOS
+        hooks: () => {
+          LoggerService.debug('hooks');
+          setIsJailBroken(true);
+        },
+        // Android & iOS
+        deviceBinding: () => {
+          LoggerService.debug('deviceBinding');
+          setIsJailBroken(true);
+        },
+        // iOS only
+        deviceID: () => {
+          LoggerService.debug('deviceID');
+          setIsJailBroken(true);
+        },
+        // Android only
+        obfuscationIssues: () => {
+          LoggerService.debug('obfuscationIssues');
+          setIsJailBroken(true);
+        },
+        // Android only
+        devMode: () => {
+          LoggerService.debug('devMode');
+          setIsJailBroken(true);
+        },
+        // Android only
+        adbEnabled: () => {
+          LoggerService.debug('adbEnabled');
+          setIsJailBroken(true);
+        },
+      };
 
 const configureScreenShotAndroid = () => {
-  if (isIOS) {
-    return;
-  }
+  if (Config.DISABLE_ALL_SECURITY === 'true') return;
+  if (isIOS) return;
+
   FlagSecure.activate();
 };
 
 const configureScreenShotIOS = () => {
-  if (!isIOS) {
-    return;
-  }
+  if (Config.DISABLE_ALL_SECURITY === 'true') return;
+  if (!isIOS) return;
+
   ScreenGuardModule.register({
     backgroundColor: '#C3D72D',
     timeAfterResume: 2000,
@@ -114,9 +115,8 @@ interface RootCheckResult {
 const configureJailBreak = async () => {
   let isJailBroken = false;
 
-  if (Config.SEC_ON !== 'true') {
-    return false;
-  }
+  if (Config.SEC_ON !== 'true') return false;
+  if (Config.DISABLE_ALL_SECURITY === 'true') return false;
 
   try {
     // is this device JailBroken on iOS/Android?

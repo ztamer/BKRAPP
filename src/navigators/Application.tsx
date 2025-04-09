@@ -15,6 +15,7 @@ import {
   freeRaspConfig,
 } from '@/helpers/security-utils';
 import { useFreeRasp } from 'freerasp-react-native';
+import Config from 'react-native-config';
 
 configureScreenShotIOS();
 
@@ -46,7 +47,7 @@ function ApplicationNavigator() {
     routeName.current = navigationRef?.current?.getCurrentRoute()?.name ?? '';
   };
 
-  if (isJailBroken) {
+  if (isJailBroken && Config.DISABLE_ALL_SECURITY !== 'true') {
     return <JailBreakScreen />;
   }
 
