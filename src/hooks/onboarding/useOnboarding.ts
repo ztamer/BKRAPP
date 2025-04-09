@@ -36,7 +36,7 @@ const useOnboarding = (
 
   const { customEvents, ...constants } =
     useOnboardingConstants(setLoanRequestMapper);
-  const { releaseNavigation, isBlocked } = useBlockNavigation(
+  const { releaseNavigation, blocked } = useBlockNavigation(
     constants.defaultBlockNabigationCondition,
   );
 
@@ -57,17 +57,19 @@ const useOnboarding = (
       currentOnboardingStep &&
       currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
     ) {
-      navigation.getParent()?.setOptions({
-        tabBarStyle: {
-          display: 'none',
-        },
-      });
+      setTimeout(() => {
+        navigation.getParent()?.setOptions({
+          tabBarStyle: {
+            display: 'none',
+          },
+        });
+      }, 300);
     }
   }, [navigation, currentOnboardingStep]);
 
   useEffect(() => {
     const showTab = navigation.addListener('beforeRemove', () => {
-      if (isBlocked) {
+      if (blocked) {
         return;
       }
       navigation.getParent()?.setOptions({

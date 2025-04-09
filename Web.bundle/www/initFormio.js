@@ -168,6 +168,15 @@ function setupFormListeners(form) {
       }));
     }
   });
+
+  form.on('suppressBiometric', function (data) {
+    if (window.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        eventType: 'suppressBiometric',
+        data
+      }));
+    }
+  });
 }
 
 window.onload = function () {

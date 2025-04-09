@@ -4,6 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import useTimeout from '../useTimeout';
 import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
 
 //TODO: use ref instead
 // eslint-disable-next-line no-var
@@ -20,12 +21,18 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
     NavigationModule.selectors.getIsNavigationBlocked,
   );
 
-  const isBlocked = isNavigationBlocked || allowDefaultBlocking;
+  useEffect(() => {
+    if (allowDefaultBlocking) {
+      dispatch(NavigationModule.actions.blockNavigation());
+    } else {
+      dispatch(NavigationModule.actions.releaseNavigation());
+    }
+  }, [allowDefaultBlocking]);
 
   useFocusEffect(() => {
     lastEvent?.();
     const unsubscribe = navigation.addListener('beforeRemove', e => {
-      if (!isBlocked) {
+      if (!isNavigationBlocked) {
         return;
       }
 
@@ -39,8 +46,10 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
           isBottomSheet: true,
         }),
       );
+
+      lastEvent = unsubscribe;
     });
-    lastEvent = unsubscribe;
+
     return () => {
       unsubscribe();
     };
@@ -61,7 +70,7 @@ const useBlockNavigation = (allowDefaultBlocking = false) => {
   return {
     blockNavigation,
     releaseNavigation,
-    isBlocked,
+    blocked: isNavigationBlocked || allowDefaultBlocking,
   };
 };
 

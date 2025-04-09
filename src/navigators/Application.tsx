@@ -15,14 +15,12 @@ import {
   freeRaspConfig,
 } from '@/helpers/security-utils';
 import { useFreeRasp } from 'freerasp-react-native';
-// import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 
 configureScreenShotIOS();
 
 function ApplicationNavigator() {
   const { navigationTheme } = useTheme();
   useCurrentUser(true); //used to logout on init
-  // useBackgroundAuth();
 
   const [isJailBroken, setIsJailBroken] = useState(false);
 
