@@ -110,7 +110,8 @@
     "redux": "^4.0.5",
     "redux-devtools-extension": "^2.13.8",
     "redux-saga": "^1.2.2",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "toggle-switch-react-native": "^3.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
@@ -187,5 +188,6 @@
     "hooks": {
       "prepare-commit-msg": "exec < /dev/tty && npx cz --hook || true"
     }
-  }
+  },
+  "packageManager": "yarn@1.22.22"
 }
