@@ -65,7 +65,7 @@ public class MainApplication extends Application implements ReactApplication {
       DefaultNewArchitectureEntryPoint.load();
     }
     ReactNativeFlipper.initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-    if(Boolean.parseBoolean(BuildConfig.SEC_ON) && false) {
+    if(Boolean.parseBoolean(BuildConfig.SEC_ON)) {
       OkHttpClientProvider.setOkHttpClientFactory(new SSLPinningFactory());
     }
 
