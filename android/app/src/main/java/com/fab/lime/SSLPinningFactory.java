@@ -21,7 +21,7 @@ public class SSLPinningFactory implements OkHttpClientFactory {
       // Log.d("SSLPinning", "HOSTNAME: " + hostname);
       // Log.d("SSLPinning", "SHA: " + sha);
       // Log.d("SSLPinning", "ssssss: " + BuildConfig.SEC_ON);
-      if(Boolean.parseBoolean(BuildConfig.SEC_ON)) {
+      if(Boolean.parseBoolean(BuildConfig.SEC_ON) && false) {
         CertificatePinner certificatePinner = new CertificatePinner.Builder()
           .add(hostname, sha)
           .build();
