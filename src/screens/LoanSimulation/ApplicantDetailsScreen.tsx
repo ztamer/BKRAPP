@@ -195,7 +195,6 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     // enableReinitialize: true,
     onSubmit: values => {
       const form_dependents = getPayload(values);
-
       if (!task) return;
 
       const { taskId } = task;
@@ -257,6 +256,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                   form_dependent_dependent_last_year_school_name,
               }
             : {}),
+          form_dependent_form_last_educational_level,
         },
       ];
     }
