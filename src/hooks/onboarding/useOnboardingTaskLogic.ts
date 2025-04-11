@@ -7,7 +7,7 @@ import {
   ProcessErrorEnum,
 } from '@/enums/ProcessErrors';
 import { OnboardingForms } from '@/enums/Workflows';
-import { AlertModule } from '@/store/localStore';
+import { AlertModule, DecisionTablesModule } from '@/store/localStore';
 import {
   setFinalLoaderAction,
   updateOnboardingProcessStepAction,
@@ -73,6 +73,10 @@ const useOnboardingTaskLogic = (
       errorType: ProcessErrorEnum,
       errorMessage?: string,
     ) => {
+      if (errorType === ProcessErrorEnum.age) {
+        dispatch(DecisionTablesModule.actions.getMinAgeAction());
+      }
+
       releaseNavigation();
       setTimeout(() => {
         navigation.replace(Pages.PROCESS_ERROR, {

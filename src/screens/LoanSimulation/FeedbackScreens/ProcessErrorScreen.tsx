@@ -7,10 +7,12 @@ import { ProcessErrorEnum } from '@/enums/ProcessErrors';
 import useBlockNavigation from '@/hooks/onboarding/useBlockNavigation';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import useTimeout from '@/hooks/useTimeout';
+import { DecisionTablesModule } from '@/store/localStore';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 export interface IProcessErrorScreenProps {
   errorType: ProcessErrorEnum;
@@ -28,6 +30,8 @@ const ProcessErrorScreen = ({
   const { releaseNavigation } = useBlockNavigation(true);
   const setTimeout = useTimeout();
   useBottomTabToggle({ navigation });
+
+  const minAge = useSelector(DecisionTablesModule.selectors.minAgeSelector);
 
   const navigateToHome = () => {
     releaseNavigation();
@@ -71,7 +75,10 @@ const ProcessErrorScreen = ({
           variant={TextVariant.M}
           style={fonts.alignCenter}
           color={'gray500'}>
-          {errorMessage ?? t(`process_error_screen.${errorType}.body.section1`)}
+          {errorMessage ??
+            t(`process_error_screen.${errorType}.body.section1`, {
+              minAge: minAge ?? '-',
+            })}
         </BaseText>
       </View>
     </FeedbackScreen>
