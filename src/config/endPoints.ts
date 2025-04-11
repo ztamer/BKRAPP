@@ -162,6 +162,13 @@ export const APIS = {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
+    DECISION_TABLES: {
+      MIN_AGE: {
+        url: `${API_BASIC_URL.PUBLIC_API}decision-table/min-age`,
+        method: 'GET',
+        useMock: false,
+      },
+    },
     OFFERS: {
       url: `${API_BASIC_URL.PUBLIC_API}offer/all`,
       method: 'GET',
