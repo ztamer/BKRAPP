@@ -21,7 +21,22 @@ body {
     margin-top: 10 !important;
 }
 
+.finance-input input.form-control  {
+    border-radius: 12px !important;
+    border: 1px solid #8ABABF !important;
+    font-size: 20px !important;
+    padding: 10px;
+    height: 50px !important;
+    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    background-color: #ffffff !important; 
+    border-top: 1px solid #8ABABF !important;
+    border-bottom-right-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
 
+.finance-input .input-group .input-group-append .input-group-text {
+    color: #000000 !important;
+}
 
 .input-group input,
 .form-group .form-control,
@@ -103,6 +118,7 @@ body {
     height: 39px;
     font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
 }
+
 
 .btn {
     height: 56px;
