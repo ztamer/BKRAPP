@@ -20,5 +20,8 @@
   "try_loan_button_text": "Try Loan Calculator",
   "mark_all_as_read": "Mark all as read",
   "unread": "Unread",
-  "previous": "Previous"
+  "previous": "Previous",
+  "new_member_here": "New member here?",
+  "new_member_description": "Apply for a loan to create your account.",
+  "apply_for_loan": "Apply for a loan"
 }

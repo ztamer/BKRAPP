@@ -331,5 +331,6 @@
   "ERROR": "Error",
   "PASSWORD_SUCCESS": "Password was updated successfully!",
   "EMAIL_SUCCESS": "Email was updated successfully!",
-  "MOBILE_SUCCESS": "Mobile was updated successfully!"
+  "MOBILE_SUCCESS": "Mobile was updated successfully!",
+  "REQUEST_LOAN": "Request a loan"
 }

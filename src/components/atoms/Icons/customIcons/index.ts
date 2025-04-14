@@ -50,3 +50,4 @@ export { default as VisaCardIcon } from './visa.svg';
 export { default as WaitingIcon } from './WaitingIcon.svg';
 export { default as FeedbackIcon } from './Feedback.svg';
 export { default as FeedbackImage } from './feedback-modal.svg';
+export { default as RequestLoanIcon } from './request-loan.svg';
