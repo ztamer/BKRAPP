@@ -50,16 +50,16 @@ const RequestLoanBottomSheet = forwardRef<BottomSheetModal>((_, ref) => {
   const getMerchantImage = (type: string) => {
     switch (type) {
       case 'SCHOOL':
-        return images.common.schoolsIllustration;
+        return images.common.schoolsFullIllustration;
         break;
       case 'UNIVERSITY':
-        return images.common.universitiesIllustration;
+        return images.common.universitiesFullIllustration;
         break;
       case 'NURSERY':
-        return images.common.nurseriesIllustration;
+        return images.common.nurseriesFullIllustration;
         break;
       default:
-        return images.common.schoolsIllustration;
+        return images.common.schoolsFullIllustration;
     }
   };
 
@@ -129,11 +129,11 @@ const RequestLoanBottomSheet = forwardRef<BottomSheetModal>((_, ref) => {
                           source={getMerchantImage(item.key)}
                           style={{
                             objectFit: 'contain',
-                            width: moderateScale(100),
+                            width: moderateScale(90),
                             height: moderateScale(64),
                             borderBottomRightRadius: 20,
                             marginVertical: moderateScale(5),
-                            marginRight: moderateScale(10),
+                            marginHorizontal: moderateScale(10),
                           }}
                         />
                       </View>
