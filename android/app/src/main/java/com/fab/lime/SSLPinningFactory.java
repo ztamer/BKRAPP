@@ -4,13 +4,10 @@ import com.facebook.react.modules.network.OkHttpClientFactory;
 import com.facebook.react.modules.network.OkHttpClientProvider;
 import okhttp3.CertificatePinner;
 import okhttp3.OkHttpClient;
-// import android.util.Log;
+ import android.util.Log;
 
 /* extract sha 256:
-echo | openssl s_client -connect cgw.lime.com.eg:443 -servername cgw.lime.com.eg | openssl x509 -pubkey -noout |
-openssl pkey -pubin -outform DER |
-openssl dgst -sha256 -binary |
-base64 
+echo | openssl s_client -connect cgw.uat.lime.com.eg:443 -servername cgw.uat.lime.com.eg 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256 -binary | base64
 */
 
 public class SSLPinningFactory implements OkHttpClientFactory {

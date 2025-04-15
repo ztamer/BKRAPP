@@ -10,6 +10,7 @@ import * as AuthLocalModule from './authLocalStore';
 import * as NotificationsModule from './notificationStore';
 import * as FeedbackModule from './feedback';
 import * as NavigationModule from './navigationStore';
+import * as DecisionTablesModule from './decisionTablesStore';
 
 export {
   ChallengeModule,
@@ -24,4 +25,5 @@ export {
   NotificationsModule,
   FeedbackModule,
   NavigationModule,
+  DecisionTablesModule,
 };
