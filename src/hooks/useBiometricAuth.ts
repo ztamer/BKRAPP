@@ -112,7 +112,7 @@ const useBiometricAuth = () => {
       const data: ErrorMessagePayload = {
         type: ErrorMsgTypes.Success,
         title: 'Success',
-        message: 'Finger print enrolled',
+        message: 'Biometric ID enrolled',
         isBottomSheet: true,
         action: () => {
           resetFingerPrintState();
