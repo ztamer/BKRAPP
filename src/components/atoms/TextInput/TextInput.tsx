@@ -184,11 +184,6 @@ const TextInput = React.forwardRef<GestureTextInput, TextProps>(
               secureTextEntry={props.secureTextEntry}
               blurOnSubmit={props.blurOnSubmit}
               multiline={props.multiline}
-              style={[
-                fonts.semiBold,
-                { color: '#2C2C2C' },
-                props?.customStyle?.text,
-              ]}
               textAlignVertical={props.multiline ? 'top' : 'center'}
               {...(props.multiline && { numberOfLines: 5 })}
             />

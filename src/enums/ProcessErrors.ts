@@ -11,6 +11,7 @@ export enum ProcessErrorEnum {
   amlBlacklist = 'aml_blacklist',
   outRightReject = 'OUT_RIGHT_REJECT',
   amountUnderMin = 'eligible_amount_under_min_configured',
+  incomeUnderMin = 'income_amount_under_min_configured',
   occupationBlacklist = 'occupation_blacklist',
   notAllowed = 'not_allowed',
 }
@@ -30,6 +31,7 @@ export const exceptionProcessErrorEnum: {
   INVALID_AGE: ProcessErrorEnum.age,
   OUT_RIGHT_REJECT: ProcessErrorEnum.outRightReject,
   eligible_amount_under_min_configured: ProcessErrorEnum.amountUnderMin,
+  income_amount_under_min_configured: ProcessErrorEnum.incomeUnderMin,
   occupation_blacklist: ProcessErrorEnum.occupationBlacklist,
 };
 
@@ -41,6 +43,7 @@ export const exitReasons = [
   ProcessErrorEnum.age,
   ProcessErrorEnum.outRightReject,
   ProcessErrorEnum.amountUnderMin,
+  ProcessErrorEnum.incomeUnderMin,
   ProcessErrorEnum.occupationBlacklist,
 ];
 

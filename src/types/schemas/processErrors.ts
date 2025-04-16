@@ -7,7 +7,8 @@ export type ProcessErrorExitReason =
   | ProcessErrorEnum.amlBlacklist
   | ProcessErrorEnum.age
   | ProcessErrorEnum.outRightReject
-  | ProcessErrorEnum.amountUnderMin;
+  | ProcessErrorEnum.amountUnderMin
+  | ProcessErrorEnum.incomeUnderMin;
 
 export type ProcessExceptionBusinessCode =
   | 'FAB.ONBOARDING.4'
