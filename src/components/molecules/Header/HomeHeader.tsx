@@ -1,9 +1,6 @@
-import React, {
-  // useEffect,
-  useRef,
-} from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
-  // Modal,
+  Modal,
   StyleSheet,
   TouchableWithoutFeedback,
   View,
@@ -19,8 +16,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import {
   CustomNotificationIcon,
-  // CustomSearchIcon,
-  // FeedbackIcon,
+  FeedbackIcon,
 } from '@/components/atoms/Icons/customIcons';
 import { Modals, Pages } from '@/enums/Pages';
 import { useNavigation } from '@react-navigation/native';
@@ -35,9 +31,9 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import Feedback from './Feedback/Feedback';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-// import FeedbackSuccess from './Feedback/FeedbackSuccess';
-// import { useSelector } from 'react-redux';
-// import { FeedbackModule } from '@/store/localStore';
+import FeedbackSuccess from './Feedback/FeedbackSuccess';
+import { useSelector } from 'react-redux';
+import { FeedbackModule } from '@/store/localStore';
 
 interface HomeHeaderProps {
   scroll?: SharedValue<number>;
@@ -48,9 +44,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   showSearchBtn = true,
 }) => {
   const { isUserAuthenticated } = useCurrentUser();
-  // const isFeedbackSubmittedSuccessfully = useSelector(
-  //   FeedbackModule.selectors.isFeedbackSuccess,
-  // );
+  const isFeedbackSubmittedSuccessfully = useSelector(
+    FeedbackModule.selectors.isFeedbackSuccess,
+  );
 
   const stylez = useAnimatedStyle(() => {
     return (
@@ -68,9 +64,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
 
   const feedbackRef = useRef<BottomSheetModal>(null);
 
-  // useEffect(() => {
-  //   feedbackRef.current?.close();
-  // }, [isFeedbackSubmittedSuccessfully]);
+  useEffect(() => {
+    feedbackRef.current?.close();
+  }, [isFeedbackSubmittedSuccessfully]);
 
   return (
     <View
@@ -116,14 +112,14 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             gutters.columnGap_12,
             { flex: 0.3 },
           ]}>
-          {/* <TouchableWithoutFeedback
+          <TouchableWithoutFeedback
             onPress={() => feedbackRef.current?.present()}
             style={{ elevation: 5 }}>
             <FeedbackIcon
               width={moderateScale(40)}
               height={moderateScale(40)}
             />
-          </TouchableWithoutFeedback> */}
+          </TouchableWithoutFeedback>
           {showSearchBtn && (
             // eslint-disable-next-line react/jsx-no-useless-fragment
             <></>
@@ -165,9 +161,9 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           </TouchableWithoutFeedback>
         </View>
       </View>
-      {/* <Modal visible={isFeedbackSubmittedSuccessfully} transparent>
+      <Modal visible={isFeedbackSubmittedSuccessfully} transparent>
         <FeedbackSuccess />
-      </Modal> */}
+      </Modal>
       <BottomSheetContainer
         ref={feedbackRef}
         name={Modals.FEEDBACK}
