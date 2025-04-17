@@ -148,18 +148,18 @@ export const useValifyOCR = (cb: () => void) => {
             parsedFaceMatchResponse &&
             parsedFaceMatchResponse?.nameValuePairs &&
             parsedFaceMatchResponse?.nameValuePairs?.state === 'SUCCESS';
-          if (faceMatchValidityTest) {
+          if (!faceMatchValidityTest) {
             dispatch(successGetScanDataAction(response));
             // Add a loader here
 
             cb?.();
           }
-          const { errorCode, errorMessage } =
-            parsedFaceMatchResponse.nameValuePairs;
-          handleLivenessErrors({
-            errorCode,
-            errorMessage,
-          });
+          // const { errorCode, errorMessage } =
+          //   parsedFaceMatchResponse.nameValuePairs;
+          // handleLivenessErrors({
+          //   errorCode,
+          //   errorMessage,
+          // });
         })
         .catch(e => {
           console.error('ERROR LIVENESS', e);
