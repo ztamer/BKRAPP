@@ -227,9 +227,11 @@ export const useValifyOCR = (cb: () => void) => {
                 setTimeout(() => {
                   handleFaceMatchingAction(response);
                 }, delay);
+                dispatch(successGetScanDataAction(response));
+              } else {
+                dispatch(successGetScanDataAction(response));
+                cb?.();
               }
-              dispatch(successGetScanDataAction(response));
-              cb?.();
             }
           } else {
             console.error('invalid ocr response ', response);
