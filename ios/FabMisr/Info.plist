@@ -83,6 +83,8 @@
     <string>Because Lime uses video camera, we need access to the microphone.</string>
     <key>NSAppleMusicUsageDescription</key>
     <string>Lime needs access to your media library to upload media files when needed.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We use your location to show you nearby branch locations, so you can find the closest one easily.</string>
     <key>UIAppFonts</key>
     <array>
         <string>IBMPlexSans-Bold.ttf</string>
