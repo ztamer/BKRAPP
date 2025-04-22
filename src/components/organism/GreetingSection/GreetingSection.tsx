@@ -5,7 +5,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { isIOS, maskEmail } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';

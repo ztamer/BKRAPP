@@ -3,7 +3,7 @@ import {
   CommonActions,
   NavigationContainerRef,
 } from '@react-navigation/native';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { Linking } from 'react-native';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import globalState from '@/store';

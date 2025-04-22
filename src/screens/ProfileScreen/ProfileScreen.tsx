@@ -26,7 +26,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import i18next from 'i18next';
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';

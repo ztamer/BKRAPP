@@ -1,6 +1,6 @@
 import { StorageKeys } from '@/enums/StorageKeys';
 import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useEffect } from 'react';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { useDispatch, useSelector } from 'react-redux';
