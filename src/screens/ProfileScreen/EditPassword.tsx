@@ -16,12 +16,12 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePasswordAction } from '@/store/localStore/userIdentityStore/action';
 import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule, UserIdentityModule } from '@/store/localStore';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { TextInput } from 'react-native-gesture-handler';
 import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput';
 import { useTranslation } from 'react-i18next';
-import { UserIdentityModule } from '@/store/localStore';
+
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 

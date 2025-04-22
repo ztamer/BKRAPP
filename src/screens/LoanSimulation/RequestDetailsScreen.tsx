@@ -11,7 +11,7 @@ import RejectedEnhanceLoanDetails from './RequestDetailsStatus/RejectedEnhanceLo
 import { LoanRequest } from '@/types/schemas/loan';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { CurrentUser } from '@/types/schemas/types';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import { useTranslation } from 'react-i18next';

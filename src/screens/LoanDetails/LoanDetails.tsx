@@ -19,7 +19,7 @@ import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoanAccordionDetails from './LoanAcordionDetails';
 import { CurrentUser } from '@/types/schemas/types';
 import { useSelector } from 'react-redux';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useIsFocused } from '@react-navigation/native';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';

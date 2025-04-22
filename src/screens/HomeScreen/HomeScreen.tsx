@@ -12,7 +12,7 @@ import { ErrorMsgTypes } from '@/enums/CustomToast';
 import { Navigator, Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import { useNetworkConnectivity } from '@/hooks/useNetworkConnectivity';
-import { AlertModule } from '@/store/localStore';
+import { AlertModule, AuthModule } from '@/store/localStore';
 import { getLoanRequestsListAction } from '@/store/localStore/loanStore/action';
 import {
   getLoanRequestSelector,
@@ -23,7 +23,6 @@ import { AppScreenProps } from '@/types/navigation';
 import { IMerchantType } from '@/types/schemas/merchant';
 import { CurrentUser } from '@/types/schemas/types';
 import { useIsFocused } from '@react-navigation/native';
-import { AuthModule } from '@retail/rise-frontend-state-management';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, RefreshControl, View } from 'react-native';
