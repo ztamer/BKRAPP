@@ -51,6 +51,7 @@ const RequestLoanCard: FC = () => {
                 layout.col,
                 layout.justifyEnd,
                 isRTL ? gutters.marginRight_8 : gutters.marginLeft_8,
+                { maxWidth: '80%' },
               ]}>
               <Text
                 style={[

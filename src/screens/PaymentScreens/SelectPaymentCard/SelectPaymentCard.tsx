@@ -10,7 +10,7 @@ import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal, SCREEN_HEIGHT } from '@gorhom/bottom-sheet';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, TouchableOpacity, View } from 'react-native';

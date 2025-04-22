@@ -15,7 +15,7 @@ import useGetLoansMethods from './hooks/useGetLoansMethods';
 import { useIsFocused } from '@react-navigation/native';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useSelector } from 'react-redux';
 
 const LoansListLoader = () => {

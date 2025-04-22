@@ -5,7 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useCurrentUser } from './useCurrentUser';
 
 const useBackgroundAuth = (addEventListener?: boolean) => {

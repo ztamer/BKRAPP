@@ -12,7 +12,6 @@ import {
   AuthModule,
   BusinessProcessModule,
   CommonModule,
-  CustomModule,
   MainModule,
   SecretQuestionModule,
 } from '@retail/rise-frontend-state-management';
@@ -31,6 +30,7 @@ import { storage } from '@/App';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
 import { releaseNavigation } from './localStore/navigationStore/action';
+import { CustomModule } from './localStore';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 

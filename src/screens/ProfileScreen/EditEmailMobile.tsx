@@ -16,8 +16,8 @@ import {
   hideLoaderAction,
   showLoaderAction,
 } from '@/store/localStore/globalLoader/action';
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { UserIdentityModule } from '@/store/localStore';
+import { AuthModule, UserIdentityModule } from '@/store/localStore';
+
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
