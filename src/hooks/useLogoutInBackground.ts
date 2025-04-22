@@ -1,5 +1,4 @@
-import { AuthModule } from '@retail/rise-frontend-state-management';
-import { useState, useEffect } from 'react';
+import { AuthModule,} from '@/store/localStore';import { useState, useEffect } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as WebBrowser from 'expo-web-browser';

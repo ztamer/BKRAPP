@@ -17,7 +17,7 @@ import { useTheme } from '@/theme';
 import i18next from '@/translations';
 import { UserProfileScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Switch, TouchableOpacity, View } from 'react-native';

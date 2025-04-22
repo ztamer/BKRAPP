@@ -11,7 +11,7 @@ import globalApplicationContext from '@/store/globalApplicationContext';
 import { ConnectivityService } from '@/store/localStore/connectivity/service';
 import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch } from 'react-redux';

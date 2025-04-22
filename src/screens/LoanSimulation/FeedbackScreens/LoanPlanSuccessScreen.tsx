@@ -13,7 +13,7 @@ import { useTheme } from '@/theme';
 import { AppScreenProps } from '@/types/navigation';
 import { CurrentUser } from '@/types/schemas/types';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule } from '@/store/localStore';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

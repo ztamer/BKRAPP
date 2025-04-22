@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { BackHandler, Linking, Platform } from 'react-native';
-import { LoaderModule } from '@/store/localStore';
-import { AuthModule } from '@retail/rise-frontend-state-management';
+import { AuthModule, LoaderModule } from '@/store/localStore';
 import * as WebBrowser from 'expo-web-browser';
 import { CurrentUser } from '@/types/schemas/types';
 import { useNavigation } from '@react-navigation/native';
