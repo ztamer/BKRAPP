@@ -11,6 +11,8 @@ import * as NotificationsModule from './notificationStore';
 import * as FeedbackModule from './feedback';
 import * as NavigationModule from './navigationStore';
 import * as DecisionTablesModule from './decisionTablesStore';
+import * as AuthModule from './auth';
+import * as CustomModule from './custom';
 
 export {
   ChallengeModule,
@@ -26,4 +28,6 @@ export {
   FeedbackModule,
   NavigationModule,
   DecisionTablesModule,
+  AuthModule,
+  CustomModule,
 };
