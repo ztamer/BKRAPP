@@ -158,7 +158,14 @@ const MerchantGroupsSection = ({
                     isRTL && { flexDirection: 'row-reverse' },
                   ]}>
                   <BaseText
-                    style={[fonts.size_16, layout.selfCenter]}
+                    style={[
+                      layout.selfCenter,
+                      {
+                        fontSize: moderateScale(15),
+                      },
+                    ]}
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}
                     weight={TextWeight.Bold}>
                     {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                       item?.title?.[Languages.AR]}
