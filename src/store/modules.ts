@@ -1,8 +1,6 @@
 import {
-  AuthModule,
   BusinessProcessModule,
   CommonModule,
-  CustomModule,
   LegalNoticeModule,
   OcrModule,
   OffersModule,
@@ -12,6 +10,7 @@ import {
   FingerPrintModule,
 } from '@retail/rise-frontend-state-management';
 import {
+  AuthModule,
   AlertModule,
   ChallengeModule,
   LoaderModule,
@@ -25,13 +24,13 @@ import {
   NotificationsModule,
   NavigationModule,
   FeedbackModule,
+  CustomModule,
 } from './localStore';
 
 /**
  * Registering all State management modules
  */
 const activeModules = [
-  AuthModule.moduleInstance,
   ChallengeModule.ChallengemoduleInstance,
   ChallengesModule.moduleInstance,
   AlertModule.AlertModuleInstance,
@@ -55,6 +54,7 @@ const activeModules = [
   NavigationModule.NavigationModuleInstance,
   FeedbackModule.FeedbackModuleInstance,
   FingerPrintModule.moduleInstance,
+  AuthModule.moduleInstance,
 ];
 
 export default activeModules;
