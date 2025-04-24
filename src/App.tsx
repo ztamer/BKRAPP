@@ -30,8 +30,10 @@ if (__DEV__) {
 LoggerService?.setLevel('error');
 
 const configureIstana = () => {
-  Instana.setup(INSTANA_KEY, INSTANA_URL, null);
-  Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+  if (env?.ENABLE_INSTANA) {
+    Instana.setup(INSTANA_KEY, INSTANA_URL, null);
+    Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+  }
 };
 const configureOneSignal = () => {
   if (env?.ONESIGNAL_APP_ID?.length > 0) {

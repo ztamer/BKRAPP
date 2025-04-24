@@ -106,8 +106,16 @@ const MerchantDetailsScreen: FC<
 > = ({ navigation, route }) => {
   const { t } = useTranslation(['loan', 'merchant', 'common', 'filter']);
   const dispatch = useDispatch();
-  const { fonts, gutters, layout, common, borders, backgrounds, colors } =
-    useTheme();
+  const {
+    fonts,
+    gutters,
+    layout,
+    common,
+    borders,
+    backgrounds,
+    colors,
+    images,
+  } = useTheme();
   const { isRTL } = useLanguageOrientation();
   const orgDetails: MerchantBranchDto = route.params?.orgDetails;
 
@@ -257,6 +265,22 @@ const MerchantDetailsScreen: FC<
     }
   };
 
+  const getMerchantImage = (type: string) => {
+    switch (type) {
+      case 'SCHOOL':
+        return images.common.schoolsFullIllustration;
+        break;
+      case 'UNIVERSITY':
+        return images.common.universitiesFullIllustration;
+        break;
+      case 'NURSERY':
+        return images.common.nurseriesFullIllustration;
+        break;
+      default:
+        return images.common.schoolsFullIllustration;
+    }
+  };
+
   const merchantDetailsTab = [
     {
       label: t('common:merchantDetailsTab.address'),
@@ -352,7 +376,7 @@ const MerchantDetailsScreen: FC<
                   marginHorizontal: moderateScale(10),
                 }}
               />
-            ) : (
+            ) : merchantBranchDetails?.consented ? (
               <FlatList
                 data={merchantBranchDetails?.images ?? []}
                 renderItem={renderMerchantImage}
@@ -360,6 +384,14 @@ const MerchantDetailsScreen: FC<
                 keyExtractor={(item, index) => `img-${item}-${index}`}
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
+              />
+            ) : (
+              <ImageVariant
+                source={getMerchantImage(orgDetails?.academicLevel)}
+                style={{
+                  objectFit: 'contain',
+                  flex: 1,
+                }}
               />
             )}
             <View
@@ -373,7 +405,11 @@ const MerchantDetailsScreen: FC<
               <View
                 style={[
                   gutters.marginHorizontal_10,
-                  { width: moderateScale(250) },
+                  {
+                    width: merchantBranchDetails?.consented
+                      ? moderateScale(250)
+                      : '100%',
+                  },
                 ]}>
                 <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
                   {isRTL
@@ -381,121 +417,131 @@ const MerchantDetailsScreen: FC<
                     : merchantBranchDetails?.nameEn}
                 </BaseText>
               </View>
+              {merchantBranchDetails?.consented && (
+                <View
+                  style={[
+                    layout.width20,
+                    layout.justifyCenter,
+                    layout.itemsEnd,
+                  ]}>
+                  {getImageDisplayCondtion() ? (
+                    <FastImage
+                      source={{
+                        uri: `${env?.GATEWAY_URL}${
+                          merchantBranchDetails?.fullUrlLogo ?? ''
+                        }`,
+                        cache: FastImage.cacheControl.immutable,
+                      }}
+                      style={[styles.image, borders.rounded_8]}
+                      onLoadStart={() => {
+                        setLoadingLogo(true);
+                      }}
+                      onLoadEnd={() => {
+                        setLoadingLogo(false);
+                      }}
+                      onError={() => {
+                        console.error(
+                          'Error loading imageM: ',
+                          merchantBranchDetails?.fullUrlLogo,
+                        );
+                        setErrorLoadingLogo(true);
+                        setLoadingLogo(false);
+                      }}
+                      resizeMode={FastImage.resizeMode.contain}
+                    />
+                  ) : getImageLoading() ? (
+                    <SkeletonCard
+                      height={moderateScale(60)}
+                      width={moderateScale(50)}
+                      style={{
+                        borderRadius: 8,
+                      }}
+                    />
+                  ) : (
+                    <ImageVariant
+                      source={require('@/__mocks__/images/home/BIS.png')}
+                      style={[styles.image, borders.rounded_8]}
+                    />
+                  )}
+                </View>
+              )}
+            </View>
+            {merchantBranchDetails?.consented && (
               <View
-                style={[layout.width20, layout.justifyCenter, layout.itemsEnd]}>
-                {getImageDisplayCondtion() ? (
-                  <FastImage
-                    source={{
-                      uri: `${env?.GATEWAY_URL}${
-                        merchantBranchDetails?.fullUrlLogo ?? ''
-                      }`,
-                      cache: FastImage.cacheControl.immutable,
-                    }}
-                    style={[styles.image, borders.rounded_8]}
-                    onLoadStart={() => {
-                      setLoadingLogo(true);
-                    }}
-                    onLoadEnd={() => {
-                      setLoadingLogo(false);
-                    }}
-                    onError={() => {
-                      console.error(
-                        'Error loading imageM: ',
-                        merchantBranchDetails?.fullUrlLogo,
-                      );
-                      setErrorLoadingLogo(true);
-                      setLoadingLogo(false);
-                    }}
-                    resizeMode={FastImage.resizeMode.contain}
-                  />
-                ) : getImageLoading() ? (
-                  <SkeletonCard
-                    height={moderateScale(60)}
-                    width={moderateScale(50)}
-                    style={{
-                      borderRadius: 8,
-                    }}
-                  />
-                ) : (
-                  <ImageVariant
-                    source={require('@/__mocks__/images/home/BIS.png')}
-                    style={[styles.image, borders.rounded_8]}
-                  />
-                )}
-              </View>
-            </View>
-            <View
-              style={[
-                layout.fullWidth,
-                layout.row,
-                layout.rowHCenter,
-                layout.justifyAround,
-                gutters.paddingTop_20,
-                gutters.columnGap_12,
-                { flexWrap: 'wrap' },
-              ]}>
-              <BaseButton
-                type={'primary'}
-                label={t('Buttons.Call')}
-                onPress={() => {
-                  if (merchantBranchDetails)
-                    handleOpenMethods(
-                      `tel:${merchantBranchDetails?.phoneNumber}`,
-                    );
-                }}
-                leftIcon={!isRTL && <PhoneStyledIcon size={20} />}
-                rightIcon={isRTL && <PhoneStyledIcon size={20} />}
-                style={[common.borderNone, isRTL && { width: '40%' }]}
-                labelStyle={fonts.size_16}
-              />
-              <BaseButton
-                type={'primary'}
-                label={t('Buttons.Mail')}
-                onPress={() => {
-                  if (merchantBranchDetails)
-                    handleOpenMethods(`mailto:${merchantBranchDetails?.email}`);
-                }}
-                leftIcon={!isRTL && <MailStyledIcon size={20} />}
-                rightIcon={isRTL && <MailStyledIcon size={20} />}
-                style={[common.borderNone, isRTL && { width: '40%' }]}
-                labelStyle={fonts.size_16}
-              />
-              <BaseButton
-                type={'primary'}
-                label={t('Buttons.Web')}
-                onPress={() => {
-                  if (merchantBranchDetails)
-                    handleOpenMethods(merchantBranchDetails?.website, true);
-                }}
-                width={isRTL && moderateScale(150)}
-                leftIcon={
-                  !isRTL && (
-                    <NetworkIcon
-                      width={moderateScale(20)}
-                      height={moderateScale(20)}
-                    />
-                  )
-                }
-                rightIcon={
-                  isRTL && (
-                    <NetworkIcon
-                      width={moderateScale(20)}
-                      height={moderateScale(20)}
-                    />
-                  )
-                }
                 style={[
-                  common.borderNone,
-                  isRTL && { marginTop: 20 },
-                  !isRTL && { width: '30%' },
-                ]}
-                labelStyle={fonts.size_16}
-              />
-            </View>
+                  layout.fullWidth,
+                  layout.row,
+                  layout.rowHCenter,
+                  layout.justifyAround,
+                  gutters.paddingTop_20,
+                  gutters.columnGap_12,
+                  { flexWrap: 'wrap' },
+                ]}>
+                <BaseButton
+                  type={'primary'}
+                  label={t('Buttons.Call')}
+                  onPress={() => {
+                    if (merchantBranchDetails)
+                      handleOpenMethods(
+                        `tel:${merchantBranchDetails?.phoneNumber}`,
+                      );
+                  }}
+                  leftIcon={!isRTL && <PhoneStyledIcon size={20} />}
+                  rightIcon={isRTL && <PhoneStyledIcon size={20} />}
+                  style={[common.borderNone, isRTL && { width: '40%' }]}
+                  labelStyle={fonts.size_16}
+                />
+                <BaseButton
+                  type={'primary'}
+                  label={t('Buttons.Mail')}
+                  onPress={() => {
+                    if (merchantBranchDetails)
+                      handleOpenMethods(
+                        `mailto:${merchantBranchDetails?.email}`,
+                      );
+                  }}
+                  leftIcon={!isRTL && <MailStyledIcon size={20} />}
+                  rightIcon={isRTL && <MailStyledIcon size={20} />}
+                  style={[common.borderNone, isRTL && { width: '40%' }]}
+                  labelStyle={fonts.size_16}
+                />
+                <BaseButton
+                  type={'primary'}
+                  label={t('Buttons.Web')}
+                  onPress={() => {
+                    if (merchantBranchDetails)
+                      handleOpenMethods(merchantBranchDetails?.website, true);
+                  }}
+                  width={isRTL && moderateScale(150)}
+                  leftIcon={
+                    !isRTL && (
+                      <NetworkIcon
+                        width={moderateScale(20)}
+                        height={moderateScale(20)}
+                      />
+                    )
+                  }
+                  rightIcon={
+                    isRTL && (
+                      <NetworkIcon
+                        width={moderateScale(20)}
+                        height={moderateScale(20)}
+                      />
+                    )
+                  }
+                  style={[
+                    common.borderNone,
+                    isRTL && { marginTop: 20 },
+                    !isRTL && { width: '30%' },
+                  ]}
+                  labelStyle={fonts.size_16}
+                />
+              </View>
+            )}
             <View
               style={[
                 gutters.rowGap_14,
-                gutters.marginVertical_16,
+                merchantBranchDetails?.consented && gutters.marginVertical_16,
                 gutters.paddingTop_15,
                 layout.fullWidth,
               ]}>
@@ -535,124 +581,128 @@ const MerchantDetailsScreen: FC<
                   />
                 </View>
               ) : (
-                <View style={styles.container}>
-                  <BaseText
-                    textAlign={'justify'}
-                    style={{ fontSize: moderateScale(15), color: '#565656' }}>
-                    {isRTL
-                      ? merchantBranchDetails?.descriptionAr?.substring?.(
-                          0,
-                          200,
-                        )
-                      : merchantBranchDetails?.descriptionEn?.substring?.(
-                          0,
-                          200,
-                        )}
-                    {/* Show first 200 characters */}
-                    {isExpanded &&
-                      (isRTL
+                merchantBranchDetails?.consented && (
+                  <View style={styles.container}>
+                    <BaseText
+                      textAlign={'justify'}
+                      style={{ fontSize: moderateScale(15), color: '#565656' }}>
+                      {isRTL
                         ? merchantBranchDetails?.descriptionAr?.substring?.(
                             0,
                             200,
                           )
-                        : merchantBranchDetails?.descriptionEn?.substring(200))}
-                    {/* Show the rest if expanded */}
-                  </BaseText>
-                  {merchantDetailsTab.map((tab, index) => (
-                    <View
-                      key={index}
-                      style={[
-                        layout.flex_1,
-                        gutters.marginTop_14,
-                        {
-                          display: isExpanded ? 'flex' : 'none',
-                          flexDirection: 'row',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                        },
-                        isRTL && layout.rowReverse,
-                      ]}>
-                      <View style={isRTL && { flex: 1 }}>
-                        <BaseText
-                          weight={TextWeight.Regular}
-                          style={{
-                            fontSize: moderateScale(15),
-                          }}>
-                          {tab.label}
-                        </BaseText>
-                      </View>
+                        : merchantBranchDetails?.descriptionEn?.substring?.(
+                            0,
+                            200,
+                          )}
+                      {/* Show first 200 characters */}
+                      {isExpanded &&
+                        (isRTL
+                          ? merchantBranchDetails?.descriptionAr?.substring?.(
+                              0,
+                              200,
+                            )
+                          : merchantBranchDetails?.descriptionEn?.substring(
+                              200,
+                            ))}
+                      {/* Show the rest if expanded */}
+                    </BaseText>
+                    {merchantDetailsTab.map((tab, index) => (
                       <View
+                        key={index}
                         style={[
+                          layout.flex_1,
+                          gutters.marginTop_14,
                           {
-                            flex: tab?.expand ? 2 : 1,
+                            display: isExpanded ? 'flex' : 'none',
                             flexDirection: 'row',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
                           },
-                          !isRTL && {
-                            justifyContent: 'flex-end',
-                          },
+                          isRTL && layout.rowReverse,
                         ]}>
-                        <BaseText
-                          variant={TextVariant.M}
-                          weight={TextWeight.Bold}
-                          style={[
-                            tab?.style,
-                            {
+                        <View style={isRTL && { flex: 1 }}>
+                          <BaseText
+                            weight={TextWeight.Regular}
+                            style={{
                               fontSize: moderateScale(15),
+                            }}>
+                            {tab.label}
+                          </BaseText>
+                        </View>
+                        <View
+                          style={[
+                            {
+                              flex: tab?.expand ? 2 : 1,
+                              flexDirection: 'row',
+                            },
+                            !isRTL && {
+                              justifyContent: 'flex-end',
                             },
                           ]}>
-                          {tab.description}
-                        </BaseText>
-                        <Spacer width={moderateScale(10)} />
-                        {tab?.icon}
+                          <BaseText
+                            variant={TextVariant.M}
+                            weight={TextWeight.Bold}
+                            style={[
+                              tab?.style,
+                              {
+                                fontSize: moderateScale(15),
+                              },
+                            ]}>
+                            {tab.description}
+                          </BaseText>
+                          <Spacer width={moderateScale(10)} />
+                          {tab?.icon}
+                        </View>
                       </View>
-                    </View>
-                  ))}
-                  {!isExpanded &&
-                    merchantBranchDetails &&
-                    merchantBranchDetails.descriptionEn &&
-                    merchantBranchDetails?.descriptionEn?.length > 200 && (
-                      <LinearGradient
-                        colors={gradientsColor}
-                        style={styles.background}
-                      />
-                    )}
-                  {merchantBranchDetails &&
-                    merchantBranchDetails.descriptionEn && (
-                      <TouchableOpacity
-                        onPress={handleToggle}
-                        style={[
-                          layout.row,
-                          layout.justifyBetween,
-                          layout.itemsCenter,
-                          gutters.paddingTop_16,
-                          common.borderSecondaryReset,
-                          gutters.columnGap_5,
-                          isRTL && layout.rowReverse,
-                          {
-                            width: Dim.getHorizontalDimension(90),
-                          },
-                        ]}>
-                        <BaseText
-                          variant={TextVariant.M}
-                          weight={TextWeight.Bold}
-                          color={'primary'}
-                          style={{ fontSize: moderateScale(16) }}>
-                          {isExpanded
-                            ? t('filter:VIEW_LESS')
-                            : t('filter:VIEW_MORE')}
-                        </BaseText>
-                        <SmallerDownArrowIcon
-                          style={[
-                            isExpanded &&
-                              (layout.rotate180 as StyleProp<ViewStyle>),
-                            gutters.padding_5,
-                          ]}
-                          fill={'#006A73'}
-                          height={moderateScale(15)}
+                    ))}
+                    {!isExpanded &&
+                      merchantBranchDetails &&
+                      merchantBranchDetails.descriptionEn &&
+                      merchantBranchDetails?.descriptionEn?.length > 200 && (
+                        <LinearGradient
+                          colors={gradientsColor}
+                          style={styles.background}
                         />
-                      </TouchableOpacity>
-                    )}
-                </View>
+                      )}
+                    {merchantBranchDetails &&
+                      merchantBranchDetails.descriptionEn && (
+                        <TouchableOpacity
+                          onPress={handleToggle}
+                          style={[
+                            layout.row,
+                            layout.justifyBetween,
+                            layout.itemsCenter,
+                            gutters.paddingTop_16,
+                            common.borderSecondaryReset,
+                            gutters.columnGap_5,
+                            isRTL && layout.rowReverse,
+                            {
+                              width: Dim.getHorizontalDimension(90),
+                            },
+                          ]}>
+                          <BaseText
+                            variant={TextVariant.M}
+                            weight={TextWeight.Bold}
+                            color={'primary'}
+                            style={{ fontSize: moderateScale(16) }}>
+                            {isExpanded
+                              ? t('filter:VIEW_LESS')
+                              : t('filter:VIEW_MORE')}
+                          </BaseText>
+                          <SmallerDownArrowIcon
+                            style={[
+                              isExpanded &&
+                                (layout.rotate180 as StyleProp<ViewStyle>),
+                              gutters.padding_5,
+                            ]}
+                            fill={'#006A73'}
+                            height={moderateScale(15)}
+                          />
+                        </TouchableOpacity>
+                      )}
+                  </View>
+                )
               )}
             </View>
             <View
@@ -665,10 +715,20 @@ const MerchantDetailsScreen: FC<
             />
 
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
-              {/* TODO (MRM): Add the translation and i18n here */}
-              <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                {t('common:TUITION_FEES')}
-              </BaseText>
+              {merchantBranchDetails?.consented ? (
+                <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                  {t('common:TUITION_FEES')}
+                </BaseText>
+              ) : (
+                <>
+                  <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                    {t('merchant:select_your_education_level')}
+                  </BaseText>
+                  <BaseText variant={TextVariant.M} weight={TextWeight.Medium}>
+                    {t('merchant:select_the_student_current_curriculum')}
+                  </BaseText>
+                </>
+              )}
 
               <View
                 style={[

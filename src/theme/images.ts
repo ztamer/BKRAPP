@@ -69,6 +69,9 @@ const images = () => {
       schoolsIllustration: require('./assets/images/schools.png'),
       universitiesIllustration: require('./assets/images/universities.png'),
       nurseriesIllustration: require('./assets/images/nurseries.png'),
+      schoolsFullIllustration: require('./assets/images/schools-full.png'),
+      universitiesFullIllustration: require('./assets/images/universities-full.png'),
+      nurseriesFullIllustration: require('./assets/images/nurseries-full.png'),
     },
     branches: {
       orouba: require('./assets/images/branches/orouba.png'),
