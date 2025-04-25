@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { BaseText, ImageVariant } from '@/components/atoms';
-import { moderateScale } from '@/helpers/dim';
+import { Dim, moderateScale } from '@/helpers/dim';
 import { SafeScreen } from '@/components/template';
 import { MerchantGroupsSection } from '@/components/organism';
 import { Pages } from '@/enums/Pages';
@@ -59,6 +59,10 @@ const MyLoansScreen = ({ navigation }: AppScreenProps<Pages.MY_LOANS>) => {
                     justifyContent: 'center',
                   }}>
                   <MerchantGroupsSection
+                    style={[
+                      gutters.paddingHorizontal_20,
+                      { width: Dim.getFullWidth() },
+                    ]}
                     withTitle={false}
                     onPress={handleMerchantSelected}
                   />
