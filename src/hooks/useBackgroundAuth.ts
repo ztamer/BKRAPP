@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
-import { AppState, Alert } from 'react-native';
+import { Alert } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useFocusEffect } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
-import { useMMKVBoolean } from 'react-native-mmkv';
+import { useMMKVBoolean, useMMKVString } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { AuthModule } from '@/store/localStore';
 import { useCurrentUser } from './useCurrentUser';
+import { SharedStorageKeys } from '@/localStorage';
 
 const useBackgroundAuth = (addEventListener?: boolean) => {
   const dispatch = useDispatch();
   const { isUserAuthenticated } = useCurrentUser();
   const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
+  const [enrolledUser] = useMMKVString(SharedStorageKeys.ENROLLED_USER);
 
-  const appState = useRef(AppState.currentState);
-  const backgroundTime = useRef<number | null>(null);
   const shouldTriggerAuth = useRef<boolean>(true);
 
   const [isBiometricSupported, setIsBiometricSupported] = useState(false);
@@ -35,44 +35,46 @@ const useBackgroundAuth = (addEventListener?: boolean) => {
     })();
   });
 
-  useFocusEffect(() => {
-    const subscription =
-      addEventListener &&
-      isUserAuthenticated &&
-      isBiometricSupported &&
-      isBiometricsEnrolled
-        ? AppState.addEventListener('change', nextAppState => {
-            const prevAppState = appState.current;
-            appState.current = nextAppState;
+  // This should be disabled for now unless the client wants it as a feature
+  // useFocusEffect(() => {
+  //   const subscription =
+  //     addEventListener &&
+  //     isUserAuthenticated &&
+  //     isBiometricSupported &&
+  //     isBiometricsEnrolled
+  //       ? AppState.addEventListener('change', nextAppState => {
+  //           const prevAppState = appState.current;
+  //           appState.current = nextAppState;
 
-            if (
-              prevAppState === 'active' &&
-              nextAppState.match(/inactive|background/)
-            ) {
-              backgroundTime.current = Date.now();
-            }
+  //           if (
+  //             prevAppState === 'active' &&
+  //             nextAppState.match(/inactive|background/)
+  //           ) {
+  //             backgroundTime.current = Date.now();
+  //           }
 
-            if (
-              prevAppState.match(/inactive|background/) &&
-              nextAppState === 'active'
-            ) {
-              const now = Date.now();
-              const timeAway = now - (backgroundTime.current || now);
+  //           if (
+  //             prevAppState.match(/inactive|background/) &&
+  //             nextAppState === 'active'
+  //           ) {
+  //             const now = Date.now();
+  //             const timeAway = now - (backgroundTime.current || now);
 
-              const threshold = 1000;
+  //             const threshold = 1000;
 
-              if (shouldTriggerAuth.current && timeAway > threshold) {
-                authenticateUser();
-              }
-            }
-          })
-        : { remove: () => {} };
+  //             if (shouldTriggerAuth.current && timeAway > threshold) {
+  //               authenticateUser();
+  //             }
+  //           }
+  //         })
+  //       : { remove: () => {} };
 
-    return () => subscription.remove();
-  });
+  //   return () => subscription.remove();
+  // });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const authenticateUser = async () => {
-    if (!(isBiometricSupported && isBiometricsEnrolled)) return;
+    if (!(isBiometricSupported && isBiometricsEnrolled && enrolledUser)) return;
 
     const result = await LocalAuthentication.authenticateAsync({
       promptMessage: 'Authenticate to continue',
