@@ -750,7 +750,7 @@ const MerchantDetailsScreen: FC<
               layout.fullWidth,
               borders.rounded_20,
             ]}>
-            {selectedAcademicLevel && (
+            {selectedAcademicLevel && merchantBranchDetails?.consented && (
               <>
                 <BaseText variant={TextVariant.M}>
                   {t('common:merchantDetailsTab.tuitionFeeRange')}
