@@ -15,7 +15,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { TestIDs } from '@/enums/TestIDs';
-import { BaseButton } from '@/components/atoms';
 import Pagination from '@/components/molecules/Pagination/pagination';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,6 +27,7 @@ import { Offers } from '@/types/schemas/lookups';
 import RenderHTML from 'react-native-render-html';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { SkeletonCard } from '@/components/atoms/Skeleton/SkeletonCard';
+import { BaseButton } from '@/components/atoms';
 
 const CARD_HEIGHT = moderateScale(180);
 
@@ -131,13 +131,20 @@ const BestDealsSection: FC<CheckNowProps> = ({
                   }}
                 />
               </View>
-              {exploreMoreBtn && (
+              {exploreMoreBtn ? (
                 <BaseButton
                   style={[backgrounds.primaryLight]}
                   labelStyle={[fonts.textPrimary]}
                   label={t('common:SeeMore')}
                   light
                   onPress={onPress}
+                />
+              ) : (
+                <View
+                  style={{
+                    width: moderateScale(100),
+                    height: moderateScale(48),
+                  }}
                 />
               )}
             </View>
