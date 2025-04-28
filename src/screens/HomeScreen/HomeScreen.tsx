@@ -60,7 +60,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   );
   const isActiveLoanRequestLoading: boolean = useSelector(getLoaderSelector);
   const currentUser: CurrentUser | undefined = useSelector(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     AuthModule.selectors.getAuthUserSelector,
   );
 
