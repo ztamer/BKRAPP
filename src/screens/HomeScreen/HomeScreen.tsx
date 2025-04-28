@@ -176,7 +176,11 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           </>
         )}
 
-        <BestDealsSection showPagination onPress={() => {}} />
+        <BestDealsSection
+          exploreMoreBtn={false}
+          showPagination
+          onPress={() => {}}
+        />
         <FeaturedSection
           style={[gutters.marginHorizontal_20]}
           onPress={(item: any) => {
