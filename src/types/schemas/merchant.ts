@@ -89,6 +89,7 @@ export type MerchantBranchDto = {
   website: string;
   displayNameEn: string;
   displayNameAr: string;
+  consented: boolean;
   admissionStartDate: string;
   numberOfStudents: string;
   merchantBranchType: string;
@@ -207,6 +208,7 @@ export interface MerchantBranchDetails {
   nameAr: string;
   displayNameEn: string;
   displayNameAr: string;
+  consented: boolean;
   descriptionEn: string;
   descriptionAr: string;
   curriculums?: string[] | null;

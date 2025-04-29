@@ -85,8 +85,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        buildConfigField "String", "HOSTNAME", "\"${System.getenv('HOSTNAME') ?: ''}\""
-        buildConfigField "String", "SHA", "\"${System.getenv('SHA') ?: ''}\""
+        buildConfigField "String", "SEC_ON", "\"${System.getenv('SEC_ON') ?: "false"}\""
+        buildConfigField "String", "HOSTNAME", "\"${System.getenv('HOSTNAME') ?: ""}\""
+        buildConfigField "String", "SHA", "\"${System.getenv('SHA') ?: ""}\""
+
+        buildConfigField "String", "DISABLE_ALL_SECURITY", "\"${System.getenv('DISABLE_ALL_SECURITY') ?: "true"}\""
+        buildConfigField "String", "APP_SIGNATURE", "\"${System.getenv("APP_SIGNATURE") ?: ""}\""
     }
     signingConfigs {
         debug {

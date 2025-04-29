@@ -3,5 +3,7 @@
   "select_school_year": "اختر السنة الدراسية",
   "select_grade": "اختر الصف",
   "select_last_year_school": "اسم المدرسة في العام الماضي",
-  "select_last_year_school_grade": "المستوى التعليمي الأخير"
+  "select_last_year_school_grade": "المستوى التعليمي الأخير",
+  "select_your_education_level": "اختر تفاصيل تعليمك",
+  "select_the_student_current_curriculum": "اختر المنهج الدراسي الحالي والسنة الدراسية للطالب للتقديم"
 }

@@ -80,6 +80,7 @@ export enum Modals {
   INDICATIVE_INTEREST_RATE = 'IndicativeInterestRate',
   GO_BACK = 'GoBack',
   FEEDBACK = 'FEEDBACK',
+  REQUEST_LOAN = 'RequestLoan',
 }
 
 export enum Navigator {
