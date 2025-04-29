@@ -64,17 +64,15 @@ public class MainActivity extends ReactActivity {
     MessageDigest md = MessageDigest.getInstance("SHA");
     for (Signature signature : signatures) {
       md.update(signature.toByteArray());
-      String currentSignature = Base64.encodeToString(md.digest(), Base64.DEFAULT).trim();
+      String currentSignature = Base64.encodeToString(md.digest(), Base64.NO_WRAP);
       //Log.d(TAG, "Signature hash: " + currentSignature);
 
-      if (currentSignature.equals(BuildConfig.APP_SIGNATURE)) {
-        //Log.d(TAG, "Signature is valid");
-        return;
+      if (!currentSignature.equals(BuildConfig.APP_SIGNATURE.trim())) {
+        //Log.e(TAG, "Invalid app signature!");
+        Toast.makeText(this, "Invalid app signature", Toast.LENGTH_LONG).show();
+        finish();
       }
     }
-    //Log.e(TAG, "Invalid app signature!");
-    Toast.makeText(this, "Invalid app signature", Toast.LENGTH_LONG).show();
-    finish();
   }
 
   /**
