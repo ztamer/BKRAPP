@@ -10,7 +10,7 @@ import { LoggerService } from '@platform/rise-frontend-core';
 
 const freeRaspConfig = {
   androidConfig: {
-    packageName: 'com.fab.lime',
+    packageName: 'com.lime.fab',
     certificateHashes: [Config.SIGNING_KEYSTORE_B64 as string],
     supportedAlternativeStores: ['com.sec.android.app.samsungapps'],
   },
