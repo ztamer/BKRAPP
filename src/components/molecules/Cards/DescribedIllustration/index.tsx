@@ -84,7 +84,7 @@ const DescribedIllustration: React.FC<ClauseProps> = ({
           isRTL && { flexDirection: 'row-reverse', gap: 10 },
         ]}>
         <View style={[layout.flex_1, layout.justifyCenter]}>
-          {item?.consented && getImageDisplayCondtion ? (
+          {getImageDisplayCondtion ? (
             <FastImage
               source={{
                 uri: `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,

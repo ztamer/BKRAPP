@@ -349,22 +349,23 @@ const NativeLoanSimulator = ({
               <TextInputField
                 customStyle={{
                   textContainer: {
-                    backgroundColor: '#FFFFFF',
-                    borderWidth: 1,
-                    borderColor: '#8ABABF',
-                    borderRadius: 12,
+                    backgroundColor: '#F9FBEA',
+                    borderBottomWidth: 1,
+                    borderColor: '#B0D1D4',
+                    borderTopWidth: 0,
+                    borderLeftWidth: 0,
+                    borderRightWidth: 0,
                     marginLeft: 0,
                     marginHorizontal: 0,
-                    padding: 10,
+                    paddingHorizontal: 0,
                   },
                   container: {
-                    backgroundColor: 'transparent',
-                    padding: 0,
+                    backgroundColor: '#F9FBEA',
+                    padding: isIOS ? 10 : 0,
                   },
                   text: {
-                    fontSize: 20,
+                    fontSize: 32,
                     padding: 0,
-                    paddingHorizontal: 15,
                     lineHeight: isIOS ? 25 : 40,
                     color: '#2C2C2C',
                     fontFamily: isRTL
@@ -381,9 +382,7 @@ const NativeLoanSimulator = ({
                           ? FontFamilyTypeAR.primaryExtraBold
                           : FontFamilyTypeEN.primaryExtraBold,
                         fontSize: 16,
-                        alignSelf: 'center',
-                        position: 'absolute',
-                        right: 10,
+                        marginTop: 15,
                       },
                       gutters.marginHorizontal_5,
                     ]}>

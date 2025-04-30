@@ -12,6 +12,7 @@ import { getMerchantCategoriesAction } from '@/store/localStore/merchantStore/ac
 import { selectMerchantCategoriesList } from '@/store/localStore/merchantStore/selectors';
 import ImageVariant from '../../atoms/ImageVariant/ImageVariant';
 import { Dim, moderateScale } from '@/helpers/dim';
+import { ArrowLineRight } from '@/components/atoms/Icons';
 import { useIsFocused } from '@react-navigation/native';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import Animated, {
@@ -127,8 +128,8 @@ const MerchantGroupsSection = ({
         style={{
           display: 'flex',
           flexDirection: isRTL ? 'row-reverse' : 'row',
+          columnGap: moderateScale(11),
           rowGap: moderateScale(12),
-          justifyContent: 'space-between',
           flexWrap: 'wrap',
           marginTop: 20,
         }}>
@@ -140,7 +141,7 @@ const MerchantGroupsSection = ({
               style={[
                 borders.rounded_20,
                 {
-                  width: Dim.getFullWidth() / 3 - moderateScale(20),
+                  width: Dim.getFullWidth() / 2 - moderateScale(26),
                   height: Dim.getFullWidth() / 2 - moderateScale(26),
                   backgroundColor: '#E3DAD6',
                   flexDirection: 'row',
@@ -157,19 +158,11 @@ const MerchantGroupsSection = ({
                     { alignItems: 'center' },
                     isRTL && { flexDirection: 'row-reverse' },
                   ]}>
-                  <BaseText
-                    style={[
-                      layout.selfCenter,
-                      {
-                        fontSize: moderateScale(15),
-                      },
-                    ]}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}
-                    weight={TextWeight.Bold}>
+                  <BaseText style={[fonts.size_16]} weight={TextWeight.Bold}>
                     {item?.title?.[i18next.language as 'fr' | 'ar'] ??
                       item?.title?.[Languages.AR]}
                   </BaseText>
+                  <ArrowLineRight scaleX={isRTL ? -1 : 1} />
                 </View>
                 <View
                   style={{
@@ -182,7 +175,7 @@ const MerchantGroupsSection = ({
                     style={{
                       objectFit: 'fill',
                       width: '100%',
-                      height: '80%',
+
                       borderBottomRightRadius: 20,
                     }}
                   />

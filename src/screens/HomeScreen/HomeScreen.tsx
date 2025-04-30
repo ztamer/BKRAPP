@@ -39,7 +39,6 @@ import useHandleBiometrics from '@/hooks/useHandleBiometrics';
 import { getOffersAction } from '@/store/localStore/lookups/action';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import useBackgroundAuth from '@/hooks/useBackgroundAuth';
-import RequestLoanCard from '@/components/organism/RequestALoan/RequestLoanCard';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -145,7 +144,6 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
           gutters.paddingVertical_20,
           gutters.rowGap_20,
         ]}>
-        {!isUserAuthenticated && !isAuthLoading && <RequestLoanCard />}
         {!isUserAuthenticated && !isAuthLoading && (
           <LoginCard extraStyle={[gutters.marginHorizontal_20]} />
         )}
