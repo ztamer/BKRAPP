@@ -38,7 +38,7 @@ type ResetPasswordResponse = {
 const ChangePasswordFormScreen = ({
   navigation,
 }: AppScreenProps<Pages.CHANGE_PASSWORD_FORM_SCREEN>) => {
-  const { gutters, borders, layout, fonts, colors } = useTheme();
+  const { gutters, layout, fonts, colors } = useTheme();
   const [password, setPassword] = useState<string>('');
   useBottomTabToggle({ navigation });
 
@@ -188,20 +188,19 @@ const ChangePasswordFormScreen = ({
               textContentType={'password'}
               secureTextEntry={hidePassword}
               customStyle={{
-                textContainer: [
-                  borders.rounded_12,
-                  gutters.paddingHorizontal_16,
-                  {
-                    borderWidth: 2,
-                    borderColor: 'rgba(0, 106, 115, 1)',
-                    shadowColor: '#006A73',
-                    backgroundColor: '#fff',
-                    shadowOffset: { width: 1, height: 1 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 20,
-                    elevation: 5,
-                  },
-                ],
+                textContainer: {
+                  borderWidth: 2,
+                  borderColor: 'rgba(0, 106, 115, 1)',
+                  shadowColor: '#006A73',
+                  backgroundColor: '#fff',
+                  shadowOffset: { width: 1, height: 1 },
+                  shadowOpacity: 0.4,
+                  shadowRadius: 20,
+                  elevation: 5,
+                  borderRadius: 12,
+                  paddingHorizontal: 16,
+                },
+
                 text: [
                   fonts.size_16,
                   {
