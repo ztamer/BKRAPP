@@ -43,7 +43,7 @@ export default function RequestDetailsLimeBranch({
 }) {
   const { isRTL } = useLanguageOrientation();
   const { fonts, layout, gutters, colors } = useTheme();
-  const { t } = useTranslation(['process']);
+  const { t } = useTranslation(['process', 'loan']);
 
   const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
   const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
@@ -103,7 +103,7 @@ export default function RequestDetailsLimeBranch({
           <View style={[layout.row, { marginTop: -5 }]}>
             <Text style={[fonts.size_40, fonts.bold]}>
               {amount}
-              <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
+              <Text style={[fonts.size_20, fonts.bold]}> {t('loan:EGP')}</Text>
             </Text>
 
             <ImageVariant
