@@ -152,6 +152,7 @@ const useOTPChallengeMethods = () => {
       form_mobile_number: phoneNumber ?? taskData?.form_mobile_number,
       form_email: email ?? taskData?.form_email,
       user_identity_email: email ?? taskData.form_email,
+      user_identity_phone_number: phoneNumber ?? taskData.form_mobile_number,
     };
 
     dispatch(setTaskDataToBeSubmittedAction(newData));
