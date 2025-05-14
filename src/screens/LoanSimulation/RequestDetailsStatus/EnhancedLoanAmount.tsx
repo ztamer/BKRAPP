@@ -71,8 +71,9 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             ]}>
             {t('loan:ENHANCED_LOAN.CONGRATULATIONS', { firstName })}
           </Text>
-
-          <Text style={[fonts.size_16]}>Pre approved loan amount</Text>
+          <Text style={[fonts.size_16]}>
+            {t('loan:ENHANCED_LOAN.PRE_APPROVED_AMMOUNT')}
+          </Text>
           <View>
             <View
               style={{
@@ -126,7 +127,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             leftIcon={<CalendarIconYellow />}
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
-            label={'Select Payment Plan'}
+            label={t('loan:select_payment_plan')}
             isLoadingWithText={isPaymentPlanLoading}
             disabled={isPaymentPlanLoading}
           />

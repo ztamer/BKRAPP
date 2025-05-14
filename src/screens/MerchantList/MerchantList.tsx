@@ -231,7 +231,7 @@ const MerchantList = ({
         {
           id: 0,
           nameEn: 'All',
-          nameAr: 'All',
+          nameAr: 'الاخنيارات',
           descriptionAr: '_',
           descriptionEn: '_',
         },

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Lime</string>
+    <string name="onesignal_notification_accent_color">ff006A73</string>
 </resources>

@@ -27,6 +27,7 @@ import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { AuthLocalModule } from '@/store/localStore';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { disableChangeRecipientAction } from '@/store/localStore/userIdentityStore/action';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type ResetPasswordResponse = {
   businessCode: string;
@@ -38,11 +39,12 @@ type ResetPasswordResponse = {
 const ChangePasswordFormScreen = ({
   navigation,
 }: AppScreenProps<Pages.CHANGE_PASSWORD_FORM_SCREEN>) => {
-  const { gutters, borders, layout, fonts, colors } = useTheme();
+  const { gutters, layout, fonts, colors } = useTheme();
   const [password, setPassword] = useState<string>('');
   useBottomTabToggle({ navigation });
 
   const dispatch = useDispatch();
+  const { isRTL } = useLanguageOrientation();
 
   const { startKeyClockLogin } = useLoginScreenLogic();
 
@@ -188,20 +190,19 @@ const ChangePasswordFormScreen = ({
               textContentType={'password'}
               secureTextEntry={hidePassword}
               customStyle={{
-                textContainer: [
-                  borders.rounded_12,
-                  gutters.paddingHorizontal_16,
-                  {
-                    borderWidth: 2,
-                    borderColor: 'rgba(0, 106, 115, 1)',
-                    shadowColor: '#006A73',
-                    backgroundColor: '#fff',
-                    shadowOffset: { width: 1, height: 1 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 20,
-                    elevation: 5,
-                  },
-                ],
+                textContainer: {
+                  borderWidth: 2,
+                  borderColor: 'rgba(0, 106, 115, 1)',
+                  shadowColor: '#006A73',
+                  backgroundColor: '#fff',
+                  shadowOffset: { width: 1, height: 1 },
+                  shadowOpacity: 0.4,
+                  shadowRadius: 20,
+                  elevation: 5,
+                  borderRadius: 12,
+                  paddingHorizontal: 16,
+                },
+
                 text: [
                   fonts.size_16,
                   {
@@ -215,13 +216,18 @@ const ChangePasswordFormScreen = ({
               <BaseText
                 variant={TextVariant.M}
                 color={'bodyGray2'}
-                textAlign={'left'}>
+                textAlign={isRTL ? 'right' : 'left'}>
                 {t('password_rules_title')}
               </BaseText>
               {passwordRules.map((rule, index) => (
                 <View
                   key={index}
-                  style={[layout.row, layout.selfStart, gutters.columnGap_10]}>
+                  style={[
+                    layout.row,
+                    !isRTL && layout.selfStart,
+                    gutters.columnGap_10,
+                    isRTL && layout.rowReverse,
+                  ]}>
                   {rule.evaluator.test(password) ? (
                     <SuccessCheckBoxIcon
                       width={moderateScale(16)}
@@ -238,7 +244,7 @@ const ChangePasswordFormScreen = ({
                     color={
                       rule.evaluator.test(password) ? 'primary' : 'bodyGray2'
                     }
-                    textAlign={'left'}>
+                    textAlign={isRTL ? 'right' : 'left'}>
                     {rule.text}
                   </BaseText>
                 </View>
