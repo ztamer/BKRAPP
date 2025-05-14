@@ -5,6 +5,7 @@ import {
   CombinedHeaderLayout,
 } from '@/components/template';
 import { Modals } from '@/enums/Pages';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { BulletPoint } from '@/screens/LoanSimulation/FeedbackScreens/DocsNeededScreen';
 import { useTheme } from '@/theme';
 import { BottomSheetRefType } from '@/types/schemas/types';
@@ -25,6 +26,7 @@ const EnhanceLoanBottomSheet = forwardRef<
 >(({ openEnhance, disabled, showMembership = true }, ref) => {
   const { t } = useTranslation('common');
   const { gutters, layout, fonts, colors, common } = useTheme();
+  const { isRTL } = useLanguageOrientation();
 
   return (
     <BottomSheetContainer
@@ -62,21 +64,41 @@ const EnhanceLoanBottomSheet = forwardRef<
                 style={[fonts.size_16, { lineHeight: 24 }]}>
                 {t('enhance_bottom_sheet.body.section2')}
               </BaseText>
-              <View style={[gutters.paddingHorizontal_10, gutters.rowGap_0]}>
-                <View style={[layout.fullWidth, layout.row]}>
+              <View
+                style={[
+                  gutters.paddingHorizontal_10,
+                  gutters.rowGap_0,
+                  isRTL && layout.itemsEnd,
+                ]}>
+                <View
+                  style={[
+                    layout.fullWidth,
+                    layout.row,
+                    isRTL && layout.rowReverse,
+                  ]}>
                   <BulletPoint />
                   <BaseText color={'gray500'} style={fonts.size_16}>
                     {t('enhance_bottom_sheet.body.section3')}
                   </BaseText>
                 </View>
-                <View style={[layout.fullWidth, layout.row]}>
+                <View
+                  style={[
+                    layout.fullWidth,
+                    layout.row,
+                    isRTL && layout.rowReverse,
+                  ]}>
                   <BulletPoint />
                   <BaseText color={'gray500'} style={fonts.size_16}>
                     {t('enhance_bottom_sheet.body.section4')}
                   </BaseText>
                 </View>
                 {showMembership && (
-                  <View style={[layout.fullWidth, layout.row]}>
+                  <View
+                    style={[
+                      layout.fullWidth,
+                      layout.row,
+                      isRTL && layout.rowReverse,
+                    ]}>
                     <BulletPoint />
                     <BaseText color={'gray500'} style={fonts.size_16}>
                       {t('enhance_bottom_sheet.body.section5')}

@@ -57,10 +57,10 @@
     }
   },
   "INSTALL_PAYMENT": {
-    "CONGRATULATIONS": "مبروك {{firstName}}! تم الموافقة على قرضك!",
-    "PRE_APPROVED_AMOUNT": "المبلغ المعتمد للقرض",
-    "PRE_APPROVED_INFO": "تمت الموافقة على مبلغ التمويل! اختار خطتك.",
-    "SELECT_PAYMENT_PLAN": "اختر خطة الدفع",
+    "CONGRATULATIONS": "مبروك {{firstName}}! لقد تمت الموافقة على طلب التمويل الخاص بيك.",
+    "PRE_APPROVED_AMOUNT": "مبلغ التمويل اللي اتوافق عليه",
+    "PRE_APPROVED_INFO": "يسعدنا أن نخبرك أنه تمت الموافقة على تمويلك. اختار الخطة اللي تناسبك!",
+    "SELECT_PAYMENT_PLAN": "حدد خطة الدفع",
     "WANT_TO_ENHANCE": "هل تريد زيادة مبلغ التمويل؟",
     "ENHANCE_LOAN_AMOUNT": "زود مبلغ التمويل",
     "REQUEST_DETAILS": "تفاصيل الطلب",
