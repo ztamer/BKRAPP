@@ -1,4 +1,5 @@
-package com.lime.fab;
+package com.fab.lime;
+
 import expo.modules.ReactActivityDelegateWrapper;
 
 import com.facebook.react.ReactActivity;

@@ -4,7 +4,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#bcd854"
-        tools:context="com.lime.fab.SplashActivity">
+        tools:context="com.fab.lime.SplashActivity">
 
     <VideoView
             android:id="@+id/videoView"
