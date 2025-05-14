@@ -39,6 +39,8 @@
 
 
 -keep class com.fab.lime.BuildConfig { *; }
+-keep class com.fab.lime.MainActivity { *; }
+-keep class com.fab.lime.MainApplication { *; }
 
 
 # Keep classes for VidVocR SDK and VidLiveness SDK
