@@ -74,15 +74,15 @@
   "already_registered": "Already a Lime member?",
   "login_description": "Log into your account.",
   "CommonError": "Something Went Wrong please check your internet Connexion",
-  "HomeDescrip": "Remember to live it a slice at a time.",
+  "HomeDescrip": "A slice at a time.",
   "UPDATE": "Update",
   "GO_BACK": "Yes, Go Back",
-  "TUITION_FEES": "Tuition fees",
+  "TUITION_FEES": "Education Fees",
   "marital": {
-    "SINGLE": "I am single",
-    "MARRIED": "I am married",
-    "DIVORCED": "I am divorced",
-    "WIDOWED": "I am widowed"
+    "SINGLE": "Single",
+    "MARRIED": "Married",
+    "DIVORCED": "Divorced",
+    "WIDOWED": "Widowed"
   },
   "REGISTRATION_FORM": "Create an account",
   "APPLICANT_DETAILS": "Loan request",
@@ -95,22 +95,22 @@
   "logout_confirm": "Are you sure you want to log out from Lime?",
   "logout_accept": "Yes, Log Out",
   "edit": "Edit",
-  "under_construction_title": "No active loans currently",
-  "under_construction_subtitle": "Discover our categories, apply for a loan, and effortlessly track your installments from here!",
+  "under_construction_title": "No active financing requests currently",
+  "under_construction_subtitle": "Discover our categories, apply for financing, and effortlessly track your installments from here!",
   "proceed": "Proceed",
   "or": "Or",
   "terms_description": "Welcome to Lime! Before you begin using our services, please take a moment to read through our terms and conditions.",
   "HomeScreen": "Home",
   "processing_infos": "Processing your information.",
   "loan_request_success_screen": {
-    "title": "Loan request submitted successfully!",
+    "title": "Financing request submitted successfully!",
     "action1": "View Request Details",
     "body": {
-      "section1": "Thank you for applying with Lime. Your supporting documents have been successfully uploaded and our team is now reviewing them. You can expect a response on your loan request soon."
+      "section1": "Thank you for applying with Lime. Your supporting documents have been successfully uploaded and our team is now reviewing them. You can expect a response on your financing request soon."
     }
   },
   "loan_plan_success_screen": {
-    "title": "Loan plan selected successfully!",
+    "title": "Financing plan selected successfully!",
     "action1": "Find Nearest Branch",
     "action2": "Back to Home",
     "body": {
@@ -133,27 +133,27 @@
     }
   },
   "enhancement_success_screen": {
-    "title": "Loan enhancement request submitted successfully!",
-    "action1": "View Loan Details",
+    "title": "Enhancement request submitted successfully!",
+    "action1": "View Financing Details",
     "action2_authenticated": "Back to Home",
     "action2_unauthenticated": "Back to home & login",
     "body": {
-      "section1": "Thank you for applying with Lime. Your loan enhancement request is currently being reviewed and you’ll receive a response soon."
+      "section1": "Thank you for applying with Lime. Your enhancement request is currently being reviewed and you’ll receive a response soon."
     }
   },
   "poor_enhancement_needed_screen": {
     "close": "Upload Later",
-    "title": "Supporting documents needed to complete your loan approval",
+    "title": "Supporting documents needed to complete your financing approval",
     "action1": "Review & Upload Now",
     "action2": "Skip upload",
     "body": {
-      "section1": "We have received your loan request. However, we will need some supporting documents to complete our loan review process."
+      "section1": "We have received your financing request. However, we will need some supporting documents to complete our review process."
     },
     "modal": {
       "title": "Supporting documents",
       "action1": "Upload Documents",
       "body": {
-        "section1": "Kindly submit the required documents for us to proceed with your loan application.",
+        "section1": "Kindly submit the required documents for us to proceed with your financing application.",
         "section2": "Upload one or all of the following:",
         "section3": "Property contract",
         "section4": "Car license"
@@ -259,9 +259,9 @@
     }
   },
   "enhance_bottom_sheet": {
-    "title": "Enhance loan amount",
+    "title": "Enhance financing amount",
     "body": {
-      "section1": "Take advantage of enhancing your loan now, or you can always do it when you stop by a Lime branch.",
+      "section1": "Take advantage of enhancing your approved amount now",
       "section2": "Upload one or all of the following:",
       "section3": "Property contract",
       "section4": "Car license",
@@ -270,10 +270,10 @@
   },
   "list_end": "You’ve reached the end of the list.",
   "congrats_screen": {
-    "full_loan_amount": "Didn't get the full loan amount you wanted?",
-    "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for a loan. Take the next step by selecting a suitable plan!",
-    "pre_approved_amount": "Pre-approved loan amount",
-    "pre_approved_amount_success": "Congratulations, {{username}}!\nLoan request pre-approved."
+    "full_loan_amount": "Didn't get the full amount you wanted?",
+    "full_loan_amount_description": "We are pleased to inform you that you have been preapproved for financing. Take the next step by selecting a suitable plan!",
+    "pre_approved_amount": "Pre-approved financing amount",
+    "pre_approved_amount_success": "Congratulations, {{username}}!\nFinancing request pre-approved."
   },
   "no_internet_screen": {
     "title": "No internet connection",
@@ -304,15 +304,15 @@
   },
   "identityScanner": {
     "NATIONAL_ID": "National ID",
-    "PERSONAL_INFO": "Personal info",
-    "STUDENT_INFO": "Student info",
+    "PERSONAL_INFO": "Personal information",
+    "STUDENT_INFO": "Student information",
     "SCAN_NATIONAL_ID": "Scan National ID",
     "WELL_PLACE": "Make sure you're in a well-lit place."
   },
   "EDIT_MARITAL_STATUS": "Edit marital status",
   "STUDENT_REGISTRATION_DOCUMENT": "Student registration document",
   "stepper": {
-    "Personal info": "Personal info",
+    "Personal info": "Personal information",
     "National ID": "National ID",
     "Applicant info": "Applicant info"
   },

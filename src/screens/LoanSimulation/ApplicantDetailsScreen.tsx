@@ -39,6 +39,9 @@ import useApplicantDetailsSelectData from '@/hooks/onboarding/useApplicantDetail
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 import * as _ from 'lodash';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import i18next from 'i18next';
+import { Languages } from '@/enums/Languages';
+import { sharedLocalStorage, SharedStorageKeys } from '@/localStorage';
 
 export type ApplicantDetailsInitialValue = {
   form_dependent_isNew: boolean;
@@ -263,6 +266,15 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
 
     return payload;
   };
+
+  const changeLanguage = async () => {
+    await i18next.changeLanguage(Languages.EN);
+    sharedLocalStorage.set(SharedStorageKeys.Lang, i18next.language);
+  };
+
+  useEffect(() => {
+    changeLanguage();
+  }, []);
 
   useEffect(() => {
     if (!(schoolsList && schoolsList.length)) {

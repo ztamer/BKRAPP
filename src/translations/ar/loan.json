@@ -2,12 +2,12 @@
   "Check_Offer": "التحقق من عروض القروض",
   "loan": "القرض",
   "Starting_Price": "سعر البداية",
-  "Loan_List_Title": "قروضي",
+  "Loan_List_Title": "تمويلاتي - مبالغ التمويل الحالية",
   "Loan_Details": "تفاصيل القرض",
-  "Apply_btn": "قدم على قرض",
+  "Apply_btn": "قدم دلوقتي",
   "PAY_IN_ADVANCE": "ادفع مقدما",
   "OrganizationDetails": {
-    "Academic_Levels": "المستوى التعليمي",
+    "Academic_Levels": "النظام التعليمى",
     "School_year": "العام الدراسي"
   },
   "SimulatorScreen": {
@@ -15,17 +15,17 @@
     "Loan_Amount": "محتاج تمويل قيمنه",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
     "description": "عرض الرسوم والفوائد والتكاليف.",
-    "Apply_BTN": "عودة للصفحة الرئيسية",
+    "Apply_BTN": "رجوع للصفحة الرئيسية",
     "Cost_Label": "التكلفة ل ",
     "Tenure_Label": "أحب اسدد المبلغ على",
     "Interest_Rate": "سعر الفائدة:",
-    "Indicative_Interest_Rate": "سعر الفائدة الاسترشادي",
-    "Indicative_Interest_Rate_section1": "سيتم تحديد سعر الفائدة الفعلي على قرضك عند حجز القرض، وذلك بناءً على ملفك الشخصي.",
-    "Indicative_Interest_Rate_section2": "يتم تطبيق هذا المعدل على إجمالي مبلغ القرض، بما في ذلك المبلغ المطلوب صرفه ورسوم الإدارة {{adminFee}}.",
+    "Indicative_Interest_Rate": "سعر الفائدة الشهري",
+    "Indicative_Interest_Rate_section1": "سيتم تحديد سعر الفائدة الفعلي على قرضك عند حجز التمويل، وذلك بناءً على ملفك الشخصي.",
+    "Indicative_Interest_Rate_section2": "يتم تطبيق هذا المعدل على إجمالي مبلغ التمويل، بما في ذلك المبلغ المطلوب صرفه ورسوم الإدارة {{adminFee}}.",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
-    "Monthly_Rate": "القسط الشهري اللي هتدفعه",
-    "Total_Amount": "إجمالي مبلغ القرض",
-    "Go_back": "الرجوع إلى تفاصيل القرض ؟",
+    "Monthly_Rate": "قسطك الشهري قيمته",
+    "Total_Amount": "إجمالي مبلغ التمويل",
+    "Go_back": "الرجوع إلى تفاصيل التمويل ؟",
     "Go_back_with_screen": "الرجوع إلى {{screenName}}؟",
     "bottom_sheet": {
       "title": "الرسوم والفوائد والتكاليف",
@@ -64,11 +64,11 @@
   "in_x": "خلال {{x}} يوم ",
   "setup_automatic_payment": "إعداد الدفع التلقائي",
   "all_installments": "جميع الأقساط",
-  "loan_installments": "أقساط القرض",
+  "loan_installments": "أقساط التمويل",
   "loan_inprog": "لا توجد طلبات تمويل مفعلة حاليًا",
   "loan_inprog_description": "تم التحقق من جميع المستندات. يرجى السماح ببضعة أيام لمعالجة تحويل مصاريف الدراسة إلى الجهة التي اخترتها.",
   "loan_details": {
-    "title": "تفاصيل القرض",
+    "title": "تفاصيل التمويل",
     "due_amount": "المبلغ المستحق",
     "due_date": "تاريخ الاستحقاق",
     "installments": "أقساط",
@@ -76,11 +76,11 @@
     "total_remaining": "المجموع المتبقي",
     "total_amount": "المبلغ الإجمالي",
     "installment_due": "قسطك",
-    "requested_loan_amount": "مبلغ القرض اللي محتاجه",
+    "requested_loan_amount": "مبلغ التمويل اللي محتاجه",
     "admin_fee": "الرسوم الادارية ({{percentage}}%)",
-    "total_loan_amount": "إجمالي مبلغ القرض",
+    "total_loan_amount": "إجمالي مبلغ التمويل",
     "interest_rate": "سعر الفائدة",
-    "loan_duration": "مدة القرض",
+    "loan_duration": "مدة التمويل",
     "monthly_installment": "القسط الشهري",
     "of": "من",
     "EGP/mo": "ج.م/شهر"
@@ -89,19 +89,19 @@
     "title": "تفاصيل الطلب"
   },
   "supporting_documents": {
-    "title": "الوثائق الداعمة",
+    "title": "المستندات الداعمة",
     "categories": {
       "PROPERTY_CONTRACT": "عقد ملكية عقار",
       "CAR_LICENCE": "رخصة السيارة",
-      "CLUB_MEMEBER_SHIP": "عضوية النادي"
+      "CLUB_MEMEBER_SHIP": "رقم كارنيه النادي"
     },
     "files": {
       "property_contract_info": "عقد ملكية عقار",
-      "property_contract_price": "سعر العقار",
+      "property_contract_price": "تفاصيل ملكية العقار",
       "property_contract_signature": "توقيعك",
-      "property_contract_doc_number": "رقم التوثيق",
-      "car_licence_front": "الوجه الأمامي للرخصة",
-      "car_licence_back": "الوجه الخلفي للرخصة",
+      "property_contract_doc_number": "رقم المستند",
+      "car_licence_front": "وجه الرخصة",
+      "car_licence_back": "ظهر الرخصة",
       "club_membership_front": "الوجه الأمامي للبطاقة",
       "club_membership_back": "الوجه الخلفي للبطاقة"
     }
@@ -135,7 +135,7 @@
       "instapay": "الدفع عن طريق انستاباى",
       "instapay_description": "قم باختيار طريقة الدفع إلى Lime على تطبيق Instapay وقم بدفع مبلغ القسط المستحق عليك خلال ثوانٍ.",
       "fawry": "الدفع عن طريق فوري",
-      "fawry_description": "قم بزيارة أي منفذ Fawry وقم بإجراء الدفع إلى Lime باستخدام رقم حساب القرض الخاص بك."
+      "fawry_description": "قم بزيارة أي منفذ Fawry وقم بإجراء الدفع إلى Lime باستخدام رقم حساب التمويل الخاص بك."
     },
     "fees": {
       "service_fee": "رسوم الخدمة",
@@ -145,7 +145,7 @@
       "penalty_fee": "رسوم الجزاء"
     },
     "processing_payment": "جاري سداد الدفعة الخاصة بك.",
-    "processing_payment_timing": "قد تستغرق هذه العملية بضع ثوان.",
+    "processing_payment_timing": "العملية ممكن تاخد شوية ثواني.",
     "take_some_time": "ده ممكن ياخد شوية وقت.",
     "treat_yourself_w_some_drink": "دلّع نفسك بمشروب.",
     "almost_there": "فاضل قليل ونخلص...",
@@ -167,12 +167,12 @@
   "status_card": {
     "DOCUMENT_REQUESTED": {
       "title": "المستندات الداعمة المطلوبة!",
-      "description": "قدم المستندات المطلوبة علشان نقدر نكمل طلب القرض اللي انت عايزه.",
+      "description": "قدم المستندات المطلوبة علشان نقدر نكمل طلب التمويل اللي انت عايزه.",
       "button_text": "تحميل المستندات"
     },
     "REJECTED_ENHANCE_LOAN": {
-      "title": "تم رفض طلب زيادة القرض.",
-      "description": "نأسف لإبلاغك بأن طلبك لزيادة القرض قد تم رفضه. إذا كنت بحاجة إلى مساعدة، لا تتردد في التواصل معنا. شكرًا لتفهمك.",
+      "title": "تم رفض طلب زيادة التمويل.",
+      "description": "نأسف لإبلاغك بأن طلبك لزيادة التمويل قد تم رفضه. إذا كنت بحاجة إلى مساعدة، لا تتردد في التواصل معنا. شكرًا لتفهمك.",
       "button_text": "حدد خطة الدفع"
     }
   },
@@ -181,23 +181,25 @@
   "school_year": "العام الدراسي",
   "PER_ANNUM": "من {{from}}% إلى {{to}}% سنويا",
   "CUSTOMER_PROFILE": "يعتمد ذلك على ملف تعريف العميل. يتم حسابه باستخدام طريقة الرصيد المتناقص حيث يتم تطبيق الفائدة على رأس المال المستحق على أساس شهري.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% من قيمة القرض",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% من قيمة التمويل",
   "LATE_PAYMENT": "رسوم تأخير الدفعة المستحقة",
   "LATE_INSTALLMENT": "{{installment}}% / قسط متأخر",
-  "STANDING_PRINCIPAL": "{{percentage}}% من رأس المال المستحق",
+  "STANDING_PRINCIPAL": "{{percentage}}% من مبلغ التمويل الأساسي",
   "CLEARANCE_LETTER": "مخالصة",
   "LIABILITY_LETTER": "خطاب الالتزامات ",
   "EGP": "ج.م",
   "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
   "ENHANCED_LOAN": {
-    "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!"
+    "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!",
+    "PRE_APPROVED_AMMOUNT": "مبلغ التمويل"
   },
   "edit_address": "تعديل العنوان",
   "go_back_description": "هل أنت متأكد أنك تريد العودة؟ سوف تحتاج إلى ملء معلوماتك الشخصية مرة أخرى",
   "go_back_description_with_screen": "هل أنت متأكد أنك تريد العودة إلى {{screenName}}؟",
-  "interest_rate_description": "سيتم تحديد معدل الفائدة الفعلي لقرضك في وقت حجز القرض، اعتمادًا على ملفك الشخصي. يتم تطبيق هذا المعدل على إجمالي مبلغ القرض، بما في ذلك المبلغ المصروف المطلوب ورسوم الإدارة <strong>{{feesPercentage}}%</strong>.",
-  "total_loan_amount_description": "هذا هو المبلغ المعدل لتغطية كل من المبلغ المصروف المطلوب ورسوم الإدارة البالغة {{feesPercentage}}%.",
-  "total_loan_amount_example": "على سبيل المثال، إذا كنت بحاجة إلى صرف مبلغ 10,000 ج.م لك، فسيتم تعديل مبلغ القرض الإجمالي الخاص بك إلى ما يقرب من 10,256.41 ج.م. بعد خصم رسوم {{feesPercentage}}% (256.41 ج.م)، ستتلقى مبلغًا مصروفًا قدره 10,000 ج.م.",
+  "interest_rate_description": "سيتم تحديد معدل الفائدة الفعلي للتمويل في وقت تنفيذ العملية، وذلك وفقًا لملفك الشخصي.يتم تطبيق هذا المعدل على إجمالي مبلغ التمويل، بما في ذلك المبلغ المصروف المطلوب ورسوم الإدارة البالغة <strong>{{feesPercentage}}%</strong>",
+  "total_loan_amount_description": "هذا هو المبلغ المعدل لتغطية كل من المبلغ المصروف المطلوب والرسوم الإدارية البالغة  {{feesPercentage}}%.",
+  "total_loan_amount_example": "على سبيل المثال، إذا كنت بحاجة إلى صرف مبلغ 10,000 جنيه مصري لك، يتم تعديل إجمالي مبلغ التمويل الخاص بك إلى حوالي 10,256.41 جنيه مصري. بعد خصم رسوم الـ {{feesPercentage}}%. (256.41 جنيه مصري)، ستحصل على مبلغ مصروف قدره 10,000 جنيه مصري.",
   "terms_and_conditions": "الشروط والأحكام",
-  "TECHNICAL_ERROR_APPLY": "لا يمكنك التقديم الآن، يتم التحقق من طلبك."
+  "TECHNICAL_ERROR_APPLY": "لا يمكنك التقديم الآن، يتم التحقق من طلبك.",
+  "select_payment_plan": "حدد خطة الدفع"
 }

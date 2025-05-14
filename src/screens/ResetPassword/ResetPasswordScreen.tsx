@@ -3,6 +3,7 @@ import { SafeScreen } from '@/components/template';
 import { Pages } from '@/enums/Pages';
 import { moderateScale } from '@/helpers/dim';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { AuthLocalModule, UserIdentityModule } from '@/store/localStore';
 import { useTheme } from '@/theme';
@@ -22,6 +23,8 @@ function ResetPasswordScreen({
   useBottomTabToggle({ navigation });
   useOTPChallengeMethods();
   const dispatch = useDispatch();
+
+  const { isRTL } = useLanguageOrientation();
 
   const getPasswordResponse = useSelector(
     AuthLocalModule.selectors.getResetPassResponse,
@@ -87,7 +90,7 @@ function ResetPasswordScreen({
               gutters.rowGap_14,
             ]}>
             <BaseText
-              textAlign={'left'}
+              textAlign={isRTL ? 'right' : 'left'}
               style={{
                 color: colors.gray500,
                 fontWeight: '400',

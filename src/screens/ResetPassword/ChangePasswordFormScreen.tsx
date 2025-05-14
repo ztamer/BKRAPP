@@ -27,6 +27,7 @@ import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { AuthLocalModule } from '@/store/localStore';
 import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { disableChangeRecipientAction } from '@/store/localStore/userIdentityStore/action';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 type ResetPasswordResponse = {
   businessCode: string;
@@ -43,6 +44,7 @@ const ChangePasswordFormScreen = ({
   useBottomTabToggle({ navigation });
 
   const dispatch = useDispatch();
+  const { isRTL } = useLanguageOrientation();
 
   const { startKeyClockLogin } = useLoginScreenLogic();
 
@@ -214,13 +216,18 @@ const ChangePasswordFormScreen = ({
               <BaseText
                 variant={TextVariant.M}
                 color={'bodyGray2'}
-                textAlign={'left'}>
+                textAlign={isRTL ? 'right' : 'left'}>
                 {t('password_rules_title')}
               </BaseText>
               {passwordRules.map((rule, index) => (
                 <View
                   key={index}
-                  style={[layout.row, layout.selfStart, gutters.columnGap_10]}>
+                  style={[
+                    layout.row,
+                    !isRTL && layout.selfStart,
+                    gutters.columnGap_10,
+                    isRTL && layout.rowReverse,
+                  ]}>
                   {rule.evaluator.test(password) ? (
                     <SuccessCheckBoxIcon
                       width={moderateScale(16)}
@@ -237,7 +244,7 @@ const ChangePasswordFormScreen = ({
                     color={
                       rule.evaluator.test(password) ? 'primary' : 'bodyGray2'
                     }
-                    textAlign={'left'}>
+                    textAlign={isRTL ? 'right' : 'left'}>
                     {rule.text}
                   </BaseText>
                 </View>

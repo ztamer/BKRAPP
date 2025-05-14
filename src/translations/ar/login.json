@@ -64,15 +64,15 @@
     "email_title": "التأكد من البريد الإلكتروني",
     "pass_code_description": "ستستخدم هذا الرمز في حالة إعادة فتح التطبيق بدلاً من OTP في المرة القادمة.",
     "otp_description": "سوف نرسل لك كلمة مرور لمرة واحدة على رقم الهاتف هذا",
-    "SendOTP": "إعادة إرسال OTP",
+    "SendOTP": "أعد إرسال الرمز",
     "phone_title": "التأكد من الرقم",
     "ResendCode": "إعادة إرسال الكود في",
     "CheckSMS": "التأكد من الرسائل القصيرة الخاصة بك",
     "CheckEmail": "تحقق من بريدك الإلكتروني",
     "incorrect_email_question": "البريد الإلكتروني غير صحيح؟",
-    "DontHaveOTP": "ليس لديك OTP",
+    "DontHaveOTP": "لم تتلق كلمة السر لمرة واحدة (OTP)؟",
     "email_description": "لقد أرسلنا لك رسالة تحتوي على OTP إلى عنوان بريدك الإلكتروني",
-    "phone_description": "لقد أرسلنا لك رسالة كلمة السر لمرة واحدة (OTP) إلى رقمك المنتهي بـ",
+    "phone_description": "بعتنالك رسالة بكلمة السر لمرة واحدة (OTP) إلى رقمك المنتهي بـ",
     "send_otp": "إرسال كلمة السر لمرة واحدة ( OTP)",
     "incorrect_phone_question": "رقم الموبايل غير صحيح؟",
     "change_phone": "تغيير الرقم",
@@ -82,7 +82,7 @@
   },
   "status_card": {
     "ENHANCEMENT_REQUEST_UNDER_REVIEW": {
-      "title": "Enhancement is pending approval...",
+      "title": "تزويد التمويل في انتظار الموافقة...",
       "description": "يتم حاليًا مراجعة المستندات التي قمت بتحميلها لمساعدتنا في زيادة مبلغ قرضك.",
       "button_text": "عرض تفاصيل القرض",
       "change_number_title": "تغيير رقم الموبايل",
@@ -99,11 +99,11 @@
     "change_email_description": "سوف تتلقى كلمة السر لمرة واحدة (OTP) على البريد الإلكتروني الذي أدخلته للتحقق من عنوان بريدك الإلكتروني الجديد."
   },
   "ResetPasswordScreen": {
-    "title": "نسيت كلمة المرور",
-    "input_title": "أدخل رقم الجوال المسجل",
+    "title": "نسيت كلمة السر",
+    "input_title": "أدخل رقم الموبايل المسجل",
     "input_hint": "أدخل رقم جوالك",
-    "input_description": "سيتم إرسال رمز OTP إلى رقمك لإعادة تعيين كلمة المرور.",
-    "button_title": "إرسال OTP",
+    "input_description": "هانبعتلك كلمة السر لمرة واحدة (OTP) إلى رقمك لإعادة تعيين كلمة السر الخاصة بك.",
+    "button_title": "إرسال كلمة السر لمرة واحدة (OTP)",
     "mobile_number_validation": "يجب أن يكون رقم الجوال 11 رقمًا يبدأ بـ 01",
     "mobile_required": "رقم الجوال مطلوب"
   },

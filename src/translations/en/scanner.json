@@ -2,7 +2,7 @@
   "title": "Scan",
   "scanBtn": "Scan ID",
   "subtitle": "Scan National ID",
-  "description": "Please make sure that all information is within the borders of the scanner",
+  "description": "Make sure to have your National ID ready and take a clear photo of it for identification purposes.",
   "PersonalInformation": "Personal information",
   "AdditionalInformation": {
     "title": "Additional Personal information",
@@ -29,7 +29,7 @@
       "text": "Have your valid National ID prepared and within reach."
     },
     "lit": {
-      "title": "Be in a well-lit place",
+      "title": "Make sure you're in a well-lit place.",
       "text": "Open your camera for facial recognition and ensure you are in good lighting."
     }
   },

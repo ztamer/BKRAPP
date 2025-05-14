@@ -264,7 +264,7 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
             type={'darkPrimary'}
             leftIcon={<CalendarIconYellow />}
             onPress={selectPaymentPlan}
-            label={'Select Payment Plan'}
+            label={t('loan:select_payment_plan')}
             style={[layout.fullWidth]}
             isLoadingWithText={isPaymentPlanLoading}
             disabled={isPaymentPlanLoading}
