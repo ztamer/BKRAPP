@@ -110,7 +110,10 @@ const AlertCard: FC<AlertCardProps> = ({
           style={[
             layout.rowHCenter,
             gutters.columnGap_10,
-            { flexDirection: isRTL ? 'row-reverse' : 'row' },
+            {
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+              maxWidth: '90%',
+            },
           ]}>
           <Icon
             width={Dim.getDimension(20)}

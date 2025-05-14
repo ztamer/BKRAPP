@@ -58,7 +58,7 @@
   },
   "INSTALL_PAYMENT": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing request has been approved!",
-    "PRE_APPROVED_AMOUNT": "Pre approved loan amount",
+    "PRE_APPROVED_AMOUNT": "Pre approved finance amount",
     "PRE_APPROVED_INFO": "We are pleased to inform you that you have been pre-approved for financing. Take the next step by selecting a suitable plan!",
     "SELECT_PAYMENT_PLAN": "Select Payment plan",
     "WANT_TO_ENHANCE": "Want to enhance pre-approved amount?",
