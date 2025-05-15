@@ -42,14 +42,17 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           setIsJailBroken(true);
         },
         // Android & iOS
-        appIntegrity: () => {
-          LoggerService.debug('appIntegrity');
-          setIsJailBroken(true);
-        },
+        // // commented because we already have this in native code
+        // // and this is causing problem because app store has it's own signature
+        // // we can add that signature inside freeRaspConfig > certificateHashes array but for now we don't need it
+        // appIntegrity: () => {
+        //     LoggerService.debug('appIntegrity');
+        //   setIsJailBroken(true);
+        // },
         // // Android & iOS
         // // commented because we didn't publish yet in official stores
         // unofficialStore: () => {
-        //   LoggerService.debug('unofficialStore');
+        //     LoggerService.debug('unofficialStore');
         //   setIsJailBroken(true);
         // },
         // Android & iOS
@@ -121,6 +124,7 @@ const configureJailBreak = async () => {
   try {
     // is this device JailBroken on iOS/Android?
     if (JailMonkey.isJailBroken()) {
+      LoggerService.debug('JailMonkey: isJailBroken');
       isJailBroken = true;
     }
     //frida: is this device JailBroken on iOS/Android? (SU EXISTS,SUPERUSER APK,SU BINARY,BUSYBOX BINARY,XPOSED)
@@ -130,24 +134,29 @@ const configureJailBreak = async () => {
       fridaJailBreakReslt.isRooted ||
       fridaJailBreakReslt.checkStatus.some(feature => feature.state)
     ) {
+      LoggerService.debug('Frida: isDeviceRooted');
       isJailBroken = true;
     }
     // is thre any suspicious installed applications
     if (JailMonkey.hookDetected()) {
+      LoggerService.debug('JailMonkey: hookDetected');
       isJailBroken = true;
     }
     // (ANDROID ONLY) Check if application is running on external storage
     if (!isIOS && JailMonkey.isOnExternalStorage()) {
+      LoggerService.debug('JailMonkey: isOnExternalStorage');
       isJailBroken = true;
     }
     //check if app is running in debug mode
     const isDebugMode = await JailMonkey.isDebuggedMode();
     if (isDebugMode) {
+      LoggerService.debug('JailMonkey: isDebuggedMode');
       isJailBroken = true;
     }
     //check if app is running on emlator
     const isEmulator = await DeviceInfo.isEmulator();
     if (isEmulator) {
+      LoggerService.debug('JailMonkey: isEmulator');
       isJailBroken = true;
     }
 
