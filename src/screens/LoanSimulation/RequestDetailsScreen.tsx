@@ -73,6 +73,9 @@ const RequestDetailsScreen = ({
       {loanRequest?.status === LoanStatusEnum.REJECTED_ENHANCE_LOAN && (
         <RejectedEnhanceLoanDetails navigation={navigation} route={route} />
       )}
+      {loanRequest?.status === LoanStatusEnum.DOWNLOAD_CONTRACT && (
+        <RequestDetailsLimeBranch navigation={navigation} />
+      )}
     </SafeScreen>
   );
 };

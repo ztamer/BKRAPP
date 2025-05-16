@@ -1,4 +1,4 @@
-package com.lime.fab;
+package com.fab.lime;
 import android.content.res.Configuration;
 import expo.modules.ApplicationLifecycleDispatcher;
 import expo.modules.ReactNativeHostWrapper;

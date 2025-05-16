@@ -43,7 +43,7 @@ export default function RequestDetailsLimeBranch({
 }) {
   const { isRTL } = useLanguageOrientation();
   const { fonts, layout, gutters, colors } = useTheme();
-  const { t } = useTranslation(['process']);
+  const { t } = useTranslation(['process', 'loan']);
 
   const originalSchoolPaymentRef = useRef<BottomSheetModalMethods>(null);
   const supportingDocsBottomSheetRef = useRef<BottomSheetModalMethods>(null);
@@ -57,7 +57,7 @@ export default function RequestDetailsLimeBranch({
   const formatter = new Intl.NumberFormat('EGP');
   const amount = formatter.format(amountApplied).replaceAll(' ', ',');
   const isAddressUpdated =
-    loanRequest.iscoreDetails.fabCustomer.customerAddList.some(
+    loanRequest?.iscoreDetails?.fabCustomer.customerAddList.some(
       address => address.addressType === 'UPDATED_ON_ID_ADDRESS',
     );
 
@@ -103,7 +103,7 @@ export default function RequestDetailsLimeBranch({
           <View style={[layout.row, { marginTop: -5 }]}>
             <Text style={[fonts.size_40, fonts.bold]}>
               {amount}
-              <Text style={[fonts.size_20, fonts.bold]}> EGP</Text>
+              <Text style={[fonts.size_20, fonts.bold]}> {t('loan:EGP')}</Text>
             </Text>
 
             <ImageVariant
@@ -154,7 +154,7 @@ export default function RequestDetailsLimeBranch({
             </TouchableOpacity>
           </View>
 
-          {loanRequest.iscoreDetails.isDelinquent && (
+          {loanRequest?.iscoreDetails?.isDelinquent && (
             <View style={[styles.documentStyle, isRTL && layout.rowReverse]}>
               <FabFileIcon style={{ height: 24, width: 24 }} />
               <Text style={[fonts.bold, fonts.size_16]}>

@@ -7,19 +7,19 @@
     "title": "Request details"
   },
   "LOAN_DETAILS": {
-    "title": "Loan details",
-    "REQUESTED_LOAN_AMOUNT": "Requested loan amount",
+    "title": "Financing details",
+    "REQUESTED_LOAN_AMOUNT": "Requested finance amount",
     "ADMIN_FEE": "Admin fee",
-    "TOTAL_LOAN_AMOUNT": "Total loan amount",
+    "TOTAL_LOAN_AMOUNT": "Total finance amount",
     "INTEREST_RATE": "Interest rate",
-    "LOAN_DURATION": "Loan duration",
+    "LOAN_DURATION": "Financing duration",
     "MONTHS": "months",
     "MONTH": "month",
     "MONTHLY_INSTALMENT": "Monthly installment",
     "ACTUAL_INTEREST_RATE": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n",
-    "RATE_APPLIED": "This rate is applied to the total loan amount, including the desired disbursed amount and the 2.5% admin fee",
+    "RATE_APPLIED": "This rate is applied to the total financing amount, including the desired disbursed amount and the 2.5% admin fee",
     "AMOUNT_ADJUSTED": "This is the amount adjusted to cover both your desired disbursed amount and the ",
-    "LOAN_EXAMPLE": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000."
+    "LOAN_EXAMPLE": "For example, if you need EGP 10,000 disbursed to you, your total financing amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000."
   },
   "requestDetails": {
     "schoolName": "School name",
@@ -29,17 +29,17 @@
   },
   "DOCUMENTED_REQUEST_DETAILS": {
     "uploaded_documents_review": "Your uploaded documents are currently being reviewed to help us enhance your loan amount.",
-    "congratulations_message": "Congratulations, {{firstName}}! Your loan request is pre-approved.",
-    "pre_approved_amount_label": "Pre-approved loan amount",
-    "loan_enhancement_message": "Loan enhancement request is currently being reviewed. Once you receive feedback regarding your request, you will be able to select a plan.",
+    "congratulations_message": "Congratulations, {{firstName}}! Your financing request is pre-approved.",
+    "pre_approved_amount_label": "Pre-approved financing amount",
+    "loan_enhancement_message": "Enhancement request is currently being reviewed. Once you receive feedback regarding your request, you will be able to select a payment plan.",
     "select_payment_plan_label": "Select payment plan",
     "request_details_header": "Request details"
   },
   "LIME_BRANCH": {
     "VISIT_BRANCH": "Visit nearest Lime branch",
     "VISIT_BRANCH_LIMIT": "within 30 days.",
-    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
-    "APPROVED_LOAN_AMOUNT": "Approved loan amount",
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing request has been approved!",
+    "APPROVED_LOAN_AMOUNT": "Approved financing amount",
     "AMOUNT_EGP": "{{amount}} EGP",
     "VISIT_BRANCH_WITH_DOCS": "Congrats,  Please visit the nearest Lime branch within 30 days with the following documents::",
     "VALID_NATIONAL_ID": "Valid personal National ID",
@@ -57,12 +57,12 @@
     }
   },
   "INSTALL_PAYMENT": {
-    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been approved!",
-    "PRE_APPROVED_AMOUNT": "Pre approved loan amount",
-    "PRE_APPROVED_INFO": "We are pleased to inform you that you have been pre-approved for a loan. Take the next step by selecting a suitable plan!",
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing request has been approved!",
+    "PRE_APPROVED_AMOUNT": "Pre approved finance amount",
+    "PRE_APPROVED_INFO": "We are pleased to inform you that you have been pre-approved for financing. Take the next step by selecting a suitable plan!",
     "SELECT_PAYMENT_PLAN": "Select Payment plan",
-    "WANT_TO_ENHANCE": "Want to enhance loan amount?",
-    "ENHANCE_LOAN_AMOUNT": "Enhance Loan Amount",
+    "WANT_TO_ENHANCE": "Want to enhance pre-approved amount?",
+    "ENHANCE_LOAN_AMOUNT": "Enhance Pre-Approved Amount",
     "REQUEST_DETAILS": "Request details",
     "REVIEW_DOCUMENTS": "Your uploaded documents are currently being reviewed to help us enhance your loan amount.",
     "VISIT_BRANCH": "Visit nearest Lime branch within 30 days.",

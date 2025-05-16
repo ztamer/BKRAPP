@@ -121,7 +121,7 @@ const RejectedEnhanceLoanDetails = ({ navigation }: StackScreenProps<any>) => {
             leftIcon={<CalendarIconYellow />}
             width={moderateScale(350)}
             onPress={selectPaymentPlan}
-            label={'Select Payment Plan'}
+            label={t('loan:select_payment_plan')}
             isLoadingWithText={isPaymentPlanLoading}
             disabled={isPaymentPlanLoading}
           />

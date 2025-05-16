@@ -2,12 +2,12 @@
   "Check_Offer": "Check loans offers",
   "loan": "Loan",
   "Starting_Price": "Starting Price",
-  "Loan_List_Title": "My loans",
-  "Loan_Details": "Loan details",
-  "Apply_btn": "Apply for a loan",
+  "Loan_List_Title": "My finances",
+  "Loan_Details": "Financing details",
+  "Apply_btn": "Apply now",
   "PAY_IN_ADVANCE": "Pay in Advance",
   "OrganizationDetails": {
-    "Academic_Levels": "Education level",
+    "Academic_Levels": "Education System",
     "School_year": "School year"
   },
   "SimulatorScreen": {
@@ -21,10 +21,10 @@
     "Interest_Rate": "Interest Rate:",
     "Indicative_Interest_Rate": "Indicative interest rate",
     "Indicative_Interest_Rate_section1": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.",
-    "Indicative_Interest_Rate_section2": "This rate is applied to the total loan amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
+    "Indicative_Interest_Rate_section2": "This rate is applied to the total financing amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
     "Annual_Tuition": "Annual Tuition:",
     "Monthly_Rate": "You’ll pay a monthly amount of",
-    "Total_Amount": "Total loan amount",
+    "Total_Amount": "Total financing amount",
     "Go_back": "Return to Personal Information ?",
     "Go_back_with_screen": "Return to {{screenName}}?",
     "bottom_sheet": {
@@ -76,11 +76,11 @@
     "total_remaining": "Total remaining",
     "total_amount": "Total amount",
     "installment_due": "Your installment is",
-    "requested_loan_amount": "Requested loan amount",
-    "admin_fee": "Admin fee ({{percentage}}%)",
-    "total_loan_amount": "Total loan amount",
+    "requested_loan_amount": "Requested financing amount",
+    "admin_fee": "Admin fee",
+    "total_loan_amount": "Amount",
     "interest_rate": "Interest rate",
-    "loan_duration": "Loan duration",
+    "loan_duration": "Financing duration",
     "monthly_installment": "Monthly installment",
     "of": "of",
     "EGP/mo": "EGP/mo"
@@ -93,13 +93,13 @@
     "categories": {
       "PROPERTY_CONTRACT": "Property Contract",
       "CAR_LICENCE": "Car License",
-      "CLUB_MEMEBER_SHIP": "Club Membership"
+      "CLUB_MEMEBER_SHIP": "Club membership ID"
     },
     "files": {
       "property_contract_info": "Property contract",
-      "property_contract_price": "Property price",
+      "property_contract_price": "Property Details",
       "property_contract_signature": "Your signature",
-      "property_contract_doc_number": "Documentation number",
+      "property_contract_doc_number": "Payment Details",
       "car_licence_front": "Front side",
       "car_licence_back": "Back side",
       "club_membership_front": "Front side",
@@ -181,23 +181,25 @@
   "school_year": "School Year",
   "PER_ANNUM": "{{from}}% - {{to}}% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
-  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}% of loan amount",
+  "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}%",
   "LATE_PAYMENT": "Late payment fee",
   "LATE_INSTALLMENT": "{{installment}}% / late installment",
   "EARLY_STATEMENT_FEE": "Early settlement fee",
-  "STANDING_PRINCIPAL": "{{percentage}}% of outstanding principal",
+  "STANDING_PRINCIPAL": "{{percentage}}%",
   "CLEARANCE_LETTER": "Clearance letter",
   "LIABILITY_LETTER": "Liability letter",
   "EGP": "EGP",
   "ENHANCED_LOAN": {
-    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!"
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!",
+    "PRE_APPROVED_AMMOUNT": "Pre-approved amount"
   },
   "edit_address": "Edit Address",
   "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",
   "go_back_description_with_screen": "Are you sure you want to go back to {{screenName}}?",
-  "interest_rate_description": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n\nThis rate is applied to the total loan amount, including the desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.",
+  "interest_rate_description": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.\n\nThis rate is applied to the total financing amount, including the desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.",
   "total_loan_amount_description": "This is the amount adjusted to cover both your desired disbursed amount and the <strong>{{feesPercentage}}%</strong> admin fee.\n",
-  "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total loan amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
+  "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total financing amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
   "terms_and_conditions": "Terms & conditions",
-  "TECHNICAL_ERROR_APPLY": "You can't apply now, your request is being verified."
+  "TECHNICAL_ERROR_APPLY": "You can't apply now, your request is being verified.",
+  "select_payment_plan": "Select payment plan"
 }

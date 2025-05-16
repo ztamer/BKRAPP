@@ -77,8 +77,8 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
               {t('scanner:subtitle')}
             </BaseText>
             <BaseText
-              variant={TextVariant.M}
-              color={'gray200'}
+              variant={TextVariant.XM}
+              color={'gray300'}
               textAlign={isRTL ? 'right' : 'left'}>
               {t('scanner:description')}
             </BaseText>
