@@ -1,5 +1,4 @@
-package com.fab.lime;
-
+package com.lime.fab;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;

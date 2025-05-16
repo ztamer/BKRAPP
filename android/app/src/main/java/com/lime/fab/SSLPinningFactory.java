@@ -1,5 +1,4 @@
-package com.fab.lime;
-
+package com.lime.fab;
 import com.facebook.react.modules.network.OkHttpClientFactory;
 import com.facebook.react.modules.network.OkHttpClientProvider;
 import okhttp3.CertificatePinner;
