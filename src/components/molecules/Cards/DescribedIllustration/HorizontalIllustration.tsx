@@ -61,7 +61,7 @@ const HorizontalIllustration: React.FC<ClauseProps> = ({
             flex: 0.5,
           },
         ]}>
-        {getImageDisplayCondtion() ? (
+        {getImageDisplayCondtion() && item?.consented ? (
           <FastImage
             source={{
               uri: `${env?.GATEWAY_URL}${item?.logo?.fullUrl ?? ''}`,
