@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     borderColor: '#F8F8F8',
     paddingBottom: 0,
     paddingTop: 8,
-    height: 75, // Use isIOS if needed
+    height: moderateScale(60),
     display: 'flex',
   },
   tabBarItemStyle: {
