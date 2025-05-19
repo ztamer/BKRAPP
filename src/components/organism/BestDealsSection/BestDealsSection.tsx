@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { DimensionValue, StyleProp, Text, View, ViewStyle } from 'react-native';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { arrayOfNumbers } from '@/helpers/utils';
+import { arrayOfNumbers, isIOS } from '@/helpers/utils';
 import { useTheme } from '@/theme';
 import Carousel, {
   ICarouselInstance,
@@ -121,7 +121,11 @@ const BestDealsSection: FC<CheckNowProps> = ({
                     width: '73%',
                     textAlign: isRTL ? 'right' : 'left',
                     alignSelf: isRTL ? 'flex-end' : 'flex-start',
-                    height: moderateScale(74),
+                    height: isIOS ? '100%' : moderateScale(74),
+                  }}
+                  defaultTextProps={{
+                    numberOfLines: 3,
+                    ellipsizeMode: 'tail',
                   }}
                   contentWidth={Dim.getFullWidth() - 40}
                   source={{
