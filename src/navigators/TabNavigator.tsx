@@ -130,7 +130,7 @@ export const tabNavigatorStyles = StyleSheet.create({
     borderColor: '#F8F8F8',
     paddingBottom: 0,
     paddingTop: 8,
-    height: isIOS ? 75 : 50,
+    height: isIOS ? 75 : moderateScale(60),
     display: 'flex',
   },
 });

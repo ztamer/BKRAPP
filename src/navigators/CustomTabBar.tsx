@@ -65,6 +65,8 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
 }) => {
   const { isRTL } = useLanguageOrientation();
 
+  const { tabBarStyle } = descriptors[state.routes[state.index].key].options;
+
   // Reverse the tab order visually
   const tabRoutes = [...state.routes];
   tabRoutes.reverse();
@@ -72,7 +74,7 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
   return (
     <View
       style={[
-        styles.tabBarStyle,
+        StyleSheet.flatten(tabBarStyle) as ViewStyle,
         { flexDirection: !isRTL ? 'row-reverse' : 'row' },
       ]}>
       {tabRoutes.map((route, index) => {
@@ -86,8 +88,8 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
             ? options.title
             : route.name;
         const isFocused = state.index === originalIndex;
-        const tabBarStyle = StyleSheet.flatten(options.tabBarStyle);
-        if (tabBarStyle && (tabBarStyle as ViewStyle).display === 'none') {
+        const tabBarStyles = StyleSheet.flatten(options.tabBarStyle);
+        if (tabBarStyles && (tabBarStyles as ViewStyle).display === 'none') {
           return null;
         }
         return (
