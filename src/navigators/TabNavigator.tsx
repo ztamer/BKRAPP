@@ -24,7 +24,6 @@ import {
   ProfileStackNavigator,
   SimulatorStackNavigator,
 } from './StackNavigator';
-import CustomTabBar from './CustomTabBar';
 
 import { isIOS } from '@/helpers/utils';
 import useTheme from '@/theme/hooks/useTheme';
@@ -73,8 +72,15 @@ function BottomTabNavigator() {
       tabBarActiveTintColor: ACTIVE_TAB_COLOR,
       tabBarInactiveTintColor: INACTIVE_TAB_COLOR,
       headerShown: false,
+
       tabBarStyle: {
         ...tabNavigatorStyles.tabBarStyle,
+      },
+      tabBarItemStyle: {
+        display: 'flex',
+        flexDirection: 'column',
+        rowGap: 4,
+        flex: 1,
       },
       tabBarLabelStyle: {
         flex: 0.6,
@@ -91,34 +97,33 @@ function BottomTabNavigator() {
   return (
     <Tab.Navigator
       key={variant}
-      screenOptions={({ route, navigation }) => ({
-        ...tabScreenOptionStyle({ route, navigation }),
-      })}
-      tabBar={props => <CustomTabBar {...props} />}
+      screenOptions={tabScreenOptionStyle}
       initialRouteName={Navigator.HOME}>
-      <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
-      <Tab.Screen
-        name={Navigator.CALCULATOR}
-        component={SimulatorStackNavigator}
-      />
-      <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
-      <Tab.Screen
-        name={Navigator.PROFILE}
-        component={ProfileStackNavigator}
-        options={{ unmountOnBlur: true }}
-        listeners={({ navigation }) => ({
-          blur: () =>
-            navigation.setParams({ screen: undefined, params: undefined }),
-        })}
-      />
-      <Tab.Screen
-        name={Navigator.PAYMENT}
-        component={PaymentStackNavigator}
-        options={{
-          tabBarStyle: { display: 'none' },
-          tabBarItemStyle: { display: 'none' },
-        }}
-      />
+      <>
+        <Tab.Screen name={Navigator.HOME} component={MainStackNavigator} />
+        <Tab.Screen
+          name={Navigator.CALCULATOR}
+          component={SimulatorStackNavigator}
+        />
+        <Tab.Screen name={Navigator.LOANS} component={LoanStackNavigator} />
+        <Tab.Screen
+          name={Navigator.PROFILE}
+          component={ProfileStackNavigator}
+          options={{ unmountOnBlur: true }}
+          listeners={({ navigation }) => ({
+            blur: () =>
+              navigation.setParams({ screen: undefined, params: undefined }),
+          })}
+        />
+        <Tab.Screen
+          name={Navigator.PAYMENT}
+          component={PaymentStackNavigator}
+          options={{
+            tabBarStyle: { display: 'none' },
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
+      </>
     </Tab.Navigator>
   );
 }
@@ -130,7 +135,7 @@ export const tabNavigatorStyles = StyleSheet.create({
     borderColor: '#F8F8F8',
     paddingBottom: 0,
     paddingTop: 8,
-    height: isIOS ? 75 : moderateScale(60),
+    height: isIOS ? 75 : 50,
     display: 'flex',
   },
 });
