@@ -14,7 +14,7 @@ import useCalculatorConfig from './useCalculatorConfig';
 import * as env from '../../../env.json';
 import { useCurrentUser } from '../useCurrentUser';
 import { formatDateWithLocale } from '@/helpers/date-utils';
-import { OnboardingForms } from '@/enums/Workflows';
+import { OnboardingForms, Workflows } from '@/enums/Workflows';
 
 const useOnboardingDataMapper = () => {
   const dispatch = useDispatch();
@@ -135,8 +135,7 @@ const useOnboardingDataMapper = () => {
     if (OCRData?.nameValuePairs?.ocrResult?.ocrResult && !isUserAuthenticated) {
       const { ocrResult } = OCRData.nameValuePairs.ocrResult;
 
-      setLoanRequestMapper(prev => ({
-        ...prev,
+      const updatedLoanRequestMapper = {
         form_full_name: `${ocrResult.firstName} ${ocrResult.fullName}` || '',
         form_first_name: ocrResult.firstName || '',
         form_last_name: ocrResult.fullName || '',
@@ -176,7 +175,25 @@ const useOnboardingDataMapper = () => {
           ocrResult.maritalStatus || task?.data?.form_marital_status || '',
         valify_marital_status:
           ocrResult.maritalStatus || task?.data?.form_marital_status || '',
-      }));
+      };
+
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: {
+              ...loanRequestMapper,
+              ...updatedLoanRequestMapper,
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId: task && task?.taskId,
+          },
+          id: task && task?.taskId,
+        }),
+      );
+
       dispatch(clearUserDataAction());
     }
   }, [OCRData, isUserAuthenticated]);

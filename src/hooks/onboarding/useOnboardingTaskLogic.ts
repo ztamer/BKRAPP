@@ -190,9 +190,9 @@ const useOnboardingTaskLogic = (
     } else {
       handleTaskForm();
       handleBusinessCodeProcessError(businessCode, form, message);
-      if (status === 'FINISHED') {
-        handleStatusFinished();
-      } else if (status === 'OPENED') {
+
+      handleStatusFinished();
+      if (status === 'OPENED') {
         handleStatusOpened();
       } else {
         handleAlertForStatus();
