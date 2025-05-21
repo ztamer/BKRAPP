@@ -21,12 +21,6 @@ const PaymentMethodsScreen = ({
   const PAYMENT_METHODS_LIST_MOCK = [
     {
       id: 1,
-      illustration: images.paymentMethodsScreen.instapay,
-      title: t('payment:pay_with_instapay'),
-      description: t('payment:select_payment_instapay'),
-    },
-    {
-      id: 2,
       illustration: images.paymentMethodsScreen.fawry,
       title: t('payment:pay_with_fawry'),
       description: t('payment:visit_fawry_outlet'),
