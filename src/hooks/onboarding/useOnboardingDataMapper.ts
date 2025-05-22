@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Platform } from 'react-native';
-import { MARITAL_STATUSES } from '@/enums/MaritalStatuses';
+import { mapMaritalStatus, MARITAL_STATUSES } from '@/enums/MaritalStatuses';
 import { formatDate, generateRandomString } from '@/helpers/utils';
 import { getSelectedMerchantSelector } from '@/store/localStore/merchantStore/selectors';
 import { clearUserDataAction } from '@/store/localStore/userIdentityStore/action';
@@ -177,6 +177,17 @@ const useOnboardingDataMapper = () => {
           ocrResult.maritalStatus || task?.data?.form_marital_status || '',
       };
 
+      if (
+        updatedLoanRequestMapper.form_marital_status &&
+        !Object.values(MARITAL_STATUSES).includes(
+          updatedLoanRequestMapper.form_marital_status as MARITAL_STATUSES,
+        )
+      ) {
+        updatedLoanRequestMapper['form_marital_status'] = mapMaritalStatus(
+          updatedLoanRequestMapper.form_marital_status as string,
+        );
+      }
+
       dispatch(
         BusinessProcessModule.actions.continueProcessAction({
           processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
@@ -193,6 +204,11 @@ const useOnboardingDataMapper = () => {
           id: task && task?.taskId,
         }),
       );
+
+      setLoanRequestMapper(prev => ({
+        ...prev,
+        ...updatedLoanRequestMapper,
+      }));
 
       dispatch(clearUserDataAction());
     }
