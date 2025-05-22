@@ -178,7 +178,8 @@ const useOnboardingDataMapper = () => {
       };
 
       if (
-        updatedLoanRequestMapper.form_marital_status &&
+        (updatedLoanRequestMapper.form_marital_status ||
+          updatedLoanRequestMapper?.form_marital_status === '') &&
         !Object.values(MARITAL_STATUSES).includes(
           updatedLoanRequestMapper.form_marital_status as MARITAL_STATUSES,
         )

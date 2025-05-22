@@ -25,6 +25,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import * as env from '../../../../env.json';
 import LimeGlassAnimation from '@/components/molecules/GlobalLoader/LimeGlassAnimation';
 import useSavedCards from '@/hooks/useSavedCards';
+import { useFocusEffect } from '@react-navigation/native';
 
 const PaymentPage = ({
   navigation,
@@ -63,6 +64,15 @@ const PaymentPage = ({
     }
     navigation.goBack();
   };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        dispatch(resetInitiatePaymentAction());
+        dispatch(resetMakePaymentState());
+      };
+    }, [dispatch]),
+  );
 
   useEffect(() => {
     if (payloadSuccessPayload || hasPaymentFailed) {
@@ -146,11 +156,11 @@ const PaymentPage = ({
               setMasterCardPaymentStatus(paymentStatus);
               if (paymentStatus === PaymentStatus.CANCELED) {
                 if (isTestPayment) {
-                  navigation.navigate(Navigator.PROFILE, {
+                  navigation.replace(Navigator.PROFILE, {
                     screen: Pages.SAVED_CARDS_SCREEN,
                   });
                 } else {
-                  navigation.navigate(Pages.SELECT_PAYMENT_CARD, {
+                  navigation.replace(Pages.SELECT_PAYMENT_CARD, {
                     enteredPaymentAmount: intObjPayment?.amount,
                   });
                 }
