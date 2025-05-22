@@ -13,13 +13,12 @@ export function mapMaritalStatus(status: string): MARITAL_STATUSES {
     case 'متزوج':
     case 'متزوجة':
       return MARITAL_STATUSES.MARRIED;
-    case 'مطلقة':
     case 'مطلق':
       return MARITAL_STATUSES.DIVORCED;
     case 'أرملة':
     case 'أرمل':
       return MARITAL_STATUSES.WIDOWED;
     default:
-      return MARITAL_STATUSES.SINGLE;
+      return MARITAL_STATUSES.DIVORCED;
   }
 }
