@@ -140,10 +140,10 @@ const CardVerificationScreen = ({
               );
               if (paymentStatus) {
                 setMasterCardPaymentStatus(paymentStatus);
+                setIsLoading(true);
               }
             }}
             onNavigationStateChange={() => {
-              setIsLoading(true);
               webViewRef.current?.injectJavaScript(injectedJS);
             }}
           />
