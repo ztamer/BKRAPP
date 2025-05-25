@@ -166,13 +166,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           .nullable(false),
         otherwise: Yup.string().nullable(),
       }),
-      studentId: Yup.string().when([], {
-        is: () => !isNewToSchool,
-        then: Yup.string()
-          .required(t('Applicant ID is required.'))
-          .nullable(false),
-        otherwise: Yup.string().nullable(),
-      }),
+      studentId: Yup.string().nullable(),
     });
   };
 
@@ -328,6 +322,25 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     formik.touched.lastAcademicYearId,
     formik.errors.lastAcademicYearId,
     lastAcademicYearIdError,
+  ]);
+
+  useEffect(() => {
+    formik.setFieldValue(
+      'lastMerchantBranchId',
+      form_dependent_lastMerchantBranchId,
+      true,
+    );
+    formik.validateField('lastMerchantBranchId');
+    formik.setFieldValue(
+      'lastAcademicYearId',
+      form_dependent_form_last_educational_level,
+      true,
+    );
+    formik.validateField('lastAcademicYearId');
+  }, [
+    isNew,
+    form_dependent_lastMerchantBranchId,
+    form_dependent_form_last_educational_level,
   ]);
 
   const formSection = (

@@ -176,7 +176,7 @@
     "blocked": {
       "title": "Sorry, we are unable to proceed with your financing request now.",
       "body": {
-        "section1": "You are currently blocked!"
+        "section1": "You can try again after {{blockedPeriod}} days"
       }
     },
     "niid": {
