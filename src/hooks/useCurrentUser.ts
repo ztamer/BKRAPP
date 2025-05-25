@@ -59,5 +59,6 @@ export const useCurrentUser = (logoutOnInit = false) => {
     user: currentUser,
     isUserAuthenticated,
     isAuthLoading,
+    isLoggedIn,
   };
 };

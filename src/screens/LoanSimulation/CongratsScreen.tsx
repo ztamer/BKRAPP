@@ -207,7 +207,10 @@ const CongratsScreen = ({ navigation }: AppScreenProps<Pages.CONGRATS>) => {
         ]}>
         <BaseText variant={TextVariant.XL} weight={TextWeight.Bold}>
           {t('congrats_screen.pre_approved_amount_success', {
-            username: task?.data?.form_first_name ?? '',
+            username:
+              task?.data?.form_first_name_en ??
+              task?.data?.form_first_name ??
+              '',
           })}
         </BaseText>
         <BaseText

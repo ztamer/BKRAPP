@@ -15,6 +15,7 @@ import { AuthModule } from '@/store/localStore';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 const connectivityService = new ConnectivityService(globalApplicationContext);
 
@@ -29,13 +30,17 @@ const NoNetworkScreen = ({
   const dispatch = useDispatch();
   useBottomTabToggle({ navigation });
 
+  const { isLoggedIn } = useCurrentUser();
+
   const reconnect = () => {
     connectivityService
       .checkConnectivity()
       .then((res: boolean) => {
         if (typeof res === 'boolean') {
           releaseNavigation();
-          dispatch(AuthModule.actions.whoAmiAction());
+          if (isLoggedIn) {
+            dispatch(AuthModule.actions.whoAmiAction());
+          }
           setTimeout(() => {
             try {
               if (route.params.fromOnboarding) {
