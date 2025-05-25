@@ -1,0 +1,6 @@
+## 1.0.91 (2025-05-25)
+
+### Bug Fixes
+
+    * 🐛 fix proccess error msgs and remove connectivity check 5f979ff
+
