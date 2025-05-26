@@ -1,6 +1,5 @@
 import DeviceInfo from 'react-native-device-info';
 import * as Keychain from 'react-native-keychain';
-import uuid from 'react-native-uuid';
 import deviceIdSingleton from '../singletons/deviceId';
 import * as env from '../../env.json';
 
@@ -8,16 +7,20 @@ export const getVersion = (): string => DeviceInfo.getVersion();
 export const getBuildNumber = (): string => DeviceInfo.getBuildNumber();
 export const getDeviceID = (): string => DeviceInfo.getDeviceId();
 
+/**
+ * unique device id
+ * iOS: Uses Keychain — survives app data clear and reinstall
+ * Android: Uses DeviceInfo.getUniqueId() — survives app data clear and reinstall
+ */
 const getOrCreateDeviceId = async () => {
   try {
-    const deviceId = deviceIdSingleton.getDeviceId();
-
-    // retrieve from singleton
-    if (deviceId) {
-      return deviceId;
+    //return from singleton if already set
+    const cachedId = deviceIdSingleton.getDeviceId();
+    if (cachedId) {
+      return cachedId;
     }
 
-    // else retrieve from keychain
+    //try to retrieve from secure storage
     const credentials = await Keychain.getGenericPassword({
       service: env.DEVICE_ID_KEYSTORE_KEY,
     });
@@ -27,13 +30,16 @@ const getOrCreateDeviceId = async () => {
       return credentials.password;
     }
 
-    // else create new uuid and save in keychain
-    const newId = uuid.v4();
-    await Keychain.setGenericPassword(env.DEVICE_ID_KEYSTORE_KEY, newId, {
+    //fallback to persistent unique device ID
+    const fallbackId = await DeviceInfo.getUniqueId();
+
+    await Keychain.setGenericPassword('device-id', fallbackId, {
       service: env.DEVICE_ID_KEYSTORE_KEY,
+      accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY,
     });
-    deviceIdSingleton.setDeviceId(newId);
-    return newId;
+
+    deviceIdSingleton.setDeviceId(fallbackId);
+    return fallbackId;
   } catch (error) {
     console.error('Error accessing Keychain:', error);
     throw error;
