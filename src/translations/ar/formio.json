@@ -203,7 +203,7 @@
   "Applicant Last Name": "لقب المتقدم",
   "Last Year School Name": "اسم المدرسة في العام الماضي",
   "Last Education Level": "المستوى التعليمي الأخير",
-  "Last Year Student ID": "معرّف المتقدم",
+  "Last Year Student ID (Optional)": "معرّف الطالب (اختياري)",
   "Submit Application": "قدم الطلب",
   "Email verification will be required.": "سيتم التأكد من البريد الإلكتروني",
   "Please enter the applicant’s first name.": "الرجاء إدخال اسم المتقدم.",
