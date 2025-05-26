@@ -143,7 +143,6 @@ const useOnboardingDataMapper = () => {
         showAddressBlock: true,
         form_police_station: ocrResult.policeStation || '',
         form_governorate: ocrResult.governorate || '',
-        form_address_on_id: `${ocrResult.street} ${ocrResult.policeStation} ${ocrResult.governorate}`,
         form_date_of_birth: formatDateWithLocale(
           ocrResult.dateOfBirth,
           false,
