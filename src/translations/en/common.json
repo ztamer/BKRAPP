@@ -163,85 +163,85 @@
   },
   "process_error_screen": {
     "criteria": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "Please reapply again within 6 months."
       }
     },
     "INVALID_AGE": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You are currently below the minimum age required to apply for a financing request. You can re-apply once you are {{minAge}} years old!"
       }
     },
     "blocked": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You can try again after {{blockedPeriod}} days"
       }
     },
     "niid": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You already have an account."
       }
     },
     "phone_number": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You already have an account."
       }
     },
     "account_exist": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You already have an account."
       }
     },
     "governorate_blacklist": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "We are not in your city, but we will be coming soon!"
       }
     },
     "nid_not_valid": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "The entered national ID is invalid"
       }
     },
     "user_already_exist": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You already have an account!"
       }
     },
     "aml_blacklist": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": ""
       }
     },
     "customer_blacklist": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": ""
       }
     },
     "OUT_RIGHT_REJECT": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": ""
       }
     },
     "eligible_amount_under_min_configured": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": ""
       }
     },
     "income_amount_under_min_configured": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "Income amount Below Minimum Threshold"
       }
@@ -253,7 +253,7 @@
       }
     },
     "not_allowed": {
-      "title": "Sorry, we are unable to proceed with your financing request now.",
+      "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
         "section1": "You cannot launch a new request as it has not been 12 months since your last financing request"
       }
