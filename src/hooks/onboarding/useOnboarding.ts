@@ -55,7 +55,8 @@ const useOnboarding = (
   useEffect(() => {
     if (
       currentOnboardingStep &&
-      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM
+      currentOnboardingStep !== OnboardingForms.LOAN_SIMULATION_FORM &&
+      currentOnboardingStep !== OnboardingForms.CUSTOMER_POOR_ISCORE_UPLOAD_DOCS
     ) {
       setTimeout(() => {
         navigation.getParent()?.setOptions({

@@ -50,7 +50,7 @@ export const useCurrentUser = (logoutOnInit = false) => {
 
   useEffect(() => {
     if (!logoutOnInit) return;
-    if (!isLoggedIn) return;
+    // if (!isLoggedIn) return; when device is inactive, isLoggedIn stays false so we cant login again
     dispatch(AuthModule.actions.authLogoutRequestAction());
     setIsLoggedIn(false);
   }, [logoutOnInit]);

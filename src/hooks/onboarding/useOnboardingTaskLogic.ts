@@ -85,9 +85,11 @@ const useOnboardingTaskLogic = (
           errorType,
           errorMessage,
         });
+      }, 500);
+      setTimeout(() => {
         dispatch(BusinessProcessModule.actions.clearTask());
         dispatch(updateOnboardingProcessStepAction(null));
-      }, 500);
+      }, 700);
     };
 
     const handleExitReason = (

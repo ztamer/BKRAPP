@@ -1,4 +1,4 @@
-import { StatusBar, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@/theme';
 import React, { FC, useEffect } from 'react';
 import { StorageKeys } from '@/enums/StorageKeys';
@@ -37,7 +37,6 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
 
   return (
     <View style={[layout.fullWidth, layout.fullHeight, { flex: 1 }]}>
-      <StatusBar hidden />
       <LottieView
         autoPlay
         source={images.animations.splashvideo}
