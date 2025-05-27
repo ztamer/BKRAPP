@@ -70,8 +70,6 @@ const useApplicantDetailsSelectData = ({
         } else if (lastMerchantBranchId) {
           finalDependent.form_dependent_dependent_last_year_school_name =
             undefined;
-          finalDependent.form_dependent_lastMerchantBranchId =
-            lastMerchantBranchId.toString();
         }
 
         finalDependent.form_dependent_selectedGrade = selectedGrade;
@@ -89,6 +87,10 @@ const useApplicantDetailsSelectData = ({
       if (lastMerchantBranchNameAr) {
         finalDependent.form_dependent_lastMerchantBranchName_ar =
           lastMerchantBranchNameAr;
+      }
+      if (lastMerchantBranchId) {
+        finalDependent.form_dependent_lastMerchantBranchId =
+          lastMerchantBranchId.toString();
       }
 
       finalDependent.form_dependent_dependent_first_name =
