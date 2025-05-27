@@ -330,13 +330,15 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
       form_dependent_lastMerchantBranchId,
       true,
     );
-    formik.validateField('lastMerchantBranchId');
     formik.setFieldValue(
       'lastAcademicYearId',
       form_dependent_form_last_educational_level,
       true,
     );
-    formik.validateField('lastAcademicYearId');
+
+    setTimeout(() => {
+      formik.validateForm();
+    }, 50);
   }, [
     isNew,
     form_dependent_lastMerchantBranchId,
@@ -395,14 +397,8 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               },
             ]}
             onPress={() => {
-              formik.setFieldValue(
-                'lastMerchantBranchId',
-                form_dependent_lastMerchantBranchId,
-                true,
-              );
-              formik.validateField('lastMerchantBranchId');
               handleCustomEvent('lastYearSchoolNameBottomSheet');
-              formik.setFieldTouched('lastMerchantBranchId', true);
+              formik.setFieldTouched('lastMerchantBranchId');
             }}>
             <BaseText
               weight={TextWeight.SemiBold}
@@ -483,14 +479,8 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                   },
                 ]}
                 onPress={() => {
-                  formik.setFieldValue(
-                    'lastAcademicYearId',
-                    form_dependent_form_last_educational_level,
-                    true,
-                  );
-                  formik.validateField('lastAcademicYearId');
                   handleCustomEvent('lastEducationLevelBottomSheet');
-                  formik.setFieldTouched('lastAcademicYearId', true);
+                  formik.setFieldTouched('lastAcademicYearId');
                 }}>
                 <BaseText
                   weight={TextWeight.SemiBold}
@@ -545,7 +535,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
             <FormikTextInput
               name={'studentId'}
               label={t('Last Year Student ID')}
-              placeholder={t('Applicant ID')}
+              placeholder={t('Student ID')}
             />
           </>
         )}

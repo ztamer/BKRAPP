@@ -48,7 +48,7 @@ const TermsAndConditionsScreen: FC<
         <View style={[gutters.marginHorizontal_20, gutters.marginBottom_100]}>
           <BaseText
             style={{
-              fontSize: moderateScale(16),
+              fontSize: moderateScale(15),
               color: '#565656',
               textAlign: 'justify',
             }}>
@@ -72,6 +72,11 @@ const TermsAndConditionsScreen: FC<
                 showNumbering
                 index={index}
                 viewContainerStyle={[gutters.marginBottom_14]}
+                titleStyle={{
+                  width: '100%',
+                }}
+                htmlStyle={{ width: '100%' }}
+                htmlMargin={0}
               />
             ))}
         </View>

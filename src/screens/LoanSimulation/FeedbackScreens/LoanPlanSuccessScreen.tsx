@@ -20,6 +20,7 @@ import { Pressable, View } from 'react-native';
 import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaymentBottomSheet';
 import { useSelector } from 'react-redux';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
+import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
@@ -31,6 +32,7 @@ const LoanPaymentPlanSuccessScreen = ({
   const { isDelinquent, hasUpdatedAddress, userName } = route.params;
 
   const originalSchoolPaymentRef = useRef<BottomSheetModal>(null);
+  const supportingDocsRef = useRef<BottomSheetModal>(null);
 
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
@@ -48,6 +50,10 @@ const LoanPaymentPlanSuccessScreen = ({
 
   const openBottomSheet = () => {
     originalSchoolPaymentRef.current?.present();
+  };
+
+  const openSupportingDocsBottomSheet = () => {
+    supportingDocsRef.current?.present();
   };
 
   return (
@@ -114,13 +120,13 @@ const LoanPaymentPlanSuccessScreen = ({
               gutters.rowGap_5,
             ]}>
             <View style={[layout.row, layout.fullWidth]}>
-              <FabBadgeIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
+              <FabBadgeIcon style={{ height: 24, width: 20, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                 {t('loan_plan_success_screen.body.section4')}
               </BaseText>
             </View>
             <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
-              <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
+              <FabFileIcon style={{ height: 20, width: 20, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                 {t('loan_plan_success_screen.body.section5')}
               </BaseText>
@@ -135,7 +141,34 @@ const LoanPaymentPlanSuccessScreen = ({
                   },
                 ]}
                 onPress={openBottomSheet}>
-                <InfoIcon height={15} width={15} />
+                <InfoIcon
+                  height={15}
+                  width={15}
+                  color={colors.primaryLimeDark}
+                />
+              </Pressable>
+            </View>
+
+            <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+              <FabFileIcon style={{ height: 20, width: 20, marginEnd: 5 }} />
+              <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
+                {t('loan_plan_success_screen.body.section6')}
+              </BaseText>
+              <Pressable
+                style={[
+                  layout.itemsCenter,
+                  {
+                    height: 25,
+                    width: 30,
+                    paddingTop: 3,
+                  },
+                ]}
+                onPress={openSupportingDocsBottomSheet}>
+                <InfoIcon
+                  height={15}
+                  width={15}
+                  color={colors.primaryLimeDark}
+                />
               </Pressable>
             </View>
 
@@ -159,6 +192,7 @@ const LoanPaymentPlanSuccessScreen = ({
         </View>
       </FeedbackScreen>
       <OriginalSchoolPaymentBottomSheet ref={originalSchoolPaymentRef} />
+      <SupportingDocsBottomSheet ref={supportingDocsRef} />
     </>
   );
 };

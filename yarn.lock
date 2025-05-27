@@ -11329,11 +11329,6 @@ react-native-touch-id@^4.4.1:
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-touch-id/-/react-native-touch-id-4.4.1.tgz"
   integrity sha512-1jTl8fC+0fxvqegy/XXTyo6vMvPhjzkoDdaqoYZx0OH8AT250NuXnNPyKktvigIcys3+2acciqOeaCall7lrvg==
 
-react-native-uuid@^2.0.3:
-  version "2.0.3"
-  resolved "https://repos.proxym-group.net/repository/npm-group/react-native-uuid/-/react-native-uuid-2.0.3.tgz#f85f8a8d68e52e3f1c18ba0f02ec7776f9d4a0da"
-  integrity sha512-f/YfIS2f5UB+gut7t/9BKGSCYbRA9/74A5R1MDp+FLYsuS+OSWoiM/D8Jko6OJB6Jcu3v6ONuddvZKHdIGpeiw==
-
 react-native-webview@^13.8.1:
   version "13.12.3"
   resolved "https://repos.proxym-group.net/repository/npm-group/react-native-webview/-/react-native-webview-13.12.3.tgz#3aa9d2fc982ba2681e56d3e96e22b63a0d929270"

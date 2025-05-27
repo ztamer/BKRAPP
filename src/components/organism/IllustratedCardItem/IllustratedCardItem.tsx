@@ -4,7 +4,13 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { useTheme } from '@/theme';
 import React from 'react';
-import { ImageSourcePropType, StyleProp, View, ViewStyle } from 'react-native';
+import {
+  ImageSourcePropType,
+  StyleProp,
+  TextStyle,
+  View,
+  ViewStyle,
+} from 'react-native';
 import RenderHTML from 'react-native-render-html';
 
 interface IllustratedCardItemProps {
@@ -22,6 +28,9 @@ interface IllustratedCardItemProps {
   imgWidth?: number;
   textVariant?: TextVariant;
   textAlign?: 'left' | 'right' | 'justify';
+  htmlStyle?: StyleProp<ViewStyle>;
+  htmlMargin?: number;
+  titleStyle?: StyleProp<TextStyle>;
 }
 
 const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
@@ -39,6 +48,9 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
   badgeText,
   textVariant = TextVariant.H3,
   textAlign,
+  htmlStyle,
+  htmlMargin = 20,
+  titleStyle = {},
 }) => {
   const { images, layout, gutters, colors, borders, backgrounds } = useTheme();
   const { isRTL } = useLanguageOrientation();
@@ -86,7 +98,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
           <BaseText
             variant={textVariant}
             weight={TextWeight.Bold}
-            style={[withBadge && gutters.marginBottom_10]}>
+            style={[withBadge && gutters.marginBottom_10, titleStyle]}>
             {showNumbering ? `${index + 1}. ` : ''}
             {title}
           </BaseText>
@@ -108,18 +120,20 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
               </BaseText>
             </View>
           )}
-          <RenderHTML
-            source={{ html: description }}
-            contentWidth={Dim.getFullWidth()}
-            baseStyle={{
-              color: colors.gray500,
-              fontSize: moderateScale(15),
-              lineHeight: 21,
-              fontFamily: 'IBMPlexSans-Regular',
-              textAlign,
-              marginHorizontal: 20,
-            }}
-          />
+          <View style={htmlStyle}>
+            <RenderHTML
+              source={{ html: description }}
+              contentWidth={Dim.getFullWidth()}
+              baseStyle={{
+                color: colors.gray500,
+                fontSize: moderateScale(15),
+                lineHeight: 21,
+                fontFamily: 'IBMPlexSans-Regular',
+                textAlign,
+                marginHorizontal: htmlMargin,
+              }}
+            />
+          </View>
         </View>
       </View>
     </View>

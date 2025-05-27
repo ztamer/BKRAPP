@@ -530,7 +530,7 @@ const MerchantList = ({
                           description={t('home:entity_not_found_description')}
                           buttonText={t('home:entity_not_found_button_text')}
                           // eslint-disable-next-line @typescript-eslint/no-misused-promises
-                          onButtonPress={() => Linking.openURL(`tel:${999999}`)}
+                          onButtonPress={() => Linking.openURL(`tel:${17317}`)}
                         />
                         <Spacer height={moderateScale(100)} />
                       </View>
