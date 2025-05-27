@@ -7,7 +7,7 @@ import { OnboardingStackParamList } from '@/types/navigation';
 import { Navigator, Pages } from '@/enums/Pages';
 import useAutoNavigation from '@/hooks/onboarding/useAutoNavigation';
 import { StackScreenProps } from '@react-navigation/stack';
-import LottieView from 'lottie-react-native';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 type LoadingScreenProps = StackScreenProps<
   OnboardingStackParamList,
@@ -15,7 +15,7 @@ type LoadingScreenProps = StackScreenProps<
 >;
 
 const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
-  const { layout, images } = useTheme();
+  const { layout } = useTheme();
   const [onBoarding] = useMMKVBoolean(StorageKeys.ON_BOARDING);
 
   const { shouldNavigateToHome, finished } = useAutoNavigation(
@@ -24,28 +24,21 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (!finished) {
+      LottieSplashScreen.hide();
       return;
     }
 
     if (!onBoarding && !shouldNavigateToHome) {
+      LottieSplashScreen.hide();
       navigation.replace(Pages.TIPS_SCREEN);
       return;
     }
 
+    LottieSplashScreen.hide();
     navigation.replace(Navigator.APP);
   }, [onBoarding, shouldNavigateToHome, finished]);
 
-  return (
-    <View style={[layout.fullWidth, layout.fullHeight, { flex: 1 }]}>
-      <LottieView
-        autoPlay
-        source={images.animations.splashvideo}
-        style={{ width: '100%', height: '100%', flex: 1 }}
-        speed={1}
-        resizeMode={'cover'}
-      />
-    </View>
-  );
+  return <View style={[layout.fullWidth, layout.fullHeight, { flex: 1 }]} />;
 };
 
 export default LoadingScreen;

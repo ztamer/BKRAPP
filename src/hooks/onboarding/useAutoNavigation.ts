@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useCurrentUser } from '../useCurrentUser';
 import { Task } from '@retail/rise-frontend-state-management/lib/modules/business-process/types';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 const useAutoNavigation = (resetGetForm?: boolean) => {
   const navigation = useNavigation();
@@ -93,6 +94,7 @@ const useAutoNavigation = (resetGetForm?: boolean) => {
             },
           }),
         );
+        LottieSplashScreen.hide();
         //@ts-ignore
         navigation.navigate(Navigator.APP, {
           screen: Navigator.HOME,

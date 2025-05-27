@@ -18,6 +18,8 @@ import android.widget.Toast;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import org.devio.rn.splashscreen.SplashScreen;
+
 
 public class MainActivity extends ReactActivity {
 
@@ -35,6 +37,8 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    SplashScreen.show(this, R.id.lottie); 
+    SplashScreen.setAnimationFinished(true);
     super.onCreate(savedInstanceState);
     if (Boolean.parseBoolean(BuildConfig.DISABLE_ALL_SECURITY) == false && !BuildConfig.APP_SIGNATURE.equals("")) {
       verifyAppSignature();

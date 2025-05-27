@@ -95,7 +95,6 @@ const images = () => {
       glassLoader: require('./assets/animations/glass-loader.json'),
       successPlant: require('./assets/animations/success-plant.json'),
       wobblingLemon: require('./assets/animations/wobbling-lemon-sms.json'),
-      splashvideo: require('./assets/animations/splashvideo.json'),
     },
     emptyNotification: require('./assets/images/illustration/empty_notification_illustration.png'),
     HowItWorks: {
