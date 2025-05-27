@@ -22,6 +22,7 @@ type User = {
   firstName: string;
   firstNameAr: string;
   fullName: string;
+  fullNameAr: string;
   lastName: string;
   email: string;
   phoneNumber: string;
