@@ -535,7 +535,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
 
             <FormikTextInput
               name={'studentId'}
-              label={t('Last Year Student ID')}
+              label={t('Last Year Student ID (Optional)')}
               placeholder={t('Student ID')}
             />
           </>
