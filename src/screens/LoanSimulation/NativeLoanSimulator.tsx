@@ -435,6 +435,7 @@ const NativeLoanSimulator = ({
                 gutters.marginTop_24,
                 gutters.paddingBottom_16,
                 borders.rounded_20,
+                layout.justifyStart,
               ]}>
               {/* Requested Amount section */}
               <CalculatorSection
@@ -521,7 +522,11 @@ const NativeLoanSimulator = ({
               </CalculatorSection>
 
               <CalculatorSection
-                label={t('SimulatorScreen.Indicative_Interest_Rate')}
+                label={t('SimulatorScreen.monthly_interest_rate', {
+                  interest_rate: Number.isNaN(interestRateValue)
+                    ? 0
+                    : Number(interestRateValue) / 12,
+                })}
                 infoIcon={
                   <InfoIcon
                     onPress={() => infoModalRef?.current?.present()}
@@ -530,11 +535,8 @@ const NativeLoanSimulator = ({
                     color={colors.primary}
                     width={15}
                   />
-                }>
-                <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                  {Number.isNaN(interestRateValue) ? 0 : interestRateValue}%
-                </Text>
-              </CalculatorSection>
+                }
+              />
 
               <View
                 style={[

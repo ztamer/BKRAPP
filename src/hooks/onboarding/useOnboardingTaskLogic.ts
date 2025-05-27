@@ -34,6 +34,7 @@ import { FabTask } from '@/types/schemas/types';
 import { getFinalLoaderSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { AppParamList } from '@/types/navigation';
+import { useLanguageOrientation } from '../useLanguageOrientation';
 
 const useOnboardingTaskLogic = (
   releaseNavigation: () => void,
@@ -54,6 +55,7 @@ const useOnboardingTaskLogic = (
     BusinessProcessModule.selectors.taskSelector,
   );
   const finalLoaderSelector = useSelector(getFinalLoaderSelector);
+  const { isRTL } = useLanguageOrientation();
 
   useEffect(() => {
     if (!task) return;
@@ -111,7 +113,10 @@ const useOnboardingTaskLogic = (
                   isDelinquent: loanRequestAdditionalData?.isDelinquent,
                   hasUpdatedAddress:
                     loanRequestAdditionalData?.hasUpdatedAddress,
-                  userName: loanRequestAdditionalData?.form_first_name,
+                  userName: isRTL
+                    ? task?.data?.form_first_name
+                    : task?.data?.form_first_name_en ??
+                      loanRequestAdditionalData?.form_first_name,
                 }
               : undefined,
           );

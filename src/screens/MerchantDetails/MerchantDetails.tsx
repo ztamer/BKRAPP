@@ -716,9 +716,14 @@ const MerchantDetailsScreen: FC<
 
             <View style={[gutters.rowGap_14, layout.fullWidth]}>
               {merchantBranchDetails?.consented ? (
-                <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
-                  {t('common:TUITION_FEES')}
-                </BaseText>
+                <>
+                  <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>
+                    {t('common:TUITION_FEES')}
+                  </BaseText>
+                  <BaseText variant={TextVariant.M} weight={TextWeight.Medium}>
+                    {t('merchant:select_the_student_current_curriculum')}
+                  </BaseText>
+                </>
               ) : (
                 <>
                   <BaseText variant={TextVariant.L} weight={TextWeight.Bold}>

@@ -143,5 +143,16 @@
   "Enhance loan": "Enhance approved amount",
   "Supporting documents": "Supporting documents",
   "Upload at least one of the following documents.$": "Upload at least one of the following documents.",
-  "EGP$": "EGP"
+  "EGP$": "EGP",
+  "Fill out applicant details": "Fill out student details",
+  "Please provide the following information for the applicant you are applying for.": "Please provide the following information for the student you are applying for.",
+  "Applicant First Name": "Student First Name",
+  "Applicant Last Name": "Student Last Name",
+  "Applicant firstname": "Student First Name",
+  "Applicant lastname": "Student Last Name",
+  "property_info_description": "The page that shows the developer/seller name and the name of the property owner",
+  "property_price_description": "This page should show the name of the compound and the unit details (building number, unit number, etc.)",
+  "property_signature_description": "The page that shows the signature of the developer and the owner in addition to the developer's stamps.",
+  "property_doc_number_description": "This page should show the price of the unit and the down payment amount",
+  "car_licence_note": "Kindly note that property contracts that are older than 5 years will not be taken into consideration"
 }
