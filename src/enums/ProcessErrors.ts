@@ -14,6 +14,7 @@ export enum ProcessErrorEnum {
   incomeUnderMin = 'income_amount_under_min_configured',
   occupationBlacklist = 'occupation_blacklist',
   notAllowed = 'not_allowed',
+  customerBlacklist = 'customer_blacklist',
 }
 
 export const exceptionProcessErrorEnum: {
@@ -33,6 +34,7 @@ export const exceptionProcessErrorEnum: {
   eligible_amount_under_min_configured: ProcessErrorEnum.amountUnderMin,
   income_amount_under_min_configured: ProcessErrorEnum.incomeUnderMin,
   occupation_blacklist: ProcessErrorEnum.occupationBlacklist,
+  customer_blacklist: ProcessErrorEnum.customerBlacklist,
 };
 
 export const exitReasons = [
@@ -45,6 +47,7 @@ export const exitReasons = [
   ProcessErrorEnum.amountUnderMin,
   ProcessErrorEnum.incomeUnderMin,
   ProcessErrorEnum.occupationBlacklist,
+  ProcessErrorEnum.customerBlacklist,
 ];
 
 export const businessCodes = [
