@@ -118,6 +118,10 @@ const useOnboardingDataMapper = () => {
         !!task?.data?.form_updated_governorate ||
         !!task?.data?.form_updated_police_station,
       nbr_dependents: task?.data?.nbr_dependents || 0,
+
+      form_first_name_en: task?.data?.form_first_name_en || '',
+      form_last_name_en: task?.data?.form_first_name_en || '',
+      form_full_name_en: task?.data?.form_first_name_en || '',
     });
   }, [
     levelDetails,

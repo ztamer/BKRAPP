@@ -14,11 +14,13 @@
   "try_loan_button_text": "احسبها معانا ",
   "empty_notifications_title": "لا يوجد إشعارات حتى الآن!",
   "empty_notifications_description": "ترقب الإشعارات، ستظهر هنا قريبًا! وفي الوقت نفسه، استكشف Lime!",
+  "empty_notifications_action_text": "رجوع للصفحة الرئيسية",
+  "notifications": "الإشعارات",
   "search_suggestions": "اقتراحات البحث",
   "mark_all_as_read": "تم قرأتها كلها",
   "unread": "غير مقروءة",
   "previous": "السابق",
   "new_member_here": "عضو جديد هنا؟",
-  "new_member_description": "قدم على قرض لفتح حسابك.",
-  "apply_for_loan": "قدم على قرض"
+  "new_member_description": "قدم على تمويل لفتح حسابك.",
+  "apply_for_loan": "قدم على تمويل"
 }

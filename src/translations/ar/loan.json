@@ -19,7 +19,8 @@
     "Cost_Label": "التكلفة ل ",
     "Tenure_Label": "أحب اسدد المبلغ على",
     "Interest_Rate": "سعر الفائدة:",
-    "Indicative_Interest_Rate": "سعر الفائدة الشهري",
+    "monthly_interest_rate": "سعر الفائدة السهري ({{interest_rate}}%) "  ,
+    "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
     "Indicative_Interest_Rate_section1": "سيتم تحديد سعر الفائدة الفعلي على قرضك عند حجز التمويل، وذلك بناءً على ملفك الشخصي.",
     "Indicative_Interest_Rate_section2": "يتم تطبيق هذا المعدل على إجمالي مبلغ التمويل، بما في ذلك المبلغ المطلوب صرفه ورسوم الإدارة {{adminFee}}.",
     "Annual_Tuition": "الرسوم الدراسية السنوية:",
@@ -190,8 +191,9 @@
   "EGP": "ج.م",
   "EARLY_STATEMENT_FEE": "رسوم التسوية المبكرة",
   "ENHANCED_LOAN": {
-    "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة قرضك بنجاح!",
-    "PRE_APPROVED_AMMOUNT": "مبلغ التمويل"
+    "CONGRATULATIONS": "مبروك, {{firstName}}! لقد تم زيادة التمويل بنجاح!",
+    "PRE_APPROVED_AMMOUNT": "مبلغ التمويل",
+    "PRE_APPROVED_DESCRIPTION": "لقد تم زيادة مبلغ تمويلك بنجاح. اتخذ الخطوة التالية باختيار الخطة المناسبة!"
   },
   "edit_address": "تعديل العنوان",
   "go_back_description": "هل أنت متأكد أنك تريد العودة؟ سوف تحتاج إلى ملء معلوماتك الشخصية مرة أخرى",
