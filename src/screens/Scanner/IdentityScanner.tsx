@@ -145,7 +145,7 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
         ref={scanConfirmRef}
         enableDismissOnClose
         onDismiss={() => scanConfirmRef.current?.close()}
-        snapPoints={['58%']}>
+        snapPoints={['58%', '100%']}>
         <CombinedHeaderLayout
           actionText={t('scanner:FASTER_PROCESS')}
           isLoading={false}

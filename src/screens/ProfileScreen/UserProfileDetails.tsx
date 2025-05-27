@@ -82,7 +82,7 @@ const UserProfileDetails = ({
           key: 'EMPLOYMENT',
           label: 'work_info',
           value: currentUser.userApp.user?.employedType,
-          editable: true,
+          editable: false,
         },
         {
           key: 'CHILDREN',
@@ -90,7 +90,7 @@ const UserProfileDetails = ({
           value: t('profile:number_children', {
             x: currentUser.userApp.user?.nbrDependents,
           }),
-          editable: true,
+          editable: false,
         },
       ];
       setUserPersonalData(data);

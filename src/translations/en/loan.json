@@ -17,9 +17,10 @@
     "description": "View Fees, Interest & Charges.",
     "Apply_BTN": "Back to Home",
     "Cost_Label": "Cost for ",
-    "Tenure_Label": "I want pay back over",
+    "Tenure_Label": "I want to pay back over",
     "Interest_Rate": "Interest Rate:",
-    "Indicative_Interest_Rate": "Indicative interest rate",
+    "monthly_interest_rate": "Interest rate per month ({{interest_rate}}%)",
+    "Indicative_Interest_Rate": "Indicative Interest Rate",
     "Indicative_Interest_Rate_section1": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.",
     "Indicative_Interest_Rate_section2": "This rate is applied to the total financing amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
     "Annual_Tuition": "Annual Tuition:",
@@ -190,8 +191,9 @@
   "LIABILITY_LETTER": "Liability letter",
   "EGP": "EGP",
   "ENHANCED_LOAN": {
-    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your loan has been enhanced!",
-    "PRE_APPROVED_AMMOUNT": "Pre-approved amount"
+    "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing has been enhanced!",
+    "PRE_APPROVED_AMMOUNT": "Pre-approved amount",
+    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan."
   },
   "edit_address": "Edit Address",
   "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",

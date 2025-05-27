@@ -200,7 +200,11 @@ const ProfileScreen = ({
                   style={[
                     borders.rounded_20,
                     layout.fullWidth,
-                    { backgroundColor: item.bgColor, overflow: 'hidden' },
+                    {
+                      backgroundColor: item.bgColor,
+                      overflow: 'hidden',
+                      height: 170,
+                    },
                   ]}>
                   <ImageVariant
                     source={item.imgSource}
