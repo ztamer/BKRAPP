@@ -7,7 +7,6 @@ import { OnboardingStackParamList } from '@/types/navigation';
 import { Navigator, Pages } from '@/enums/Pages';
 import useAutoNavigation from '@/hooks/onboarding/useAutoNavigation';
 import { StackScreenProps } from '@react-navigation/stack';
-import { useIsFocused } from '@react-navigation/native';
 import LottieView from 'lottie-react-native';
 
 type LoadingScreenProps = StackScreenProps<
@@ -22,7 +21,6 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
   const { shouldNavigateToHome, finished } = useAutoNavigation(
     route.params?.fromReconnect,
   );
-  const isFocused = useIsFocused();
 
   useEffect(() => {
     if (!finished) {
@@ -36,25 +34,6 @@ const LoadingScreen: FC<LoadingScreenProps> = ({ navigation, route }) => {
 
     navigation.replace(Navigator.APP);
   }, [onBoarding, shouldNavigateToHome, finished]);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (isFocused) {
-        //@ts-ignore-next-line
-        navigation.replace(Navigator.APP, {
-          screen: Navigator.HOME,
-          params: {
-            screen: Pages.NO_NETWORK,
-            params: {
-              fromOnboarding: true,
-            },
-          },
-        });
-      }
-    }, 3000);
-
-    return () => clearTimeout(timeout);
-  }, [isFocused]);
 
   return (
     <View style={[layout.fullWidth, layout.fullHeight, { flex: 1 }]}>
