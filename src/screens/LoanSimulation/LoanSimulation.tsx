@@ -45,6 +45,7 @@ import useOnboarding from '@/hooks/onboarding/useOnboarding';
 import { FabTask } from '@/types/schemas/types';
 import useOnboardingTaskLogic from '@/hooks/onboarding/useOnboardingTaskLogic';
 import useOnboardingStepper from '@/hooks/onboarding/useOnboardingStepper';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 const LoanSimulationScreen = ({
   navigation,
@@ -122,6 +123,10 @@ const LoanSimulationScreen = ({
   useOnboardingTaskLogic(releaseNavigation, loanRequestAdditionalData);
 
   const { stepper } = useOnboardingStepper();
+
+  useEffect(() => {
+    LottieSplashScreen.hide();
+  }, []);
 
   useEffect(() => {
     if (isValifyStep) {
