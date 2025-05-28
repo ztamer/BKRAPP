@@ -2,14 +2,11 @@
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
-#import "SplashViewController.h"
 #import <React/RCTLinkingManager.h>
  
 @interface AppDelegate () <RCTBridgeDelegate>
  
 @property (strong, nonatomic) UIWindow *window;
-@property (strong, nonatomic) SplashViewController *splashViewController;
-
  
 @end
  
@@ -29,29 +26,19 @@
   // Initialize the window
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
   
-  // Set up the splash screen
-  self.splashViewController = [[SplashViewController alloc] init];
-  self.window.rootViewController = self.splashViewController;
-  [self.window makeKeyAndVisible];
-  
-  // Transition to the React Native app after a delay or when your splash screen is ready
-  [self performSelector:@selector(showReactNativeApp) withObject:nil afterDelay:2.0]; // Adjust delay as needed
-  
-  return YES;
-}
- 
-- (void)showReactNativeApp
-{
-  // Create the React Native root view
-  RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:[[RCTBridge alloc] initWithDelegate:self launchOptions:nil]
-                                                    moduleName:@"FabMisr"
-                                             initialProperties:nil];
+  // Create the React Native root view directly
+  RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:[[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions]
+                                                  moduleName:@"FabMisr"
+                                           initialProperties:nil];
   
   UIViewController *rootViewController = [UIViewController new];
   rootViewController.view = rootView;
   
-  // Transition to the React Native root view
+  // Set root view controller and make window visible
   self.window.rootViewController = rootViewController;
+  [self.window makeKeyAndVisible];
+  
+  return YES;
 }
  
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
