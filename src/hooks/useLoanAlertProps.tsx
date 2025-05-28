@@ -60,10 +60,6 @@ export const useLoanAlertProps = (
   const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
 
   useEffect(() => {
-    if (lookupData) {
-      return;
-    }
-
     dispatch(
       LookupModule.actions.getLookupAction({
         category: 'card-status',
