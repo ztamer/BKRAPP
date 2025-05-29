@@ -237,7 +237,7 @@
     "income_amount_under_min_configured": {
       "title": "نأسف، لا يمكننا الاستمرار في طلب التمويل الخاص بك.",
       "body": {
-        "section1": "المدخول أقل من الحد الأدنى المسموح"
+        "section1": ""
       }
     },
     "occupation_blacklist": {
