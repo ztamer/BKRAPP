@@ -41,10 +41,12 @@ const PaymentPage = ({
   const webViewRef = useRef<WebView>(null);
   const payloadSuccessPayload = useSelector(getPaymentResponsePayloadSelector);
   const hasPaymentFailed = useSelector(getPaymentFailureSelector);
+
   const [masterCardPaymentStatus, setMasterCardPaymentStatus] =
     useState<null | PaymentStatus>(null);
   const isPaymentProcessing = useSelector(getPaymentLoadingSelector);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasDispatchedPayment, setHasDispatchedPayment] = useState(false);
   const { loanId } = useLoanInstallments();
   const { user: currentUser } = useCurrentUser();
   const { getSavedCards } = useSavedCards();
@@ -78,6 +80,7 @@ const PaymentPage = ({
     if (payloadSuccessPayload || hasPaymentFailed) {
       init().finally(() => {
         setIsLoading(false);
+        setHasDispatchedPayment(false);
         if (
           payloadSuccessPayload?.paymentStatus === PaymentStatus.SUCCESS ||
           (masterCardPaymentStatus === PaymentStatus.SUCCESS &&
@@ -116,6 +119,7 @@ const PaymentPage = ({
 
   useEffect(() => {
     return () => {
+      setHasDispatchedPayment(false);
       dispatch(resetInitiatePaymentAction());
       dispatch(resetMakePaymentState());
     };
@@ -151,8 +155,17 @@ const PaymentPage = ({
             const paymentStatus = (
               message?.type as string
             )?.toUpperCase() as PaymentStatus;
+
             if (paymentStatus) {
               LoggerService.log('🚀 ~ PaymentPage ~ message:', message);
+
+              // For non-CANCELED status, prevent handling if we've already dispatched payment
+              if (
+                hasDispatchedPayment &&
+                paymentStatus !== PaymentStatus.CANCELED
+              ) {
+                return;
+              }
               setMasterCardPaymentStatus(paymentStatus);
               if (paymentStatus === PaymentStatus.CANCELED) {
                 if (isTestPayment) {
@@ -165,15 +178,18 @@ const PaymentPage = ({
                   });
                 }
               } else {
-                const paymentPayload = {
-                  successIndicator: message?.data?.resultIndicator,
-                  saveCard,
-                  isDefault: saveCard,
-                  result: paymentStatus,
-                  financeRequestId: loanId,
-                };
-                setIsLoading(true);
-                dispatch(makeNewCardPaymentAction(paymentPayload));
+                if (!hasDispatchedPayment) {
+                  const paymentPayload = {
+                    successIndicator: message?.data?.resultIndicator,
+                    saveCard,
+                    isDefault: saveCard,
+                    result: paymentStatus,
+                    financeRequestId: loanId,
+                  };
+                  setIsLoading(true);
+                  setHasDispatchedPayment(true);
+                  dispatch(makeNewCardPaymentAction(paymentPayload));
+                }
               }
             }
           }}
