@@ -14,6 +14,8 @@
 		1507B401BEFF4F85AAE77C2F /* IBMPlexSansArabic-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */; };
 		257A81B9995147A686BAE6BE /* IBMPlexSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */; };
 		260A51BA8FC0472D8756FF62 /* IBMPlexSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */; };
+		2ACB5F092DE7B02000162E49 /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 2ACB5F082DE7B02000162E49 /* loading.json */; };
+		2ACB5F102DE7BB3800162E49 /* Dynamic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACB5F0F2DE7BB3800162E49 /* Dynamic.swift */; };
 		34B57FFC77D34AA1BCE6FD73 /* IBMPlexSans-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */; };
 		4523DBCB9AA34665AB1D6E76 /* IBMPlexSans-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4C1AED452F8A466189447DF6 /* IBMPlexSans-ThinItalic.ttf */; };
 		4ACC81BEA37D40B036704DE9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 55B15018E8907F5F27CA13BF /* PrivacyInfo.xcprivacy */; };
@@ -26,11 +28,8 @@
 		801DC7F32C3346A3A0E6F092 /* IBMPlexSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */; };
 		8097CDB196F62828AA2CC20B /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		839F7D002C64D3AA00DC5B1A /* ios-video-splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */; };
 		83B0F35D2CCFA09000900C87 /* NotificationService.m in Sources */ = {isa = PBXBuildFile; fileRef = 83B0F35C2CCFA09000900C87 /* NotificationService.m */; };
 		83B0F3612CCFA09100900C87 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 83B0F3592CCFA09000900C87 /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		83CEA1D82C63E24100E2DBC7 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */; };
-		83CEA1DB2C63E37900E2DBC7 /* SplashViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 83CEA1DA2C63E37900E2DBC7 /* SplashViewController.m */; };
 		83E8DB362C4E65DC000A8F41 /* Web.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 83E8DB352C4E65DC000A8F41 /* Web.bundle */; };
 		886792A83A1142A8BF3A9CA4 /* IBMPlexSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA94B9BA78E9416EBD23D238 /* IBMPlexSans-LightItalic.ttf */; };
 		A30C091E3C7DE22D5B1C8185 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C9B1DD5F9B6B3BAD102337 /* ExpoModulesProvider.swift */; };
@@ -97,6 +96,9 @@
 		1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
 		199F347B277A4709AB602A42 /* IBMPlexSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Medium.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Medium.ttf"; sourceTree = "<group>"; };
 		1BFEEA9B28A146D89EF6DE4C /* IBMPlexSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-SemiBoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		2ACB5F072DE7AE6800162E49 /* FabMisr-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FabMisr-Bridging-Header.h"; sourceTree = "<group>"; };
+		2ACB5F082DE7B02000162E49 /* loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = loading.json; path = ../../loading.json; sourceTree = "<group>"; };
+		2ACB5F0F2DE7BB3800162E49 /* Dynamic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dynamic.swift; sourceTree = "<group>"; };
 		3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; };
 		3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Thin.ttf"; sourceTree = "<group>"; };
 		40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Italic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Italic.ttf"; sourceTree = "<group>"; };
@@ -110,16 +112,12 @@
 		7C64C439F90955FAE28F79E6 /* Pods-FabMisr-FabMisrTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr-FabMisrTests.debug.xcconfig"; path = "Target Support Files/Pods-FabMisr-FabMisrTests/Pods-FabMisr-FabMisrTests.debug.xcconfig"; sourceTree = "<group>"; };
 		7D6CD242612051D46CD882EF /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FabMisr/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ios-video-splash.mp4"; sourceTree = "<group>"; };
 		83B0F3542CCFA04500900C87 /* FabMisr.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = FabMisr.entitlements; path = FabMisr/FabMisr.entitlements; sourceTree = "<group>"; };
 		83B0F3592CCFA09000900C87 /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		83B0F35B2CCFA09000900C87 /* NotificationService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NotificationService.h; sourceTree = "<group>"; };
 		83B0F35C2CCFA09000900C87 /* NotificationService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NotificationService.m; sourceTree = "<group>"; };
 		83B0F35E2CCFA09000900C87 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		83B0F3662CCFA17D00900C87 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
-		83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
-		83CEA1D92C63E37900E2DBC7 /* SplashViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SplashViewController.h; sourceTree = "<group>"; };
-		83CEA1DA2C63E37900E2DBC7 /* SplashViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SplashViewController.m; sourceTree = "<group>"; };
 		83E8DB352C4E65DC000A8F41 /* Web.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = Web.bundle; path = ../Web.bundle; sourceTree = "<group>"; };
 		8519218F7F5B33CC37C33E8A /* libPods-FabMisr-FabMisrTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FabMisr-FabMisrTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Regular.ttf"; sourceTree = "<group>"; };
@@ -188,8 +186,8 @@
 		13B07FAE1A68108700A75B9A /* FabMisr */ = {
 			isa = PBXGroup;
 			children = (
+				2ACB5F082DE7B02000162E49 /* loading.json */,
 				83B0F3542CCFA04500900C87 /* FabMisr.entitlements */,
-				839F7CFF2C64D3AA00DC5B1A /* ios-video-splash.mp4 */,
 				83E8DB352C4E65DC000A8F41 /* Web.bundle */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -197,10 +195,9 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
-				83CEA1D72C63E24100E2DBC7 /* SplashViewController.swift */,
-				83CEA1D92C63E37900E2DBC7 /* SplashViewController.h */,
-				83CEA1DA2C63E37900E2DBC7 /* SplashViewController.m */,
 				55B15018E8907F5F27CA13BF /* PrivacyInfo.xcprivacy */,
+				2ACB5F072DE7AE6800162E49 /* FabMisr-Bridging-Header.h */,
+				2ACB5F0F2DE7BB3800162E49 /* Dynamic.swift */,
 			);
 			name = FabMisr;
 			sourceTree = "<group>";
@@ -451,7 +448,6 @@
 			files = (
 				83E8DB362C4E65DC000A8F41 /* Web.bundle in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				839F7D002C64D3AA00DC5B1A /* ios-video-splash.mp4 in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				4ACC81BEA37D40B036704DE9 /* PrivacyInfo.xcprivacy in Resources */,
 				5E182227EEFD4AEBAD345F08 /* IBMPlexSans-Bold.ttf in Resources */,
@@ -476,6 +472,7 @@
 				66AFB74B0C5D4337B043EF67 /* IBMPlexSansArabic-SemiBold.ttf in Resources */,
 				F2DDC39BDD5649C4A9738733 /* IBMPlexSansArabic-Thin.ttf in Resources */,
 				AF268A038DBB4C749787A463 /* OFL.txt in Resources */,
+				2ACB5F092DE7B02000162E49 /* loading.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -712,11 +709,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83CEA1DB2C63E37900E2DBC7 /* SplashViewController.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
+				2ACB5F102DE7BB3800162E49 /* Dynamic.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				F0AA1245CB2504811545EFCE /* ExpoModulesProvider.swift in Sources */,
-				83CEA1D82C63E24100E2DBC7 /* SplashViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -831,6 +827,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "FabMisr-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -871,6 +868,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "FabMisr-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";

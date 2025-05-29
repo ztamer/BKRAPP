@@ -26,10 +26,10 @@ const GreetingSection = ({
   const { isRTL } = useLanguageOrientation();
 
   const { isUserAuthenticated } = useCurrentUser();
-
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
   if (!isUserAuthenticated) {
     return (
       <View
@@ -69,6 +69,7 @@ const GreetingSection = ({
       </View>
     );
   }
+
   return (
     <View
       style={[
@@ -86,10 +87,15 @@ const GreetingSection = ({
               <BaseText
                 weight={TextWeight.Bold}
                 textAlign={isRTL ? 'right' : 'left'}>
+                {/* eslint-disable-next-line no-nested-ternary*/}
                 {isProfileScreen
-                  ? currentUser?.userApp?.user?.fullName
+                  ? isRTL
+                    ? currentUser?.userApp?.user?.fullNameAr
+                    : currentUser?.userApp?.user?.fullName
                   : `${t('common:HELLO')} ${
-                      currentUser?.userApp?.user?.firstNameAr
+                      isRTL
+                        ? currentUser?.userApp?.user?.firstNameAr
+                        : currentUser?.userApp?.user?.firstName
                     }`}
               </BaseText>
             )}
@@ -114,6 +120,7 @@ const GreetingSection = ({
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   header: {
     position: 'relative',

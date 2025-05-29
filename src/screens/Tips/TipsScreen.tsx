@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Carousel, {
   ICarouselInstance,
@@ -30,6 +30,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCREEN_WIDTH } from '@gorhom/bottom-sheet';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 export type TipsScreenNavigationProp = StackNavigationProp<
   OnboardingStackParamList,
@@ -170,6 +171,10 @@ function TipsScreen() {
       </View>
     );
   };
+
+  useEffect(() => {
+    LottieSplashScreen.hide();
+  }, []);
 
   return (
     <SafeAreaView style={[layout.flex_1]}>

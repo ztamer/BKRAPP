@@ -40,6 +40,7 @@ import { getOffersAction } from '@/store/localStore/lookups/action';
 import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 import RequestLoanCard from '@/components/organism/RequestALoan/RequestLoanCard';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);
@@ -63,6 +64,10 @@ function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
   );
+
+  useEffect(() => {
+    LottieSplashScreen.hide();
+  }, []);
 
   useEffect(() => {
     if (
