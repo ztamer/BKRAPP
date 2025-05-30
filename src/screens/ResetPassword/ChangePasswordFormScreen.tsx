@@ -20,6 +20,7 @@ import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput'
 import { useTranslation } from 'react-i18next';
 import { resumeResetPasswordAction } from '@/store/localStore/authLocalStore/action';
 import {
+  getAuthLocalLoading,
   getResetPassResponse,
   getResumeResetPassResponse,
 } from '@/store/localStore/authLocalStore/selectors';
@@ -50,6 +51,7 @@ const ChangePasswordFormScreen = ({
 
   const resumeResetPassRespone = useSelector(getResumeResetPassResponse);
 
+  const resumeResetPassLoading = useSelector(getAuthLocalLoading);
   const resetPasswordResponse: ResetPasswordResponse =
     useSelector(getResetPassResponse);
 
@@ -260,7 +262,10 @@ const ChangePasswordFormScreen = ({
             type={'darkPrimary'}
             width={layout.fullWidth}
             withShadow
-            disabled={passwordError !== '' || !password}
+            isLoading={resumeResetPassLoading}
+            disabled={
+              passwordError !== '' || !password || resumeResetPassLoading
+            }
             labelStyle={[{ color: '#C3D72D' }]}
           />
         </View>
