@@ -117,6 +117,14 @@ const useOnboardingTaskLogic = (
       }, 700);
     };
 
+    const handleExitReason = (
+      currentExitReason: ProcessErrorExitReason | undefined,
+    ) => {
+      if (currentExitReason && exitReasons.includes(currentExitReason)) {
+        handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
+      }
+    };
+
     const handleStatusOpened = () => {
       if (successScreen && successScreenMap[successScreen]) {
         releaseNavigation();
@@ -170,14 +178,6 @@ const useOnboardingTaskLogic = (
           exceptionProcessErrorEnum[currentBusinessCode],
           currentMessage,
         );
-      }
-    };
-
-    const handleExitReason = (
-      currentExitReason: ProcessErrorExitReason | undefined,
-    ) => {
-      if (currentExitReason && exitReasons.includes(currentExitReason)) {
-        handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
       }
     };
 
