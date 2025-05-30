@@ -257,6 +257,12 @@
       "body": {
         "section1": "You cannot launch a new request as it has not been 12 months since your last financing request"
       }
+    },
+    "max_booked_loan_reached": {
+      "title": "Sorry, we are unable to proceed with your financing request.",
+      "body": {
+        "section1": ""
+      }
     }
   },
   "enhance_bottom_sheet": {

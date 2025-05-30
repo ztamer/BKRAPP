@@ -47,7 +47,8 @@
 
   Dynamic *t = [Dynamic new];
    UIView *animationUIView = (UIView *)[t createAnimationViewWithRootView:rootView lottieName:@"loading"]; // change lottieName to your lottie files name
-   animationUIView.backgroundColor = [UIColor whiteColor]; // change backgroundColor
+  // UIColor from hex #bbe259
+  animationUIView.backgroundColor = [UIColor colorWithRed:187/255.0 green:226/255.0 blue:89/255.0 alpha:1.0];
 
    // register LottieSplashScreen to RNSplashScreen
    [RNSplashScreen showLottieSplash:animationUIView inRootView:rootView];

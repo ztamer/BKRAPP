@@ -150,6 +150,7 @@ const useMerchantSelects = ({
           />
         </BottomSheetScrollView>
       </BottomSheetContainer>
+
       <BottomSheetContainer
         name={Modals.GRADE_SELECTION}
         ref={gradeBottomSheetRef}
@@ -184,8 +185,7 @@ const useMerchantSelects = ({
             />
           </View>
         </View>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <SelectMerchantLevel
             defaultValue={selectedAcademicYear}
             onChange={value => {
