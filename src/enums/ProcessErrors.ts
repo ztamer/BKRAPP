@@ -15,6 +15,7 @@ export enum ProcessErrorEnum {
   occupationBlacklist = 'occupation_blacklist',
   notAllowed = 'not_allowed',
   customerBlacklist = 'customer_blacklist',
+  maxBookedLoanReached = 'max_booked_loan_reached',
 }
 
 export const exceptionProcessErrorEnum: {
@@ -35,6 +36,7 @@ export const exceptionProcessErrorEnum: {
   income_amount_under_min_configured: ProcessErrorEnum.incomeUnderMin,
   occupation_blacklist: ProcessErrorEnum.occupationBlacklist,
   customer_blacklist: ProcessErrorEnum.customerBlacklist,
+  max_booked_loan_reached: ProcessErrorEnum.maxBookedLoanReached,
 };
 
 export const exitReasons = [
@@ -48,6 +50,7 @@ export const exitReasons = [
   ProcessErrorEnum.incomeUnderMin,
   ProcessErrorEnum.occupationBlacklist,
   ProcessErrorEnum.customerBlacklist,
+  ProcessErrorEnum.maxBookedLoanReached,
 ];
 
 export const businessCodes = [

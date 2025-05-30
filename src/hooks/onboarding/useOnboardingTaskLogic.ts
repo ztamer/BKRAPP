@@ -71,78 +71,6 @@ const useOnboardingTaskLogic = (
       successScreen,
     } = task;
 
-    const handleProcessError = (
-      errorType: ProcessErrorEnum,
-      errorMessage?: string,
-    ) => {
-      if (errorType === ProcessErrorEnum.age) {
-        dispatch(DecisionTablesModule.actions.getMinAgeAction());
-      }
-
-      releaseNavigation();
-      setTimeout(() => {
-        navigation.replace(Pages.PROCESS_ERROR, {
-          errorType,
-          errorMessage,
-        });
-      }, 500);
-      setTimeout(() => {
-        dispatch(BusinessProcessModule.actions.clearTask());
-        dispatch(updateOnboardingProcessStepAction(null));
-      }, 700);
-    };
-
-    const handleExitReason = (
-      currentExitReason: ProcessErrorExitReason | undefined,
-    ) => {
-      if (currentExitReason && exitReasons.includes(currentExitReason)) {
-        handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
-      }
-    };
-
-    const handleStatusFinished = () => {
-      handleExitReason(exitReason);
-    };
-
-    const handleStatusOpened = () => {
-      if (successScreen && successScreenMap[successScreen]) {
-        releaseNavigation();
-        setTimeout(() => {
-          navigation.replace(
-            successScreenMap[successScreen],
-            successScreen === ('payment_plan' as SuccessScreenKey)
-              ? {
-                  isDelinquent: loanRequestAdditionalData?.isDelinquent,
-                  hasUpdatedAddress:
-                    loanRequestAdditionalData?.hasUpdatedAddress,
-                  userName: isRTL
-                    ? task?.data?.form_first_name
-                    : task?.data?.form_first_name_en ??
-                      loanRequestAdditionalData?.form_first_name,
-                }
-              : undefined,
-          );
-        }, 500);
-        setTimeout(() => {
-          dispatch(BusinessProcessModule.actions.clearTask());
-        }, 600);
-      }
-
-      handleExitReason(exitReason);
-    };
-
-    const handleAlertForStatus = () => {
-      if (status && status !== 'OPENED') {
-        dispatch(
-          AlertModule.actions.showAlertAction({
-            type: ErrorMsgTypes.Process,
-            message: status,
-          }),
-        );
-        dispatch(BusinessProcessModule.actions.clearTask());
-      }
-    };
-
     const handleTaskForm = () => {
       if (typeof form === 'string') {
         const taskObject: Record<string, any> & { name: string } =
@@ -168,6 +96,66 @@ const useOnboardingTaskLogic = (
       }
     };
 
+    const handleProcessError = (
+      errorType: ProcessErrorEnum,
+      errorMessage?: string,
+    ) => {
+      if (errorType === ProcessErrorEnum.age) {
+        dispatch(DecisionTablesModule.actions.getMinAgeAction());
+      }
+
+      releaseNavigation();
+      setTimeout(() => {
+        navigation.replace(Pages.PROCESS_ERROR, {
+          errorType,
+          errorMessage,
+        });
+      }, 500);
+      setTimeout(() => {
+        dispatch(BusinessProcessModule.actions.clearTask());
+        dispatch(updateOnboardingProcessStepAction(null));
+      }, 700);
+    };
+
+    const handleStatusOpened = () => {
+      if (successScreen && successScreenMap[successScreen]) {
+        releaseNavigation();
+        setTimeout(() => {
+          navigation.replace(
+            successScreenMap[successScreen],
+            successScreen === ('payment_plan' as SuccessScreenKey)
+              ? {
+                  isDelinquent: loanRequestAdditionalData?.isDelinquent,
+                  hasUpdatedAddress:
+                    loanRequestAdditionalData?.hasUpdatedAddress,
+                  userName: isRTL
+                    ? task?.data?.form_first_name
+                    : task?.data?.form_first_name_en ??
+                      loanRequestAdditionalData?.form_first_name,
+                }
+              : undefined,
+          );
+        }, 500);
+        setTimeout(() => {
+          dispatch(BusinessProcessModule.actions.clearTask());
+        }, 700);
+      }
+
+      handleExitReason(exitReason);
+    };
+
+    const handleAlertForStatus = () => {
+      if (status && status !== 'OPENED') {
+        dispatch(
+          AlertModule.actions.showAlertAction({
+            type: ErrorMsgTypes.Process,
+            message: status,
+          }),
+        );
+        dispatch(BusinessProcessModule.actions.clearTask());
+      }
+    };
+
     const handleBusinessCodeProcessError = (
       currentBusinessCode: ProcessExceptionBusinessCode | undefined,
       currentForm: string | undefined,
@@ -185,6 +173,14 @@ const useOnboardingTaskLogic = (
       }
     };
 
+    const handleExitReason = (
+      currentExitReason: ProcessErrorExitReason | undefined,
+    ) => {
+      if (currentExitReason && exitReasons.includes(currentExitReason)) {
+        handleProcessError(exceptionProcessErrorEnum[currentExitReason]);
+      }
+    };
+
     if (
       data?.form_name === OnboardingForms.POOR_UPLOAD_DOC &&
       !route.params?.isDoneEnhancingPoor
@@ -197,8 +193,8 @@ const useOnboardingTaskLogic = (
     } else {
       handleTaskForm();
       handleBusinessCodeProcessError(businessCode, form, message);
+      handleExitReason(exitReason);
 
-      handleStatusFinished();
       if (status === 'OPENED') {
         handleStatusOpened();
       } else {
