@@ -173,6 +173,7 @@ const MerchantDetailsScreen: FC<
       return;
     }
 
+    // check if this device id is linked with an account (user)
     const isUserDeviceActive = await getIsUserDevice();
 
     const selectedMerchantAction: MerchantBranchAcademicYearDto = {
@@ -204,6 +205,7 @@ const MerchantDetailsScreen: FC<
     }
 
     if (activeLoans?.length) {
+      // if user is paying installments, he still can apply for a new loan but BE will handle it & return an error
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
@@ -216,6 +218,7 @@ const MerchantDetailsScreen: FC<
     }
 
     if (!isUserDeviceActive) {
+      // if device id is not linked to a user account, we launch loan request
       getInactiveLoanForm(dispatch, isUserAuthenticated);
       dispatch(setSelectedMerchantAction(selectedMerchantAction));
       navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
@@ -228,6 +231,7 @@ const MerchantDetailsScreen: FC<
     }
 
     if (isUserDeviceActive && !isUserAuthenticated) {
+      // if device id is linked to a user account, we launch login
       startKeyClockLogin();
       return;
     }
@@ -244,7 +248,9 @@ const MerchantDetailsScreen: FC<
       });
     }
 
-    // when uncommenting this, add "return" to above block
+    // ?when uncommenting this, add "return" to above block
+    // we used to redirect user to home screen if he is authenticated and device is linked to his account and he applies for a loan
+    // this is commented because now he can apply for a loan. If it's booked, he can apply for a second loan, if he is paying installments, BE will return error
     // if (isUserDeviceActive && isUserAuthenticated) {
     //   navigation.navigate(Pages.HOME_SCREEN);
     // }
