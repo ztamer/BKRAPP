@@ -77,11 +77,11 @@ export function useLoginScreenLogic() {
   }, [navigation]);
 
   const startKeyClockLogin = () => {
-    dispatch(AuthModule.actions.authLogoutRequestAction());
     if (!isUserAuthenticated && !currentUser) {
+      dispatch(AuthModule.actions.authLogoutRequestAction());
       setTimeout(() => {
         dispatch(AuthModule.actions.startKeycloakLogin());
-      }, 1000);
+      }, 500);
     }
   };
 

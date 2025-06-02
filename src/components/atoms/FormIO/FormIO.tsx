@@ -10,7 +10,7 @@ import React, {
   useCallback,
 } from 'react';
 import WebView from 'react-native-webview';
-import { Platform, View, PermissionsAndroid, StyleSheet } from 'react-native';
+import { Platform, View, StyleSheet } from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import * as _ from 'lodash';
 import globalApplicationContext from '@/store/globalApplicationContext';
@@ -80,26 +80,14 @@ const FormIo: FunctionComponent<Props> = ({
       console.warn(err);
     }
   };
-  const requestFilePermission = async (event: any) => {
-    if (Platform.OS === 'android') {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-      );
-      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-        void selectFile(event);
-      }
-    } else if (Platform.OS === 'ios') {
-      void selectFile(event);
-    }
+  const requestFilePermission = (event: any) => {
+    // No need to request permission for document picker in modern Android
+    void selectFile(event);
   };
   const downloadFiles = async (downloadUrl: string, name: string) => {
-    // add read, write permissions
-    const granted = await PermissionsAndroid.request(
-      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-    );
-    if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-      await downloadPdf(downloadUrl, { name });
-    }
+    // For Android 10+ (API 29+), we don't need storage permissions
+    // The download will go to the app-specific directory or shared Downloads folder
+    await downloadPdf(downloadUrl, { name });
   };
   const webViewRef = useRef<WebView>(null);
 
