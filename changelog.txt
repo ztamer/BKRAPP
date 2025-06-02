@@ -1,6 +1,69 @@
-## 1.0.91 (2025-05-25)
-
-### Bug Fixes
-
-    * 🐛 fix proccess error msgs and remove connectivity check 5f979ff
-
+From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile
+    at getFinalError (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/return/final-error.js:6:9)
+    at makeError (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/return/result.js:108:16)
+    at getAsyncResult (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/methods/main-async.js:167:4)
+    at handlePromise (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/node_modules/execa/lib/methods/main-async.js:150:17)
+    at async fetch (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/git.js:123:5)
+    at async file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/branches/index.js:21:5
+    at async pEachSeries (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/p-each-series/index.js:6:23)
+    at async default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/lib/branches/index.js:20:3)
+    at async run (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/index.js:68:22)
+    at async Module.default (file:///C:/Projects/fabmisr-digital-solution-mobile/node_modules/semantic-release/index.js:278:22) {
+  shortMessage: 'Command failed with exit code 1: git fetch --tags "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"',
+  command: 'git fetch --tags ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git',
+  escapedCommand: 'git fetch --tags "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"',
+  cwd: 'C:\\Projects\\fabmisr-digital-solution-mobile',
+  durationMs: 1173.9998,
+  failed: true,
+  timedOut: false,
+  isCanceled: false,
+  isGracefullyCanceled: false,
+  isTerminated: false,
+  isMaxBuffer: false,
+  isForcefullyTerminated: false,
+  exitCode: 1,
+  stdout: '',
+  stderr: 'From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile\n' +
+  stdio: [
+    undefined,
+    '',
+    'From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile\n' +
+  ],
+  ipcOutput: [],
+  pipedFrom: []
+}
+ExecaError: Command failed with exit code 1: git fetch --tags "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"
+From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile
+    at getFinalError [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/return/final-error.js:6:9[90m)[39m
+    at makeError [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/return/result.js:108:16[90m)[39m
+    at getAsyncResult [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/methods/main-async.js:167:4[90m)[39m
+    at handlePromise [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/node_modules/[4mexeca[24m/lib/methods/main-async.js:150:17[90m)[39m
+    at async fetch [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/git.js:123:5[90m)[39m
+    at async [90mfile:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/branches/index.js:21:5
+    at async pEachSeries [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4mp-each-series[24m/index.js:6:23[90m)[39m
+    at async default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/lib/branches/index.js:20:3[90m)[39m
+    at async run [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/index.js:68:22[90m)[39m
+    at async Module.default [90m(file:///C:/Projects/fabmisr-digital-solution-mobile/[39mnode_modules/[4msemantic-release[24m/index.js:278:22[90m)[39m {
+  shortMessage: [32m'Command failed with exit code 1: git fetch --tags "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"'[39m,
+  command: [32m'git fetch --tags ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git'[39m,
+  escapedCommand: [32m'git fetch --tags "ssh://git@gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile.git"'[39m,
+  cwd: [32m'C:\\Projects\\fabmisr-digital-solution-mobile'[39m,
+  durationMs: [33m1173.9998[39m,
+  failed: [33mtrue[39m,
+  timedOut: [33mfalse[39m,
+  isCanceled: [33mfalse[39m,
+  isGracefullyCanceled: [33mfalse[39m,
+  isTerminated: [33mfalse[39m,
+  isMaxBuffer: [33mfalse[39m,
+  isForcefullyTerminated: [33mfalse[39m,
+  exitCode: [33m1[39m,
+  stdout: [32m''[39m,
+  stderr: [32m'From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile\n'[39m +
+  stdio: [
+    [90mundefined[39m,
+    [32m''[39m,
+    [32m'From ssh://gitlab.proxym-group.net:3022/fabmisr-digital-solutionby-bankerise/fabmisr-digital-solution-mobile\n'[39m +
+  ],
+  ipcOutput: [],
+  pipedFrom: []
+}
