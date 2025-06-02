@@ -7,8 +7,6 @@ import { CurrentUser } from '@/types/schemas/types';
 import { useNavigation } from '@react-navigation/native';
 import { isIOS } from '@/helpers/utils';
 import globalApplicationContext from '@/store/globalApplicationContext';
-import { useMMKVBoolean } from 'react-native-mmkv';
-import { StorageKeys } from '@/enums/StorageKeys';
 import { useCurrentUser } from './useCurrentUser';
 import { Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
@@ -20,7 +18,6 @@ import useBackgroundAuth from './useBackgroundAuth';
 export function useLoginScreenLogic() {
   const dispatch = useDispatch();
   const navigation = useNavigation<AppScreenProps<any>['navigation']>();
-  const [, setIsLoggedIn] = useMMKVBoolean(StorageKeys.IS_LOGGED_IN);
   const { isUserAuthenticated } = useCurrentUser();
   const { setShouldTriggerAuth } = useBackgroundAuth();
 
@@ -31,22 +28,20 @@ export function useLoginScreenLogic() {
   );
 
   useEffect(() => {
-    if (isUserAuthenticated) {
-      setIsLoggedIn(true);
-    }
-  }, [isUserAuthenticated]);
-
-  useEffect(() => {
-    const openLogoutBrowse = async () => {
+    const openLogoutBrowse = () => {
       if (logoutUrl?.redirectUrl) {
-        setShouldTriggerAuth(false);
-        await WebBrowser.openAuthSessionAsync(
-          logoutUrl?.redirectUrl as string,
-          null,
-          {
-            preferEphemeralSession: true,
-          },
-        );
+        fetch(logoutUrl.redirectUrl as string, {
+          method: 'GET',
+        });
+        // Uncomment the following lines if you want to open the logout URL in a web browser
+        // This is commented out to prevent unwanted browser opening during logout
+        // await WebBrowser.openAuthSessionAsync(
+        //   logoutUrl?.redirectUrl as string,
+        //   null,
+        //   {
+        //     preferEphemeralSession: true,
+        //   },
+        // );
         globalApplicationContext.setIsLoggedIn(false);
         navigation.navigate(Pages.HOME_SCREEN);
       }
@@ -82,8 +77,11 @@ export function useLoginScreenLogic() {
   }, [navigation]);
 
   const startKeyClockLogin = () => {
+    dispatch(AuthModule.actions.authLogoutRequestAction());
     if (!isUserAuthenticated && !currentUser) {
-      dispatch(AuthModule.actions.startKeycloakLogin());
+      setTimeout(() => {
+        dispatch(AuthModule.actions.startKeycloakLogin());
+      }, 1000);
     }
   };
 
