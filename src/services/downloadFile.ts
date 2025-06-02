@@ -2,7 +2,6 @@ import ReactNativeBlobUtil, {
   ReactNativeBlobUtilConfig,
 } from 'react-native-blob-util';
 import { Platform } from 'react-native';
-import { checkMultiple, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import i18n from 'i18next';
 
 type Methods =
@@ -16,23 +15,6 @@ type Methods =
   | 'delete'
   | 'put'
   | 'patch';
-export const hasPermissions = async (): Promise<boolean> => {
-  if (Platform.OS !== 'android') {
-    return true;
-  }
-
-  const permissions = [
-    PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
-    PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
-  ];
-
-  const status = await checkMultiple(permissions);
-
-  return (
-    status[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
-    status[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED
-  );
-};
 
 type ExtraOptions<T> = {
   method?: Methods;
@@ -67,7 +49,7 @@ export const downloadPdf = async <T>(
         path: pdfPath,
       },
       default: {
-        fileCache: false,
+        fileCache: true, // Changed to true to ensure we save to app directory first
         appendExt: 'pdf',
         path: pdfPath,
         addAndroidDownloads: {

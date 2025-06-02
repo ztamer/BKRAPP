@@ -13,7 +13,7 @@ export const useGeoLocation = () => {
   const checkLocationPermission = async () => {
     if (Platform.OS === 'android') {
       const granted = await PermissionsAndroid.check(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION,
       );
       return granted;
     }
@@ -24,7 +24,7 @@ export const useGeoLocation = () => {
     const alreadyGranted = await checkLocationPermission();
     if (Platform.OS === 'android' && !alreadyGranted) {
       const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION,
         {
           title: 'Location Permission',
           message: 'Lime needs access to your location.',
