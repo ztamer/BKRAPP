@@ -179,7 +179,7 @@ const BranchLocatorScreen: FC<
   }, []);
 
   useEffect(() => {
-    if (governorate && !area) return;
+    if (governorate && governorate !== 'اخرى' && !area) return;
 
     fetchData(0, {
       openOnWeekend: openBranchesStatus,
@@ -562,8 +562,7 @@ const BranchLocatorScreen: FC<
           selectCityRef.current.close()
         }
         snapPoints={['50%']}>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <CombinedHeaderLayout
             isLoading={false}
             handleClose={() => {
@@ -601,8 +600,7 @@ const BranchLocatorScreen: FC<
           selectAreaRef.current.close()
         }
         snapPoints={['50%']}>
-        <BottomSheetScrollView
-          style={[layout.crop, common.roundTopBox20, layout.flex_1]}>
+        <BottomSheetScrollView style={[common.roundTopBox20, layout.flex_1]}>
           <CombinedHeaderLayout
             isLoading={false}
             handleClose={() => {
