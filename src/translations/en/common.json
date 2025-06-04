@@ -345,5 +345,11 @@
   "PASSWORD_SUCCESS": "Password was updated successfully!",
   "EMAIL_SUCCESS": "Email was updated successfully!",
   "MOBILE_SUCCESS": "Mobile was updated successfully!",
-  "REQUEST_LOAN": "Request a loan"
+  "REQUEST_LOAN": "Request a loan",
+  "app_version_blocked": "Update Required",
+  "app_version_blocked_description": "This version of the app is no longer supported, please update to the latest version to continue using Lime.",
+  "Error": "Error",
+  "Info": "Info",
+  "Success": "Success",
+  "Process": "PROCESS"
 }

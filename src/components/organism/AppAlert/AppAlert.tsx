@@ -5,7 +5,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ErrorMsgTypes } from '@/enums/CustomToast';
 import Modal from 'react-native-modal';
 import { Pressable, View } from 'react-native';
-import { CloseIcon, InfoIcon, SuccessIcon } from '@/components/atoms/Icons';
+import {
+  AppAlertInfoIcon,
+  CloseIcon,
+  InfoIcon,
+  SuccessIcon,
+} from '@/components/atoms/Icons';
 import { BaseText, ImageVariant } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
@@ -175,7 +180,9 @@ const AppAlert = () => {
       )}
 
       {alert && !alert.isBottomSheet && (
-        <Modal isVisible={showAlertSelector} onBackdropPress={() => onCancel()}>
+        <Modal
+          isVisible={showAlertSelector}
+          onBackdropPress={() => !alert?.disableDismiss && onCancel()}>
           <View
             style={[
               borders.rounded_8,
@@ -186,25 +193,33 @@ const AppAlert = () => {
               gutters.rowGap_12,
               { width: moderateScale(300) },
             ]}>
-            <View style={[layout.row, layout.justifyBetween, layout.fullWidth]}>
+            <View
+              style={[
+                layout.row,
+                layout.justifyBetween,
+                layout.fullWidth,
+                isRTL && layout.rowReverse,
+              ]}>
               <BaseText
                 variant={TextVariant.L}
                 textAlign={'center'}
                 weight={TextWeight.Bold}>
-                {type.title}
+                {t(type?.title, '')}
               </BaseText>
-              <Pressable
-                style={[
-                  layout.justifyCenter,
-                  layout.itemsCenter,
-                  {
-                    width: moderateScale(35),
-                    height: moderateScale(35),
-                  },
-                ]}
-                onPress={() => onCancel()}>
-                <CloseIcon width={12} height={12} />
-              </Pressable>
+              {!alert?.disableDismiss && (
+                <Pressable
+                  style={[
+                    layout.justifyCenter,
+                    layout.itemsCenter,
+                    {
+                      width: moderateScale(35),
+                      height: moderateScale(35),
+                    },
+                  ]}
+                  onPress={() => onCancel()}>
+                  <CloseIcon width={12} height={12} />
+                </Pressable>
+              )}
             </View>
             {alert && (
               <>
@@ -218,12 +233,21 @@ const AppAlert = () => {
                   />
                 )}
                 {type.title === ErrorMsgTypes.Info && (
-                  <InfoIcon style={layout.selfCenter} height={50} width={50} />
+                  <AppAlertInfoIcon
+                    style={layout.selfCenter}
+                    height={120}
+                    width={120}
+                  />
                 )}
                 {type.title === ErrorMsgTypes.Success && (
                   <SuccessIcon style={layout.selfCenter} />
                 )}
 
+                {alert?.title && (
+                  <BaseText variant={TextVariant.H1} textAlign={'center'}>
+                    {alert?.title}
+                  </BaseText>
+                )}
                 <BaseText variant={TextVariant.M} textAlign={'center'}>
                   {getAlertMsg()}
                 </BaseText>
