@@ -11,7 +11,6 @@ import {
 import {
   AuthModule,
   BusinessProcessModule,
-  CommonModule,
   MainModule,
   SecretQuestionModule,
 } from '@retail/rise-frontend-state-management';
@@ -31,6 +30,7 @@ import { StorageKeys } from '@/enums/StorageKeys';
 import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
 import { releaseNavigation } from './localStore/navigationStore/action';
 import { CustomModule } from './localStore';
+import { t } from 'i18next';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -124,6 +124,10 @@ class GlobalApplicationContext
   handleError(response: Record<string, any>): any {
     LoggerService.log('response Error', response);
 
+    if (response?.headers?.['x-appversion-blocked'] === 'true') {
+      return;
+    }
+
     const alertStatus = getNestedObject(response, ['status']);
     const businessCode = response?.businessCode;
     const responseMessage = response?.data?.message ?? response?.data?.error;
@@ -160,6 +164,10 @@ class GlobalApplicationContext
             navigationRef.current?.getCurrentRoute()?.params?.fromOnboarding,
         });
       }, 500);
+      return;
+    }
+
+    if (response?.status === 500 && url?.includes('/device/prov')) {
       return;
     }
 
@@ -248,9 +256,18 @@ class GlobalApplicationContext
   }
 
   handleAppVersion(response: handleAppVersionBody) {
-    this.globalState
-      .getStore()
-      .dispatch(CommonModule.actions.commonShowAppVersionModalAction(response));
+    if (response?.blockedAction) {
+      const data: ErrorMessagePayload = {
+        type: ErrorMsgTypes.Info,
+        title: t('common:app_version_blocked'),
+        message: t('common:app_version_blocked_description'),
+        disableDismiss: true,
+        action: () => {
+          // Add a deep link here to the app store or play store
+        },
+      };
+      this.globalState.getStore().dispatch(showAlertAction(data));
+    }
   }
   // getAppLoader(): boolean {
   //   return
