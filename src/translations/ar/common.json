@@ -342,5 +342,11 @@
   "PASSWORD_SUCCESS": "تم تحديث كلمة المرور بنجاح!",
   "EMAIL_SUCCESS": "تم تحديث البريد الإلكتروني بنجاح!",
   "MOBILE_SUCCESS": "تم تحديث الهاتف المحمول بنجاح!",
-  "REQUEST_LOAN": "اطلب قرض"
+  "REQUEST_LOAN": "اطلب قرض",
+  "app_version_blocked": "لازم تحدّث التطبيق",
+  "app_version_blocked_description": "نسخةالتطبيق بتاعتك مش مدعومة، حدّث لأحدث إصدار علشان تقدر تستخدم Lime.",
+  "Error": "غلط",
+  "Info": "اعلام",
+  "Success": "نجحت",
+  "Process": "جاري التنفيذ"
 }
