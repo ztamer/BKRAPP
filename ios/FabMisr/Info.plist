@@ -78,7 +78,7 @@
     <key>NSCameraUsageDescription</key>
     <string>Lime needs to use your camera</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Lime needs to use your location</string>
+    <string>We use your location to show you the nearest branches available near you, so you can visit or contact them easily.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Because Lime uses video camera, we need access to the microphone.</string>
     <key>NSAppleMusicUsageDescription</key>
