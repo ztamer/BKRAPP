@@ -13,6 +13,7 @@ import * as NavigationModule from './navigationStore';
 import * as DecisionTablesModule from './decisionTablesStore';
 import * as AuthModule from './auth';
 import * as CustomModule from './custom';
+import * as BusinessProcessModule from './business-process';
 
 export {
   ChallengeModule,
@@ -30,4 +31,5 @@ export {
   DecisionTablesModule,
   AuthModule,
   CustomModule,
+  BusinessProcessModule,
 };

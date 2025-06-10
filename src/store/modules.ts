@@ -1,5 +1,4 @@
 import {
-  BusinessProcessModule,
   CommonModule,
   LegalNoticeModule,
   OcrModule,
@@ -25,6 +24,7 @@ import {
   NavigationModule,
   FeedbackModule,
   CustomModule,
+  BusinessProcessModule,
 } from './localStore';
 
 /**
