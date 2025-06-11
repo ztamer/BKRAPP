@@ -5,7 +5,6 @@ import {
   Modal,
   ActivityIndicator,
 } from 'react-native';
-import { Pages } from '@/enums/Pages';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
@@ -17,17 +16,13 @@ import { Spacer } from '@/components/molecules';
 import PinCodeInput from '@/components/organism/PinCode/PinCodeInput';
 import useOTPChallengeMethods from '@/hooks/useOTPChallengeMethods';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  setFinalLoaderAction,
-  toggleOtpModalAction,
-} from '@/store/localStore/userIdentityStore/action';
+import { setFinalLoaderAction } from '@/store/localStore/userIdentityStore/action';
 import { getCurrentStepSelector } from '@/store/localStore/userIdentityStore/selectors';
 import { OnboardingForms } from '@/enums/Workflows';
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { navigationRef } from '@/navigators/utils';
 import { isIOS } from '@/helpers/utils';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { UserIdentityModule } from '@/store/localStore';
@@ -49,6 +44,7 @@ const OTPModal = () => {
     recipient,
     otpChallenge,
     isOTPValidationLoading,
+    handleCancelChange,
   } = useOTPChallengeMethods();
 
   const insets = useSafeAreaInsets();
@@ -189,13 +185,7 @@ const OTPModal = () => {
                     ? t('OTPScreen.incorrect_phone_question')
                     : t('OTPScreen.incorrect_email_question')}
                 </BaseText>
-                <TouchableWithoutFeedback
-                  onPress={() => {
-                    dispatch(toggleOtpModalAction(false));
-                    navigationRef?.current?.navigate(
-                      Pages.CHANGE_MOBILE_OR_EMAIL,
-                    );
-                  }}>
+                <TouchableWithoutFeedback onPress={() => handleCancelChange()}>
                   <BaseText
                     style={[
                       fonts.textUnderLine,
