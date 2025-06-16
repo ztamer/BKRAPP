@@ -351,5 +351,6 @@
   "Error": "Error",
   "Info": "Info",
   "Success": "Success",
-  "Process": "PROCESS"
+  "Process": "PROCESS",
+  "Password_changed": "Password changed successfully"
 }
