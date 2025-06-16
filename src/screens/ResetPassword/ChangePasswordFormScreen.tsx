@@ -26,9 +26,10 @@ import {
 } from '@/store/localStore/authLocalStore/selectors';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import { AuthLocalModule } from '@/store/localStore';
-import { useLoginScreenLogic } from '@/hooks/useLoginScreenLogic';
 import { disableChangeRecipientAction } from '@/store/localStore/userIdentityStore/action';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { showAlertAction } from '@/store/localStore/alertStore/action';
+import { ErrorMsgTypes } from '@/enums/CustomToast';
 
 type ResetPasswordResponse = {
   businessCode: string;
@@ -46,8 +47,6 @@ const ChangePasswordFormScreen = ({
 
   const dispatch = useDispatch();
   const { isRTL } = useLanguageOrientation();
-
-  const { startKeyClockLogin } = useLoginScreenLogic();
 
   const resumeResetPassRespone = useSelector(getResumeResetPassResponse);
 
@@ -68,18 +67,33 @@ const ChangePasswordFormScreen = ({
       );
   };
 
+  const handleResetStates = () => {
+    dispatch(AuthLocalModule.actions.clearResumeResetPasswordAction());
+    dispatch(AuthLocalModule.actions.clearResetPasswordAction());
+  };
+
   useEffect(() => {
     dispatch(disableChangeRecipientAction(false));
   }, []);
 
   useEffect(() => {
     if (resumeResetPassRespone !== null) {
-      navigation.navigate(Pages.HOME_SCREEN);
-      startKeyClockLogin();
+      handleResetStates();
+      navigation.reset({
+        index: 0,
+        routes: [{ name: Pages.HOME_SCREEN }],
+      });
+      dispatch(
+        showAlertAction({
+          message: t('common:Password_changed'),
+          type: ErrorMsgTypes.Success,
+          duration: 2000,
+        }),
+      );
+      // startKeyClockLogin();
     }
     return () => {
-      dispatch(AuthLocalModule.actions.clearResumeResetPasswordAction());
-      dispatch(AuthLocalModule.actions.clearResetPasswordAction());
+      handleResetStates();
     };
   }, [resumeResetPassRespone]);
 
@@ -105,7 +119,7 @@ const ChangePasswordFormScreen = ({
       isValidInput();
     }
   }, [password]);
-  const { t } = useTranslation(['profile']);
+  const { t } = useTranslation(['profile', 'common']);
   const passwordRules: {
     text: string;
     evaluator: RegExp;
@@ -192,20 +206,18 @@ const ChangePasswordFormScreen = ({
               textContentType={'password'}
               secureTextEntry={hidePassword}
               customStyle={{
-                textContainer: [
-                  borders.rounded_12,
-                  gutters.paddingHorizontal_16,
-                  {
-                    borderWidth: 2,
-                    borderColor: 'rgba(0, 106, 115, 1)',
-                    shadowColor: '#006A73',
-                    backgroundColor: '#fff',
-                    shadowOffset: { width: 1, height: 1 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 20,
-                    elevation: 5,
-                  },
-                ],
+                textContainer: {
+                  borderWidth: 2,
+                  borderColor: 'rgba(0, 106, 115, 1)',
+                  shadowColor: '#006A73',
+                  backgroundColor: '#fff',
+                  shadowOffset: { width: 1, height: 1 },
+                  shadowOpacity: 0.4,
+                  shadowRadius: 20,
+                  elevation: 5,
+                  ...borders.rounded_12,
+                  ...gutters.paddingHorizontal_16,
+                },
                 text: [
                   fonts.size_16,
                   {

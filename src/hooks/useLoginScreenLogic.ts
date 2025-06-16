@@ -78,10 +78,7 @@ export function useLoginScreenLogic() {
 
   const startKeyClockLogin = () => {
     if (!isUserAuthenticated && !currentUser) {
-      dispatch(AuthModule.actions.authLogoutRequestAction());
-      setTimeout(() => {
-        dispatch(AuthModule.actions.startKeycloakLogin());
-      }, 500);
+      dispatch(AuthModule.actions.startKeycloakLogin());
     }
   };
 

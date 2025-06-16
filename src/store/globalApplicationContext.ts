@@ -216,6 +216,10 @@ class GlobalApplicationContext
       data.message = responseMessage;
     }
 
+    if (!responseMessage) {
+      return;
+    }
+
     //error alert
     this.globalState.getStore().dispatch(showAlertAction(data));
   }

@@ -10,6 +10,8 @@ import Animated, {
   LightSpeedInLeft,
   LightSpeedOutLeft,
 } from 'react-native-reanimated';
+import { AuthModule } from '@/store/localStore';
+import { useDispatch } from 'react-redux';
 
 interface LoginCardProps {
   extraStyle?: StyleProp<ViewStyle>;
@@ -19,9 +21,13 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
   const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
   const { isRTL } = useLanguageOrientation();
   const { startKeyClockLogin } = useLoginScreenLogic();
+  const dispatch = useDispatch();
 
   const handleLoginPress = () => {
-    startKeyClockLogin();
+    dispatch(AuthModule.actions.authLogoutRequestAction());
+    setTimeout(() => {
+      startKeyClockLogin();
+    }, 500);
   };
 
   return (

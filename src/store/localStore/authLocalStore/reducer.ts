@@ -72,6 +72,7 @@ export const authLocalReducer = produce(
         break;
 
       case CLEAR_RESUME_PASSWORD_RESET:
+        draft.resumeResetPasswordResponse = null;
         draft.loading = true;
         break;
 
