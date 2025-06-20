@@ -6,7 +6,11 @@ import { UserProfileScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
 import { BaseButton, BaseText, TextInputField } from '@/components/atoms';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateProfileAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  clearPasswordSuccess,
+  disableChangeRecipientAction,
+  updateProfileAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { useTranslation } from 'react-i18next';
 import { moderateScale } from '@/helpers/dim';
 import * as Yup from 'yup';
@@ -51,6 +55,14 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
   };
 
   useEffect(() => {
+    dispatch(disableChangeRecipientAction(true));
+
+    return () => {
+      dispatch(disableChangeRecipientAction(false));
+    };
+  }, []);
+
+  useEffect(() => {
     dispatch(isLoading ? showLoaderAction() : hideLoaderAction());
   }, [isLoading]);
 
@@ -88,6 +100,7 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
       }, 1500);
     }
     return () => {
+      dispatch(clearPasswordSuccess());
       clearTimeout(timeout);
     };
   }, [isOtpSuccess, isMobileEdit]);
@@ -137,11 +150,11 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   errorMessage={form.errors?.phoneNumber}
                   withShadow
                   customStyle={{
-                    textContainer: [
-                      borders.rounded_12,
-                      gutters.paddingHorizontal_16,
-                      borders.primary,
-                    ],
+                    textContainer: {
+                      ...borders.rounded_12,
+                      ...gutters.paddingHorizontal_16,
+                      ...borders.primary,
+                    },
                     text: [
                       fonts.size_16,
                       {
@@ -162,11 +175,11 @@ UserProfileScreenProps<Pages.EDIT_MOBILE_OR_EMAIL>) => {
                   errorMessage={form.errors?.email}
                   withShadow
                   customStyle={{
-                    textContainer: [
-                      borders.rounded_12,
-                      borders.primary,
-                      gutters.paddingHorizontal_16,
-                    ],
+                    textContainer: {
+                      ...borders.rounded_12,
+                      ...borders.primary,
+                      ...gutters.paddingHorizontal_16,
+                    },
                     text: [
                       fonts.size_16,
                       {
