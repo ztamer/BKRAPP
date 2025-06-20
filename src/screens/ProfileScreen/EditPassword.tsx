@@ -14,7 +14,11 @@ import {
   SuccessCheckBoxIcon,
 } from '@/components/atoms/Icons';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePasswordAction } from '@/store/localStore/userIdentityStore/action';
+import {
+  clearPasswordSuccess,
+  disableChangeRecipientAction,
+  updatePasswordAction,
+} from '@/store/localStore/userIdentityStore/action';
 import { CurrentUser } from '@/types/schemas/types';
 import { AuthModule, UserIdentityModule } from '@/store/localStore';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
@@ -106,6 +110,14 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   };
 
   useEffect(() => {
+    dispatch(disableChangeRecipientAction(true));
+
+    return () => {
+      dispatch(disableChangeRecipientAction(false));
+    };
+  }, []);
+
+  useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
     if (isOtpSuccess) {
       Toast.show({
@@ -118,6 +130,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
       }, 1200);
     }
     return () => {
+      dispatch(clearPasswordSuccess());
       clearTimeout(timeout);
     };
   }, [isOtpSuccess]);
@@ -178,12 +191,12 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
               textContentType={'password'}
               secureTextEntry={hidePassword}
               customStyle={{
-                textContainer: [
-                  borders.rounded_12,
-                  gutters.paddingHorizontal_16,
-                  borders.primary,
-                  { justifyContent: 'space-between' },
-                ],
+                textContainer: {
+                  ...borders.rounded_12,
+                  ...gutters.paddingHorizontal_16,
+                  ...borders.primary,
+                  justifyContent: 'space-between',
+                },
                 text: [
                   fonts.size_16,
                   {
