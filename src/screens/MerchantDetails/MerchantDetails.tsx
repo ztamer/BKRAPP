@@ -605,7 +605,6 @@ const MerchantDetailsScreen: FC<
                       {isExpanded &&
                         (isRTL
                           ? merchantBranchDetails?.descriptionAr?.substring?.(
-                              0,
                               200,
                             )
                           : merchantBranchDetails?.descriptionEn?.substring(
