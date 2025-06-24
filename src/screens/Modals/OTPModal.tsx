@@ -177,7 +177,6 @@ const OTPModal = () => {
                   isRTL && layout.rowReverse,
                   isRTL && gutters.columnGap_10,
                   layout.itemsCenter,
-                  { backgroundColor: colors.gray100 },
                 ]}>
                 <BaseText
                   variant={TextVariant.XM}
