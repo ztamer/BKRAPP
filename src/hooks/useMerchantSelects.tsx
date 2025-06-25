@@ -57,8 +57,7 @@ const useMerchantSelects = ({
       value: isRTL
         ? academicYear.academicYear.nameAr
         : academicYear.academicYear.nameEn,
-    }))
-    ?.sort((a, b) => sortByPrefixAndNumber(a.value, b.value));
+    }));
 
   const selectedAcademicLevel = merchantBranchDetails?.curriculumConfig
     ?.find(

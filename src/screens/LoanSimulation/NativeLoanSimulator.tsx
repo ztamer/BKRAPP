@@ -638,12 +638,7 @@ const NativeLoanSimulator = ({
                   isRTL && layout.rowReverse,
                 ]}>
                 <Text
-                  style={[
-                    fonts.size_16,
-                    fonts.textUnderLine,
-                    fonts.primary,
-                    fonts.bold,
-                  ]}
+                  style={[fonts.size_16, fonts.textUnderLine, fonts.primary]}
                   onPress={() => FeesModalRef?.current?.present()}>
                   {t('SimulatorScreen.description')}
                 </Text>

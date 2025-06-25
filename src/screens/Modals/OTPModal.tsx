@@ -176,6 +176,7 @@ const OTPModal = () => {
                   gutters.paddingHorizontal_10,
                   isRTL && layout.rowReverse,
                   isRTL && gutters.columnGap_10,
+                  layout.itemsCenter,
                 ]}>
                 <BaseText
                   variant={TextVariant.XM}
