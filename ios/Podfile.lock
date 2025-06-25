@@ -501,9 +501,9 @@ PODS:
   - react-native-screenguard (1.0.0):
     - React-Core
     - SDWebImage (~> 5.11.1)
-  - react-native-vidvliveness (1.4.1):
+  - react-native-vidvliveness (1.5.6):
     - React-Core
-    - VIDVLiveness (= 2.2.0)
+    - VIDVLiveness (= 3.1.2)
   - react-native-vidvocr (3.1.10):
     - React-Core
     - VIDVOCR (= 3.1.5)
@@ -659,7 +659,7 @@ PODS:
   - SocketRocket (0.6.1)
   - TouchID (4.4.1):
     - React
-  - VIDVLiveness (2.2.0)
+  - VIDVLiveness (3.1.2)
   - VIDVOCR (3.1.5)
   - Yoga (1.14.0)
   - YogaKit (1.18.1):
@@ -1023,7 +1023,7 @@ SPEC CHECKSUMS:
   react-native-restart: 0bc732f4461709022a742bb29bcccf6bbc5b4863
   react-native-safe-area-context: 17a482f540310e2209f884fd49472d9e1c0e73d6
   react-native-screenguard: 82437eeb0086a90b5e5d7e54130bb04fb406373e
-  react-native-vidvliveness: f612444d9daecaef62ee18a9a88e40db7d1e8516
+  react-native-vidvliveness: 6d0073cc8850f005417c628c2f645635a6ba266f
   react-native-vidvocr: e95922511a53bc6b91baa7744a4856bd2fd163e3
   react-native-webview: e45951fbf3f29e252553bc0d439f42f4c4cd207b
   react-native-worklets-core: a17de549cf8c626b325065b1a79f58d736a620b2
@@ -1058,7 +1058,7 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   TouchID: 6d9af299007675845fe9e23bd2701f4354613366
-  VIDVLiveness: f14a49ce60c84d019a70197883507dca614f0f4f
+  VIDVLiveness: 7f1c60191ee35c60d064fbf14e407955f3c809f8
   VIDVOCR: 7fdb7dfd09dbffedc3fe44327b121db74c923917
   Yoga: ef534101bb891fb09bae657417f34d399c1efe38
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a

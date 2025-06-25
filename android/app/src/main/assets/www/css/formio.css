@@ -154,7 +154,7 @@ body {
 .text-link {
     color: #006A73 !important;
     text-decoration: underline;
-    font-family: 'IBMPlexSans-Bold', 'IBMPlexSansArabic-Bold', sans-serif;
+    font-family: 'IBMPlexSans-Regular', 'IBMPlexSansArabic-Regular', sans-serif;
     padding: 0 !important;
 }
 
