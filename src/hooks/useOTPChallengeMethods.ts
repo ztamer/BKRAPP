@@ -94,6 +94,33 @@ const useOTPChallengeMethods = () => {
     otpChallenge?.cancelChallenge?.();
   };
 
+  // This method is used to handle the change recipient action
+  // It will cancel the current OTP challenge and return to the onboarding step
+  // where the user can change their email or phone number
+  // In case of Applicant Details step, it will go back to the customer additional details step
+  // and allow the user to change their email from there
+  const handleCancelChange = () => {
+    otpChallenge?.cancelChallenge?.();
+
+    if (currentOnboardingStep === OnboardingForms.APPLICANT_DETAILS_V0) {
+      dispatch(
+        BusinessProcessModule.actions.continueProcessAction({
+          processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+          request: {
+            additionalData: {
+              back: 'true',
+            },
+          },
+          queryParams: {
+            processKey: Workflows.FAB_ONBOARDING_WORKFLOW,
+            taskId: task && task?.taskId,
+          },
+          id: task && task?.taskId,
+        }),
+      );
+    }
+  };
+
   useEffect(() => {
     if (isChangingRecipient) {
       dispatch(toggleOtpModalAction(!!otpChallenge));
@@ -189,6 +216,7 @@ const useOTPChallengeMethods = () => {
     handleCancel,
     isOtpModalShown,
     isChangeRecipientDisabled,
+    handleCancelChange,
   };
 };
 

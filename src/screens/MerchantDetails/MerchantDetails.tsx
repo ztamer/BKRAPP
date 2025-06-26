@@ -15,7 +15,7 @@ import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { isIOS } from '@/helpers/utils';
+import { formatCurrency, isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import { getMerchantLoaderSelector } from '@/store/localStore/merchantStore/selectors';
@@ -605,7 +605,6 @@ const MerchantDetailsScreen: FC<
                       {isExpanded &&
                         (isRTL
                           ? merchantBranchDetails?.descriptionAr?.substring?.(
-                              0,
                               200,
                             )
                           : merchantBranchDetails?.descriptionEn?.substring(
@@ -773,7 +772,8 @@ const MerchantDetailsScreen: FC<
                     gutters.marginTop_12,
                   ]}>
                   <BaseText weight={TextWeight.Bold}>
-                    {selectedAcademicLevel.minTuition || 0}
+                    {formatCurrency(selectedAcademicLevel.minTuition, true) ||
+                      0}
                   </BaseText>
 
                   <BaseText> ~ </BaseText>
@@ -782,7 +782,8 @@ const MerchantDetailsScreen: FC<
                     <BaseText
                       weight={TextWeight.Bold}
                       style={{ fontSize: moderateScale(20) }}>
-                      {selectedAcademicLevel.maxTuition || 0}
+                      {formatCurrency(selectedAcademicLevel.maxTuition, true) ||
+                        0}
                     </BaseText>
                     <BaseText
                       weight={TextWeight.Bold}

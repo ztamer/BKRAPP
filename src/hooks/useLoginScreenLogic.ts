@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { isIOS } from '@/helpers/utils';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { useCurrentUser } from './useCurrentUser';
-import { Pages } from '@/enums/Pages';
+import { Navigator, Pages } from '@/enums/Pages';
 import { AppScreenProps } from '@/types/navigation';
 import i18next from 'i18next';
 import { Languages } from '@/enums/Languages';
@@ -78,10 +78,7 @@ export function useLoginScreenLogic() {
 
   const startKeyClockLogin = () => {
     if (!isUserAuthenticated && !currentUser) {
-      dispatch(AuthModule.actions.authLogoutRequestAction());
-      setTimeout(() => {
-        dispatch(AuthModule.actions.startKeycloakLogin());
-      }, 500);
+      dispatch(AuthModule.actions.startKeycloakLogin());
     }
   };
 
@@ -118,6 +115,17 @@ export function useLoginScreenLogic() {
         ) {
           dispatch(startLocalFingerPrintAction());
         }
+
+        if (
+          result &&
+          result.type === 'success' &&
+          result.url === 'mob://how-it-works'
+        ) {
+          navigation.navigate(Navigator.PROFILE, {
+            screen: Pages.HOW_IT_WORKS,
+          });
+        }
+
         if (isIOS && result) {
           return await Linking.openURL((result as any)?.url as string);
         }

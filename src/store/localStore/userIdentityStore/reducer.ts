@@ -208,6 +208,7 @@ export const UserIdentityReducer = produce(
         draft.otpModalShown = action.payload;
         break;
       case CLEAR_PASSWORD_SUCCESS:
+        draft.isOTPSuccess = false;
         draft.isSuccess = false;
         break;
       case CLEAR_USER_DATA:
