@@ -145,6 +145,7 @@ const MerchantList = ({
   const [merchantFilterState, setMerchantFilterState] = useState<
     MerchantBranchDto[] | never[]
   >([]);
+  const [isListRendered, setIsListRendered] = useState(false);
 
   const universitiesList: MerchantBranchDto[] = useSelector(selectMerchantList);
   const previousSelectedMerchantType = useSelector(selectMerchantSelectedType);
@@ -201,6 +202,7 @@ const MerchantList = ({
   }
   useEffect(() => {
     if (curuclim && universitiesList?.length) {
+      setIsListRendered(false); // Reset rendering state when data changes
       if (curuclim.toUpperCase() === 'ALL') {
         setUniversitiesListListState(universitiesList);
         setMerchantFilterState(universitiesList);
@@ -242,6 +244,7 @@ const MerchantList = ({
 
   useEffect(() => {
     if (universitiesList?.length) {
+      setIsListRendered(false); // Reset rendering state when new data comes in
       setUniversitiesListListState(previousState => [
         ...previousState,
         ...universitiesList,
@@ -255,6 +258,18 @@ const MerchantList = ({
       setMerchantFilterState([]);
     }
   }, [universitiesList?.length]);
+
+  // Set list as rendered when data is available and ready
+  // eslint-disable-next-line consistent-return
+  useEffect(() => {
+    if (universitiesListState.length > 0 && !isListRendered) {
+      // Use a small delay to ensure FlashList has processed the data
+      const timer = setTimeout(() => {
+        setIsListRendered(true);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [universitiesListState.length, isListRendered]);
 
   const handleApplyLoanBtn = (item: MerchantBranchDto) => {
     navigation.navigate(Pages.MERCHANT_DETAILS_SCREEN, {
@@ -329,7 +344,7 @@ const MerchantList = ({
       }}>
       <View style={[layout.flex_1, gutters.paddingVertical_20]}>
         {/* eslint-disable-next-line no-nested-ternary */}
-        {merchantDetailsLoading ? (
+        {merchantDetailsLoading || !isListRendered ? (
           <View style={gutters.paddingHorizontal_20}>
             <MerchantsLoader />
           </View>
