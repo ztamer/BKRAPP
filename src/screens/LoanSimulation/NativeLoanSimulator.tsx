@@ -153,9 +153,13 @@ const NativeLoanSimulator = ({
     const removeCommas = val.replace(/^0+/, '').replace(/,/g, '');
     const amount = parseFloat(removeCommas);
 
-    if (removeCommas.length >= 7) {
+    if (
+      parseInt(removeCommas, 10) > 1000000 ||
+      parseInt(removeCommas, 10) <= 0
+    ) {
       return;
     }
+
     setDisplayedAmount(amount);
     setRequestedAmount(amount);
   };
