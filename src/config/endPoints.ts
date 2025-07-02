@@ -223,7 +223,7 @@ export const APIS = {
         method: 'GET',
       },
       GET_ACADEMIC_YEAR: {
-        url: `${API_BASIC_URL.PUBLIC_API}merchant/academic-year`,
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/academic-year/distinct`,
         method: 'GET',
         useMock: false,
       },

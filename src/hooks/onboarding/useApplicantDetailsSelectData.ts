@@ -156,24 +156,11 @@ const useApplicantDetailsSelectData = ({
     if (selectedSchool === OTHERS) {
       const defaultAcademicYearsList = await fetchDefaultAcademicYears();
       if (defaultAcademicYearsList) {
-        const sortedDefaultAcademicYearsList = isRTL
-          ? defaultAcademicYearsList.sort((a, b) =>
-              sortByPrefixAndNumber(a.nameAr, b.nameAr),
-            )
-          : defaultAcademicYearsList.sort((a, b) =>
-              sortByPrefixAndNumber(a.nameEn, b.nameEn),
-            );
-        const distinctDefaultAcademicYearsList =
-          getDistinctDefaultAcademicYears(
-            sortedDefaultAcademicYearsList,
-            isRTL,
-          );
-
         const distinctDefaultAcademicYearsListObjects: Array<{
           value: number;
           key: string;
           arabic_key: string;
-        }> = distinctDefaultAcademicYearsList?.map?.(
+        }> = defaultAcademicYearsList?.map?.(
           (item: { id: number; nameEn: string; nameAr: string }) => ({
             value: item?.id,
             key: item?.nameEn,
@@ -202,18 +189,8 @@ const useApplicantDetailsSelectData = ({
           arabic_key: item?.academicYear?.nameAr,
         }),
       );
-      const distinctAcademicYearsList = getDistinctAcademicYears(
-        academicYearList,
-        isRTL,
-      );
-      const sortedAcademicYearList = isRTL
-        ? distinctAcademicYearsList.sort((a, b) =>
-            sortByPrefixAndNumber(a.arabic_key, b.arabic_key),
-          )
-        : distinctAcademicYearsList.sort((a, b) =>
-            sortByPrefixAndNumber(a.key, b.key),
-          );
-      setAcademicYear(sortedAcademicYearList);
+
+      setAcademicYear(academicYearList);
     }
   };
 
@@ -276,53 +253,53 @@ const useApplicantDetailsSelectData = ({
     try {
       const jsonResponse: DefaultAcademicYears =
         await merchantServices.getAcademicYear();
-      const sortedJsonResponse = isRTL
-        ? jsonResponse.sort((a, b) => sortByPrefixAndNumber(a.nameAr, b.nameAr))
-        : jsonResponse.sort((a, b) =>
-            sortByPrefixAndNumber(a.nameEn, b.nameEn),
-          );
-      return sortedJsonResponse;
+
+      return jsonResponse;
     } catch (error) {
       console.error('Error ', error);
       return [];
     }
   };
 
-  const getDistinctDefaultAcademicYears = (
-    duplicateDefaultAcademicYears: DefaultAcademicYears,
-    _isRTL: boolean,
-  ) => {
-    const uniqueSet = new Set<string>();
-    const uniqueDefaultAcademicYears = duplicateDefaultAcademicYears.filter(
-      item => {
-        if (!uniqueSet.has(_isRTL ? item.nameAr : item.nameEn)) {
-          uniqueSet.add(_isRTL ? item.nameAr : item.nameEn);
-          return true;
-        }
-        return false;
-      },
-    );
-    return uniqueDefaultAcademicYears;
-  };
+  // The sorting is being handled by the backend, so we can remove the distinct logic
+  // The following functions are commented out as they are not used in the current implementation.
+  // They can be uncommented if needed in the future.
 
-  const getDistinctAcademicYears = (
-    duplicateAcademicYears: {
-      value: number;
-      key: string;
-      arabic_key: string;
-    }[],
-    _isRTL: boolean,
-  ) => {
-    const uniqueSet = new Set<string>();
-    const uniqueAcademicYears = duplicateAcademicYears.filter(item => {
-      if (!uniqueSet.has(_isRTL ? item.arabic_key : item.key)) {
-        uniqueSet.add(_isRTL ? item.arabic_key : item.key);
-        return true;
-      }
-      return false;
-    });
-    return uniqueAcademicYears;
-  };
+  // const getDistinctDefaultAcademicYears = (
+  //   duplicateDefaultAcademicYears: DefaultAcademicYears,
+  //   _isRTL: boolean,
+  // ) => {
+  //   const uniqueSet = new Set<string>();
+  //   const uniqueDefaultAcademicYears = duplicateDefaultAcademicYears.filter(
+  //     item => {
+  //       if (!uniqueSet.has(_isRTL ? item.nameAr : item.nameEn)) {
+  //         uniqueSet.add(_isRTL ? item.nameAr : item.nameEn);
+  //         return true;
+  //       }
+  //       return false;
+  //     },
+  //   );
+  //   return uniqueDefaultAcademicYears;
+  // };
+
+  // const getDistinctAcademicYears = (
+  //   duplicateAcademicYears: {
+  //     value: number;
+  //     key: string;
+  //     arabic_key: string;
+  //   }[],
+  //   _isRTL: boolean,
+  // ) => {
+  //   const uniqueSet = new Set<string>();
+  //   const uniqueAcademicYears = duplicateAcademicYears.filter(item => {
+  //     if (!uniqueSet.has(_isRTL ? item.arabic_key : item.key)) {
+  //       uniqueSet.add(_isRTL ? item.arabic_key : item.key);
+  //       return true;
+  //     }
+  //     return false;
+  //   });
+  //   return uniqueAcademicYears;
+  // };
 
   const lastYearSchoolOptions = schoolsList
     ? schoolsList?.map(item => ({
