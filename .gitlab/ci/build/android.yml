@@ -122,13 +122,14 @@ build:android-prod:
     - *keystore_setup
     - export HOSTNAME=$SSL_PINNING_HOSTNAME_PROD
     - export SHA=$SSL_PINNING_SHA_PROD
-    - export APP_SIGNATURE=$APP_SIGNATURE
+    - export APP_SIGNATURE=$APP_SIGNATURE_PLAY_STORE
+
   script:
     - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
-    - gradle app:assembleRelease
-    - export APP_SIGNATURE=$APP_SIGNATURE_PLAY_STORE
     - gradle clean bundleRelease
+    - export APP_SIGNATURE=$APP_SIGNATURE
+    - gradle app:assembleRelease
     - mv app/build/outputs/bundle/release/app-release.aab
       app/build/outputs/bundle/release/Lime.aab
   artifacts:
