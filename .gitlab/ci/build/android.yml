@@ -126,8 +126,9 @@ build:android-prod:
   script:
     - mv $CI_PROJECT_DIR/env.prod.json $CI_PROJECT_DIR/env.json
     - cd $CI_PROJECT_DIR/android
-    - gradle clean bundleRelease
     - gradle app:assembleRelease
+    - export APP_SIGNATURE=$APP_SIGNATURE_PLAY_STORE
+    - gradle clean bundleRelease
     - mv app/build/outputs/bundle/release/app-release.aab
       app/build/outputs/bundle/release/Lime.aab
   artifacts:
