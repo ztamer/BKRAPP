@@ -11,7 +11,7 @@ import {
   InfoIcon,
   SuccessIcon,
 } from '@/components/atoms/Icons';
-import { BaseText, ImageVariant } from '@/components/atoms';
+import { BaseButton, BaseText, ImageVariant } from '@/components/atoms';
 import { useTheme } from '@/theme';
 import { moderateScale } from '@/helpers/dim';
 import { TextVariant, TextWeight } from '@/components/atoms/BaseText/BaseText';
@@ -251,6 +251,15 @@ const AppAlert = () => {
                 <BaseText variant={TextVariant.M} textAlign={'center'}>
                   {getAlertMsg()}
                 </BaseText>
+                {alert?.buttonAction && (
+                  <BaseButton
+                    label={alert?.buttonAction?.title ?? t('common:Done')}
+                    style={layout.selfCenter}
+                    onPress={() => {
+                      alert?.buttonAction?.action?.();
+                    }}
+                  />
+                )}
               </>
             )}
           </View>
