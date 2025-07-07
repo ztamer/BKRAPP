@@ -15,7 +15,7 @@ import {
   SecretQuestionModule,
 } from '@retail/rise-frontend-state-management';
 import { getI18n } from 'react-i18next';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { Pages } from '@/enums/Pages';
 import { getNestedObject, getTimezone, isIOS } from '@/helpers/utils';
 import { navigationRef } from '@/navigators/utils';
@@ -31,6 +31,7 @@ import { toggleOtpModalAction } from './localStore/userIdentityStore/action';
 import { releaseNavigation } from './localStore/navigationStore/action';
 import { CustomModule } from './localStore';
 import { t } from 'i18next';
+import { APP_ANDROID_LINK, APP_IOS_LINK } from '@/helpers/constants';
 
 const ignoredEndpoints = ['/secure/payment/pay'];
 
@@ -266,8 +267,15 @@ class GlobalApplicationContext
         title: t('common:app_version_blocked'),
         message: t('common:app_version_blocked_description'),
         disableDismiss: true,
-        action: () => {
-          // Add a deep link here to the app store or play store
+        buttonAction: {
+          title: t('common:update_now'),
+          action: () => {
+            const appLink =
+              Platform.OS === 'ios' ? APP_IOS_LINK : APP_ANDROID_LINK;
+            Linking.openURL(appLink).catch(err =>
+              LoggerService.error('Failed to open app link', err),
+            );
+          },
         },
       };
       this.globalState.getStore().dispatch(showAlertAction(data));
