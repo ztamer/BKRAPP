@@ -182,15 +182,24 @@ const useApplicantDetailsSelectData = ({
         value: number;
         key: string;
         arabic_key: string;
+        displayOrder: number;
       }> = selectedSchool[0]?.merchantBranchAcademicYears?.map?.(
         (item: MerchantBranchAcademicYear) => ({
           value: item?.academicYear?.id,
           key: item?.academicYear?.nameEn,
           arabic_key: item?.academicYear?.nameAr,
+          displayOrder: item?.academicYear?.displayOrder,
         }),
       );
+      const distinctAcademicYearsList = getDistinctAcademicYears(
+        academicYearList,
+        isRTL,
+      );
+      const sortedAcademicYearList = distinctAcademicYearsList.sort(
+        (a, b) => a.displayOrder - b.displayOrder,
+      );
 
-      setAcademicYear(academicYearList);
+      setAcademicYear(sortedAcademicYearList);
     }
   };
 
@@ -282,24 +291,33 @@ const useApplicantDetailsSelectData = ({
   //   return uniqueDefaultAcademicYears;
   // };
 
-  // const getDistinctAcademicYears = (
-  //   duplicateAcademicYears: {
-  //     value: number;
-  //     key: string;
-  //     arabic_key: string;
-  //   }[],
-  //   _isRTL: boolean,
-  // ) => {
-  //   const uniqueSet = new Set<string>();
-  //   const uniqueAcademicYears = duplicateAcademicYears.filter(item => {
-  //     if (!uniqueSet.has(_isRTL ? item.arabic_key : item.key)) {
-  //       uniqueSet.add(_isRTL ? item.arabic_key : item.key);
-  //       return true;
-  //     }
-  //     return false;
-  //   });
-  //   return uniqueAcademicYears;
-  // };
+  const getDistinctAcademicYears = (
+    duplicateAcademicYears: {
+      value: number;
+      key: string;
+      arabic_key: string;
+      displayOrder: number;
+    }[],
+    _isRTL: boolean,
+  ) => {
+    const uniqueMap = new Map<
+      string,
+      { key: string; arabic_key: string; displayOrder: number }
+    >();
+    const uniqueAcademicYears = duplicateAcademicYears.filter(item => {
+      const mapKey = _isRTL ? item.arabic_key : item.key;
+      if (!uniqueMap.has(mapKey)) {
+        uniqueMap.set(mapKey, {
+          key: item.key,
+          arabic_key: item.arabic_key,
+          displayOrder: item.displayOrder,
+        });
+        return true;
+      }
+      return false;
+    });
+    return uniqueAcademicYears;
+  };
 
   const lastYearSchoolOptions = schoolsList
     ? schoolsList?.map(item => ({
