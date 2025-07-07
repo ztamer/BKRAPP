@@ -73,8 +73,6 @@ public class MainActivity extends ReactActivity {
       if (!currentSignature.equals(BuildConfig.APP_SIGNATURE.trim())) {
         //Log.e(TAG, "Invalid app signature!");
         Toast.makeText(this, "Invalid app signature", Toast.LENGTH_LONG).show();
-        Toast.makeText(this, "Expected: " + BuildConfig.APP_SIGNATURE, Toast.LENGTH_LONG).show();
-        Toast.makeText(this, "Current: " + currentSignature, Toast.LENGTH_LONG).show();
         finish();
       }
     }
