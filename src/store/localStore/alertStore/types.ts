@@ -25,5 +25,9 @@ export type ErrorMessagePayload = {
   };
   duration?: number;
   action?: () => void;
+  buttonAction?: {
+    title?: string;
+    action?: () => void;
+  };
   disableDismiss?: boolean;
 };
