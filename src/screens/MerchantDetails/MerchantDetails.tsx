@@ -97,6 +97,17 @@ export const getIsUserDevice = async () => {
   }
 };
 
+export const getIsCustomerBlocked = async () => {
+  try {
+    const isCustomerBlocked =
+      await CustomBusinessProcessModule.getIsCustomerBlocked();
+    return isCustomerBlocked;
+  } catch (error) {
+    console.error('error getIsCustomerBlocked: ', error);
+    return false;
+  }
+};
+
 export const CustomBusinessProcessModule = new BusinessProcessService(
   globalApplicationContext,
 );
@@ -245,6 +256,25 @@ const MerchantDetailsScreen: FC<
           i18next.language === Languages.AR
             ? merchantBranchDetails?.displayNameAr
             : merchantBranchDetails?.displayNameEn,
+      });
+    }
+
+    if (
+      isUserAuthenticated &&
+      isUserDeviceActive &&
+      loanRequest?.status === LoanStatusEnum.REJECTED
+    ) {
+      getIsCustomerBlocked().then(isBlocked => {
+        if (isBlocked === false) {
+          getInactiveLoanForm(dispatch, isUserAuthenticated);
+          dispatch(setSelectedMerchantAction(selectedMerchantAction));
+          navigation.navigate(Pages.LOAN_SIMULATION_SCREEN, {
+            previousScreenName:
+              i18next.language === Languages.AR
+                ? merchantBranchDetails?.displayNameAr
+                : merchantBranchDetails?.displayNameEn,
+          });
+        }
       });
     }
 

@@ -551,6 +551,11 @@ export const APIS = {
       method: 'GET',
       useMock: false,
     },
+    IS_CUSTOMER_BLOCKED: {
+      url: `${API_BASIC_URL.SECURED_API}customer-rejected/isBlocked`,
+      method: 'GET',
+      useMock: false,
+    },
     TASK: {
       'credit-application-v2': {
         url: `${API_BASIC_URL.SECURED_API}api/workflow/task`,

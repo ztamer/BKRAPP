@@ -37,6 +37,14 @@ export class BusinessProcessService {
     );
   }
 
+  getIsCustomerBlocked() {
+    return this.apiService.invoke(
+      this.applicationContext.getApiConfig().BUSINESS_PROCESS
+        .IS_CUSTOMER_BLOCKED,
+      {},
+    );
+  }
+
   updateProcessVariables(payload: UpdateProccessVariablesPayload) {
     return this.apiService.invoke(
       this.applicationContext.getApiConfig().BUSINESS_PROCESS.UPDATE_VARIABLES,
