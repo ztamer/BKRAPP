@@ -133,6 +133,13 @@ const LoanCard: FC<LoanCardProps> = ({ loan, ...props }) => {
     return null;
   }
 
+  if (
+    loan.status === LoanStatusEnum.REJECTED &&
+    !alertProps?.isCustomerBlocked
+  ) {
+    return null;
+  }
+
   if (isLookupLoading) {
     return <LoanCardSkeleton />;
   }
