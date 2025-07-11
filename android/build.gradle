@@ -7,17 +7,19 @@ buildscript {
         compileSdkVersion = 34
         targetSdkVersion = 34
 
-        // We use NDK 23 which has both M1 support and is the side-by-side NDK version from AGP.
-        ndkVersion = "23.1.7779620"
+        kspVersion = "1.9.24-1.0.20"
+        ndkVersion = "26.1.10909125"
+        kotlin_version = '1.9.24'
     }
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath "com.android.tools.build:gradle"
+        classpath "com.android.tools.build:gradle:8.6.1"
         classpath "com.facebook.react:react-native-gradle-plugin"
         classpath "com.instana:android-agent-plugin:5.2.2"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
@@ -33,5 +35,6 @@ allprojects {
 
         maven { url "https://jitpack.io" }
         maven { url 'https://developer.huawei.com/repo/' }
+        mavenCentral()
     }
 }

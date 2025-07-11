@@ -5,7 +5,7 @@ const ReactCompilerConfig = {
 };
 
 module.exports = {
-  presets: ['babel-preset-expo'],
+  presets: ['module:@react-native/babel-preset'],
   plugins: [
     ['babel-plugin-react-compiler', ReactCompilerConfig],
     [
@@ -18,6 +18,7 @@ module.exports = {
         },
       },
     ],
+    '@babel/plugin-transform-export-namespace-from',
     'inline-dotenv',
     'react-native-reanimated/plugin', // needs to be last
   ],
