@@ -401,6 +401,20 @@ const NativeLoanSimulator = ({
                   displayedAmount ? formatAmount(displayedAmount) : undefined
                 }
               />
+              {Number(displayedAmount) <= 0 &&
+              Number(displayedAmount) > 1000000 ? (
+                <Text
+                  style={[
+                    fonts.dark,
+                    fonts.size_16,
+                    fonts.regular,
+                    fonts.textLeft,
+                    isRTL && fonts.textRight,
+                    { color: '#e5202d' },
+                  ]}>
+                  {t('SimulatorScreen.Loan_Amount_Error')}
+                </Text>
+              ) : null}
             </View>
             <View>
               <Text
