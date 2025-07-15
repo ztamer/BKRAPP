@@ -14,7 +14,7 @@ import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
-import { isNaN, toNumber } from 'lodash';
+import { isNaN, set, toNumber } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
 import {
   BottomSheetContainer,
@@ -91,6 +91,7 @@ const NativeLoanSimulator = ({
   const [resultSet, setResultSet] = useState<any>(null);
   const [displayedAmount, setDisplayedAmount] = useState<number>();
   const [requestedAmount, setRequestedAmount] = useState<number>();
+  const [hasError, setHasError] = useState<boolean>(false);
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);
@@ -152,12 +153,13 @@ const NativeLoanSimulator = ({
   const handleUpdateAmount = (val: string) => {
     const removeCommas = val.replace(/^0+/, '').replace(/,/g, '');
     const amount = parseFloat(removeCommas);
-
     if (
       parseInt(removeCommas, 10) > 1000000 ||
       parseInt(removeCommas, 10) <= 0
     ) {
-      return;
+      setHasError(true);
+    } else {
+      setHasError(false);
     }
 
     setDisplayedAmount(amount);
@@ -401,8 +403,7 @@ const NativeLoanSimulator = ({
                   displayedAmount ? formatAmount(displayedAmount) : undefined
                 }
               />
-              {Number(displayedAmount) <= 0 &&
-              Number(displayedAmount) > 1000000 ? (
+              {hasError ? (
                 <Text
                   style={[
                     fonts.dark,

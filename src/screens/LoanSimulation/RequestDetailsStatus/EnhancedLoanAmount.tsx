@@ -115,8 +115,7 @@ export default function EnhancedLoanAmount({ navigation }: any) {
             { lineHeight: moderateScale(24), color: '#565656' },
             gutters.marginHorizontal_20,
           ]}>
-          Your loan has been enhanced successfully. Take the next step by
-          selecting a suitable plan!
+          {t('loan:LOAN_ENHANCED')}
         </Text>
 
         <View
