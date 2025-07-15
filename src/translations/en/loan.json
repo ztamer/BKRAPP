@@ -13,6 +13,7 @@
   "SimulatorScreen": {
     "Title": "Loan Calculator",
     "Loan_Amount": "I need a finance amount of",
+    "Loan_Amount_Error": "Amount must be above 0 EGP and below 1,000,000 EGP",
     "Subtitle": "Set the perfect loan conditions for you",
     "description": "View Fees, Interest & Charges",
     "Apply_BTN": "Back to Home",
@@ -46,6 +47,7 @@
     "Btn_Label": "Set up a Bank Card",
     "Alternative_Method": "Alternative payment methods"
   },
+  "Apply for financing": "Apply for financing",
   "Buttons": {
     "Mail": "Mail",
     "Call": "Call",
@@ -193,7 +195,7 @@
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing has been enhanced!",
     "PRE_APPROVED_AMMOUNT": "Pre-approved amount",
-    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan."
+    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan!"
   },
   "edit_address": "Edit Address",
   "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",

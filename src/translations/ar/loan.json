@@ -1,6 +1,6 @@
 {
   "Check_Offer": "التحقق من عروض القروض",
-  "loan": "القرض",
+  "loan": "التمويل",
   "Starting_Price": "سعر البداية",
   "Loan_List_Title": "تمويلاتي",
   "Loan_Details": "تفاصيل التمويل",
@@ -12,14 +12,15 @@
   },
   "SimulatorScreen": {
     "Title": "حاسبة القروض",
-    "Loan_Amount": "محتاج تمويل قيمنه",
+    "Loan_Amount": "محتاج تمويل قيمته",
+    "Loan_Amount_Error": "يجب أن يكون المبلغ أعلى من 0 جنيه وأقل من 1,000,000 جنيه",
     "Subtitle": "حدد شروط القرض المثالية بالنسبة لك",
     "description": "عرض الرسوم والفوائد والتكاليف.",
     "Apply_BTN": "رجوع للصفحة الرئيسية",
     "Cost_Label": "التكلفة ل ",
     "Tenure_Label": "أحب اسدد المبلغ على",
     "Interest_Rate": "سعر الفائدة:",
-    "monthly_interest_rate": "سعر الفائدة السهري ({{interest_rate}}%) ",
+    "monthly_interest_rate": "سعر الفائدة الشهرى ({{interest_rate}}%) ",
     "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
     "Indicative_Interest_Rate_section1": "سيتم تحديد سعر الفائدة الفعلي على قرضك عند حجز التمويل، وذلك بناءً على ملفك الشخصي.",
     "Indicative_Interest_Rate_section2": "يتم تطبيق هذا المعدل على إجمالي مبلغ التمويل، بما في ذلك المبلغ المطلوب صرفه ورسوم الإدارة {{adminFee}}.",
@@ -46,6 +47,7 @@
     "Btn_Label": "إعداد بطاقة بنكية",
     "Alternative_Method": "طرق الدفع البديلة"
   },
+  "Apply for financing": "قدم على تمويل",
   "Buttons": {
     "Mail": "بريد الكترونى",
     "Call": "اتصل",
@@ -155,7 +157,7 @@
       "payment_success_description_part": "تمت عملية الدفع بنجاح. راجع تفاصيل الدفع الخاصة بك أدناه",
       "total_paid_amount": "إجمالي المبلغ المدفوع",
       "payment_breakdown": "تفاصيل الدفع",
-      "back_to_loan": "العودة إلى القرض",
+      "back_to_loan": "العودة إلى التمويل",
       "download_receipt": "تحميل الإيصال PDF"
     },
     "save_card_confirmation_title": "هل تريد حفظ البطاقة للمدفوعات المستقبلية؟",
