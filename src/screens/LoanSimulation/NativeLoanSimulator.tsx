@@ -14,7 +14,7 @@ import { BaseText, ImageVariant, TextInputField } from '@/components/atoms';
 import { Modals, Pages } from '@/enums/Pages';
 import { useTranslation } from 'react-i18next';
 import { Slider } from '@/components/organism';
-import { isNaN, set, toNumber } from 'lodash';
+import { isNaN, toNumber } from 'lodash';
 import { AppScreenProps } from '@/types/navigation';
 import {
   BottomSheetContainer,
