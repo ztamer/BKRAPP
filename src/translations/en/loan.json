@@ -205,5 +205,6 @@
   "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total financing amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
   "terms_and_conditions": "Terms & Conditions",
   "TECHNICAL_ERROR_APPLY": "You can't apply now, your request is being verified.",
-  "select_payment_plan": "Select payment plan"
+  "select_payment_plan": "Select payment plan",
+  "LOAN_ENHANCED": "Your loan has been enhanced successfully. Take the next step by selecting a suitable plan!"
 }
