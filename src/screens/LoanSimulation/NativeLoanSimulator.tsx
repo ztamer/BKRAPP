@@ -91,6 +91,7 @@ const NativeLoanSimulator = ({
   const [resultSet, setResultSet] = useState<any>(null);
   const [displayedAmount, setDisplayedAmount] = useState<number>();
   const [requestedAmount, setRequestedAmount] = useState<number>();
+  const [hasError, setHasError] = useState<boolean>(false);
 
   const infoModalRef = useRef<BottomSheetModal>(null);
   const FeesModalRef = useRef<BottomSheetModal>(null);
@@ -152,12 +153,13 @@ const NativeLoanSimulator = ({
   const handleUpdateAmount = (val: string) => {
     const removeCommas = val.replace(/^0+/, '').replace(/,/g, '');
     const amount = parseFloat(removeCommas);
-
     if (
       parseInt(removeCommas, 10) > 1000000 ||
       parseInt(removeCommas, 10) <= 0
     ) {
-      return;
+      setHasError(true);
+    } else {
+      setHasError(false);
     }
 
     setDisplayedAmount(amount);
@@ -401,6 +403,19 @@ const NativeLoanSimulator = ({
                   displayedAmount ? formatAmount(displayedAmount) : undefined
                 }
               />
+              {hasError ? (
+                <Text
+                  style={[
+                    fonts.dark,
+                    fonts.size_16,
+                    fonts.regular,
+                    fonts.textLeft,
+                    isRTL && fonts.textRight,
+                    { color: '#e5202d' },
+                  ]}>
+                  {t('SimulatorScreen.Loan_Amount_Error')}
+                </Text>
+              ) : null}
             </View>
             <View>
               <Text

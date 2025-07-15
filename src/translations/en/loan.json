@@ -13,13 +13,14 @@
   "SimulatorScreen": {
     "Title": "Loan Calculator",
     "Loan_Amount": "I need a finance amount of",
+    "Loan_Amount_Error": "Amount must be above 0 EGP and below 1,000,000 EGP",
     "Subtitle": "Set the perfect loan conditions for you",
     "description": "View Fees, Interest & Charges",
     "Apply_BTN": "Back to Home",
     "Cost_Label": "Cost for ",
     "Tenure_Label": "I want to pay back over",
     "Interest_Rate": "Interest Rate:",
-    "monthly_interest_rate": "Fixed Interest Rate Monthly ({{interest_rate}}%)",
+    "monthly_interest_rate": "Fixed Monthly Interest Rate ({{interest_rate}}%)",
     "Indicative_Interest_Rate": "Indicative Interest Rate",
     "Indicative_Interest_Rate_section1": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.",
     "Indicative_Interest_Rate_section2": "This rate is applied to the total financing amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
@@ -46,6 +47,7 @@
     "Btn_Label": "Set up a Bank Card",
     "Alternative_Method": "Alternative payment methods"
   },
+  "Apply for financing": "Apply for financing",
   "Buttons": {
     "Mail": "Mail",
     "Call": "Call",
@@ -193,7 +195,7 @@
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing has been enhanced!",
     "PRE_APPROVED_AMMOUNT": "Pre-approved amount",
-    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan."
+    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan!"
   },
   "edit_address": "Edit Address",
   "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",
@@ -203,5 +205,6 @@
   "total_loan_amount_example": "For example, if you need EGP 10,000 disbursed to you, your total financing amount is adjusted to approximately EGP 10,256.41. After the {{feesPercentage}}% fee (EGP 256.41) is deducted, you will receive a disbursed amount of EGP 10,000.",
   "terms_and_conditions": "Terms & Conditions",
   "TECHNICAL_ERROR_APPLY": "You can't apply now, your request is being verified.",
-  "select_payment_plan": "Select payment plan"
+  "select_payment_plan": "Select payment plan",
+  "LOAN_ENHANCED": "Your loan has been enhanced successfully. Take the next step by selecting a suitable plan!"
 }
