@@ -20,7 +20,7 @@
     "Cost_Label": "Cost for ",
     "Tenure_Label": "I want to pay back over",
     "Interest_Rate": "Interest Rate:",
-    "monthly_interest_rate": "Fixed Interest Rate Monthly ({{interest_rate}}%)",
+    "monthly_interest_rate": "Fixed Monthly Interest Rate ({{interest_rate}}%)",
     "Indicative_Interest_Rate": "Indicative Interest Rate",
     "Indicative_Interest_Rate_section1": "The actual interest rate for your loan will be determined at the time of loan booking, depending on your profile.",
     "Indicative_Interest_Rate_section2": "This rate is applied to the total financing amount, including the desired disbursed amount and the {{adminFee}} admin fee.",
