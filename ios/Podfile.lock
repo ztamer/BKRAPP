@@ -46,19 +46,19 @@ PODS:
     - ExpoModulesCore
   - FBLazyVector (0.75.4)
   - fmt (9.1.0)
-  - freerasp-react-native (3.13.0):
+  - freerasp-react-native (3.14.1):
     - React-Core
   - glog (0.3.5)
   - GzipSwift (5.1.1)
   - hermes-engine (0.75.4):
     - hermes-engine/Pre-built (= 0.75.4)
   - hermes-engine/Pre-built (0.75.4)
-  - instana_react-native-agent (2.0.5):
-    - InstanaAgent (= 1.6.9)
+  - instana_react-native-agent (2.0.9):
+    - InstanaAgent (= 1.9.1)
     - React-Core
-  - InstanaAgent (1.6.9):
+  - InstanaAgent (1.9.1):
     - GzipSwift
-  - jail-monkey (2.8.2):
+  - jail-monkey (2.8.4):
     - React-Core
   - libwebp (1.5.0):
     - libwebp/demux (= 1.5.0)
@@ -79,9 +79,9 @@ PODS:
   - MMKV (2.2.2):
     - MMKVCore (~> 2.2.2)
   - MMKVCore (2.2.2)
-  - OneSignalXCFramework (5.2.5):
-    - OneSignalXCFramework/OneSignalComplete (= 5.2.5)
-  - OneSignalXCFramework/OneSignal (5.2.5):
+  - OneSignalXCFramework (5.2.14):
+    - OneSignalXCFramework/OneSignalComplete (= 5.2.14)
+  - OneSignalXCFramework/OneSignal (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalExtension
     - OneSignalXCFramework/OneSignalLiveActivities
@@ -89,38 +89,38 @@ PODS:
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalComplete (5.2.5):
+  - OneSignalXCFramework/OneSignalComplete (5.2.14):
     - OneSignalXCFramework/OneSignal
     - OneSignalXCFramework/OneSignalInAppMessages
     - OneSignalXCFramework/OneSignalLocation
-  - OneSignalXCFramework/OneSignalCore (5.2.5)
-  - OneSignalXCFramework/OneSignalExtension (5.2.5):
+  - OneSignalXCFramework/OneSignalCore (5.2.14)
+  - OneSignalXCFramework/OneSignalExtension (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalOutcomes
-  - OneSignalXCFramework/OneSignalInAppMessages (5.2.5):
+  - OneSignalXCFramework/OneSignalInAppMessages (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalNotifications
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalOutcomes
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalLiveActivities (5.2.5):
+  - OneSignalXCFramework/OneSignalLiveActivities (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalLocation (5.2.5):
+  - OneSignalXCFramework/OneSignalLocation (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalNotifications
     - OneSignalXCFramework/OneSignalOSCore
     - OneSignalXCFramework/OneSignalUser
-  - OneSignalXCFramework/OneSignalNotifications (5.2.5):
+  - OneSignalXCFramework/OneSignalNotifications (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalExtension
     - OneSignalXCFramework/OneSignalOutcomes
-  - OneSignalXCFramework/OneSignalOSCore (5.2.5):
+  - OneSignalXCFramework/OneSignalOSCore (5.2.14):
     - OneSignalXCFramework/OneSignalCore
-  - OneSignalXCFramework/OneSignalOutcomes (5.2.5):
+  - OneSignalXCFramework/OneSignalOutcomes (5.2.14):
     - OneSignalXCFramework/OneSignalCore
-  - OneSignalXCFramework/OneSignalUser (5.2.5):
+  - OneSignalXCFramework/OneSignalUser (5.2.14):
     - OneSignalXCFramework/OneSignalCore
     - OneSignalXCFramework/OneSignalNotifications
     - OneSignalXCFramework/OneSignalOSCore
@@ -1357,13 +1357,13 @@ PODS:
     - Yoga
   - react-native-biometrics (3.0.1):
     - React-Core
-  - react-native-blob-util (0.19.9):
+  - react-native-blob-util (0.19.11):
     - React-Core
-  - react-native-config (1.5.3):
-    - react-native-config/App (= 1.5.3)
-  - react-native-config/App (1.5.3):
+  - react-native-config (1.5.5):
+    - react-native-config/App (= 1.5.5)
+  - react-native-config/App (1.5.5):
     - React-Core
-  - react-native-detect-frida (0.1.5):
+  - react-native-detect-frida (0.1.6):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1384,8 +1384,27 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-document-picker (9.3.0):
+  - react-native-document-picker (9.3.1):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.01.01.00)
+    - RCTRequired
+    - RCTTypeSafety
     - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
   - react-native-geolocation (3.4.0):
     - DoubleConversion
     - glog
@@ -1412,14 +1431,14 @@ PODS:
   - react-native-mmkv (2.8.0):
     - MMKV (>= 1.2.13)
     - React-Core
-  - react-native-onesignal (5.2.5):
-    - OneSignalXCFramework (= 5.2.5)
+  - react-native-onesignal (5.2.13):
+    - OneSignalXCFramework (= 5.2.14)
     - React (< 1.0.0, >= 0.13.0)
   - react-native-render-html (6.3.4):
     - React-Core
   - react-native-restart (0.0.27):
     - React-Core
-  - react-native-safe-area-context (4.11.1):
+  - react-native-safe-area-context (4.14.1):
     - React-Core
   - react-native-screenguard (1.0.0):
     - React-Core
@@ -1430,7 +1449,7 @@ PODS:
   - react-native-vidvocr (3.1.10):
     - React-Core
     - VIDVOCR (= 3.1.5)
-  - react-native-webview (13.12.3):
+  - react-native-webview (13.15.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1715,17 +1734,9 @@ PODS:
     - React-logger (= 0.75.4)
     - React-perflogger (= 0.75.4)
     - React-utils (= 0.75.4)
-  - RNCClipboard (1.14.1):
+  - RNCClipboard (1.16.3):
     - React-Core
-  - RNCMaskedView (0.3.1):
-    - React-Core
-  - RNDeviceInfo (10.14.0):
-    - React-Core
-  - RNFastImage (8.6.3):
-    - React-Core
-    - SDWebImage (~> 5.11.1)
-    - SDWebImageWebPCoder (~> 0.8.4)
-  - RNFlashList (1.7.1):
+  - RNCMaskedView (0.3.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1746,7 +1757,34 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNGestureHandler (2.20.0):
+  - RNDeviceInfo (10.14.0):
+    - React-Core
+  - RNFastImage (8.6.3):
+    - React-Core
+    - SDWebImage (~> 5.11.1)
+    - SDWebImageWebPCoder (~> 0.8.4)
+  - RNFlashList (1.8.3):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.01.01.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
+  - RNGestureHandler (2.27.1):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2206,19 +2244,19 @@ SPEC CHECKSUMS:
   ExpoWebBrowser: cf10afe886891ab495877dada977fe6c269614a4
   FBLazyVector: 430e10366de01d1e3d57374500b1b150fe482e6d
   fmt: 4c2741a687cc09f0634a2e2c72a838b99f1ff120
-  freerasp-react-native: 40eac72abcd5f7d41713ca61982d55b11723a37e
+  freerasp-react-native: 555aa282f3a52c747d8b879c8b5fd06154fd4222
   glog: 69ef571f3de08433d766d614c73a9838a06bf7eb
   GzipSwift: 893f3e48e597a1a4f62fafcb6514220fcf8287fa
   hermes-engine: ea92f60f37dba025e293cbe4b4a548fd26b610a0
-  instana_react-native-agent: 241338798ba360cb0e8a311be80197e78fad0a7c
-  InstanaAgent: c295dde8ff8e43cfd459c83eaa8ffaceefa0fc9f
-  jail-monkey: b1b4f09361a7adc98bf765e00dfce9cee106e6cc
+  instana_react-native-agent: 930d9c59b7bfe21944adfb7b79cf804d8b6c305d
+  InstanaAgent: 7223e440ad934c4c3c129bf010999cd35c4a8943
+  jail-monkey: e057abe7b37f84e1763491eb72113efd334a6de0
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   lottie-ios: 69495122151a378fdc7d1bb4c5930347e37baf1f
   lottie-react-native: 5d89c05930d4180a1e39b1757d46e6c0eec90255
   MMKV: b4802ebd5a7c68fc0c4a5ccb4926fbdfb62d68e0
   MMKVCore: a255341a3746955f50da2ad9121b18cb2b346e61
-  OneSignalXCFramework: 76ca508fc2b941317729d13fdec96817f8ef5b3b
+  OneSignalXCFramework: 7112f3e89563e41ebc23fe807788f11985ac541c
   RCT-Folly: 34124ae2e667a0e5f0ea378db071d27548124321
   RCTDeprecation: 726d24248aeab6d7180dac71a936bbca6a994ed1
   RCTRequired: a94e7febda6db0345d207e854323c37e3a31d93b
@@ -2249,21 +2287,21 @@ SPEC CHECKSUMS:
   React-Mapbuffer: acffb35a53a5f474ede09f082ac609b41aafab2e
   React-microtasksnativemodule: 71ca9282bce93b319218d75362c0d646b376eb43
   react-native-biometrics: 43ed5b828646a7862dbc7945556446be00798e7d
-  react-native-blob-util: 6560d6fc4b940ec140f9c3ebe21c8669b1df789b
-  react-native-config: ea75335a7cca1d3326de1da384227e580a7c082e
-  react-native-detect-frida: dddb9a5e1d05c460ba938f2f7b095a5f18973eb6
-  react-native-document-picker: 6b08d834d4e4252bb8aad13d852e27666294b5b9
+  react-native-blob-util: f7234c91ad0e3faeee51b3edee80b61553f74993
+  react-native-config: 644074ab88db883fcfaa584f03520ec29589d7df
+  react-native-detect-frida: 4d274a49dcb9c5398975c4d47fa36a2df827889e
+  react-native-document-picker: 530879d9e89b490f0954bcc4ab697c5b5e35d659
   react-native-geolocation: b485eb8776fea2dfa95a0f5469f2008fc40a56d4
   react-native-lottie-splash-screen: 2d84b1c81c176981d3e5e17df14da5a99a2f5082
   react-native-mmkv: 774663ed5e2c601c4b82c0be593a3aa2d2e4ae2a
-  react-native-onesignal: 505a974a74b97e81d7ab090a63ea065566e2339f
+  react-native-onesignal: 0829ce2a504db26dd80eaf14d4e0211ea626fe62
   react-native-render-html: 5afc4751f1a98621b3009432ef84c47019dcb2bd
   react-native-restart: 0bc732f4461709022a742bb29bcccf6bbc5b4863
-  react-native-safe-area-context: 17a482f540310e2209f884fd49472d9e1c0e73d6
+  react-native-safe-area-context: 758e894ca5a9bd1868d2a9cfbca7326a2b6bf9dc
   react-native-screenguard: 82437eeb0086a90b5e5d7e54130bb04fb406373e
   react-native-vidvliveness: 6d0073cc8850f005417c628c2f645635a6ba266f
   react-native-vidvocr: e95922511a53bc6b91baa7744a4856bd2fd163e3
-  react-native-webview: 1d14b6d22fe11c300bac255eafe1ef5202c8c525
+  react-native-webview: 2804ffc295cd86df10ee450fc8b674aa69ff9c57
   react-native-worklets-core: a17de549cf8c626b325065b1a79f58d736a620b2
   React-nativeconfig: 8c83d992b9cc7d75b5abe262069eaeea4349f794
   React-NativeModulesApple: 97f606f09fd9840b3868333984d6a0e7bcc425b5
@@ -2291,12 +2329,12 @@ SPEC CHECKSUMS:
   React-utils: 02526ea15628a768b8db9517b6017a1785c734d2
   ReactCodegen: 8b5341ecb61898b8bd40a73ebc443c6bf2d14423
   ReactCommon: 36d48f542b4010786d6b2bcee615fe5f906b7105
-  RNCClipboard: 4598dae0fe33e2aa130d9d213e2007be78310266
-  RNCMaskedView: de80352547bd4f0d607bf6bab363d826822bd126
+  RNCClipboard: f6679d470d0da2bce2a37b0af7b9e0bf369ecda5
+  RNCMaskedView: e2e87cbd6366581943892b44176e7976ff988dfd
   RNDeviceInfo: 98bb51ba1519cd3f19f14e7236b5bb1c312c780f
   RNFastImage: 462a183c4b0b6b26fdfd639e1ed6ba37536c3b87
-  RNFlashList: be712ce93b2ddcbff2d6bb01de4b9c4b0b84a185
-  RNGestureHandler: d21c9c1cc8b1bb19336d2e1bc48e56882bd13bc6
+  RNFlashList: 984feec35af3c3f7bf9e3fd40d5411aded93379b
+  RNGestureHandler: 2165c7593e554f04e5e446c0f1e3d7d28b31d6d8
   RNKeychain: bf2b41b882b84951a89870824d3de83a07bbea2d
   RNPermissions: 861dd53867296f6fd1c3587fe7c6cb564999f391
   RNReanimated: 6b874c55e3db79aabfba0eedee9ca3ccfbfb355c
