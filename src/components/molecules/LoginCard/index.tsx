@@ -66,7 +66,7 @@ const LoginCard = ({ extraStyle }: LoginCardProps) => {
               isRTL ? fonts.textRight : fonts.textLeft,
               isRTL ? fonts.mediumAR : fonts.medium,
             ]}>
-            {t('profile:not_signed_in.already_memeber')}
+            {t('profile:not_signed_in.already_member')}
           </Text>
           <Text
             style={[

@@ -2,7 +2,7 @@
   "Dashboard": "Dashboard",
   "Accounts": "Accounts",
   "SKIP_INTRO": "Skip intro",
-  "Featured": "Featured entities",
+  "Featured": "Partners",
   "ExplorePerCategory": "Browse by category",
   "MerchantList": "Merchant list",
   "HELLO": "Hello,",
@@ -66,12 +66,12 @@
   "TUITION_FEE_RANGE": "Tuition fee range",
   "DateEndBeforeStart": "End time cannot be before start time",
   "InvalidPhoneNumber": "Invalid phone number",
-  "InvalidAddress": "Invalid Adress",
+  "InvalidAddress": "Invalid Address",
   "InvalidEmail": "Invalid email",
   "IN_PROGRESS": "Your request is being processed by our bank agent",
   "Not_implemented_yet": "Not implemented yet",
   "BadRequest": "Bad request",
-  "SessionExpired": "Not autorized",
+  "SessionExpired": "Not authorized",
   "signup_login_btn": "Signup/login",
   "already_registered": "Already a Lime member?",
   "login_description": "Log into your account.",
@@ -353,5 +353,6 @@
   "Info": "Info",
   "Success": "Success",
   "Process": "PROCESS",
-  "Password_changed": "Password changed successfully"
+  "Password_changed": "Password changed successfully",
+  "Terms_and_conditions_title": "Terms and Conditions"
 }

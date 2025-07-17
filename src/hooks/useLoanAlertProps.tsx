@@ -23,7 +23,7 @@ import { CustomBusinessProcessModule } from '@/screens/MerchantDetails/MerchantD
 import { LoanStatusEnum } from '@/enums/LoanStatusEnum';
 import { useLanguageOrientation } from './useLanguageOrientation';
 import { Languages } from '@/enums/Languages';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { LookupModule } from '@/store/localStore';
 import { Buffer } from 'buffer';
 import i18next from 'i18next';
@@ -35,12 +35,14 @@ export const useLoanAlertProps = (
     presentRequiredDocs?: () => void;
     presentPoorRequiredDocs?: () => void;
   },
-): Omit<AlertCardProps, 'customStyle'> => {
+): Omit<AlertCardProps, 'customStyle'> & { isCustomerBlocked: boolean } => {
   const { t } = useTranslation(['loan', 'common']);
   const { layout, gutters, colors } = useTheme();
   const { user, isUserAuthenticated } = useCurrentUser();
   const { isRTL } = useLanguageOrientation();
   const dispatch = useDispatch();
+
+  const [isCustomerBlocked, setIsCustomerBlocked] = useState<boolean>(false);
 
   const lookupData = useSelector(LookupModule.selectors.lookupSelector);
 
@@ -58,6 +60,31 @@ export const useLoanAlertProps = (
       : lookupByStatusDataParsed;
 
   const mode = isUserAuthenticated ? 'SECURE' : 'PUBLIC';
+
+  const getIsCustomerBlocked = async () => {
+    try {
+      const isUserBlocked =
+        await CustomBusinessProcessModule.getIsCustomerBlocked();
+      return isUserBlocked;
+    } catch (error) {
+      console.error('error getIsCustomerBlocked: ', error);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    if (loan?.status === LoanStatusEnum.REJECTED) {
+      getIsCustomerBlocked().then(isBlocked =>
+        isBlocked === true
+          ? setIsCustomerBlocked(true)
+          : setIsCustomerBlocked(false),
+      );
+    }
+
+    return () => {
+      setIsCustomerBlocked(false);
+    };
+  }, [loan]);
 
   useEffect(() => {
     dispatch(
@@ -122,20 +149,24 @@ export const useLoanAlertProps = (
               gutters.columnGap_5,
               layout.itemsCenter,
             ]}>
-            <ExpiredIcon
-              color={colors.gray200}
-              height={moderateScale(14)}
-              width={moderateScale(14)}
-            />
-            <BaseText variant={TextVariant.S} color={'gray500'}>
-              {
-                // @ts-ignore-next-line
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                t(_lookupByStatusData?.[i18next.language]?.tip_text, {
-                  period: loan?.nbrBlockedDays,
-                })
-              }
-            </BaseText>
+            {loan?.nbrBlockedDays && (
+              <>
+                <ExpiredIcon
+                  color={colors.gray200}
+                  height={moderateScale(14)}
+                  width={moderateScale(14)}
+                />
+                <BaseText variant={TextVariant.S} color={'gray500'}>
+                  {
+                    // @ts-ignore-next-line
+                    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+                    t(_lookupByStatusData?.[i18next.language]?.tip_text, {
+                      period: loan?.nbrBlockedDays,
+                    })
+                  }
+                </BaseText>
+              </>
+            )}
           </View>
         );
         break;
@@ -309,5 +340,5 @@ export const useLoanAlertProps = (
     };
   };
 
-  return alertProps(lookupByStatusData, isRTL);
+  return { ...alertProps(lookupByStatusData, isRTL), isCustomerBlocked };
 };

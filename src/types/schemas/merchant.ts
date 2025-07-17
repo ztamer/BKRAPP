@@ -250,6 +250,7 @@ interface AcademicYear {
   descriptionEn?: string;
   descriptionAr?: string;
   curriculum?: Curriculum;
+  displayOrder?: number;
 }
 
 export interface MerchantBranchAcademicYear {
