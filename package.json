@@ -70,7 +70,7 @@
     "immer": "^9.0.0",
     "jail-monkey": "^2.8.2",
     "lodash": "^4.17.21",
-    "lottie-ios": "3.4.0",
+    "lottie-ios": "4.4.1",
     "lottie-react-native": "6.7.0",
     "moment-timezone": "^0.5.45",
     "polished": "4.2.2",
@@ -177,5 +177,5 @@
       "prepare-commit-msg": "exec < /dev/tty && npx cz --hook || true"
     }
   },
-  "packageManager": "yarn@3.6.4"
+  "packageManager": "yarn@1.22.22"
 }
