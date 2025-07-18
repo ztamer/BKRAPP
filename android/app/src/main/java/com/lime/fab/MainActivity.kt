@@ -16,6 +16,7 @@ import expo.modules.ReactActivityDelegateWrapper
 import org.devio.rn.splashscreen.SplashScreen
 import java.security.MessageDigest
 import java.security.NoSuchAlgorithmException
+import com.lime.fab.BuildConfig
 
 class MainActivity : ReactActivity() {
     /**
@@ -44,13 +45,17 @@ class MainActivity : ReactActivity() {
                     packageName,
                     PackageManager.GET_SIGNING_CERTIFICATES
                 )
-                val signatures = packageInfo.signingInfo.apkContentsSigners
-                validateSignature(signatures)
+                val signatures = packageInfo.signingInfo?.apkContentsSigners
+                if (signatures != null) {
+                    validateSignature(signatures)
+                }
             } else {
                 packageInfo =
                     packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
                 val signatures = packageInfo.signatures
-                validateSignature(signatures)
+                if (signatures != null) {
+                    validateSignature(signatures)
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Signature verification failed", e)
@@ -86,7 +91,7 @@ class MainActivity : ReactActivity() {
             this, BuildConfig.IS_NEW_ARCHITECTURE_ENABLED,
             DefaultReactActivityDelegate(
                 this,
-                mainComponentName,  // If you opted-in for the New Architecture, we enable the Fabric Renderer.
+                mainComponentName!!,  // If you opted-in for the New Architecture, we enable the Fabric Renderer.
                 fabricEnabled
             )
         )
