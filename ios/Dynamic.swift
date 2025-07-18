@@ -12,7 +12,7 @@ import Lottie
     return animationView;
   }
 
-  @objc func play(animationView: AnimationView) {
+  @objc func play(animationView: LottieAnimationView) {
     // Set the animation to loop indefinitely
     animationView.loopMode = .loop
 
