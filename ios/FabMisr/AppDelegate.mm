@@ -53,8 +53,8 @@
    // register LottieSplashScreen to RNSplashScreen
    [RNSplashScreen showLottieSplash:animationUIView inRootView:rootView];
 
-   // casting UIView type to AnimationView type
-   AnimationView *animationView = (AnimationView *) animationUIView;
+   // casting UIView type to LottieAnimationView type
+   LottieAnimationView *animationView = (LottieAnimationView *) animationUIView;
   
 
    // play
