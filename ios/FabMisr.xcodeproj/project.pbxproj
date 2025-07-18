@@ -36,6 +36,7 @@
 		AD739E466ACE3F1B05F3315D /* libPods-FabMisr-FabMisrTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8519218F7F5B33CC37C33E8A /* libPods-FabMisr-FabMisrTests.a */; };
 		AF268A038DBB4C749787A463 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 04DA75162F5B433FB7C66789 /* OFL.txt */; };
 		B6FFDB62515C4657BC4FA7C3 /* IBMPlexSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */; };
+		CB8A39282627D1E2CCC3A3E4 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CD7813AFCC3692E290CBF153 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		D59A1E50985148828217051B /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1677ACAEE403408A88763EE7 /* IBMPlexSansArabic-Medium.ttf */; };
 		D711BBA425A447358711838F /* IBMPlexSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 545699D3666C497B922DE6B7 /* IBMPlexSans-MediumItalic.ttf */; };
 		DF75DDCE0E2D45609B4A618E /* IBMPlexSansArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */; };
@@ -96,6 +97,7 @@
 		2ACB5F072DE7AE6800162E49 /* FabMisr-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "FabMisr-Bridging-Header.h"; sourceTree = "<group>"; };
 		2ACB5F0F2DE7BB3800162E49 /* Dynamic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dynamic.swift; sourceTree = "<group>"; };
 		3224D80DAB9148BA8DF02772 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; };
+		33036670B3DD910E8EAF44E9 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		3F9541FD870045A893F3D1FC /* IBMPlexSansArabic-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Thin.ttf"; sourceTree = "<group>"; };
 		40E6EBDA748C4B82B89D29CD /* IBMPlexSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Italic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Italic.ttf"; sourceTree = "<group>"; };
 		43CDFDD6288D420187AA1E18 /* IBMPlexSans-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Light.ttf"; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 		83B0F35E2CCFA09000900C87 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		83B0F3662CCFA17D00900C87 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
 		83E8DB352C4E65DC000A8F41 /* Web.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = Web.bundle; path = ../Web.bundle; sourceTree = "<group>"; };
+		84C2CA796F58BE5959C1EA99 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		8519218F7F5B33CC37C33E8A /* libPods-FabMisr-FabMisrTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FabMisr-FabMisrTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		87E4218940354E9A8306E45A /* IBMPlexSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Regular.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Regular.ttf"; sourceTree = "<group>"; };
 		92E1B5335EFDF4CB5C6251B2 /* Pods-FabMisr.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr.release.xcconfig"; path = "Target Support Files/Pods-FabMisr/Pods-FabMisr.release.xcconfig"; sourceTree = "<group>"; };
@@ -121,6 +124,7 @@
 		ABC5E8DAD3D24E03AC46DC6A /* IBMPlexSansArabic-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Light.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Light.ttf"; sourceTree = "<group>"; };
 		AFBE6FEF17134D35A37C28DA /* IBMPlexSans-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-BoldItalic.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-BoldItalic.ttf"; sourceTree = "<group>"; };
 		B0246CB2CBBD4327939145D6 /* IBMPlexSansArabic-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-ExtraLight.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-ExtraLight.ttf"; sourceTree = "<group>"; };
+		CD7813AFCC3692E290CBF153 /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1121570D7C6DD5D33BAE80D /* Pods-FabMisr.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FabMisr.debug.xcconfig"; path = "Target Support Files/Pods-FabMisr/Pods-FabMisr.debug.xcconfig"; sourceTree = "<group>"; };
 		D8A67B4144EE4ACCB0C81D47 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansArabic-Bold.ttf"; path = "../src/theme/assets/fonts/IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
 		D9C4BC7B557D45A69665EE59 /* IBMPlexSans-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSans-Thin.ttf"; path = "../src/theme/assets/fonts/IBMPlexSans-Thin.ttf"; sourceTree = "<group>"; };
@@ -155,6 +159,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB8A39282627D1E2CCC3A3E4 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,6 +216,7 @@
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				E4B05A47726006152AF6FED6 /* libPods-FabMisr.a */,
 				8519218F7F5B33CC37C33E8A /* libPods-FabMisr-FabMisrTests.a */,
+				CD7813AFCC3692E290CBF153 /* libPods-OneSignalNotificationServiceExtension.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -285,6 +291,8 @@
 				92E1B5335EFDF4CB5C6251B2 /* Pods-FabMisr.release.xcconfig */,
 				7C64C439F90955FAE28F79E6 /* Pods-FabMisr-FabMisrTests.debug.xcconfig */,
 				64337BBEF7BDDAF8F58EFA43 /* Pods-FabMisr-FabMisrTests.release.xcconfig */,
+				33036670B3DD910E8EAF44E9 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */,
+				84C2CA796F58BE5959C1EA99 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -372,6 +380,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 83B0F3622CCFA09100900C87 /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
 			buildPhases = (
+				6E4E4D23A153259D3C0C8719 /* [CP] Check Pods Manifest.lock */,
 				83B0F3552CCFA09000900C87 /* Sources */,
 				83B0F3562CCFA09000900C87 /* Frameworks */,
 				83B0F3572CCFA09000900C87 /* Resources */,
@@ -572,6 +581,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-FabMisr-FabMisrTests/expo-configure-project.sh\"\n";
+		};
+		6E4E4D23A153259D3C0C8719 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-OneSignalNotificationServiceExtension-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
 		};
 		858F784756A3956B193FAC09 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -846,6 +877,7 @@
 		};
 		83B0F3632CCFA09100900C87 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 33036670B3DD910E8EAF44E9 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -895,6 +927,7 @@
 		};
 		83B0F3642CCFA09100900C87 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 84C2CA796F58BE5959C1EA99 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;

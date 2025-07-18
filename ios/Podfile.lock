@@ -1893,6 +1893,7 @@ DEPENDENCIES:
   - jail-monkey (from `../node_modules/jail-monkey`)
   - lottie-ios (from `../node_modules/lottie-ios`)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
+  - OneSignalXCFramework (< 6.0, >= 5.0.0)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCT-Folly/Fabric (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTDeprecation (from `../node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)
@@ -2328,6 +2329,6 @@ SPEC CHECKSUMS:
   VIDVOCR: 7fdb7dfd09dbffedc3fe44327b121db74c923917
   Yoga: 055f92ad73f8c8600a93f0e25ac0b2344c3b07e6
 
-PODFILE CHECKSUM: 6cd21ce10320451bc36c103cdce067bb4d72ecc8
+PODFILE CHECKSUM: 6fde5197a66bcf4e2ba8f1161333a1e57322ab06
 
 COCOAPODS: 1.16.2
