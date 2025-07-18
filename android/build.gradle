@@ -9,7 +9,7 @@ buildscript {
 
         kspVersion = "1.9.24-1.0.20"
         ndkVersion = "26.1.10909125"
-        kotlin_version = '1.9.24'
+        kotlinVersion = '1.9.24'
     }
     repositories {
         google()
@@ -19,7 +19,7 @@ buildscript {
         classpath "com.android.tools.build:gradle:8.6.1"
         classpath "com.facebook.react:react-native-gradle-plugin"
         classpath "com.instana:android-agent-plugin:5.2.2"
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin"
     }
 }
 
