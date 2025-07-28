@@ -38,7 +38,7 @@
   "LIME_BRANCH": {
     "VISIT_BRANCH": "قم بزيارة أقرب فرع لـ Lime",
     "VISIT_BRANCH_LIMIT": "خلال 30 يومًا.",
-    "CONGRATULATIONS": "مبروك {{firstName}} لقد تمت الموافقة على قرضك!",
+    "CONGRATULATIONS": "مبروك {{firstName}} لقد تمت الموافقة على تمويلك!",
     "APPROVED_LOAN_AMOUNT": "تمت الموافقة على مبلغ التمويل التالي:",
     "AMOUNT_EGP": "{{amount}} ج.م",
     "VISIT_BRANCH_WITH_DOCS": "مبروك، برجاء زيارة أقرب فرع Lime خلال 30 يومًا مع المستندات التالية:",

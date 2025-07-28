@@ -154,5 +154,6 @@
   "property_price_description": "This page should show the name of the compound and the unit details (building number, unit number, etc.)",
   "property_signature_description": "The page that shows the signature of the developer and the owner in addition to the developer's stamps.",
   "property_doc_number_description": "This page should show the price of the unit and the down payment amount",
-  "car_licence_note": "Kindly note that property contracts that are older than 5 years will not be taken into consideration"
+  "car_licence_note": "Kindly note that property contracts that are older than 5 years will not be taken into consideration",
+  "property_contract_desc": "Please note that ownership contracts exceeding ten years are not taken into consideration"
 }

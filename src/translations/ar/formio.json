@@ -144,6 +144,7 @@
   "You'll pay a monthly amount of": "هتدفع مبلغ شهري قيمته",
   "EGP": "ج.م",
   "Apply for a Loan": "قدم على قرض",
+  "Apply for financing": "قدم على تمويل",
   "View": "عرض",
   "Fees, Interest & Charges": "الرسوم والفوائد والتكاليف",
   "I want to pay back over": "أحب اسدد المبلغ على",
@@ -219,7 +220,7 @@
   "Student ID is required.": "الرجاء إدخال معرّف الطالب.",
   "Upload at least one of the following documents.": "قم بتحميل مستند واحد على الأقل من المستندات التالية.",
   "Upload at least one of the following documents.$": "قم بتحميل أحد المستندات التالية على الأقل.",
-  "The more documents you provide, the greater your chances are of increasing your loan amount.": "كل ما زودت عدد المستندات اللي بتقدمها، كل ما زادت فرصتك في زيادة مبلغ التمويل الخاص بك.",
+  "The more documents you provide, the greater your chances are of increasing your financing amount.": "كل ما زودت عدد المستندات اللي بتقدمها، كل ما زادت فرصتك في زيادة مبلغ التمويل الخاص بك.",
   "The more documents you include, the greater your chances of approval.": "كل ما تزود عدد المستندات اللي هتقدمها، هتزيد فرصك في الموافقة.",
   "Property contract": "عقد ملكية العقار",
   "Upload images that include the following:": "قم بتحميل الصور التي تتضمن ما يلي:",
@@ -246,7 +247,7 @@
   "Club membership ID front side is required": "الجانب الامامي من كارنيه النادي اجباري",
   "Club membership ID back side is required": "الجانب الامامي من كارنيه النادي اجباري",
   "Enter requested financing amount": "أدخل مبلغ التمويل المطلوب",
-  "Customize your loan amount to suit your needs and receive personalized plans based on your profile.": "حدد مبلغ التمويل واحصل على خطط تناسب احتياجاتك الشخصية.",
+  "Customize your financing amount to suit your needs and receive personalized plans based on your profile.": "حدد مبلغ التمويل واحصل على خطط تناسب احتياجاتك الشخصية.",
   "Confirm your plan": "تأكيد خطتك",
   "You will be required to visit our branch for confirmation.": "هنطلب منك زيارة فرعنا للتأكيد.",
   "From": "من",
@@ -274,7 +275,8 @@
   "property_price_description": "الصفحة التي تتضمن اسم الكمباوند و تفاصيل الوحدة (رقم المبنى، رقم الوحدة، الخ)",
   "property_signature_description": "الصفحة التي تتضمن توقيع شركة العقار و توقيع مالك العقار بلإضافة إلى أختام شركة العقار",
   "property_doc_number_description": "الصفحة التي تتضمن سعر العقار و سعر المقدم",
-  "car_licence_note": "يرجى العلم بأن عقود الملكية التي تتعدى الخمس سنوات لا تؤخذ في الإعتبار",
+  "car_licence_note": "يرجى العلم بأن موديلات السيارات التي تتعدى الخمس سنوات لا تؤخذ في الإعتبار",
   "Documentation number": "رقم المستند",
-  "Enter your personal contact information for convenient communication.": "أدخل معلومات الاتصال الشخصية الخاصة بك لتسهيل التواصل."
+  "Enter your personal contact information for convenient communication.": "أدخل معلومات الاتصال الشخصية الخاصة بك لتسهيل التواصل.",
+  "property_contract_desc": "يرجى العلم بأن عقود الملكية التي تتعدى العشر سنوات لا تؤخذ في الإعتبار"
 }
