@@ -19,7 +19,7 @@ import { Pages } from '@/enums/Pages';
 import BaseButton from '@/components/atoms/BaseButton/BaseButton';
 import { ImageVariant, BaseText } from '@/components/atoms';
 import { useTranslation } from 'react-i18next';
-import i18next from 'i18next/index';
+import i18next from 'i18next';
 import { useMMKVBoolean } from 'react-native-mmkv';
 import { StorageKeys } from '@/enums/StorageKeys';
 import { Languages } from '@/enums/Languages';

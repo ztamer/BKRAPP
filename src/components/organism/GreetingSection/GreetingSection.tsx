@@ -25,6 +25,8 @@ const GreetingSection = ({
   const { t } = useTranslation(['common', 'loan', 'login', 'profile']);
   const { isRTL } = useLanguageOrientation();
 
+  const styles = useStyles(isRTL);
+
   const { isUserAuthenticated } = useCurrentUser();
   const currentUser: CurrentUser | undefined = useSelector(
     AuthModule.selectors.getAuthUserSelector,
@@ -121,22 +123,25 @@ const GreetingSection = ({
   );
 };
 
-const styles = StyleSheet.create({
-  header: {
-    position: 'relative',
-    paddingRight: moderateScale(20),
-    paddingLeft: moderateScale(20),
-    paddingBottom: moderateScale(60),
-    paddingTop: moderateScale(60),
-  },
-  img: {
-    width: moderateScale(86),
-    height: moderateScale(80),
-    objectFit: 'contain',
-    position: 'absolute',
-    right: 0,
-    top: '80%',
-  },
-});
+const useStyles = (isRTL: boolean) => {
+  return StyleSheet.create({
+    header: {
+      position: 'relative',
+      paddingRight: moderateScale(20),
+      paddingLeft: moderateScale(20),
+      paddingBottom: moderateScale(60),
+      paddingTop: moderateScale(60),
+    },
+    img: {
+      width: moderateScale(86),
+      height: moderateScale(80),
+      objectFit: 'contain',
+      position: 'absolute',
+      right: isRTL ? undefined : 0,
+      left: isRTL ? 0 : undefined,
+      top: '80%',
+    },
+  });
+};
 
 export default GreetingSection;
