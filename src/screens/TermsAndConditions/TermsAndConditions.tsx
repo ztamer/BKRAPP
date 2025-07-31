@@ -43,7 +43,7 @@ const TermsAndConditionsScreen: FC<
     }
   }, [terms, dispatch, termsAndConditions]);
   return (
-    <SafeScreen title={'Terms & Conditions'} displayBackIcon>
+    <SafeScreen title={t('Terms_and_conditions_title')} displayBackIcon>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[gutters.marginHorizontal_20, gutters.marginBottom_100]}>
           <BaseText

@@ -1,7 +1,7 @@
 # Define common configuration as anchors
 .android_build: &android_build
   stage: build
-  image: gitlab-registry.proxym-group.net/docker/android-react:33.0.0-gradle8.0.1
+  image: gitlab-registry.proxym-group.net/docker/android-react:34.0.0-gradle8.8
   tags:
     - docker
   needs:

@@ -353,5 +353,6 @@
   "Info": "Info",
   "Success": "Success",
   "Process": "PROCESS",
-  "Password_changed": "Password changed successfully"
+  "Password_changed": "Password changed successfully",
+  "Terms_and_conditions_title": "Terms and Conditions"
 }

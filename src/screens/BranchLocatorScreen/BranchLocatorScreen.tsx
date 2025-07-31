@@ -179,8 +179,6 @@ const BranchLocatorScreen: FC<
   }, []);
 
   useEffect(() => {
-    if (governorate && governorate !== 'اخرى' && !area) return;
-
     fetchData(0, {
       openOnWeekend: openBranchesStatus,
       Lat: userLocation?.lat,
@@ -511,13 +509,18 @@ const BranchLocatorScreen: FC<
               textAlign={'left'}>
               {t('help')}
             </BaseText>
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'left'}
-              color={'primary'}
-              style={[fonts.textUnderLine, fonts.bold]}>
-              {t('call')}
-            </BaseText>
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL(`tel:${17317}`).catch(console.error);
+              }}>
+              <BaseText
+                variant={TextVariant.M}
+                textAlign={'left'}
+                color={'primary'}
+                style={[fonts.textUnderLine, fonts.bold]}>
+                {t('call')}
+              </BaseText>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
