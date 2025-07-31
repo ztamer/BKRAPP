@@ -22,7 +22,7 @@ const HowItWorks: FC<UserProfileScreenProps<Pages.HOW_IT_WORKS>> = () => {
       titleAr: 'اختر الكيان المطلوب',
       descriptionEn: `Select a wide range of schools and universities with a diverse educational systems`,
       descriptionAr:
-        'اختر من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',
+        'اختار من بين مجموعة واسعة من المدارس والجامعات والحضانات ذات الأنظمة التعليمية المتنوعة.',
     },
     {
       id: 2,

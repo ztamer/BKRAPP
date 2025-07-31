@@ -32,7 +32,7 @@
   "password_min_length": "الحد الأدنى 8 أحرف",
   "password_min_uppercase": "حرف واحد كبير على الأقل",
   "password_min_lowercase": "حرف صغير واحد على الأقل",
-  "password_min_number": "على الأقل أي رقم من الأرقام",
+  "password_min_number": "رقم واحد على الأقل",
   "password_min_special_char": "على الأقل حرف خاص واحد (!@#$%^&*_)",
   "saved_cards": {
     "empty_saved_cards": "لم يتم حفظ أي بطاقات بعد.",

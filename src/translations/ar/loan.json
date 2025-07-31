@@ -20,7 +20,7 @@
     "Cost_Label": "التكلفة ل ",
     "Tenure_Label": "أحب اسدد المبلغ على",
     "Interest_Rate": "سعر الفائدة:",
-    "monthly_interest_rate": "سعر الفائدة الشهرى ({{interest_rate}}%) ",
+    "monthly_interest_rate": "سعر الفائدة الشهرى الثابت ({{interest_rate}}%) ",
     "Indicative_Interest_Rate": "سعر الفائدة الإرشادي",
     "Indicative_Interest_Rate_section1": "سيتم تحديد سعر الفائدة الفعلي على قرضك عند حجز التمويل، وذلك بناءً على ملفك الشخصي.",
     "Indicative_Interest_Rate_section2": "يتم تطبيق هذا المعدل على إجمالي مبلغ التمويل، بما في ذلك المبلغ المطلوب صرفه ورسوم الإدارة {{adminFee}}.",
@@ -49,9 +49,9 @@
   },
   "Apply for financing": "قدم على تمويل",
   "Buttons": {
-    "Mail": "بريد الكترونى",
+    "Mail": "البريد إلكتروني",
     "Call": "اتصل",
-    "Web": "الموقع الالكترونى"
+    "Web": "الموقع الإلكتروني"
   },
   "due_installments": "الأقساط المستحقة ({{x}})",
   "paid_installments": "الأقساط المدفوعة ({{x}})",
@@ -180,7 +180,7 @@
     }
   },
   "LOAN_SUPPORTING_DOCS": "الوثائق الداعمة",
-  "education_level": "مستوى التعليم",
+  "education_level": "النظام التعليمى",
   "school_year": "العام الدراسي",
   "PER_ANNUM": "من {{from}}% إلى {{to}}% سنويا",
   "CUSTOMER_PROFILE": "يعتمد ذلك على ملف تعريف العميل. يتم حسابه باستخدام طريقة الرصيد المتناقص حيث يتم تطبيق الفائدة على رأس المال المستحق على أساس شهري.",

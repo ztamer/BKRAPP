@@ -8,7 +8,7 @@
   "PAY_IN_ADVANCE": "Pay in Advance",
   "OrganizationDetails": {
     "Academic_Levels": "Education System",
-    "School_year": "School year"
+    "School_year": "Academic Year"
   },
   "SimulatorScreen": {
     "Title": "Loan Calculator",
@@ -181,7 +181,7 @@
   },
   "LOAN_SUPPORTING_DOCS": "Supporting Documents",
   "education_level": "Education System",
-  "school_year": "School Year",
+  "school_year": "Academic Year",
   "PER_ANNUM": "{{from}}% - {{to}}% per annum",
   "CUSTOMER_PROFILE": "Depends on the customer profile. Calculated using a reducing balance methodology where interest is applied on the outstanding principal on a monthly basis.",
   "LOAN_PERCENTAGE_AMOUNT": "{{percentage}}%",
@@ -195,7 +195,7 @@
   "ENHANCED_LOAN": {
     "CONGRATULATIONS": "Congratulations, {{firstName}}! Your financing has been enhanced!",
     "PRE_APPROVED_AMMOUNT": "Pre-approved amount",
-    "PRE_APPROVED_DESCRIPTION": "Your financing has been enhanced successfully. Take the next step by selecting a suitable plan!"
+    "PRE_APPROVED_DESCRIPTION": "Your financing amount has been enhanced successfully. Take the next step by selecting a suitable plan!"
   },
   "edit_address": "Edit Address",
   "go_back_description": "Are you sure you want to go back ? You will need to fill your personal information again",
