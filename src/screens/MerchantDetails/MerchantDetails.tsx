@@ -343,15 +343,6 @@ const MerchantDetailsScreen: FC<
       },
     },
     {
-      label: t('common:merchantDetailsTab.curriculum'),
-      description: merchantBranchDetails?.curriculums?.join(', '),
-    },
-    {
-      label: t('common:merchantDetailsTab.grades'),
-      description: merchantBranchDetails?.strGrades,
-      expand: true,
-    },
-    {
       label: t('common:merchantDetailsTab.numberOfStudents'),
       description: merchantBranchDetails?.studentNumber,
     },
@@ -642,55 +633,6 @@ const MerchantDetailsScreen: FC<
                             ))}
                       {/* Show the rest if expanded */}
                     </BaseText>
-                    {merchantDetailsTab.map((tab, index) => (
-                      <View
-                        key={index}
-                        style={[
-                          layout.flex_1,
-                          gutters.marginTop_14,
-                          {
-                            display: isExpanded ? 'flex' : 'none',
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                          },
-                          isRTL && layout.rowReverse,
-                        ]}>
-                        <View style={isRTL && { flex: 1 }}>
-                          <BaseText
-                            weight={TextWeight.Regular}
-                            style={{
-                              fontSize: moderateScale(15),
-                            }}>
-                            {tab.label}
-                          </BaseText>
-                        </View>
-                        <View
-                          style={[
-                            {
-                              flex: tab?.expand ? 2 : 1,
-                              flexDirection: 'row',
-                            },
-                            !isRTL && {
-                              justifyContent: 'flex-end',
-                            },
-                          ]}>
-                          <BaseText
-                            variant={TextVariant.M}
-                            weight={TextWeight.Bold}
-                            style={[
-                              tab?.style,
-                              {
-                                fontSize: moderateScale(15),
-                              },
-                            ]}>
-                            {tab.description}
-                          </BaseText>
-                          <Spacer width={moderateScale(10)} />
-                          {tab?.icon}
-                        </View>
-                      </View>
-                    ))}
                     {!isExpanded &&
                       merchantBranchDetails &&
                       merchantBranchDetails.descriptionEn &&
@@ -740,6 +682,63 @@ const MerchantDetailsScreen: FC<
                 )
               )}
             </View>
+            <View
+              style={[
+                common.dividerLarge,
+                gutters.marginBottom_18,
+                gutters.marginTop_10,
+                { width: Dim.getHorizontalDimension(400) },
+              ]}
+            />
+            {merchantDetailsTab.map((tab, index) => (
+              <View
+                key={index}
+                style={[
+                  layout.flex_1,
+                  gutters.marginTop_14,
+                  {
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  },
+                  isRTL && layout.rowReverse,
+                ]}>
+                <View style={isRTL && { flex: 1 }}>
+                  <BaseText
+                    weight={TextWeight.Regular}
+                    style={{
+                      fontSize: moderateScale(15),
+                    }}>
+                    {tab.label}
+                  </BaseText>
+                </View>
+                <View
+                  style={[
+                    {
+                      flex: 2,
+                      flexDirection: 'row',
+                    },
+                    !isRTL && {
+                      justifyContent: 'flex-end',
+                    },
+                  ]}>
+                  <BaseText
+                    variant={TextVariant.M}
+                    weight={TextWeight.Bold}
+                    style={[
+                      tab?.style,
+                      {
+                        fontSize: moderateScale(15),
+                      },
+                    ]}>
+                    {tab.description}
+                  </BaseText>
+                  <Spacer width={moderateScale(10)} />
+                  {tab?.icon}
+                </View>
+              </View>
+            ))}
             <View
               style={[
                 common.dividerLarge,
@@ -801,26 +800,57 @@ const MerchantDetailsScreen: FC<
                     gutters.marginBottom_16,
                     gutters.marginTop_12,
                   ]}>
-                  <BaseText weight={TextWeight.Bold}>
-                    {formatCurrency(selectedAcademicLevel.minTuition, true) ||
-                      0}
-                  </BaseText>
+                  {selectedAcademicLevel.minTuition ===
+                  selectedAcademicLevel.maxTuition ? (
+                    <View style={layout.row}>
+                      <BaseText weight={TextWeight.Bold}>
+                        {formatCurrency(
+                          selectedAcademicLevel.minTuition,
+                          true,
+                        ) || 0}
+                      </BaseText>
+                      <BaseText
+                        weight={TextWeight.Bold}
+                        style={{ fontSize: moderateScale(16), paddingLeft: 4 }}>
+                        EGP
+                      </BaseText>
+                    </View>
+                  ) : (
+                    <>
+                      <BaseText weight={TextWeight.Bold}>
+                        {formatCurrency(
+                          selectedAcademicLevel.minTuition,
+                          true,
+                        ) || 0}
+                      </BaseText>
 
-                  <BaseText> ~ </BaseText>
-                  <View
-                    style={[layout.row, gutters.columnGap_5, layout.itemsEnd]}>
-                    <BaseText
-                      weight={TextWeight.Bold}
-                      style={{ fontSize: moderateScale(20) }}>
-                      {formatCurrency(selectedAcademicLevel.maxTuition, true) ||
-                        0}
-                    </BaseText>
-                    <BaseText
-                      weight={TextWeight.Bold}
-                      style={{ fontSize: moderateScale(16), paddingBottom: 1 }}>
-                      EGP
-                    </BaseText>
-                  </View>
+                      <BaseText> ~ </BaseText>
+
+                      <View
+                        style={[
+                          layout.row,
+                          gutters.columnGap_5,
+                          layout.itemsEnd,
+                        ]}>
+                        <BaseText
+                          weight={TextWeight.Bold}
+                          style={{ fontSize: moderateScale(20) }}>
+                          {formatCurrency(
+                            selectedAcademicLevel.maxTuition,
+                            true,
+                          ) || 0}
+                        </BaseText>
+                        <BaseText
+                          weight={TextWeight.Bold}
+                          style={{
+                            fontSize: moderateScale(16),
+                            paddingBottom: 1,
+                          }}>
+                          EGP
+                        </BaseText>
+                      </View>
+                    </>
+                  )}
                 </View>
               </>
             )}

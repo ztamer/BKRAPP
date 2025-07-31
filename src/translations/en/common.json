@@ -172,7 +172,7 @@
     "INVALID_AGE": {
       "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
-        "section1": "You are currently below the minimum age required to apply for a financing request. You can re-apply once you are {{minAge}} years old!"
+        "section1": "Thanks for your interest! Based on your age, you're not eligible to apply for financing.!"
       }
     },
     "blocked": {
