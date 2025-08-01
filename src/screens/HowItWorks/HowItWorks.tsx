@@ -48,7 +48,7 @@ const HowItWorks: FC<UserProfileScreenProps<Pages.HOW_IT_WORKS>> = () => {
       id: 4,
       illustration: images.HowItWorks.howItWorks_4,
       titleEn: 'Visit a Lime branch and get loan',
-      titleAr: 'قم بزيارة الفرع وابدأ بالتثبيت',
+      titleAr: 'قم بزيارة الفرع و أكمل إجراءات التمويل',
       descriptionEn:
         'Simply bring your National ID and original proof of school registration along with any other documents which you shared with us.  Loan is booked instantly and funds are transferred to the entity.',
       descriptionAr:
