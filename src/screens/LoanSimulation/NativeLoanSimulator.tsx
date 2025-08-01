@@ -388,7 +388,7 @@ const NativeLoanSimulator = ({
                           : FontFamilyTypeEN.primaryExtraBold,
                         fontSize: 16,
                         alignSelf: 'center',
-                        position: 'absolute',
+                        position: 'relative',
                         right: 10,
                       },
                       gutters.marginHorizontal_5,
@@ -617,7 +617,7 @@ const NativeLoanSimulator = ({
                   style={[
                     {
                       width: moderateScale(110),
-                      position: 'absolute',
+                      position: 'relative',
                       right: isRTL ? -20 : 0,
                       transform: [{ scaleX: isRTL ? -1 : 1 }],
                     },
@@ -710,7 +710,7 @@ const NativeLoanSimulator = ({
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>
-                {formatNumber(Number(feesPercentage ?? 0) * 100)}%
+                {formatNumber(Number(feesPercentage ?? 0) * 100)}%{' '}
               </Text>
               {t('process:LOAN_DETAILS.ADMIN_FEE')}
               {'\n'}
