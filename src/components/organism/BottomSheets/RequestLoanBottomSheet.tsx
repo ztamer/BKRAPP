@@ -103,7 +103,8 @@ const RequestLoanBottomSheet = forwardRef<BottomSheetModal>((_, ref) => {
                     style={[
                       borders.rounded_20,
                       layout.rowHCenter,
-                      gutters.paddingRight_30,
+                      !isRTL && gutters.paddingRight_30,
+                      isRTL && gutters.paddingLeft_30,
                       {
                         backgroundColor: '#E3DAD6',
                         flexDirection: 'row',

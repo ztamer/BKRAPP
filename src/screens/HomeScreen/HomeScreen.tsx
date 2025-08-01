@@ -26,7 +26,6 @@ import { useIsFocused } from '@react-navigation/native';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, RefreshControl, View } from 'react-native';
-import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/reanimated2/component/ScrollView';
 import { useDispatch, useSelector } from 'react-redux';
 import useGetLoansMethods from '../LoansList/hooks/useGetLoansMethods';
 import LoansListCarousel from './LoansListCarousel';
@@ -41,6 +40,7 @@ import { getFeaturedAction } from '@/store/localStore/merchantStore/action';
 import useBackgroundAuth from '@/hooks/useBackgroundAuth';
 import RequestLoanCard from '@/components/organism/RequestALoan/RequestLoanCard';
 import LottieSplashScreen from 'react-native-lottie-splash-screen';
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 function HomeScreen({ navigation }: AppScreenProps<Pages.HOME_SCREEN>) {
   const { t } = useTranslation(['home', 'login']);

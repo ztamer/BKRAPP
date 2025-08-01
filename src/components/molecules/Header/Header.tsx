@@ -102,7 +102,7 @@ const Header: React.FC<HeaderProps> = ({
                 variant={TextVariant.M}
                 color={'primary'}
                 style={[fonts.bold]}>
-                {i18next.language === Languages.AR ? Languages.EN : 'عربي'}
+                {!isRTL ? 'عربي' : 'En'}
               </BaseText>
               <ImageVariant
                 source={images.translate}

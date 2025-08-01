@@ -113,7 +113,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
             baseStyle={{
               color: '#565656',
               fontSize: moderateScale(15),
-              textAlign: 'justify',
+              textAlign: isRTL ? 'right' : 'justify',
               lineHeight: 21,
               fontFamily: 'IBMPlexSans-Regular',
             }}
