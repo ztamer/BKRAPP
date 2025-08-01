@@ -1,10 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import {
-  Modal,
-  StyleSheet,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -113,14 +108,14 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             gutters.columnGap_12,
             { flex: 0.3 },
           ]}>
-          <TouchableWithoutFeedback
+          <TouchableOpacity
             onPress={() => feedbackRef.current?.present()}
             style={{ elevation: 5 }}>
             <FeedbackIcon
               width={moderateScale(40)}
               height={moderateScale(40)}
             />
-          </TouchableWithoutFeedback>
+          </TouchableOpacity>
 
           {
             // eslint-disable-next-line react/jsx-no-useless-fragment
@@ -128,7 +123,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             // ********************** NOTE : ********************
             //   The search button is removed for now , maybe in future updates it will come back :)
             // (
-            //   <TouchableWithoutFeedback
+            //   <TouchableOpacity
             //     onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
             //     <View
             //       style={{
@@ -144,11 +139,11 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             //         height={moderateScale(40)}
             //       />
             //     </View>
-            //   </TouchableWithoutFeedback>
+            //   </TouchableOpacity>
             // )
             // ********************** END NOTE  ********************
           }
-          <TouchableWithoutFeedback
+          <TouchableOpacity
             onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}
             style={{ elevation: 5 }}>
             <View
@@ -165,7 +160,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                 height={moderateScale(40)}
               />
             </View>
-          </TouchableWithoutFeedback>
+          </TouchableOpacity>
         </View>
       </View>
       <Modal visible={isFeedbackSubmittedSuccessfully} transparent>

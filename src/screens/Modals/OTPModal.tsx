@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  TouchableWithoutFeedback,
-  View,
-  Modal,
-  ActivityIndicator,
-} from 'react-native';
+import { TouchableOpacity, View, Modal, ActivityIndicator } from 'react-native';
 import { useTheme } from '@/theme';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { BaseText } from '@/components/atoms';
@@ -97,11 +92,9 @@ const OTPModal = () => {
               },
             ]}>
             {isMobileEdit && (
-              <TouchableWithoutFeedback
-                style={[layout.flex_1]}
-                onPress={handleCancel}>
+              <TouchableOpacity style={[layout.flex_1]} onPress={handleCancel}>
                 <BackIcon />
-              </TouchableWithoutFeedback>
+              </TouchableOpacity>
             )}
             <View
               style={[layout.flex_1, layout.center, { alignSelf: 'center' }]}>
@@ -117,11 +110,9 @@ const OTPModal = () => {
               </BaseText>
             </View>
             {!isMobileEdit && (
-              <TouchableWithoutFeedback
-                style={[layout.flex_1]}
-                onPress={handleCancel}>
+              <TouchableOpacity style={[layout.flex_1]} onPress={handleCancel}>
                 <CloseIcon />
-              </TouchableWithoutFeedback>
+              </TouchableOpacity>
             )}
           </View>
           {/* Body section */}
@@ -186,7 +177,7 @@ const OTPModal = () => {
                     ? t('OTPScreen.incorrect_phone_question')
                     : t('OTPScreen.incorrect_email_question')}
                 </BaseText>
-                <TouchableWithoutFeedback onPress={() => handleCancelChange()}>
+                <TouchableOpacity onPress={() => handleCancelChange()}>
                   <BaseText
                     style={[
                       fonts.textUnderLine,
@@ -199,7 +190,7 @@ const OTPModal = () => {
                       ? t('OTPScreen.change_phone')
                       : t('OTPScreen.change_email')}
                   </BaseText>
-                </TouchableWithoutFeedback>
+                </TouchableOpacity>
               </View>
             )}
 
