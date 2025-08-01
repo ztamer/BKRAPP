@@ -11,7 +11,7 @@ import { AppScreenProps } from '@/types/navigation';
 import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import { Keyboard, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
 
@@ -75,7 +75,7 @@ function ResetPasswordScreen({
       customBackAction={() => {
         navigation.goBack();
       }}>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <TouchableOpacity onPress={Keyboard.dismiss}>
         <View
           style={[
             layout.flex_1,
@@ -142,7 +142,7 @@ function ResetPasswordScreen({
             />
           </View>
         </View>
-      </TouchableWithoutFeedback>
+      </TouchableOpacity>
     </SafeScreen>
   );
 }

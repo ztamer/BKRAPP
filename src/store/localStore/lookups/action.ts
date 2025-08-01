@@ -12,6 +12,9 @@ import {
   GET_LOOKUP,
   GET_LOOKUP_SUCCESS,
   GET_LOOKUP_ERROR,
+  GET_FILTERED_CITIES_LIST,
+  GET_FILTERED_CITIES_LIST_SUCCESS,
+  GET_FILTERED_CITIES_LIST_ERROR,
 } from './constant';
 import { BranchesOptions } from './types';
 
@@ -43,6 +46,20 @@ export const getGovernorateErrorAction = (error: any) => ({
   payload: error,
 });
 
+export const getFilteredGovernorateAction = (req?: any) => ({
+  type: GET_FILTERED_CITIES_LIST,
+  payload: req,
+});
+
+export const getFilteredGovernorateSuccessAction = (response: any) => ({
+  type: GET_FILTERED_CITIES_LIST_SUCCESS,
+  payload: response,
+});
+
+export const getFilteredGovernorateErrorAction = (error: any) => ({
+  type: GET_FILTERED_CITIES_LIST_ERROR,
+  payload: error,
+});
 export const getOffersAction = () => ({
   type: GET_OFFERS_LIST,
 });

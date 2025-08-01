@@ -162,6 +162,10 @@ export const APIS = {
       url: `${API_BASIC_URL.PUBLIC_API}lookups/eager`,
       method: 'GET',
     },
+    FILTERED_CITITES: {
+      url: `${API_BASIC_URL.PUBLIC_API}branches/cities-areas`,
+      method: 'GET',
+    },
     DECISION_TABLES: {
       MIN_AGE: {
         url: `${API_BASIC_URL.PUBLIC_API}decision-table/min-age`,

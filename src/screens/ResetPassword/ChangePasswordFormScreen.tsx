@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TouchableWithoutFeedback, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
 import { AppScreenProps } from '@/types/navigation';
@@ -152,7 +152,7 @@ const ChangePasswordFormScreen = ({
     setHidePassword(prevState => !prevState);
   };
   const renderEye: AccessoryRenderFunction = () => (
-    <TouchableWithoutFeedback
+    <TouchableOpacity
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={togglePassword}>
@@ -175,7 +175,7 @@ const ChangePasswordFormScreen = ({
           </Animated.View>
         )}
       </View>
-    </TouchableWithoutFeedback>
+    </TouchableOpacity>
   );
   return (
     <SafeScreen title={t('change_password_title')} displayBackIcon>
