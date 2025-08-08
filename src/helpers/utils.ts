@@ -144,6 +144,19 @@ export function formatCurrency(
   }
 }
 
+export function formatNumberStandard(amount: number) {
+  try {
+    return new Intl.NumberFormat('en', {
+      style: 'decimal',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch (error) {
+    console.error('error formatNumber ', error);
+    return amount;
+  }
+}
+
 export function formatNumber(amount: number) {
   try {
     return new Intl.NumberFormat(i18n.language, {
