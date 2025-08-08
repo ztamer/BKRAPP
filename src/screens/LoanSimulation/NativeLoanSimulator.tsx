@@ -33,6 +33,7 @@ import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
 import { formatNumber, formatNumberStandard, isIOS } from '@/helpers/utils';
+import i18n from 'i18next';
 
 const CalculatorSection = ({
   children,
@@ -710,8 +711,11 @@ const NativeLoanSimulator = ({
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>
-                {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%{'. '}
+                {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%
               </Text>
+              {i18n.language === 'en'
+                ? ` ${t('process:LOAN_DETAILS.ADMIN_FEE')}.`
+                : '.'}
               {'\n'}
             </BaseText>
             <BaseText
