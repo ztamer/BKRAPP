@@ -49,3 +49,17 @@
 
 # Allow obfuscation for all other dependencies
 -dontwarn **
+
+
+-keep class retrofit2.** { *; }
+-keep class okhttp3.** { *; }
+-keep class okio.** { *; }
+-keep class rx.** { *; }
+-keep class io.reactivex.** { *; }
+-keepattributes Signature
+-keepattributes Exceptions
+-dontwarn retrofit2.**
+-dontwarn okio.**
+-dontwarn okhttp3.**
+-dontwarn rx.**
+-dontwarn io.reactivex.**

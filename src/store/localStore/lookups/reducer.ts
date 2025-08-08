@@ -14,11 +14,15 @@ import {
   GET_LOOKUP,
   GET_LOOKUP_SUCCESS,
   GET_LOOKUP_ERROR,
+  GET_FILTERED_CITIES_LIST,
+  GET_FILTERED_CITIES_LIST_SUCCESS,
+  GET_FILTERED_CITIES_LIST_ERROR,
 } from './constant';
 
 const initialState = {
   defaultLookup: null,
   gervornateList: null,
+  filteredGovList: null,
   offers: null,
   branches: null,
   loading: false,
@@ -75,6 +79,18 @@ export const lookupReducer = produce(
         draft.loading = false;
         break;
       case GET_BRANCHES_LIST_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
+        break;
+
+      case GET_FILTERED_CITIES_LIST:
+        draft.loading = true;
+        break;
+      case GET_FILTERED_CITIES_LIST_SUCCESS:
+        draft.filteredGovList = action.payload;
+        draft.loading = false;
+        break;
+      case GET_FILTERED_CITIES_LIST_ERROR:
         draft.loading = false;
         draft.error = action.payload;
         break;

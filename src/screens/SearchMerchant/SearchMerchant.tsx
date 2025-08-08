@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ApplicationScreenProps } from '@/types/navigation';
 import { Pages } from '@/enums/Pages';
-import { TouchableWithoutFeedback, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { SafeScreen } from '@/components/template';
 import { moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
@@ -41,11 +41,11 @@ const SearchMerchant = ({
           gutters.paddingHorizontal_20,
           gutters.paddingVertical_20,
         ]}>
-        <TouchableWithoutFeedback
+        <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={{ flex: 1, paddingRight: 20 }}>
           <BackIcon width={moderateScale(20)} height={moderateScale(20)} />
-        </TouchableWithoutFeedback>
+        </TouchableOpacity>
         <View style={[{ flex: 2 }]}>
           <TextInputField
             value={filter}

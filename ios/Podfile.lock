@@ -1855,7 +1855,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNSVG (13.14.1):
+  - RNSVG (15.12.0):
     - React-Core
   - SDWebImage (5.11.1):
     - SDWebImage/Core (= 5.11.1)
@@ -2320,7 +2320,7 @@ SPEC CHECKSUMS:
   RNKeychain: bf2b41b882b84951a89870824d3de83a07bbea2d
   RNPermissions: 861dd53867296f6fd1c3587fe7c6cb564999f391
   RNReanimated: 6b874c55e3db79aabfba0eedee9ca3ccfbfb355c
-  RNSVG: ae50dd253f44447b32d0f5a3657a97859f289891
+  RNSVG: e3ad69848b6357587545e0a49628b1148acf082c
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: abac6f5de4d4d62d24e11868d7a2f427e0ef940d
