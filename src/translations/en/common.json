@@ -172,7 +172,7 @@
     "INVALID_AGE": {
       "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
-        "section1": "Thanks for your interest! Based on your age, you're not eligible to apply for financing.!"
+        "section1": "Thanks for your interest! Based on your age, you're not eligible to apply for financing."
       }
     },
     "blocked": {
