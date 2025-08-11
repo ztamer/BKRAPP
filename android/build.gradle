@@ -5,7 +5,7 @@ buildscript {
         buildToolsVersion = "34.0.0"
         minSdkVersion = 26
         compileSdkVersion = 35
-        targetSdkVersion = 34
+        targetSdkVersion = 35
 
         kspVersion = "1.9.24-1.0.20"
         ndkVersion = "26.1.10909125"
