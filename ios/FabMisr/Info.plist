@@ -69,6 +69,10 @@
     </dict>
     <key>NSFaceIDUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to use Face ID</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Lime needs access to your photo library to upload images when required by forms</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Lime needs to save images to your photo library when downloading completed forms or documents</string>
     <key>NSCameraUsageDescription</key>
     <string>Lime needs to use your camera</string>
     <key>NSLocationWhenInUseUsageDescription</key>
