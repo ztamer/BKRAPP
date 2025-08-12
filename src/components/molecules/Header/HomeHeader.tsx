@@ -1,10 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import {
-  Modal,
-  StyleSheet,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import ImageVariant from '@/components/atoms/ImageVariant/ImageVariant';
 import { moderateScale } from '@/helpers/dim';
@@ -112,36 +107,42 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             gutters.columnGap_12,
             { flex: 0.3 },
           ]}>
-          <TouchableWithoutFeedback
+          <TouchableOpacity
             onPress={() => feedbackRef.current?.present()}
             style={{ elevation: 5 }}>
             <FeedbackIcon
               width={moderateScale(40)}
               height={moderateScale(40)}
             />
-          </TouchableWithoutFeedback>
-          {showSearchBtn && (
+          </TouchableOpacity>
+
+          {
             // eslint-disable-next-line react/jsx-no-useless-fragment
-            <></>
-            // <TouchableWithoutFeedback
-            //   onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
-            //   <View
-            //     style={{
-            //       shadowColor: '#000',
-            //       shadowOffset: { width: 0, height: 5 },
-            //       shadowOpacity: 0.1,
-            //       shadowRadius: 5,
-            //       elevation: 5,
-            //       borderRadius: 50,
-            //     }}>
-            //     <CustomSearchIcon
-            //       width={moderateScale(40)}
-            //       height={moderateScale(40)}
-            //     />
-            //   </View>
-            // </TouchableWithoutFeedback>
-          )}
-          <TouchableWithoutFeedback
+            showSearchBtn && <></>
+            // ********************** NOTE : ********************
+            //   The search button is removed for now , maybe in future updates it will come back :)
+            // (
+            //   <TouchableOpacity
+            //     onPress={() => navigation?.navigate(Pages.SEARCH_SCREEN)}>
+            //     <View
+            //       style={{
+            //         shadowColor: '#000',
+            //         shadowOffset: { width: 0, height: 5 },
+            //         shadowOpacity: 0.1,
+            //         shadowRadius: 5,
+            //         elevation: 5,
+            //         borderRadius: 50,
+            //       }}>
+            //       <CustomSearchIcon
+            //         width={moderateScale(40)}
+            //         height={moderateScale(40)}
+            //       />
+            //     </View>
+            //   </TouchableOpacity>
+            // )
+            // ********************** END NOTE  ********************
+          }
+          <TouchableOpacity
             onPress={() => navigation?.navigate(Pages.NOTIFICATION_SCREEN)}
             style={{ elevation: 5 }}>
             <View
@@ -158,7 +159,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                 height={moderateScale(40)}
               />
             </View>
-          </TouchableWithoutFeedback>
+          </TouchableOpacity>
         </View>
       </View>
       <Modal visible={isFeedbackSubmittedSuccessfully} transparent>

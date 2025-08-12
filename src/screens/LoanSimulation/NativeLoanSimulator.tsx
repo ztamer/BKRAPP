@@ -32,7 +32,8 @@ import { InfoIcon } from '@/components/atoms/Icons';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { getCalculatorSelector } from '@/store/localStore/loanStore/selectors';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
-import { formatNumber, isIOS } from '@/helpers/utils';
+import { formatNumber, formatNumberStandard, isIOS } from '@/helpers/utils';
+import i18n from 'i18next';
 
 const CalculatorSection = ({
   children,
@@ -388,7 +389,7 @@ const NativeLoanSimulator = ({
                           : FontFamilyTypeEN.primaryExtraBold,
                         fontSize: 16,
                         alignSelf: 'center',
-                        position: 'absolute',
+                        position: 'relative',
                         right: 10,
                       },
                       gutters.marginHorizontal_5,
@@ -617,7 +618,7 @@ const NativeLoanSimulator = ({
                   style={[
                     {
                       width: moderateScale(110),
-                      position: 'absolute',
+                      position: 'relative',
                       right: isRTL ? -20 : 0,
                       transform: [{ scaleX: isRTL ? -1 : 1 }],
                     },
@@ -710,9 +711,11 @@ const NativeLoanSimulator = ({
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
               <Text style={[fonts.bold, { color: 'black' }]}>
-                {formatNumber(Number(feesPercentage ?? 0) * 100)}%
+                {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%
               </Text>
-              {t('process:LOAN_DETAILS.ADMIN_FEE')}
+              {i18n.language === 'en'
+                ? ` ${t('process:LOAN_DETAILS.ADMIN_FEE')}.`
+                : '.'}
               {'\n'}
             </BaseText>
             <BaseText

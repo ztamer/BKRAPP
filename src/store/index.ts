@@ -6,20 +6,11 @@ import activeModules from './modules';
  * Creating the GlobalState (contains Store, Reducers, Sagas)
  */
 
-const middlewares = [
-  /* other middlewares */
-];
-if (__DEV__ && !process.env.JEST_WORKER_ID) {
-  const createDebugger = require('redux-flipper').default;
-  middlewares.push(createDebugger());
-}
-
 const globalState = MainModule.GlobalState.getInstance(
   globalApplicationContext,
   activeModules,
   null,
   null,
-  middlewares,
 );
 
 export default globalState;

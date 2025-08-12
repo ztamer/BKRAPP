@@ -87,7 +87,7 @@
     "WIDOWED": "Widowed"
   },
   "REGISTRATION_FORM": "Create an account",
-  "APPLICANT_DETAILS": "Loan request",
+  "APPLICANT_DETAILS": "financing request",
   "LOAN_ENHANCEMENT_DOCUMENTS": "Loan request",
   "CUSTOMER_ADDITIONAL_DETAILS_FORM": "Loan request",
   "CONGRATULATION_SCREEN_MOBILE": "Congratulations",
@@ -172,7 +172,7 @@
     "INVALID_AGE": {
       "title": "Sorry, we are unable to proceed with your financing request.",
       "body": {
-        "section1": "You are currently below the minimum age required to apply for a financing request. You can re-apply once you are {{minAge}} years old!"
+        "section1": "Thanks for your interest! Based on your age, you're not eligible to apply for financing."
       }
     },
     "blocked": {
@@ -346,7 +346,7 @@
   "PASSWORD_SUCCESS": "Password was updated successfully!",
   "EMAIL_SUCCESS": "Email was updated successfully!",
   "MOBILE_SUCCESS": "Mobile was updated successfully!",
-  "REQUEST_LOAN": "Request a loan",
+  "REQUEST_LOAN": "Request financing",
   "app_version_blocked": "Update Required",
   "app_version_blocked_description": "This version of the app is no longer supported, please update to the latest version to continue using Lime.",
   "Error": "Error",

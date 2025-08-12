@@ -9,6 +9,10 @@ export const governorateListSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.gervornateList;
 };
 
+export const filteredGovernorateListSelector = (state: any) => {
+  return state[LOOKUP_KEY_IN_STORE]?.filteredGovList;
+};
+
 export const offersListSelector = (state: any) => {
   return state[LOOKUP_KEY_IN_STORE]?.offers;
 };

@@ -6,8 +6,8 @@
   "Tenure_Label": "أحب اسدد المبلغ على",
   "Interest_Rate": "سعر الفائدة:",
   "Monthly_Rate": "القسط الشهري اللي هتدفعه",
-  "entity_not_found_title": "مش لاقي اللي بتدور عليه",
-  "entity_not_found_description": "اتواصل معانا وهنساعدك تلاقي اللي بتدور عليه.",
+  "entity_not_found_title": " مش لاقي اللي بتدور عليه؟",
+  "entity_not_found_description": "اتواصل معانا وهانلاقي حل للجهة اللي في بالك.",
   "entity_not_found_button_text": "اتصل بنا",
   "try_loan_title": "مش متأكد؟",
   "try_loan_description": "احسبها معانا واكتشف مرونة خطط السداد لدينا!",
@@ -20,7 +20,7 @@
   "mark_all_as_read": "تم قرأتها كلها",
   "unread": "غير مقروءة",
   "previous": "السابق",
-  "new_member_here": "عميل جديد لLime؟",
+  "new_member_here": "هل أنت عضو فى Lime؟",
   "new_member_description": "قدم على تمويل لفتح حسابك.",
   "apply_for_loan": "قدم على تمويل"
 }

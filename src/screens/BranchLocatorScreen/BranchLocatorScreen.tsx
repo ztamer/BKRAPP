@@ -111,7 +111,7 @@ const BranchLocatorScreen: FC<
   const selectAreaRef = useRef<BottomSheetModalMethods>(null);
 
   const governorateList = useSelector(
-    LookupModule.selectors.governorateListSelector,
+    LookupModule.selectors.filteredGovernorateListSelector,
   );
 
   const isLoading = useSelector(LookupModule.selectors.lookupLoadingSelector);
@@ -157,13 +157,7 @@ const BranchLocatorScreen: FC<
   };
 
   useEffect(() => {
-    dispatch(
-      LookupModule.actions.getGovernorateAction({
-        category: 'governorate_list',
-        name: 'governorates',
-        depth: 1,
-      }),
-    );
+    dispatch(LookupModule.actions.getFilteredGovernorateAction({}));
     getCurrentLocation();
   }, []);
 
@@ -179,8 +173,6 @@ const BranchLocatorScreen: FC<
   }, []);
 
   useEffect(() => {
-    if (governorate && governorate !== 'اخرى' && !area) return;
-
     fetchData(0, {
       openOnWeekend: openBranchesStatus,
       Lat: userLocation?.lat,
@@ -212,15 +204,14 @@ const BranchLocatorScreen: FC<
     }
   };
 
-  const citiesList = governorateList?.values?.map((gov: any) => {
+  const citiesList = governorateList?.map((gov: any) => {
     return {
-      key: gov?.key,
-      value: gov?.value,
-      /* eslint-disable @typescript-eslint/no-shadow */
-      areas: gov?.children?.content?.map((area: any) => {
+      key: gov?.city,
+      value: gov?.city,
+      areas: gov?.areas?.map((filteredArea: string) => {
         return {
-          key: area?.key,
-          value: area?.value,
+          key: filteredArea,
+          value: filteredArea,
         };
       }),
     };
@@ -511,13 +502,18 @@ const BranchLocatorScreen: FC<
               textAlign={'left'}>
               {t('help')}
             </BaseText>
-            <BaseText
-              variant={TextVariant.M}
-              textAlign={'left'}
-              color={'primary'}
-              style={[fonts.textUnderLine, fonts.bold]}>
-              {t('call')}
-            </BaseText>
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL(`tel:${17317}`).catch(console.error);
+              }}>
+              <BaseText
+                variant={TextVariant.M}
+                textAlign={'left'}
+                color={'primary'}
+                style={[fonts.textUnderLine, fonts.bold]}>
+                {t('call')}
+              </BaseText>
+            </TouchableOpacity>
           </View>
         </View>
       </View>

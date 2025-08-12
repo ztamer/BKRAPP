@@ -5,7 +5,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import './translations';
 import { Provider } from 'react-redux';
 import globalState from '@/store';
-import { initializeMMKVFlipper } from 'react-native-mmkv-flipper-plugin';
 import { useEffect } from 'react';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { sharedLocalStorage } from '@/localStorage';
@@ -21,11 +20,22 @@ import * as AppInfoService from '@/services/appInfo';
 import { ScrollProvider } from './store/ScrollContext';
 import Toast from 'react-native-toast-message';
 import SuccessToastProfileEdit from './screens/ProfileScreen/SuccessToastProfileEdit';
+import { LogBox } from 'react-native';
+
+// This is a workaround to suppress warning from react-native-render-html package
+if (__DEV__) {
+  const ignoreErrors = ['Support for defaultProps will be removed'];
+
+  const error = console.error;
+  console.error = (...arg) => {
+    for (const error of ignoreErrors) if (arg[0].includes(error)) return;
+    error(...arg);
+  };
+
+  LogBox.ignoreLogs(ignoreErrors);
+}
 
 export const storage = sharedLocalStorage;
-if (__DEV__) {
-  initializeMMKVFlipper({ default: storage });
-}
 
 LoggerService?.setLevel('error');
 

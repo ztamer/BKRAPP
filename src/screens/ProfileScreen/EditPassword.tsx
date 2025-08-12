@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
-import { TouchableWithoutFeedback, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { SafeScreen } from '@/components/template';
 import { UserProfileScreenProps } from '@/types/navigation';
@@ -136,7 +136,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
   }, [isOtpSuccess]);
 
   const renderEye: AccessoryRenderFunction = () => (
-    <TouchableWithoutFeedback
+    <TouchableOpacity
       hitSlop={{ top: 10, bottom: 10, right: 10, left: 10 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={togglePassword}>
@@ -159,7 +159,7 @@ const EditPassword: FC<UserProfileScreenProps<Pages.EDIT_PASSWORD>> = () => {
           </Animated.View>
         )}
       </View>
-    </TouchableWithoutFeedback>
+    </TouchableOpacity>
   );
   return (
     <SafeScreen title={t('change_password_title')} displayBackIcon>

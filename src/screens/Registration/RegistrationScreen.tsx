@@ -1,10 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@/theme';
 import {
   BottomSheetContainer,
@@ -21,7 +16,7 @@ import { AccessoryRenderFunction } from '@/components/atoms/TextInput/TextInput'
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
-import i18next from 'i18next/index';
+import i18next from 'i18next';
 import { TermsAndPoliciesModal } from '@/screens/Modals';
 import { EyeHiddenIcon, EyeIcon } from '@/components/atoms/Icons';
 import { useDispatch } from 'react-redux';
@@ -78,7 +73,7 @@ const RegistrationScreen = ({
     navigation.navigate(Pages.SCANNER_SCREEN);
   };
   const renderEye: AccessoryRenderFunction = () => (
-    <TouchableWithoutFeedback
+    <TouchableOpacity
       hitSlop={{ top: 20, bottom: 20, right: 20, left: 20 }}
       style={[layout.center, layout.itemsEnd, layout.z10]}
       onPress={togglePassword}>
@@ -101,7 +96,7 @@ const RegistrationScreen = ({
           </Animated.View>
         )}
       </View>
-    </TouchableWithoutFeedback>
+    </TouchableOpacity>
   );
   const { startKeyClockLogin } = useLoginScreenLogic();
   const handleAcceptTerms = () => {
@@ -149,6 +144,7 @@ const RegistrationScreen = ({
         <View
           style={[
             layout.row,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
             i18next.language === Languages.AR && layout.rowReverse,
           ]}>
           <CheckBox

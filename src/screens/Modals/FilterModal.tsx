@@ -148,7 +148,9 @@ const FilterModal = ({
 
   function extractDistinctArea() {
     // eslint-disable-next-line @typescript-eslint/no-shadow
-    const areas = universitiesList?.map(item => item.area);
+    const areas = universitiesList
+      ?.filter(item => selectedCities.includes(item.governorate))
+      .map(item => item.area);
     const distinctAreas = [...new Set(areas)].filter(
       area => area !== undefined && area !== '',
     );

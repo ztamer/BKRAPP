@@ -21,7 +21,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import FilterModal from '../../../screens/Modals/FilterModal';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import { FontFamilyTypeAR, FontFamilyTypeEN } from '@/enums/FontFamily';
@@ -109,7 +109,7 @@ function SafeScreen({
             {/* Left section - Flex 1 */}
             <View style={{ flex: 1 }}>
               {displayBackIcon ? (
-                <TouchableWithoutFeedback
+                <TouchableOpacity
                   style={[
                     gutters.marginTop_5,
                     gutters.marginLeft_10,
@@ -131,7 +131,7 @@ function SafeScreen({
                       width={moderateScale(20)}
                     />
                   )}
-                </TouchableWithoutFeedback>
+                </TouchableOpacity>
               ) : (
                 <View style={{ width: '25%' }} />
               )}
@@ -178,7 +178,7 @@ function SafeScreen({
                 />
               )}
               {displayCloseIcon && (
-                <TouchableWithoutFeedback
+                <TouchableOpacity
                   style={[
                     gutters.marginTop_5,
                     layout.justifyCenter,
@@ -195,7 +195,7 @@ function SafeScreen({
                     height={moderateScale(20)}
                     width={moderateScale(20)}
                   />
-                </TouchableWithoutFeedback>
+                </TouchableOpacity>
               )}
             </View>
           </View>
