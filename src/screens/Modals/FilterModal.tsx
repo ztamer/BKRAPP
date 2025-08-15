@@ -142,9 +142,7 @@ const FilterModal = ({
 
   function extractDistinctGovernorates() {
     const governorates = universitiesList?.map(item => item.governorate).filter(item => item !== '{}' && item !== undefined);
-    console.log('governorates', governorates)
     const distinctGovernorates = [...new Set(governorates)];
-    console.log('distinctGovernorates', distinctGovernorates)
     return distinctGovernorates;
   }
 
