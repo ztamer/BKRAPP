@@ -7,7 +7,6 @@ import DeviceInfo from 'react-native-device-info';
 import { isDeviceRooted } from 'react-native-detect-frida';
 import { Dispatch, SetStateAction } from 'react';
 import { LoggerService } from '@platform/rise-frontend-core';
-import { Alert } from 'react-native';
 
 const freeRaspConfig = {
   androidConfig: {
@@ -30,19 +29,16 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
         // Android & iOS
         privilegedAccess: () => {
           LoggerService.debug('privilegedAccess');
-          Alert.alert('privilegedAccess ')
           setIsJailBroken(true);
         },
         // Android & iOS
         debug: () => {
           LoggerService.debug('debug');
-            Alert.alert('debug ')
           setIsJailBroken(true);
         },
         // Android & iOS
         simulator: () => {
           LoggerService.debug('simulator');
-          Alert.alert('simulator ')
           setIsJailBroken(true);
         },
         // Android & iOS
@@ -62,13 +58,11 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
         // Android & iOS
         hooks: () => {
           LoggerService.debug('hooks');
-          Alert.alert('hooks ')
           setIsJailBroken(true);
         },
         // Android & iOS
         deviceBinding: () => {
           LoggerService.debug('deviceBinding');
-           Alert.alert('deviceBinding ')
           setIsJailBroken(true);
         },
         // iOS only
@@ -80,19 +74,16 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
         // Android only
         obfuscationIssues: () => {
           LoggerService.debug('obfuscationIssues');
-           Alert.alert('obfuscationIssues ')
           setIsJailBroken(true);
         },
         // Android only
         devMode: () => {
           LoggerService.debug('devMode');
-           Alert.alert('devMode ')
           setIsJailBroken(true);
         },
         // Android only
         adbEnabled: () => {
           LoggerService.debug('adbEnabled');
-           Alert.alert('adbEnabled ')
           setIsJailBroken(true);
         },
       };
