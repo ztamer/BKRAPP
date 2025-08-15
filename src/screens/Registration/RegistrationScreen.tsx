@@ -144,6 +144,7 @@ const RegistrationScreen = ({
         <View
           style={[
             layout.row,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
             i18next.language === Languages.AR && layout.rowReverse,
           ]}>
           <CheckBox
