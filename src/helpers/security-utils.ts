@@ -66,10 +66,11 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           setIsJailBroken(true);
         },
         // iOS only
-        deviceID: () => {
-          LoggerService.debug('deviceID');
-          setIsJailBroken(true);
-        },
+        // deviceID: () => {
+        //   LoggerService.debug('deviceID');
+        //    Alert.alert('deviceID ')
+        //   setIsJailBroken(true);
+        // },
         // Android only
         obfuscationIssues: () => {
           LoggerService.debug('obfuscationIssues');
