@@ -141,7 +141,9 @@ const FilterModal = ({
   };
 
   function extractDistinctGovernorates() {
-    const governorates = universitiesList?.map(item => item.governorate);
+    const governorates = universitiesList
+      ?.map(item => item.governorate)
+      .filter(item => item !== '{}' && item !== undefined);
     const distinctGovernorates = [...new Set(governorates)];
     return distinctGovernorates;
   }
@@ -313,7 +315,7 @@ const FilterModal = ({
               return null;
             })}
 
-          {showMoreLengthCity < areas.length - 1 ? (
+          {showMoreLengthCity < cities.length - 1 ? (
             <TouchableOpacity
               style={[
                 gutters.marginHorizontal_14,

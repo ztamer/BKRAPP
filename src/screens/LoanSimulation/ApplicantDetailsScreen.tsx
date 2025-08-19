@@ -377,7 +377,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               variant={TextVariant.XM}
               color={'gray500'}
               weight={TextWeight.Regular}>
-              {t('Last Year School Name')}
+              {t('What school or university did the student attend last year?')}
             </BaseText>
           </View>
 
@@ -459,7 +459,9 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                   variant={TextVariant.XM}
                   color={'gray500'}
                   weight={TextWeight.Regular}>
-                  {t('Last Education Level')}
+                  {t(
+                    'What grade or academic year was the student in last year?',
+                  )}
                 </BaseText>
               </View>
 

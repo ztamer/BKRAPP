@@ -88,7 +88,8 @@ const BestDealsSection: FC<CheckNowProps> = ({
                 layout.fullHeight,
                 layout.absolute,
                 layout.top0,
-                layout.right0,
+                isRTL ? layout.left0 : layout.right0,
+                isRTL && { transform: [{ scaleX: -1 }] },
               ]}
             />
             <View
@@ -221,14 +222,11 @@ const BestDealsSection: FC<CheckNowProps> = ({
               transform: isRTL ? [{ scaleX: -1 }] : [{ scaleX: 1 }],
             }}
             onScrollEnd={index => {
-              if (offersList.length <= 2) {
-                setProgressIndex(index);
-              } else {
-                setProgressIndex(
-                  // eslint-disable-next-line no-nested-ternary
-                  index === 0 ? 0 : index === offersList.length - 1 ? 2 : 1,
-                );
-              }
+              const safeIndex = Math.max(
+                0,
+                Math.min(index, (offersList?.length ?? 1) - 1),
+              );
+              setProgressIndex(safeIndex);
             }}
             onProgressChange={(_, absoluteProgress) => {
               progressValue.value = absoluteProgress;

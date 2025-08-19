@@ -2,9 +2,17 @@ import { BaseText } from '@/components/atoms';
 import { TextVariant } from '@/components/atoms/BaseText/BaseText';
 import { useTheme } from '@/theme';
 import { View } from 'react-native';
+import { useEffect } from 'react';
+import LottieSplashScreen from 'react-native-lottie-splash-screen';
 
 const JailBreakScreen = () => {
   const { backgrounds, layout, gutters } = useTheme();
+
+  useEffect(() => {
+    LottieSplashScreen.hide();
+  }, []);
+
+  
 
   return (
     <View
