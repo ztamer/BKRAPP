@@ -3813,10 +3813,10 @@
     "@urql/core" ">=2.3.1"
     wonka "^4.0.14"
 
-"@valifysolutions/react-native-vidvliveness@1.5.9":
-  version "1.5.9"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.5.9.tgz#486aa971c403784cf6c4a52f15dd3e6da5a36d84"
-  integrity sha512-S+si+CFR0PvUUVl0JtuEvT3qFIu54S7GAd32vzYlYXLdWJFKpRfiGo+I0184b86vjPMNwUNy0r8ABkdqQ73LRg==
+"@valifysolutions/react-native-vidvliveness@3.3.0":
+  version "3.3.0"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-3.3.0.tgz#3b52ba6b624fea381212b378a682cd6a37e8c10d"
+  integrity sha512-/UchARat37EbDAxCudo4jN1na7vFlTAF/QKPVF2qtVIjrBU5SGIw6irJRID1noMrQ772zilhWgGgzaF5TPI3Ew==
 
 "@valifysolutions/react-native-vidvocr@3.2.5":
   version "3.2.5"
