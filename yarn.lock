@@ -3813,15 +3813,15 @@
     "@urql/core" ">=2.3.1"
     wonka "^4.0.14"
 
-"@valifysolutions/react-native-vidvliveness@1.5.6":
-  version "1.5.6"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.5.6.tgz#b32682c6c7a3213eb3c28470a7a855dc103b5ac0"
-  integrity sha512-u2X3EqbQzNvGrrHS/SyjEvSF9NmYIKwn7uZvF8zVNgalEHP38rn4Jt6SzI6LuSlobqF0cjFbYPhhUwcwDbObsg==
+"@valifysolutions/react-native-vidvliveness@1.5.9":
+  version "1.5.9"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvliveness/-/react-native-vidvliveness-1.5.9.tgz#486aa971c403784cf6c4a52f15dd3e6da5a36d84"
+  integrity sha512-S+si+CFR0PvUUVl0JtuEvT3qFIu54S7GAd32vzYlYXLdWJFKpRfiGo+I0184b86vjPMNwUNy0r8ABkdqQ73LRg==
 
-"@valifysolutions/react-native-vidvocr@3.1.10":
-  version "3.1.10"
-  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.1.10.tgz#ad84855f4404a87c66ba5a4079f09e59653eac4b"
-  integrity sha512-Fqq/2AELyLriovcnQTpsCoaP8FlBnPCRgJsR5FFTGzBIRJ/huOW3Q4By2YZ6EmTj1hFsRPUwIikER0DV3RhiLw==
+"@valifysolutions/react-native-vidvocr@3.2.5":
+  version "3.2.5"
+  resolved "https://repos.proxym-group.net/repository/npm-group/@valifysolutions/react-native-vidvocr/-/react-native-vidvocr-3.2.5.tgz#5732ced7055d503a6f5bb6cea25c5bca9b419b44"
+  integrity sha512-EyBF6s/c16LH+elRqyNVv9DOCgSriipldG8oWlhwWRMF7NL5WP77f1RpLat+80JlxtTskJp0+EUioloRsWTlGQ==
 
 "@xmldom/xmldom@^0.8.8":
   version "0.8.10"
