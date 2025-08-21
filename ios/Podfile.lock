@@ -95,9 +95,9 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - MMKV (2.2.2):
-    - MMKVCore (~> 2.2.2)
-  - MMKVCore (2.2.2)
+  - MMKV (2.2.3):
+    - MMKVCore (~> 2.2.3)
+  - MMKVCore (2.2.3)
   - OneSignalXCFramework (5.2.14):
     - OneSignalXCFramework/OneSignalComplete (= 5.2.14)
   - OneSignalXCFramework/OneSignal (5.2.14):
@@ -1462,12 +1462,12 @@ PODS:
   - react-native-screenguard (1.0.0):
     - React-Core
     - SDWebImage (~> 5.11.1)
-  - react-native-vidvliveness (1.5.6):
+  - react-native-vidvliveness (3.3.0):
     - React-Core
-    - VIDVLiveness (= 3.1.2)
-  - react-native-vidvocr (3.1.10):
+    - VIDVLiveness (= 3.3.0)
+  - react-native-vidvocr (3.2.5):
     - React-Core
-    - VIDVOCR (= 3.1.5)
+    - VIDVOCR (= 3.3.0)
   - react-native-webview (13.15.0):
     - DoubleConversion
     - glog
@@ -1866,8 +1866,8 @@ PODS:
   - SocketRocket (0.7.0)
   - TouchID (4.4.1):
     - React
-  - VIDVLiveness (3.1.2)
-  - VIDVOCR (3.1.5)
+  - VIDVLiveness (3.3.0)
+  - VIDVOCR (3.3.0)
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -2236,8 +2236,8 @@ SPEC CHECKSUMS:
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   lottie-ios: e047b1d2e6239b787cc5e9755b988869cf190494
   lottie-react-native: 57ceed3e7677c0803817746b2bd24c3aaa3acb79
-  MMKV: b4802ebd5a7c68fc0c4a5ccb4926fbdfb62d68e0
-  MMKVCore: a255341a3746955f50da2ad9121b18cb2b346e61
+  MMKV: 941e8774da0e6fdf12c6b3fcc833ca687ae5a42d
+  MMKVCore: 6d5cc1bacce539f4c974985dfe646fb65a5d27d2
   OneSignalXCFramework: 7112f3e89563e41ebc23fe807788f11985ac541c
   RCT-Folly: 34124ae2e667a0e5f0ea378db071d27548124321
   RCTDeprecation: 726d24248aeab6d7180dac71a936bbca6a994ed1
@@ -2281,8 +2281,8 @@ SPEC CHECKSUMS:
   react-native-restart: 0bc732f4461709022a742bb29bcccf6bbc5b4863
   react-native-safe-area-context: 758e894ca5a9bd1868d2a9cfbca7326a2b6bf9dc
   react-native-screenguard: 82437eeb0086a90b5e5d7e54130bb04fb406373e
-  react-native-vidvliveness: 6d0073cc8850f005417c628c2f645635a6ba266f
-  react-native-vidvocr: e95922511a53bc6b91baa7744a4856bd2fd163e3
+  react-native-vidvliveness: 1db98dc586eb30f286439403fa68654893639fe7
+  react-native-vidvocr: 6c9adf57111f42b0e3b2f73dc0e29239b5dcea78
   react-native-webview: 2804ffc295cd86df10ee450fc8b674aa69ff9c57
   react-native-worklets-core: a17de549cf8c626b325065b1a79f58d736a620b2
   React-nativeconfig: 8c83d992b9cc7d75b5abe262069eaeea4349f794
@@ -2325,8 +2325,8 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: abac6f5de4d4d62d24e11868d7a2f427e0ef940d
   TouchID: 6d9af299007675845fe9e23bd2701f4354613366
-  VIDVLiveness: 7f1c60191ee35c60d064fbf14e407955f3c809f8
-  VIDVOCR: 7fdb7dfd09dbffedc3fe44327b121db74c923917
+  VIDVLiveness: 22d08f83b7acafa6e4bc15bc13314efdcb596cdb
+  VIDVOCR: 2e71005ab3aa310f56751bd817afc0bd7681462d
   Yoga: 055f92ad73f8c8600a93f0e25ac0b2344c3b07e6
 
 PODFILE CHECKSUM: 6fde5197a66bcf4e2ba8f1161333a1e57322ab06

@@ -129,15 +129,16 @@ const configureJailBreak = async () => {
       isJailBroken = true;
     }
     //frida: is this device JailBroken on iOS/Android? (SU EXISTS,SUPERUSER APK,SU BINARY,BUSYBOX BINARY,XPOSED)
-    const fridaJailBreakReslt: RootCheckResult = await isDeviceRooted();
+    // Temporary comment this to avoid false positives;
+    // const fridaJailBreakReslt: RootCheckResult = await isDeviceRooted();
 
-    if (
-      fridaJailBreakReslt.isRooted ||
-      fridaJailBreakReslt.checkStatus.some(feature => feature.state)
-    ) {
-      LoggerService.debug('Frida: isDeviceRooted');
-      isJailBroken = true;
-    }
+    // if (
+    //   fridaJailBreakReslt.isRooted ||
+    //   fridaJailBreakReslt.checkStatus.some(feature => feature.state)
+    // ) {
+    //   LoggerService.debug('Frida: isDeviceRooted');
+    //   isJailBroken = true;
+    // }
     // is thre any suspicious installed applications
     if (JailMonkey.hookDetected()) {
       LoggerService.debug('JailMonkey: hookDetected');
