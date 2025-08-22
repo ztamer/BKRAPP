@@ -140,6 +140,9 @@ export const useValifyOCR = (cb: () => void) => {
         access_token: authToken,
         facematch_ocr_transactionId:
           response.nameValuePairs.ocrResult?.ocrResult.transactionIdFront,
+        liveness_number_of_instructions: '3',
+        enable_close_eyes: false,
+        enable_smile: false,
       })
         .then((faceMatchResponse: string) => {
           const parsedFaceMatchResponse: LivenessRootResponse =
@@ -223,10 +226,9 @@ export const useValifyOCR = (cb: () => void) => {
               response.nameValuePairs.ocrResult?.ocrResult?.transactionIdFront
             ) {
               if (env.ENABLE_FACE_MATCH) {
-                const delay = Platform.OS === 'ios' ? 400 : 0;
                 setTimeout(() => {
                   handleFaceMatchingAction(response);
-                }, delay);
+                }, 400);
                 dispatch(successGetScanDataAction(response));
               } else {
                 dispatch(successGetScanDataAction(response));
