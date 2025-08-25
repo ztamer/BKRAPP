@@ -90,6 +90,7 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
 
 const configureScreenShotAndroid = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
+  if (Config.DISABLE_SCREENSHOT_PROTECTION === 'true') return; 
   if (isIOS) return;
 
   FlagSecure.activate();
@@ -97,6 +98,7 @@ const configureScreenShotAndroid = () => {
 
 const configureScreenShotIOS = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
+  if (Config.DISABLE_SCREENSHOT_PROTECTION === 'true') return; 
   if (!isIOS) return;
 
   ScreenGuardModule.register({
