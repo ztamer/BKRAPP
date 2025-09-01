@@ -35,6 +35,7 @@ import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet
 import RequestDetailsAccordion from './RequestDetailsAccordion';
 import { LoanRequest } from '@/types/schemas/loan';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { formatNumber } from '@/helpers/utils';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -67,6 +68,7 @@ export default function RequestDetailsLimeBranch({
         style={[
           styles.buttonContainer,
           gutters.marginHorizontal_20,
+          isRTL && layout.rowReverse,
           {
             backgroundColor: '#F8EBDC',
             paddingVertical: 10,
@@ -100,9 +102,9 @@ export default function RequestDetailsLimeBranch({
             </Text>
           </View>
 
-          <View style={[layout.row, { marginTop: -5 }]}>
+          <View style={[isRTL ? layout.rowReverse : layout.row, { marginTop: -5 }]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              {amount}
+              {formatNumber(amountApplied)}
               <Text style={[fonts.size_20, fonts.bold]}> {t('loan:EGP')}</Text>
             </Text>
 
@@ -112,12 +114,19 @@ export default function RequestDetailsLimeBranch({
               style={[
                 {
                   position: 'absolute',
-                  right: moderateScale(-15),
                   top: moderateScale(-20),
                   height: 80,
                   width: 100,
                   zIndex: -99,
                 },
+                isRTL
+                  ? {
+                      left: moderateScale(-15), 
+                      transform: [{ scaleX: -1 }],
+                    }
+                  : {
+                      right: moderateScale(-15), 
+                    },
               ]}
             />
           </View>

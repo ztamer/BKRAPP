@@ -329,7 +329,11 @@ const BranchLocatorScreen: FC<
                     color: getStatusColor(item.status),
                   },
                 ]}>
-                {item.status?.toLocaleLowerCase()}
+                 {i18next.language === 'ar' && item.status?.toLocaleLowerCase() === 'opened'
+                    ? 'مفتوح'
+                    : i18next.language === 'ar' && item.status?.toLocaleLowerCase() === 'closed'
+                    ? 'مغلق'
+                    : item.status?.toLocaleLowerCase()}
               </BaseText>
             </View>
           </View>

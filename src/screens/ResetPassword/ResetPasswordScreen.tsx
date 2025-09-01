@@ -75,7 +75,6 @@ function ResetPasswordScreen({
       customBackAction={() => {
         navigation.goBack();
       }}>
-      <TouchableOpacity onPress={Keyboard.dismiss}>
         <View
           style={[
             layout.flex_1,
@@ -142,7 +141,6 @@ function ResetPasswordScreen({
             />
           </View>
         </View>
-      </TouchableOpacity>
     </SafeScreen>
   );
 }

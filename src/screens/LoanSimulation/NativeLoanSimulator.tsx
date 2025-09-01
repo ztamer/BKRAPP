@@ -106,6 +106,9 @@ const NativeLoanSimulator = ({
   useEffect(() => {
     dispatch(getCalculatorConfigAction('EDUCATION_LOAN'));
   }, []);
+  
+  const toEnglishDigits = (str: string) =>
+    str.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 
   const formatAmount = (amount: number) => {
     const formatter = new Intl.NumberFormat('en-US', {
@@ -466,10 +469,10 @@ const NativeLoanSimulator = ({
                     ellipsizeMode={'tail'}
                     style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {displayedAmount
-                      ? formatAmount(
+                      ? formatNumber(
                           Number(Math.round(displayedAmount ?? 0).toFixed(2)),
                         )
-                      : 0}
+                      : formatNumber(0)}
                   </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {t('loan:EGP')}
@@ -486,7 +489,7 @@ const NativeLoanSimulator = ({
                     numberOfLines={1}
                     ellipsizeMode={'tail'}
                     style={[fonts.size_16, fonts.textDark, fonts.bold]}>
-                    {formatAmount(
+                    {formatNumber(
                       Number(
                         Math.round(
                           toNumber(resultSet?.['FEES_AMT']) || 0,
@@ -512,29 +515,37 @@ const NativeLoanSimulator = ({
                   />
                 }>
                 <>
-                  <Text
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}
-                    style={[
-                      fonts.size_16,
-                      { color: '#2C2C2C' },
-                      !isRTL && { marginLeft: 'auto' },
-                      fonts.bold,
-                    ]}>
-                    {Number.isNaN(
-                      (requestedAmount ?? 0) +
-                        (Number(resultSet?.['FEES_AMT']) || 0),
-                    )
-                      ? 0
-                      : formatAmount(
-                          Math.round(
-                            toNumber(
-                              (requestedAmount ?? 0) +
-                                Number(resultSet?.['FEES_AMT']),
-                            ),
-                          ) ?? 0,
-                        )}
-                  </Text>
+              <Text
+                numberOfLines={1}
+                ellipsizeMode={'tail'}
+                style={[
+                  fonts.size_16,
+                  { color: '#2C2C2C' },
+                  !isRTL && { marginLeft: 'auto' },
+                  fonts.bold,
+                ]}>
+                {Number.isNaN(
+                  (requestedAmount ?? 0) +
+                    (Number(
+                      typeof resultSet?.['FEES_AMT'] === 'string'
+                        ? toEnglishDigits(resultSet?.['FEES_AMT'])
+                        : resultSet?.['FEES_AMT'] ?? 0
+                    ) || 0)
+                )
+                  ? formatNumber(0)
+                  : formatNumber(
+                      Math.round(
+                        toNumber(
+                          (requestedAmount ?? 0) +
+                            Number(
+                              typeof resultSet?.['FEES_AMT'] === 'string'
+                                ? toEnglishDigits(resultSet?.['FEES_AMT'])
+                                : resultSet?.['FEES_AMT'] ?? 0
+                            )
+                        )
+                      ) ?? 0
+                    )}
+              </Text>
                   <Text style={[fonts.size_16, fonts.textDark, fonts.bold]}>
                     {t('loan:EGP')}
                   </Text>
@@ -591,7 +602,7 @@ const NativeLoanSimulator = ({
                         fonts.bold,
                         fonts.textLeft,
                       ]}>
-                      {formatAmount(
+                      {formatNumber(
                         Math.round(
                           Number.isNaN(
                             toNumber(resultSet?.['Education Simulator']),
@@ -710,12 +721,24 @@ const NativeLoanSimulator = ({
             <BaseText
               style={[fonts.size_16, fonts.gray500, { lineHeight: 24 }]}>
               {t('process:LOAN_DETAILS.AMOUNT_ADJUSTED')}
-              <Text style={[fonts.bold, { color: 'black' }]}>
-                {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%
-              </Text>
-              {i18n.language === 'en'
-                ? ` ${t('process:LOAN_DETAILS.ADMIN_FEE')}.`
-                : '.'}
+             {i18n.language === 'en' ? (
+                  <>
+                    {' '}{t('process:LOAN_DETAILS.ADMIN_FEES')}
+                    <Text>
+                      {'('}
+                      {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%
+                      {').'}
+                    </Text>
+                  </>
+                ) : (
+                  <> <Text>
+                      {'('}
+                      {formatNumberStandard(Number(feesPercentage ?? 0) * 100)}%
+                      {')'}
+                    </Text>
+                 { '.'} 
+                 </>
+                )}
               {'\n'}
             </BaseText>
             <BaseText

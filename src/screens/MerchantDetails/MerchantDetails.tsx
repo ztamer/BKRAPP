@@ -15,7 +15,7 @@ import { SafeScreen } from '@/components/template';
 import { Languages } from '@/enums/Languages';
 import { Pages } from '@/enums/Pages';
 import { Dim, moderateScale } from '@/helpers/dim';
-import { formatCurrency, isIOS } from '@/helpers/utils';
+import { formatCurrency, formatNumber, isIOS } from '@/helpers/utils';
 import { MerchantModule } from '@/store/localStore';
 import { setSelectedMerchantAction } from '@/store/localStore/merchantStore/action';
 import { getMerchantLoaderSelector } from '@/store/localStore/merchantStore/selectors';
@@ -344,18 +344,24 @@ const MerchantDetailsScreen: FC<
     },
     {
       label: t('common:merchantDetailsTab.numberOfStudents'),
-      description: merchantBranchDetails?.studentNumber,
+      description: formatNumber(Number(merchantBranchDetails?.studentNumber ?? 0)),
     },
     {
       label: t('common:merchantDetailsTab.annualFees'),
-      description: `EGP ${
-        new Intl.NumberFormat('EGP')
-          .format(merchantBranchDetails?.minimumFees ?? 0)
-          .replaceAll(' ', ',') ?? 0
-      } to EGP ${
-        new Intl.NumberFormat('EGP')
-          .format(merchantBranchDetails?.maximumFees ?? 0)
-          .replaceAll(' ', ',') ?? 0
+      description: `${
+        new Intl.NumberFormat(i18next.language === 'ar' ? 'ar' : 'en', {
+          style: 'currency',
+          currency: 'EGP',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        }).format(merchantBranchDetails?.minimumFees ?? 0)
+      } ${t('loan:to')}${
+        new Intl.NumberFormat(i18next.language === 'ar' ? 'ar' : 'en', {
+          style: 'currency',
+          currency: 'EGP',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        }).format(merchantBranchDetails?.maximumFees ?? 0)
       }`,
       expand: true,
     },
@@ -363,7 +369,7 @@ const MerchantDetailsScreen: FC<
       label: t('common:merchantDetailsTab.admissionStartDate'),
       description: merchantBranchDetails?.admissionStartDate
         ? new Date(merchantBranchDetails?.admissionStartDate).toLocaleString(
-            'en-US',
+            i18next.language === 'ar' ? 'ar' : 'en',
             {
               month: 'long',
               year: 'numeric',
@@ -704,7 +710,7 @@ const MerchantDetailsScreen: FC<
                   },
                   isRTL && layout.rowReverse,
                 ]}>
-                <View style={isRTL && { flex: 1 }}>
+                <View style={{ flex: 1 }}>
                   <BaseText
                     weight={TextWeight.Regular}
                     style={{

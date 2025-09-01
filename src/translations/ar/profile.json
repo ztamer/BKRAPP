@@ -5,8 +5,8 @@
   "card_payment_description": "إدارة البطاقات المحفوظة",
   "support": "الدعم",
   "frequently_asked": "اسئلة متكررة",
-  "how_it_works": "كيف تعمل",
-  "branch_locator": "تحديد موقع الفرع",
+  "how_it_works": "إزاي تقدم",
+  "branch_locator": "فروعنا",
   "payment_methods": "طرق الدفع",
   "terms_and_conditions": "الشروط والأحكام",
   "personal_infos_params_description": "قم بتحديث معلوماتك الشخصية وإجراء أي تعديلات ضرورية.",
@@ -16,7 +16,7 @@
   "work_info": "معلومات العمل",
   "number_of_children": "عدد الأولاد",
   "number_children": "{{x}} طفل",
-  "biometric_id": "أمن الهوية البيومترية",
+  "biometric_id": "تفعيل الوجه أو البصمة",
   "uploaded_documents": "المستندات التي تم تحميلها",
   "payment_cards": "بطاقات الدفع",
   "phone_number_label": "أدخل رقم الموبايل الجديد",
@@ -51,10 +51,10 @@
     }
   },
   "not_signed_in": {
-    "title": "ملفي الشخصي",
+    "title":"حسابي الشخصي",
     "description": "لم يتم تسجيل دخولك حاليًا.",
-    "already_member": "هل أنت عضو فى Lime ؟",
-    "login_into_account": "سجل الدخول لحسابك.",
+    "already_member": "سجلت مع Lime قبل كده؟",
+    "login_into_account": "ادخل على حسابك.",
     "login_button": "تسجيل الدخول"
   }
 }

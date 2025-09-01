@@ -24,7 +24,7 @@ import {
   TextStyle,
   View,
 } from 'react-native';
-import { clamp } from '@/helpers/utils';
+import { clamp, formatNumber } from '@/helpers/utils';
 import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import { Period } from '@/enums/TimeZoneUnit';
@@ -249,7 +249,7 @@ const Slider = ({
               fonts.bold,
               fonts.textLeft,
             ]}>
-            {[currentValue, t('LOAN_DETAILS.MONTHS')].join(' ')}
+            {[formatNumber(currentValue), t('LOAN_DETAILS.MONTHS')].join(' ')}
           </Text>
         </View>
       )}
@@ -289,11 +289,11 @@ const Slider = ({
         <View style={[layout.row, layout.justifyBetween, gutters.marginTop_12]}>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[min ?? '', minLabel].join(' ')}
+            {[formatNumber(min) ?? '', minLabel].join(' ')}
           </Text>
           <Text
             style={[fonts.size_16, fonts.textLeft, labelStyle, fonts.regular]}>
-            {[max ?? '', maxLabel].join(' ')}
+            {[formatNumber(max) ?? '', maxLabel].join(' ')}
           </Text>
         </View>
       )}

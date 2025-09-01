@@ -33,7 +33,7 @@ const PaymentMethodsScreen = ({
       <ScrollView style={[layout.flex_1]} showsVerticalScrollIndicator={false}>
         <View style={[gutters.marginBottom_80]}>
           <View
-            style={[gutters.paddingHorizontal_20, isRTL && layout.rowReverse]}>
+            style={[gutters.paddingHorizontal_20, layout.col]}>
             <IllustratedCardItem
               key={'payment'}
               title={t('payment:pay_wth_card')}

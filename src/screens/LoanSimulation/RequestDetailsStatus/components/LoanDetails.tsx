@@ -6,7 +6,7 @@ import {
   I18nManager,
 } from 'react-native';
 import React, { ReactNode, useRef } from 'react';
-import { formatCurrency } from '@/helpers/utils';
+import { formatCurrency, formatNumber } from '@/helpers/utils';
 import { useSelector } from 'react-redux';
 import {
   getCalculatorSelector,
@@ -85,7 +85,7 @@ export default function LoanDetailsItem({
               {t('LOAN_DETAILS.REQUESTED_LOAN_AMOUNT')}
             </Text>
             <Text style={styles.value}>
-              {formatCurrency(amountApplied, true)} EGP
+              {formatCurrency(amountApplied, true)} {t('loan:EGP')}
             </Text>
           </View>
 
@@ -94,7 +94,7 @@ export default function LoanDetailsItem({
               {t('LOAN_DETAILS.ADMIN_FEE')} ({parsedFee}%)
             </Text>
             <Text style={styles.value}>
-              {formatCurrency(adminFeesAmount, true)} EGP
+              {formatCurrency(adminFeesAmount, true)} {t('loan:EGP')}
             </Text>
           </View>
 
@@ -117,7 +117,7 @@ export default function LoanDetailsItem({
               </TouchableOpacity>
             </View>
             <Text style={styles.valueDetails}>
-              {formatCurrency(adminFeesAmount + amountApplied, true)} EGP
+              {formatCurrency(adminFeesAmount + amountApplied, true)} {t('loan:EGP')}
             </Text>
           </View>
 
@@ -140,7 +140,7 @@ export default function LoanDetailsItem({
               </TouchableOpacity>
             </View>
             <Text style={styles.valueDetails}>
-              {(interestRate * 100).toFixed(0)}%
+              {formatNumber(interestRate * 100)}%
             </Text>
           </View>
 
@@ -149,7 +149,7 @@ export default function LoanDetailsItem({
               {t('LOAN_DETAILS.LOAN_DURATION')}
             </Text>
             <Text style={styles.valueDetails}>
-              {tenorApplied} {t('LOAN_DETAILS.MONTHS')}
+              {formatNumber(tenorApplied)} {t('LOAN_DETAILS.MONTHS')}
             </Text>
           </View>
 
@@ -158,7 +158,7 @@ export default function LoanDetailsItem({
               {t('LOAN_DETAILS.MONTHLY_INSTALMENT')}
             </Text>
             <Text style={styles.valueDetails}>
-              {formatCurrency(expectedInstallment, true)} EGP
+              {formatCurrency(expectedInstallment, true)} {t('loan:EGP')}
             </Text>
           </View>
         </View>
