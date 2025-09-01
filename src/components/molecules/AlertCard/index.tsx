@@ -112,7 +112,7 @@ const AlertCard: FC<AlertCardProps> = ({
             gutters.columnGap_10,
             {
               flexDirection: isRTL ? 'row-reverse' : 'row',
-              maxWidth: '90%',
+              maxWidth: isRTL ? '100%' : '90%',
             },
           ]}>
           <Icon

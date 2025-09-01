@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next'; // Import i18n hook
+import i18next from 'i18next';
 import { getLoanRequestSelector } from '@/store/localStore/loanStore/selectors';
 import { useTheme } from '@/theme';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
@@ -38,8 +39,9 @@ const RequestDetailsItem = ({
 
     const options: any = { day: 'numeric', month: 'short', year: 'numeric' };
 
-    //eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const formattedDate = dateObject?.toLocaleDateString('en-US', options);
+    // Use i18next.language for locale
+    const locale = (typeof i18next !== 'undefined' && i18next.language === 'ar') ? 'ar-EG' : 'en-US';
+    const formattedDate = dateObject?.toLocaleDateString(locale, options);
 
     return formattedDate;
   };

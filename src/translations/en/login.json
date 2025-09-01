@@ -92,7 +92,7 @@
   "ResetPasswordScreen": {
     "title": "Forgot Password",
     "input_title": "Enter registered mobile number",
-    "input_hint": "Enter your mobile number",
+    "input_hint": "Login",
     "input_description": "An OTP will be sent to your number to reset your password.",
     "button_title": "Send OTP",
     "mobile_number_validation": "Mobile number must be 11 digits that starts with 01",

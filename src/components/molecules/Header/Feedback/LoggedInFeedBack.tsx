@@ -66,7 +66,7 @@ const LoggedInFeedBack = () => {
                   void submitForm();
                 }}
                 isLoading={isSubmittingForm}
-                label={t('common:Done')}
+                label={t('common:DONE_FEEDBACK')}
                 style={[
                   gutters.marginTop_24,
                   gutters.marginBottom_16,

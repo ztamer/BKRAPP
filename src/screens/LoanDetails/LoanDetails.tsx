@@ -159,6 +159,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     layout.row,
                     gutters.columnGap_5,
                     layout.justifyBetween,
+                    gutters.marginHorizontal_10
                   ]}>
                   <View
                     style={{
@@ -196,6 +197,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                       alignItems: 'flex-end',
                       columnGap: 5,
                       marginTop: 5,
+                      marginHorizontal: 10,
                     }}>
                     <Text
                       style={{
@@ -230,6 +232,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                 style={[
                   isRTL ? layout.rowReverse : layout.row,
                   layout.justifyBetween,
+                  gutters.paddingHorizontal_10,
                 ]}>
                 <View>
                   <BaseText
@@ -278,7 +281,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                   style={[
                     { width: moderateScale(100), marginRight: -20 },
                     layout.absolute,
-                    layout.right0,
+                    isRTL ? layout.left0 : layout.right0,
                     isRTL && { transform: [{ scaleX: -1 }] },
                   ]}
                 />

@@ -44,17 +44,17 @@
     "Cancel": "الإلغاء",
     "Reset": "الإلغاء",
     "NewPassword": "كلمة مرور جديدة",
-    "ConfirmPassword": "تأكيد كلمة المرور",
+    "ConfirmPassword": "تأكيد كلمة السر",
     "Forgot_CustomerNumberSchema": "يجب أن يتكون من أرقام فقط",
     "Forgot_ConfirmPasswordSchema": "يجب أن يكون متطابقا"
   },
   "LoginScreen": {
     "Login_title": "تسجيل الدخول للمتابعة",
-    "Login_btn": "تسجيل الدخول",
+    "Login_btn": "دخول",
     "Login_sub_title": "مرحبًا بعودتك",
     "Login_UserName_Input": "اسم المستخدم",
     "Login_Password_Input": "كلمه السر",
-    "Login_ForgetPassword_Text": "نسيت كلمة المرور؟",
+    "Login_ForgetPassword_Text": "نسيت كلمة السر؟",
     "Login_RememberMe_Text": "تذكرنى",
     "EnterOTP": "أدخل رمز OTP الخاص بك"
   },
@@ -101,7 +101,7 @@
   "ResetPasswordScreen": {
     "title": "نسيت كلمة السر",
     "input_title": "أدخل رقم الموبايل المسجل",
-    "input_hint": "أدخل رقم جوالك",
+    "input_hint": "ادخل رقم الموبيل",
     "input_description": "هانبعتلك كلمة السر لمرة واحدة (OTP) إلى رقمك لإعادة تعيين كلمة السر الخاصة بك.",
     "button_title": "إرسال كلمة السر لمرة واحدة (OTP)",
     "mobile_number_validation": "يجب أن يكون رقم الجوال 11 رقمًا يبدأ بـ 01",
