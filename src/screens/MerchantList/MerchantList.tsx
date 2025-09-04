@@ -16,6 +16,7 @@ import { moderateScale } from '@/helpers/dim';
 import {
   getMerchantCurrentPageAction,
   getMerchantCurriculumAction,
+  getMerchantLocationsAction,
   getUniversitiesAction,
   resetUniversitiesAction,
   setSelectedMerchantTypeAction,
@@ -24,6 +25,7 @@ import {
   getMerchantLoaderSelector,
   selectMerchantCurriculumList,
   selectMerchantList,
+  selectMerchantLocations,
   selectMerchantPage,
   selectMerchantSelectedType,
 } from '@/store/localStore/merchantStore/selectors';
@@ -258,6 +260,12 @@ const MerchantList = ({
       setMerchantFilterState([]);
     }
   }, [universitiesList?.length]);
+
+    useEffect(() => {
+      if (merchantCategory?.key) {
+        dispatch(getMerchantLocationsAction({ academicLevel: merchantCategory.key }));
+      }
+    }, [merchantCategory?.key, dispatch]);
 
   // Set list as rendered when data is available and ready
   // eslint-disable-next-line consistent-return

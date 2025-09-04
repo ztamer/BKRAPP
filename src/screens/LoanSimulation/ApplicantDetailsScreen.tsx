@@ -350,7 +350,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     <FormikProvider value={formik}>
       <View style={styles.formContainer}>
         <Text style={styles.headerText}>{t('Fill out applicant details')}</Text>
-        <Text style={styles.subHeaderText}>
+        <Text style={[styles.subHeaderText, { textAlign: isRTL ? 'right' : 'left' }]}>
           {t(
             'Please provide the following information for the applicant you are applying for.',
           )}
@@ -427,7 +427,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           {lastMerchantBranchIdError && (
             <View
               style={{
-                flexDirection: 'row',
+                flexDirection: isRTL ? 'row-reverse' : 'row',
                 marginTop: 2,
                 columnGap: 5,
                 alignItems: 'center',
@@ -514,7 +514,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               {lastAcademicYearIdError && (
                 <View
                   style={{
-                    flexDirection: 'row',
+                    flexDirection: isRTL ? 'row-reverse' : 'row',
                     marginTop: 2,
                     columnGap: 5,
                     alignItems: 'center',
