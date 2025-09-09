@@ -23,6 +23,9 @@ import {
   GET_FEATURED_SUCCESS,
   GET_FEATURED_ERROR,
   CLEAR_MERCHANT_DETAILS,
+  GET_MERCHANT_LOCATIONS,
+  GET_MERCHANT_LOCATIONS_SUCCESS,
+  GET_MERCHANT_LOCATIONS_ERROR,
 } from './constant';
 
 const initialState = {
@@ -37,6 +40,7 @@ const initialState = {
   loading: false,
   error: null,
   features: null,
+  merchantLocations: null,
 };
 
 export const merchantReducer = produce(
@@ -121,6 +125,17 @@ export const merchantReducer = produce(
         break;
       case CLEAR_MERCHANT_DETAILS:
         draft.branchs = null;
+        break;
+      case GET_MERCHANT_LOCATIONS:
+        draft.loading = true;
+        break;
+      case GET_MERCHANT_LOCATIONS_SUCCESS:
+        draft.loading = false;
+        draft.merchantLocations = action.payload;
+        break;
+      case GET_MERCHANT_LOCATIONS_ERROR:
+        draft.loading = false;
+        draft.error = action.payload;
         break;
       default:
         return safeDraft;

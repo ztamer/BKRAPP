@@ -231,6 +231,11 @@ export const APIS = {
         method: 'GET',
         useMock: false,
       },
+      MERCHANT_LOCATIONS: {
+        url: `${API_BASIC_URL.PUBLIC_API}merchant/merchant-locations`,
+        method: 'GET',
+        useMock: false,
+      },
     },
     FAQS: {
       GET_FAQS: {
