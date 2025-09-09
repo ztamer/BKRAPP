@@ -15,6 +15,8 @@ import {
   getMerchantCurrentPageAction,
   getMerchantCurriculumsFailAction,
   getMerchantCurriculumsSuccessAction,
+  getMerchantLocationsErrorAction,
+  getMerchantLocationsSuccessAction,
   setLastPageAction,
   successGetUniversitiesAction,
 } from '@/store/localStore/merchantStore/action';
@@ -30,6 +32,7 @@ import {
   GET_MERCHANT_BRANCH_DETAILS,
   GET_MERCHANT_CATEGORIES,
   GET_MERCHANT_CURRICULUM,
+  GET_MERCHANT_LOCATIONS,
   GET_UNIVERSITIES,
 } from '@/store/localStore/merchantStore/constant';
 import { MerchantListPayload, MerchantListQueryParams } from './types';
@@ -121,10 +124,25 @@ function* fetchMerchantBranchDetails(
   }
 }
 
+function* fetchMerchantLocations(action: AnyAction): Generator<any, any, any> {
+  try {
+    const globalApplicationContext = yield getContext('applicationContext');
+    const merchantServices = new MerchantServices(globalApplicationContext as IApplicationContext);
+    const response = yield merchantServices.fetchMerchantLocations(action.payload);
+    yield put(getMerchantLocationsSuccessAction(response));
+  } catch (e) {
+    yield put(getMerchantLocationsErrorAction(e));
+    LoggerService.error(e);
+  }
+}
+
+
 export function* MerchantSagas() {
   yield takeEvery(GET_UNIVERSITIES, fetchMerchants);
   yield takeEvery(GET_MERCHANT_CATEGORIES, fetchCategories);
   yield takeEvery(GET_MERCHANT_CURRICULUM, fetchCurriculums);
   yield takeEvery(GET_MERCHANT_BRANCH_DETAILS, fetchMerchantBranchDetails);
   yield takeEvery(GET_FEATURED, fetchFeatured);
+    yield takeEvery(GET_MERCHANT_LOCATIONS, fetchMerchantLocations);
+
 }

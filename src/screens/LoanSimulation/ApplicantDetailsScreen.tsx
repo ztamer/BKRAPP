@@ -350,7 +350,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
     <FormikProvider value={formik}>
       <View style={styles.formContainer}>
         <Text style={styles.headerText}>{t('Fill out applicant details')}</Text>
-        <Text style={styles.subHeaderText}>
+        <Text style={[styles.subHeaderText, { textAlign: isRTL ? 'right' : 'left' }]}>
           {t(
             'Please provide the following information for the applicant you are applying for.',
           )}

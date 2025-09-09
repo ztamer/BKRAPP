@@ -174,4 +174,23 @@ export class MerchantServices {
       {},
     );
   }
+
+    fetchMerchantLocations(params: { academicLevel: string }) {
+      return new Promise((resolve, reject) => {
+        this.apiService
+          .invoke(
+            this.applicationContext.getApiConfig().PUBLIC.MERCHANTS.MERCHANT_LOCATIONS,
+            {},
+            {
+              queryParams: {
+                ...params,
+              },
+            }
+          )
+          .then(resolve)
+          .catch(reject);
+      });
+    }
+
+
 }

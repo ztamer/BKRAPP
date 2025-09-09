@@ -68,11 +68,11 @@ export default function RequestDetailsLimeBranch({
         style={[
           styles.buttonContainer,
           gutters.marginHorizontal_20,
-          isRTL && layout.rowReverse,
           {
             backgroundColor: '#F8EBDC',
             paddingVertical: 10,
             margin: 10,
+            flexDirection: isRTL ? 'row-reverse' : 'row',
           },
         ]}>
         <BankIconRequest />
@@ -284,7 +284,6 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   buttonContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FCEAD8',
     padding: moderateScale(7),
