@@ -84,7 +84,7 @@ const OTPModal = () => {
           {/* Title Section */}
           <View
             style={[
-              layout.row,
+              isRTL ? layout.rowReverse : layout.row,
               layout.justifyBetween,
               layout.itemsCenter,
               {

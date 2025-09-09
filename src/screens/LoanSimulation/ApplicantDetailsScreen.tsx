@@ -427,7 +427,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           {lastMerchantBranchIdError && (
             <View
               style={{
-                flexDirection: 'row',
+                flexDirection: isRTL ? 'row-reverse' : 'row',
                 marginTop: 2,
                 columnGap: 5,
                 alignItems: 'center',
@@ -514,7 +514,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               {lastAcademicYearIdError && (
                 <View
                   style={{
-                    flexDirection: 'row',
+                    flexDirection: isRTL ? 'row-reverse' : 'row',
                     marginTop: 2,
                     columnGap: 5,
                     alignItems: 'center',

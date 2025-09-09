@@ -70,12 +70,12 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             style={[
               fonts.size_20,
               fonts.bold,
-              { lineHeight: moderateScale(28) },
+              { lineHeight: moderateScale(28), textAlign: isRTL ? 'right' : 'left' },
             ]}>
             {t('INSTALL_PAYMENT.CONGRATULATIONS', { firstName })}
           </Text>
 
-          <Text style={[fonts.size_16]}>
+          <Text style={[fonts.size_16, { textAlign: isRTL ? 'right' : 'left' }]}>
             {t('INSTALL_PAYMENT.PRE_APPROVED_AMOUNT')}
           </Text>
 
@@ -119,7 +119,7 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
         <Text
           style={[
             fonts.size_16,
-            { lineHeight: moderateScale(24), color: '#565656' },
+            { lineHeight: moderateScale(24), color: '#565656', textAlign: isRTL ? 'right' : 'left'  },
             gutters.marginHorizontal_20,
           ]}>
           {t('INSTALL_PAYMENT.PRE_APPROVED_INFO')}
@@ -149,6 +149,9 @@ export default function RequestDetailsInstallPayment({ navigation }: any) {
             fonts.size_20,
             gutters.marginTop_12,
             gutters.marginHorizontal_16,
+            {
+              textAlign: isRTL ? 'right' : 'left',
+            }
           ]}>
           {t('INSTALL_PAYMENT.WANT_TO_ENHANCE')}
         </Text>

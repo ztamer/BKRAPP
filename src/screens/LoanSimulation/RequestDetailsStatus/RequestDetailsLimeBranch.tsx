@@ -92,12 +92,12 @@ export default function RequestDetailsLimeBranch({
               style={[
                 fonts.size_20,
                 fonts.bold,
-                { lineHeight: moderateScale(28) },
+                { lineHeight: moderateScale(28), textAlign: isRTL ? 'right' : 'left' },
               ]}>
               {t('LIME_BRANCH.CONGRATULATIONS', { firstName })}
             </Text>
 
-            <Text style={[fonts.size_16, { color: '#565656' }]}>
+            <Text style={[fonts.size_16, { color: '#565656', textAlign: isRTL ? 'right' : 'left' }]}>
               {t('LIME_BRANCH.APPROVED_LOAN_AMOUNT')}
             </Text>
           </View>
@@ -135,7 +135,7 @@ export default function RequestDetailsLimeBranch({
         <Text
           style={[
             fonts.size_16,
-            { lineHeight: moderateScale(24), color: '#565656' },
+            { lineHeight: moderateScale(24), color: '#565656' , textAlign: isRTL ? 'right' : 'left' },
             gutters.marginHorizontal_10,
           ]}>
           {t('LIME_BRANCH.VISIT_BRANCH_WITH_DOCS')}

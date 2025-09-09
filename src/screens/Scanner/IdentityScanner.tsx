@@ -66,7 +66,7 @@ function IdentityScanner({ navigation }: AppScreenProps<Pages.SCANNER_SCREEN>) {
   return (
     <SafeScreen title={t('common:APPLICANT_DETAILS')}>
       <View style={(gutters.paddingHorizontal_15, layout.flex_1)}>
-        <View style={{ paddingHorizontal: 20 }}>
+        <View style={{ paddingHorizontal: 10 }}>
           <Stepper steps={identityScannerStepper} />
         </View>
         <View style={[gutters.marginVertical_20]}>
