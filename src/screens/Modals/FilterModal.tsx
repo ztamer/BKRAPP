@@ -95,9 +95,9 @@ const FilterModal = ({
     const { maxTuition } = extractMinMaxTuitionFees();
     return maxTuition;
   });
-  const merchantLocations = useSelector(selectMerchantLocations); 
+  const merchantLocations = useSelector(selectMerchantLocations);
   const cities = extractDistinctGovernorates(merchantLocations);
-  const areas = extractDistinctArea(merchantLocations);
+  const areas = extractDistinctArea(merchantLocations, selectedCities);
   const educationalSystems = extractDistinctEducationalSystems();
   const { maxTuition, minTuition } = extractMinMaxTuitionFees();
   const [selectedEducationalSystem, setSelectedEducationalSystem] = useState<
@@ -142,14 +142,23 @@ const FilterModal = ({
     );
   };
 
-function extractDistinctGovernorates(merchantLocations: any = []) {
+  function extractDistinctGovernorates(merchantLocations: any = []) {
     if (!Array.isArray(merchantLocations)) return [];
     return [...new Set(merchantLocations.map(loc => loc.city))];
-}
+  }
 
-  function extractDistinctArea(merchantLocations: any[] = []) {
+  function extractDistinctArea(
+    merchantLocations: any[] = [],
+    selectedCities: string[] = [],
+  ) {
     if (!Array.isArray(merchantLocations)) return [];
-    return [...new Set(merchantLocations.flatMap(loc => loc.areas || []))];
+
+    if (!selectedCities.length) return [];
+
+    const filtered = merchantLocations.filter(loc =>
+      selectedCities.includes(loc.city),
+    );
+    return [...new Set(filtered.flatMap(loc => loc.areas || []))];
   }
 
   function extractDistinctEducationalSystems() {

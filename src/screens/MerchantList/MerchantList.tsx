@@ -261,11 +261,13 @@ const MerchantList = ({
     }
   }, [universitiesList?.length]);
 
-    useEffect(() => {
-      if (merchantCategory?.key) {
-        dispatch(getMerchantLocationsAction({ academicLevel: merchantCategory.key }));
-      }
-    }, [merchantCategory?.key, dispatch]);
+  useEffect(() => {
+    if (merchantCategory?.key) {
+      dispatch(
+        getMerchantLocationsAction({ academicLevel: merchantCategory.key }),
+      );
+    }
+  }, [merchantCategory?.key, dispatch]);
 
   // Set list as rendered when data is available and ready
   // eslint-disable-next-line consistent-return

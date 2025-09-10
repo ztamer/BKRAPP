@@ -92,16 +92,18 @@ const OTPModal = () => {
               },
             ]}>
             {isMobileEdit && (
-              <TouchableOpacity style={[layout.flex_1]} onPress={handleCancel}>
-                <BackIcon />
+              <TouchableOpacity onPress={handleCancel}>
+                <BackIcon style={{ transform: [{ scaleX: isRTL ? -1 : 1 }] }} />
               </TouchableOpacity>
             )}
             <View
-              style={[layout.flex_1, layout.center, { alignSelf: 'center' }]}>
+              style={[
+                isMobileEdit ? layout.flex_1 : layout.center,
+                { alignSelf: isRTL ? 'flex-end' : 'flex-start' },
+              ]}>
               <BaseText
                 weight={TextWeight.Bold}
-                textAlign={'center'}
-                ellipsizeMode={'tail'}
+                textAlign={isRTL ? 'right' : 'left'}
                 style={{ alignSelf: 'center' }}
                 numberOfLines={1}>
                 {isMobileEdit
