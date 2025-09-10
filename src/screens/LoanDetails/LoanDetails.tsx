@@ -146,11 +146,11 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
               borders.rounded_20,
               backgrounds.light,
               styles.boxShadow,
-              layout.selfCenter,
               layout.justifyBetween,
               gutters.padding_15,
               gutters.negative_marginTop_80,
               layout.crop,
+              gutters.paddingHorizontal_10,
             ]}>
             <View style={[layout.shrink, gutters.rowGap_20]}>
               <View style={[gutters.rowGap_10]}>
@@ -159,7 +159,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     layout.row,
                     gutters.columnGap_5,
                     layout.justifyBetween,
-                    gutters.marginHorizontal_10
+                    gutters.marginHorizontal_10,
                   ]}>
                   <View
                     style={{
@@ -279,7 +279,8 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                   source={require('@/__mocks__/images/calculator/calculatorIllustration.png')}
                   resizeMode={'contain'}
                   style={[
-                    { width: moderateScale(100), marginRight: -20 },
+                    { width: moderateScale(100) },
+                    isRTL ? { marginLeft: -20 } : { marginRight: -20 },
                     layout.absolute,
                     isRTL ? layout.left0 : layout.right0,
                     isRTL && { transform: [{ scaleX: -1 }] },
@@ -298,7 +299,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                     gutters.columnGap_5,
                     {
                       backgroundColor: colors.darkOrange,
-                      width: moderateScale(280),
+                      width: moderateScale(300),
                     },
                   ]}>
                   <InstallmentStatusIcon
@@ -335,7 +336,7 @@ const LoanDetails = ({ navigation }: AppScreenProps<Pages.LOAN_DETAILS>) => {
                       onPress={handlePayBtn(
                         selectedLoanItem?.loans[0]?.financeReqId,
                       )}
-                      width={moderateScale(270)}
+                      width={moderateScale(300)}
                       label={t(
                         isEarlySettlement
                           ? 'make_payment.early_settlement'
