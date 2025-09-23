@@ -4,6 +4,7 @@ import {
   WaitingIcon,
 } from '@/components/atoms/Icons';
 import { moderateScale } from '@/helpers/dim';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet } from 'react-native';
@@ -26,6 +27,7 @@ export type RequestLoanStatusType = {
 
 const RequestLoanStatus = ({ status }: StatusType) => {
   const { t } = useTranslation('process');
+  const { isRTL } = useLanguageOrientation();
   const getStyle = (): RequestLoanStatusType => {
     switch (status) {
       case RequestLoanStatusEnum.INFO:
@@ -59,17 +61,20 @@ const RequestLoanStatus = ({ status }: StatusType) => {
         {
           backgroundColor: customStyle.backgroundColor,
           marginHorizontal: moderateScale(15),
+          flexDirection: isRTL ? 'row-reverse' : 'row',
         },
       ]}>
       <customStyle.icon />
-      <Text style={styles.buttonText}>{customStyle.label}</Text>
+      <Text
+        style={[styles.buttonText, { textAlign: isRTL ? 'right' : 'left' }]}>
+        {customStyle.label}
+      </Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FCEAD8',
     padding: moderateScale(7),

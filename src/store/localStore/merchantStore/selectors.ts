@@ -41,3 +41,7 @@ export const getMerchantBranchDetailsSelector = (
 export const getFeaturedSelector = (state: any): MerchantBranchDto[] | null => {
   return state[MERCHANT_KEY_IN_STORE]?.features;
 };
+
+export const selectMerchantLocations = (state: any) => {
+  return state[MERCHANT_KEY_IN_STORE]?.merchantLocations;
+};

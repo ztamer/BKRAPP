@@ -23,6 +23,8 @@ import { MerchantBranchDto } from '@/types/schemas/merchant';
 import { SortingCriteria } from '../MerchantList/MerchantList';
 import { useTranslation } from 'react-i18next';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { useSelector } from 'react-redux';
+import { selectMerchantLocations } from '@/store/localStore/merchantStore/selectors';
 
 export type Filter = {
   id: string;
@@ -93,9 +95,9 @@ const FilterModal = ({
     const { maxTuition } = extractMinMaxTuitionFees();
     return maxTuition;
   });
-
-  const cities = extractDistinctGovernorates();
-  const areas = extractDistinctArea();
+  const merchantLocations = useSelector(selectMerchantLocations);
+  const cities = extractDistinctGovernorates(merchantLocations);
+  const areas = extractDistinctArea(merchantLocations, selectedCities);
   const educationalSystems = extractDistinctEducationalSystems();
   const { maxTuition, minTuition } = extractMinMaxTuitionFees();
   const [selectedEducationalSystem, setSelectedEducationalSystem] = useState<
@@ -140,23 +142,23 @@ const FilterModal = ({
     );
   };
 
-  function extractDistinctGovernorates() {
-    const governorates = universitiesList
-      ?.map(item => item.governorate)
-      .filter(item => item !== '{}' && item !== undefined);
-    const distinctGovernorates = [...new Set(governorates)];
-    return distinctGovernorates;
+  function extractDistinctGovernorates(merchantLocations: any = []) {
+    if (!Array.isArray(merchantLocations)) return [];
+    return [...new Set(merchantLocations.map(loc => loc.city))];
   }
 
-  function extractDistinctArea() {
-    // eslint-disable-next-line @typescript-eslint/no-shadow
-    const areas = universitiesList
-      ?.filter(item => selectedCities.includes(item.governorate))
-      .map(item => item.area);
-    const distinctAreas = [...new Set(areas)].filter(
-      area => area !== undefined && area !== '',
+  function extractDistinctArea(
+    merchantLocations: any[] = [],
+    selectedCities: string[] = [],
+  ) {
+    if (!Array.isArray(merchantLocations)) return [];
+
+    if (!selectedCities.length) return [];
+
+    const filtered = merchantLocations.filter(loc =>
+      selectedCities.includes(loc.city),
     );
-    return distinctAreas;
+    return [...new Set(filtered.flatMap(loc => loc.areas || []))];
   }
 
   function extractDistinctEducationalSystems() {

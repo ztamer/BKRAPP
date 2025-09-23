@@ -21,12 +21,14 @@ import OriginalSchoolPaymentBottomSheet from '../BottomSheets/OriginalSchoolPaym
 import { useSelector } from 'react-redux';
 import useBottomTabToggle from '@/hooks/useBottomTabToggle';
 import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet';
+import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
 
 const LoanPaymentPlanSuccessScreen = ({
   navigation,
   route,
 }: AppScreenProps<Pages.LOAN_PAYMENT_PLAN_SUCCESS_SCREEN>) => {
   const { t } = useTranslation('common');
+  const { isRTL } = useLanguageOrientation();
   const { images, gutters, layout, fonts, colors } = useTheme();
   useBottomTabToggle({ navigation });
   const { isDelinquent, hasUpdatedAddress, userName } = route.params;
@@ -119,13 +121,22 @@ const LoanPaymentPlanSuccessScreen = ({
               layout.fullWidth,
               gutters.rowGap_5,
             ]}>
-            <View style={[layout.row, layout.fullWidth]}>
+            <View
+              style={[
+                isRTL ? layout.rowReverse : layout.row,
+                layout.fullWidth,
+              ]}>
               <FabBadgeIcon style={{ height: 24, width: 20, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                 {t('loan_plan_success_screen.body.section4')}
               </BaseText>
             </View>
-            <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+            <View
+              style={[
+                isRTL ? layout.rowReverse : layout.row,
+                layout.fullWidth,
+                gutters.gap_5,
+              ]}>
               <FabFileIcon style={{ height: 20, width: 20, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                 {t('loan_plan_success_screen.body.section5')}
@@ -149,7 +160,12 @@ const LoanPaymentPlanSuccessScreen = ({
               </Pressable>
             </View>
 
-            <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+            <View
+              style={[
+                isRTL ? layout.rowReverse : layout.row,
+                layout.fullWidth,
+                gutters.gap_5,
+              ]}>
               <FabFileIcon style={{ height: 20, width: 20, marginEnd: 5 }} />
               <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                 {t('loan_plan_success_screen.body.section6')}
@@ -173,7 +189,12 @@ const LoanPaymentPlanSuccessScreen = ({
             </View>
 
             {isDelinquent && (
-              <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+              <View
+                style={[
+                  isRTL ? layout.rowReverse : layout.row,
+                  layout.fullWidth,
+                  gutters.gap_5,
+                ]}>
                 <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
                 <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                   {t('loan_plan_success_screen.body.section7')}
@@ -181,7 +202,12 @@ const LoanPaymentPlanSuccessScreen = ({
               </View>
             )}
             {hasUpdatedAddress && (
-              <View style={[layout.row, layout.fullWidth, gutters.gap_5]}>
+              <View
+                style={[
+                  isRTL ? layout.rowReverse : layout.row,
+                  layout.fullWidth,
+                  gutters.gap_5,
+                ]}>
                 <FabFileIcon style={{ height: 24, width: 24, marginEnd: 5 }} />
                 <BaseText weight={TextWeight.Bold} variant={TextVariant.M}>
                   {t('loan_plan_success_screen.body.section8')}

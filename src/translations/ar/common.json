@@ -1,7 +1,8 @@
 {
   "Dashboard": "الرئيسية",
-  "Featured": "المؤسسات التعليمية المتاحة",
-  "ExplorePerCategory": "عرض حسب الفئة",
+  "contactUs": "تواصل معنا",
+  "Featured": "شركاؤنا",
+  "ExplorePerCategory": "استكشف الفئات",
   "DidntSettle": "لم تستقر بعد؟",
   "MerchantList": "قائمة التجار",
   "App_Description": "اكتشف عروضنا، واختار أفضل المؤسسات التعليمية، وقدم طلبك فورا!",
@@ -9,7 +10,7 @@
   "Transfers": "تحويل",
   "Profile": "حساب",
   "Home": "الصفحة الرئيسية",
-  "Calculator": "احسبها ",
+  "Calculator": "احسبها",
   "Loans": "التمويلات",
   "HELLO": "اهلا بيك",
   "Converter": "تحويل",
@@ -22,7 +23,7 @@
   "NO_DATA_FOUND": "لم يتم العثور على بيانات",
   "Contact": "اتصال",
   "AccountsTransfers": "الحسابات والتحويلات",
-  "Greeting": "أهلا بيك",
+  "Greeting": "أهلا!",
   "Tradingeffects": "آثار التداول",
   "FAQ": "اسئلة متكررة",
   "Cards": "البطاقات",
@@ -52,6 +53,7 @@
   "Back": "رجوع",
   "go_back": "رجوع",
   "Done": "تم",
+  "DONE_FEEDBACK": "ارسل",
   "Confirm": "تأكيد",
   "decline": "رفض",
   "TUITION_FEES": "اختر تفاصيل تعليمك",
@@ -82,7 +84,7 @@
   "ask_logout": "تسجيل الخروج ؟",
   "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج من Lime؟",
   "logout_accept": "نعم، أريد تسجيل الخروج",
-  "edit": "اضافة",
+  "edit": "تعديل",
   "GO_BACK": "نعم، أريد العودة",
   "under_construction_title": "لا توجد تمويلات مفعلة حاليًا",
   "under_construction_subtitle": "اكتشف فئاتنا، وتقدم بطلب تمويل، وتابع أقساطك بكل مرونة!",
@@ -242,7 +244,7 @@
       }
     },
     "occupation_blacklist": {
-      "title": "نأسف، لا يمكننا الاستمرار في طلب التمويل الخاص بك.",
+      "title": "إحنا دلوقتي بنراجع بياناتك، وهنرجعلك قريب.",
       "body": {
         "section1": ""
       }
@@ -300,7 +302,7 @@
     "tuitionFeeRange": "مصاريف الدراسة الاسترشادية"
   },
   "REGISTRATION_FORM": "إنشاء حساب",
-  "APPLICANT_DETAILS": "طلب قرض",
+  "APPLICANT_DETAILS": "طلب التمويل",
   "identityScanner": {
     "NATIONAL_ID": "بطاقة الرقم القومى",
     "PERSONAL_INFO": "معلومات شخصية",
@@ -320,8 +322,8 @@
     "PHONE_NUMBER": "رقم الهاتف",
     "NAME": "الاسم",
     "FEEDBACK_SENT": "لقد تم إرسال رسالتك بنجاح إلى المشرف. نحن نقدر مدخلاتك وسنراجعها على الفور.",
-    "LET_US_KNOW": "أخبرنا بذلك",
-    "RATE_YOUR_EXPERIENCE": "قم بتقييم تجربتك",
+    "LET_US_KNOW": "رسالتك",
+    "RATE_YOUR_EXPERIENCE": "أكتب رسالتك هنا",
     "PHONE_NUMBER_REQUIRED": "رقم الهاتف مطلوب",
     "CUSTOMER_NAME_REQUIRED": "الإسم مطلوب",
     "FEEDBACK_REQUIRED": "الرسالة مطلوبة",
@@ -350,6 +352,6 @@
   "Info": "اعلام",
   "Success": "نجحت",
   "Process": "جاري التنفيذ",
-  "Password_changed": "باسوردك اتغير بنجاح",
+  "Password_changed": "تم تغيير كلمة السر بنجاح",
   "Terms_and_conditions_title": "الشروط والأحكام"
 }

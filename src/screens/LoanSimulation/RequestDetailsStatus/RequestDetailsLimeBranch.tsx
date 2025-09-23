@@ -35,6 +35,7 @@ import SupportingDocsBottomSheet from '../BottomSheets/SupportingDocsBottomSheet
 import RequestDetailsAccordion from './RequestDetailsAccordion';
 import { LoanRequest } from '@/types/schemas/loan';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { formatNumber } from '@/helpers/utils';
 
 export default function RequestDetailsLimeBranch({
   navigation,
@@ -67,10 +68,12 @@ export default function RequestDetailsLimeBranch({
         style={[
           styles.buttonContainer,
           gutters.marginHorizontal_20,
+          isRTL && layout.rowReverse,
           {
             backgroundColor: '#F8EBDC',
             paddingVertical: 10,
             margin: 10,
+            flexDirection: isRTL ? 'row-reverse' : 'row',
           },
         ]}>
         <BankIconRequest />
@@ -90,19 +93,27 @@ export default function RequestDetailsLimeBranch({
               style={[
                 fonts.size_20,
                 fonts.bold,
-                { lineHeight: moderateScale(28) },
+                {
+                  lineHeight: moderateScale(28),
+                  textAlign: isRTL ? 'right' : 'left',
+                },
               ]}>
               {t('LIME_BRANCH.CONGRATULATIONS', { firstName })}
             </Text>
 
-            <Text style={[fonts.size_16, { color: '#565656' }]}>
+            <Text
+              style={[
+                fonts.size_16,
+                { color: '#565656', textAlign: isRTL ? 'right' : 'left' },
+              ]}>
               {t('LIME_BRANCH.APPROVED_LOAN_AMOUNT')}
             </Text>
           </View>
 
-          <View style={[layout.row, { marginTop: -5 }]}>
+          <View
+            style={[isRTL ? layout.rowReverse : layout.row, { marginTop: -5 }]}>
             <Text style={[fonts.size_40, fonts.bold]}>
-              {amount}
+              {formatNumber(amountApplied)}
               <Text style={[fonts.size_20, fonts.bold]}> {t('loan:EGP')}</Text>
             </Text>
 
@@ -112,12 +123,19 @@ export default function RequestDetailsLimeBranch({
               style={[
                 {
                   position: 'absolute',
-                  right: moderateScale(-15),
                   top: moderateScale(-20),
                   height: 80,
                   width: 100,
                   zIndex: -99,
                 },
+                isRTL
+                  ? {
+                      left: moderateScale(-15),
+                      transform: [{ scaleX: -1 }],
+                    }
+                  : {
+                      right: moderateScale(-15),
+                    },
               ]}
             />
           </View>
@@ -126,7 +144,11 @@ export default function RequestDetailsLimeBranch({
         <Text
           style={[
             fonts.size_16,
-            { lineHeight: moderateScale(24), color: '#565656' },
+            {
+              lineHeight: moderateScale(24),
+              color: '#565656',
+              textAlign: isRTL ? 'right' : 'left',
+            },
             gutters.marginHorizontal_10,
           ]}>
           {t('LIME_BRANCH.VISIT_BRANCH_WITH_DOCS')}
@@ -275,7 +297,6 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   buttonContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FCEAD8',
     padding: moderateScale(7),

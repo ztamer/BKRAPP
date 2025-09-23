@@ -29,6 +29,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import FeedbackSuccess from './Feedback/FeedbackSuccess';
 import { useSelector } from 'react-redux';
 import { FeedbackModule } from '@/store/localStore';
+import { useTranslation } from 'react-i18next';
 
 interface HomeHeaderProps {
   scroll?: SharedValue<number>;
@@ -56,6 +57,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     useNavigation<StackNavigationProp<ApplicationStackParamList>>();
 
   const { isRTL } = useLanguageOrientation();
+  const { t } = useTranslation();
+  
 
   const feedbackRef = useRef<BottomSheetModal>(null);
 
@@ -172,7 +175,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         snapPoints={isUserAuthenticated ? ['50%', '55%'] : ['75%', '90%']}>
         <KeyboardAwareScrollView keyboardShouldPersistTaps={'handled'}>
           <CombinedHeaderLayout
-            actionText={'Feedback'}
+            actionText={t('common:contactUs')}
             handleClose={() => {
               feedbackRef.current?.close();
             }}>

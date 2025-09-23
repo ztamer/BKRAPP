@@ -237,7 +237,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           dependent_first_name: event?.dependent_first_name,
           dependent_last_name: event?.dependent_last_name,
           ...(event?.lastMerchantBranchId &&
-          form_dependent_dependent_last_year_school_name !== 'others'
+            form_dependent_dependent_last_year_school_name !== 'others'
             ? { lastMerchantBranchId: Number(event?.lastMerchantBranchId) }
             : {}),
           currentAcademicYearId: Number(academicYearId),
@@ -246,9 +246,9 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
           form_last_educational_level: form_dependent_selectedGrade,
           ...(form_dependent_dependent_last_year_school_name === 'others'
             ? {
-                dependent_last_year_school_name:
-                  form_dependent_dependent_last_year_school_name,
-              }
+              dependent_last_year_school_name:
+                form_dependent_dependent_last_year_school_name,
+            }
             : {}),
           form_dependent_form_last_educational_level,
         },
@@ -348,8 +348,15 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
   const formSection = (
     <FormikProvider value={formik}>
       <View style={styles.formContainer}>
-        <Text style={styles.headerText}>{t('Fill out applicant details')}</Text>
-        <Text style={styles.subHeaderText}>
+        <Text
+          style={[styles.headerText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          {t('Fill out applicant details')}
+        </Text>
+        <Text
+          style={[
+            styles.subHeaderText,
+            { textAlign: isRTL ? 'right' : 'left' },
+          ]}>
           {t(
             'Please provide the following information for the applicant you are applying for.',
           )}
@@ -409,7 +416,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                 {
                   flex:
                     form_dependent_lastMerchantBranchName_ar ||
-                    form_dependent_lastMerchantBranchName
+                      form_dependent_lastMerchantBranchName
                       ? 1
                       : 0.9,
                 },
@@ -417,16 +424,16 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               ]}>
               {isRTL
                 ? form_dependent_lastMerchantBranchName_ar ||
-                  t('Last Year School Name')
+                t('Last Year School Name')
                 : form_dependent_lastMerchantBranchName ||
-                  t('Last Year School Name')}
+                t('Last Year School Name')}
             </BaseText>
             <DropDownArrowIcon width={16} height={16} style={{ flex: 0.1 }} />
           </TouchableOpacity>
           {lastMerchantBranchIdError && (
             <View
               style={{
-                flexDirection: 'row',
+                flexDirection: isRTL ? 'row-reverse' : 'row',
                 marginTop: 2,
                 columnGap: 5,
                 alignItems: 'center',
@@ -493,7 +500,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                     {
                       flex:
                         form_dependent_selectedGrade_ar ||
-                        form_dependent_selectedGrade
+                          form_dependent_selectedGrade
                           ? 1
                           : 0.9,
                     },
@@ -501,7 +508,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
                   ]}>
                   {isRTL
                     ? form_dependent_selectedGrade_ar ||
-                      t('Last Education Level')
+                    t('Last Education Level')
                     : form_dependent_selectedGrade || t('Last Education Level')}
                 </BaseText>
                 <DropDownArrowIcon
@@ -513,7 +520,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
               {lastAcademicYearIdError && (
                 <View
                   style={{
-                    flexDirection: 'row',
+                    flexDirection: isRTL ? 'row-reverse' : 'row',
                     marginTop: 2,
                     columnGap: 5,
                     alignItems: 'center',
@@ -561,7 +568,7 @@ const ApplicantDetailsScreen: FC<IApplicantDetailsProps> = ({
             color: colors.primaryLime,
           }}
           withShadow
-          onPress={loading ? () => {} : formik.handleSubmit}
+          onPress={loading ? () => { } : formik.handleSubmit}
         />
 
         <BaseText

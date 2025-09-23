@@ -206,7 +206,7 @@ const LoanSimulationScreen = ({
     ) : (
       <View
         style={{
-          marginTop: shouldChangeBGColor ? moderateScale(-27) : undefined,
+          marginTop: shouldChangeBGColor ? moderateScale(-25) : undefined,
           flex: 1,
         }}>
         {stepper && task && checkTaskNameToEnableStepper(task) && (

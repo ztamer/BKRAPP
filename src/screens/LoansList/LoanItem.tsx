@@ -138,6 +138,7 @@ const LoanItem = ({
     <View
       style={[
         borders.rounded_20,
+        gutters.paddingBottom_5,
         backgrounds.light,
         styles.container,
         { height: LIST_ITEM_HEIGHT },

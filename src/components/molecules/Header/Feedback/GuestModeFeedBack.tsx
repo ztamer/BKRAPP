@@ -103,7 +103,7 @@ const GuestModeFeedBack = () => {
               onPress={() => {
                 void submitForm();
               }}
-              label={t('common:Done')}
+              label={t('common:DONE_FEEDBACK')}
               style={[
                 gutters.marginTop_24,
                 gutters.marginBottom_16,

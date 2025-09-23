@@ -6,6 +6,7 @@ import { Dim, moderateScale } from '@/helpers/dim';
 import { useTheme } from '@/theme';
 import RenderHTML from 'react-native-render-html';
 import { useLanguageOrientation } from '@/hooks/useLanguageOrientation';
+import { formatNumber } from '@/helpers/utils';
 
 interface IllustratedCardItemProps {
   title: string;
@@ -90,7 +91,7 @@ const IllustratedCardItem: React.FC<IllustratedCardItemProps> = ({
               withBadge && gutters.marginBottom_10,
               { fontSize: moderateScale(16) },
             ]}>
-            {showNumbering ? `${index + 1}. ` : ''} {title}
+            {showNumbering ? `${formatNumber(index + 1)}. ` : ''} {title}
           </BaseText>
           {withBadge && (
             <View

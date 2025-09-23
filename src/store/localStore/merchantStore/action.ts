@@ -26,6 +26,9 @@ import {
   GET_MERCHANT_BRANCH_DETAILS_SUCCESS,
   GET_MERCHANT_BRANCH_DETAILS_ERROR,
   CLEAR_MERCHANT_DETAILS,
+  GET_MERCHANT_LOCATIONS,
+  GET_MERCHANT_LOCATIONS_SUCCESS,
+  GET_MERCHANT_LOCATIONS_ERROR,
 } from './constant';
 import { GetMerchantListActionPayload } from './types';
 
@@ -125,4 +128,19 @@ export const getMerchantBranchDetailsFailAction = (error: Error) => ({
 
 export const clearMerchantDetails = () => ({
   type: CLEAR_MERCHANT_DETAILS,
+});
+
+export const getMerchantLocationsAction = (params: {
+  academicLevel: string;
+}) => ({
+  type: GET_MERCHANT_LOCATIONS,
+  payload: params,
+});
+export const getMerchantLocationsSuccessAction = (response: any) => ({
+  type: GET_MERCHANT_LOCATIONS_SUCCESS,
+  payload: response,
+});
+export const getMerchantLocationsErrorAction = (error: any) => ({
+  type: GET_MERCHANT_LOCATIONS_ERROR,
+  payload: error,
 });
