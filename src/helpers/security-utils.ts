@@ -77,10 +77,10 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
           setIsJailBroken(true);
         },
         // Android only
-        devMode: () => {
-          LoggerService.debug('devMode');
-          setIsJailBroken(true);
-        },
+        // devMode: () => {
+        //   LoggerService.debug('devMode');
+        //   setIsJailBroken(true);
+        // },
         // Android only
         adbEnabled: () => {
           LoggerService.debug('adbEnabled');
@@ -92,17 +92,17 @@ const configureScreenShotAndroid = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
   if (isIOS) return;
 
-  FlagSecure.activate();
+  // FlagSecure.activate();
 };
 
 const configureScreenShotIOS = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
   if (!isIOS) return;
 
-  ScreenGuardModule.register({
-    backgroundColor: '#C3D72D',
-    timeAfterResume: 2000,
-  });
+  // ScreenGuardModule.register({
+  //   backgroundColor: '#C3D72D',
+  //   timeAfterResume: 2000,
+  // });
 };
 
 interface CheckStatus {
