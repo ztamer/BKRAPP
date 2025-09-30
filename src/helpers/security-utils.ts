@@ -26,83 +26,83 @@ const freeRaspActions = (setIsJailBroken: Dispatch<SetStateAction<boolean>>) =>
   Config.DISABLE_ALL_SECURITY === 'true'
     ? {}
     : {
-        // Android & iOS
-        privilegedAccess: () => {
-          LoggerService.debug('privilegedAccess');
-          setIsJailBroken(true);
-        },
-        // Android & iOS
-        debug: () => {
-          LoggerService.debug('debug');
-          setIsJailBroken(true);
-        },
-        // Android & iOS
-        simulator: () => {
-          LoggerService.debug('simulator');
-          setIsJailBroken(true);
-        },
-        // Android & iOS
-        // // commented because we already have this in native code
-        // // and this is causing problem because app store has it's own signature
-        // // we can add that signature inside freeRaspConfig > certificateHashes array but for now we don't need it
-        // appIntegrity: () => {
-        //     LoggerService.debug('appIntegrity');
-        //   setIsJailBroken(true);
-        // },
-        // // Android & iOS
-        // // commented because we didn't publish yet in official stores
-        // unofficialStore: () => {
-        //     LoggerService.debug('unofficialStore');
-        //   setIsJailBroken(true);
-        // },
-        // Android & iOS
-        hooks: () => {
-          LoggerService.debug('hooks');
-          setIsJailBroken(true);
-        },
-        // Android & iOS
-        deviceBinding: () => {
-          LoggerService.debug('deviceBinding');
-          setIsJailBroken(true);
-        },
-        // iOS only
-        // deviceID: () => {
-        //   LoggerService.debug('deviceID');
-        //    Alert.alert('deviceID ')
-        //   setIsJailBroken(true);
-        // },
-        // Android only
-        obfuscationIssues: () => {
-          LoggerService.debug('obfuscationIssues');
-          setIsJailBroken(true);
-        },
-        // Android only
-        devMode: () => {
-          LoggerService.debug('devMode');
-          setIsJailBroken(true);
-        },
-        // Android only
-        adbEnabled: () => {
-          LoggerService.debug('adbEnabled');
-          setIsJailBroken(true);
-        },
-      };
+      // Android & iOS
+      privilegedAccess: () => {
+        LoggerService.debug('privilegedAccess');
+        setIsJailBroken(true);
+      },
+      // Android & iOS
+      debug: () => {
+        LoggerService.debug('debug');
+        setIsJailBroken(true);
+      },
+      // Android & iOS
+      simulator: () => {
+        LoggerService.debug('simulator');
+        setIsJailBroken(true);
+      },
+      // Android & iOS
+      // // commented because we already have this in native code
+      // // and this is causing problem because app store has it's own signature
+      // // we can add that signature inside freeRaspConfig > certificateHashes array but for now we don't need it
+      // appIntegrity: () => {
+      //     LoggerService.debug('appIntegrity');
+      //   setIsJailBroken(true);
+      // },
+      // // Android & iOS
+      // // commented because we didn't publish yet in official stores
+      // unofficialStore: () => {
+      //     LoggerService.debug('unofficialStore');
+      //   setIsJailBroken(true);
+      // },
+      // Android & iOS
+      hooks: () => {
+        LoggerService.debug('hooks');
+        setIsJailBroken(true);
+      },
+      // Android & iOS
+      deviceBinding: () => {
+        LoggerService.debug('deviceBinding');
+        setIsJailBroken(true);
+      },
+      // iOS only
+      // deviceID: () => {
+      //   LoggerService.debug('deviceID');
+      //    Alert.alert('deviceID ')
+      //   setIsJailBroken(true);
+      // },
+      // Android only
+      obfuscationIssues: () => {
+        LoggerService.debug('obfuscationIssues');
+        setIsJailBroken(true);
+      },
+      // Android only
+      // devMode: () => {
+      //   LoggerService.debug('devMode');
+      //   setIsJailBroken(true);
+      // },
+      // Android only
+      adbEnabled: () => {
+        LoggerService.debug('adbEnabled');
+        setIsJailBroken(true);
+      },
+    };
 
 const configureScreenShotAndroid = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
   if (isIOS) return;
 
-  FlagSecure.activate();
+  // FlagSecure.activate();
 };
 
 const configureScreenShotIOS = () => {
   if (Config.DISABLE_ALL_SECURITY === 'true') return;
   if (!isIOS) return;
 
-  ScreenGuardModule.register({
-    backgroundColor: '#C3D72D',
-    timeAfterResume: 2000,
-  });
+  // ScreenGuardModule.register({
+  //   backgroundColor: '#C3D72D',
+  //   timeAfterResume: 2000,
+  // });
 };
 
 interface CheckStatus {
