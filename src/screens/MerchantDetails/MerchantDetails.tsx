@@ -355,7 +355,7 @@ const MerchantDetailsScreen: FC<
           minimumFractionDigits: 0,
           maximumFractionDigits: 0,
         }).format(merchantBranchDetails?.minimumFees ?? 0)
-      } ${t('loan:to')}${
+      } ${t('loan:to')} ${
         new Intl.NumberFormat(i18next.language === 'ar' ? 'ar' : 'en', {
           style: 'currency',
           currency: 'EGP',
