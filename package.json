@@ -78,6 +78,7 @@
     "react-compiler-runtime": "^19.0.0-beta-e993439-20250405",
     "react-i18next": "^13.5.0",
     "react-native": "0.75.4",
+    "react-native-adjust": "^5.4.3",
     "react-native-biometrics": "^3.0.1",
     "react-native-blob-util": "^0.19.6",
     "react-native-config": "^1.5.3",

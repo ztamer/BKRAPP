@@ -137,6 +137,8 @@ dependencies {
     implementation("com.facebook.react:react-android")
     implementation "com.squareup.okhttp3:okhttp:4.3.1"
     implementation "com.squareup.okhttp3:okhttp-urlconnection:4.3.1"
+    implementation project(':react-native-adjust')
+    implementation "com.adjust.sdk:adjust-android:5.4.4"
    
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

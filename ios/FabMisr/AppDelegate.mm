@@ -6,6 +6,7 @@
 #import "RNSplashScreen.h"
 #import "ExpoModulesCore-Swift.h"
 #import "FabMisr-Swift.h"
+#import <Adjust/Adjust.h>
 
  
 @interface AppDelegate () <RCTBridgeDelegate>
@@ -42,6 +43,12 @@
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
   
+  // Initialize Adjust SDK
+  NSString *yourAppToken = @"2ehmh1hrvuyo";
+  NSString *environment = ADJEnvironmentProduction;
+  ADJConfig *adjustConfig = [ADJConfig configWithAppToken:yourAppToken environment:environment];
+  [adjustConfig setLogLevel:ADJLogLevelVerbose]; // Enable verbose logging for debugging
+  [Adjust appDidLaunch:adjustConfig];
   
   /* here */
 

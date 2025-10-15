@@ -17,6 +17,7 @@ import { LogLevel, OneSignal } from 'react-native-onesignal';
 import env from '../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 import * as AppInfoService from '@/services/appInfo';
+import { initializeAdjust } from '@/services/adjustService';
 import { ScrollProvider } from './store/ScrollContext';
 import Toast from 'react-native-toast-message';
 import SuccessToastProfileEdit from './screens/ProfileScreen/SuccessToastProfileEdit';
@@ -40,10 +41,10 @@ export const storage = sharedLocalStorage;
 LoggerService?.setLevel('error');
 
 const configureIstana = () => {
-  if (env?.ENABLE_INSTANA) {
-    Instana.setup(INSTANA_KEY, INSTANA_URL, null);
-    Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
-  }
+  //  if (env?.ENABLE_INSTANA) {
+  //  Instana.setup(INSTANA_KEY, INSTANA_URL, null);
+  //  Instana.setIgnoreURLsByRegex(['http://localhost:8081.*']);
+  // }
 };
 const configureOneSignal = () => {
   if (env?.ONESIGNAL_APP_ID?.length > 0) {
@@ -63,6 +64,11 @@ const configureOneSignal = () => {
   }
 };
 
+const configureAdjust = () => {
+  // Initialize Adjust SDK for analytics and attribution tracking
+  initializeAdjust();
+};
+
 function App() {
   const store = globalState.getStore();
 
@@ -75,6 +81,7 @@ function App() {
   useEffect(() => {
     configureIstana();
     configureOneSignal();
+    configureAdjust();
 
     const subscribe = defaultDeeplinkHandle(url => url);
     return () => {
