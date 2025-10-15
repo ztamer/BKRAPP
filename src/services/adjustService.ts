@@ -10,6 +10,12 @@ import { MMKV } from 'react-native-mmkv';
 import env from '../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 
+// Hardcoded Adjust tokens for UAT environment
+// These tokens bypass the env file loading issue in CI/CD pipeline
+const ADJUST_APP_TOKEN = '2ehmh1hrvuyo';
+const ADJUST_DOWNLOAD_TOKEN = 'yvqi4f';
+const ADJUST_INSTALL_TOKEN = '4z63f9';
+
 export interface AdjustAttributionData {
   trackerToken: string;
   trackerName: string;
@@ -166,14 +172,14 @@ export const initializeAdjust = (): void => {
       return;
     }
 
-    const appToken = env?.ADJUST_APP_TOKEN;
+    const appToken = ADJUST_APP_TOKEN;
 
     if (!appToken || appToken.length === 0) {
       console.warn(
-        '❌ Adjust app token not found in environment configuration',
+        '❌ Adjust app token not found - using hardcoded value',
       );
       LoggerService.warn(
-        'Adjust app token not found in environment configuration',
+        'Adjust app token not found - using hardcoded value',
       );
       return;
     }
@@ -292,10 +298,10 @@ export const trackDownloadEvent = (): void => {
       return;
     }
 
-    const downloadToken = env?.ADJUST_DOWNLOAD_TOKEN;
+    const downloadToken = ADJUST_DOWNLOAD_TOKEN;
     if (!downloadToken || downloadToken.length === 0) {
       LoggerService.warn(
-        'Adjust download token not found in environment configuration',
+        'Adjust download token not found - using hardcoded value',
       );
       return;
     }
@@ -321,10 +327,10 @@ export const trackInstallEvent = (): void => {
       return;
     }
 
-    const installToken = env?.ADJUST_INSTALL_TOKEN;
+    const installToken = ADJUST_INSTALL_TOKEN;
     if (!installToken || installToken.length === 0) {
       LoggerService.warn(
-        'Adjust install token not found in environment configuration',
+        'Adjust install token not found - using hardcoded value',
       );
       return;
     }
@@ -372,9 +378,9 @@ export const clearDeepLinkData = (): void => {
 
 export const getAdjustTokens = () => {
   return {
-    appToken: env?.ADJUST_APP_TOKEN,
-    downloadToken: env?.ADJUST_DOWNLOAD_TOKEN,
-    installToken: env?.ADJUST_INSTALL_TOKEN,
+    appToken: ADJUST_APP_TOKEN,
+    downloadToken: ADJUST_DOWNLOAD_TOKEN,
+    installToken: ADJUST_INSTALL_TOKEN,
   };
 };
 
