@@ -55,6 +55,7 @@ let cachedDeepLinkData: AdjustDeepLinkData | null = null;
 
 let isInitialized = false;
 
+
 const handleAttributionCallback = (attribution: AdjustAttribution): void => {
   try {
     LoggerService.log('Adjust: Attribution callback received');
@@ -167,23 +168,46 @@ const handleDeferredDeeplink = (
 
 export const initializeAdjust = (): void => {
   try {
+    
+    
+    
+    
+    
+    
+    
+
     if (isInitialized) {
+      
       LoggerService.log('Adjust SDK already initialized');
       return;
     }
 
+    // STEP 1: Extract and validate app token specifically for SDK init
+    
     const appToken = ADJUST_APP_TOKEN;
+    
 
-    if (!appToken || appToken.length === 0) {
-      console.warn(
-        '❌ Adjust app token not found - using hardcoded value',
-      );
-      LoggerService.warn(
-        'Adjust app token not found - using hardcoded value',
-      );
+    // Fail-safe validation before SDK initialization
+    if (!appToken) {
+      console.error('❌❌❌ CRITICAL: App token is undefined or null');
+      LoggerService.error('Adjust app token is undefined or null');
       return;
     }
 
+    if (appToken.length === 0) {
+      console.error('❌❌❌ CRITICAL: App token is empty string');
+      LoggerService.error('Adjust app token is empty string');
+      return;
+    }
+
+    if (!/^[a-z0-9]+$/.test(appToken)) {
+      console.error('❌❌❌ CRITICAL: App token format is invalid');
+      console.error('Expected: alphanumeric lowercase, Got:', appToken);
+      LoggerService.error('Adjust app token format is invalid');
+      return;
+    }
+
+    // STEP 3: Initialize SDK with validated token
     const adjustConfig = new AdjustConfig(
       appToken,
       AdjustConfig.EnvironmentProduction,
@@ -211,6 +235,7 @@ export const initializeAdjust = (): void => {
     Adjust.initSdk(adjustConfig);
 
     isInitialized = true;
+
     LoggerService.log(
       `Adjust SDK initialized successfully with token: ${appToken.substring(
         0,
@@ -222,7 +247,6 @@ export const initializeAdjust = (): void => {
       requestTrackingPermission();
     }
 
-    trackInstallEvent();
   } catch (error) {
     console.error('❌❌❌ Error initializing Adjust SDK:', error);
     LoggerService.error('Error initializing Adjust SDK:', error);
@@ -291,7 +315,12 @@ export const isAdjustInitialized = (): boolean => {
 
 export const trackDownloadEvent = (): void => {
   try {
+    
+    
+    
+
     if (!isInitialized) {
+      console.error('❌ Adjust SDK not initialized - cannot track event');
       LoggerService.warn(
         'Adjust SDK not initialized. Cannot track download event.',
       );
@@ -299,10 +328,16 @@ export const trackDownloadEvent = (): void => {
     }
 
     const downloadToken = ADJUST_DOWNLOAD_TOKEN;
-    if (!downloadToken || downloadToken.length === 0) {
-      LoggerService.warn(
-        'Adjust download token not found - using hardcoded value',
-      );
+    
+    if (!downloadToken) {
+      console.error('❌ Download token is undefined or null');
+      LoggerService.warn('Adjust download token is undefined or null');
+      return;
+    }
+
+    if (downloadToken.length === 0) {
+      console.error('❌ Download token is empty string');
+      LoggerService.warn('Adjust download token is empty string');
       return;
     }
 
@@ -320,7 +355,9 @@ export const trackDownloadEvent = (): void => {
 
 export const trackInstallEvent = (): void => {
   try {
+    
     if (!isInitialized) {
+      console.error('❌ Adjust SDK not initialized - cannot track event');
       LoggerService.warn(
         'Adjust SDK not initialized. Cannot track install event.',
       );
@@ -328,16 +365,31 @@ export const trackInstallEvent = (): void => {
     }
 
     const installToken = ADJUST_INSTALL_TOKEN;
-    if (!installToken || installToken.length === 0) {
-      LoggerService.warn(
-        'Adjust install token not found - using hardcoded value',
-      );
+    
+    
+    
+    
+
+    if (!installToken) {
+      console.error('❌ Install token is undefined or null');
+      LoggerService.warn('Adjust install token is undefined or null');
       return;
     }
 
+    if (installToken.length === 0) {
+      console.error('❌ Install token is empty string');
+      LoggerService.warn('Adjust install token is empty string');
+      return;
+    }
+
+    
     const adjustEvent = new AdjustEvent(installToken);
 
+    
     Adjust.trackEvent(adjustEvent);
+
+    
+    
 
     LoggerService.log(
       `Adjust: Install event tracked successfully (Token: ${installToken})`,
