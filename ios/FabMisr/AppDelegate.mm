@@ -43,12 +43,8 @@
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
   
-  // Initialize Adjust SDK
-  NSString *yourAppToken = @"2ehmh1hrvuyo";
-  NSString *environment = ADJEnvironmentProduction;
-  ADJConfig *adjustConfig = [ADJConfig configWithAppToken:yourAppToken environment:environment];
-  [adjustConfig setLogLevel:ADJLogLevelVerbose]; // Enable verbose logging for debugging
-  [Adjust appDidLaunch:adjustConfig];
+  // Note: Adjust SDK is initialized in React Native (adjustService.ts)
+  // No native initialization needed for React Native integration
   
   /* here */
 
