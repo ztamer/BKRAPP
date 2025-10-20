@@ -32,7 +32,7 @@ end
 target 'FabMisr' do
   use_expo_modules!
   
-  # Adjust SDK
+  # Adjust SDK (must use exact version 5.4.4 to match react-native-adjust dependency)
   pod 'Adjust', '5.4.4'
   pod 'Adjust/AdjustWebBridge', '5.4.4'
   

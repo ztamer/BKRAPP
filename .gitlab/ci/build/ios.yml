@@ -41,15 +41,12 @@
     - |
       cd ./ios && \
         export SRCROOT=./ && \
-        echo "Clearing Xcode module cache to prevent PCM/modulemap conflicts..." && \
-        rm -rf ~/Library/Developer/Xcode/DerivedData/*/Build/Intermediates.noindex/*/DerivedSources/*-Swift.h && \
-        rm -rf ~/Library/Developer/Xcode/DerivedData/*/Build/Intermediates.noindex/*/DerivedSources/*/.*-Swift.h && \
+        echo "🧹 Clearing Xcode module cache to prevent PCM/modulemap conflicts..." && \
         rm -rf ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex && \
-        rm -rf ~/Library/Developer/Xcode/DerivedData/*/Index && \
-        echo "Clearing CocoaPods cache..." && \
+        echo "🧹 Clearing CocoaPods cache..." && \
         rm -rf Pods && \
         rm -rf ~/Library/Caches/CocoaPods && \
-        echo "Installing pods with clean cache..." && \
+        echo "📦 Installing pods with clean cache..." && \
         bundle exec fastlane run cocoapods try_repo_update_on_error:true && \
         cd ..
     - export RCT_NO_LAUNCH_PACKAGER=1
