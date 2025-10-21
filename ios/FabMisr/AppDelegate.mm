@@ -7,8 +7,7 @@
 #import "ExpoModulesCore-Swift.h"
 #import "FabMisr-Swift.h"
 #import <Adjust/Adjust.h>
-
- 
+  
 @interface AppDelegate () <RCTBridgeDelegate>
  
 @property (strong, nonatomic) UIWindow *window;
@@ -43,9 +42,6 @@
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
   
-  // Note: Adjust SDK is initialized in React Native (adjustService.ts)
-  // No native initialization needed for React Native integration
-  
   /* here */
 
   Dynamic *t = [Dynamic new];
@@ -68,10 +64,17 @@
 
   /* here */
 
-  
+  ADJConfig *adjustConfig = [ADJConfig configWithAppToken:@"2ehmh1hrvuyo" environment:ADJEnvironmentProduction];
+  #if DEBUG
+  [adjustConfig setLogLevel:ADJLogLevelVerbose];
+  #else
+  [adjustConfig setLogLevel:ADJLogLevelInfo];
+  #endif
+  [Adjust appDidLaunch:adjustConfig];
+
   return YES;
 }
- 
+
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
 {
   return [self bundleURL];

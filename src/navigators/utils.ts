@@ -10,6 +10,7 @@ import globalState from '@/store';
 import { showAlertAction } from '@/store/localStore/alertStore/action';
 import globalApplicationContext from '@/store/globalApplicationContext';
 import { Pages } from '@/enums/Pages';
+import { processAdjustDeeplink } from '@/services/adjustService';
 
 const dispatch = globalState.getDispatch();
 
@@ -54,6 +55,7 @@ export const defaultDeeplinkHandle = (callback: (url: string) => void) =>
         }
       }
 
+      processAdjustDeeplink(url);
       callback(url);
     } catch {
       throw new Error('App Navigator failed to handle deeplink');

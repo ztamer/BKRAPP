@@ -1,13 +1,13 @@
-import {
+﻿import {
   Adjust,
   AdjustConfig,
   AdjustEvent,
   AdjustAttribution,
   AdjustDeferredDeeplink,
+  AdjustDeeplink,
 } from 'react-native-adjust';
 import { Platform } from 'react-native';
 import { MMKV } from 'react-native-mmkv';
-import env from '../../env.json';
 import { LoggerService } from '@platform/rise-frontend-core';
 
 // Hardcoded Adjust tokens for UAT environment
@@ -55,7 +55,6 @@ let cachedDeepLinkData: AdjustDeepLinkData | null = null;
 
 let isInitialized = false;
 
-
 const handleAttributionCallback = (attribution: AdjustAttribution): void => {
   try {
     LoggerService.log('Adjust: Attribution callback received');
@@ -100,6 +99,10 @@ export const processAdjustDeeplink = (
     }
 
     LoggerService.log('Adjust: Processing deep link URL:', url);
+
+    // Inform Adjust SDK about the deep link so attribution works on React Native
+    const adjustDeeplink = new AdjustDeeplink(url);
+    Adjust.processDeeplink(adjustDeeplink);
 
     const urlObj = new URL(url);
     const scheme = urlObj.protocol.replace(':', '');
@@ -168,76 +171,40 @@ const handleDeferredDeeplink = (
 
 export const initializeAdjust = (): void => {
   try {
-    
-    
-    
-    
-    
-    
-    
-
     if (isInitialized) {
-      
       LoggerService.log('Adjust SDK already initialized');
       return;
     }
 
-    // STEP 1: Extract and validate app token specifically for SDK init
-    
-    const appToken = ADJUST_APP_TOKEN;
-    
-
-    // Fail-safe validation before SDK initialization
-    if (!appToken) {
-      console.error('❌❌❌ CRITICAL: App token is undefined or null');
-      LoggerService.error('Adjust app token is undefined or null');
+    if (!ADJUST_APP_TOKEN || ADJUST_APP_TOKEN.length === 0) {
+      LoggerService.error(
+        'Adjust app token is missing; aborting initialization',
+      );
       return;
     }
 
-    if (appToken.length === 0) {
-      console.error('❌❌❌ CRITICAL: App token is empty string');
-      LoggerService.error('Adjust app token is empty string');
-      return;
-    }
-
-    if (!/^[a-z0-9]+$/.test(appToken)) {
-      console.error('❌❌❌ CRITICAL: App token format is invalid');
-      console.error('Expected: alphanumeric lowercase, Got:', appToken);
+    if (!/^[a-z0-9]+$/.test(ADJUST_APP_TOKEN)) {
       LoggerService.error('Adjust app token format is invalid');
       return;
     }
 
-    // STEP 3: Initialize SDK with validated token
     const adjustConfig = new AdjustConfig(
-      appToken,
+      ADJUST_APP_TOKEN,
       AdjustConfig.EnvironmentProduction,
     );
 
-    if (__DEV__) {
-      adjustConfig.setLogLevel(AdjustConfig.LogLevelVerbose);
-      LoggerService.log(
-        'Adjust SDK: Verbose logging enabled (Development mode)',
-      );
-    } else {
-      adjustConfig.setLogLevel(AdjustConfig.LogLevelInfo);
-    }
-
-    adjustConfig.setAttributionCallback((attribution: AdjustAttribution) => {
-      handleAttributionCallback(attribution);
-    });
-
-    adjustConfig.setDeferredDeeplinkCallback(
-      (deferredDeeplink: AdjustDeferredDeeplink) => {
-        handleDeferredDeeplink(deferredDeeplink);
-      },
+    adjustConfig.setLogLevel(
+      __DEV__ ? AdjustConfig.LogLevelVerbose : AdjustConfig.LogLevelInfo,
     );
 
-    Adjust.initSdk(adjustConfig);
+    adjustConfig.setAttributionCallback(handleAttributionCallback);
+    adjustConfig.setDeferredDeeplinkCallback(handleDeferredDeeplink);
 
+    Adjust.initSdk(adjustConfig);
     isInitialized = true;
 
     LoggerService.log(
-      `Adjust SDK initialized successfully with token: ${appToken.substring(
+      `Adjust SDK initialized (production) with token prefix ${ADJUST_APP_TOKEN.substring(
         0,
         4,
       )}****`,
@@ -246,9 +213,7 @@ export const initializeAdjust = (): void => {
     if (Platform.OS === 'ios') {
       requestTrackingPermission();
     }
-
   } catch (error) {
-    console.error('❌❌❌ Error initializing Adjust SDK:', error);
     LoggerService.error('Error initializing Adjust SDK:', error);
   }
 };
@@ -315,12 +280,8 @@ export const isAdjustInitialized = (): boolean => {
 
 export const trackDownloadEvent = (): void => {
   try {
-    
-    
-    
-
     if (!isInitialized) {
-      console.error('❌ Adjust SDK not initialized - cannot track event');
+      console.error('? Adjust SDK not initialized - cannot track event');
       LoggerService.warn(
         'Adjust SDK not initialized. Cannot track download event.',
       );
@@ -328,15 +289,15 @@ export const trackDownloadEvent = (): void => {
     }
 
     const downloadToken = ADJUST_DOWNLOAD_TOKEN;
-    
+
     if (!downloadToken) {
-      console.error('❌ Download token is undefined or null');
+      console.error('? Download token is undefined or null');
       LoggerService.warn('Adjust download token is undefined or null');
       return;
     }
 
     if (downloadToken.length === 0) {
-      console.error('❌ Download token is empty string');
+      console.error('? Download token is empty string');
       LoggerService.warn('Adjust download token is empty string');
       return;
     }
@@ -355,9 +316,8 @@ export const trackDownloadEvent = (): void => {
 
 export const trackInstallEvent = (): void => {
   try {
-    
     if (!isInitialized) {
-      console.error('❌ Adjust SDK not initialized - cannot track event');
+      console.error('? Adjust SDK not initialized - cannot track event');
       LoggerService.warn(
         'Adjust SDK not initialized. Cannot track install event.',
       );
@@ -365,31 +325,22 @@ export const trackInstallEvent = (): void => {
     }
 
     const installToken = ADJUST_INSTALL_TOKEN;
-    
-    
-    
-    
 
     if (!installToken) {
-      console.error('❌ Install token is undefined or null');
+      console.error('? Install token is undefined or null');
       LoggerService.warn('Adjust install token is undefined or null');
       return;
     }
 
     if (installToken.length === 0) {
-      console.error('❌ Install token is empty string');
+      console.error('? Install token is empty string');
       LoggerService.warn('Adjust install token is empty string');
       return;
     }
 
-    
     const adjustEvent = new AdjustEvent(installToken);
 
-    
     Adjust.trackEvent(adjustEvent);
-
-    
-    
 
     LoggerService.log(
       `Adjust: Install event tracked successfully (Token: ${installToken})`,

@@ -32,10 +32,6 @@ end
 target 'FabMisr' do
   use_expo_modules!
   
-  # Adjust SDK (must use exact version 5.4.4 to match react-native-adjust dependency)
-  pod 'Adjust', '5.4.4'
-  pod 'Adjust/AdjustWebBridge', '5.4.4'
-  
   post_integrate do |installer|
     begin
       expo_patch_react_imports!(installer)
@@ -54,6 +50,7 @@ target 'FabMisr' do
     :path => config[:reactNativePath],
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
+  pod 'Adjust', '~> 5.4.5'
 
   target 'FabMisrTests' do
     inherit! :complete
