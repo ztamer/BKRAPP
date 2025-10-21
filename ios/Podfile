@@ -50,7 +50,7 @@ target 'FabMisr' do
     :path => config[:reactNativePath],
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
-  pod 'Adjust', '~> 5.4.5'
+  pod 'Adjust', '~> 5.4.4'
 
   target 'FabMisrTests' do
     inherit! :complete
